@@ -17,6 +17,7 @@ import 'diagnostics_screen.dart';
 import 'geo_direct_settings_screen.dart';
 import 'network_quality_screen.dart';
 import 'per_app_proxy_screen.dart';
+import 'user_guide_screen.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({required this.controller, super.key});
@@ -190,6 +191,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ContentGroup(
                   title: strings.get('tools_group'),
                   children: [
+                    LinkRow(
+                      icon: LucideIcons.fileText,
+                      title: '使用文档',
+                      subtitle: '每个功能的操作方式与排障思路',
+                      onTap: () => _open(
+                        context,
+                        UserGuideScreen(controller: controller),
+                      ),
+                    ),
                     if (controller.engineCapabilities?.networkQuality ?? false)
                       LinkRow(
                         icon: LucideIcons.gauge,

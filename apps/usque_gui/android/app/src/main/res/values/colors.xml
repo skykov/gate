@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Adaptive icons are composited over black; keep the brand background opaque. -->
-    <color name="ic_launcher_background">#C2500C</color>
+    <!-- Adaptive icons are composited over black; keep the brand background opaque.
+         Matches the plate used by the desktop icon so both platforms read alike. -->
+    <color name="ic_launcher_background">#0B1013</color>
 </resources>

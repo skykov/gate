@@ -83,11 +83,16 @@ class UsqueColors {
   /// Legacy alias for the light brand accent; themed decoration uses tokens.
   static const Color orange = ember;
 
-  /// Interactive accent, light theme. Reaches 5.18:1 on white.
-  static const Color ember = Color(0xFF0F7E33);
+  /// Interactive accent, light theme. Carries white text at 5.02:1, and reads
+  /// against the paper canvas at 4.57:1; brighter greens lose both.
+  static const Color ember = Color(0xFF0B8042);
 
-  /// Interactive accent, dark theme.
-  static const Color emberLight = Color(0xFF80D98E);
+  /// Interactive accent, dark theme. 12.07:1 on the dark canvas.
+  static const Color emberLight = Color(0xFF66E39B);
+
+  /// Luminous green that never carries text: connection pulses, progress arcs
+  /// and charts only. 7.42:1 on the dark canvas, 2.38:1 on paper — never label.
+  static const Color glow = Color(0xFF12B76A);
 
   static const Color ink = Color(0xFF1C1B18);
   static const Color canvas = Color(0xFFF5F4F1);
@@ -262,13 +267,13 @@ class UsqueTheme {
     brightness: Brightness.light,
     primary: UsqueColors.ember,
     onPrimary: Color(0xFFFFFFFF),
-    primaryContainer: Color(0xFFDCF2E3),
-    onPrimaryContainer: Color(0xFF0B3D1E),
-    secondary: Color(0xFF4A5A50),
+    primaryContainer: Color(0xFFC4EDD6),
+    onPrimaryContainer: Color(0xFF06331A),
+    secondary: Color(0xFF47594E),
     onSecondary: Color(0xFFFFFFFF),
-    secondaryContainer: Color(0xFFE4EBE5),
-    onSecondaryContainer: Color(0xFF1E2A24),
-    tertiary: UsqueColors.inbound,
+    secondaryContainer: Color(0xFFE3EBE5),
+    onSecondaryContainer: Color(0xFF1B2922),
+    tertiary: Color(0xFF0F766E),
     onTertiary: Color(0xFFFFFFFF),
     tertiaryContainer: Color(0xFFD5EAF2),
     onTertiaryContainer: Color(0xFF06364A),
@@ -292,22 +297,22 @@ class UsqueTheme {
     scrim: Color(0xFF000000),
     inverseSurface: Color(0xFF31302C),
     onInverseSurface: Color(0xFFF5F3EE),
-    inversePrimary: Color(0xFF80CD8B),
+    inversePrimary: Color(0xFF66E39B),
     surfaceTint: Color(0x00000000),
   );
 
   static const ColorScheme _darkScheme = ColorScheme(
     brightness: Brightness.dark,
     primary: UsqueColors.emberLight,
-    onPrimary: Color(0xFF0B2E18),
-    primaryContainer: Color(0xFF1B4A2C),
+    onPrimary: Color(0xFF06331A),
+    primaryContainer: Color(0xFF12401F),
     onPrimaryContainer: Color(0xFFCDEBD6),
-    secondary: Color(0xFFBAC8BE),
-    onSecondary: Color(0xFF10231A),
+    secondary: Color(0xFFB4C7BB),
+    onSecondary: Color(0xFF0B1A12),
     secondaryContainer: Color(0xFF26302A),
     onSecondaryContainer: Color(0xFFDCE6DF),
-    tertiary: UsqueColors.inboundLight,
-    onTertiary: Color(0xFF00363F),
+    tertiary: Color(0xFF5EEAD4),
+    onTertiary: Color(0xFF003731),
     tertiaryContainer: Color(0xFF124E5F),
     onTertiaryContainer: Color(0xFFCDEBF6),
     error: UsqueColors.dangerLight,
@@ -670,12 +675,17 @@ class UsqueTheme {
       ),
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
-          (states) =>
-              states.contains(WidgetState.selected) ? scheme.onPrimary : null,
+          (states) => states.contains(WidgetState.selected)
+              ? Colors.white
+              : null,
         ),
+        // The track carries no text, so it may use the luminous brand green.
+        // Keeping primary for text-bearing fills leaves the switch visibly
+        // lighter than a button without trading away any legibility.
         trackColor: WidgetStateProperty.resolveWith(
-          (states) =>
-              states.contains(WidgetState.selected) ? scheme.primary : null,
+          (states) => states.contains(WidgetState.selected)
+              ? UsqueColors.glow
+              : null,
         ),
         trackOutlineColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
