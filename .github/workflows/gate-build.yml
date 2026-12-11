@@ -1,0 +1,236 @@
+name: Gate build
+
+# Cloud-only build. Nothing needs to be installed on the operator's machine:
+# GitHub runs Windows and Linux runners, compiles the Rust engine, builds the
+# Flutter front end, and publishes the two shippable artefacts as downloads.
+#
+# Deliberate differences from the upstream release pipeline:
+#   * no code-signing certificate (artefacts are unsigned: SmartScreen warns),
+#   * no attested Flutter engine (the upstream timer patch only affects timer
+#     precision, so the stock 3.44.7 engine is used),
+#   * no macOS / Linux targets, no MSI (zip + APK only).
+
+on:
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "Version stamped into the artefact names, e.g. 1.0.1"
+        required: true
+        default: "1.0.1"
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: read
+
+env:
+  CARGO_TERM_COLOR: always
+  CMAKE_GENERATOR: Ninja
+  FLUTTER_VERSION: 3.44.7
+  FLUTTER_COMMIT: 84fc5cbb223bc12f83d65b647ff8a56caf779ffd
+  GATE_VERSION: ${{ inputs.version || github.ref_name }}
+
+jobs:
+  windows:
+    name: Windows x64
+    runs-on: windows-2025
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Flutter from the pinned tag
+        shell: pwsh
+        run: |
+          $flutter = Join-Path $env:RUNNER_TEMP "flutter"
+          git init $flutter
+          git -C $flutter remote add origin https://github.com/flutter/flutter.git
+          $tag = "refs/tags/$env:FLUTTER_VERSION"
+          git -C $flutter fetch --depth 1 origin "$tag`:$tag"
+          git -C $flutter checkout --detach $tag
+          if ((git -C $flutter rev-parse HEAD) -ne $env:FLUTTER_COMMIT) {
+            throw "Flutter checkout does not match FLUTTER_COMMIT."
+          }
+          (Join-Path $flutter "bin") | Out-File -FilePath $env:GITHUB_PATH -Append
+
+      - name: Install Rust and build the engine binaries
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.97.1 --profile minimal
+          rustup default 1.97.1
+          rustup target add x86_64-pc-windows-msvc
+          & ./tool/build_windows_rust_release.ps1 -Variant x64-v2
+
+      - name: Build the Flutter Windows front end
+        working-directory: apps/usque_gui
+        shell: pwsh
+        run: |
+          flutter --suppress-analytics pub get
+          if ($LASTEXITCODE -ne 0) { throw "Flutter dependency resolution failed." }
+          & ../../tool/prepare_windows_plugin_junctions.ps1 -FlutterProject .
+          flutter --suppress-analytics build windows --release --no-pub
+          if ($LASTEXITCODE -ne 0) { throw "Flutter Windows build failed." }
+
+      - name: Assemble the portable directory
+        shell: pwsh
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = "Stop"
+          $directory = (Resolve-Path "apps/usque_gui/build/windows/x64/runner/Release").Path
+          Copy-Item "target/x86_64-pc-windows-msvc/release/gate-engine.exe" $directory
+          Copy-Item "target/x86_64-pc-windows-msvc/release/gate-agent.exe" $directory
+          Copy-Item "target/x86_64-pc-windows-msvc/release/gate-uninstall.exe" $directory
+          Copy-Item "target/x86_64-pc-windows-msvc/release/gate-update.exe" $directory
+          Copy-Item "third_party/wintun-0.14.1/wintun/bin/amd64/wintun.dll" $directory
+          foreach ($name in @(
+            "gate.exe", "gate-engine.exe", "gate-agent.exe", "gate-uninstall.exe",
+            "gate-update.exe", "wintun.dll", "flutter_windows.dll", "data"
+          )) {
+            if (-not (Test-Path -LiteralPath (Join-Path $directory $name))) {
+              throw "Windows output is missing $name."
+            }
+          }
+          $zip = "dist/gate-$env:GATE_VERSION-windows-x64.zip"
+          New-Item -ItemType Directory -Path dist -Force | Out-Null
+          Compress-Archive -Path (Join-Path $directory "*") -DestinationPath $zip -CompressionLevel Optimal
+          Get-FileHash $zip -Algorithm SHA256 | ForEach-Object {
+            "$($_.Hash.ToLower())  $zip" | Out-File -FilePath "$zip.sha256" -Encoding ascii
+          }
+          Write-Output "WINDOWS_ARTEFACT=$zip"
+
+      - name: Upload the Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-windows-x64
+          path: |
+            dist/*.zip
+            dist/*.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  android:
+    name: Android arm64-v8a
+    runs-on: ubuntu-24.04
+    timeout-minutes: 240
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Flutter from the pinned tag
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/flutter"
+          git -C "$RUNNER_TEMP/flutter" init
+          git -C "$RUNNER_TEMP/flutter" remote add origin https://github.com/flutter/flutter.git
+          git -C "$RUNNER_TEMP/flutter" fetch --depth 1 origin \
+            "refs/tags/$FLUTTER_VERSION:refs/tags/$FLUTTER_VERSION"
+          git -C "$RUNNER_TEMP/flutter" checkout --detach "refs/tags/$FLUTTER_VERSION"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Install Rust, NDK and the Android platform
+        run: |
+          set -euo pipefail
+          rustup toolchain install 1.97.1 --profile minimal
+          rustup default 1.97.1
+          rustup target add aarch64-linux-android
+          android_sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
+          test -n "$android_sdk"
+          sdkmanager="$android_sdk/cmdline-tools/latest/bin/sdkmanager"
+          test -x "$sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null
+          "$sdkmanager" "platforms;android-34" "build-tools;34.0.0" \
+            "ndk;29.0.14206865" "cmake;3.22.1"
+
+      - name: Build the Android engine libraries
+        shell: pwsh
+        run: ./tool/build_android_rust.ps1 -BuildProfile release -AbiFilter arm64-v8a
+
+      - name: Create a throwaway signing identity
+        run: |
+          set -euo pipefail
+          keytool -genkeypair \
+            -keystore "$RUNNER_TEMP/gate-build.jks" \
+            -storepass gate-build-only -keypass gate-build-only \
+            -alias gate-build-only -keyalg RSA -keysize 3072 -validity 10000 \
+            -dname "CN=Gate CI Build, O=Gate, C=XX"
+
+      - name: Build the release APK
+        working-directory: apps/usque_gui
+        env:
+          USQUE_ANDROID_ABI: arm64-v8a
+          USQUE_ANDROID_KEYSTORE: ${{ runner.temp }}/gate-build.jks
+          USQUE_ANDROID_STORE_PASSWORD: gate-build-only
+          USQUE_ANDROID_KEY_ALIAS: gate-build-only
+          USQUE_ANDROID_KEY_PASSWORD: gate-build-only
+        run: |
+          set -euo pipefail
+          flutter --suppress-analytics pub get
+          flutter --suppress-analytics build apk --release \
+            --target-platform android-arm64 --no-pub
+          mkdir -p ../../dist
+          cp build/app/outputs/flutter-apk/app-release.apk \
+            "../../dist/gate-${GATE_VERSION}-android-arm64-v8a.apk"
+          cd ../../dist
+          sha256sum *.apk | tee gate-android.sha256
+
+      - name: Upload the Android build
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-android-arm64-v8a
+          path: |
+            dist/*.apk
+            dist/gate-android.sha256
+          if-no-files-found: error
+          retention-days: 30
+
+  # One place to grab both artefacts, and the exact shape the self-hosted
+  # `latest.json` expects (see tool/gate_publish.py).
+  manifest:
+    name: Collect artefacts
+    needs: [windows, android]
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+
+      - name: Generate latest.json
+        run: |
+          set -euo pipefail
+          python3 tool/gate_publish.py \
+            --dist dist \
+            --version "${GATE_VERSION#v}" \
+            --base-url "${GATE_BASE_URL:-https://kr.903333.xyz/gate}" \
+            --require "windows:x64-v2,android:arm64-v8a"
+          cat dist/latest.json
+
+      - name: Upload the manifest
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-latest-json
+          path: dist/latest.json
+          if-no-files-found: error
+          retention-days: 30
