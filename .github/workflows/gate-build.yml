@@ -17,6 +17,15 @@ on:
         description: "Version stamped into the artefact names, e.g. 1.0.1"
         required: true
         default: "1.0.1"
+      only:
+        description: "Which job to run"
+        required: false
+        default: "all"
+        type: choice
+        options:
+          - all
+          - windows
+          - android
   push:
     tags:
       - "v*"
@@ -34,6 +43,7 @@ env:
 jobs:
   windows:
     name: Windows x64
+    if: ${{ inputs.only != 'android' }}
     runs-on: windows-2025
     timeout-minutes: 240
     steps:
@@ -118,6 +128,7 @@ jobs:
 
   android:
     name: Android arm64-v8a
+    if: ${{ inputs.only != 'windows' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
@@ -154,7 +165,9 @@ jobs:
           test -n "$android_sdk"
           sdkmanager="$android_sdk/cmdline-tools/latest/bin/sdkmanager"
           test -x "$sdkmanager"
-          yes | "$sdkmanager" --licenses > /dev/null
+          # `yes | sdkmanager --licenses` trips `pipefail` once sdkmanager exits
+          # and SIGPIPEs the producer, so the pipeline status is tolerated.
+          (yes || true) | "$sdkmanager" --licenses > /dev/null 2>&1 || true
           "$sdkmanager" "platforms;android-34" "build-tools;34.0.0" \
             "ndk;29.0.14206865" "cmake;3.22.1"
 
