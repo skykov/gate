@@ -18,9 +18,10 @@ use usque_platform::windows_authenticode::{
 };
 use windows_sys::Win32::{
     Foundation::{
-        CloseHandle, ERROR_CANCELLED, ERROR_MORE_DATA, ERROR_NO_MORE_ITEMS, ERROR_SUCCESS,
-        ERROR_SUCCESS_REBOOT_INITIATED, ERROR_SUCCESS_REBOOT_REQUIRED, HANDLE, HANDLE_FLAG_INHERIT,
-        INVALID_HANDLE_VALUE, LocalFree, SetHandleInformation, WAIT_FAILED, WAIT_TIMEOUT,
+        CloseHandle, ERROR_CANCELLED, ERROR_INVALID_PARAMETER, ERROR_MORE_DATA,
+        ERROR_NO_MORE_ITEMS, ERROR_SUCCESS, ERROR_SUCCESS_REBOOT_INITIATED,
+        ERROR_SUCCESS_REBOOT_REQUIRED, HANDLE, HANDLE_FLAG_INHERIT, INVALID_HANDLE_VALUE,
+        LocalFree, SetHandleInformation, WAIT_FAILED, WAIT_TIMEOUT,
     },
     Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation},
     Storage::FileSystem::SYNCHRONIZE,
@@ -1076,10 +1077,16 @@ fn wait_for_process(pid: u32) -> Result<(), UpdateError> {
     // SAFETY: requested access is read/wait-only and the returned handle is owned.
     let handle = unsafe { OpenProcess(SYNCHRONIZE | PROCESS_QUERY_LIMITED_INFORMATION, 0, pid) };
     if handle.is_null() {
-        return Err(UpdateError::Windows(
-            "OpenProcess",
-            io::Error::last_os_error(),
-        ));
+        // The GUI may already be gone by the time an elevated relaunch gets
+        // here, and a stale pid is not a reason to abandon the update.
+        let error = io::Error::last_os_error();
+        if matches!(
+            error.raw_os_error(),
+            Some(code) if code == ERROR_INVALID_PARAMETER as i32
+        ) {
+            return Ok(());
+        }
+        return Err(UpdateError::Windows("OpenProcess", error));
     }
     let handle = OwnedHandle(handle);
     // SAFETY: handle remains live and the timeout is a finite millisecond count.
@@ -1669,6 +1676,14 @@ mod tests {
         assert!(!install.join("usque-engine.exe").exists());
         assert!(!install.join("data/stale.so").exists());
         let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn waiting_for_a_finished_parent_is_not_a_failure() {
+        // Windows reserves the top of the pid range, so this process never
+        // existed; an elevated relaunch can reach the wait after the GUI is
+        // already gone.
+        wait_for_process(u32::MAX).expect("a missing parent must not fail the update");
     }
 
     #[test]
