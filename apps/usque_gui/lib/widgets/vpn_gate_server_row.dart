@@ -488,7 +488,7 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
                                 '${strings.get('gate_last_seen')}: ${_time(metadata.lastSeenAt)}',
                               ),
                               Text(
-                                '${strings.get('gate_vpn_probe')}: $vpnStatus · ${_time(metadata.checkedAt)}',
+                                '${strings.get('gate_remote_probe')}: $vpnStatus · ${_time(metadata.checkedAt)}',
                               ),
                               if (metadata.lastSuccessAt != null)
                                 Text(
@@ -498,7 +498,7 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
                                 Text(probeLine('gate_vpn_scheduled', probe)),
                               if (metadata.sweep case final probe?)
                                 Text(probeLine('gate_vpn_sweep', probe)),
-                              if (expired) Text(strings.get('gate_probe_old')),
+                              if (expired) Text(strings.get('gate_remote_probe_stale')),
                             ],
                           ),
                         ),

@@ -11,7 +11,7 @@ const kGateLiveEn = <String, String>{
   'gate_tcp_expired': 'Check again',
   'gate_tcp_scope_live':
       'TCP checks use this device’s current route. A reachable port is not a verified VPN tunnel. Refreshing the list only downloads remote results.',
-  'gate_probe_old':
+  'gate_remote_probe_stale':
       'Remote results expire after 15 minutes; a missing or future time is also treated as stale.',
 };
 
@@ -26,7 +26,7 @@ const kGateLiveZhCn = <String, String>{
   'gate_tcp_expired': '待重测',
   'gate_tcp_scope_live':
       '即时检测走本设备当前网络路径，仅确认 TCP 端口可达，完整 VPN 可用性以实际连接为准。刷新列表只拉取远端结果。',
-  'gate_probe_old': '远端结果超过 15 分钟、缺少时间或时间异常时，均标记为待复测。',
+  'gate_remote_probe_stale': '远端结果超过 15 分钟、缺少时间或时间异常时，均标记为待复测。',
 };
 
 const kGateLiveZhHant = <String, String>{
@@ -40,5 +40,5 @@ const kGateLiveZhHant = <String, String>{
   'gate_tcp_expired': '待重測',
   'gate_tcp_scope_live':
       '即時檢測使用本裝置目前的網路路徑，只確認 TCP 連接埠可達，完整 VPN 可用性以實際連線為準。重新整理清單只下載遠端結果。',
-  'gate_probe_old': '遠端結果超過 15 分鐘、缺少時間或時間異常時，均標記為待複測。',
+  'gate_remote_probe_stale': '遠端結果超過 15 分鐘、缺少時間或時間異常時，均標記為待複測。',
 };

@@ -69,6 +69,16 @@ VpnGateServer observationServer({
 }
 
 void main() {
+  test('remote freshness copy uses 15 minutes in every locale', () {
+    for (final locale in LocalePreference.values.where(
+      (value) => value != LocalePreference.system,
+    )) {
+      final text = AppStrings(locale).get('gate_remote_probe_stale');
+      expect(text, contains('15'));
+      expect(text, isNot(contains('24')));
+    }
+  });
+
   testWidgets('37 minute old verification is visibly stale, not live success',
       (tester) async {
     final strings = AppStrings(LocalePreference.simplifiedChinese);
