@@ -1146,17 +1146,20 @@ mod tests {
     }
 
     #[test]
-    fn redirects_are_limited_to_https_github_release_hosts() {
-        assert!(approved_github_url(
+    fn redirects_are_limited_to_approved_update_hosts() {
+        assert!(approved_update_url(
             &reqwest::Url::parse("https://release-assets.githubusercontent.com/object").unwrap()
         ));
-        assert!(approved_github_url(
+        assert!(approved_update_url(
             &reqwest::Url::parse("https://api.github.com/repos/example/releases").unwrap()
         ));
-        assert!(!approved_github_url(
+        assert!(approved_update_url(
+            &reqwest::Url::parse("https://dl.903333.xyz/latest.json").unwrap()
+        ));
+        assert!(!approved_update_url(
             &reqwest::Url::parse("http://github.com/release").unwrap()
         ));
-        assert!(!approved_github_url(
+        assert!(!approved_update_url(
             &reqwest::Url::parse("https://github.com.attacker.invalid/release").unwrap()
         ));
     }

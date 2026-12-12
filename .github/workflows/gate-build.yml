@@ -65,11 +65,13 @@ jobs:
           flutter --suppress-analytics analyze --no-pub \
             lib/services/vpn_gate_live_probe.dart lib/widgets/vpn_gate_server_row.dart \
             lib/screens/vpn_gate_chain_editor.dart lib/models/vpngate_models.dart \
-            lib/core/l10n/gate_live.dart lib/core/app_strings.dart
+            lib/core/l10n/gate_live.dart lib/core/app_strings.dart \
+            lib/screens/user_guide_screen.dart
       - name: Core VPN Gate regression tests
         run: |
           rustup toolchain install 1.97.1 --profile minimal
           cargo +1.97.1 test --locked -p usque-core --lib vpngate:: --target x86_64-unknown-linux-gnu
+          cargo +1.97.1 test --locked -p usque-core --lib update::tests::redirects_are_limited_to_approved_update_hosts --target x86_64-unknown-linux-gnu
 
   windows:
     name: Windows x64
@@ -262,7 +264,7 @@ jobs:
   # `latest.json` expects (see tool/gate_publish.py).
   manifest:
     name: Collect artefacts
-    needs: [windows, android]
+    needs: [verify, windows, android]
     runs-on: ubuntu-24.04
     steps:
       - name: Checkout
