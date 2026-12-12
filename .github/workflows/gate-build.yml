@@ -168,7 +168,12 @@ jobs:
               throw "Windows output is missing $name."
             }
           }
-          $zip = "dist/gate-$env:GATE_VERSION-windows-x64.zip"
+          # Leading capital: Windows "Extract All" names the folder after the
+          # archive, and the shipped folder has to read "Gate-1.0.2-…", not
+          # "gate-1.0.2-…". Nothing downstream is case sensitive: the update
+          # helper compares candidate names with eq_ignore_ascii_case and the
+          # publish script lowercases before classifying.
+          $zip = "dist/Gate-$env:GATE_VERSION-windows-x64.zip"
           New-Item -ItemType Directory -Path dist -Force | Out-Null
           Compress-Archive -Path (Join-Path $directory "*") -DestinationPath $zip -CompressionLevel Optimal
           Get-FileHash $zip -Algorithm SHA256 | ForEach-Object {
