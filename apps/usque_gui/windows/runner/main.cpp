@@ -1,6 +1,7 @@
 #include <flutter/dart_project.h>
 #include <flutter/flutter_view_controller.h>
 #include <sddl.h>
+#include <tlhelp32.h>
 #include <windows.h>
 
 #include <algorithm>
@@ -46,6 +47,135 @@ bool HasArgument(const std::vector<std::string>& arguments,
          arguments.end();
 }
 
+constexpr wchar_t kWindowClass[] = L"FLUTTER_RUNNER_WIN32_WINDOW";
+
+// A copy that is still booting needs a few seconds to reach its first frame; one
+// that has not after this long never will.
+constexpr DWORD kExistingWindowWaitMs = 8000;
+
+struct WindowSearch {
+  DWORD process_id;
+  HWND window;
+};
+
+BOOL CALLBACK CollectOwnWindow(HWND window, LPARAM parameter) {
+  auto* search = reinterpret_cast<WindowSearch*>(parameter);
+  DWORD owner = 0;
+  ::GetWindowThreadProcessId(window, &owner);
+  if (owner != search->process_id) {
+    return TRUE;
+  }
+  wchar_t name[64] = {};
+  if (::GetClassNameW(window, name, 64) == 0 ||
+      std::wstring(name) != kWindowClass) {
+    return TRUE;
+  }
+  search->window = window;
+  return FALSE;
+}
+
+// Every instance of this application in the current session: the one holding the
+// single-instance mutex may be this process, a copy started from another folder
+// (an update that has not replaced the old installation yet), an instance that is
+// still booting, or a wedged process that never managed to create its window.
+DWORD FindOtherInstance() {
+  wchar_t self[MAX_PATH] = {};
+  if (::GetModuleFileNameW(nullptr, self, MAX_PATH) == 0) {
+    return 0;
+  }
+  const wchar_t* self_name = self;
+  if (const wchar_t* slash = wcsrchr(self, L'\\')) {
+    self_name = slash + 1;
+  }
+  const DWORD self_id = ::GetCurrentProcessId();
+  DWORD self_session = 0;
+  ::ProcessIdToSessionId(self_id, &self_session);
+  HANDLE snapshot = ::CreateToolhelp32Snapshot(TH32CS_SNAPPROCESS, 0);
+  if (snapshot == INVALID_HANDLE_VALUE) {
+    return 0;
+  }
+  DWORD found = 0;
+  PROCESSENTRY32W entry = {};
+  entry.dwSize = sizeof(entry);
+  if (::Process32FirstW(snapshot, &entry)) {
+    do {
+      if (entry.th32ProcessID == 0 || entry.th32ProcessID == self_id) {
+        continue;
+      }
+      if (_wcsicmp(entry.szExeFile, self_name) != 0) {
+        continue;
+      }
+      if (entry.th32ParentProcessID == self_id) {
+        continue;
+      }
+      HANDLE process = ::OpenProcess(PROCESS_QUERY_LIMITED_INFORMATION |
+                                         PROCESS_TERMINATE | SYNCHRONIZE,
+                                     FALSE, entry.th32ProcessID);
+      if (process == nullptr) {
+        continue;
+      }
+      // The mutex lives in the object namespace of one logon session, so a copy
+      // started by another user cannot be the one holding it.
+      DWORD session = 0;
+      const bool same_session =
+          ::ProcessIdToSessionId(entry.th32ProcessID, &session) != 0 &&
+          session == self_session;
+      ::CloseHandle(process);
+      if (same_session) {
+        found = entry.th32ProcessID;
+        break;
+      }
+    } while (::Process32NextW(snapshot, &entry));
+  }
+  ::CloseHandle(snapshot);
+  return found;
+}
+
+// Brings an existing instance forward, whether it is minimised, hidden in the
+// tray, or simply behind another window. A window that stays invisible means the
+// owning thread is not answering, so the caller has to take over instead.
+bool SurfaceWindow(HWND window) {
+  if (::IsIconic(window)) {
+    ::ShowWindow(window, SW_RESTORE);
+  }
+  ::ShowWindow(window, SW_SHOW);
+  ::BringWindowToTop(window);
+  ::SetForegroundWindow(window);
+  return ::IsWindowVisible(window) != FALSE;
+}
+
+// Waits for the existing instance to create its window. A process that has no
+// window after this long never got past its first frame.
+HWND WaitForOwnWindow(DWORD process_id, DWORD timeout_ms) {
+  const DWORD deadline = ::GetTickCount() + timeout_ms;
+  while (true) {
+    WindowSearch search{process_id, nullptr};
+    ::EnumWindows(CollectOwnWindow, reinterpret_cast<LPARAM>(&search));
+    if (search.window != nullptr) {
+      return search.window;
+    }
+    if (::GetTickCount() >= deadline) {
+      return nullptr;
+    }
+    ::Sleep(100);
+  }
+}
+
+// A second launch must never look like nothing happened. When the instance that
+// owns the mutex never produced a window, it is wedged; terminating it is the
+// only way back, because it holds the mutex the new instance needs.
+bool TakeOverWedgedInstance(DWORD process_id) {
+  HANDLE process =
+      ::OpenProcess(PROCESS_TERMINATE | SYNCHRONIZE, FALSE, process_id);
+  if (process == nullptr) {
+    return false;
+  }
+  ::TerminateProcess(process, 1);
+  ::WaitForSingleObject(process, 5000);
+  ::CloseHandle(process);
+  return true;
+}
+
 }  // namespace
 
 int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
@@ -83,17 +213,25 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
   const DWORD mutex_status = ::GetLastError();
   const auto forwarded_callback =
       ExtractZeroTrustCallbackArgument(command_line_arguments);
+  // A second launch must always end at a window. When another copy owns the
+  // mutex, surface its window; when that copy never produced one - it is wedged
+  // before its first frame - take the mutex over instead of exiting silently.
+  bool other_instance_running = false;
   if (mutex_status == ERROR_ALREADY_EXISTS) {
-    HWND existing =
-        ::FindWindowW(L"FLUTTER_RUNNER_WIN32_WINDOW", L"Gate");
-    if (existing != nullptr) {
-      // SW_RESTORE would also un-maximize a window hidden in the tray.
-      ::ShowWindow(existing, ::IsIconic(existing) ? SW_RESTORE : SW_SHOW);
-      ::SetForegroundWindow(existing);
-      if (forwarded_callback.has_value()) {
-        ForwardZeroTrustCallback(existing, *forwarded_callback);
+    const DWORD other = FindOtherInstance();
+    if (other != 0) {
+      HWND existing = WaitForOwnWindow(other, kExistingWindowWaitMs);
+      if (existing != nullptr && SurfaceWindow(existing)) {
+        if (forwarded_callback.has_value()) {
+          ForwardZeroTrustCallback(existing, *forwarded_callback);
+        }
+        other_instance_running = true;
+      } else {
+        TakeOverWedgedInstance(other);
       }
     }
+  }
+  if (other_instance_running) {
     ::CloseHandle(instance_mutex);
     ::CoUninitialize();
     return EXIT_SUCCESS;
