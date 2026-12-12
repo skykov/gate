@@ -53,6 +53,12 @@ const PARENT_EXIT_TIMEOUT_MS: u32 = 60_000;
 /// The launcher inside a portable archive; an update without it is not Gate.
 const PORTABLE_ENTRY: &str = "Gate.exe";
 const PORTABLE_MANIFEST: &str = "gate-install.json";
+const GATE_ROOT_EXECUTABLES: [&str; 4] = [
+    "Gate.exe",
+    "gate-engine.exe",
+    "usque-engine.exe",
+    "usque-update.exe",
+];
 const COPY_RETRY_DELAY: Duration = Duration::from_millis(250);
 const COPY_ATTEMPTS: u32 = 120;
 const MAX_INSTALL_DEPTH: u32 = 8;
@@ -678,7 +684,10 @@ fn is_retryable_copy_error(error: &io::Error) -> bool {
 /// sidecars and the `data` tree, which are the files an earlier Gate build could
 /// have left behind.
 fn prune_install_root(root: &Path, keep: &[PathBuf]) -> Result<(), UpdateError> {
-    let keep: HashSet<&Path> = keep.iter().map(PathBuf::as_path).collect();
+    // NTFS ignores case, so `gate.exe` from the previous build and `Gate.exe`
+    // from this one are the same file. Comparing the raw paths would delete the
+    // launcher that was just copied.
+    let keep: HashSet<String> = keep.iter().map(|path| comparable(path)).collect();
     let candidates = match read_install_manifest(root) {
         Some(previous) => previous,
         None => collected_owned_files(root)?,
@@ -687,7 +696,7 @@ fn prune_install_root(root: &Path, keep: &[PathBuf]) -> Result<(), UpdateError> 
         if relative.as_path() == Path::new(PORTABLE_MANIFEST) {
             continue;
         }
-        if keep.contains(relative.as_path()) {
+        if keep.contains(&comparable(&relative)) {
             continue;
         }
         let target = root.join(&relative);
@@ -697,6 +706,11 @@ fn prune_install_root(root: &Path, keep: &[PathBuf]) -> Result<(), UpdateError> 
     }
     remove_empty_owned_directories(root)?;
     Ok(())
+}
+
+/// A path reduced to the form the filesystem actually compares.
+fn comparable(path: &Path) -> String {
+    path.to_string_lossy().replace('\\', "/").to_lowercase()
 }
 
 /// Delete a file the previous build installed, tolerating a file still in use.
@@ -763,12 +777,27 @@ fn collected_owned_files(root: &Path) -> Result<Vec<PathBuf>, UpdateError> {
             .components()
             .next()
             .is_some_and(|part| part.as_os_str() == "data");
-        let owned_file = relative
-            .extension()
-            .is_some_and(|extension| matches!(extension.to_str(), Some("exe" | "dll")));
-        owned_dir || owned_file
+        owned_dir || is_gate_root_executable(relative)
     });
     Ok(files)
+}
+
+/// Whether a root-level file is something a Gate build put there.
+///
+/// Only the executables Gate ships count: the installer's `unins000.exe`, a
+/// DLL the user dropped beside the app and anything a plugin created all look
+/// like leftovers to a name-blind sweep, and deleting them breaks uninstall or
+/// the user's own tooling.
+fn is_gate_root_executable(relative: &Path) -> bool {
+    if relative.components().count() != 1 {
+        return false;
+    }
+    let Some(name) = relative.file_name().and_then(std::ffi::OsStr::to_str) else {
+        return false;
+    };
+    GATE_ROOT_EXECUTABLES
+        .iter()
+        .any(|known| name.eq_ignore_ascii_case(known))
 }
 
 fn collect_relative_files(
@@ -1590,6 +1619,55 @@ mod tests {
             fs::read_to_string(install.join(PORTABLE_MANIFEST)).expect("install manifest");
         assert!(manifest.contains("gate.exe"));
         assert!(manifest.contains("data/app.so"));
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn portable_install_keeps_the_launcher_when_its_case_changes() {
+        // An older archive shipped `gate.exe`; the current one ships
+        // `Gate.exe`. NTFS treats them as one file, so pruning must not delete
+        // the launcher that was just written.
+        let root = scratch_directory("gate-portable-case");
+        let install = root.join("install");
+        fs::create_dir_all(&install).expect("create install");
+        fs::write(install.join("gate.exe"), b"old-gui").expect("write old gui");
+        fs::write(
+            install.join(PORTABLE_MANIFEST),
+            br#"{"files":["gate.exe"]}"#,
+        )
+        .expect("write manifest");
+        let staging = root.join("archive.zip");
+        write_archive(&staging, &[("Gate.exe", b"new-gui")]);
+
+        install_portable(&staging, &install).expect("install portable archive");
+
+        assert_eq!(fs::read(install.join("Gate.exe")).unwrap(), b"new-gui");
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn portable_install_leaves_files_gate_never_installed_alone() {
+        // Without a manifest the sweep works from names alone, and the folder
+        // holds the Inno uninstaller plus whatever the user put there.
+        let root = scratch_directory("gate-portable-foreign");
+        let install = root.join("install");
+        fs::create_dir_all(install.join("data")).expect("create install data");
+        fs::write(install.join("unins000.exe"), b"inno").expect("write uninstaller");
+        fs::write(install.join("user-tool.dll"), b"mine").expect("write user dll");
+        fs::write(install.join("usque-engine.exe"), b"stale").expect("write stale engine");
+        fs::write(install.join("data/stale.so"), b"stale").expect("write stale plugin");
+        let staging = root.join("archive.zip");
+        write_archive(
+            &staging,
+            &[("Gate.exe", b"new-gui"), ("data/app.so", b"new-app")],
+        );
+
+        install_portable(&staging, &install).expect("install portable archive");
+
+        assert_eq!(fs::read(install.join("unins000.exe")).unwrap(), b"inno");
+        assert_eq!(fs::read(install.join("user-tool.dll")).unwrap(), b"mine");
+        assert!(!install.join("usque-engine.exe").exists());
+        assert!(!install.join("data/stale.so").exists());
         let _ = fs::remove_dir_all(root);
     }
 
