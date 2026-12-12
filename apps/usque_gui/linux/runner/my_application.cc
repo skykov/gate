@@ -10,9 +10,9 @@
 #include "startup_observation.h"
 
 #ifdef USQUE_PREVIEW
-constexpr const char* kWindowTitle = "Usque UI preview";
+constexpr const char* kWindowTitle = "Gate UI preview";
 #else
-constexpr const char* kWindowTitle = "Usque";
+constexpr const char* kWindowTitle = "Gate";
 #endif
 
 struct _MyApplication {

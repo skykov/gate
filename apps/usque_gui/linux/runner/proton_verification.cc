@@ -322,7 +322,7 @@ void SetBoolean(void* settings,const char* name,gboolean value) {
   void* settings=api.settings(session->view);
   for (const char* setting : {"enable-developer-extras","enable-html5-database","enable-html5-local-storage","enable-page-cache","enable-offline-web-application-cache","enable-media-stream","enable-webrtc","enable-media-source","enable-webaudio","enable-write-console-messages-to-stdout","allow-file-access-from-file-urls","allow-universal-access-from-file-urls","javascript-can-open-windows-automatically"}) SetBoolean(settings,setting,FALSE);
   session->window=gtk_window_new(GTK_WINDOW_TOPLEVEL);
-  gtk_window_set_title(GTK_WINDOW(session->window),"Usque · Proton VPN");
+  gtk_window_set_title(GTK_WINDOW(session->window),"Gate · Proton VPN");
   gtk_window_set_default_size(GTK_WINDOW(session->window),520,680);
   gtk_window_set_transient_for(GTK_WINDOW(session->window),parent);
   gtk_window_set_modal(GTK_WINDOW(session->window),TRUE);

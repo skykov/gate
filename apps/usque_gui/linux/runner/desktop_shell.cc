@@ -241,7 +241,7 @@ GVariant* menu_properties(Shell* self, int id) {
     const char* key = id == 1 ? "open" : id == 2 ?
         (boolean(self->tray, "connected") ? "disconnect" : "connect") :
         id == 3 ? "tunnel_label" : id == 4 ? "system_proxy_label" : "disconnect_exit";
-    g_variant_builder_add(&properties, "{sv}", "label", g_variant_new_string(string(self->tray, key, "Usque")));
+    g_variant_builder_add(&properties, "{sv}", "label", g_variant_new_string(string(self->tray, key, "Gate")));
     bool enabled = id == 1 || id == 5 ||
         (id == 2 && boolean(self->tray, "connection_enabled")) ||
         (id != 2 && boolean(self->tray, "outputs_enabled") &&
@@ -393,13 +393,13 @@ GVariant* dbus_property(GDBusConnection*, const gchar*, const gchar*, const gcha
   }
   if (strcmp(property, "Category") == 0) return g_variant_new_string("ApplicationStatus");
   if (strcmp(property, "Id") == 0) return g_variant_new_string(APPLICATION_ID);
-  if (strcmp(property, "Title") == 0) return g_variant_new_string("Usque");
+  if (strcmp(property, "Title") == 0) return g_variant_new_string("Gate");
   if (strcmp(property, "Status") == 0) return g_variant_new_string("Active");
   if (strcmp(property, "WindowId") == 0) return g_variant_new_uint32(0);
   if (strcmp(property, "IconName") == 0) return g_variant_new_string(self->icon == nullptr ? "network-vpn" : "");
   if (strcmp(property, "IconPixmap") == 0) return tray_pixmap(self);
   if (strcmp(property, "ToolTip") == 0) return g_variant_new("(s@a(iiay)ss)", "",
-      tray_pixmap(self), "Usque", string(self->tray, "status"));
+      tray_pixmap(self), "Gate", string(self->tray, "status"));
   if (strcmp(property, "IconThemePath") == 0) return g_variant_new_string("");
   if (strcmp(property, "ItemIsMenu") == 0) return g_variant_new_boolean(FALSE);
   if (strcmp(property, "Menu") == 0) return g_variant_new_object_path("/Menu");
@@ -748,7 +748,7 @@ void method_call(FlMethodChannel*, FlMethodCall* call, gpointer data) {
     quoted += "\"";
     g_autoptr(GKeyFile) file = g_key_file_new();
     g_key_file_set_string(file, "Desktop Entry", "Type", "Application");
-    g_key_file_set_string(file, "Desktop Entry", "Name", "Usque");
+    g_key_file_set_string(file, "Desktop Entry", "Name", "Gate");
     g_key_file_set_string(file, "Desktop Entry", "Exec", quoted.c_str());
     g_key_file_set_boolean(file, "Desktop Entry", "Terminal", FALSE);
     g_autofree gchar* parent = g_path_get_dirname(path.c_str());
@@ -772,7 +772,7 @@ void method_call(FlMethodChannel*, FlMethodCall* call, gpointer data) {
     success(call);
   } else if (strcmp(method, "showTrayNotification") == 0) {
     if (!gtk_window_is_active(self->window)) {
-      g_autoptr(GNotification) notice = g_notification_new(string(args, "title", "Usque"));
+      g_autoptr(GNotification) notice = g_notification_new(string(args, "title", "Gate"));
       g_notification_set_body(notice, string(args, "body"));
       g_notification_set_default_action(notice, "app.show-window");
       g_application_send_notification(G_APPLICATION(self->application), "connection", notice);
