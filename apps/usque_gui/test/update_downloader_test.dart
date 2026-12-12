@@ -291,4 +291,71 @@ void main() {
       );
     },
   );
+
+  test('windows portable archive is accepted as an update package', () async {
+    final bytes = List<int>.generate(64, (index) => index);
+    server.listen((request) async {
+      request.response.contentLength = bytes.length;
+      request.response.add(bytes);
+      await request.response.close();
+    });
+    final package = UpdatePackage(
+      name: 'gate-1.0.2-windows-x64.zip',
+      downloadUrl: 'http://127.0.0.1:${server.port}/gate-1.0.2-windows-x64.zip',
+      size: bytes.length,
+      sha256: List<String>.filled(32, 'a5').join(),
+      platform: 'windows',
+      variant: 'x64-v2',
+    );
+
+    final partialPath = await downloader.download(
+      package,
+      cancellation: UpdateDownloadCancellation(),
+      onProgress: (_, _) {},
+    );
+
+    expect(partialPath, endsWith('gate-1.0.2-windows-x64.zip.part'));
+    expect(await File(partialPath).readAsBytes(), bytes);
+  });
+
+  test('production policy accepts the self-hosted release layout only', () async {
+    final productionDownloader = UpdateDownloader(_CacheEngine(root.path));
+    UpdatePackage packageNamed(String downloadUrl) => UpdatePackage(
+      name: 'gate-1.0.2-windows-x64.zip',
+      downloadUrl: downloadUrl,
+      size: 1,
+      sha256: List<String>.filled(32, 'a5').join(),
+      platform: 'windows',
+      variant: 'x64-v2',
+    );
+
+    // The URL must end in exactly the declared package name.
+    await expectLater(
+      productionDownloader.download(
+        packageNamed(
+          'https://dl.903333.xyz/files/gate-1.0.2-windows-arm64.zip',
+        ),
+        cancellation: UpdateDownloadCancellation(),
+        onProgress: (_, _) {},
+      ),
+      throwsA(
+        isA<UpdateDownloadException>().having(
+          (error) => error.message,
+          'message',
+          contains('exact release asset'),
+        ),
+      ),
+    );
+    // Any other host stays rejected even with the right file name.
+    await expectLater(
+      productionDownloader.download(
+        packageNamed(
+          'https://attacker.invalid/files/gate-1.0.2-windows-x64.zip',
+        ),
+        cancellation: UpdateDownloadCancellation(),
+        onProgress: (_, _) {},
+      ),
+      throwsA(isA<UpdateDownloadException>()),
+    );
+  });
 }

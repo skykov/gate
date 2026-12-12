@@ -1,4 +1,5 @@
 use std::{
+    collections::HashSet,
     ffi::OsStr,
     fs::{self, File},
     io::{self, Read},
@@ -6,13 +7,17 @@ use std::{
     path::{Path, PathBuf},
     process::{Child, Command, Stdio},
     ptr,
+    thread,
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
 use clap::{Parser, ValueEnum};
 use sha2::{Digest, Sha256};
 use thiserror::Error;
-use usque_platform::windows_authenticode::{AuthenticodeError, verify_same_signer};
+use usque_platform::windows_authenticode::{
+    AuthenticodeError, signer_fingerprint, verify_same_signer,
+};
+use zip::ZipArchive;
 use windows_sys::Win32::{
     Foundation::{
         CloseHandle, ERROR_MORE_DATA, ERROR_NO_MORE_ITEMS, ERROR_SUCCESS,
@@ -37,6 +42,12 @@ const UPGRADE_CODE: &str = "{076CF387-E447-4666-9153-2DA16049A390}";
 const MAX_PACKAGE_SIZE: u64 = 512 * 1024 * 1024;
 const STALE_TEMP_AGE: Duration = Duration::from_secs(7 * 24 * 60 * 60);
 const PARENT_EXIT_TIMEOUT_MS: u32 = 60_000;
+/// The launcher inside a portable archive; an update without it is not Gate.
+const PORTABLE_ENTRY: &str = "gate.exe";
+const PORTABLE_MANIFEST: &str = "gate-install.json";
+const COPY_RETRY_DELAY: Duration = Duration::from_millis(250);
+const COPY_ATTEMPTS: u32 = 120;
+const MAX_INSTALL_DEPTH: u32 = 8;
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
 enum Variant {
@@ -58,6 +69,14 @@ impl Variant {
         match self {
             Self::X64V2 => "x64",
             Self::Arm64 => "Arm64",
+        }
+    }
+
+    /// Spelling used by the published release file name.
+    fn file_alias(self) -> &'static str {
+        match self {
+            Self::X64V2 => "x64",
+            Self::Arm64 => "arm64",
         }
     }
 }
@@ -113,8 +132,8 @@ pub fn run() -> Result<i32, UpdateError> {
     if result.is_err() {
         remove_package(&arguments.package);
         show_message(
-            "Usque update failed",
-            "The update could not be completed. The previous Usque version will be opened again.",
+            "Gate update failed",
+            "The update could not be completed. The previous Gate version will be opened again.",
             true,
         );
         if let Some(gui_path) = arguments.gui_path.as_deref() {
@@ -131,6 +150,19 @@ struct ExpectedPackage {
     size: u64,
     sha256: String,
     variant: Variant,
+    format: PackageFormat,
+}
+
+/// How the verified update payload reaches the installed copy.
+///
+/// `Msi` is the packaged installer used by the upstream GitHub channel.
+/// `PortableZip` is the only channel Gate publishes: the release ZIP that also
+/// serves as the manual download, installed by replacing the files of the
+/// running portable directory.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum PackageFormat {
+    Msi,
+    PortableZip,
 }
 
 impl ExpectedPackage {
@@ -142,16 +174,41 @@ impl ExpectedPackage {
         })?;
         if !stable_update_is_newer(version, env!("CARGO_PKG_VERSION")) {
             return Err(UpdateError::InvalidArgument(
-                "the update version must be newer than the installed Usque version".to_owned(),
+                "the update version must be newer than the installed Gate version".to_owned(),
             ));
         }
         let product_version = msi_product_version(version_parts)?;
-        let expected_name = format!(
+        // Two names are acceptable for the same release: the portable archive
+        // named after the published variant (`windows-x64`, ...) and the legacy
+        // MSI named after the internal variant (`x64-v2`, ...).
+        let portable_name = format!(
+            "gate-{version}-windows-{}.zip",
+            arguments.variant.file_alias()
+        );
+        let portable_variant_name = format!(
+            "gate-{version}-windows-{}.zip",
+            arguments.variant.as_str()
+        );
+        let msi_name = format!(
             "usque-v{version}-windows-{}.msi",
             arguments.variant.as_str()
         );
-        if arguments.expected_name != expected_name
-            || arguments.expected_size == 0
+        let format = if arguments
+            .expected_name
+            .eq_ignore_ascii_case(&portable_name)
+            || arguments
+                .expected_name
+                .eq_ignore_ascii_case(&portable_variant_name)
+        {
+            PackageFormat::PortableZip
+        } else if arguments.expected_name.eq_ignore_ascii_case(&msi_name) {
+            PackageFormat::Msi
+        } else {
+            return Err(UpdateError::InvalidArgument(
+                "the expected update package metadata is invalid".to_owned(),
+            ));
+        };
+        if arguments.expected_size == 0
             || arguments.expected_size > MAX_PACKAGE_SIZE
             || !is_sha256(&arguments.expected_sha256)
         {
@@ -161,10 +218,11 @@ impl ExpectedPackage {
         }
         Ok(Self {
             product_version,
-            name: expected_name,
+            name: arguments.expected_name.clone(),
             size: arguments.expected_size,
             sha256: arguments.expected_sha256.to_ascii_lowercase(),
             variant: arguments.variant,
+            format,
         })
     }
 }
@@ -187,7 +245,7 @@ fn begin_install(
     fs::create_dir(&directory)?;
     let copied_helper = directory.join("usque-update.exe");
     fs::copy(helper, &copied_helper)?;
-    verify_same_signer(helper, &copied_helper)?;
+    verify_signer_if_signed(helper, &copied_helper)?;
     let gui_path = helper
         .parent()
         .ok_or_else(|| {
@@ -261,6 +319,9 @@ fn complete_install(
     })?;
     wait_for_process(parent_pid)?;
     verify_package(helper, &arguments.package, expected, false)?;
+    if expected.format == PackageFormat::PortableZip {
+        return complete_portable_install(helper, arguments, gui_path);
+    }
     let msiexec = system_msiexec_path()?;
     let status = Command::new(msiexec)
         .arg("/i")
@@ -277,16 +338,16 @@ fn complete_install(
         }
         InstallOutcome::RebootRequired => {
             show_message(
-                "Usque update",
-                "The update was installed. Windows must restart before Usque can be opened again.",
+                "Gate update",
+                "The update was installed. Windows must restart before Gate can be opened again.",
                 false,
             );
             Ok(code as i32)
         }
         InstallOutcome::Cancelled => {
             show_message(
-                "Usque update cancelled",
-                "The update was cancelled. The previous Usque version will be opened again.",
+                "Gate update cancelled",
+                "The update was cancelled. The previous Gate version will be opened again.",
                 true,
             );
             restart_gui(helper, gui_path)?;
@@ -294,9 +355,9 @@ fn complete_install(
         }
         InstallOutcome::Failed(failure) => {
             show_message(
-                "Usque update failed",
+                "Gate update failed",
                 &format!(
-                    "Windows Installer returned exit code {failure}. The previous Usque version will be opened again."
+                    "Windows Installer returned exit code {failure}. The previous Gate version will be opened again."
                 ),
                 true,
             );
@@ -304,6 +365,255 @@ fn complete_install(
             Ok(failure as i32)
         }
     }
+}
+
+/// Installer-independent update of a portable Gate directory.
+///
+/// The published release ZIP is the same archive a user can extract by hand, so
+/// the files it contains *are* the new installation. Replacing the installed
+/// files one by one and then deleting everything the archive does not contain
+/// is what makes an in-place update also repair a directory left behind by an
+/// older, broken build.
+fn complete_portable_install(
+    helper: &Path,
+    arguments: &Arguments,
+    gui_path: &Path,
+) -> Result<i32, UpdateError> {
+    let install_dir = gui_path.parent().ok_or_else(|| {
+        UpdateError::InvalidArgument("the installed GUI has no parent directory".to_owned())
+    })?;
+    install_portable(&arguments.package, install_dir)?;
+    remove_package(&arguments.package);
+    restart_gui(helper, gui_path)?;
+    Ok(0)
+}
+
+fn install_portable(package: &Path, install_dir: &Path) -> Result<(), UpdateError> {
+    let install_dir = install_dir.canonicalize()?;
+    let unique = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap_or_default()
+        .as_nanos();
+    let staging = std::env::temp_dir().join(format!(
+        "GatePortable-{}-{unique}",
+        std::process::id()
+    ));
+    fs::create_dir(&staging)?;
+    let result = install_portable_staged(package, &install_dir, &staging);
+    let _ = fs::remove_dir_all(&staging);
+    result
+}
+
+fn install_portable_staged(
+    package: &Path,
+    install_dir: &Path,
+    staging: &Path,
+) -> Result<(), UpdateError> {
+    let mut files = extract_portable(package, staging)?;
+    // Replace the launcher last: an interrupted copy then leaves the previous
+    // GUI in place instead of pairing a new front end with stale sidecars.
+    files.sort_by_key(|path| path.as_path() == Path::new(PORTABLE_ENTRY));
+    let mut installed = Vec::with_capacity(files.len());
+    for relative in &files {
+        copy_replacing(&staging.join(relative), &install_dir.join(relative))?;
+        installed.push(relative.clone());
+    }
+    prune_install_root(install_dir, &installed)?;
+    write_install_manifest(install_dir, &installed)
+}
+
+fn extract_portable(package: &Path, staging: &Path) -> Result<Vec<PathBuf>, UpdateError> {
+    let mut archive = ZipArchive::new(File::open(package)?)
+        .map_err(|error| UpdateError::InvalidArchive(error.to_string()))?;
+    let mut written = Vec::new();
+    let mut total = 0_u64;
+    for index in 0..archive.len() {
+        let mut entry = archive
+            .by_index(index)
+            .map_err(|error| UpdateError::InvalidArchive(error.to_string()))?;
+        if entry.is_dir() {
+            continue;
+        }
+        if !entry.is_file() || entry.name().contains('\\') {
+            return Err(UpdateError::UnsupportedArchiveEntry);
+        }
+        let relative = entry
+            .enclosed_name()
+            .ok_or(UpdateError::UnsafeArchivePath)?;
+        total = total.saturating_add(entry.size());
+        if total > MAX_PACKAGE_SIZE {
+            return Err(UpdateError::PackageIdentity(
+                "the portable archive expands beyond the accepted size".to_owned(),
+            ));
+        }
+        let destination = staging.join(&relative);
+        if let Some(parent) = destination.parent() {
+            fs::create_dir_all(parent)?;
+        }
+        let mut output = File::create(&destination)?;
+        io::copy(&mut entry, &mut output)?;
+        written.push(relative);
+    }
+    if !written
+        .iter()
+        .any(|path| path.as_path() == Path::new(PORTABLE_ENTRY))
+    {
+        return Err(UpdateError::PackageIdentity(
+            "the portable archive does not contain the Gate launcher".to_owned(),
+        ));
+    }
+    Ok(written)
+}
+
+fn copy_replacing(source: &Path, destination: &Path) -> Result<(), UpdateError> {
+    if let Some(parent) = destination.parent() {
+        fs::create_dir_all(parent)?;
+    }
+    let mut attempt = 0;
+    loop {
+        match fs::copy(source, destination) {
+            Ok(_) => return Ok(()),
+            Err(error) if attempt + 1 < COPY_ATTEMPTS && is_retryable_copy_error(&error) => {
+                attempt += 1;
+                thread::sleep(COPY_RETRY_DELAY);
+            }
+            Err(error) => return Err(error.into()),
+        }
+    }
+}
+
+/// The engine and helper sidecars can outlive the GUI by a moment, and Windows
+/// keeps a mapped executable locked until that process really exits. Treat a
+/// sharing violation as transient and retry instead of failing the update.
+fn is_retryable_copy_error(error: &io::Error) -> bool {
+    const ERROR_SHARING_VIOLATION: i32 = 32;
+    const ERROR_LOCK_VIOLATION: i32 = 33;
+    matches!(
+        error.raw_os_error(),
+        Some(ERROR_SHARING_VIOLATION) | Some(ERROR_LOCK_VIOLATION)
+    )
+}
+
+/// Remove the files the previous Gate build shipped and this one no longer does.
+///
+/// A portable build is extracted into an ordinary directory, which may also hold
+/// the user's own files. Only paths Gate itself installed may ever be deleted:
+/// the previous `gate-install.json` when it exists, otherwise the launcher, the
+/// sidecars and the `data` tree, which are the files an earlier Gate build could
+/// have left behind.
+fn prune_install_root(root: &Path, keep: &[PathBuf]) -> Result<(), UpdateError> {
+    let keep: HashSet<&Path> = keep.iter().map(PathBuf::as_path).collect();
+    let candidates = match read_install_manifest(root) {
+        Some(previous) => previous,
+        None => collected_owned_files(root)?,
+    };
+    for relative in candidates {
+        if relative.as_path() == Path::new(PORTABLE_MANIFEST) {
+            continue;
+        }
+        if keep.contains(relative.as_path()) {
+            continue;
+        }
+        let target = root.join(&relative);
+        if target.is_file() {
+            fs::remove_file(&target)?;
+        }
+    }
+    remove_empty_directories(root)?;
+    Ok(())
+}
+
+fn write_install_manifest(root: &Path, installed: &[PathBuf]) -> Result<(), UpdateError> {
+    let files: Vec<String> = installed
+        .iter()
+        .map(|path| path.to_string_lossy().replace('\\', "/"))
+        .collect();
+    let payload = serde_json::json!({ "files": files });
+    let body = serde_json::to_vec_pretty(&payload)
+        .map_err(|_| UpdateError::InvalidArchive("the install manifest is not writable".to_owned()))?;
+    fs::write(root.join(PORTABLE_MANIFEST), body)?;
+    Ok(())
+}
+
+fn read_install_manifest(root: &Path) -> Option<Vec<PathBuf>> {
+    let body = fs::read(root.join(PORTABLE_MANIFEST)).ok()?;
+    let value: serde_json::Value = serde_json::from_slice(&body).ok()?;
+    let files = value.get("files")?.as_array()?;
+    let mut result = Vec::with_capacity(files.len());
+    for file in files {
+        let relative = PathBuf::from(file.as_str()?);
+        // A manifest is data on disk; never let it point outside the install.
+        if relative.is_absolute() || relative.components().any(|part| part.as_os_str() == "..") {
+            continue;
+        }
+        result.push(relative);
+    }
+    Some(result)
+}
+
+/// Files an earlier Gate build could have installed when no manifest exists yet.
+fn collected_owned_files(root: &Path) -> Result<Vec<PathBuf>, UpdateError> {
+    let mut files = Vec::new();
+    collect_relative_files(root, Path::new(""), &mut files, 0)?;
+    files.retain(|relative| {
+        let owned_dir = relative
+            .components()
+            .next()
+            .is_some_and(|part| part.as_os_str() == "data");
+        let owned_file = relative
+            .extension()
+            .is_some_and(|extension| matches!(extension.to_str(), Some("exe" | "dll")));
+        owned_dir || owned_file
+    });
+    Ok(files)
+}
+
+fn collect_relative_files(
+    root: &Path,
+    prefix: &Path,
+    files: &mut Vec<PathBuf>,
+    depth: u32,
+) -> Result<(), UpdateError> {
+    if depth > MAX_INSTALL_DEPTH {
+        return Ok(());
+    }
+    for entry in fs::read_dir(root)? {
+        let entry = entry?;
+        let file_type = entry.file_type()?;
+        let relative = prefix.join(entry.file_name());
+        if file_type.is_dir() {
+            collect_relative_files(&entry.path(), &relative, files, depth + 1)?;
+        } else if file_type.is_file() {
+            files.push(relative);
+        }
+    }
+    Ok(())
+}
+
+fn remove_empty_directories(root: &Path) -> Result<(), UpdateError> {
+    for entry in fs::read_dir(root)? {
+        let entry = entry?;
+        if !entry.file_type()?.is_dir() {
+            continue;
+        }
+        let path = entry.path();
+        remove_empty_directories(&path)?;
+        if fs::read_dir(&path)?.next().is_none() {
+            fs::remove_dir(&path)?;
+        }
+    }
+    Ok(())
+}
+
+/// Compare Authenticode identities only when the reference binary carries one.
+///
+/// Gate ships unsigned builds, so `verify_authenticode` fails on every file.
+/// The signed upstream channel still gets the strict signer comparison.
+fn verify_signer_if_signed(helper: &Path, candidate: &Path) -> Result<(), UpdateError> {
+    if signer_fingerprint(helper).is_err() {
+        return Ok(());
+    }
+    Ok(verify_same_signer(helper, candidate)?)
 }
 
 fn system_msiexec_path() -> Result<PathBuf, UpdateError> {
@@ -376,7 +686,7 @@ fn verify_package(
         || package.file_name() != Some(OsStr::new(&expected_file_name))
     {
         return Err(UpdateError::PackageIdentity(
-            "the MSI is outside Usque's private update cache".to_owned(),
+            "the MSI is outside Gate's private update cache".to_owned(),
         ));
     }
     if package.metadata()?.len() != expected.size {
@@ -389,18 +699,27 @@ fn verify_package(
             "the MSI SHA-256 digest does not match the release manifest".to_owned(),
         ));
     }
-    verify_same_signer(helper, &package)?;
-    let identity = MsiIdentity::read(&package)?;
-    if !identity.upgrade_code.eq_ignore_ascii_case(UPGRADE_CODE)
-        || identity.product_version != expected.product_version
-        || identity.variant != expected.variant.as_str()
-        || !identity
-            .template
-            .eq_ignore_ascii_case(expected.variant.msi_template())
-    {
-        return Err(UpdateError::PackageIdentity(
-            "the MSI product identity, version, architecture, or variant is invalid".to_owned(),
-        ));
+    match expected.format {
+        // A portable archive is not an Authenticode-signed installer, and Gate
+        // publishes unsigned builds, so the SHA-256 pinned by the HTTPS manifest
+        // is the integrity anchor for this channel.
+        PackageFormat::PortableZip => {}
+        PackageFormat::Msi => {
+            verify_signer_if_signed(helper, &package)?;
+            let identity = MsiIdentity::read(&package)?;
+            if !identity.upgrade_code.eq_ignore_ascii_case(UPGRADE_CODE)
+                || identity.product_version != expected.product_version
+                || identity.variant != expected.variant.as_str()
+                || !identity
+                    .template
+                    .eq_ignore_ascii_case(expected.variant.msi_template())
+            {
+                return Err(UpdateError::PackageIdentity(
+                    "the MSI product identity, version, architecture, or variant is invalid"
+                        .to_owned(),
+                ));
+            }
+        }
     }
     Ok(())
 }
@@ -533,7 +852,7 @@ fn wait_for_process(pid: u32) -> Result<(), UpdateError> {
 }
 
 fn restart_gui(helper: &Path, gui_path: &Path) -> Result<(), UpdateError> {
-    verify_same_signer(helper, gui_path)?;
+    verify_signer_if_signed(helper, gui_path)?;
     Command::new(gui_path).spawn()?;
     Ok(())
 }
@@ -724,8 +1043,14 @@ pub enum UpdateError {
     InvalidMsiText,
     #[error("Windows returned a non-UTF-16 system path")]
     InvalidWindowsPath,
-    #[error("the Usque GUI did not exit before the update handoff timed out")]
+    #[error("the Gate GUI did not exit before the update handoff timed out")]
     ParentExitTimeout,
+    #[error("the portable update archive cannot be read: {0}")]
+    InvalidArchive(String),
+    #[error("the portable update archive contains an unsafe path")]
+    UnsafeArchivePath,
+    #[error("the portable update archive contains an unsupported entry")]
+    UnsupportedArchiveEntry,
     #[error("Windows Installer {0} failed with code {1}")]
     WindowsInstaller(&'static str, u32),
     #[error("Windows {0} failed: {1}")]
@@ -930,5 +1255,167 @@ mod tests {
         // The launcher intentionally detaches the short-lived handoff probe.
         // Let it finish before Cargo may replace the test executable on Windows.
         std::thread::sleep(Duration::from_secs(2));
+    }
+
+    fn write_archive(path: &Path, entries: &[(&str, &[u8])]) {
+        let file = File::create(path).expect("create test archive");
+        let mut writer = zip::ZipWriter::new(file);
+        for (name, bytes) in entries {
+            writer
+                .start_file(*name, zip::write::SimpleFileOptions::default())
+                .expect("start archive entry");
+            io::Write::write_all(&mut writer, bytes).expect("write archive entry");
+        }
+        writer.finish().expect("finish test archive");
+    }
+
+    fn scratch_directory(name: &str) -> PathBuf {
+        let unique = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let path = std::env::temp_dir().join(format!("{name}-{}-{unique}", std::process::id()));
+        fs::create_dir_all(&path).expect("create scratch directory");
+        path
+    }
+
+    #[test]
+    fn portable_install_replaces_files_and_removes_stale_ones() {
+        let root = scratch_directory("gate-portable-test");
+        let staging = root.join("archive.zip");
+        write_archive(
+            &staging,
+            &[
+                ("gate.exe", b"new-gui"),
+                ("usque-engine.exe", b"new-engine"),
+                ("data/app.so", b"new-app"),
+            ],
+        );
+        let install = root.join("install");
+        fs::create_dir_all(install.join("data")).expect("create install data");
+        fs::write(install.join("gate.exe"), b"old-gui").expect("write old gui");
+        fs::write(install.join("usque-engine.exe"), b"old-engine").expect("write old engine");
+        fs::write(install.join("data/app.so"), b"old-app").expect("write old app");
+        // Left behind by an earlier build and no longer shipped: these are the
+        // files that must disappear, or a broken sidecar keeps being loaded.
+        fs::write(install.join("data/stale-plugin.dll"), b"stale").expect("write stale plugin");
+        fs::write(install.join("old-helper.exe"), b"stale").expect("write stale helper");
+        fs::create_dir_all(install.join("data/old")).expect("create stale directory");
+        fs::write(install.join("data/old/left.so"), b"stale").expect("write stale nested file");
+        // The user extracted the archive into a normal folder: their own files
+        // are never Gate's to delete.
+        fs::write(install.join("notes.txt"), b"mine").expect("write user file");
+
+        install_portable(&staging, &install).expect("install portable archive");
+
+        assert_eq!(fs::read(install.join("gate.exe")).unwrap(), b"new-gui");
+        assert_eq!(fs::read(install.join("usque-engine.exe")).unwrap(), b"new-engine");
+        assert_eq!(fs::read(install.join("data/app.so")).unwrap(), b"new-app");
+        assert_eq!(fs::read(install.join("notes.txt")).unwrap(), b"mine");
+        assert!(!install.join("data/stale-plugin.dll").exists());
+        assert!(!install.join("old-helper.exe").exists());
+        assert!(!install.join("data/old").exists());
+        let manifest =
+            fs::read_to_string(install.join(PORTABLE_MANIFEST)).expect("install manifest");
+        assert!(manifest.contains("gate.exe"));
+        assert!(manifest.contains("data/app.so"));
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn portable_install_removes_only_files_the_previous_manifest_installed() {
+        let root = scratch_directory("gate-portable-manifest");
+        let staging = root.join("archive.zip");
+        write_archive(&staging, &[("gate.exe", b"new-gui")]);
+        let install = root.join("install");
+        fs::create_dir_all(&install).expect("create install");
+        fs::write(install.join("gate.exe"), b"old-gui").expect("write old gui");
+        // Shipped by an earlier build under a name this build no longer uses.
+        fs::write(install.join("old-asset.bin"), b"stale").expect("write stale asset");
+        fs::write(install.join("notes.txt"), b"mine").expect("write user file");
+        fs::write(
+            install.join(PORTABLE_MANIFEST),
+            br#"{"files":["gate.exe","old-asset.bin"]}"#,
+        )
+        .expect("write previous manifest");
+
+        install_portable(&staging, &install).expect("install portable archive");
+
+        assert!(!install.join("old-asset.bin").exists());
+        assert_eq!(fs::read(install.join("notes.txt")).unwrap(), b"mine");
+        let manifest =
+            fs::read_to_string(install.join(PORTABLE_MANIFEST)).expect("install manifest");
+        assert!(!manifest.contains("old-asset.bin"));
+        assert!(manifest.contains("gate.exe"));
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn portable_archive_rejects_paths_outside_the_installation() {
+        let root = scratch_directory("gate-portable-traversal");
+        let archive = root.join("archive.zip");
+        write_archive(
+            &archive,
+            &[("gate.exe", b"new-gui"), ("../escape.txt", b"escape")],
+        );
+        let install = root.join("install");
+        fs::create_dir_all(&install).expect("create install");
+
+        let error = install_portable(&archive, &install).expect_err("reject traversal");
+
+        assert!(matches!(
+            error,
+            UpdateError::UnsafeArchivePath | UpdateError::InvalidArchive(_)
+        ));
+        assert!(!root.join("escape.txt").exists());
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn portable_archive_without_launcher_is_rejected() {
+        let root = scratch_directory("gate-portable-nolauncher");
+        let archive = root.join("archive.zip");
+        write_archive(&archive, &[("usque-engine.exe", b"new-engine")]);
+        let install = root.join("install");
+        fs::create_dir_all(&install).expect("create install");
+
+        let error = install_portable(&archive, &install).expect_err("require launcher");
+
+        assert!(matches!(error, UpdateError::PackageIdentity(_)));
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn expected_package_accepts_the_published_portable_names() {
+        fn arguments(name: &str) -> Arguments {
+            Arguments {
+                verify_only: false,
+                install: true,
+                run_install: false,
+                package: PathBuf::from("gate.zip"),
+                version: "99.0.0".to_owned(),
+                expected_name: name.to_owned(),
+                expected_size: 1024,
+                expected_sha256: "a5".repeat(32),
+                variant: Variant::X64V2,
+                parent_pid: Some(1),
+                gui_path: None,
+            }
+        }
+
+        let published =
+            ExpectedPackage::from_arguments(&arguments("gate-99.0.0-windows-x64.zip"))
+                .expect("published portable name");
+        assert_eq!(published.format, PackageFormat::PortableZip);
+        let variant_name =
+            ExpectedPackage::from_arguments(&arguments("gate-99.0.0-windows-x64-v2.zip"))
+                .expect("internal variant portable name");
+        assert_eq!(variant_name.format, PackageFormat::PortableZip);
+        let legacy = ExpectedPackage::from_arguments(&arguments("usque-v99.0.0-windows-x64-v2.msi"))
+            .expect("legacy MSI name");
+        assert_eq!(legacy.format, PackageFormat::Msi);
+        assert!(
+            ExpectedPackage::from_arguments(&arguments("gate-99.0.0-windows-arm64.zip")).is_err()
+        );
     }
 }

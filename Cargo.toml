@@ -39,7 +39,7 @@ default-members = [
 ]
 
 [workspace.package]
-version = "1.0.1"
+version = "1.0.2"
 edition = "2024"
 rust-version = "1.97.1"
 license = "MIT"
@@ -108,6 +108,10 @@ tracing = "0.1.41"
 tracing-subscriber = { version = "0.3.20", features = ["env-filter", "fmt", "json"] }
 ts_netstack_smoltcp = { version = "=0.7.1", features = ["std", "tokio"] }
 uuid = { version = "1.18.1", features = ["serde", "v4"] }
+# The Windows update helper replaces a portable Gate installation from the ZIP
+# published on the self-hosted channel, so it needs to read this one archive
+# format. Only the Deflate decoder is enabled: Gate never writes archives.
+zip = { version = "2", default-features = false, features = ["deflate"] }
 windows-sys = { version = "0.61.2", features = [
     "Win32_Devices_DeviceAndDriverInstallation",
     "Win32_Foundation",

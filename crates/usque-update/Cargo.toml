@@ -23,6 +23,7 @@ usque-platform = { path = "../usque-platform" }
 
 [target.'cfg(windows)'.dependencies]
 windows-sys.workspace = true
+zip.workspace = true
 
 [target.'cfg(target_os = "linux")'.dependencies]
 libc.workspace = true

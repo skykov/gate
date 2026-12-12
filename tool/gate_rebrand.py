@@ -109,7 +109,7 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
     ],
     "ui": [
         ("apps/usque_gui/lib/core/l10n/*.dart", [
-            ("Usque 0.4.0", "Gate 1.0.1"),
+            ("Usque 0.4.0", "Gate 1.0.2"),
             ("Usque", "Gate"),
         ]),
         ("apps/usque_gui/lib/core/l10n/features_*.dart", [("Usque", "Gate")]),

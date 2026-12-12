@@ -105,14 +105,14 @@ fn current_update_target() -> Option<UpdateTarget> {
         return Some(UpdateTarget {
             platform: "windows",
             variant: "x64-v2",
-            extension: "msi",
+            extension: "zip",
         });
     }
     if cfg!(all(target_os = "windows", target_arch = "aarch64")) {
         return Some(UpdateTarget {
             platform: "windows",
             variant: "arm64",
-            extension: "msi",
+            extension: "zip",
         });
     }
     if cfg!(all(target_os = "android", target_arch = "aarch64")) {
@@ -1071,11 +1071,11 @@ mod tests {
     }
 
     #[test]
-    fn self_hosted_archive_is_not_offered_as_a_windows_install_package() {
+    fn self_hosted_archive_is_the_windows_install_package() {
         let target = UpdateTarget {
             platform: "windows",
             variant: "x64-v2",
-            extension: "msi",
+            extension: "zip",
         };
         let archive = ServerArtifact {
             platform: "windows".to_owned(),
@@ -1085,18 +1085,19 @@ mod tests {
             size: 4096,
             sha256: "a5".repeat(32),
         };
-        assert!(matches!(
-            package_from_self_hosted(target, &archive),
-            Err(UpdateError::InvalidManifest(_))
-        ));
+        let package = package_from_self_hosted(target, &archive).unwrap();
+        assert_eq!(package.name, archive.name);
+        assert_eq!(package.install_format, "zip");
+        // A channel file that Windows cannot install must stay undownloadable.
         let installer = ServerArtifact {
             name: "gate-1.0.2-windows-x64-v2.msi".to_owned(),
             url: "https://dl.903333.xyz/files/gate-1.0.2-windows-x64-v2.msi".to_owned(),
             ..archive
         };
-        let package = package_from_self_hosted(target, &installer).unwrap();
-        assert_eq!(package.name, installer.name);
-        assert_eq!(package.install_format, "msi");
+        assert!(matches!(
+            package_from_self_hosted(target, &installer),
+            Err(UpdateError::InvalidManifest(_))
+        ));
     }
 
     #[test]
@@ -1130,7 +1131,7 @@ mod tests {
         if let Some(target) = current_update_target()
             && target.platform == "windows"
         {
-            assert_eq!(target.extension, "msi");
+            assert_eq!(target.extension, "zip");
         }
         for variant in ["x64-v2", "arm64"] {
             let target = UpdateTarget {

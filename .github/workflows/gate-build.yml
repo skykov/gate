@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version stamped into the artefact names, e.g. 1.0.1"
+        description: "Version stamped into the artefact names, e.g. 1.0.2"
         required: true
-        default: "1.0.1"
+        default: "1.0.2"
       only:
         description: "Which job to run"
         required: false
@@ -61,17 +61,24 @@ jobs:
           flutter --suppress-analytics pub get
           flutter --suppress-analytics test test/vpn_gate_server_row_test.dart \
             test/vpn_gate_live_probe_test.dart test/vpn_gate_probe_port_test.dart \
-            test/vpngate_test.dart test/localization_coverage_test.dart
+            test/vpngate_test.dart test/localization_coverage_test.dart \
+            test/update_downloader_test.dart
           flutter --suppress-analytics analyze --no-pub \
             lib/services/vpn_gate_live_probe.dart lib/widgets/vpn_gate_server_row.dart \
             lib/screens/vpn_gate_chain_editor.dart lib/models/vpngate_models.dart \
             lib/core/l10n/gate_live.dart lib/core/app_strings.dart \
-            lib/screens/user_guide_screen.dart
+            lib/screens/user_guide_screen.dart lib/services/update_downloader.dart
       - name: Core VPN Gate regression tests
         run: |
           rustup toolchain install 1.97.1 --profile minimal
           cargo +1.97.1 test --locked -p usque-core --lib vpngate:: --target x86_64-unknown-linux-gnu
           cargo +1.97.1 test --locked -p usque-core --lib update::tests::redirects_are_limited_to_approved_update_hosts --target x86_64-unknown-linux-gnu
+      # Type-check the Windows-only update helper without waiting for the
+      # Windows runner: `check` never links the target artifacts.
+      - name: Windows update helper type check
+        run: |
+          rustup target add x86_64-pc-windows-msvc --toolchain 1.97.1
+          cargo +1.97.1 check --locked -p usque-update --target x86_64-pc-windows-msvc
 
   windows:
     name: Windows x64
@@ -121,6 +128,13 @@ jobs:
           rustup default 1.97.1
           rustup target add x86_64-pc-windows-msvc
           & ./tool/build_windows_rust_release.ps1 -Variant x64-v2
+
+      # The portable-install path only exists on Windows, so its regression
+      # tests can never run on the Linux verify job.
+      - name: Update helper regression tests
+        shell: pwsh
+        run: |
+          cargo +1.97.1 test --locked -p usque-update --target x86_64-pc-windows-msvc
 
       - name: Build the Flutter Windows front end
         working-directory: apps/usque_gui

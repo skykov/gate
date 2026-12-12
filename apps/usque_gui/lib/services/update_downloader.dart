@@ -6,6 +6,13 @@ import 'engine_client.dart';
 
 typedef UpdateProgressCallback = void Function(int downloaded, int total);
 
+/// Hosts a Gate release package may be fetched from without an injected policy.
+///
+/// `dl.903333.xyz` is the self-hosted distribution channel; its name is also
+/// pinned as `UPDATE_HOST` in `crates/usque-core/src/update.rs`, which refuses
+/// any manifest or artifact URL outside it.
+const Set<String> _approvedDownloadHosts = <String>{'dl.903333.xyz'};
+
 class UpdateDownloadCancellation {
   bool _cancelled = false;
   HttpClient? _client;
@@ -271,27 +278,29 @@ class UpdateDownloader {
         'The release declared an invalid update package name.',
       );
     }
-    final expectedExtension = switch (package.platform) {
-      'windows' => '.msi',
-      'android' => '.apk',
+    // Windows installs the portable release archive in place; `.msi` stays
+    // accepted so a packaged build of the same version is not rejected.
+    final allowedExtensions = switch (package.platform) {
+      'windows' => const <String>{'.zip', '.msi'},
+      'android' => const <String>{'.apk'},
       'linux' => switch (package.installFormat) {
-        'AppImage' => '.AppImage',
-        'deb' => '.deb',
-        'rpm' => '.rpm',
-        _ => '',
+        'AppImage' => const <String>{'.AppImage'},
+        'deb' => const <String>{'.deb'},
+        'rpm' => const <String>{'.rpm'},
+        _ => const <String>{},
       },
-      _ => '',
+      _ => const <String>{},
     };
-    if (expectedExtension.isEmpty ||
+    if (allowedExtensions.isEmpty ||
         (package.platform == 'linux' &&
             (package.signature.length != 64 ||
                 package.signatureManifest.isEmpty ||
                 package.signatureManifest.length > 64 * 1024))) {
       throw const UpdateDownloadException(
-        'The Linux release installation format or signed metadata is invalid.',
+        'The release installation format or signed metadata is invalid.',
       );
     }
-    if (!package.name.endsWith(expectedExtension)) {
+    if (!allowedExtensions.any(package.name.endsWith)) {
       throw const UpdateDownloadException(
         'The release package did not match the current platform.',
       );
@@ -314,6 +323,15 @@ class UpdateDownloader {
     if (uriPolicy == null) {
       final uri = Uri.tryParse(package.downloadUrl);
       final segments = uri?.pathSegments ?? const <String>[];
+      // Either the published self-hosted layout (`/files/<name>`) or the
+      // packaged upstream GitHub asset, and in both cases the URL must end in
+      // exactly the declared package name.
+      final selfHostedAsset =
+          uri != null &&
+          segments.length == 2 &&
+          segments[0] == 'files' &&
+          segments[1] == package.name &&
+          _approvedDownloadHosts.contains(uri.host.toLowerCase());
       final exactRepositoryAsset =
           uri != null &&
           segments.length == 6 &&
@@ -324,10 +342,10 @@ class UpdateDownloader {
           segments[5] == package.name &&
           package.name ==
               'usque-${segments[4]}-${package.platform}-${package.variant}'
-                  '$expectedExtension';
-      if (!exactRepositoryAsset) {
+                  '${package.name.substring(package.name.lastIndexOf('.'))}';
+      if (!selfHostedAsset && !exactRepositoryAsset) {
         throw const UpdateDownloadException(
-          'The update package was not an exact Usque GitHub release asset.',
+          'The update package was not an exact release asset.',
         );
       }
     }
@@ -354,11 +372,16 @@ class UpdateDownloader {
       'release-assets.githubusercontent.com' ||
       'objects.githubusercontent.com' => true,
       _ when host.endsWith('.githubusercontent.com') => true,
-      _ => false,
+      _ => _approvedDownloadHosts.contains(host),
     };
-    if (!allowed || (initial && host != 'github.com')) {
+    if (!allowed) {
       throw const UpdateDownloadException(
-        'The update download redirected outside the approved GitHub hosts.',
+        'The update download left the approved release hosts.',
+      );
+    }
+    if (initial && host != 'github.com' && !_approvedDownloadHosts.contains(host)) {
+      throw const UpdateDownloadException(
+        'The update download redirected outside the approved release hosts.',
       );
     }
   }
