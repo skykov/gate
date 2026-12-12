@@ -52,6 +52,8 @@ jobs:
         run: python3 tool/tests/test_gate_android_brand.py
       - name: Update cache contract
         run: python3 -m unittest tool.tests.test_gate_update_cache_path
+      - name: Visible branding audit
+        run: python3 -m unittest tool.tests.test_gate_brand_audit
       - name: Install pinned Flutter
         run: |
           git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"

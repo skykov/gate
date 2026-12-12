@@ -740,6 +740,8 @@ String _configPath() {
         'LOCALAPPDATA is unavailable.',
       );
     }
+    // The engine owns this folder name. Renaming it would orphan the config of
+    // every existing installation, so it stays `Usque` behind the Gate brand.
     return '$localAppData${Platform.pathSeparator}Usque'
         '${Platform.pathSeparator}config.json';
   }
