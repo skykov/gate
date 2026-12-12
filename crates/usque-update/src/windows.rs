@@ -20,7 +20,7 @@ use windows_sys::Win32::{
     Foundation::{
         CloseHandle, ERROR_CANCELLED, ERROR_MORE_DATA, ERROR_NO_MORE_ITEMS, ERROR_SUCCESS,
         ERROR_SUCCESS_REBOOT_INITIATED, ERROR_SUCCESS_REBOOT_REQUIRED, HANDLE, HANDLE_FLAG_INHERIT,
-        INVALID_HANDLE_VALUE, SetHandleInformation, WAIT_FAILED, WAIT_TIMEOUT,
+        INVALID_HANDLE_VALUE, LocalFree, SetHandleInformation, WAIT_FAILED, WAIT_TIMEOUT,
     },
     Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation},
     Storage::FileSystem::SYNCHRONIZE,
@@ -38,7 +38,7 @@ use windows_sys::Win32::{
         },
     },
     UI::{
-        Shell::ShellExecuteW,
+        Shell::{CommandLineToArgvW, ShellExecuteW},
         WindowsAndMessaging::{
             MB_ICONERROR, MB_ICONINFORMATION, MB_OK, MessageBoxW, SW_SHOWNORMAL,
         },
@@ -512,15 +512,16 @@ fn quote_argument(value: &str) -> String {
                 for _ in 0..backslashes * 2 + 1 {
                     quoted.push('\\');
                 }
-                backslashes = 0;
                 quoted.push('"');
-                continue;
+                backslashes = 0;
             }
-            _ => {}
-        }
-        if character != '\\' {
-            backslashes = 0;
-            quoted.push(character);
+            other => {
+                for _ in 0..backslashes {
+                    quoted.push('\\');
+                }
+                quoted.push(other);
+                backslashes = 0;
+            }
         }
     }
     for _ in 0..backslashes * 2 {
@@ -1703,11 +1704,75 @@ mod tests {
             quote_argument(r"C:\Program Files\Gate\gate-install.zip"),
             "\"C:\\Program Files\\Gate\\gate-install.zip\""
         );
-        // A trailing backslash must not escape the closing quote.
-        assert_eq!(quote_argument(r"C:\dir\"), "\"C:\\dir\\\\\"");
+        // Without whitespace or quotes a trailing backslash needs no quoting.
+        assert_eq!(quote_argument(r"C:\dir\"), r"C:\dir\");
+        // Inside a quoted argument a trailing backslash must not escape the
+        // closing quote, so it is doubled.
+        assert_eq!(quote_argument(r"C:\my dir\"), "\"C:\\my dir\\\\\"");
         // An embedded quote is escaped the way CommandLineToArgvW expects.
         assert_eq!(quote_argument("say \"hi\""), "\"say \\\"hi\\\"\"");
         assert_eq!(quote_argument(""), "\"\"");
+    }
+
+    #[test]
+    fn quoted_arguments_parse_back_into_the_same_arguments() {
+        // CommandLineToArgvW is the parser CreateProcess uses, so comparing
+        // against it proves the quoting rules rather than our own reading of
+        // them. Paths ending in a backslash and embedded quotes are the cases
+        // that a naive quoter gets wrong.
+        let expected = run_install_arguments(&Arguments {
+            verify_only: false,
+            install: false,
+            run_install: true,
+            package: PathBuf::from(r"C:\Users\some user\AppData\Local\Temp\Gate 1.0.4.zip"),
+            version: "1.0.4".to_owned(),
+            expected_name: "Gate 1.0.4.zip".to_owned(),
+            expected_size: 4242,
+            expected_sha256: "b7".repeat(32),
+            variant: Variant::X64V2,
+            parent_pid: Some(321),
+            gui_path: Some(PathBuf::from(r"C:\Program Files\Gate\")),
+        });
+
+        let mut line = String::new();
+        for (index, value) in expected.iter().enumerate() {
+            if index > 0 {
+                line.push(' ');
+            }
+            line.push_str(&quote_argument(value));
+        }
+
+        assert_eq!(parse_command_line(&line), expected);
+        // The trailing separator must survive: it is part of the directory the
+        // helper installs into.
+        assert!(
+            expected
+                .iter()
+                .any(|value| value == r"C:\Program Files\Gate\")
+        );
+    }
+
+    /// Parses a command line exactly the way Windows does when it starts a
+    /// process, so the quoting helpers can be checked against the real parser.
+    fn parse_command_line(command_line: &str) -> Vec<String> {
+        let wide = wide_string(command_line);
+        let mut count = 0i32;
+        let pointer = unsafe { CommandLineToArgvW(wide.as_ptr(), &mut count) };
+        assert!(!pointer.is_null(), "CommandLineToArgvW rejected the line");
+        let arguments = (0..count)
+            .map(|index| unsafe {
+                let entry = *pointer.add(index as usize);
+                let mut length = 0usize;
+                while *entry.add(length) != 0 {
+                    length += 1;
+                }
+                String::from_utf16_lossy(std::slice::from_raw_parts(entry, length))
+            })
+            .collect::<Vec<_>>();
+        unsafe {
+            LocalFree(pointer.cast());
+        }
+        arguments
     }
 
     #[test]
