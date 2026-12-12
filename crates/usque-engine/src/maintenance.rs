@@ -205,7 +205,7 @@ fn write_diagnostic_bundle(
         transport.linux_session_generation,
     );
     let readme = concat!(
-        "Usque diagnostic bundle\n\n",
+        "Gate diagnostic bundle\n\n",
         "This archive is created locally and is never uploaded automatically.\n",
         "Identity secrets, cryptographic material, full network addresses, and ",
         "user-provided profile names are deliberately excluded.\n"

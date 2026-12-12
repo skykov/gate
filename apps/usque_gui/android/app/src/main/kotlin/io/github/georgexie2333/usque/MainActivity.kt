@@ -802,7 +802,7 @@ class MainActivity : FlutterFragmentActivity() {
                 request,
                 result,
                 "UPDATE_INSTALL_PERMISSION_DENIED",
-                "Permission to install updates from Usque was not granted.",
+                "Permission to install updates from Gate was not granted.",
                 null,
             )
             return
@@ -995,7 +995,7 @@ class MainActivity : FlutterFragmentActivity() {
             Intent(Intent.ACTION_CREATE_DOCUMENT)
                 .addCategory(Intent.CATEGORY_OPENABLE)
                 .setType("application/zip")
-                .putExtra(Intent.EXTRA_TITLE, "usque-diagnostics.zip")
+                            .putExtra(Intent.EXTRA_TITLE, "gate-diagnostics.zip")
         try {
             @Suppress("DEPRECATION")
             startActivityForResult(intent, CREATE_DIAGNOSTICS_REQUEST)

@@ -13,6 +13,21 @@ KOTLIN = ANDROID / "kotlin/io/github/georgexie2333/usque"
 class AndroidBrandTests(unittest.TestCase):
     maxDiff = 300
 
+    def test_user_facing_messages_never_say_usque(self):
+        # Error strings from these files reach the UI, the notification shade or
+        # the installer dialog. Identifiers, wire codes and preference file names
+        # stay as they are; only quoted product text has to say Gate.
+        quoted = re.compile(r'"[^"\n]*\bUsque\b[^"\n]*"')
+        for name in ["AndroidUpdateInstaller.kt", "AndroidEngineMethodHandler.kt", "MainActivity.kt"]:
+            with self.subTest(file=name):
+                source = (KOTLIN / name).read_text(encoding="utf-8")
+                offenders = [
+                    line.strip()
+                    for line in source.splitlines()
+                    if not line.strip().startswith("//") and quoted.search(line)
+                ]
+                self.assertEqual([], offenders)
+
     def test_notification_and_tiles_use_application_label(self):
         sources = {
             name: (KOTLIN / name).read_text(encoding="utf-8")

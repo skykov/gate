@@ -667,7 +667,7 @@ impl State {
 
     fn details_text(&self) -> String {
         let mut text = format!(
-            "Usque {}\r\n{}",
+            "Gate {}\r\n{}",
             env!("CARGO_PKG_VERSION"),
             self.text(self.lifecycle.stage.key())
         );
