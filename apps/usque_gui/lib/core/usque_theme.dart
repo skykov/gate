@@ -100,6 +100,10 @@ class UsqueColors {
 
   static const Color success = Color(0xFF128257);
   static const Color successLight = Color(0xFF4ADE9C);
+  /// The filled track of a switched-on control. A step paler than
+  /// [successLight]: at full saturation the track read as a warning block
+  /// beside the softer surfaces it sits on.
+  static const Color toggleOn = Color(0xFF83E2BA);
   static const Color caution = Color(0xFFA15C00);
   static const Color cautionLight = Color(0xFFF2B24C);
   static const Color danger = Color(0xFFB3261E);
@@ -685,7 +689,7 @@ class UsqueTheme {
         // next to the softer surfaces around it.
         trackColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? UsqueColors.successLight
+              ? UsqueColors.toggleOn
               : null,
         ),
         trackOutlineColor: WidgetStateProperty.resolveWith(
