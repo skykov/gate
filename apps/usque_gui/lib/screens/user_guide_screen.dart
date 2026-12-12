@@ -1,25 +1,59 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
+import '../services/remote_content.dart';
 import '../state/app_controller.dart';
 import '../widgets/common.dart';
 
 /// Structured, scrollable manual. The text lives in data rather than widgets so
 /// sections can grow without touching layout code.
-class UserGuideScreen extends StatelessWidget {
+class UserGuideScreen extends StatefulWidget {
   const UserGuideScreen({required this.controller, super.key});
 
   final AppController controller;
 
   @override
+  State<UserGuideScreen> createState() => _UserGuideScreenState();
+}
+
+class _UserGuideScreenState extends State<UserGuideScreen> {
+  List<_Section> _sections = kUserGuide;
+
+  @override
+  void initState() {
+    super.initState();
+    unawaited(_load());
+  }
+
+  /// Shows the shipped manual immediately, then swaps in the downloaded copy
+  /// when one is cached. The fetch itself runs in the background so a slow or
+  /// missing server never delays the page.
+  Future<void> _load() async {
+    final remote = RemoteContent.instance;
+    await remote.restore();
+    if (!mounted) {
+      return;
+    }
+    final override = _sectionsFromRemote(remote.guide);
+    if (override != null) {
+      setState(() => _sections = override);
+    }
+    unawaited(remote.refresh());
+  }
+
+  @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return SubPage(
-      title: '使用文档',
-      backLabel: controller.strings.get('back'),
-      subtitle: 'Gate 全部功能的操作说明与排障思路',
+      title: RemoteContent.instance.string('guide.title') ?? '使用文档',
+      backLabel: widget.controller.strings.get('back'),
+      subtitle:
+          RemoteContent.instance.string('guide.subtitle') ??
+          'Gate 全部功能的操作说明与排障思路',
       child: PanelStack(
         children: <Widget>[
-          for (final section in kUserGuide)
+          for (final section in _sections)
             ContentGroup(
               title: section.title,
               children: <Widget>[
@@ -365,3 +399,87 @@ const List<_Section> kUserGuide = <_Section>[
     _Note('清除全部数据之后，需要重新走一遍首次设置才能连接。', warn: true),
   ]),
 ];
+
+/// Rebuilds the manual from the downloaded bundle.
+///
+/// Returns null when the payload is missing or malformed, which keeps the
+/// shipped manual on screen instead of an empty page.
+List<_Section>? _sectionsFromRemote(Map<String, dynamic>? json) {
+  if (json == null) {
+    return null;
+  }
+  final raw = json['sections'];
+  if (raw is! List || raw.isEmpty) {
+    return null;
+  }
+
+  final sections = <_Section>[];
+  for (final entry in raw) {
+    if (entry is! Map) {
+      continue;
+    }
+    final title = entry['title'];
+    final blocks = entry['blocks'];
+    if (title is! String || blocks is! List) {
+      continue;
+    }
+    final parsed = <_Block>[];
+    for (final block in blocks) {
+      final value = _blockFromRemote(block);
+      if (value != null) {
+        parsed.add(value);
+      }
+    }
+    if (parsed.isNotEmpty) {
+      sections.add(_Section(title, parsed));
+    }
+  }
+  return sections.isEmpty ? null : sections;
+}
+
+_Block? _blockFromRemote(Object? raw) {
+  if (raw is! Map) {
+    return null;
+  }
+  final text = raw['text'];
+  switch (raw['t']) {
+    case 'p':
+      return text is String && text.isNotEmpty ? _Para(text) : null;
+    case 'note':
+      return text is String && text.isNotEmpty
+          ? _Note(text, warn: raw['warn'] == true)
+          : null;
+    case 'ul':
+      final items = _stringList(raw['items']);
+      return items.isEmpty ? null : _Bullets(items);
+    case 'steps':
+      final items = _stringList(raw['items']);
+      return items.isEmpty ? null : _Steps(items);
+    case 'terms':
+      final rows = <(String, String)>[];
+      final items = raw['items'];
+      if (items is List) {
+        for (final item in items) {
+          if (item is List &&
+              item.length >= 2 &&
+              item[0] is String &&
+              item[1] is String) {
+            rows.add((item[0] as String, item[1] as String));
+          }
+        }
+      }
+      return rows.isEmpty ? null : _Terms(rows);
+    default:
+      return null;
+  }
+}
+
+List<String> _stringList(Object? raw) {
+  if (raw is! List) {
+    return const <String>[];
+  }
+  return <String>[
+    for (final item in raw)
+      if (item is String && item.isNotEmpty) item,
+  ];
+}
