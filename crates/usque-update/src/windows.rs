@@ -31,7 +31,7 @@ use windows_sys::Win32::{
             MsiSummaryInfoGetPropertyW, MsiViewExecute, MsiViewFetch, PID_TEMPLATE,
         },
         Console::{GetStdHandle, STD_ERROR_HANDLE, STD_INPUT_HANDLE, STD_OUTPUT_HANDLE},
-        SystemInformation::GetSystemDirectoryW,
+        SystemInformation::{GetSystemDirectoryW, GetWindowsDirectoryW},
         Threading::{
             GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_QUERY_LIMITED_INFORMATION,
             WaitForSingleObject,
@@ -1069,8 +1069,60 @@ fn wait_for_process(pid: u32) -> Result<(), UpdateError> {
 
 fn restart_gui(helper: &Path, gui_path: &Path) -> Result<(), UpdateError> {
     verify_signer_if_signed(helper, gui_path)?;
-    Command::new(gui_path).spawn()?;
+    // An elevated helper relaunching the GUI directly would hand the whole app
+    // the administrator token; the update is over, so the app goes back to the
+    // level the user was running at.
+    if is_elevated() {
+        restart_gui_as_user(gui_path)?;
+    } else {
+        Command::new(gui_path).spawn()?;
+    }
     Ok(())
+}
+
+/// Explorer always runs as the interactive user, so handing it the launch puts
+/// Gate back at the integrity level the user had before the update.
+fn restart_gui_as_user(gui_path: &Path) -> Result<(), UpdateError> {
+    let explorer = windows_directory()?.join("explorer.exe");
+    let verb = wide_string("open");
+    let file = wide_string(&explorer.to_string_lossy());
+    let parameters = wide_string(&quote_argument(&gui_path.to_string_lossy()));
+    // SAFETY: every pointer refers to a NUL-terminated wide string that outlives
+    // the call; the return value is the documented shell error channel.
+    let result = unsafe {
+        ShellExecuteW(
+            std::ptr::null_mut(),
+            verb.as_ptr(),
+            file.as_ptr(),
+            parameters.as_ptr(),
+            std::ptr::null(),
+            SW_SHOWNORMAL,
+        )
+    };
+    let code = result as isize;
+    if code > 32 {
+        return Ok(());
+    }
+    Err(UpdateError::Windows(
+        "ShellExecuteW",
+        io::Error::from_raw_os_error(code as i32),
+    ))
+}
+
+fn windows_directory() -> Result<PathBuf, UpdateError> {
+    let mut buffer = vec![0u16; 260];
+    let length = unsafe { GetWindowsDirectoryW(buffer.as_mut_ptr(), buffer.len() as u32) };
+    if length == 0 {
+        return Err(UpdateError::Windows(
+            "GetWindowsDirectoryW",
+            io::Error::last_os_error(),
+        ));
+    }
+    let length = usize::try_from(length).map_err(|_| UpdateError::InvalidWindowsPath)?;
+    if length >= buffer.len() {
+        return Err(UpdateError::InvalidWindowsPath);
+    }
+    Ok(PathBuf::from(String::from_utf16_lossy(&buffer[..length])))
 }
 
 fn update_cache_directory() -> Result<PathBuf, UpdateError> {
