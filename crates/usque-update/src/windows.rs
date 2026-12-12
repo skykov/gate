@@ -1691,4 +1691,57 @@ mod tests {
             ExpectedPackage::from_arguments(&arguments("gate-99.0.0-windows-arm64.zip")).is_err()
         );
     }
+
+    #[test]
+    fn quoted_arguments_survive_a_command_line_round_trip() {
+        // Arguments that need no quoting stay untouched.
+        assert_eq!(quote_argument("--run-install"), "--run-install");
+        assert_eq!(quote_argument("99.0.0"), "99.0.0");
+        // A path with a space is one argument, not two.
+        assert_eq!(
+            quote_argument(r"C:\Program Files\Gate\gate-install.zip"),
+            "\"C:\\Program Files\\Gate\\gate-install.zip\""
+        );
+        // A trailing backslash must not escape the closing quote.
+        assert_eq!(quote_argument(r"C:\dir\"), "\"C:\\dir\\\\\"");
+        // An embedded quote is escaped the way CommandLineToArgvW expects.
+        assert_eq!(quote_argument("say \"hi\""), "\"say \\\"hi\\\"\"");
+        assert_eq!(quote_argument(""), "\"\"");
+    }
+
+    #[test]
+    fn elevated_relaunch_passes_the_whole_install_request() {
+        let arguments = Arguments {
+            verify_only: false,
+            install: false,
+            run_install: true,
+            package: PathBuf::from(r"C:\Temp\Gate-1.0.4-windows-x64.zip"),
+            version: "1.0.4".to_owned(),
+            expected_name: "Gate-1.0.4-windows-x64.zip".to_owned(),
+            expected_size: 4242,
+            expected_sha256: "b7".repeat(32),
+            variant: Variant::X64V2,
+            parent_pid: Some(321),
+            gui_path: Some(PathBuf::from(r"C:\Program Files\Gate\Gate.exe")),
+        };
+
+        let values = run_install_arguments(&arguments);
+
+        assert_eq!(values[0], "--run-install");
+        assert!(!values.contains(&"--install".to_owned()));
+        let index = |flag: &str| {
+            values
+                .iter()
+                .position(|value| value == flag)
+                .unwrap_or_else(|| panic!("{flag} missing from the elevated command line"))
+        };
+        assert_eq!(values[index("--parent-pid") + 1], "321");
+        assert_eq!(
+            values[index("--gui-path") + 1],
+            r"C:\Program Files\Gate\Gate.exe"
+        );
+        assert_eq!(values[index("--expected-size") + 1], "4242");
+        assert_eq!(values[index("--variant") + 1], "x64-v2");
+        assert_eq!(values[index("--expected-sha256") + 1], "b7".repeat(32));
+    }
 }
