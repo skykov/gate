@@ -698,6 +698,32 @@ On Android, **Install update** verifies that the APK stays in Usque's private ca
 These checks complement the user-facing [update steps](INSTALLATION.md#updates).
 They do not authorize a development workstation to install or exercise a package.
 
+## Publishing a build
+
+The Gate pipeline is four commands once a run is green. Each step reads the
+artefacts rather than a hand-copied number, so a release cannot drift from what
+was actually built.
+
+```bash
+gh run download <run> --repo skykov/gate --dir <artifacts>
+python tool/gate_verify_release.py --artifacts <artifacts> --version 1.0.4 \
+    --out <release>/package-verification.json
+python tool/gate_release_notes.py --artifacts <artifacts> --version 1.0.4 \
+    --out <release>/notes-1.0.4.html --highlights highlights.md
+python tool/gate_deploy_stage.py --release <release> --stage /tmp/gate-final-<run> \
+    --run <run> --out deploy-1.0.4.sh
+```
+
+`gate_verify_release.py` checks the APK's v2 signature, its chunked content
+digest, the ZIP CRC and PE headers, and the installer's PE header plus Inno
+marker; it exits non-zero on any failure. `gate_release_notes.py` fills the
+page with the real sizes and digests. `gate_deploy_stage.py` emits the host-side
+script that copies through temporary names, keeps a backup, and rolls back on
+failure; run it on the host with the artefacts staged under `--stage`.
+
+After it runs, read the published files back over the public URL: size and
+SHA-256 are the only proof that the host serves what was verified locally.
+
 ## Runner isolation boundary
 
 GitHub-hosted runners compile, test, sign, inspect, hash, inventory, attest, and

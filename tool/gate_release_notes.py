@@ -1,0 +1,127 @@
+#!/usr/bin/env python3
+"""Render the Gate release notes page from the artefacts that actually shipped.
+
+Every size and digest in the page is read from the downloaded CI artefacts, so
+the notes cannot claim a build the release does not contain. Run it after
+`gh run download`, before the files go to the distribution host.
+
+    python tool/gate_release_notes.py --artifacts <dir> --version 1.0.4 \
+        --out ../_release/gate-1.0.4/notes-1.0.4.html --highlights highlights.md
+"""
+
+from __future__ import annotations
+
+import argparse
+import hashlib
+import html
+import pathlib
+
+
+def describe(root: pathlib.Path, pattern: str) -> tuple[str, int, str] | None:
+    matches = sorted(root.rglob(pattern))
+    if not matches:
+        return None
+    path = matches[0]
+    data = path.read_bytes()
+    return path.name, len(data), hashlib.sha256(data).hexdigest()
+
+
+def human(size: int | None) -> str:
+    if size is None:
+        return "未提供"
+    if size >= 1024 * 1024:
+        return f"{size / (1024 * 1024):.1f} MB"
+    return f"{size / 1024:.0f} kB"
+
+
+def artefact_row(label: str, described: tuple[str, int, str] | None) -> str:
+    if described is None:
+        return ""
+    name, size, digest = described
+    return (
+        "      <li>\n"
+        f"        <strong>{html.escape(label)}</strong> — <code>{html.escape(name)}</code>"
+        f"（{human(size)}）\n"
+        f'        <div class="sha">SHA-256 <code>{digest}</code></div>\n'
+        "      </li>\n"
+    )
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--artifacts", required=True, type=pathlib.Path)
+    parser.add_argument("--version", required=True)
+    parser.add_argument("--out", required=True, type=pathlib.Path)
+    parser.add_argument(
+        "--highlights",
+        type=pathlib.Path,
+        help="markdown file with one bullet per change; rendered into the page",
+    )
+    args = parser.parse_args()
+
+    windows = describe(args.artifacts, "Gate-*-windows-x64.zip")
+    setup = describe(args.artifacts, "Gate-Setup-*-x64.exe")
+    android = describe(args.artifacts, "gate-*-android-arm64-v8a.apk")
+    if windows is None or android is None:
+        raise SystemExit("the artefacts directory is missing the Windows ZIP or the APK")
+
+    bullets = []
+    if args.highlights and args.highlights.is_file():
+        for line in args.highlights.read_text(encoding="utf-8").splitlines():
+            stripped = line.strip()
+            if stripped.startswith(("- ", "* ")):
+                bullets.append(f"      <li>{html.escape(stripped[2:].strip())}</li>")
+    highlights = ""
+    if bullets:
+        highlights = (
+            "    <h2>本次改动</h2>\n    <ul>\n" + "\n".join(bullets) + "\n    </ul>\n"
+        )
+
+    page = f"""<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <title>Gate {html.escape(args.version)} 发布说明</title>
+  <style>
+    body {{ font-family: -apple-system, "Segoe UI", system-ui, sans-serif; margin: 2rem auto; max-width: 46rem; line-height: 1.65; color: #1b1f23; }}
+    h1 {{ font-size: 1.6rem; }}
+    h2 {{ font-size: 1.15rem; margin-top: 2rem; }}
+    code {{ font-family: "Cascadia Mono", Consolas, monospace; font-size: 0.85em; word-break: break-all; }}
+    .sha {{ color: #57606a; font-size: 0.8rem; margin: 0.15rem 0 0.9rem; }}
+    ul {{ padding-left: 1.2rem; }}
+    .note {{ background: #f6f8fa; border-left: 3px solid #d0d7de; padding: 0.7rem 1rem; margin: 1.2rem 0; }}
+  </style>
+</head>
+<body>
+  <h1>Gate {html.escape(args.version)}</h1>
+  <p>Windows 便携包与 Android APK 都由同一次构建产出，页面上的大小与 SHA-256 取自该构建的实际文件。</p>
+
+{highlights}
+    <h2>下载</h2>
+    <ul>
+{artefact_row("Windows 便携包（内置更新用这个）", windows)}{artefact_row("Windows 安装包", setup)}{artefact_row("Android APK（arm64-v8a）", android)}    </ul>
+
+    <h2>安装与升级</h2>
+    <ul>
+      <li>Windows：解压后直接运行 <code>Gate.exe</code>。内置更新会把新版本原地覆盖到当前目录，并清掉上一版留下的文件；装在 Program Files 时更新会要求一次管理员授权，装完以普通权限重新打开。</li>
+      <li>Windows 安装包：默认装到 <code>C:\\Gate</code>，安装时可以选择其它目录。</li>
+      <li>Android：如果这一版的签名与已安装版本不同，系统会要求先卸载再安装（卸载会清掉本地配置）。</li>
+    </ul>
+
+    <div class="note">
+      1.0.3 及更早版本的内置更新会把安装包下载到旧目录，与新版本的校验路径不一致，升级会失败。请手动下载本页的 Windows 便携包覆盖一次，之后的内置更新即可正常工作。
+    </div>
+
+    <h2>验证范围</h2>
+    <p>Windows 与 Android 产物在 CI 中完成构建与单元测试；发布前对包做结构、摘要与签名校验，并从公网回读校验大小与 SHA-256。没有在真机上做过连接测试。</p>
+</body>
+</html>
+"""
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    args.out.write_text(page, encoding="utf-8")
+    print(f"wrote {args.out} ({len(page.encode('utf-8'))} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
