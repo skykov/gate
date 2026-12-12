@@ -267,23 +267,38 @@ jobs:
         shell: pwsh
         run: ./tool/build_android_rust.ps1 -BuildProfile release -AbiFilter arm64-v8a
 
-      - name: Create a throwaway signing identity
+      # A stable key is the difference between an APK that installs over the
+      # previous one and an APK that forces the user to uninstall (losing the
+      # profiles) first. When the repository holds GATE_KEYSTORE_BASE64 the
+      # build reuses it; otherwise it falls back to a throwaway identity and
+      # says so, instead of pretending the result is upgradeable.
+      - name: Prepare the signing identity
+        env:
+          GATE_KEYSTORE_BASE64: ${{ secrets.GATE_KEYSTORE_BASE64 }}
+          GATE_KEYSTORE_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
+          GATE_KEY_ALIAS: ${{ secrets.GATE_KEY_ALIAS || 'gate-build-only' }}
         run: |
           set -euo pipefail
-          keytool -genkeypair \
-            -keystore "$RUNNER_TEMP/gate-build.jks" \
-            -storepass gate-build-only -keypass gate-build-only \
-            -alias gate-build-only -keyalg RSA -keysize 3072 -validity 10000 \
-            -dname "CN=Gate CI Build, O=Gate, C=XX"
+          if [ -n "${GATE_KEYSTORE_BASE64:-}" ]; then
+            printf '%s' "$GATE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/gate-build.jks"
+            echo "Using the repository release keystore: this APK installs over the previous build."
+          else
+            keytool -genkeypair \
+              -keystore "$RUNNER_TEMP/gate-build.jks" \
+              -storepass "$GATE_KEYSTORE_PASSWORD" -keypass "$GATE_KEYSTORE_PASSWORD" \
+              -alias "$GATE_KEY_ALIAS" -keyalg RSA -keysize 3072 -validity 10000 \
+              -dname "CN=Gate CI Build, O=Gate, C=XX"
+            echo "::warning::No GATE_KEYSTORE_BASE64 secret: this APK carries a new signing key and needs an uninstall before it installs."
+          fi
 
       - name: Build the release APK
         working-directory: apps/usque_gui
         env:
           USQUE_ANDROID_ABI: arm64-v8a
           USQUE_ANDROID_KEYSTORE: ${{ runner.temp }}/gate-build.jks
-          USQUE_ANDROID_STORE_PASSWORD: gate-build-only
-          USQUE_ANDROID_KEY_ALIAS: gate-build-only
-          USQUE_ANDROID_KEY_PASSWORD: gate-build-only
+          USQUE_ANDROID_STORE_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
+          USQUE_ANDROID_KEY_ALIAS: ${{ secrets.GATE_KEY_ALIAS || 'gate-build-only' }}
+          USQUE_ANDROID_KEY_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
         run: |
           set -euo pipefail
           flutter --suppress-analytics pub get
