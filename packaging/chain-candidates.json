@@ -1,0 +1,54 @@
+{
+  "updated": "2026-12-13",
+  "candidates": [
+    {
+      "name": "vpn-gate-mirror",
+      "protocol": "openvpn",
+      "host": "www.vpngate.net",
+      "port": 443,
+      "note": "内置来源；镜像列表里的每个中继另有自己的端口，这里只测镜像可达性"
+    },
+    {
+      "name": "vpnbook-us",
+      "protocol": "openvpn",
+      "host": "us1.vpnbook.com",
+      "port": 443,
+      "note": "共享凭据每日更换；同一站点也提供 WireGuard（UDP 443/80/123/25018）"
+    },
+    {
+      "name": "vpnbook-ca",
+      "protocol": "openvpn",
+      "host": "ca1.vpnbook.com",
+      "port": 443,
+      "note": "共享凭据；TCP 443 优先，80 备用"
+    },
+    {
+      "name": "tor-local",
+      "protocol": "socks5",
+      "host": "127.0.0.1",
+      "port": 9050,
+      "note": "需先运行 Tor；出口多被站点拦截，适合研究用途"
+    },
+    {
+      "name": "psiphon-local",
+      "protocol": "http",
+      "host": "127.0.0.1",
+      "port": 8080,
+      "note": "需先运行 Psiphon 客户端；作为前置跳板"
+    },
+    {
+      "name": "warp-local",
+      "protocol": "socks5",
+      "host": "127.0.0.1",
+      "port": 40000,
+      "note": "warp-plus / wgcf 一类本地 SOCKS 入口；Gate 自带 WARP 时不需要它"
+    },
+    {
+      "name": "proton-api",
+      "protocol": "https",
+      "host": "api.protonvpn.ch",
+      "port": 443,
+      "note": "Proton 免费档的选服接口；需要账号"
+    }
+  ]
+}
