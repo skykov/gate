@@ -181,12 +181,39 @@ jobs:
           }
           Write-Output "WINDOWS_ARTEFACT=$zip"
 
+      - name: Build the Windows installer
+        shell: pwsh
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = "Stop"
+          # Inno Setup turns the same portable directory into a real installer:
+          # chooseable directory (default C:\Gate), Start Menu entry, uninstall
+          # entry. The compressed archive stays the update payload.
+          choco install innosetup --no-progress -y
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup is unavailable." }
+          $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
+          if (-not (Test-Path -LiteralPath $iscc)) { throw "ISCC.exe was not installed." }
+          $release = (Resolve-Path "apps/usque_gui/build/windows/x64/runner/Release").Path
+          $output = (Resolve-Path "dist").Path
+          $icon = (Resolve-Path "apps/usque_gui/windows/runner/resources/app_icon.ico").Path
+          & $iscc "/DAppVersion=$env:GATE_VERSION" "/DSourceDir=$release" `
+            "/DOutputDir=$output" "/DIconFile=$icon" "packaging/windows/gate.iss"
+          if ($LASTEXITCODE -ne 0) { throw "The installer build failed." }
+          $setup = Join-Path $output "Gate-Setup-$env:GATE_VERSION-x64.exe"
+          if (-not (Test-Path -LiteralPath $setup)) { throw "The installer was not produced." }
+          Get-FileHash $setup -Algorithm SHA256 | ForEach-Object {
+            "$($_.Hash.ToLower())  Gate-Setup-$env:GATE_VERSION-x64.exe" |
+              Out-File -FilePath "$setup.sha256" -Encoding ascii
+          }
+          Write-Output "WINDOWS_SETUP=$setup"
+
       - name: Upload the Windows build
         uses: actions/upload-artifact@v4
         with:
           name: gate-windows-x64
           path: |
             dist/*.zip
+            dist/*.exe
             dist/*.sha256
           if-no-files-found: error
           retention-days: 30

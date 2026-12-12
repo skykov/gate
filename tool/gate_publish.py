@@ -34,6 +34,11 @@ SKIP_PATTERNS = (
     re.compile(r"\.sig$", re.I),
     re.compile(r"\.sha256$", re.I),
     re.compile(r"\.blockmap$", re.I),
+    # The installer carries the same files as the archive. It is published next
+    # to it for first-time installs, but the updater must keep downloading the
+    # archive: `package_from_self_hosted` only accepts the update target's own
+    # extension, so an .exe artifact here would be offered and then refused.
+    re.compile(r"-setup-.*\.exe$", re.I),
 )
 
 
