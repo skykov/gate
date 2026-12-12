@@ -496,6 +496,16 @@ fn package_from_self_hosted(
             "the artifact name is not a bare file name".to_owned(),
         ));
     }
+    // An artifact the updater cannot install must not become a download: the
+    // desktop build ships as a portable archive while Windows installs only an
+    // MSI, so publishing the archive has to leave `package` empty and send the
+    // user to the release page instead of a download that always fails.
+    let expected_suffix = format!(".{}", target.extension);
+    if !artifact.name.ends_with(&expected_suffix) {
+        return Err(UpdateError::InvalidManifest(
+            "the artifact is not installable on this update target".to_owned(),
+        ));
+    }
     let url = reqwest::Url::parse(&artifact.url).map_err(|_| {
         UpdateError::InvalidManifest("the artifact download url is malformed".to_owned())
     })?;
@@ -1058,6 +1068,35 @@ mod tests {
                 .name,
             name
         );
+    }
+
+    #[test]
+    fn self_hosted_archive_is_not_offered_as_a_windows_install_package() {
+        let target = UpdateTarget {
+            platform: "windows",
+            variant: "x64-v2",
+            extension: "msi",
+        };
+        let archive = ServerArtifact {
+            platform: "windows".to_owned(),
+            variant: "x64-v2".to_owned(),
+            name: "gate-1.0.2-windows-x64.zip".to_owned(),
+            url: "https://dl.903333.xyz/files/gate-1.0.2-windows-x64.zip".to_owned(),
+            size: 4096,
+            sha256: "a5".repeat(32),
+        };
+        assert!(matches!(
+            package_from_self_hosted(target, &archive),
+            Err(UpdateError::InvalidManifest(_))
+        ));
+        let installer = ServerArtifact {
+            name: "gate-1.0.2-windows-x64-v2.msi".to_owned(),
+            url: "https://dl.903333.xyz/files/gate-1.0.2-windows-x64-v2.msi".to_owned(),
+            ..archive
+        };
+        let package = package_from_self_hosted(target, &installer).unwrap();
+        assert_eq!(package.name, installer.name);
+        assert_eq!(package.install_format, "msi");
     }
 
     #[test]
