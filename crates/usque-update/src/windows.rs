@@ -146,11 +146,19 @@ pub fn run() -> Result<i32, UpdateError> {
     let result = complete_install(&helper, &arguments, &metadata);
     if result.is_err() {
         remove_package(&arguments.package);
-        show_message(
-            "Gate update failed",
-            "The update could not be completed. The previous Gate version will be opened again.",
-            true,
-        );
+        if matches!(result, Err(UpdateError::Relaunch)) {
+            show_message(
+                "Gate was updated",
+                "The new version is installed. Start it from the Start menu or the shortcut you use.",
+                false,
+            );
+        } else {
+            show_message(
+                "Gate update failed",
+                "The update could not be completed. The previous Gate version will be opened again.",
+                true,
+            );
+        }
         if let Some(gui_path) = arguments.gui_path.as_deref() {
             let _ = restart_gui(&helper, gui_path);
         }
@@ -402,7 +410,9 @@ fn complete_portable_install(
     }
     install_portable(&arguments.package, install_dir)?;
     remove_package(&arguments.package);
-    restart_gui(helper, gui_path)?;
+    // The update is already on disk at this point, so a relaunch that fails is
+    // not "the update failed" and must not be reported as one.
+    restart_gui(helper, gui_path).map_err(|_| UpdateError::Relaunch)?;
     Ok(0)
 }
 
@@ -1349,6 +1359,8 @@ pub enum UpdateError {
     InvalidWindowsPath,
     #[error("the Gate GUI did not exit before the update handoff timed out")]
     ParentExitTimeout,
+    #[error("Gate was updated but could not be started again")]
+    Relaunch,
     #[error("the portable update archive cannot be read: {0}")]
     InvalidArchive(String),
     #[error("the portable update archive contains an unsafe path")]
