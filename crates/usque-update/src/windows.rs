@@ -1603,7 +1603,10 @@ mod tests {
         // Left behind by an earlier build and no longer shipped: these are the
         // files that must disappear, or a broken sidecar keeps being loaded.
         fs::write(install.join("data/stale-plugin.dll"), b"stale").expect("write stale plugin");
-        fs::write(install.join("old-helper.exe"), b"stale").expect("write stale helper");
+        fs::write(install.join("gate-engine.exe"), b"stale").expect("write stale engine");
+        // A helper the user added next to the app: Gate never installed it, so
+        // it is not Gate's to remove.
+        fs::write(install.join("user-helper.exe"), b"mine").expect("write user helper");
         fs::create_dir_all(install.join("data/old")).expect("create stale directory");
         fs::write(install.join("data/old/left.so"), b"stale").expect("write stale nested file");
         // The user extracted the archive into a normal folder: their own files
@@ -1620,7 +1623,8 @@ mod tests {
         assert_eq!(fs::read(install.join("data/app.so")).unwrap(), b"new-app");
         assert_eq!(fs::read(install.join("notes.txt")).unwrap(), b"mine");
         assert!(!install.join("data/stale-plugin.dll").exists());
-        assert!(!install.join("old-helper.exe").exists());
+        assert!(!install.join("gate-engine.exe").exists());
+        assert_eq!(fs::read(install.join("user-helper.exe")).unwrap(), b"mine");
         assert!(!install.join("data/old").exists());
         let manifest =
             fs::read_to_string(install.join(PORTABLE_MANIFEST)).expect("install manifest");
