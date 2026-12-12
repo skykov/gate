@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version stamped into the artefact names, e.g. 1.0.3"
+        description: "Version stamped into the artefact names, e.g. 1.0.4"
         required: true
-        default: "1.0.3"
+        default: "1.0.4"
       only:
         description: "Which job to run"
         required: false
@@ -50,6 +50,8 @@ jobs:
       - uses: actions/checkout@v4
       - name: Android visible branding checks
         run: python3 tool/tests/test_gate_android_brand.py
+      - name: Update cache contract
+        run: python3 -m unittest tool.tests.test_gate_update_cache_path
       - name: Install pinned Flutter
         run: |
           git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
@@ -169,8 +171,8 @@ jobs:
             }
           }
           # Leading capital: Windows "Extract All" names the folder after the
-          # archive, and the shipped folder has to read "Gate-1.0.3-鈥?, not
-          # "gate-1.0.3-鈥?. Nothing downstream is case sensitive: the update
+          # archive, and the shipped folder has to read "Gate-1.0.4-鈥?, not
+          # "gate-1.0.4-鈥?. Nothing downstream is case sensitive: the update
           # helper compares candidate names with eq_ignore_ascii_case and the
           # publish script lowercases before classifying.
           $zip = "dist/Gate-$env:GATE_VERSION-windows-x64.zip"

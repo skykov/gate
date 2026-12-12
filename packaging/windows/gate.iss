@@ -6,7 +6,7 @@
 ; instead of asking for elevation on every update.
 ;
 ; Build with:
-;   ISCC.exe /DAppVersion=1.0.3 /DSourceDir=<Release> /DOutputDir=<dist> ^
+;   ISCC.exe /DAppVersion=1.0.4 /DSourceDir=<Release> /DOutputDir=<dist> ^
 ;            /DIconFile=<app_icon.ico> packaging/windows/gate.iss
 
 #ifndef AppVersion
