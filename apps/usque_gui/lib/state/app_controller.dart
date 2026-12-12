@@ -1093,22 +1093,64 @@ class AppController extends ChangeNotifier {
   Future<void>? _initializationWork;
   String? startupError;
 
+  /// Startup stage reached, mirroring [GuiStartupObservation]. It is shown to
+  /// the user when startup stalls so a report names the step that stopped.
+  int startupStage = 1;
+  Timer? _startupWatchdog;
+
   Future<void> initialize() {
     // Widget rebuilds or a second caller must join the original startup. In
     // particular, metadata must not clear a catalog that already validated.
-    if (defaultTargetPlatform == TargetPlatform.linux &&
-        _engine is StartupProfileClient) {
-      return _initializationWork ??= _initializeOnce().catchError((
-        Object error,
-      ) {
-        if (_disposed) return;
-        startupError = userFacingError(strings, error);
-        GuiStartupObservation.instance.mark(3, failed: true);
-        _initializationWork = null;
-        _notifyListeners();
-      });
+    final pending = _initializationWork;
+    if (pending != null) {
+      return pending;
     }
-    return _initializeOnce();
+    late final Future<void> work;
+    work = _runInitialization().whenComplete(() {
+      if (identical(_initializationWork, work)) _initializationWork = null;
+    });
+    _initializationWork = work;
+    return work;
+  }
+
+  Future<void> _runInitialization() async {
+    // A platform call that never returns must not leave the shell on the
+    // loading screen forever with no way out.
+    _startupWatchdog?.cancel();
+    _startupWatchdog = Timer(const Duration(seconds: 45), () {
+      if (_disposed || startupError != null) return;
+      startupError = _startupMessage(
+        const TimeoutException('startup watchdog'),
+      );
+      _notifyListeners();
+    });
+    try {
+      await _initializeOnce();
+      // The watchdog may have already told the user startup stalled; a late
+      // success has to take that message back down.
+      if (!_disposed && startupError != null) {
+        startupError = null;
+        _notifyListeners();
+      }
+    } on Object catch (error) {
+      if (_disposed) return;
+      startupError = _startupMessage(error);
+      _notifyListeners();
+    } finally {
+      _startupWatchdog?.cancel();
+      _startupWatchdog = null;
+    }
+  }
+
+  String _startupMessage(Object error) {
+    final message = userFacingError(strings, error);
+    if (startupStage <= 1) return message;
+    return '$message [stage $startupStage]';
+  }
+
+  void markStartupStage(int stage, {bool failed = false}) {
+    if (stage > startupStage) startupStage = stage;
+    GuiStartupObservation.instance.mark(stage, failed: failed);
   }
 
   Future<void> _initializeOnce() async {
@@ -1116,8 +1158,12 @@ class AppController extends ChangeNotifier {
     startupError = null;
     _notifyListeners();
     _bootstrapGeneration++;
-    _preferences = await SharedPreferences.getInstance();
-    GuiStartupObservation.instance.mark(3);
+    // A preferences plugin that never answers is a hard stop: the profile
+    // catalogue lives in it, so surface the stall instead of spinning.
+    _preferences = await SharedPreferences.getInstance().timeout(
+      const Duration(seconds: 10),
+    );
+    markStartupStage(3);
     if (_disposed || dataGeneration != _dataGeneration) return;
     adsRulesFailed = _preferences?.getBool('ads_check_failed') ?? false;
     onboardingComplete = _preferences?.getBool('onboarding_complete') ?? false;
@@ -1146,7 +1192,7 @@ class AppController extends ChangeNotifier {
       try {
         final catalog = await (startupEngine as StartupProfileClient)
             .readStartupProfiles();
-        GuiStartupObservation.instance.mark(5);
+        markStartupStage(5);
         if (_disposed || dataGeneration != _dataGeneration) return;
         profiles = catalog.profiles;
         activeProfileId = catalog.activeProfileId;
@@ -1156,7 +1202,7 @@ class AppController extends ChangeNotifier {
         sharedNetwork = catalog.sharedNetwork ?? sharedNetwork;
       } on Object {
         // Keep the existing retry/error path when a sidecar cannot start.
-        GuiStartupObservation.instance.mark(5, failed: true);
+        markStartupStage(5, failed: true);
       }
     } else {
       await _loadProfiles();
@@ -1205,7 +1251,7 @@ class AppController extends ChangeNotifier {
     }
     if (_disposed || dataGeneration != _dataGeneration) return;
     initialized = true;
-    GuiStartupObservation.instance.mark(7);
+    markStartupStage(7);
     _notifyListeners();
     // Queue required startup reads before optional work on the serialized
     // desktop transport; an update host must not delay keyring validation.
@@ -1389,10 +1435,12 @@ class AppController extends ChangeNotifier {
       activeProfileId = legacyActiveProfileId;
     }
     try {
-      final catalog = await _engine.importLegacyProfiles(
-        legacyProfiles,
-        legacyActiveProfileId,
-      );
+      // The engine handshake carries no timeout of its own; a stalled spawn
+      // must degrade to the local profile catalogue instead of freezing the
+      // loader.
+      final catalog = await _engine
+          .importLegacyProfiles(legacyProfiles, legacyActiveProfileId)
+          .timeout(const Duration(seconds: 45));
       if (_disposed || generation != _bootstrapGeneration) return;
       _profilesLoaded = true;
       if (lastError == _profileLoadError) lastError = null;
@@ -1407,9 +1455,9 @@ class AppController extends ChangeNotifier {
       if (preferences?.containsKey(_profilesKey) ?? false) {
         await preferences?.remove(_profilesKey);
       }
-      GuiStartupObservation.instance.mark(6);
+      markStartupStage(6);
     } on Object catch (error) {
-      GuiStartupObservation.instance.mark(6, failed: true);
+      markStartupStage(6, failed: true);
       if (!_disposed &&
           generation == _bootstrapGeneration &&
           lastError == null) {

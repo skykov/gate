@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
@@ -241,13 +243,50 @@ class _WindowChrome extends StatelessWidget {
   }
 }
 
-class _LoadingScreen extends StatelessWidget {
+class _LoadingScreen extends StatefulWidget {
   const _LoadingScreen({required this.controller, this.error});
   final AppController controller;
   final String? error;
 
   @override
+  State<_LoadingScreen> createState() => _LoadingScreenState();
+}
+
+class _LoadingScreenState extends State<_LoadingScreen> {
+  static const _hintAfter = Duration(seconds: 20);
+  Timer? _hint;
+  bool _showHint = false;
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.error != null) return;
+    _hint = Timer(_hintAfter, () {
+      if (!mounted) return;
+      setState(() => _showHint = true);
+    });
+  }
+
+  @override
+  void didUpdateWidget(_LoadingScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.error != null) {
+      _hint?.cancel();
+      _hint = null;
+      _showHint = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    _hint?.cancel();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
+    final controller = widget.controller;
+    final error = widget.error;
     return Scaffold(
       body: Center(
         child: error != null
@@ -256,7 +295,7 @@ class _LoadingScreen extends StatelessWidget {
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    Text(error!, textAlign: TextAlign.center),
+                    Text(error, textAlign: TextAlign.center),
                     const SizedBox(height: 16),
                     FilledButton(
                       onPressed: controller.initialize,
@@ -265,13 +304,31 @@ class _LoadingScreen extends StatelessWidget {
                   ],
                 ),
               )
-            : Semantics(
-                label: controller.strings.get('app_loading'),
-                child: const SizedBox(
-                  width: 34,
-                  height: 34,
-                  child: CircularProgressIndicator(strokeWidth: 3),
-                ),
+            : Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Semantics(
+                    label: controller.strings.get('app_loading'),
+                    child: const SizedBox(
+                      width: 34,
+                      height: 34,
+                      child: CircularProgressIndicator(strokeWidth: 3),
+                    ),
+                  ),
+                  if (_showHint) ...[
+                    const SizedBox(height: 18),
+                    Text(
+                      '${controller.strings.get('app_loading')} '
+                      '${controller.startupStage}/7',
+                      textAlign: TextAlign.center,
+                    ),
+                    const SizedBox(height: 12),
+                    TextButton(
+                      onPressed: controller.initialize,
+                      child: Text(controller.strings.get('retry')),
+                    ),
+                  ],
+                ],
               ),
       ),
     );

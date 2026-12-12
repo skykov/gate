@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version stamped into the artefact names, e.g. 1.0.2"
+        description: "Version stamped into the artefact names, e.g. 1.0.3"
         required: true
-        default: "1.0.2"
+        default: "1.0.3"
       only:
         description: "Which job to run"
         required: false
@@ -161,7 +161,7 @@ jobs:
           Copy-Item "target/x86_64-pc-windows-msvc/release/usque-update.exe" $directory
           Copy-Item "third_party/wintun-0.14.1/wintun/bin/amd64/wintun.dll" $directory
           foreach ($name in @(
-            "gate.exe", "usque-engine.exe", "usque-agent.exe", "usque-uninstall.exe",
+            "Gate.exe", "usque-engine.exe", "usque-agent.exe", "usque-uninstall.exe",
             "usque-update.exe", "wintun.dll", "flutter_windows.dll", "data"
           )) {
             if (-not (Test-Path -LiteralPath (Join-Path $directory $name))) {
@@ -169,8 +169,8 @@ jobs:
             }
           }
           # Leading capital: Windows "Extract All" names the folder after the
-          # archive, and the shipped folder has to read "Gate-1.0.2-…", not
-          # "gate-1.0.2-…". Nothing downstream is case sensitive: the update
+          # archive, and the shipped folder has to read "Gate-1.0.3-鈥?, not
+          # "gate-1.0.3-鈥?. Nothing downstream is case sensitive: the update
           # helper compares candidate names with eq_ignore_ascii_case and the
           # publish script lowercases before classifying.
           $zip = "dist/Gate-$env:GATE_VERSION-windows-x64.zip"

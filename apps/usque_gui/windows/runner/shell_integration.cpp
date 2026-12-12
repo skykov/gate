@@ -449,7 +449,7 @@ CommandResult ExecuteCommandImpl(const Command& command, Platform& platform,
         ? normalized->substr(normalized->find_last_of(L'\\') + 1)
         : std::wstring();
     if (!normalized ||
-        ::CompareStringOrdinal(name.c_str(), -1, L"usque.exe", -1, TRUE) != CSTR_EQUAL) {
+        ::CompareStringOrdinal(name.c_str(), -1, L"gate.exe", -1, TRUE) != CSTR_EQUAL) {
       result.exit_code = 2;
       result.status = "invalid_arguments";
       return result;

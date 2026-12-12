@@ -1357,7 +1357,7 @@ class DesktopEngineClient
     if (_transport.isDisposed) {
       throw const EngineException(
         'ENGINE_CLOSED',
-        'The Usque Engine client has already closed.',
+        'The Gate Engine client has already closed.',
       );
     }
     await _transport.ensureStarted();
@@ -1365,7 +1365,7 @@ class DesktopEngineClient
     if (_transport.isDisposed) {
       throw const EngineException(
         'ENGINE_CLOSED',
-        'The Usque Engine client has already closed.',
+        'The Gate Engine client has already closed.',
       );
     }
     final requestId = _transport.allocateRequestId();
@@ -1390,7 +1390,7 @@ class DesktopEngineClient
         // connection, so timeouts are never replayed.
         throw const EngineException(
           'ENGINE_REQUEST_TIMEOUT',
-          'The Usque Engine did not finish the operation before its safety deadline.',
+          'The Gate Engine did not finish the operation before its safety deadline.',
         );
       } on Object catch (error) {
         if (error is EngineException &&
@@ -1429,7 +1429,7 @@ class DesktopEngineClient
     }
     throw EngineException(
       'ENGINE_IPC_UNAVAILABLE',
-      'Could not connect to the local Usque Engine: $lastError',
+      'Could not connect to the local Gate Engine: $lastError',
     );
   }
 

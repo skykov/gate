@@ -680,11 +680,12 @@ class UsqueTheme {
               : null,
         ),
         // The track carries no text, so it may use the luminous brand green.
-        // Keeping primary for text-bearing fills leaves the switch visibly
-        // lighter than a button without trading away any legibility.
+        // The selected track uses the lighter success tone rather than the
+        // opaque brand green: a fully saturated fill reads as a warning block
+        // next to the softer surfaces around it.
         trackColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? UsqueColors.glow
+              ? UsqueColors.successLight
               : null,
         ),
         trackOutlineColor: WidgetStateProperty.resolveWith(

@@ -43,7 +43,7 @@ const MAX_PACKAGE_SIZE: u64 = 512 * 1024 * 1024;
 const STALE_TEMP_AGE: Duration = Duration::from_secs(7 * 24 * 60 * 60);
 const PARENT_EXIT_TIMEOUT_MS: u32 = 60_000;
 /// The launcher inside a portable archive; an update without it is not Gate.
-const PORTABLE_ENTRY: &str = "gate.exe";
+const PORTABLE_ENTRY: &str = "Gate.exe";
 const PORTABLE_MANIFEST: &str = "gate-install.json";
 const COPY_RETRY_DELAY: Duration = Duration::from_millis(250);
 const COPY_ATTEMPTS: u32 = 120;
@@ -251,7 +251,7 @@ fn begin_install(
         .ok_or_else(|| {
             UpdateError::InvalidArgument("the installed helper has no parent".to_owned())
         })?
-        .join("gate.exe");
+        .join(PORTABLE_ENTRY);
     let mut command = Command::new(&copied_helper);
     command
         .arg("--run-install")
@@ -412,7 +412,7 @@ fn install_portable_staged(
     let mut files = extract_portable(package, staging)?;
     // Replace the launcher last: an interrupted copy then leaves the previous
     // GUI in place instead of pairing a new front end with stale sidecars.
-    files.sort_by_key(|path| path.as_path() == Path::new(PORTABLE_ENTRY));
+    files.sort_by_key(|path| is_launcher(path));
     let mut installed = Vec::with_capacity(files.len());
     for relative in &files {
         copy_replacing(&staging.join(relative), &install_dir.join(relative))?;
@@ -454,15 +454,20 @@ fn extract_portable(package: &Path, staging: &Path) -> Result<Vec<PathBuf>, Upda
         io::copy(&mut entry, &mut output)?;
         written.push(relative);
     }
-    if !written
-        .iter()
-        .any(|path| path.as_path() == Path::new(PORTABLE_ENTRY))
-    {
+    if !written.iter().any(|path| is_launcher(path)) {
         return Err(UpdateError::PackageIdentity(
             "the portable archive does not contain the Gate launcher".to_owned(),
         ));
     }
     Ok(written)
+}
+
+/// The archive entry that becomes the launcher, compared without case so a
+/// renamed build (`Gate.exe`) installs over one that shipped `gate.exe`.
+fn is_launcher(path: &Path) -> bool {
+    path.file_name()
+        .and_then(|name| name.to_str())
+        .is_some_and(|name| name.eq_ignore_ascii_case(PORTABLE_ENTRY))
 }
 
 fn copy_replacing(source: &Path, destination: &Path) -> Result<(), UpdateError> {
