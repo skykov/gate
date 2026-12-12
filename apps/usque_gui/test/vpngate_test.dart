@@ -376,10 +376,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('vpn-gate-toggle')));
     await tester.pumpAndSettle();
-    await tester.tap(find.byKey(const ValueKey('vpn-gate-node-v1:node')));
+    final node = find.byKey(const ValueKey('vpn-gate-node-v1:node'));
+    await showGateControl(tester, node);
+    await tester.pumpAndSettle();
+    await tester.tap(node);
     await tester.pumpAndSettle();
     final update = find.text('Update saved configuration');
-    await tester.ensureVisible(update);
+    await showGateControl(tester, update);
+    await tester.pumpAndSettle();
     await tester.tap(update);
     await tester.pumpAndSettle();
     expect(engine.nodeRequests.map((r) => r.action), [
@@ -758,7 +762,11 @@ void main() {
       final node = find.byKey(const ValueKey('vpn-gate-node-v1:node'));
       await tester.tap(toggle);
       await tester.pumpAndSettle();
+      await showGateControl(tester, node);
+      await tester.pumpAndSettle();
       await tester.tap(node);
+      await tester.pumpAndSettle();
+      await showGateControl(tester, toggle, delta: -200);
       await tester.pumpAndSettle();
       await tester.tap(toggle);
       await tester.pumpAndSettle();
@@ -780,7 +788,10 @@ void main() {
           .singleWhere((flag) => flag.countryCode == 'KR');
       expect(connected.enabled, isTrue);
       engine.nodes = [];
-      await tester.tap(find.text('Refresh list'));
+      final refresh = find.text('Refresh list');
+      await showGateControl(tester, refresh);
+      await tester.pumpAndSettle();
+      await tester.tap(refresh);
       await tester.pump(const Duration(seconds: 2));
       await tester.pumpAndSettle();
       expect(node, findsNothing);
