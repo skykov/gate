@@ -15,6 +15,7 @@ import argparse
 import hashlib
 import html
 import pathlib
+import re
 
 
 def describe(root: pathlib.Path, pattern: str) -> tuple[str, int, str] | None:
@@ -24,6 +25,20 @@ def describe(root: pathlib.Path, pattern: str) -> tuple[str, int, str] | None:
     path = matches[0]
     data = path.read_bytes()
     return path.name, len(data), hashlib.sha256(data).hexdigest()
+
+
+def render_inline(text: str) -> str:
+    """Render the small markdown subset used by the highlight list.
+
+    Highlight files are written by hand, so `**bold**` and `` `code` `` show up
+    in them. Escaping first keeps the page safe; the two substitutions then run
+    on the escaped text, which is why they can only ever produce the tags this
+    page already ships with.
+    """
+    escaped = html.escape(text)
+    escaped = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", escaped)
+    escaped = re.sub(r"`([^`]+?)`", r"<code>\1</code>", escaped)
+    return escaped
 
 
 def human(size: int | None) -> str:
@@ -70,7 +85,7 @@ def main() -> int:
         for line in args.highlights.read_text(encoding="utf-8").splitlines():
             stripped = line.strip()
             if stripped.startswith(("- ", "* ")):
-                bullets.append(f"      <li>{html.escape(stripped[2:].strip())}</li>")
+                bullets.append(f"      <li>{render_inline(stripped[2:].strip())}</li>")
     highlights = ""
     if bullets:
         highlights = (
