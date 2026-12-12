@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/app_strings.dart';
+import '../core/gui_log.dart';
 import '../core/user_facing_errors.dart';
 import '../models/app_models.dart';
 import '../models/endpoint_subscriptions.dart';
@@ -819,6 +820,11 @@ class AppController extends ChangeNotifier {
   String? _dismissedConnectionErrorKey;
   String? get lastError => _lastError;
   set lastError(String? value) {
+    if (value != null && value != _lastError) {
+      // The banner only shows a short generic line, so the stack is the one
+      // piece of evidence that says which path raised it.
+      GuiLog.instance.record('lastError', value, stack: StackTrace.current);
+    }
     _lastError = value;
     _lastErrorFromConnection = false;
   }
@@ -1133,7 +1139,13 @@ class AppController extends ChangeNotifier {
         startupError = null;
         _notifyListeners();
       }
-    } on Object catch (error) {
+    } on Object catch (error, stack) {
+      GuiLog.instance.record(
+        'startup',
+        _startupMessage(error),
+        detail: error,
+        stack: stack,
+      );
       if (_disposed) return;
       startupError = _startupMessage(error);
       _notifyListeners();
@@ -1457,7 +1469,15 @@ class AppController extends ChangeNotifier {
         await preferences?.remove(_profilesKey);
       }
       markStartupStage(6);
-    } on Object catch (error) {
+    } on Object catch (error, stack) {
+      // A profile load that fails here leaves the onboarding banner generic,
+      // so record what actually broke before the message replaces it.
+      GuiLog.instance.record(
+        'profile-load',
+        userFacingError(strings, error),
+        detail: error,
+        stack: stack,
+      );
       markStartupStage(6, failed: true);
       if (!_disposed &&
           generation == _bootstrapGeneration &&
