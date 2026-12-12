@@ -1095,7 +1095,10 @@ class DesktopEngineClient
         'Windows did not provide the current user application-data directory.',
       );
     }
-    return '$localAppData${Platform.pathSeparator}Usque'
+    // The Windows helper refuses any package outside its own cache
+    // (%LOCALAPPDATA%\Gate\updates), so this path is part of the contract and
+    // must stay in step with update_cache_directory() in crates/usque-update.
+    return '$localAppData${Platform.pathSeparator}Gate'
         '${Platform.pathSeparator}updates';
   }
 
