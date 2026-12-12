@@ -1120,7 +1120,7 @@ class AppController extends ChangeNotifier {
     _startupWatchdog = Timer(const Duration(seconds: 45), () {
       if (_disposed || startupError != null) return;
       startupError = _startupMessage(
-        const TimeoutException('startup watchdog'),
+        TimeoutException('startup watchdog'),
       );
       _notifyListeners();
     });
