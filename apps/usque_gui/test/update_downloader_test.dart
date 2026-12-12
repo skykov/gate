@@ -267,6 +267,37 @@ void main() {
     expect(await recent.exists(), isTrue);
   });
 
+  test('the cache sweep covers the self-hosted archive names', () async {
+    final staleArchive = File('${root.path}/Gate-1.0.0-windows-x64.zip');
+    final stalePartial = File('${root.path}/Gate-1.0.0-windows-x64.zip.part');
+    final recentPartial = File('${root.path}/Gate-1.0.4-windows-x64.zip.part');
+    final foreign = File('${root.path}/notes.txt');
+    for (final file in <File>[
+      staleArchive,
+      stalePartial,
+      recentPartial,
+      foreign,
+    ]) {
+      await file.writeAsBytes(<int>[1]);
+    }
+    await staleArchive.setLastModified(
+      DateTime.now().subtract(const Duration(days: 8)),
+    );
+    await stalePartial.setLastModified(
+      DateTime.now().subtract(const Duration(days: 8)),
+    );
+    await foreign.setLastModified(
+      DateTime.now().subtract(const Duration(days: 8)),
+    );
+
+    await downloader.cleanupStale();
+
+    expect(await staleArchive.exists(), isFalse);
+    expect(await stalePartial.exists(), isFalse);
+    expect(await recentPartial.exists(), isTrue);
+    expect(await foreign.exists(), isTrue);
+  });
+
   test(
     'production policy rejects packages outside the exact repository path',
     () async {

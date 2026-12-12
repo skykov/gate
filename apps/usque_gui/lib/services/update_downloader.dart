@@ -386,19 +386,19 @@ class UpdateDownloader {
     }
   }
 
+  /// Names this downloader publishes into the cache: the self-hosted `Gate-…`
+  /// assets and the earlier `usque-v…` releases, complete or still `.part`.
+  /// Anything else in the directory belongs to the user and stays untouched.
   bool _isManagedFile(File file) {
-    final name = file.uri.pathSegments.last;
-    return name.startsWith('usque-v') &&
-        (name.endsWith('.msi') ||
-            name.endsWith('.apk') ||
-            name.endsWith('.AppImage') ||
-            name.endsWith('.deb') ||
-            name.endsWith('.rpm') ||
-            name.endsWith('.AppImage.part') ||
-            name.endsWith('.deb.part') ||
-            name.endsWith('.rpm.part') ||
-            name.endsWith('.msi.part') ||
-            name.endsWith('.apk.part'));
+    final name = file.uri.pathSegments.last.toLowerCase();
+    if (!name.startsWith('gate-') && !name.startsWith('usque-v')) return false;
+    return name.endsWith('.msi') ||
+        name.endsWith('.apk') ||
+        name.endsWith('.zip') ||
+        name.endsWith('.appimage') ||
+        name.endsWith('.deb') ||
+        name.endsWith('.rpm') ||
+        name.endsWith('.part');
   }
 
   Future<void> _deleteIfPresent(File file) async {
