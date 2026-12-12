@@ -350,6 +350,7 @@ mod tests {
             config_sha256: String::new(),
             unsupported_reason: None,
             protocol: None,
+            probe_port: None,
             pool: Some(PoolMetadata {
                 first_seen_at: EARLY.into(),
                 last_seen_at: EARLY.into(),

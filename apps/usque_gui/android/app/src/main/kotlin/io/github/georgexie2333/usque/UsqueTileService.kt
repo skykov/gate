@@ -204,6 +204,7 @@ class UsqueTileService : TileService() {
     }
 
     private fun render(presentation: QuickSettingsTileState.Presentation) {
+        val appLabel = applicationInfo.loadLabel(packageManager).toString()
         qsTile?.apply {
             state =
                 when (presentation.state) {
@@ -211,13 +212,13 @@ class UsqueTileService : TileService() {
                     QuickSettingsTileState.State.INACTIVE -> Tile.STATE_INACTIVE
                     QuickSettingsTileState.State.UNAVAILABLE -> Tile.STATE_UNAVAILABLE
                 }
-            label = "Usque"
+            label = appLabel
             val subtitleText = tileSubtitle(presentation.subtitle)
             contentDescription =
                 if (subtitleText == null) {
-                    "Usque"
+                    appLabel
                 } else {
-                    "Usque, $subtitleText"
+                    "$appLabel, $subtitleText"
                 }
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
                 subtitle = subtitleText

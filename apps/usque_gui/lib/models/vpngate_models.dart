@@ -54,6 +54,7 @@ class VpnGateServer {
     this.sessions,
     this.unsupportedReason,
     this.protocol,
+    this.probePort,
     this.pool,
     this.favorite,
   });
@@ -62,6 +63,7 @@ class VpnGateServer {
 
   /// OpenVPN transport, `tcp` or `udp`; null when the Engine did not report it.
   final String? protocol;
+  final int? probePort;
   final int? score, pingMs, speedBps, sessions;
   final VpnGatePoolMetadata? pool;
   final VpnGateFavoriteMetadata? favorite;
@@ -79,6 +81,10 @@ class VpnGateServer {
     unsupportedReason: _text(map['unsupported_reason']),
     protocol: switch (map['protocol']) {
       final String value when value == 'tcp' || value == 'udp' => value,
+      _ => null,
+    },
+    probePort: switch (map['probe_port']) {
+      final int port when port > 0 && port <= 65535 => port,
       _ => null,
     },
     pool: map['pool'] is Map
@@ -108,6 +114,7 @@ class VpnGateServer {
       sessions == other.sessions &&
       unsupportedReason == other.unsupportedReason &&
       protocol == other.protocol &&
+      probePort == other.probePort &&
       pool == other.pool &&
       favorite == other.favorite;
   @override
@@ -124,6 +131,7 @@ class VpnGateServer {
     sessions,
     unsupportedReason,
     protocol,
+    probePort,
     pool,
     favorite,
   );

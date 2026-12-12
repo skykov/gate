@@ -5,6 +5,7 @@ import '../core/app_strings.dart';
 import '../core/chain_strings.dart';
 import '../core/usque_theme.dart';
 import '../models/app_models.dart';
+import '../services/vpn_gate_live_probe.dart';
 import 'chain_editor_layout.dart';
 import 'common.dart';
 import 'country_flag.dart';
@@ -41,6 +42,9 @@ class VpnGateServerRow extends StatefulWidget {
     this.saved = false,
     this.current = false,
     this.l4Blocked = false,
+    this.liveResult,
+    this.liveChecking = false,
+    this.onCheck,
     super.key,
   });
 
@@ -53,6 +57,9 @@ class VpnGateServerRow extends StatefulWidget {
   /// A UDP node while L4 mode is active: shown, explained and not selectable.
   final bool l4Blocked;
   final VoidCallback? onSelect, onFavorite, onUpdateFavorite;
+  final VpnGateLiveResult? liveResult;
+  final bool liveChecking;
+  final VoidCallback? onCheck;
 
   @override
   State<VpnGateServerRow> createState() => _VpnGateServerRowState();
@@ -104,11 +111,14 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
     final scheme = theme.colorScheme;
     final secondary = enabled ? scheme.onSurfaceVariant : theme.disabledColor;
     final style = theme.textTheme.bodySmall!.copyWith(color: secondary);
-    // The mirror retests each configuration every 12 hours; a day-old result
-    // has missed at least one round.
-    final expired =
-        metadata?.checkedAt != null &&
-        widget.now.difference(metadata!.checkedAt!) > const Duration(hours: 24);
+    // A remote success is only recent evidence for 15 minutes. Missing or
+    // future timestamps must not make a cached result appear fresh.
+    final checkedAge = metadata?.checkedAt == null
+        ? null
+        : widget.now.difference(metadata!.checkedAt!);
+    final expired = metadata != null &&
+        (checkedAge == null || checkedAge.isNegative ||
+            checkedAge >= const Duration(minutes: 15));
     String statusText(VpnGateProbeStatus status) =>
         strings.get(switch (status) {
           VpnGateProbeStatus.verified => 'gate_vpn_verified',
@@ -118,7 +128,7 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
     final vpnStatus = statusText(
       metadata?.vpnStatus ?? VpnGateProbeStatus.unknown,
     );
-    final tone = switch (metadata?.vpnStatus) {
+    final tone = expired ? StatusTone.neutral : switch (metadata?.vpnStatus) {
       VpnGateProbeStatus.verified => StatusTone.success,
       VpnGateProbeStatus.failed => StatusTone.danger,
       _ => StatusTone.neutral,
@@ -240,7 +250,7 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
               const SizedBox(width: 6),
               Flexible(
                 child: Text(
-                  '${strings.get('gate_vpn_probe')}: $vpnStatus · ${_age(metadata.checkedAt)}',
+                  '${strings.get('gate_remote_probe')}: $vpnStatus · ${_age(metadata.checkedAt)}',
                   style: style,
                 ),
               ),
@@ -363,7 +373,8 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
                 ),
               ],
             ),
-          if (metadata != null || favorite?.latestConfigSha256 != null)
+          if (metadata != null || favorite?.latestConfigSha256 != null ||
+              widget.onCheck != null || widget.liveResult != null || widget.liveChecking)
             Padding(
               // Matches ListTile's 16px inset + 24px leading + 16px title gap.
               padding: const EdgeInsetsDirectional.only(
@@ -374,6 +385,34 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
+                  if (widget.onCheck != null || widget.liveResult != null || widget.liveChecking)
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 6),
+                      child: Wrap(
+                        spacing: 10,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          if (widget.liveResult case final result?)
+                            Text(
+                              '${strings.get('gate_tcp_probe')}: '
+                              '${strings.get(result.reachable ? 'gate_tcp_open' : 'gate_tcp_closed')}'
+                              '${result.connectMs == null ? '' : ' · ${result.connectMs} ms'}'
+                              ' · ${_age(result.checkedAt)}'
+                              '${result.isFreshAt(widget.now) ? '' : ' · ${strings.get('gate_tcp_expired')}'}',
+                              key: ValueKey('vpn-gate-live-result-${server.id}'),
+                              style: style,
+                            ),
+                          TextButton.icon(
+                            key: ValueKey('vpn-gate-live-check-${server.id}'),
+                            onPressed: widget.liveChecking ? null : widget.onCheck,
+                            icon: const Icon(LucideIcons.activity, size: 16),
+                            label: Text(strings.get(widget.liveChecking
+                                ? 'gate_tcp_checking' : 'gate_check_now')),
+                          ),
+                        ],
+                      ),
+                    ),
                   if (metadata != null) ...[
                     LayoutBuilder(
                       builder: (context, constraints) {

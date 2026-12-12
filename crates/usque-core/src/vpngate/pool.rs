@@ -200,6 +200,12 @@ impl PoolServer {
         let verdict = probe::verdict(&[scheduled_probe.as_ref(), sweep_probe.as_ref()]);
         let mut summary = server_summary(&self.wire, ip, unsupported);
         summary.protocol = protocol;
+        summary.probe_port = if protocol == Some(NodeProtocol::Tcp)
+            && self.probe_targets.len() == 1 {
+            Some(self.probe_targets[0].port)
+        } else {
+            None
+        };
         summary.pool = Some(PoolMetadata {
             first_seen_at: self.first_seen_at.clone(),
             last_seen_at: self.last_seen_at.clone(),
@@ -240,6 +246,7 @@ impl PoolServer {
         summary.unsupported_reason = None;
         // The fetched configuration, not the pool classification, decides the transport.
         summary.protocol = validated.protocol;
+        summary.probe_port = validated.probe_port;
         Ok((summary, wire))
     }
 }

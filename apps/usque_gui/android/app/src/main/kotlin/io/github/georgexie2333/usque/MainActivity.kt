@@ -361,7 +361,7 @@ class MainActivity : FlutterFragmentActivity() {
                 val statusBar = getSystemService(StatusBarManager::class.java)
                 statusBar.requestAddTileService(
                     android.content.ComponentName(this@MainActivity, UsqueTileService::class.java),
-                    "Usque",
+                    applicationInfo.loadLabel(packageManager),
                     Icon.createWithResource(this@MainActivity, R.drawable.ic_stat_usque),
                     mainExecutor,
                 ) {

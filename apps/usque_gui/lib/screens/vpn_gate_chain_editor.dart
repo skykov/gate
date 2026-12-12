@@ -6,6 +6,7 @@ import '../core/app_strings.dart';
 import '../core/chain_strings.dart';
 import '../core/user_facing_errors.dart';
 import '../models/app_models.dart';
+import '../services/vpn_gate_live_probe.dart';
 import '../state/app_controller.dart';
 import '../state/scenario_gate_leases.dart';
 import '../widgets/chain_editor_layout.dart';
@@ -106,7 +107,12 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
   // no descendant PageStorageKeys keeps its internal scrollables from sharing
   // the page's double offset or the failure tile's bool expansion state.
   final _directoryTextStorage = PageStorageBucket();
-  Timer? _hourly, _poll, _ageTick;
+  Timer? _directoryTick, _poll, _ageTick;
+  VpnGateLiveProbe? _liveProbe;
+  int _liveGeneration = 0;
+  final Map<(String, String, int?), VpnGateLiveResult> _liveResults = {};
+  final Set<(String, String, int?)> _liveChecking = {};
+  Object? _liveRoute;
   String _country = 'ALL';
   bool _favoritesOnly = false;
   VpnGateSort _sort = VpnGateSort.status;
@@ -175,9 +181,10 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
         widget.initialDraft ??
         _baseline.copyWith(enabled: widget.initialEnabled);
     _draftServer = widget.initialServer;
+    _liveRoute = _liveRouteKey();
     _controller.addListener(_settingsChanged);
     unawaited(_load(refreshIfOld: true));
-    _hourly = Timer.periodic(const Duration(hours: 1), (_) {
+    _directoryTick = Timer.periodic(const Duration(minutes: 5), (_) {
       if (_foreground) unawaited(_refresh());
     });
     _ageTick = Timer.periodic(const Duration(minutes: 1), (_) {
@@ -197,6 +204,11 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
   }
 
   void _settingsChanged() {
+    final route = _liveRouteKey();
+    if (route != _liveRoute) {
+      _liveRoute = route;
+      _stopLiveChecks();
+    }
     final settings = _stored;
     if (!mounted || _saving || settings == _baseline) return;
     setState(() {
@@ -212,11 +224,28 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
     });
   }
 
+  Object _liveRouteKey() {
+    final snapshot = _controller.snapshot;
+    return (
+      _controller.activeProfile.id,
+      _controller.connectionIntent,
+      snapshot.phase,
+      snapshot.vpnGate.generation,
+      snapshot.chainExit.generation,
+      snapshot.chainExit.activeEndpoint,
+      snapshot.reconnectCount,
+      snapshot.connectedAt,
+      snapshot.transport,
+    );
+  }
+
   @override
   void didUpdateWidget(covariant VpnGateChainEditor oldWidget) {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.active != widget.active) _visibilityChanged();
     if (oldWidget.controller == _controller) return;
+    _stopLiveChecks();
+    _liveRoute = _liveRouteKey();
     _abandonRefresh(oldWidget.controller);
     oldWidget.controller.removeListener(_settingsChanged);
     _controller.addListener(_settingsChanged);
@@ -232,6 +261,7 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
   }
 
   void _visibilityChanged() {
+    _stopLiveChecks();
     _query++;
     _loading = false;
     if (_foreground) {
@@ -244,10 +274,11 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
 
   @override
   void dispose() {
+    _stopLiveChecks(rebuild: false);
     _query++;
     WidgetsBinding.instance.removeObserver(this);
     _controller.removeListener(_settingsChanged);
-    _hourly?.cancel();
+    _directoryTick?.cancel();
     _poll?.cancel();
     _ageTick?.cancel();
     if (_nodeOperation != null) unawaited(_cancelNode(rebuild: false));
@@ -265,6 +296,7 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
 
   Future<void> _load({bool refreshIfOld = false}) async {
     if (!mounted || !_foreground) return;
+    if (_liveProbe != null) _stopLiveChecks();
     final query = ++_query;
     final refreshGeneration = _refreshGeneration;
     final startedDuringRefreshRequest = _refreshRequest != null;
@@ -310,7 +342,7 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
       if (refreshIfOld &&
           (value.fetchedAt == null ||
               DateTime.now().difference(value.fetchedAt!) >
-                  const Duration(hours: 1))) {
+                   const Duration(minutes: 5))) {
         await _refresh();
       }
     } on Object {
@@ -360,6 +392,7 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
       return;
     }
     final generation = ++_refreshGeneration;
+    _stopLiveChecks();
     _query++;
     final controller = _controller;
     setState(() {
@@ -433,6 +466,51 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
     _ownsRefresh = false;
     _cancellingRefresh = false;
     _refreshRequest = null;
+  }
+
+  static (String, String, int?) _liveKey(VpnGateServer server) =>
+      (server.id, server.configSha256, server.probePort);
+
+  void _stopLiveChecks({bool rebuild = true}) {
+    _liveGeneration++;
+    _liveProbe?.cancel();
+    _liveProbe = null;
+    _liveResults.clear();
+    _liveChecking.clear();
+    if (rebuild && mounted) setState(() {});
+  }
+
+  Future<void> _checkNow(List<VpnGateServer> servers) async {
+    if (!_foreground || _liveProbe != null || _saving || _nodeOperation != null ||
+        _ownsRefresh || _directory.refreshing) {
+      return;
+    }
+    final targets = servers.where(VpnGateLiveProbe.supports).take(50).toList();
+    if (targets.isEmpty) return;
+    final probe = VpnGateLiveProbe();
+    final generation = ++_liveGeneration;
+    setState(() {
+      _liveProbe = probe;
+      _liveChecking.addAll(targets.map(_liveKey));
+    });
+    var next = 0;
+    Future<void> worker() async {
+      while (mounted && _foreground && generation == _liveGeneration &&
+          next < targets.length) {
+        final server = targets[next++];
+        final result = await probe.check(server);
+        if (!mounted || !_foreground || generation != _liveGeneration) return;
+        setState(() {
+          _liveChecking.remove(_liveKey(server));
+          if (result != null) _liveResults[_liveKey(server)] = result;
+        });
+      }
+    }
+    await Future.wait(List.generate(4, (_) => worker()));
+    probe.cancel();
+    if (mounted && generation == _liveGeneration) {
+      setState(() => _liveProbe = null);
+    }
   }
 
   Future<void> _save() async {
@@ -823,6 +901,31 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
                 ),
               ),
               children: [
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 4,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    TextButton.icon(
+                      key: const ValueKey('vpn-gate-check-page'),
+                      onPressed: _liveProbe != null
+                          ? _stopLiveChecks
+                          : _directory.servers.any(VpnGateLiveProbe.supports) &&
+                                !_saving && _nodeOperation == null && !refreshing
+                              ? () => _checkNow(_directory.servers)
+                              : null,
+                      icon: Icon(_liveProbe == null
+                          ? LucideIcons.activity : LucideIcons.x, size: 18),
+                      label: Text(strings.get(_liveProbe == null
+                          ? 'gate_check_page' : 'cancel')),
+                    ),
+                    SizedBox(
+                      width: double.infinity,
+                      child: Text(strings.get('gate_tcp_scope_live'),
+                          style: theme.textTheme.bodySmall),
+                    ),
+                  ],
+                ),
                 Text(
                   key: const ValueKey('vpn-gate-list-age'),
                   '${strings.get('gate_source_fetched')}: ${vpnGateObservationAge(fetchedAt, now, strings)}',
@@ -1091,6 +1194,11 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
       selected: selected,
       chainLayout: true,
       l4Blocked: _l4Blocked(server),
+      liveResult: _liveResults[_liveKey(server)],
+      liveChecking: _liveChecking.contains(_liveKey(server)),
+      onCheck: _liveProbe == null && enabled && !_ownsRefresh &&
+              !_directory.refreshing && VpnGateLiveProbe.supports(server)
+          ? () => _checkNow([server]) : null,
       saved:
           _profile.chainSource == ChainSource.vpnGate &&
           _baseline.enabled &&

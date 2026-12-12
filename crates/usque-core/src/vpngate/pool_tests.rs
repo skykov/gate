@@ -115,6 +115,7 @@ fn pool_metadata_countries_and_two_layers_of_configuration_integrity() {
             NodeProtocol::Tcp
         };
         assert_eq!(summary.protocol, Some(expected));
+        assert_eq!(summary.probe_port, Some(443));
         let staged =
             prepare_draft(&store, summary.clone(), wire, &CancellationToken::new()).unwrap();
         assert_eq!(staged.protocol, Some(expected));
@@ -126,6 +127,7 @@ fn pool_metadata_countries_and_two_layers_of_configuration_integrity() {
         let (loaded, prepared) = store.load_selection(&selection).unwrap();
         assert_eq!(prepared.remote.port(), 443);
         assert_eq!(loaded.protocol, Some(expected));
+        assert_eq!(loaded.probe_port, Some(443));
         assert_eq!(prepared.protocol.requires_udp(), udp);
         assert!(prepared.supports_data_plane(crate::DataPlaneMode::ConnectIp));
         assert_eq!(
@@ -147,6 +149,24 @@ fn pool_metadata_countries_and_two_layers_of_configuration_integrity() {
     fixture.servers = serde_json::to_vec(&nodes).unwrap();
     fixture.reindex();
     assert!(fixture.pool().nodes[0].configuration(&corrupt).is_err());
+}
+
+#[test]
+fn live_probe_uses_only_an_unambiguous_published_port() {
+    let mut fixture = Fixture::new();
+    fixture.edit_servers(|doc| {
+        doc["servers"][0]["probe_targets"][0]["port"] = json!(1917);
+    });
+    let pool = fixture.pool();
+    assert_eq!(pool.nodes[0].summary().unwrap().probe_port, Some(1917));
+    assert_eq!(pool.nodes[2].summary().unwrap().probe_port, None);
+    fixture.edit_servers(|doc| {
+        let ip = doc["servers"][0]["ip"].clone();
+        doc["servers"][0]["probe_targets"] = json!([
+            {"ip": ip, "port": 1917}, {"ip": ip, "port": 1194}
+        ]);
+    });
+    assert_eq!(fixture.pool().nodes[0].summary().unwrap().probe_port, None);
 }
 
 #[test]

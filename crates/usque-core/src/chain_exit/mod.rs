@@ -306,6 +306,7 @@ impl ChainProfileSummary {
             config_sha256: self.reference_hash(),
             unsupported_reason: None,
             protocol: crate::vpngate::NodeProtocol::of(self.protocol),
+            probe_port: self.endpoint.address().map(|endpoint| endpoint.port()),
             pool: None,
             favorite: None,
         }

@@ -10,6 +10,7 @@ import 'l10n/config_transfer.dart';
 import 'l10n/diagnostics.dart';
 import 'l10n/endpoint_presets.dart';
 import 'l10n/endpoint_subscriptions.dart';
+import 'l10n/gate_live.dart';
 import 'l10n/l4.dart';
 import 'l10n/linux_desktop.dart';
 import 'l10n/macos_desktop.dart';
@@ -78,6 +79,12 @@ class AppStrings {
   }
 
   String _raw(String key) {
+    final live = switch (catalogId) {
+      'zh_CN' => kGateLiveZhCn,
+      'zh_HK' || 'zh_TW' => kGateLiveZhHant,
+      _ => kGateLiveEn,
+    };
+    if (live.containsKey(key)) return live[key]!;
     final mac = kMacDesktopCatalogs[catalogId] ?? kMacDesktopEn;
     if (mac.containsKey(key)) return mac[key]!;
     final scenes = kScenarioCatalogs[catalogId] ?? kScenarioEn;

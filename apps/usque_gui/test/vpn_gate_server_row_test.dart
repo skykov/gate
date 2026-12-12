@@ -5,6 +5,7 @@ import 'package:usque/core/app_strings.dart';
 import 'package:usque/core/usque_theme.dart';
 import 'package:usque/models/app_models.dart';
 import 'package:usque/screens/chain_proxy_screen.dart';
+import 'package:usque/services/vpn_gate_live_probe.dart';
 import 'package:usque/widgets/vpn_gate_server_row.dart';
 
 import 'ui_workflow_test.dart' show workflowHost;
@@ -87,6 +88,36 @@ void main() {
     expect(find.byKey(const ValueKey('vpn-gate-probe-observed-success')),
         findsNothing);
     expect(find.textContaining('37 分钟前'), findsOneWidget);
+  });
+
+  testWidgets('current TCP result stays separate from stale remote verification',
+      (tester) async {
+    var checks = 0;
+    final strings = AppStrings(LocalePreference.simplifiedChinese);
+    await tester.pumpWidget(MaterialApp(
+      theme: UsqueTheme.light(),
+      home: Scaffold(
+        body: VpnGateServerRow(
+          server: observationServer(expired: true),
+          strings: strings,
+          now: observationNow,
+          selected: false,
+          onSelect: () {},
+          onCheck: () => checks++,
+          liveResult: VpnGateLiveResult(
+            reachable: true,
+            checkedAt: observationNow,
+            connectMs: 23,
+          ),
+        ),
+      ),
+    ));
+    expect(find.textContaining('当前网络 · TCP: 端口可达 · 23 ms'), findsOneWidget);
+    expect(find.textContaining('远端 VPN 验证:'), findsOneWidget);
+    expect(find.text(strings.get('gate_probe_expired')), findsOneWidget);
+    expect(find.byKey(const ValueKey('vpn-gate-probe-observed-success')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('vpn-gate-live-check-observed')));
+    expect(checks, 1);
   });
 
   test(

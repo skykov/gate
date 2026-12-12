@@ -73,6 +73,8 @@ pub(super) struct StoredNode {
     pool: Option<PoolMetadata>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     protocol: Option<NodeProtocol>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    probe_port: Option<u16>,
 }
 impl StoredNode {
     fn summary(&self) -> Result<ServerSummary, DirectoryError> {
@@ -84,6 +86,7 @@ impl StoredNode {
         // Nodes staged before UDP support omit the field; staging then
         // accepted only TCP configurations.
         summary.protocol = Some(self.protocol.unwrap_or(NodeProtocol::Tcp));
+        summary.probe_port = self.probe_port;
         Ok(summary)
     }
     fn matches(&self, selection: &Selection) -> bool {
@@ -279,6 +282,7 @@ impl CatalogueStore {
             .map_err(|_| DirectoryError::UnsupportedProfile)?;
         summary.unsupported_reason = None;
         summary.protocol = NodeProtocol::of(profile.protocol);
+        summary.probe_port = Some(profile.remote.port());
         Ok((summary, profile))
     }
     fn stage_configuration_at(
@@ -293,12 +297,12 @@ impl CatalogueStore {
             return Err(DirectoryError::Cancelled);
         }
         let (_, content) = validate_server(&wire)?;
-        let protocol = NodeProtocol::of(
-            prepare_profile(&content, summary.ip)
-                .map_err(|_| DirectoryError::UnsupportedProfile)?
-                .protocol,
-        );
+        let prepared = prepare_profile(&content, summary.ip)
+            .map_err(|_| DirectoryError::UnsupportedProfile)?;
+        let protocol = NodeProtocol::of(prepared.protocol);
+        let probe_port = Some(prepared.remote.port());
         summary.protocol = protocol;
+        summary.probe_port = probe_port;
         let object = ConfigObject {
             base64: std::mem::take(&mut wire.openvpn_config_base64),
         };
@@ -311,6 +315,7 @@ impl CatalogueStore {
             wire,
             pool: summary.pool.clone(),
             protocol,
+            probe_port,
         };
         atomic_json(reference, &node)?;
         Ok(summary)

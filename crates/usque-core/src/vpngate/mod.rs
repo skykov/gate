@@ -189,6 +189,8 @@ pub struct ServerSummary {
     #[serde(default)]
     pub protocol: Option<NodeProtocol>,
     #[serde(default)]
+    pub probe_port: Option<u16>,
+    #[serde(default)]
     pub pool: Option<PoolMetadata>,
     #[serde(default)]
     pub favorite: Option<FavoriteMetadata>,
@@ -436,12 +438,13 @@ fn validate_server(
             .map_err(|_| invalid.clone())?
             .to_owned(),
     );
-    let (protocol, unsupported_reason) = match prepare_profile(&content, ip) {
-        Ok(prepared) => (NodeProtocol::of(prepared.protocol), None),
-        Err(reason) => (None, Some(reason)),
+    let (protocol, probe_port, unsupported_reason) = match prepare_profile(&content, ip) {
+        Ok(prepared) => (NodeProtocol::of(prepared.protocol), Some(prepared.remote.port()), None),
+        Err(reason) => (None, None, Some(reason)),
     };
     let mut summary = server_summary(server, ip, unsupported_reason);
     summary.protocol = protocol;
+    summary.probe_port = probe_port;
     Ok((summary, content))
 }
 
@@ -529,6 +532,7 @@ fn server_summary(
         config_sha256: server.openvpn_config_sha256.clone(),
         unsupported_reason,
         protocol: None,
+        probe_port: None,
         pool: None,
         favorite: None,
     }

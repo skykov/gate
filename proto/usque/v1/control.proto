@@ -366,6 +366,8 @@ message VpnGateServer {
   VpnGateFavoriteMetadata favorite = 13;
   // OpenVPN transport: tcp, udp, or empty when unknown.
   string protocol = 14;
+  // Validated endpoint port; absent for older engines or ambiguous metadata.
+  optional uint32 probe_port = 15;
 }
 
 message VpnGatePoolMetadata {

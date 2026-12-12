@@ -589,16 +589,16 @@ class ServiceSnapshotStateTest {
 
         snapshot.phase = "degraded"
         assertEquals(
-            "Connected, but some Internet access is limited. Open Usque for details.",
+            "Connected, but some Internet access is limited. Open Gate for details.",
             snapshot.notificationText(),
         )
         snapshot.tunnelIpv4Available = true
         assertEquals("IPv6", snapshot.unavailableIpVersion())
-        assertEquals("Connected, but IPv6 is unavailable. Open Usque for details.", snapshot.notificationText())
+        assertEquals("Connected, but IPv6 is unavailable. Open Gate for details.", snapshot.notificationText())
         snapshot.tunnelIpv4Available = false
         snapshot.tunnelIpv6Available = true
         assertEquals("IPv4", snapshot.unavailableIpVersion())
-        assertEquals("Connected, but IPv4 is unavailable. Open Usque for details.", snapshot.notificationText())
+        assertEquals("Connected, but IPv4 is unavailable. Open Gate for details.", snapshot.notificationText())
         snapshot.tunnelIpv4Available = true
         assertEquals(null, snapshot.unavailableIpVersion())
 
@@ -612,7 +612,7 @@ class ServiceSnapshotStateTest {
         assertEquals("Disconnecting", snapshot.notificationText())
 
         snapshot.phase = "disconnected"
-        assertEquals("Usque VPN", snapshot.notificationText())
+        assertEquals("Gate VPN", snapshot.notificationText())
     }
 
     @Test

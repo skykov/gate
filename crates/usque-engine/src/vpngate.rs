@@ -926,6 +926,7 @@ pub(crate) fn server_to_proto(server: &ServerSummary) -> v1::VpnGateServer {
         num_vpn_sessions: server.num_vpn_sessions,
         config_sha256: server.config_sha256.clone(),
         unsupported_reason: server.unsupported_reason.map(enum_name).unwrap_or_default(),
+        probe_port: server.probe_port.map(u32::from),
         protocol: server
             .protocol
             .map(|protocol| protocol.as_str().to_owned())
