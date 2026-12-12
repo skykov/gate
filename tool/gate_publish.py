@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Build the self-hosted update manifest (`latest.json`) for Gate.
 
-The desktop and Android clients read `https://<host>/gate/latest.json`, pick the
+The desktop and Android clients read `https://<host>/latest.json`, pick the
 artifact whose `platform`/`variant` matches the running build, then verify the
 declared `size` and `sha256` before installing. Nothing else on the server is
 trusted, so this script is the single place where those three values are
@@ -9,7 +9,7 @@ produced.
 
 Usage:
     python tool/gate_publish.py --dist dist --version 1.0.1
-    python tool/gate_publish.py --dist dist --version 1.0.1 --base-url https://kr.903333.xyz/gate
+    python tool/gate_publish.py --dist dist --version 1.0.1 --base-url https://dl.903333.xyz
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ import pathlib
 import re
 import sys
 
-DEFAULT_BASE_URL = "https://kr.903333.xyz/gate"
+DEFAULT_BASE_URL = "https://dl.903333.xyz"
 
 # Files that never ship to a user. Keep this list narrow: anything not matched
 # still becomes an artifact candidate and would be published by accident.
@@ -55,6 +55,14 @@ def classify(name: str) -> tuple[str, str] | None:
             return ("windows", "x64-v2")
         return None
     if lower.endswith(".exe"):
+        if "arm64" in lower:
+            return ("windows", "arm64")
+        if "x64" in lower or "win" in lower:
+            return ("windows", "x64-v2")
+        return None
+    # Portable archives: the Windows build ships as a zip because an MSI needs a
+    # code-signing certificate the pipeline does not hold.
+    if lower.endswith(".zip"):
         if "arm64" in lower:
             return ("windows", "arm64")
         if "x64" in lower or "win" in lower:

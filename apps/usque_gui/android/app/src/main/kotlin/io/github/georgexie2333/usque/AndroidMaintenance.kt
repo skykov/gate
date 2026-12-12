@@ -18,9 +18,9 @@ internal object AndroidMaintenance {
     private const val MAX_UPDATE_RESULT_BYTES = 16 * 1024
     private const val MAX_DIAGNOSTIC_BUNDLE_BYTES = 8 * 1024 * 1024
     private const val RELEASE_URL_PREFIX =
-        "https://kr.903333.xyz/gate/notes/"
+        "https://dl.903333.xyz/notes/"
     private const val RELEASE_DOWNLOAD_PREFIX =
-        "https://kr.903333.xyz/gate/files/"
+        "https://dl.903333.xyz/files/"
     private const val MAX_UPDATE_PACKAGE_BYTES = 512L * 1024L * 1024L
     private val UPDATE_SHA256 = Regex("^[0-9a-f]{64}$")
     private val UPDATE_VARIANTS = setOf("arm64-v8a")
@@ -333,7 +333,7 @@ internal object AndroidMaintenance {
                 val sha256 = packageValue.optString("sha256").lowercase()
                 val platform = packageValue.optString("platform")
                 val variant = packageValue.optString("variant")
-        val expectedUrl = "$RELEASE_DOWNLOAD_PREFIX$name"
+                val expectedUrl = "$RELEASE_DOWNLOAD_PREFIX$name"
                 if (
                     name.isEmpty() ||
                     name.length > 160 ||
@@ -342,7 +342,7 @@ internal object AndroidMaintenance {
                     !UPDATE_SHA256.matches(sha256) ||
                     platform != "android" ||
                     variant !in UPDATE_VARIANTS ||
-                    name != "gate-v$version-android-$variant.apk"
+                    name != "gate-$version-android-$variant.apk"
                 ) {
                     throw IOException("The Rust update checker returned an invalid Android package.")
                 }

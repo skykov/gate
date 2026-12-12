@@ -23,9 +23,11 @@ const RELEASES_ENDPOINT: &str =
 const RELEASE_URL_PREFIX: &str = "https://github.com/GeorgeXie2333/usque-app/releases/";
 const RELEASE_DOWNLOAD_PREFIX: &str =
     "https://github.com/GeorgeXie2333/usque-app/releases/download/";
-const UPDATE_ENDPOINT: &str = "https://kr.903333.xyz/gate/latest.json";
-const UPDATE_NOTES_URL: &str = "https://kr.903333.xyz/gate/";
-const UPDATE_HOST: &str = "kr.903333.xyz";
+/// Self-hosted manifest. Served by the distribution host, which is reachable
+/// without a browser session so the updater can poll it unattended.
+const UPDATE_ENDPOINT: &str = "https://dl.903333.xyz/latest.json";
+const UPDATE_NOTES_URL: &str = "https://dl.903333.xyz/notes/";
+const UPDATE_HOST: &str = "dl.903333.xyz";
 const MAX_RELEASE_RESPONSE_BYTES: u64 = 512 * 1024;
 const MAX_RELEASE_MANIFEST_BYTES: u64 = 64 * 1024;
 const MAX_UPDATE_PACKAGE_BYTES: u64 = 512 * 1024 * 1024;
