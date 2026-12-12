@@ -478,6 +478,16 @@ fn copy_replacing(source: &Path, destination: &Path) -> Result<(), UpdateError> 
     loop {
         match fs::copy(source, destination) {
             Ok(_) => return Ok(()),
+            // A file that arrived read-only fails the write with a permission
+            // error rather than a sharing violation. Clearing the attribute and
+            // retrying once keeps the update from stopping halfway.
+            Err(error)
+                if attempt == 0
+                    && error.kind() == io::ErrorKind::PermissionDenied
+                    && clear_read_only(destination) =>
+            {
+                attempt += 1;
+            }
             Err(error) if attempt + 1 < COPY_ATTEMPTS && is_retryable_copy_error(&error) => {
                 attempt += 1;
                 thread::sleep(COPY_RETRY_DELAY);
@@ -486,6 +496,23 @@ fn copy_replacing(source: &Path, destination: &Path) -> Result<(), UpdateError> 
         }
     }
 }
+
+/// Remove the read-only attribute so the file can be replaced or deleted.
+///
+/// Returns whether anything was cleared: a permission error on a file that was
+/// never read-only has another cause, and retrying would only hide it.
+fn clear_read_only(path: &Path) -> bool {
+    let Ok(metadata) = fs::metadata(path) else {
+        return false;
+    };
+    let mut permissions = metadata.permissions();
+    if !permissions.readonly() {
+        return false;
+    }
+    permissions.set_readonly(false);
+    fs::set_permissions(path, permissions).is_ok()
+}
+
 
 /// The engine and helper sidecars can outlive the GUI by a moment, and Windows
 /// keeps a mapped executable locked until that process really exits. Treat a
@@ -521,11 +548,37 @@ fn prune_install_root(root: &Path, keep: &[PathBuf]) -> Result<(), UpdateError> 
         }
         let target = root.join(&relative);
         if target.is_file() {
-            fs::remove_file(&target)?;
+            remove_stale(&target);
         }
     }
-    remove_empty_directories(root)?;
+    remove_empty_owned_directories(root)?;
     Ok(())
+}
+
+/// Delete a file the previous build installed, tolerating a file still in use.
+///
+/// The new build is already in place by the time pruning runs; a leftover that
+/// refuses to go would otherwise turn a completed update into a failed one.
+fn remove_stale(target: &Path) {
+    let mut attempt = 0;
+    loop {
+        match fs::remove_file(target) {
+            Ok(()) => return,
+            Err(error) if error.kind() == io::ErrorKind::NotFound => return,
+            Err(error)
+                if attempt == 0
+                    && error.kind() == io::ErrorKind::PermissionDenied
+                    && clear_read_only(target) =>
+            {
+                attempt += 1;
+            }
+            Err(error) if attempt + 1 < COPY_ATTEMPTS && is_retryable_copy_error(&error) => {
+                attempt += 1;
+                thread::sleep(COPY_RETRY_DELAY);
+            }
+            Err(_) => return,
+        }
+    }
 }
 
 fn write_install_manifest(root: &Path, installed: &[PathBuf]) -> Result<(), UpdateError> {
@@ -591,6 +644,19 @@ fn collect_relative_files(
         } else if file_type.is_file() {
             files.push(relative);
         }
+    }
+    Ok(())
+}
+
+/// Prune empty directories Gate owns, leaving the user's own folders alone.
+///
+/// The `data` tree belongs to Gate: an older build can leave `data/<plugin>/`
+/// behind once its files are gone. Every other directory in the install root
+/// belongs to whoever extracted the archive, and an empty one is still theirs.
+fn remove_empty_owned_directories(root: &Path) -> Result<(), UpdateError> {
+    let owned = root.join("data");
+    if owned.is_dir() {
+        remove_empty_directories(&owned)?;
     }
     Ok(())
 }
@@ -1324,6 +1390,45 @@ mod tests {
             fs::read_to_string(install.join(PORTABLE_MANIFEST)).expect("install manifest");
         assert!(manifest.contains("gate.exe"));
         assert!(manifest.contains("data/app.so"));
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn portable_install_keeps_the_users_own_directories() {
+        let root = scratch_directory("gate-portable-user-dirs");
+        let staging = root.join("archive.zip");
+        write_archive(&staging, &[("gate.exe", b"new-gui"), ("data/app.so", b"new-app")]);
+        let install = root.join("install");
+        // The user organised the extracted folder; an empty directory of their
+        // own is not a leftover and must survive the update.
+        fs::create_dir_all(install.join("notes")).expect("create user directory");
+        fs::create_dir_all(install.join("data/old")).expect("create stale directory");
+        fs::write(install.join("data/old/left.so"), b"stale").expect("write stale nested file");
+
+        install_portable(&staging, &install).expect("install portable archive");
+
+        assert!(install.join("notes").is_dir(), "the user's directory was removed");
+        assert!(!install.join("data/old").exists(), "an empty Gate directory was kept");
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn portable_install_replaces_a_read_only_file() {
+        let root = scratch_directory("gate-portable-read-only");
+        let staging = root.join("archive.zip");
+        write_archive(&staging, &[("gate.exe", b"new-gui"), ("usque-engine.exe", b"new-engine")]);
+        let install = root.join("install");
+        fs::create_dir_all(&install).expect("create install");
+        let engine = install.join("usque-engine.exe");
+        fs::write(&engine, b"old-engine").expect("write old engine");
+        let mut permissions = fs::metadata(&engine).expect("read old permissions").permissions();
+        permissions.set_readonly(true);
+        fs::set_permissions(&engine, permissions).expect("make the old engine read only");
+
+        install_portable(&staging, &install).expect("install over a read only file");
+
+        assert_eq!(fs::read(&engine).unwrap(), b"new-engine");
+        assert!(!fs::metadata(&engine).unwrap().permissions().readonly());
         let _ = fs::remove_dir_all(root);
     }
 
