@@ -18,7 +18,7 @@ class UserGuideScreen extends StatefulWidget {
 }
 
 class _UserGuideScreenState extends State<UserGuideScreen> {
-  List<_Section> _sections = kUserGuide;
+  List<_Section> _sections = _kUserGuide;
 
   @override
   void initState() {
@@ -215,7 +215,7 @@ class _Section {
   final List<_Block> blocks;
 }
 
-const List<_Section> kUserGuide = <_Section>[
+const List<_Section> _kUserGuide = <_Section>[
   _Section('一、Gate 是什么', <_Block>[
     _Para(
       'Gate 把几种网络出口统一到同一个界面：Cloudflare WARP（MASQUE 隧道）、WireGuard 直连，'
