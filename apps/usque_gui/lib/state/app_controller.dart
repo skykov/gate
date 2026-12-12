@@ -662,7 +662,8 @@ class AppController extends ChangeNotifier {
           return false;
         }
         return preferences.setBool(key, true);
-      });
+      }) ??
+          false;
     } on Object {
       return false;
     }
@@ -1575,6 +1576,7 @@ class AppController extends ChangeNotifier {
               if (_disposed || generation != _dataGeneration || _clearing) {
                 return;
               }
+              if (savedProfile == null) return;
               if (!savedProfile) {
                 throw const EngineException(
                   'LOCAL_PREFERENCES_FAILED',
@@ -1654,6 +1656,7 @@ class AppController extends ChangeNotifier {
                   preferences.setBool('onboarding_complete', true),
             );
             if (_disposed || generation != _dataGeneration || _clearing) return;
+            if (saved == null) return;
             if (!saved) {
               throw const EngineException(
                 'LOCAL_PREFERENCES_FAILED',
@@ -1674,16 +1677,25 @@ class AppController extends ChangeNotifier {
     }
   }
 
-  Future<bool> _writeOnboardingPreference(
+  /// Returns null when the write was dropped because the app was disposed or a
+  /// data clear is in flight. Callers treat a null as "nothing to save", never
+  /// as a failure: reporting it as one put a "Setup failed" banner in front of
+  /// users whose setup had not failed.
+  ///
+  /// The write deliberately uses the generation that is current when it runs,
+  /// not the one captured by the caller. Onboarding progress is not tied to the
+  /// profile catalogue, so a reload that happened while the step was being
+  /// saved must not throw the step away — that is how a user who had already
+  /// picked a step was sent back to the first one.
+  Future<bool?> _writeOnboardingPreference(
     Future<bool> Function(SharedPreferences preferences) write,
   ) {
-    final generation = _dataGeneration;
     final work = _onboardingPreferenceWrites.then((_) async {
-      if (_disposed || generation != _dataGeneration || _clearing) return false;
+      if (_disposed || _clearing) return null;
       final preferences = _preferences ??=
           await SharedPreferences.getInstance();
-      if (_disposed || generation != _dataGeneration || _clearing) return false;
-      return write(preferences);
+      if (_disposed || _clearing) return null;
+      return await write(preferences);
     });
     _onboardingPreferenceWrites = work.then<void>(
       (_) {},
@@ -1701,6 +1713,7 @@ class AppController extends ChangeNotifier {
             preferences.setBool('onboarding_terms_accepted', accepted),
       );
       if (_disposed || generation != _dataGeneration || _clearing) return false;
+      if (saved == null) return false;
       if (saved) {
         onboardingTermsAccepted = accepted;
       } else {
@@ -1726,7 +1739,7 @@ class AppController extends ChangeNotifier {
         (preferences) => preferences.setInt('onboarding_step', savedStep),
       );
       if (_disposed || generation != _dataGeneration || _clearing) return;
-      if (!saved) {
+      if (saved == false) {
         lastError = strings.get('operation_failed');
       }
     } on Object catch (error) {
@@ -1890,6 +1903,7 @@ class AppController extends ChangeNotifier {
             if (_disposed || generation != _dataGeneration || _clearing) {
               return false;
             }
+            if (removed == null) return false;
             if (!removed) {
               throw const EngineException(
                 'LOCAL_PREFERENCES_FAILED',
