@@ -68,6 +68,27 @@ VpnGateServer observationServer({
 }
 
 void main() {
+  testWidgets('37 minute old verification is visibly stale, not live success',
+      (tester) async {
+    final strings = AppStrings(LocalePreference.simplifiedChinese);
+    await tester.pumpWidget(MaterialApp(
+      theme: UsqueTheme.light(),
+      home: Scaffold(
+        body: VpnGateServerRow(
+          server: observationServer(),
+          strings: strings,
+          now: observationNow.add(const Duration(minutes: 25)),
+          selected: false,
+          onSelect: () {},
+        ),
+      ),
+    ));
+    expect(find.text(strings.get('gate_probe_expired')), findsOneWidget);
+    expect(find.byKey(const ValueKey('vpn-gate-probe-observed-success')),
+        findsNothing);
+    expect(find.textContaining('37 分钟前'), findsOneWidget);
+  });
+
   test(
     'observation ages have bounded units and do not turn clock skew into freshness',
     () {

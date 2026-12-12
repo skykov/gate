@@ -26,6 +26,7 @@ on:
           - all
           - windows
           - android
+          - verify
   push:
     tags:
       - "v*"
@@ -41,9 +42,26 @@ env:
   GATE_VERSION: ${{ inputs.version || github.ref_name }}
 
 jobs:
+  verify:
+    name: Regression checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install pinned Flutter
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+      - name: Flutter regression tests
+        working-directory: apps/usque_gui
+        run: |
+          flutter --suppress-analytics pub get
+          flutter --suppress-analytics test test/vpn_gate_server_row_test.dart
+
   windows:
     name: Windows x64
-    if: ${{ inputs.only != 'android' }}
+    if: ${{ inputs.only != 'android' && inputs.only != 'verify' }}
     runs-on: windows-2025
     timeout-minutes: 240
     steps:
@@ -143,7 +161,7 @@ jobs:
 
   android:
     name: Android arm64-v8a
-    if: ${{ inputs.only != 'windows' }}
+    if: ${{ inputs.only != 'windows' && inputs.only != 'verify' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
