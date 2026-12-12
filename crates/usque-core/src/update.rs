@@ -150,16 +150,9 @@ impl UpdateChecker {
         let mut headers = HeaderMap::new();
         headers.insert(
             USER_AGENT,
-            HeaderValue::from_static(concat!(
-                "Gate/",
-                env!("CARGO_PKG_VERSION"),
-                " update-check"
-            )),
+            HeaderValue::from_static(concat!("Gate/", env!("CARGO_PKG_VERSION"), " update-check")),
         );
-        headers.insert(
-            ACCEPT,
-            HeaderValue::from_static("application/json"),
-        );
+        headers.insert(ACCEPT, HeaderValue::from_static("application/json"));
         let client = Client::builder()
             .default_headers(headers)
             .connect_timeout(Duration::from_secs(8))

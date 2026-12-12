@@ -200,8 +200,8 @@ impl PoolServer {
         let verdict = probe::verdict(&[scheduled_probe.as_ref(), sweep_probe.as_ref()]);
         let mut summary = server_summary(&self.wire, ip, unsupported);
         summary.protocol = protocol;
-        summary.probe_port = if protocol == Some(NodeProtocol::Tcp)
-            && self.probe_targets.len() == 1 {
+        summary.probe_port = if protocol == Some(NodeProtocol::Tcp) && self.probe_targets.len() == 1
+        {
             Some(self.probe_targets[0].port)
         } else {
             None

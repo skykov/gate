@@ -701,7 +701,7 @@ class AppController extends ChangeNotifier {
         } on Object {
           throw const EngineException(
             'MACOS_SERVICE_RELAUNCH_FAILED',
-            'The service is installed. Reopen Usque.',
+            'The service is installed. Reopen Gate.',
           );
         }
       } else {
@@ -2708,7 +2708,7 @@ class AppController extends ChangeNotifier {
         if (disconnected.phase != ConnectionPhase.disconnected) {
           throw const EngineException(
             'UPDATE_DISCONNECT_FAILED',
-            'Usque could not disconnect safely before installing the update.',
+            'Gate could not disconnect safely before installing the update.',
           );
         }
         snapshot = disconnected;

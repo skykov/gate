@@ -439,7 +439,11 @@ fn validate_server(
             .to_owned(),
     );
     let (protocol, probe_port, unsupported_reason) = match prepare_profile(&content, ip) {
-        Ok(prepared) => (NodeProtocol::of(prepared.protocol), Some(prepared.remote.port()), None),
+        Ok(prepared) => (
+            NodeProtocol::of(prepared.protocol),
+            Some(prepared.remote.port()),
+            None,
+        ),
         Err(reason) => (None, None, Some(reason)),
     };
     let mut summary = server_summary(server, ip, unsupported_reason);

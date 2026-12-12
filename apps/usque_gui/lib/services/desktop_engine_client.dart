@@ -596,7 +596,7 @@ class DesktopEngineClient
             _observeSnapshot(event.snapshot);
             sink.add(event);
           } on Object catch (error) {
-            debugPrint('Usque: ignored invalid engine event frame ($error).');
+            debugPrint('Gate: ignored invalid engine event frame ($error).');
           }
         },
       ),

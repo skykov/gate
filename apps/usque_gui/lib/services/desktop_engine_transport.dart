@@ -219,7 +219,7 @@ class DesktopEngineTransport {
         .listen(
           (Object? value) {
             if (value is! Uint8List) {
-              debugPrint('Usque: ignored invalid engine event frame type.');
+              debugPrint('Gate: ignored invalid engine event frame type.');
               return;
             }
             if (!controller.isClosed) {
@@ -779,7 +779,7 @@ String linuxSocketPath(Map<String, String> environment, {int? effectiveUid}) {
   if (effectiveUid == 0) {
     throw const EngineException(
       'LINUX_USER_SESSION_REQUIRED',
-      'Usque cannot run as root.',
+      'Gate cannot run as root.',
     );
   }
   final runtime = environment['XDG_RUNTIME_DIR'];

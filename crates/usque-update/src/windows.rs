@@ -1,13 +1,12 @@
 use std::{
     collections::HashSet,
-    ffi::OsStr,
+    ffi::{OsStr, c_void},
     fs::{self, File},
     io::{self, Read},
     os::windows::ffi::OsStrExt,
     path::{Path, PathBuf},
     process::{Child, Command, Stdio},
-    ptr,
-    thread,
+    ptr, thread,
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
@@ -17,12 +16,14 @@ use thiserror::Error;
 use usque_platform::windows_authenticode::{
     AuthenticodeError, signer_fingerprint, verify_same_signer,
 };
-use zip::ZipArchive;
 use windows_sys::Win32::{
     Foundation::{
-        CloseHandle, ERROR_MORE_DATA, ERROR_NO_MORE_ITEMS, ERROR_SUCCESS,
+        CloseHandle, ERROR_CANCELLED, ERROR_MORE_DATA, ERROR_NO_MORE_ITEMS, ERROR_SUCCESS,
         ERROR_SUCCESS_REBOOT_INITIATED, ERROR_SUCCESS_REBOOT_REQUIRED, HANDLE, HANDLE_FLAG_INHERIT,
         INVALID_HANDLE_VALUE, SetHandleInformation, WAIT_FAILED, WAIT_TIMEOUT,
+    },
+    Security::{
+        GetTokenInformation, OpenProcessToken, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation,
     },
     Storage::FileSystem::SYNCHRONIZE,
     System::{
@@ -33,10 +34,16 @@ use windows_sys::Win32::{
         },
         Console::{GetStdHandle, STD_ERROR_HANDLE, STD_INPUT_HANDLE, STD_OUTPUT_HANDLE},
         SystemInformation::GetSystemDirectoryW,
-        Threading::{OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, WaitForSingleObject},
+        Threading::{
+            GetCurrentProcess, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, WaitForSingleObject,
+        },
     },
-    UI::WindowsAndMessaging::{MB_ICONERROR, MB_ICONINFORMATION, MB_OK, MessageBoxW},
+    UI::{
+        Shell::{SW_SHOWNORMAL, ShellExecuteW},
+        WindowsAndMessaging::{MB_ICONERROR, MB_ICONINFORMATION, MB_OK, MessageBoxW},
+    },
 };
+use zip::ZipArchive;
 
 const UPGRADE_CODE: &str = "{076CF387-E447-4666-9153-2DA16049A390}";
 const MAX_PACKAGE_SIZE: u64 = 512 * 1024 * 1024;
@@ -185,17 +192,13 @@ impl ExpectedPackage {
             "gate-{version}-windows-{}.zip",
             arguments.variant.file_alias()
         );
-        let portable_variant_name = format!(
-            "gate-{version}-windows-{}.zip",
-            arguments.variant.as_str()
-        );
+        let portable_variant_name =
+            format!("gate-{version}-windows-{}.zip", arguments.variant.as_str());
         let msi_name = format!(
             "usque-v{version}-windows-{}.msi",
             arguments.variant.as_str()
         );
-        let format = if arguments
-            .expected_name
-            .eq_ignore_ascii_case(&portable_name)
+        let format = if arguments.expected_name.eq_ignore_ascii_case(&portable_name)
             || arguments
                 .expected_name
                 .eq_ignore_ascii_case(&portable_variant_name)
@@ -382,10 +385,152 @@ fn complete_portable_install(
     let install_dir = gui_path.parent().ok_or_else(|| {
         UpdateError::InvalidArgument("the installed GUI has no parent directory".to_owned())
     })?;
+    // A machine-wide installation (Program Files) is not writable by the user who
+    // started the update. Ask for elevation *before* touching any file, so the
+    // user sees one prompt instead of a half-applied update.
+    if !install_directory_is_writable(install_dir) && !is_elevated() {
+        relaunch_elevated(helper, arguments)?;
+        return Ok(0);
+    }
     install_portable(&arguments.package, install_dir)?;
     remove_package(&arguments.package);
     restart_gui(helper, gui_path)?;
     Ok(0)
+}
+
+/// Whether the update can replace files in `directory`.
+///
+/// A probe file is the only reliable answer: an access check can pass on a
+/// directory that still refuses the rename an update depends on.
+fn install_directory_is_writable(directory: &Path) -> bool {
+    let probe = directory.join(".gate-write-probe");
+    match fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(true)
+        .open(&probe)
+    {
+        Ok(_) => {
+            let _ = fs::remove_file(&probe);
+            true
+        }
+        Err(error) => error.kind() != io::ErrorKind::PermissionDenied,
+    }
+}
+
+fn is_elevated() -> bool {
+    // SAFETY: the token handle is closed before returning, and GetTokenInformation
+    // writes one TOKEN_ELEVATION into the live local it is handed.
+    unsafe {
+        let mut token: HANDLE = std::ptr::null_mut();
+        if OpenProcessToken(GetCurrentProcess(), TOKEN_QUERY, &mut token) == 0 {
+            return false;
+        }
+        let mut elevation = TOKEN_ELEVATION { TokenIsElevated: 0 };
+        let mut written = 0u32;
+        let ok = GetTokenInformation(
+            token,
+            TokenElevation,
+            &mut elevation as *mut TOKEN_ELEVATION as *mut c_void,
+            std::mem::size_of::<TOKEN_ELEVATION>() as u32,
+            &mut written,
+        ) != 0;
+        CloseHandle(token);
+        ok && elevation.TokenIsElevated != 0
+    }
+}
+
+/// Restarts the handoff helper through the Windows elevation prompt.
+///
+/// The helper is already running with the arguments the elevated copy needs, so
+/// the command line is rebuilt from those arguments instead of being parsed back
+/// out of the process command line.
+fn relaunch_elevated(helper: &Path, arguments: &Arguments) -> Result<(), UpdateError> {
+    let mut parameters = String::new();
+    for argument in run_install_arguments(arguments) {
+        parameters.push(' ');
+        parameters.push_str(&quote_argument(&argument));
+    }
+    let file = wide_string(&helper.to_string_lossy());
+    let parameter_text = wide_string(parameters.trim_start());
+    let verb = wide_string("runas");
+    // SAFETY: every pointer refers to a NUL-terminated wide string that outlives
+    // the call; ShellExecuteW copies what it needs and the return value is the
+    // documented shell error channel, not an owned handle.
+    let result = unsafe {
+        ShellExecuteW(
+            std::ptr::null_mut(),
+            verb.as_ptr(),
+            file.as_ptr(),
+            parameter_text.as_ptr(),
+            std::ptr::null(),
+            SW_SHOWNORMAL,
+        )
+    };
+    let code = result as isize;
+    if code > 32 {
+        return Ok(());
+    }
+    if code == ERROR_CANCELLED as isize {
+        return Err(UpdateError::InvalidArgument(
+            "Gate needs administrator approval to update this installation".to_owned(),
+        ));
+    }
+    Err(UpdateError::Windows(
+        "ShellExecuteW",
+        io::Error::from_raw_os_error(code as i32),
+    ))
+}
+
+fn run_install_arguments(arguments: &Arguments) -> Vec<String> {
+    let mut values = vec!["--run-install".to_owned()];
+    values.extend(package_arguments(arguments));
+    if let Some(parent_pid) = arguments.parent_pid {
+        values.push("--parent-pid".to_owned());
+        values.push(parent_pid.to_string());
+    }
+    if let Some(gui_path) = arguments.gui_path.as_deref() {
+        values.push("--gui-path".to_owned());
+        values.push(gui_path.to_string_lossy().into_owned());
+    }
+    values
+}
+
+/// Quotes one argument the way CommandLineToArgvW parses it back.
+fn quote_argument(value: &str) -> String {
+    if !value.is_empty() && !value.contains([' ', '\t', '"']) {
+        return value.to_owned();
+    }
+    let mut quoted = String::with_capacity(value.len() + 2);
+    quoted.push('"');
+    let mut backslashes = 0usize;
+    for character in value.chars() {
+        match character {
+            '\\' => backslashes += 1,
+            '"' => {
+                for _ in 0..backslashes * 2 + 1 {
+                    quoted.push('\\');
+                }
+                backslashes = 0;
+                quoted.push('"');
+                continue;
+            }
+            _ => {}
+        }
+        if character != '\\' {
+            backslashes = 0;
+            quoted.push(character);
+        }
+    }
+    for _ in 0..backslashes * 2 {
+        quoted.push('\\');
+    }
+    quoted.push('"');
+    quoted
+}
+
+fn wide_string(value: &str) -> Vec<u16> {
+    value.encode_utf16().chain(std::iter::once(0)).collect()
 }
 
 fn install_portable(package: &Path, install_dir: &Path) -> Result<(), UpdateError> {
@@ -394,10 +539,8 @@ fn install_portable(package: &Path, install_dir: &Path) -> Result<(), UpdateErro
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default()
         .as_nanos();
-    let staging = std::env::temp_dir().join(format!(
-        "GatePortable-{}-{unique}",
-        std::process::id()
-    ));
+    let staging =
+        std::env::temp_dir().join(format!("GatePortable-{}-{unique}", std::process::id()));
     fs::create_dir(&staging)?;
     let result = install_portable_staged(package, &install_dir, &staging);
     let _ = fs::remove_dir_all(&staging);
@@ -513,7 +656,6 @@ fn clear_read_only(path: &Path) -> bool {
     fs::set_permissions(path, permissions).is_ok()
 }
 
-
 /// The engine and helper sidecars can outlive the GUI by a moment, and Windows
 /// keeps a mapped executable locked until that process really exits. Treat a
 /// sharing violation as transient and retry instead of failing the update.
@@ -587,8 +729,9 @@ fn write_install_manifest(root: &Path, installed: &[PathBuf]) -> Result<(), Upda
         .map(|path| path.to_string_lossy().replace('\\', "/"))
         .collect();
     let payload = serde_json::json!({ "files": files });
-    let body = serde_json::to_vec_pretty(&payload)
-        .map_err(|_| UpdateError::InvalidArchive("the install manifest is not writable".to_owned()))?;
+    let body = serde_json::to_vec_pretty(&payload).map_err(|_| {
+        UpdateError::InvalidArchive("the install manifest is not writable".to_owned())
+    })?;
     fs::write(root.join(PORTABLE_MANIFEST), body)?;
     Ok(())
 }
@@ -1380,7 +1523,10 @@ mod tests {
         install_portable(&staging, &install).expect("install portable archive");
 
         assert_eq!(fs::read(install.join("gate.exe")).unwrap(), b"new-gui");
-        assert_eq!(fs::read(install.join("usque-engine.exe")).unwrap(), b"new-engine");
+        assert_eq!(
+            fs::read(install.join("usque-engine.exe")).unwrap(),
+            b"new-engine"
+        );
         assert_eq!(fs::read(install.join("data/app.so")).unwrap(), b"new-app");
         assert_eq!(fs::read(install.join("notes.txt")).unwrap(), b"mine");
         assert!(!install.join("data/stale-plugin.dll").exists());
@@ -1397,7 +1543,10 @@ mod tests {
     fn portable_install_keeps_the_users_own_directories() {
         let root = scratch_directory("gate-portable-user-dirs");
         let staging = root.join("archive.zip");
-        write_archive(&staging, &[("gate.exe", b"new-gui"), ("data/app.so", b"new-app")]);
+        write_archive(
+            &staging,
+            &[("gate.exe", b"new-gui"), ("data/app.so", b"new-app")],
+        );
         let install = root.join("install");
         // The user organised the extracted folder; an empty directory of their
         // own is not a leftover and must survive the update.
@@ -1407,8 +1556,14 @@ mod tests {
 
         install_portable(&staging, &install).expect("install portable archive");
 
-        assert!(install.join("notes").is_dir(), "the user's directory was removed");
-        assert!(!install.join("data/old").exists(), "an empty Gate directory was kept");
+        assert!(
+            install.join("notes").is_dir(),
+            "the user's directory was removed"
+        );
+        assert!(
+            !install.join("data/old").exists(),
+            "an empty Gate directory was kept"
+        );
         let _ = fs::remove_dir_all(root);
     }
 
@@ -1416,12 +1571,20 @@ mod tests {
     fn portable_install_replaces_a_read_only_file() {
         let root = scratch_directory("gate-portable-read-only");
         let staging = root.join("archive.zip");
-        write_archive(&staging, &[("gate.exe", b"new-gui"), ("usque-engine.exe", b"new-engine")]);
+        write_archive(
+            &staging,
+            &[
+                ("gate.exe", b"new-gui"),
+                ("usque-engine.exe", b"new-engine"),
+            ],
+        );
         let install = root.join("install");
         fs::create_dir_all(&install).expect("create install");
         let engine = install.join("usque-engine.exe");
         fs::write(&engine, b"old-engine").expect("write old engine");
-        let mut permissions = fs::metadata(&engine).expect("read old permissions").permissions();
+        let mut permissions = fs::metadata(&engine)
+            .expect("read old permissions")
+            .permissions();
         permissions.set_readonly(true);
         fs::set_permissions(&engine, permissions).expect("make the old engine read only");
 
@@ -1513,16 +1676,16 @@ mod tests {
             }
         }
 
-        let published =
-            ExpectedPackage::from_arguments(&arguments("gate-99.0.0-windows-x64.zip"))
-                .expect("published portable name");
+        let published = ExpectedPackage::from_arguments(&arguments("gate-99.0.0-windows-x64.zip"))
+            .expect("published portable name");
         assert_eq!(published.format, PackageFormat::PortableZip);
         let variant_name =
             ExpectedPackage::from_arguments(&arguments("gate-99.0.0-windows-x64-v2.zip"))
                 .expect("internal variant portable name");
         assert_eq!(variant_name.format, PackageFormat::PortableZip);
-        let legacy = ExpectedPackage::from_arguments(&arguments("usque-v99.0.0-windows-x64-v2.msi"))
-            .expect("legacy MSI name");
+        let legacy =
+            ExpectedPackage::from_arguments(&arguments("usque-v99.0.0-windows-x64-v2.msi"))
+                .expect("legacy MSI name");
         assert_eq!(legacy.format, PackageFormat::Msi);
         assert!(
             ExpectedPackage::from_arguments(&arguments("gate-99.0.0-windows-arm64.zip")).is_err()
