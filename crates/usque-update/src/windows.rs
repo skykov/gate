@@ -1,6 +1,6 @@
 use std::{
     collections::HashSet,
-    ffi::{OsStr, c_void},
+    ffi::OsStr,
     fs::{self, File},
     io::{self, Read},
     os::windows::ffi::OsStrExt,
@@ -22,9 +22,7 @@ use windows_sys::Win32::{
         ERROR_SUCCESS_REBOOT_INITIATED, ERROR_SUCCESS_REBOOT_REQUIRED, HANDLE, HANDLE_FLAG_INHERIT,
         INVALID_HANDLE_VALUE, SetHandleInformation, WAIT_FAILED, WAIT_TIMEOUT,
     },
-    Security::{
-        GetTokenInformation, OpenProcessToken, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation,
-    },
+    Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation},
     Storage::FileSystem::SYNCHRONIZE,
     System::{
         ApplicationInstallationAndServicing::{
@@ -35,12 +33,15 @@ use windows_sys::Win32::{
         Console::{GetStdHandle, STD_ERROR_HANDLE, STD_INPUT_HANDLE, STD_OUTPUT_HANDLE},
         SystemInformation::GetSystemDirectoryW,
         Threading::{
-            GetCurrentProcess, OpenProcess, PROCESS_QUERY_LIMITED_INFORMATION, WaitForSingleObject,
+            GetCurrentProcess, OpenProcess, OpenProcessToken, PROCESS_QUERY_LIMITED_INFORMATION,
+            WaitForSingleObject,
         },
     },
     UI::{
-        Shell::{SW_SHOWNORMAL, ShellExecuteW},
-        WindowsAndMessaging::{MB_ICONERROR, MB_ICONINFORMATION, MB_OK, MessageBoxW},
+        Shell::ShellExecuteW,
+        WindowsAndMessaging::{
+            MB_ICONERROR, MB_ICONINFORMATION, MB_OK, MessageBoxW, SW_SHOWNORMAL,
+        },
     },
 };
 use zip::ZipArchive;
@@ -431,7 +432,7 @@ fn is_elevated() -> bool {
         let ok = GetTokenInformation(
             token,
             TokenElevation,
-            &mut elevation as *mut TOKEN_ELEVATION as *mut c_void,
+            std::ptr::addr_of_mut!(elevation).cast(),
             std::mem::size_of::<TOKEN_ELEVATION>() as u32,
             &mut written,
         ) != 0;
