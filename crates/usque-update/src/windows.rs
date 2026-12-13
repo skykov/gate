@@ -145,18 +145,32 @@ pub fn run() -> Result<i32, UpdateError> {
     }
     if arguments.install {
         let result = begin_install(&helper, &arguments, &metadata);
-        if result.is_err() {
+        // A declined elevation prompt is not a failed package: keeping it means
+        // the next attempt installs what was already verified instead of making
+        // the user download a hundred megabytes again.
+        if result.is_err() && !matches!(result, Err(UpdateError::NeedsApproval)) {
             remove_package(&arguments.package);
         }
         return result.map(|()| 0);
     }
     let result = complete_install(&helper, &arguments, &metadata);
     if result.is_err() {
-        remove_package(&arguments.package);
+        let needs_approval = matches!(result, Err(UpdateError::NeedsApproval));
+        if !needs_approval {
+            remove_package(&arguments.package);
+        }
         if matches!(result, Err(UpdateError::Relaunch)) {
             show_message(
                 "Gate was updated",
                 "The new version is installed. Start it from the Start menu or the shortcut you use.",
+                false,
+            );
+        } else if needs_approval {
+            show_message(
+                "Gate needs administrator approval",
+                "Windows did not allow the update to replace this installation. \
+                 Keep the verified package, start Gate again as administrator, and the \
+                 update finishes without another download.",
                 false,
             );
         } else {
@@ -165,6 +179,11 @@ pub fn run() -> Result<i32, UpdateError> {
                 "The update could not be completed. The previous Gate version will be opened again.",
                 true,
             );
+        }
+        if needs_approval {
+            // The user is still looking at the running Gate: leave its window
+            // alone and keep the package for the elevated attempt.
+            return result.map(|()| 0);
         }
         if let Some(gui_path) = arguments.gui_path.as_deref() {
             let _ = restart_gui(&helper, gui_path);
@@ -497,9 +516,7 @@ fn relaunch_elevated(helper: &Path, arguments: &Arguments) -> Result<(), UpdateE
         return Ok(());
     }
     if code == ERROR_CANCELLED as isize {
-        return Err(UpdateError::InvalidArgument(
-            "Gate needs administrator approval to update this installation".to_owned(),
-        ));
+        return Err(UpdateError::NeedsApproval);
     }
     Err(UpdateError::Windows(
         "ShellExecuteW",
@@ -1426,6 +1443,8 @@ pub enum UpdateError {
     ParentExitTimeout,
     #[error("Gate was updated but could not be started again")]
     Relaunch,
+    #[error("Gate needs administrator approval to update this installation")]
+    NeedsApproval,
     #[error("the portable update archive cannot be read: {0}")]
     InvalidArchive(String),
     #[error("the portable update archive contains an unsafe path")]
