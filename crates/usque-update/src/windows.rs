@@ -596,6 +596,13 @@ fn install_portable_staged(
     staging: &Path,
 ) -> Result<(), UpdateError> {
     let mut files = extract_portable(package, staging)?;
+    // An archive that wraps everything in a folder still extracts cleanly, but
+    // the launcher then lands beside the install instead of in it, and the prune
+    // that follows would delete the launcher the user starts. Refuse it while
+    // nothing on disk has changed yet.
+    if !files.iter().any(|path| is_launcher(path)) {
+        return Err(UpdateError::UnsupportedArchiveEntry);
+    }
     // Replace the launcher last: an interrupted copy then leaves the previous
     // GUI in place instead of pairing a new front end with stale sidecars.
     files.sort_by_key(|path| is_launcher(path));
@@ -1838,6 +1845,25 @@ mod tests {
 
         assert_eq!(fs::read(&engine).unwrap(), b"new-engine");
         assert!(!fs::metadata(&engine).unwrap().permissions().readonly());
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn an_archive_that_wraps_its_launcher_in_a_folder_is_refused() {
+        // Extracting it would leave Gate.exe under <install>/bundle/, and the
+        // prune that follows removes the launcher that is not in the manifest
+        // any more — the user loses the program they just updated.
+        let root = scratch_directory("gate-portable-wrapped");
+        let staging = root.join("archive.zip");
+        write_archive(&staging, &[("bundle/gate.exe", b"new-gui")]);
+        let install = root.join("install");
+        fs::create_dir_all(&install).expect("create install");
+        fs::write(install.join("gate.exe"), b"old-gui").expect("write old gui");
+
+        install_portable(&staging, &install).expect_err("a wrapped launcher must be refused");
+
+        assert_eq!(fs::read(install.join("gate.exe")).unwrap(), b"old-gui");
+        assert!(!install.join("bundle").exists());
         let _ = fs::remove_dir_all(root);
     }
 
