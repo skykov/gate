@@ -101,6 +101,15 @@ class GuiLog {
       );
     } on Object {
       // Logging is best effort: the caller already has a failure to report.
+      // A redirected or locked profile directory is the common cause, so the
+      // record still lands in the temp directory where support can find it.
+      try {
+        File(
+          '${Directory.systemTemp.path}${Platform.pathSeparator}gate-gui-fallback.jsonl',
+        ).writeAsStringSync('${jsonEncode(entry)}\n', mode: FileMode.append);
+      } on Object {
+        // Nothing left to try; the failure is already reported elsewhere.
+      }
     }
   }
 }

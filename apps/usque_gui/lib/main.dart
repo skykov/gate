@@ -5,12 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'app.dart';
+import 'core/gui_log.dart';
 import 'services/gui_startup_observation.dart';
 import 'services/linux_preferences_store.dart';
 import 'state/window_frame.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  GuiLog.instance.record('app', 'started', detail: GuiLog.instance.path);
   if (!kIsWeb && Platform.isLinux) {
     LinuxPreferencesStore.register();
   }
