@@ -14,8 +14,10 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import json
 import pathlib
 import re
+from urllib.parse import quote
 
 
 def describe(root: pathlib.Path, pattern: str) -> tuple[str, int, str] | None:
@@ -25,6 +27,38 @@ def describe(root: pathlib.Path, pattern: str) -> tuple[str, int, str] | None:
     path = matches[0]
     data = path.read_bytes()
     return path.name, len(data), hashlib.sha256(data).hexdigest()
+
+
+def published_urls(root: pathlib.Path) -> tuple[dict[str, str], str]:
+    """Map each file name to the URL the client actually downloads from.
+
+    The page used to print package names as plain text, so "download from this
+    page" shipped people a name they had to assemble by hand. The URLs live in
+    the `latest.json` published beside the packages; the installer is not one of
+    its artifacts, so it falls back to the origin's files path.
+    """
+    manifest = root / "latest.json"
+    urls: dict[str, str] = {}
+    origin = "https://dl.903333.xyz"
+    mirror_base = ""
+    if manifest.exists():
+        try:
+            payload = json.loads(manifest.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            payload = {}
+        notes = payload.get("notes_url")
+        if isinstance(notes, str):
+            match = re.match(r"^(https?://[^/]+)/", notes)
+            if match:
+                origin = match.group(1)
+        for artifact in payload.get("artifacts", []) or []:
+            url = artifact.get("url")
+            name = pathlib.PurePosixPath(str(url or "")).name
+            if name and isinstance(url, str):
+                urls[name] = url
+                if not mirror_base:
+                    mirror_base = url.rsplit("/", 1)[0]
+    return urls, mirror_base or f"{origin}/files"
 
 
 def render_inline(text: str) -> str:
@@ -49,13 +83,20 @@ def human(size: int | None) -> str:
     return f"{size / 1024:.0f} kB"
 
 
-def artefact_row(label: str, described: tuple[str, int, str] | None) -> str:
+def artefact_row(
+    label: str,
+    described: tuple[str, int, str] | None,
+    urls: dict[str, str],
+    mirror_base: str,
+) -> str:
     if described is None:
         return ""
     name, size, digest = described
+    href = urls.get(name) or f"{mirror_base}/{quote(name)}"
     return (
         "      <li>\n"
-        f"        <strong>{html.escape(label)}</strong> — <code>{html.escape(name)}</code>"
+        f"        <strong>{html.escape(label)}</strong> — "
+        f'<a href="{html.escape(href, quote=True)}"><code>{html.escape(name)}</code></a>'
         f"（{human(size)}）\n"
         f'        <div class="sha">SHA-256 <code>{digest}</code></div>\n'
         "      </li>\n"
@@ -92,6 +133,8 @@ def main() -> int:
             "    <h2>本次改动</h2>\n    <ul>\n" + "\n".join(bullets) + "\n    </ul>\n"
         )
 
+    urls, mirror_base = published_urls(args.artifacts)
+
     page = f"""<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -114,7 +157,7 @@ def main() -> int:
 {highlights}
     <h2>下载</h2>
     <ul>
-{artefact_row("Windows 便携包（内置更新用这个）", windows)}{artefact_row("Windows 安装包", setup)}{artefact_row("Android APK（arm64-v8a）", android)}    </ul>
+{artefact_row("Windows 便携包（内置更新用这个）", windows, urls, mirror_base)}{artefact_row("Windows 安装包", setup, urls, mirror_base)}{artefact_row("Android APK（arm64-v8a）", android, urls, mirror_base)}    </ul>
 
     <h2>安装与升级</h2>
     <ul>
