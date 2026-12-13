@@ -60,6 +60,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_version_bump_collateral
       - name: Release notes links
         run: python3 -m unittest tool.tests.test_gate_release_notes
+      - name: Localised strings
+        run: python3 -m unittest tool.tests.test_l10n_duplicate_words
       - name: Install pinned Flutter
         run: |
           git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
