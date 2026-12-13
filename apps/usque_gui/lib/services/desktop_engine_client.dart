@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:flutter/foundation.dart';
 
+import '../core/windows_paths.dart';
 import '../models/app_models.dart';
 import '../models/diagnostics_models.dart';
 import 'control_codec.dart';
@@ -1088,8 +1089,8 @@ class DesktopEngineClient
         'In-app package installation is available only on Windows and Android.',
       );
     }
-    final localAppData = Platform.environment['LOCALAPPDATA'];
-    if (localAppData == null || localAppData.isEmpty) {
+    final localAppData = windowsLocalAppData();
+    if (localAppData == null) {
       throw const EngineException(
         'UPDATE_STORAGE_UNAVAILABLE',
         'Windows did not provide the current user application-data directory.',

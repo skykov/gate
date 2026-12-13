@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'windows_paths.dart';
+
 /// Records the failures that the UI turns into a banner.
 ///
 /// The banner text stays short and human, which leaves support with nothing to
@@ -36,8 +38,8 @@ class GuiLog {
     if (_resolved != null) return _resolved!.isEmpty ? null : _resolved;
     final String base;
     if (Platform.isWindows) {
-      final local = Platform.environment['LOCALAPPDATA'];
-      base = local == null || local.isEmpty
+      final local = windowsLocalAppData();
+      base = local == null
           ? ''
           : '$local${Platform.pathSeparator}Usque'
               '${Platform.pathSeparator}logs';
