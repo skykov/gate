@@ -82,6 +82,9 @@ $py = 'C:\Users\wangx\AppData\Roaming\dsh-desktop\harness\dsh-runtimes\dsh-prima
    atomic swap through temporary names, a rollback path and a backup under
    `/srv/gate-backups/`. Copy the three packages to the server first (the origin
    pulls them from the mirror at LAN speed), then run the script with `sudo -n`.
+   The script writes `publication.json` into the **stage directory**, not the
+   served root, so pull it back before `/tmp` is cleared:
+   `scp ubuntu@HOST:/tmp/gate-final-<run>/publication.json <release-dir>/server-publication.json`.
 4. Re-check the public URLs with `tool/gate_verify_release.py --url` or the
    project's public-verification script; a green origin is not proof that
    Cloudflare is serving the new bytes.
