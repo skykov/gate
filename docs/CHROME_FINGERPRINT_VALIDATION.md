@@ -1,13 +1,13 @@
 # Chrome ClientHello compatibility experiment
 
-Date: 2026-10-14. Scope: [issue #110](https://github.com/GeorgeXie2333/usque-app/issues/110),
+Date: 2026-10-14. Scope: [issue #110](https://github.com/GeorgeXie2333/gate-app/issues/110),
 authenticated Cloudflare WARP MASQUE CONNECT-IP over H2 and H3.
 
 ## Candidate and fingerprint
 
 The experiment starts from `6532958a642fe9e9729f22dab3330ce1ca09f0cd` with
 the test changes in this working tree. The test-only implementation is in
-[`chrome_fingerprint_tests.rs`](../crates/usque-transport/src/chrome_fingerprint_tests.rs).
+[`chrome_fingerprint_tests.rs`](../crates/gate-transport/src/chrome_fingerprint_tests.rs).
 Every injection point and probe field is under `cfg(test)`. Normal applications
 do not expose or activate this profile.
 
@@ -70,7 +70,7 @@ cargo fmt --all --check
 & .\tool\build_windows_rust_release.ps1 -Variant x64-v2
 ```
 
-After the helper compiles the tests, identify the `usque_transport-*.exe` named
+After the helper compiles the tests, identify the `gate_transport-*.exe` named
 in its output. Run only that executable with the exact ignored test name:
 
 ```powershell
@@ -105,7 +105,7 @@ This establishes that the tested Cloudflare WARP endpoint accepts both of
 these ClientHello profiles. It does not establish compatibility with every
 Chrome version, account type, endpoint, network or optional TLS extension.
 
-The final test binary was `usque_transport-973c734d8695012e.exe`, SHA-256
+The final test binary was `gate_transport-973c734d8695012e.exe`, SHA-256
 `885203b2dd1d82fb15091384405f8e7bc81c51bb6974d7c0c76603f85cc552fe`.
 The local eight-file source manifest `target/issue110-chrome/source-hashes.json`
 has SHA-256
@@ -124,7 +124,7 @@ The following checks completed for the tested source:
 | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test` | Passed: 1,727 tests; nine explicitly ignored |
 | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2` | Passed: Windows x64-v2 release compile only |
 | Exact ignored live-test command above | Passed separately: one test, 12 authenticated CONNECT-IP successes |
-| `cargo tree --locked -p usque-transport --edges normal,build,features --prefix none` | No probe ML-KEM feature or Brotli decoder in the production dependency graph |
+| `cargo tree --locked -p gate-transport --edges normal,build,features --prefix none` | No probe ML-KEM feature or Brotli decoder in the production dependency graph |
 | Android device, OS VPN lifecycle and external leak validation | `not_run`; outside this socket-only compatibility experiment |
 
 Initial native attempts exposed two environment limitations: the sandbox

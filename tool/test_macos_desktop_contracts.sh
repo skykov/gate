@@ -12,18 +12,18 @@ cat > "$CONTENTS/Info.plist" <<'PLIST'
   <key>CFBundlePackageType</key><string>APPL</string>
 </dict></plist>
 PLIST
-xcrun actool "$TASK_ROOT/apps/usque_gui/macos/Runner/Assets.xcassets" \
+xcrun actool "$TASK_ROOT/apps/gate_gui/macos/Runner/Assets.xcassets" \
   --compile "$CONTENTS/Resources" --platform macosx --minimum-deployment-target 13.0 \
   --target-device mac --output-format human-readable-text
-for strings_file in "$TASK_ROOT"/apps/usque_gui/macos/Runner/*.lproj/UsqueNative.strings; do
+for strings_file in "$TASK_ROOT"/apps/gate_gui/macos/Runner/*.lproj/gatenative.strings; do
   locale_dir="$(basename "$(dirname "$strings_file")")"
   mkdir -p "$CONTENTS/Resources/$locale_dir"
-  cp "$strings_file" "$CONTENTS/Resources/$locale_dir/UsqueNative.strings"
+  cp "$strings_file" "$CONTENTS/Resources/$locale_dir/gatenative.strings"
 done
 xcrun swiftc -swift-version 5 -parse-as-library -target "$(uname -m)-apple-macos13.0" \
   -module-cache-path "$TASK_ROOT/.toolchains/cache/clang" \
-  "$TASK_ROOT/apps/usque_gui/macos/Runner/NativeLocalization.swift" \
-  "$TASK_ROOT/apps/usque_gui/macos/Runner/DesktopContracts.swift" \
-  "$TASK_ROOT/apps/usque_gui/macos/RunnerTests/DesktopContractMain.swift" \
+  "$TASK_ROOT/apps/gate_gui/macos/Runner/NativeLocalization.swift" \
+  "$TASK_ROOT/apps/gate_gui/macos/Runner/DesktopContracts.swift" \
+  "$TASK_ROOT/apps/gate_gui/macos/RunnerTests/DesktopContractMain.swift" \
   -o "$CONTENTS/MacOS/desktop-contracts"
-"$CONTENTS/MacOS/desktop-contracts" "$TASK_ROOT/apps/usque_gui/macos/Runner/Base.lproj/MainMenu.xib"
+"$CONTENTS/MacOS/desktop-contracts" "$TASK_ROOT/apps/gate_gui/macos/Runner/Base.lproj/MainMenu.xib"

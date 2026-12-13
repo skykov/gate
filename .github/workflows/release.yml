@@ -200,7 +200,7 @@ jobs:
           "GATE_FLUTTER_ENGINE_ROOT=$engineDirectory" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Build locked Flutter host
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         shell: pwsh
         run: |
           $engineSource = Join-Path $env:GATE_FLUTTER_ENGINE_ROOT "flutter/engine/src"
@@ -232,7 +232,7 @@ jobs:
         shell: pwsh
         run: |
           $releaseDirectory = (
-            Resolve-Path "apps/usque_gui/build/windows/${{ matrix.flutter_arch }}/runner/Release"
+            Resolve-Path "apps/gate_gui/build/windows/${{ matrix.flutter_arch }}/runner/Release"
           ).Path
           python tool/flutter_windows_release_engine.py verify-staged `
             --dll (Join-Path $releaseDirectory "flutter_windows.dll") --build-root "$env:GATE_FLUTTER_ENGINE_ROOT" `
@@ -629,11 +629,11 @@ jobs:
           echo "GATE_ANDROID_KEYSTORE=$keystore" >> "$GITHUB_ENV"
 
       - name: Resolve locked Flutter packages
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: flutter --suppress-analytics pub get --enforce-lockfile
 
       - name: Build signed split and universal APKs
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         env:
           GATE_ANDROID_ABI: all
         run: |
@@ -660,7 +660,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          source_dir="apps/usque_gui/build/app/outputs/flutter-apk"
+          source_dir="apps/gate_gui/build/app/outputs/flutter-apk"
           android_sdk="${ANDROID_SDK_ROOT:-${ANDROID_HOME:-}}"
           test -n "$android_sdk"
           declare -A expected_abis=(
@@ -669,7 +669,7 @@ jobs:
             [app-x86_64-release.apk]="x86_64"
             [app-release.apk]="arm64-v8a armeabi-v7a x86_64"
           )
-          base_version_code="$(sed -nE 's/^version: [^+]+\+([0-9]+)\r?$/\1/p' apps/usque_gui/pubspec.yaml)"
+          base_version_code="$(sed -nE 's/^version: [^+]+\+([0-9]+)\r?$/\1/p' apps/gate_gui/pubspec.yaml)"
           [[ "$base_version_code" =~ ^[1-9][0-9]*$ ]]
           declare -A abi_codes=(
             [app-arm64-v8a-release.apk]=2
@@ -699,7 +699,7 @@ jobs:
               exit 1
             }
             for abi in ${expected_abis[$name]}; do
-              grep -q "^lib/$abi/libusque_android\.so$" "$entries"
+              grep -q "^lib/$abi/libgate_android\.so$" "$entries"
             done
             if grep -Eq 'kernel_blob\.bin|libVkLayer_khronos_validation\.so' "$entries"; then
               echo "::error::$name contains a forbidden debug artifact."
@@ -714,7 +714,7 @@ jobs:
                 echo "::error::$library in $name contains debug information."
                 exit 1
               fi
-            done < <(grep '/libusque_android\.so$' "$entries")
+            done < <(grep '/libgate_android\.so$' "$entries")
             count=$((count + 1))
           done
           test "$count" -eq 4
@@ -725,7 +725,7 @@ jobs:
           set -euo pipefail
           output="$RUNNER_TEMP/android-release"
           mkdir -p "$output"
-          source_dir="apps/usque_gui/build/app/outputs/flutter-apk"
+          source_dir="apps/gate_gui/build/app/outputs/flutter-apk"
           cp "$source_dir/app-arm64-v8a-release.apk" \
             "$output/usque-$RELEASE_TAG-android-arm64-v8a.apk"
           cp "$source_dir/app-x86_64-release.apk" \
@@ -764,7 +764,7 @@ jobs:
           test "$count" -eq 4
 
       - name: Archive matching Android Flutter symbols separately
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         shell: bash
         run: |
           set -euo pipefail
@@ -948,8 +948,8 @@ jobs:
             context="$(mktemp -d "$RUNNER_TEMP/sbom-context.XXXXXX")"
             cp "$artifact" "$context/"
             cp Cargo.lock "$context/"
-            cp apps/usque_gui/pubspec.lock "$context/"
-            cp apps/usque_gui/pubspec.yaml "$context/"
+            cp apps/gate_gui/pubspec.lock "$context/"
+            cp apps/gate_gui/pubspec.yaml "$context/"
             cp LICENSE.md "$context/"
             cp third_party/wintun-0.14.1/wintun/LICENSE.txt \
               "$context/WINTUN-LICENSE.txt"

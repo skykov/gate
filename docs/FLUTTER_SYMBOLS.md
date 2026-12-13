@@ -21,10 +21,10 @@ After committing the exact tested source, run from the repository root:
 
 ```powershell
 $sourceCommit = (git rev-parse HEAD).Trim()
-$version = ((Get-Content apps/usque_gui/pubspec.yaml | Where-Object { $_ -match '^version: ' }) -replace '^version:\s*', '').Trim()
+$version = ((Get-Content apps/gate_gui/pubspec.yaml | Where-Object { $_ -match '^version: ' }) -replace '^version:\s*', '').Trim()
 python tool/archive_flutter_symbols.py archive `
-  --artifact apps/usque_gui/build/windows/x64/runner/Release/data/app.so `
-  --symbols apps/usque_gui/build/symbols/windows `
+  --artifact apps/gate_gui/build/windows/x64/runner/Release/data/app.so `
+  --symbols apps/gate_gui/build/symbols/windows `
   --output dist/flutter-symbols --version $version --source-commit $sourceCommit `
   --platform windows --kind windows --architecture windows-x64
 ```

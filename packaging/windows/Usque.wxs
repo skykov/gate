@@ -113,7 +113,7 @@
       Guid="422D5D63-97E8-4B9A-89CF-C5C4C44BE55A">
       <File
         Id="GateGuiExecutable"
-        Source="!(bindpath.app)\usque.exe"
+        Source="!(bindpath.app)\Gate.exe"
         KeyPath="yes" />
       <RegistryValue
         Root="HKLM"
@@ -164,7 +164,7 @@
         Id="GateStartMenuShortcut"
         Name="Gate"
         Description="Gate"
-        Target="[INSTALLFOLDER]usque.exe"
+        Target="[INSTALLFOLDER]Gate.exe"
         WorkingDirectory="INSTALLFOLDER"
         Icon="GateProductIcon.ico"
         IconIndex="0"
@@ -270,7 +270,7 @@
         Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\Gate"
         Name="DisplayIcon"
         Type="string"
-        Value="[INSTALLFOLDER]usque.exe" />
+        Value="[INSTALLFOLDER]Gate.exe" />
       <RegistryValue
         Root="HKLM"
         Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\Gate"
@@ -429,7 +429,7 @@
 
       <!-- Flutter runtime, plug-ins, data, and assets not owned above. -->
       <Files Include="!(bindpath.app)\**" Directory="INSTALLFOLDER">
-        <Exclude Files="!(bindpath.app)\usque.exe" />
+        <Exclude Files="!(bindpath.app)\Gate.exe" />
         <Exclude Files="!(bindpath.app)\gate-engine.exe" />
         <Exclude Files="!(bindpath.app)\gate-agent.exe" />
         <Exclude Files="!(bindpath.app)\gate-uninstall.exe" />

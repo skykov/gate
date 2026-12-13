@@ -1,7 +1,7 @@
 # TLS fingerprint implementation validation
 
 Date: 2026-10-14. Scope: the production implementation of
-[issue #110](https://github.com/GeorgeXie2333/usque-app/issues/110) on local `dev`.
+[issue #110](https://github.com/GeorgeXie2333/gate-app/issues/110) on local `dev`.
 The [user guide](TLS_FINGERPRINT.md) describes the controls and their limits.
 
 The initial implementation results below precede the review fixes. The
@@ -89,7 +89,7 @@ SDK resolved from local configuration.
 | `python tool/check_repository_policy.py` | Passed using the verified Python 3.12 executable |
 | `git diff --check` | Passed |
 
-From `apps/usque_gui`:
+From `apps/gate_gui`:
 
 | Command | Result |
 | --- | --- |
@@ -101,7 +101,7 @@ From `apps/usque_gui`:
 | `flutter build windows --release --no-pub --split-debug-info=build/symbols/windows` | Passed; compile only |
 | `flutter build apk --debug --config-only --no-pub` | Passed; configuration only |
 
-From `apps/usque_gui/android`:
+From `apps/gate_gui/android`:
 
 | Command | Result |
 | --- | --- |
@@ -141,7 +141,7 @@ traffic and did not measure throughput. Its results apply to this account,
 endpoint, network and date; they do not establish every account type or endpoint,
 real ECH, complete Chrome traffic impersonation or native VPN cleanup.
 
-The test executable was `target/debug/deps/usque_transport-bcbfd1bead1fc724.exe`,
+The test executable was `target/debug/deps/gate_transport-bcbfd1bead1fc724.exe`,
 SHA-256 `15a99be68f9e94b285f8aa2d4a5f7f439ff7ad08f1dd9ca70e991dfe6ccc9f64`.
 This identifies the executed binary, not a complete source archive.
 
@@ -153,10 +153,10 @@ run only this named ignored test. Do not run the whole ignored suite.
 $env:GATE_LIVE_CHROME_PROBE = '1'
 $env:GATE_LIVE_CONFIG = '<authorized local Usque config.json path>'
 $env:GATE_LIVE_ENDPOINT = '162.159.199.2:443'
-& .\target\debug\deps\usque_transport-bcbfd1bead1fc724.exe 'chrome_fingerprint_tests::live::cloudflare_accepts_chrome_h2_and_h3_without_tun' --exact --ignored --nocapture --test-threads=1
+& .\target\debug\deps\gate_transport-bcbfd1bead1fc724.exe 'chrome_fingerprint_tests::live::cloudflare_accepts_chrome_h2_and_h3_without_tun' --exact --ignored --nocapture --test-threads=1
 ```
 
-The executable suffix changes with the build; use the `usque_transport-*.exe`
+The executable suffix changes with the build; use the `gate_transport-*.exe`
 reported by the helper for a new candidate. This command passed separately as
 one test with 12 authenticated CONNECT-IP successes. An unreachable default
 control cannot establish a Chrome-profile rejection.
@@ -221,7 +221,7 @@ The same command locations and pinned-toolchain requirements as above apply.
 | `python tool/check_repository_policy.py` | Passed using the verified Python 3.12 executable |
 | `git diff --check` | Passed |
 
-From `apps/usque_gui`:
+From `apps/gate_gui`:
 
 | Command | Result |
 | --- | --- |
@@ -233,7 +233,7 @@ From `apps/usque_gui`:
 | `flutter build windows --release --no-pub --split-debug-info=build/symbols/windows` | Passed; compile only |
 | `flutter build apk --debug --config-only --no-pub` | Passed; configuration only |
 
-From `apps/usque_gui/android`:
+From `apps/gate_gui/android`:
 
 | Command | Result |
 | --- | --- |
@@ -243,7 +243,7 @@ From `apps/usque_gui/android`:
 ### Post-review live and no-AES results
 
 The later test executable is again
-`target/debug/deps/usque_transport-bcbfd1bead1fc724.exe`, now SHA-256
+`target/debug/deps/gate_transport-bcbfd1bead1fc724.exe`, now SHA-256
 `d9fdd889a385e71853797b5f08aef8c550610ab216aa3a49fc7b25f0d3d04305`.
 The unchanged filename does not imply unchanged contents; the earlier binary
 hash and its original 12/12 result remain recorded above.
@@ -273,7 +273,7 @@ credential variables in the parent process or change system settings. The mask
 applies to x86/x86_64 and disables AES-NI only, not the machine's actual hardware.
 
 ```powershell
-$probeExecutable = (Resolve-Path '.\target\debug\deps\usque_transport-bcbfd1bead1fc724.exe').Path
+$probeExecutable = (Resolve-Path '.\target\debug\deps\gate_transport-bcbfd1bead1fc724.exe').Path
 $probeConfig = '<authorized local Usque config.json path>'
 foreach ($maskAes in @($false, $true)) {
     $start = [System.Diagnostics.ProcessStartInfo]::new($probeExecutable)

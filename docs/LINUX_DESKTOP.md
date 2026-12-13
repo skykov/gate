@@ -199,7 +199,7 @@ service**. Authorization or package-manager lock failures can be retried. A
 missing or incompatible deb/rpm installation requires reinstalling the same
 verified package format with its package manager.
 
-When the Agent refuses an Engine connection, `journalctl -u usque-agent` records
+When the Agent refuses an Engine connection, `journalctl -u gate-agent` records
 a `Linux Agent connection rejected` warning. It contains the stage, a fixed
 `linux_agent_rejection` code such as `trusted_file_links` or
 `engine_executable`, and an OS error number when one applies. It never contains
@@ -257,7 +257,7 @@ On a matching baseline build node, after the exact Rust and Flutter release
 builds, the compile-only packaging command is:
 
 ```shell
-python3 tool/linux_package.py --bundle apps/usque_gui/build/linux/x64/release/bundle --rust target/x86_64-unknown-linux-gnu/release --output target/linux-amd64 --architecture amd64 --version 0.4.0 --signing-key /absolute/path/to/ephemeral-test-key.pem --test-signing
+python3 tool/linux_package.py --bundle apps/gate_gui/build/linux/x64/release/bundle --rust target/x86_64-unknown-linux-gnu/release --output target/linux-amd64 --architecture amd64 --version 0.4.0 --signing-key /absolute/path/to/ephemeral-test-key.pem --test-signing
 ```
 
 Use the corresponding ARM64 paths on a native ARM64 node. Packages signed with

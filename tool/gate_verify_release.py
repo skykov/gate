@@ -32,7 +32,7 @@ RSA_PKCS1_SHA256 = 0x0103
 ANDROID_REQUIRED = [
     "AndroidManifest.xml",
     "classes.dex",
-    "lib/arm64-v8a/libusque_android.so",
+    "lib/arm64-v8a/libgate_android.so",
     "lib/arm64-v8a/libapp.so",
     "lib/arm64-v8a/libflutter.so",
 ]

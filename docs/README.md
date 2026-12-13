@@ -11,7 +11,7 @@ overview is available in [English](../README.md),
 Release 的说明及标签下文档。历史验收记录只适用于其注明的提交，不代表当前版本
 已经通过相同测试。
 
-For setup and practical tutorials, start with the Wiki: [English](https://github.com/GeorgeXie2333/usque-app/wiki/Home) / [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN).
+For setup and practical tutorials, start with the Wiki: [English](https://github.com/GeorgeXie2333/gate-app/wiki/Home) / [简体中文](https://github.com/GeorgeXie2333/gate-app/wiki/Home-zh-CN).
 
 设置步骤与实用教程见上述 Wiki 入口，中英文分别独立成页。
 
@@ -34,7 +34,7 @@ Continuous connection behavior and control compatibility: [English technical ref
 | [WARP via WireGuard](WARP_WIREGUARD.md) | Generate/import WARP configurations and edit endpoints / 生成、导入 WARP 配置与编辑端点 |
 | [Chain proxy](CHAIN_PROXY.md) | OpenVPN, WireGuard, WARP via WireGuard, Proton VPN, VPN Gate, HTTP, SOCKS5: configure, select and apply / 导入、选用与应用 |
 | [Native Proton VPN](PROTON_VPN.md) | Guest/account setup, manual verification, renewal, and platform/protocol limits / 游客与账号准备、人工验证、续期及平台与协议边界 |
-| Proton VPN over MASQUE: [English](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE) / [简体中文](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE-zh-CN) | Download a WireGuard configuration, import, apply, verify the exit and troubleshoot / 下载 WireGuard 配置、导入、应用、验证出口与排障 |
+| Proton VPN over MASQUE: [English](https://github.com/GeorgeXie2333/gate-app/wiki/Proton-VPN-over-MASQUE) / [简体中文](https://github.com/GeorgeXie2333/gate-app/wiki/Proton-VPN-over-MASQUE-zh-CN) | Download a WireGuard configuration, import, apply, verify the exit and troubleshoot / 下载 WireGuard 配置、导入、应用、验证出口与排障 |
 | [VPN Gate directory](VPN_GATE.md) | Manage the volunteer directory and favorites / 管理志愿服务器目录与收藏 |
 | [Experimental L4](L4_PROXY.md) | Enable TCP proxy mode and understand its traffic limits / 启用 TCP 代理模式及了解限制 |
 | [Experimental Zero Trust](ZERO_TRUST_EXPERIMENTAL.md) | Enrollment, unsupported features, and validation requirements / 实验性注册、限制与验证要求 |
@@ -60,7 +60,7 @@ Continuous connection behavior and control compatibility: [English technical ref
 | [macOS VPN Gate and TUN follow-up](MACOS_VPN_GATE_TUN_FOLLOWUP.md) | VPN Gate bootstrap path and system TUN validation limits on macOS / macOS 上 VPN Gate 引导路径与系统 TUN 验证边界 |
 | [Routing validation record](ROUTING_VALIDATION.md) | Workstation commands, results and unavailable isolated checks / 分流功能开发机验证与未运行的隔离检查 |
 | [Routing rule limit validation](ROUTING_LIMIT_VALIDATION.md) | 4096 rules per kind, payload sizes, Android handoff, checks and unavailable device validation / 规则上限、载荷大小、Android 跨进程交接、检查与未运行的设备验收 |
-| [GUI development](../apps/usque_gui/README.md) | Editing workflows and native UI conventions / 界面交互与布局约定 |
+| [GUI development](../apps/gate_gui/README.md) | Editing workflows and native UI conventions / 界面交互与布局约定 |
 | [Android TV input validation](ANDROID_TV_INPUT_VALIDATION.md) | D-pad editing, Back handling, automated checks and unavailable device validation / 方向键编辑、返回处理、自动化检查与未运行的设备验收 |
 | [Linux and WSL development](LINUX_DEVELOPMENT.md) | Native tools, debug UI preview, hot reload and checks / Linux 工具、模拟界面预览、热重载与检查 |
 | [Linux TUN repair validation](LINUX_TUN_REPAIR_VALIDATION.md) | Failure evidence, kernel egress selection, safe checks and pending VM acceptance / 失败证据、内核出口选择、安全检查与待运行的 VM 验收 |

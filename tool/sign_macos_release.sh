@@ -33,7 +33,7 @@ case "$mode" in
     ;;
   fixture|fixture-probe)
     # This job has no production credentials or release environment.
-    build_number=$(sed -nE 's/^version: [^+]+\+([0-9]+)$/\1/p' apps/usque_gui/pubspec.yaml)
+    build_number=$(sed -nE 's/^version: [^+]+\+([0-9]+)$/\1/p' apps/gate_gui/pubspec.yaml)
     MACOS_SIGNING_P12_PASSWORD=$(openssl rand -hex 32)
     export MACOS_SIGNING_P12_PASSWORD
     printf '%s\n' '[req]' 'distinguished_name=dn' '[dn]' '[signer]' \
@@ -71,6 +71,6 @@ if [[ "$mode" == fixture-probe ]]; then
   /usr/bin/codesign --verify --strict "$work/probe"
   exit 0
 fi
-python3 tool/macos_release.py --app "$RUNNER_TEMP/mac-app/Usque.app" --arch "$arch" \
+python3 tool/macos_release.py --app "$RUNNER_TEMP/mac-app/Gate.app" --arch "$arch" \
   --tag "$tag" --build-number "$build_number" --output "$RUNNER_TEMP/mac-dmg" --keychain "$keychain" \
   --identity "$identity" --fingerprint "$expected"

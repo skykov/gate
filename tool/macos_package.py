@@ -247,7 +247,7 @@ def reject_obsolete_browser_artifacts(app: Path) -> None:
     """Refuse old GUI outputs rather than silently shipping a removed browser."""
     for path in app.rglob("*"):
         if (
-            path.name.startswith("UsqueProtonVerification")
+            path.name.startswith("gateprotonverification")
             or path.name == "Chromium Embedded Framework.framework"
         ):
             raise ValueError(
@@ -563,7 +563,7 @@ def package(
         work = Path(directory)
         volume = work / "volume"
         volume.mkdir()
-        app = volume / "Usque.app"
+        app = volume / "Gate.app"
         machos = assemble_app(
             source,
             engine,
@@ -588,7 +588,7 @@ def package(
         )
         (volume / "Applications").symlink_to("/Applications")
         (volume / "DEVELOPMENT - READ ME.txt").write_text(
-            "Usque macOS development build\n\nDrag Usque.app to Applications to install.\n"
+            "Usque macOS development build\n\nDrag Gate.app to Applications to install.\n"
             "This ad-hoc build is not notarized. Production automatic installation is disabled.\n"
             "For system-wide TUN and the system proxy, authorize the macOS background service on the setup permissions page or install it later in Settings. Usque reopens automatically after the first installation.\n"
             "After repairing or updating an existing service, reopen Usque manually.\n"
@@ -647,7 +647,7 @@ def package(
             (output / (name + ".sha256")).write_text(
                 f"{manifest['artifact']['sha256']}  {name}\n", encoding="ascii"
             )
-        final_app = output / "Usque.app"
+        final_app = output / "Gate.app"
         if final_app.exists():
             shutil.rmtree(final_app)
         app.rename(final_app)
@@ -667,7 +667,7 @@ def build(
         raise ValueError("macOS development builds require a macOS host")
     import fcntl
 
-    metadata = (ROOT / "apps/usque_gui/pubspec.yaml").read_text(encoding="utf-8")
+    metadata = (ROOT / "apps/gate_gui/pubspec.yaml").read_text(encoding="utf-8")
     match = re.search(r"^version: (\S+)\+(\d+)$", metadata, re.MULTILINE)
     if match is None:
         raise ValueError("Flutter version/build number is missing")
@@ -704,7 +704,7 @@ def build(
                 "-p",
                 "gate-agent",
                 *(
-                    ["--features", "usque-engine/macos-test-tun,usque-agent/macos-test-tun"]
+                    ["--features", "gate-engine/macos-test-tun,gate-agent/macos-test-tun"]
                     if test_tun
                     else []
                 ),
@@ -716,7 +716,7 @@ def build(
             built = inspect_macho(ROOT / f"target/{target}/release/{helper}", architecture)
             if built.get("test_tun_enabled", False) != test_tun:
                 raise ValueError(f"Compiled TUN mode differs from requested mode in {helper}")
-        gui = ROOT / "apps/usque_gui"
+        gui = ROOT / "apps/gate_gui"
         run(
             ["bash", ROOT / "tool/build_macos_agent_maintenance.sh", architecture],
             cwd=ROOT,
@@ -739,7 +739,7 @@ def build(
             env=env,
         )
         return package(
-            gui / "build/macos/Build/Products/Release/Usque.app",
+            gui / "build/macos/Build/Products/Release/Gate.app",
             ROOT / f"target/{target}/release/gate-engine",
             None,
             output,

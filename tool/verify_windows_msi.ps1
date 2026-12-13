@@ -507,7 +507,7 @@ try {
     Assert-Equal $shortcut.Directory "UsqueProgramMenuFolder" "shortcut directory"
     Assert-Equal $shortcut.Name "Usque" "shortcut name"
     Assert-Equal $shortcut.Component "UsqueShortcutComponent" "shortcut component"
-    Assert-Equal $shortcut.Target "[INSTALLFOLDER]usque.exe" "non-advertised shortcut target"
+    Assert-Equal $shortcut.Target "[INSTALLFOLDER]Gate.exe" "non-advertised shortcut target"
     Assert-Equal $shortcut.Icon "UsqueProductIcon.ico" "shortcut icon"
     Assert-Equal $shortcut.IconIndex "0" "shortcut icon index"
     Assert-Equal $shortcut.WorkingDirectory "INSTALLFOLDER" "shortcut working directory"
@@ -847,7 +847,7 @@ try {
         }
     )
     foreach ($requiredFile in @(
-            "usque.exe",
+            "Gate.exe",
             "gate-engine.exe",
             "gate-agent.exe",
             "gate-uninstall.exe",

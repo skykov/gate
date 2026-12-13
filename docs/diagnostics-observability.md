@@ -193,7 +193,7 @@ connection-state phase without changing that state machine.
 
 ## Log ownership, bounds and health
 
-Desktop [logging.rs](../crates/usque-engine/src/logging.rs) gives a normalized
+Desktop [logging.rs](../crates/gate-engine/src/logging.rs) gives a normalized
 log directory one writer owner within the process. Producers format and filter
 bounded records, then enqueue without filesystem I/O. The owner serializes
 append, rotation, pruning, export capture and clear. Clear epochs prevent an
@@ -206,7 +206,7 @@ On reopen, an unfinished tail fragment is isolated before fresh records are
 accepted; recovery is counted and the invalid fragment remains rejectable.
 
 Android
-[AndroidLogStore.kt](../apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidLogStore.kt)
+[AndroidLogStore.kt](../apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidLogStore.kt)
 uses a bounded serial owner and directory locks for append, rotation, capture
 and clear. Service log snapshots include an ordered capture barrier; unavailable
 service snapshots can fall back to explicitly marked persisted-only reads.

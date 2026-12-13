@@ -6,7 +6,7 @@
 
 ## 现有支持面
 
-`ChainSource`（`apps/usque_gui/lib/models/chain_exit_models.dart:3-19`）已经能跑这些出口：
+`ChainSource`（`apps/gate_gui/lib/models/chain_exit_models.dart:3-19`）已经能跑这些出口：
 
 | 出口 | 凭据 | 需要什么 |
 | --- | --- | --- |
@@ -25,7 +25,7 @@
 ### 1. VPN Gate（已内置，最该做成默认）
 
 - 协议：OpenVPN over TCP/UDP，公共中继，无需账号。
-- 现状：`crates/usque-core/src/vpngate/` 已有镜像拉取、延迟探测与 `probe_port` 贯通。
+- 现状：`crates/gate-core/src/vpngate/` 已有镜像拉取、延迟探测与 `probe_port` 贯通。
 - 值得做的：中继质量波动大，选路策略比来源更重要。已在 1.0.3 里做了 15 分钟过期 + 本机 TCP 实测，继续按这个方向走。
 
 ### 2. Cloudflare WARP（已内置 WireGuard 变体）

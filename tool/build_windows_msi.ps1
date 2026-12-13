@@ -162,7 +162,7 @@ $uiExtension = "WixToolset.UI.wixext/5.0.2"
 $appRoot = Resolve-ExistingDirectory -Path $AppDirectory -Description "Application payload"
 
 $requiredFiles = @(
-    "usque.exe",
+    "Gate.exe",
     "gate-engine.exe",
     "gate-agent.exe",
     "gate-uninstall.exe",

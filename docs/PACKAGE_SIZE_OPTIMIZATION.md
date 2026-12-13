@@ -208,7 +208,7 @@ suites. Default-profile release binaries were rebuilt after native experiments
 and again for the final MSI. No experimental flags remain.
 
 ```powershell
-Set-Location apps/usque_gui
+Set-Location apps/gate_gui
 flutter pub get --enforce-lockfile
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze --no-pub
@@ -232,7 +232,7 @@ exit propagation. The full suite does not run a native VPN.
 ```powershell
 & ./tool/build_android_rust.ps1 -AbiFilter arm64-v8a -CargoAction clippy
 & ./tool/build_android_rust.ps1 -BuildProfile release -AbiFilter all -CargoAction build
-Set-Location apps/usque_gui
+Set-Location apps/gate_gui
 flutter pub get --enforce-lockfile
 flutter build apk --debug --config-only --no-pub
 Set-Location android

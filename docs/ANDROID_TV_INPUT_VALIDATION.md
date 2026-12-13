@@ -68,7 +68,7 @@ Python `3.12.14`; helper scripts used PowerShell 7.
 | `python tool/check_repository_policy.py` | passed in the independent 5751-file source snapshot; `REPOSITORY_POLICY_OK` |
 | `git diff --check` | passed |
 
-Flutter commands run in `apps/usque_gui`; Gradle commands run in its `android`
+Flutter commands run in `apps/gate_gui`; Gradle commands run in its `android`
 directory. Root helper commands run from the repository root. The aggregate
 check used the pinned Flutter bin and bundled Python on process-local PATH, with
 Ruff `0.16.0`, PSScriptAnalyzer `1.25.0` and Buf `1.72.0`.
@@ -135,7 +135,7 @@ the worker returned `Err(Proton(ConnectionFailure { kind: Transport, ... }))`
 instead of `Ok(())`. Rust source was unchanged in this follow-up.
 
 An additional diagnostic command,
-`& ./tool/build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction clippy -Package usque-transport`,
+`& ./tool/build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction clippy -Package gate-transport`,
 failed on `dead_code` (`InternalResponse.last_modified`) and `clippy::never_loop`
 in the standalone package's feature combination. The required workspace Clippy
 command passed, including a rerun. No lint suppression or Rust source change

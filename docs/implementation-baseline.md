@@ -88,18 +88,18 @@ editing and must raise the configuration schema from 12 to 13 only if 12 is
 still current.
 
 The desktop Dart codec is hand-written in
-`apps/usque_gui/lib/services/control_codec.dart`; its custom writer and reader
+`apps/gate_gui/lib/services/control_codec.dart`; its custom writer and reader
 skip wire fields explicitly rather than using generated Dart protobuf types.
 Fixed Dart wire goldens are in
-`apps/usque_gui/test/desktop_engine_client_test.dart`. Rust v1 wire snapshots
-are fixed byte constants and tests in `crates/usque-ipc/src/lib.rs`; there is no
+`apps/gate_gui/test/desktop_engine_client_test.dart`. Rust v1 wire snapshots
+are fixed byte constants and tests in `crates/gate-ipc/src/lib.rs`; there is no
 snapshot regeneration command, so new append-only fixtures must be reviewed
 and added explicitly.
 
 The compatibility commands are:
 
 ```text
-cargo test -p usque-ipc --all-targets --locked
+cargo test -p gate-ipc --all-targets --locked
 buf lint
 buf format --exit-code --diff
 buf breaking --against ".git#ref=<PR base SHA>" --against-config buf.yaml
@@ -119,7 +119,7 @@ The required impact searches in plan section 3.1 were run against this commit.
 The important conclusions are:
 
 - H2 CONNECT-IP calls `h2::client::handshake` directly in
-  `crates/usque-transport/src/h2.rs`. Its send path already uses
+  `crates/gate-transport/src/h2.rs`. Its send path already uses
   `reserve_capacity` and `poll_capacity`; it has no PING owner or explicit
   receive-window builder. `pin_refresh.rs` owns a separate H2 client that must
   not inherit future MASQUE flow-control tuning.
@@ -151,7 +151,7 @@ The important conclusions are:
   UDP/TCP sockets, and rejects responses from an old generation. No DoH or DoT
   resolver or encrypted connection pool exists.
 - Diagnostics already use the single engine framework under
-  `crates/usque-engine/src/diagnostics`. Flutter has reusable diagnostics
+  `crates/gate-engine/src/diagnostics`. Flutter has reusable diagnostics
   models/controller/screen and a `Sparkline`, but `AppSection` currently has
   only `home`, `profiles`, `proxy`, and `settings`; Diagnostics is opened from
   Settings rather than being a top-level section.

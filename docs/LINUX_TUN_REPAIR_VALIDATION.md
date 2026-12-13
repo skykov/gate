@@ -71,7 +71,7 @@ fixture, sandbox/SDK-path tool failures and missing Windows plugin symlinks; the
 | Windows Rust static | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction clippy` | passed |
 | Windows Rust tests | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test` | passed: 2019 tests, 13 ignored |
 | Windows Rust release | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2` | passed |
-| Linux Rust release | `cargo build --release --locked -p usque-engine -p usque-agent -p usque-update` | passed |
+| Linux Rust release | `cargo build --release --locked -p gate-engine -p gate-agent -p gate-update` | passed |
 | Protocol | `buf lint`; `buf format --exit-code --diff`; `buf breaking --against '.git#ref=HEAD'` | passed |
 | Aggregate static checks | `pwsh -NoProfile -File tool/check_source.ps1` | passed on WSL with the existing PowerShell executable |
 | Generated contract | `python tool/generate_diagnostics_contract.py --check` | passed |

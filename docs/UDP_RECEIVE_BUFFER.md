@@ -26,7 +26,7 @@ and Kill Switch behavior are unchanged.
 - No `SO_RCVBUFFORCE`, global sysctl, privilege escalation, runtime environment
   override, persisted setting or UI control is introduced. The policy added no
   configuration schema version; it shipped at schema 15. The supported schema
-  is defined by [the configuration source](../crates/usque-core/src/config/mod.rs).
+  is defined by [the configuration source](../crates/gate-core/src/config/mod.rs).
   Normal builds need no experiment flag.
 
 This changes an OS socket buffer, not the QUIC flow-control window, application

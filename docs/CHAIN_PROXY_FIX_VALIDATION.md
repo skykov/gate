@@ -68,16 +68,16 @@ cargo fmt --all --check
 & ./tool/build_windows_rust_release.ps1 -Variant x64-v2
 & ./tool/build_windows_rust_release.ps1 -Variant arm64
 python -X utf8 tool/check_openvpn_sources.py
-cargo clippy -p usque-openvpn --all-targets --features interop-test --locked -- -D warnings
-cargo test -p usque-openvpn --features interop-test --locked
+cargo clippy -p gate-openvpn --all-targets --features interop-test --locked -- -D warnings
+cargo test -p gate-openvpn --features interop-test --locked
 cargo test --manifest-path third_party/ts_netstack_smoltcp_core/Cargo.toml --lib --locked
 ```
 
 The optional supplied-file check uses `GATE_CHAIN_OVPN_TEST_FILE` with
-`cargo test -p usque-core --test chain_fix_regressions supplied_proton_file --locked -- --ignored`.
+`cargo test -p gate-core --test chain_fix_regressions supplied_proton_file --locked -- --ignored`.
 Only pass/fail and test names are logged; configuration contents are not printed.
 
-From `apps/usque_gui`, using the fixed SDK executables:
+From `apps/gate_gui`, using the fixed SDK executables:
 
 ```powershell
 flutter pub get --enforce-lockfile
@@ -90,7 +90,7 @@ flutter build apk --debug --config-only --no-pub
 ```
 
 Android Rust commands run at the repository root; Gradle commands run under
-`apps/usque_gui/android`. Configuration-only is not an APK build.
+`apps/gate_gui/android`. Configuration-only is not an APK build.
 
 ```powershell
 & ./tool/build_android_rust.ps1 -AbiFilter arm64-v8a -CargoAction clippy
@@ -136,7 +136,7 @@ left intact. Raw local logs live under ignored `target/chain-fix-validation`.
 
 ## Performance / 性能
 
-The opt-in [memory harness](../crates/usque-transport/src/wireguard/benchmark.rs)
+The opt-in [memory harness](../crates/gate-transport/src/wireguard/benchmark.rs)
 is identical on the archived baseline and fixed source. It runs authenticated
 duplex echo across IPv4/IPv6, inner MTU 1280/1420/1500, 1/8 logical UDP port
 streams, simulated RTT 0/20/80 ms and five repetitions per combination. The
@@ -145,7 +145,7 @@ uses the host timer. Zero RTT has 8192 packets per repetition; others have 256.
 This is a protocol/queue/allocation measurement, not a WARP® or Android network
 benchmark. Logical port streams are not independent smoltcp TCP congestion flows.
 
-Build both with `cargo test -p usque-transport --release --lib --features wireguard --locked --no-run` in the
+Build both with `cargo test -p gate-transport --release --lib --features wireguard --locked --no-run` in the
 supported Windows environment. The baseline is a clean archive of the baseline
 commit with only this test module/file added. Preserve separate test executables
 and run the following filter alone, without other builds:
@@ -155,8 +155,8 @@ wireguard::benchmark::memory_performance --exact --ignored --nocapture --test-th
 ```
 
 The same target directory may cache same-version workspace crates across two
-source roots. Between builds, clean only `usque-core`, `usque-openvpn`,
-`usque-transport`, `usque-geo` and `usque-protocol` release artifacts, or use
+source roots. Between builds, clean only `gate-core`, `gate-openvpn`,
+`gate-transport`, `gate-geo` and `gate-protocol` release artifacts, or use
 separate target directories. Do not delete the whole target tree. Build logs
 must identify the correct source roots. The checked-in measurement file contains
 sanitized numbers and harness/executable hashes, never raw configuration or traffic.

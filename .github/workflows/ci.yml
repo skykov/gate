@@ -65,7 +65,7 @@ jobs:
         timeout-minutes: 10
         run: |
           set -euo pipefail
-          version=$(sed -nE 's/^version: ([^+]+)\+[0-9]+$/\1/p' apps/usque_gui/pubspec.yaml)
+          version=$(sed -nE 's/^version: ([^+]+)\+[0-9]+$/\1/p' apps/gate_gui/pubspec.yaml)
           bash tool/sign_macos_release.sh "$ARCH" "v$version" fixture
 
   linux:
@@ -137,8 +137,8 @@ jobs:
 
       - name: Verify in-memory OpenVPN TLS and data channel
         run: |
-          cargo clippy -p usque-openvpn --all-targets --features interop-test --locked -- -D warnings
-          cargo test -p usque-openvpn --features interop-test --locked
+          cargo clippy -p gate-openvpn --all-targets --features interop-test --locked -- -D warnings
+          cargo test -p gate-openvpn --features interop-test --locked
 
       - name: Test pinned quiche recovery and BBRv3 independently
         run: |
@@ -304,15 +304,15 @@ jobs:
           & ./tool/build_android_rust.ps1 -CargoAction clippy
 
       - name: Resolve locked Flutter packages
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: flutter --suppress-analytics pub get --enforce-lockfile
 
       - name: Generate Android local build configuration
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: flutter --suppress-analytics build apk --debug --config-only --no-pub
 
       - name: Run Android application unit tests, ktlint, and lint
-        working-directory: apps/usque_gui/android
+        working-directory: apps/gate_gui/android
         run: |
           chmod +x gradlew
           ./gradlew --no-daemon :app:ktlintCheck :app:testDebugUnitTest :app:lintDebug
@@ -345,23 +345,23 @@ jobs:
           flutter --suppress-analytics --version
 
       - name: Resolve locked packages
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: flutter --suppress-analytics pub get --enforce-lockfile
 
       - name: Format
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: dart format --output=none --set-exit-if-changed lib test
 
       - name: Analyze
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: flutter --suppress-analytics analyze --no-pub
 
       - name: Test
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: flutter --suppress-analytics test --no-pub --exclude-tags golden
 
       - name: Compare reviewed Linux golden images
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: |
           test "$(uname -m)" = x86_64
           flutter --suppress-analytics test --no-pub --tags linux-golden
@@ -371,7 +371,7 @@ jobs:
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: linux-golden-differences-amd64
-          path: apps/usque_gui/test/failures/**
+          path: apps/gate_gui/test/failures/**
           if-no-files-found: ignore
           retention-days: 14
 
@@ -381,7 +381,7 @@ jobs:
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev
 
       - name: Compile Linux debug UI preview
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: flutter --suppress-analytics build linux --debug --no-pub -t lib/main_preview.dart
 
   flutter-goldens:
@@ -418,11 +418,11 @@ jobs:
         run: flutter --suppress-analytics --version
 
       - name: Resolve locked packages
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: flutter --suppress-analytics pub get --enforce-lockfile
 
       - name: Compare reviewed golden images
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: flutter --suppress-analytics test --no-pub --tags golden
 
   go-oracle:
@@ -489,7 +489,7 @@ jobs:
         run: |
           set -euo pipefail
           python tool/export_gradle_runtime_sbom.py \
-            apps/usque_gui/android/app/gradle.lockfile \
+            apps/gate_gui/android/app/gradle.lockfile \
             "$RUNNER_TEMP/android-release-runtime.cdx.json"
           set +e
           "$RUNNER_TEMP/osv-scanner" scan \
@@ -497,7 +497,7 @@ jobs:
             --output-file "$RUNNER_TEMP/osv-shipping.json" \
             --config osv-scanner.toml \
             -L Cargo.lock \
-            -L apps/usque_gui/pubspec.lock \
+            -L apps/gate_gui/pubspec.lock \
             -L "$RUNNER_TEMP/android-release-runtime.cdx.json"
           status=$?
           set -e

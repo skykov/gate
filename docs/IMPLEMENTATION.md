@@ -86,11 +86,11 @@ see [v0.3.4 preparation](RELEASE.md#preparing-v034).
 - Linux: TUN ACK handling, resolved Link paths, IPv6 route counters in network
   fingerprints and the Debian `libgles2` dependency.
 - First-run setup layout and hand-off into Home, shared status tones and the
-  Proxy/Settings row grammar; see [GUI development](../apps/usque_gui/README.md).
+  Proxy/Settings row grammar; see [GUI development](../apps/gate_gui/README.md).
 
 ## Released in v0.3.3
 
-[v0.3.3](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3) was
+[v0.3.3](https://github.com/GeorgeXie2333/gate-app/releases/tag/v0.3.3) was
 published on 2026-10-26 (UTC) from `1d44597d`; v0.3.3-beta.1 and beta.2 were
 its prereleases. It uses configuration schema 26, Agent protocol 3,
 Windows/Linux recovery journals 6/1 and recovery export 2. See the
@@ -128,7 +128,7 @@ settings have no active preset.
 Older engines/Agents reject the newer schemas. Keep the newer-Agent-first
 upgrade bridge and see [upgrade compatibility](INSTALLATION.md#configuration-compatibility-when-upgrading).
 
-[v0.3.2](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.2) was
+[v0.3.2](https://github.com/GeorgeXie2333/gate-app/releases/tag/v0.3.2) was
 published on 2026-10-17 from `02685ee3`. [Release preparation](RELEASE.md#preparing-v032)
 and the [v0.3.2 readiness review](RELEASE_V0.3.2_READINESS.md) record that preparation.
 DIRECT/REJECT/PROXY, WARP encrypted DNS, chain exits and native Windows
@@ -320,7 +320,7 @@ the official Proton human-verification page. Desktop UI and engine remain unpriv
 - [x] Add shared network-output toggles across accounts, runtime-aware frontend status chips, shared-session totals, WARP License Key management, and platform quick actions.
 - [x] Validate and explicitly apply proxy drafts, report local save outcomes, guard unapplied advanced edits, and keep apply actions visible while scrolling.
 - [x] Apply online output changes through a rollback-capable desktop reconnect or one controlled Android reconnect.
-- [x] Keep the MASQUE session across supported SOCKS/HTTP listener and Windows system-proxy lease changes; classify VPN attach/detach with the [core reconfiguration rules](../crates/usque-core/src/reconfigure.rs). Reconnect for mode-dependent routing, DNS or protection changes; advertise `hot_reconfigure`.
+- [x] Keep the MASQUE session across supported SOCKS/HTTP listener and Windows system-proxy lease changes; classify VPN attach/detach with the [core reconfiguration rules](../crates/gate-core/src/reconfigure.rs). Reconnect for mode-dependent routing, DNS or protection changes; advertise `hot_reconfigure`.
 - [x] Surface real Kill Switch / Always-on / Lockdown state on Home and wire Retry to the existing control retry path.
 - [x] Honor profile `auto_connect` once at process start (and Android boot when start-on-boot is also on).
 - [x] Apply supported frontend changes while retaining the same MASQUE channel. Replaced SOCKS/HTTP listeners close their existing client flows; retaining the underlay does not guarantee uninterrupted application traffic.

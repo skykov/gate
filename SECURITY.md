@@ -29,7 +29,7 @@ An unavailable feature, an ordinary connection failure, a UI bug, or expected pl
 
 ## How to report
 
-Do not open a public Issue. Use GitHub's **Report a vulnerability** button or the [private reporting form](https://github.com/GeorgeXie2333/usque-app/security/advisories/new).
+Do not open a public Issue. Use GitHub's **Report a vulnerability** button or the [private reporting form](https://github.com/GeorgeXie2333/gate-app/security/advisories/new).
 
 Include:
 

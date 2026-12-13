@@ -29,17 +29,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/GeorgeXie2333/usque-app?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/GeorgeXie2333/gate-app/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/GeorgeXie2333/gate-app?style=for-the-badge&label=Download&color=C2500C"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/GeorgeXie2333/usque-app/total?color=C2500C"></a>
+  <a href="https://github.com/GeorgeXie2333/gate-app/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/GeorgeXie2333/gate-app/total?color=C2500C"></a>
   <img alt="Platforms: Windows, macOS, Linux, Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
   <a href="LICENSE.md"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fusque-app | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fgate-app | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
@@ -156,7 +156,7 @@ Version **v0.4.0** enables system-wide VPN (TUN) on macOS, adds WARP endpoint su
 Windows x64 requires a CPU supporting **x86-64-v2**; ARM64 Windows uses the native ARM64 package. When the Android ABI is unknown, use the larger universal APK, which contains all three ABIs. Each release also includes two Windows MSI files reserved for in-app updates; install Windows manually with the EXE.
 
 > [!IMPORTANT]
-> **Download official packages only from [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases).** Pull Request artifacts, local builds, and untagged binaries are not official.
+> **Download official packages only from [GitHub Releases](https://github.com/GeorgeXie2333/gate-app/releases).** Pull Request artifacts, local builds, and untagged binaries are not official.
 >
 > **Verify before installing.** Compare the package SHA-256 with `SHA256SUMS` and GitHub's asset digest, then verify the signer fingerprint published in the release notes. On Linux, also verify the Ed25519 manifest. Stop if any value differs.
 >
@@ -250,7 +250,7 @@ are outside this release's scope.
 
 ### macOS
 
-Official macOS packages (Apple Silicon `arm64` and Intel `x86_64` DMGs on macOS 13 and later) are published on [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) with project self-signing (not notarized by Apple).
+Official macOS packages (Apple Silicon `arm64` and Intel `x86_64` DMGs on macOS 13 and later) are published on [GitHub Releases](https://github.com/GeorgeXie2333/gate-app/releases) with project self-signing (not notarized by Apple).
 
 - **System-wide TUN/VPN and system proxy (since v0.4.0):** install the macOS background service during first-run setup or in **Settings** to enable system-wide TUN/VPN (with PF protection and DNS/route recovery) and system proxy. Local HTTP and SOCKS5 proxies work out of the box without installing the background service.
 - **Single Keychain approval:** accounts and shared secrets are sealed under one Keychain vault key, so app updates ask for approval once instead of per item.
@@ -295,13 +295,13 @@ Congestion-control changes are saved for the next manual connection or retry, no
 
 ## Documentation and development
 
-Start with the [Wiki](https://github.com/GeorgeXie2333/usque-app/wiki/Home) for setup and practical tutorials. Use the [documentation index](docs/README.md) for the complete reference; most technical documents are in English.
+Start with the [Wiki](https://github.com/GeorgeXie2333/gate-app/wiki/Home) for setup and practical tutorials. Use the [documentation index](docs/README.md) for the complete reference; most technical documents are in English.
 
 | Need | Read |
 | --- | --- |
 | Install, update, uninstall, or recover | [Installation](docs/INSTALLATION.md) |
 | Native Proton guest/account setup | [Proton VPN guide and current limits](docs/PROTON_VPN.md) |
-| Connect to Proton VPN through the WARP tunnel | [WireGuard over MASQUE tutorial](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE) |
+| Connect to Proton VPN through the WARP tunnel | [WireGuard over MASQUE tutorial](https://github.com/GeorgeXie2333/gate-app/wiki/Proton-VPN-over-MASQUE) |
 | Understand local quality checks | [Network Doctor](docs/network-doctor.md) |
 | Build and test changes safely | [Contributing](CONTRIBUTING.md) |
 | Understand implementation and verification status | [Implementation](docs/IMPLEMENTATION.md) |
@@ -315,16 +315,16 @@ Protocol behavior follows [Diniboy1123/usque](https://github.com/Diniboy1123/usq
 
 First-party source is [MIT](LICENSE.md). Third-party components keep their own licenses. The optional [chain proxy](docs/CHAIN_PROXY.md) embeds OpenVPN 3 Core under MPL-2.0 and Mbed TLS under Apache-2.0. Corresponding source, reviewed patches and license texts are included in `third_party`; the application exposes the notices from its VPN Gate page. WireGuard uses BoringTun 0.7.1 (BSD-3-Clause), and local SVG icons use flutter_svg 2.5.1 (MIT); their notices are in the app's license registry.
 
-The independent Proton SRP implementation references Proton go-srp (MIT); its [copyright and full license](apps/usque_gui/assets/licenses/proton-srp.txt) are retained in source, test vectors and the app license registry.
+The independent Proton SRP implementation references Proton go-srp (MIT); its [copyright and full license](apps/gate_gui/assets/licenses/proton-srp.txt) are retained in source, test vectors and the app license registry.
 
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#GeorgeXie2333/usque-app&Date">
+  <a href="https://star-history.com/#GeorgeXie2333/gate-app&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date&theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
-      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date&theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date">
+      <img alt="Star History Chart" src="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date">
     </picture>
   </a>
 </p>

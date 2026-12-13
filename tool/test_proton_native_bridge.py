@@ -133,7 +133,7 @@ class NativeBridgeTest(unittest.TestCase):
         helper = directory / "script.cc"
         executable = directory / "script"
         digest = hashlib.sha256(FIXTURE["challenge"].encode()).hexdigest()
-        header = ROOT / "apps/usque_gui/native/proton_verification.h"
+        header = ROOT / "apps/gate_gui/native/proton_verification.h"
         helper.write_text(
             f"#include {json.dumps(str(header))}\n"
             "#include <iostream>\n"
@@ -170,7 +170,7 @@ class NativeBridgeTest(unittest.TestCase):
             ).stdout
         source = (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/ProtonVerificationSession.kt"
+            / "apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/ProtonVerificationSession.kt"
         ).read_text(encoding="utf-8")
         template = source.split('return """', 1)[1].split('""".trimIndent()', 1)[0]
         cls.scripts["android"] = textwrap.dedent(template).replace(

@@ -24,7 +24,7 @@ development headers. Native editing uses Neovim 0.11+ with Rust Analyzer, Dart's
 language server and Ruff; no editor plugin downloads are required. Linux Node/npm
 and GitHub CLI are convenience tools.
 
-Create the ignored `apps/usque_gui/android/local.properties` with your own
+Create the ignored `apps/gate_gui/android/local.properties` with your own
 absolute Linux SDK paths:
 
 ```properties
@@ -96,7 +96,7 @@ Compile without opening a window:
 bash tool/dev.sh build-preview
 ```
 
-Equivalent commands from `apps/usque_gui`, using its verified Flutter SDK:
+Equivalent commands from `apps/gate_gui`, using its verified Flutter SDK:
 
 ```shell
 flutter pub get --enforce-lockfile
@@ -112,7 +112,7 @@ production runner and cannot establish native VPN or package validation.
 ## Edit and check / 编辑与检查
 
 ```shell
-bash tool/dev.sh edit apps/usque_gui/lib/main_preview.dart
+bash tool/dev.sh edit apps/gate_gui/lib/main_preview.dart
 bash tool/dev.sh check rust
 bash tool/dev.sh check flutter
 bash tool/dev.sh check android
@@ -137,10 +137,10 @@ report Linux goldens as `not_run`; the Windows golden job remains required.
 
 The Linux screenshot suite uses Linux UI branches, a fake engine, fixed font
 fixtures and the pinned Flutter SDK. Its reviewed images live in
-`apps/usque_gui/test/goldens/linux/`; existing Windows images remain separate.
+`apps/gate_gui/test/goldens/linux/`; existing Windows images remain separate.
 The Ubuntu CI job compares Linux images exactly and retains failure differences.
 To intentionally regenerate Linux images, run the following from
-`apps/usque_gui`, then inspect every changed screenshot:
+`apps/gate_gui`, then inspect every changed screenshot:
 
 ```shell
 flutter test --no-pub test/linux_desktop_golden_test.dart --update-goldens
@@ -175,7 +175,7 @@ GitHub social preview are rendered from the app with fixture data:
 bash tool/dev.sh readme-assets
 ```
 
-The command runs `apps/usque_gui/test/readme_assets_test.dart` (tag
+The command runs `apps/gate_gui/test/readme_assets_test.dart` (tag
 `readme-assets`, skipped in every other run) with the fixed Linux font fixtures,
 then encodes the light and dark connect animations with `ffmpeg`. It writes into
 `assets/branding/` and `assets/screenshots/` and needs Linux amd64. Engines are

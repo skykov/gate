@@ -1,0 +1,32 @@
+[package]
+name = "gate-update"
+description = "Verified Windows in-app update handoff helper for Usque"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[[bin]]
+name = "gate-update"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+sha2.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+gate-core = { path = "../gate-core" }
+gate-platform = { path = "../gate-platform" }
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+zip.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+libc.workspace = true
+
+[lints]
+workspace = true

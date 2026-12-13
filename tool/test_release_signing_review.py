@@ -19,7 +19,7 @@ from release_contract import ContractError
 class SigningReviewTests(unittest.TestCase):
     def setUp(self):
         self.candidate = review.Candidate(
-            "owner/usque-app", 42, 1, "v0.3.3-beta.3", "a" * 40, "b" * 40
+            "owner/gate-app", 42, 1, "v0.3.3-beta.3", "a" * 40, "b" * 40
         )
         self.run = {
             "id": 42,
@@ -114,7 +114,7 @@ class SigningReviewTests(unittest.TestCase):
             "event": "workflow_dispatch",
             "path": ".github/workflows/build.yml",
             "status": "completed",
-            "repository": {"full_name": "fork/usque-app"},
+            "repository": {"full_name": "fork/gate-app"},
         }.items():
             with self.subTest(key=key), self.assertRaises(ContractError):
                 self.verify(run={**self.run, key: value})

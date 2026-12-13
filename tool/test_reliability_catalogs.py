@@ -22,13 +22,13 @@ def _section(text: str, start: str, end: str) -> str:
 
 class ReliabilityCatalogueTest(unittest.TestCase):
     def test_every_rust_failure_code_has_a_chinese_flutter_title(self) -> None:
-        rust = (ROOT / "crates/usque-core/src/failure.rs").read_text(encoding="utf-8")
-        chinese_catalog = (ROOT / "apps/usque_gui/lib/core/l10n/zh_cn.dart").read_text(
+        rust = (ROOT / "crates/gate-core/src/failure.rs").read_text(encoding="utf-8")
+        chinese_catalog = (ROOT / "apps/gate_gui/lib/core/l10n/zh_cn.dart").read_text(
             encoding="utf-8"
         )
         android = (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/DiagnosticsContract.kt"
+            / "apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/DiagnosticsContract.kt"
         ).read_text(encoding="utf-8")
         rust_codes = set(
             re.findall(
@@ -37,11 +37,11 @@ class ReliabilityCatalogueTest(unittest.TestCase):
             )
         )
         # AppStrings merges the locale's supplemental diagnostics catalogue.
-        diagnostics = (ROOT / "apps/usque_gui/lib/core/l10n/diagnostics.dart").read_text(
+        diagnostics = (ROOT / "apps/gate_gui/lib/core/l10n/diagnostics.dart").read_text(
             encoding="utf-8"
         )
         chinese_catalog += _section(diagnostics, "'zh_CN':", "'zh_TW':")
-        linux_catalog = (ROOT / "apps/usque_gui/lib/core/l10n/linux_desktop.dart").read_text(
+        linux_catalog = (ROOT / "apps/gate_gui/lib/core/l10n/linux_desktop.dart").read_text(
             encoding="utf-8"
         )
         chinese_catalog += _section(linux_catalog, "'zh_CN':", "'zh_TW':")
@@ -53,14 +53,14 @@ class ReliabilityCatalogueTest(unittest.TestCase):
         )
         # Proton titles use the shared provider resolver rather than duplicated
         # diag_fail_* entries. Verify its Chinese keys and the diagnostics hook.
-        proton = (ROOT / "apps/usque_gui/lib/core/proton_strings.dart").read_text(encoding="utf-8")
+        proton = (ROOT / "apps/gate_gui/lib/core/proton_strings.dart").read_text(encoding="utf-8")
         proton_titles = dict(
             re.findall(
                 r"'(PROTON_[A-Z0-9_]+)'\s*=>\s*'([a-z_]+)'",
                 _section(proton, "String? protonConnectionFailure", "String? protonGateFailure"),
             )
         )
-        proton_catalog = (ROOT / "apps/usque_gui/lib/core/l10n/proton.dart").read_text(
+        proton_catalog = (ROOT / "apps/gate_gui/lib/core/l10n/proton.dart").read_text(
             encoding="utf-8"
         )
         proton_chinese_keys = set(
@@ -74,7 +74,7 @@ class ReliabilityCatalogueTest(unittest.TestCase):
         self.assertRegex(proton_catalog, r"'zh_CN'\s*:\s*kProtonZhCn\b")
         self.assertTrue(proton_titles)
         self.assertLessEqual(set(proton_titles.values()), proton_chinese_keys)
-        resolver = (ROOT / "apps/usque_gui/lib/core/diagnostics_strings.dart").read_text(
+        resolver = (ROOT / "apps/gate_gui/lib/core/diagnostics_strings.dart").read_text(
             encoding="utf-8"
         )
         self.assertIn("protonConnectionFailure(strings, code)", resolver)
@@ -91,27 +91,27 @@ class ReliabilityCatalogueTest(unittest.TestCase):
         self.assertSetEqual(rust_codes, set(_contract()["failure_codes"]))
 
     def test_check_ids_match_engine_android_and_flutter(self) -> None:
-        rust = (ROOT / "crates/usque-engine/src/diagnostics/catalog.rs").read_text(encoding="utf-8")
-        rust += (ROOT / "crates/usque-engine/src/diagnostics/probes.rs").read_text(encoding="utf-8")
+        rust = (ROOT / "crates/gate-engine/src/diagnostics/catalog.rs").read_text(encoding="utf-8")
+        rust += (ROOT / "crates/gate-engine/src/diagnostics/probes.rs").read_text(encoding="utf-8")
         android = (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidDiagnosticsCoordinator.kt"
+            / "apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidDiagnosticsCoordinator.kt"
         ).read_text(encoding="utf-8")
         android += (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/NetworkDiagnosticChecks.kt"
+            / "apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/NetworkDiagnosticChecks.kt"
         ).read_text(encoding="utf-8")
         android_maintenance = (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidMaintenance.kt"
+            / "apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidMaintenance.kt"
         ).read_text(encoding="utf-8")
-        english_catalog = (ROOT / "apps/usque_gui/lib/core/l10n/en.dart").read_text(
+        english_catalog = (ROOT / "apps/gate_gui/lib/core/l10n/en.dart").read_text(
             encoding="utf-8"
         )
-        chinese_catalog = (ROOT / "apps/usque_gui/lib/core/l10n/zh_cn.dart").read_text(
+        chinese_catalog = (ROOT / "apps/gate_gui/lib/core/l10n/zh_cn.dart").read_text(
             encoding="utf-8"
         )
-        feature_catalog = (ROOT / "apps/usque_gui/lib/core/l10n/network_quality.dart").read_text(
+        feature_catalog = (ROOT / "apps/gate_gui/lib/core/l10n/network_quality.dart").read_text(
             encoding="utf-8"
         )
         english_catalog += _section(
@@ -126,7 +126,7 @@ class ReliabilityCatalogueTest(unittest.TestCase):
         self.assertIn("CHECK_IDS = DiagnosticsContract.checkIds", android_maintenance)
         generated_android = (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/DiagnosticsContract.kt"
+            / "apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/DiagnosticsContract.kt"
         ).read_text(encoding="utf-8")
         android_export_ids = set(
             re.findall(pattern, _section(generated_android, "val checkIds", "val eventTypes"))
@@ -154,14 +154,14 @@ class ReliabilityCatalogueTest(unittest.TestCase):
         self.assertSetEqual(expected_catalog_keys, chinese_keys)
 
     def test_export_summary_allowlist_covers_every_runner_summary(self) -> None:
-        checks = (ROOT / "crates/usque-engine/src/diagnostics/checks.rs").read_text(
+        checks = (ROOT / "crates/gate-engine/src/diagnostics/checks.rs").read_text(
             encoding="utf-8"
         )
         for module in ("quality", "probes"):
-            checks += (ROOT / f"crates/usque-engine/src/diagnostics/{module}.rs").read_text(
+            checks += (ROOT / f"crates/gate-engine/src/diagnostics/{module}.rs").read_text(
                 encoding="utf-8"
             )
-        maintenance = (ROOT / "crates/usque-engine/src/maintenance.rs").read_text(encoding="utf-8")
+        maintenance = (ROOT / "crates/gate-engine/src/maintenance.rs").read_text(encoding="utf-8")
         summary_pattern = r'"((?:diagnostic_|nq_finding_)[a-z0-9_]+)"'
         runner_summaries = set(re.findall(summary_pattern, checks))
         self.assertRegex(

@@ -1,0 +1,45 @@
+[package]
+name = "gate-android"
+description = "JNI boundary for the Android VpnService process"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+default = ["wireguard"]
+wireguard = ["gate-transport/wireguard"]
+
+[lib]
+name = "gate_android"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+async-trait.workspace = true
+bytes.workspace = true
+ipnet.workspace = true
+jni.workspace = true
+libc.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+gate-core = { path = "../gate-core" }
+gate-geo = { path = "../gate-geo" }
+gate-transport = { path = "../gate-transport" }
+uuid.workspace = true
+zeroize.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
+tokio = { workspace = true, features = ["test-util"] }
+
+# Real-JVM JNI checks load the host libjvm. Same version as gate-platform,
+# so no new package enters Cargo.lock.
+[target.'cfg(target_os = "linux")'.dev-dependencies]
+libloading = "0.9.0"
+
+[lints]
+workspace = true

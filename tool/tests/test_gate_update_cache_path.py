@@ -3,7 +3,7 @@
 The Dart client downloads an update package into a directory that the Rust
 helper then re-checks before it installs anything: the helper rejects any
 package whose parent is not its own private cache. Nothing at compile time
-connects `desktop_engine_client.dart` to `crates/usque-update/src/windows.rs`,
+connects `desktop_engine_client.dart` to `crates/gate-update/src/windows.rs`,
 and getting it wrong stays silent until a user clicks update -- 1.0.0 through
 1.0.3 shipped with the two disagreeing, so every Windows in-app update failed
 with "the MSI is outside Gate's private update cache". This test reads both
@@ -17,8 +17,8 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-DART = ROOT / "apps/usque_gui/lib/services/desktop_engine_client.dart"
-RUST = ROOT / "crates/usque-update/src/windows.rs"
+DART = ROOT / "apps/gate_gui/lib/services/desktop_engine_client.dart"
+RUST = ROOT / "crates/gate-update/src/windows.rs"
 
 DART_PATH = re.compile(
     r"return '\$localAppData\$\{Platform\.pathSeparator\}(\w+)'"

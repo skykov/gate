@@ -551,8 +551,8 @@ from generic HTTP/3 support.
 | Partial platform failure | Retain saved settings; invalidate unconfirmed runtime configuration. |
 | Platform restoration pending | Report applying; never infer applied from request acceptance. |
 
-The [shared planner](../crates/usque-core/src/network_settings.rs) owns these
-rules. The [desktop adapter](../crates/usque-engine/src/network_settings.rs)
+The [shared planner](../crates/gate-core/src/network_settings.rs) owns these
+rules. The [desktop adapter](../crates/gate-engine/src/network_settings.rs)
 reserves an immediately available lifecycle executor before the short save
 transaction. Ordinary busy-executor saves do not acquire an application queue
 entry. The Windows system-proxy switch is a narrow exception: one worker waits
@@ -632,7 +632,7 @@ Cancelling application does not withdraw an already durable save acknowledgement
 
 ## Persistence and safety
 
-[ConfigStore](../crates/usque-core/src/storage.rs) provides a short
+[ConfigStore](../crates/gate-core/src/storage.rs) provides a short
 read/modify/validate/atomic-save transaction under a stable sidecar file lock.
 The lock is on the sidecar inode, not on the replaced JSON inode. Android's
 legacy profile commands also use that lock; GEO downloads run outside it.
@@ -641,7 +641,7 @@ network requests, runtime shutdown, and TUN operations stay outside the store
 transaction.
 
 Settings operation tracking does not add a configuration schema version. The
-current [configuration schema](../crates/usque-core/src/config/mod.rs) is 30.
+current [configuration schema](../crates/gate-core/src/config/mod.rs) is 30.
 Schemas 19–23 retain bypass, endpoint, initial-identity, WARP DNS and Zero Trust
 migration; schema 24 converts custom targets to routing rules; schema 25 adds
 the shared TLS fingerprint (using Chrome 155 for missing settings and migration
@@ -650,7 +650,7 @@ settings without an IPv6 preset; schema 27 adds local connection scenes;
 schema 28 adds the shared MASQUE connection count; schema 29 raises custom
 routing limits to 4096 rules per kind / 384 KiB total; and schema 30 adds
 endpoint subscriptions and per-tier bindings. See the
-[migration implementation](../crates/usque-core/src/storage.rs).
+[migration implementation](../crates/gate-core/src/storage.rs).
 Epochs, sequences, operation IDs, and network-settings application
 state are in memory and do not create a durable operation log. Passwords are
 removed from published profiles. This change does not relax Kill Switch, TUN retention,
@@ -711,7 +711,7 @@ CI must still check the eventual PR target SHA. An intermediate Rust run
 failed when an existing DNS loopback test could not bind a TCP port (Windows
 10013); the complete helper test rerun passed without changing that test.
 
-From apps/usque_gui:
+From apps/gate_gui:
 
 ```powershell
 flutter pub get --enforce-lockfile
@@ -732,7 +732,7 @@ The changed phone-light and TV-dark congestion fixtures were rendered and
 visually reviewed in English and Chinese. The new save bar interaction test
 covers both themes, both languages, 200% text, and keyboard focus/activation.
 
-From apps/usque_gui/android:
+From apps/gate_gui/android:
 
 ```powershell
 .\gradlew.bat --no-daemon :app:ktlintCheck :app:testDebugUnitTest :app:lintDebug
@@ -854,7 +854,7 @@ Dart, Flutter, Kotlin and Ruff stages passed before the module-import failure.
 PSScriptAnalyzer did not run; no local policy or check was weakened. Buf was
 run separately and passed.
 
-From `apps/usque_gui`, using the verified SDK's `flutter` and `dart`:
+From `apps/gate_gui`, using the verified SDK's `flutter` and `dart`:
 
 | Command | Result |
 | --- | --- |
@@ -874,7 +874,7 @@ the exact `disable_quic` edit mask, failed-save draft retention and unsupported
 engines. Transport cases cover both address families, live GEO sockets,
 fallback filtering, existing tunnel flows, and reused fragment identifiers.
 
-From `apps/usque_gui/android`:
+From `apps/gate_gui/android`:
 
 | Command | Result |
 | --- | --- |

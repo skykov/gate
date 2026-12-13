@@ -8,34 +8,34 @@ exclude = [
     "third_party/x25519-dalek-2.0.1",
 ]
 members = [
-    "crates/usque-agent",
-    "crates/usque-android",
-    "crates/usque-core",
-    "crates/usque-engine",
-    "crates/usque-geo",
-    "crates/usque-ipc",
-    "crates/usque-macos-runtime",
-    "crates/usque-openvpn",
-    "crates/usque-platform",
-    "crates/usque-protocol",
-    "crates/usque-transport",
-    "crates/usque-update",
-    "crates/usque-uninstall",
+    "crates/gate-agent",
+    "crates/gate-android",
+    "crates/gate-core",
+    "crates/gate-engine",
+    "crates/gate-geo",
+    "crates/gate-ipc",
+    "crates/gate-macos-runtime",
+    "crates/gate-openvpn",
+    "crates/gate-platform",
+    "crates/gate-protocol",
+    "crates/gate-transport",
+    "crates/gate-update",
+    "crates/gate-uninstall",
 ]
 default-members = [
-    "crates/usque-agent",
-    "crates/usque-android",
-    "crates/usque-core",
-    "crates/usque-engine",
-    "crates/usque-geo",
-    "crates/usque-ipc",
-    "crates/usque-macos-runtime",
-    "crates/usque-openvpn",
-    "crates/usque-platform",
-    "crates/usque-protocol",
-    "crates/usque-transport",
-    "crates/usque-update",
-    "crates/usque-uninstall",
+    "crates/gate-agent",
+    "crates/gate-android",
+    "crates/gate-core",
+    "crates/gate-engine",
+    "crates/gate-geo",
+    "crates/gate-ipc",
+    "crates/gate-macos-runtime",
+    "crates/gate-openvpn",
+    "crates/gate-platform",
+    "crates/gate-protocol",
+    "crates/gate-transport",
+    "crates/gate-update",
+    "crates/gate-uninstall",
 ]
 
 [workspace.package]
@@ -43,7 +43,7 @@ version = "1.0.14"
 edition = "2024"
 rust-version = "1.97.1"
 license = "MIT"
-repository = "https://github.com/GeorgeXie2333/usque-app"
+repository = "https://github.com/GeorgeXie2333/gate-app"
 authors = ["Usque contributors"]
 
 [workspace.lints.rust]

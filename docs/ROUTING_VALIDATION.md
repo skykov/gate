@@ -50,7 +50,7 @@ directory and are not publication artifacts.
 | Root | `python tool/check_repository_policy.py` | Passed |
 | Root | `git diff --check` | Passed |
 
-GUI means `apps/usque_gui`; GUI/android means `apps/usque_gui/android`.
+GUI means `apps/gate_gui`; GUI/android means `apps/gate_gui/android`.
 The aggregate runs after the Windows Rust helper initializes the native
 environment in the same PowerShell session. Individual checks after its failing
 stage are run separately; a failed aggregate is never reported as a pass.
@@ -65,7 +65,7 @@ modified.
 
 Full Flutter analysis reports `invalid_use_of_visible_for_testing_member` at
 lines 67, 68 and 110 of the pre-existing, ignored
-`apps/usque_gui/build/readme_screenshot_render_test.dart`. These invoke
+`apps/gate_gui/build/readme_screenshot_render_test.dart`. These invoke
 `debugReset`/`debugEnable` outside an analyzer-recognized test directory.
 The file is preserved. No analyzer exclusion, severity suppression or generated
 baseline was added. Application and test sources pass scoped analysis.

@@ -40,8 +40,8 @@ MARKDOWN_EXCLUDES = {
 # ignored build products are not first-party documentation. Keep this scoped
 # to the two generated desktop paths, not every directory named "ephemeral".
 GENERATED_FLUTTER_DIRECTORIES = {
-    ("apps", "usque_gui", "linux", "flutter", "ephemeral"),
-    ("apps", "usque_gui", "windows", "flutter", "ephemeral"),
+    ("apps", "gate_gui", "linux", "flutter", "ephemeral"),
+    ("apps", "gate_gui", "windows", "flutter", "ephemeral"),
 }
 PLACEHOLDERS = (
     "[INSERT CONTACT METHOD]",

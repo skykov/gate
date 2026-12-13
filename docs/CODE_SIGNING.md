@@ -131,8 +131,8 @@ certdir=$(mktemp -d)
 codesign --verify --strict "$image"
 codesign --display --extract-certificates="$certdir/leaf" "$image"
 shasum -a 256 "$certdir/leaf0"
-gh attestation verify "$image" --repo GeorgeXie2333/usque-app \
-  --signer-workflow GeorgeXie2333/usque-app/.github/workflows/release.yml \
+gh attestation verify "$image" --repo GeorgeXie2333/gate-app \
+  --signer-workflow GeorgeXie2333/gate-app/.github/workflows/release.yml \
   --source-ref "refs/tags/$tag" --source-digest "$commit" --signer-digest "$commit" \
   --predicate-type https://slsa.dev/provenance/v1 --deny-self-hosted-runners
 ```

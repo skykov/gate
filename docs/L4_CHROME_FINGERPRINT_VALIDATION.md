@@ -71,7 +71,7 @@ parser test, reusing the existing test-only vault loader. The base commit alone
 does not identify these uncommitted test additions; this record is not a complete
 source archive.
 
-Executed unit-test binary: `target/debug/deps/usque_transport-bcbfd1bead1fc724.exe`.
+Executed unit-test binary: `target/debug/deps/gate_transport-bcbfd1bead1fc724.exe`.
 SHA-256: `885768cc54827dd9e716ec6d0b9bfcc424ec185680138cca6e67e03312b8f23e`.
 
 After an authorized local build, run only the named ignored test. Use the
@@ -85,7 +85,7 @@ $env:GATE_LIVE_CONFIG = '<authorized local Usque config.json path>'
 $env:GATE_LIVE_ENDPOINT = '162.159.199.2:443'
 # For the masked process only:
 # $env:OPENSSL_ia32cap = '~0x200000000000000'
-& .\target\debug\deps\usque_transport-bcbfd1bead1fc724.exe 'chrome_fingerprint_tests::l4_live::cloudflare_accepts_chrome_l4_and_transfers_https_without_tun' --exact --ignored --nocapture --test-threads=1
+& .\target\debug\deps\gate_transport-bcbfd1bead1fc724.exe 'chrome_fingerprint_tests::l4_live::cloudflare_accepts_chrome_l4_and_transfers_https_without_tun' --exact --ignored --nocapture --test-threads=1
 ```
 
 Each named invocation passed as one test with six successful L4/HTTPS trials.

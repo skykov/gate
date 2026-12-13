@@ -9,7 +9,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 METADATA = {"SOURCE.md", "SOURCE-FILES.sha256", "USQUE-PATCH.md"}
-NOTICE = Path("apps/usque_gui/assets/licenses/vpngate.txt")
+NOTICE = Path("apps/gate_gui/assets/licenses/vpngate.txt")
 LICENSE_FILES = {
     "openvpn3": ["LICENSE.md", "LICENSES/MPL-2.0.txt", "openvpn/http/LICENSE_1_0.txt"],
     "mbedtls": ["LICENSE"],
@@ -100,7 +100,7 @@ def notice_text(root: Path, packages: list[dict]) -> str:
     result = [
         "Usque embedded OpenVPN source and license notices\n",
         "Corresponding source, local patches and reproducible build instructions: "
-        "https://github.com/GeorgeXie2333/usque-app\n",
+        "https://github.com/GeorgeXie2333/gate-app\n",
         "OpenVPN 3 Core is used under MPL-2.0; Mbed TLS under Apache-2.0. "
         "Alternate licenses in upstream texts are reproduced as notices, not selected.\n",
     ]

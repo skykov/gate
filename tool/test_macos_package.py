@@ -256,7 +256,7 @@ class MacOSPackageTests(unittest.TestCase):
     def test_escape_and_dangling_symlinks_cannot_enter_a_package(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            app = root / "Usque.app"
+            app = root / "Gate.app"
             app.mkdir()
             outside = root / "private-file"
             outside.write_text("fixture")
@@ -276,7 +276,7 @@ class MacOSPackageTests(unittest.TestCase):
             engine.write_bytes(macho())
             # Existing GUI builds sometimes carry an old Engine in Resources.
             write(source / "Contents/Resources/gate-engine", b"old engine")
-            destination = root / "Usque.app"
+            destination = root / "Gate.app"
             with patch.object(macos_package, "run", return_value=""):
                 reports = macos_package.assemble_app(
                     source, engine, prototype, destination, "arm64", "0.3.3", "29"
@@ -314,13 +314,13 @@ class MacOSPackageTests(unittest.TestCase):
             self.assertEqual(manifest["validation"]["intel_native_execution"], "not_run")
             self.assertEqual(
                 manifest["files"][0]["sha256"],
-                macos_package.digest(output / "Usque.app" / manifest["files"][0]["path"]),
+                macos_package.digest(output / "Gate.app" / manifest["files"][0]["path"]),
             )
             self.assertFalse(list(output.glob("*.dmg")))
             document = json.loads(next(output.glob("*.spdx.json")).read_text())
             self.assertEqual(document["spdxVersion"], "SPDX-2.3")
             self.assertEqual(len(document["files"]), len(manifest["files"]))
-            info_path = output / "Usque.app/Contents/Info.plist"
+            info_path = output / "Gate.app/Contents/Info.plist"
             info = plistlib.loads(info_path.read_bytes())
             for key in (
                 "UsqueProductionCapable",
@@ -336,11 +336,11 @@ class MacOSPackageTests(unittest.TestCase):
                             invalid[key] = value
                         info_path.write_bytes(plistlib.dumps(invalid))
                         with self.assertRaises(ValueError):
-                            macos_package.inspect_bundle(output / "Usque.app", "x86_64")
+                            macos_package.inspect_bundle(output / "Gate.app", "x86_64")
 
     def test_missing_or_non_executable_components_fail_verification(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            app = Path(directory) / "Usque.app"
+            app = Path(directory) / "Gate.app"
             flutter_fixture(app)
             with self.assertRaises(ValueError):
                 macos_package.inspect_bundle(app, "arm64")
@@ -379,7 +379,7 @@ class MacOSPackageTests(unittest.TestCase):
                     manifest["components"]["atomic_update"], "helper_included_installation_disabled"
                 )
                 self.assertFalse(manifest["automatic_installation_enabled"])
-                packaged = root / "output/Usque.app"
+                packaged = root / "output/Gate.app"
                 self.assertEqual(
                     (packaged / "Contents/Helpers/usque-maintenance").read_bytes(),
                     maintenance.read_bytes(),
@@ -403,10 +403,10 @@ class MacOSPackageTests(unittest.TestCase):
 
     def test_stale_proton_browser_outputs_are_rejected_before_copy_or_signing(self) -> None:
         for relative, directory_artifact in (
-            ("Contents/Helpers/UsqueProtonVerification.app", True),
+            ("Contents/Helpers/gateprotonverification.app", True),
             ("Contents/Frameworks/Chromium Embedded Framework.framework", True),
-            ("Contents/Frameworks/UsqueProtonVerification Helper (Renderer).app", True),
-            ("Contents/MacOS/UsqueProtonVerification", False),
+            ("Contents/Frameworks/gateprotonverification Helper (Renderer).app", True),
+            ("Contents/MacOS/gateprotonverification", False),
         ):
             with (
                 self.subTest(artifact=relative),
@@ -426,7 +426,7 @@ class MacOSPackageTests(unittest.TestCase):
                     artifact.mkdir(parents=True)
                 else:
                     write(artifact, macho())
-                destination = root / "Usque.app"
+                destination = root / "Gate.app"
                 with patch.object(macos_package, "run") as tool:
                     with self.assertRaisesRegex(ValueError, "stale browser artifacts"):
                         macos_package.assemble_app(
@@ -443,12 +443,12 @@ class MacOSPackageTests(unittest.TestCase):
             flutter_fixture(source)
             prototype_fixture(prototype)
             engine.write_bytes(macho())
-            destination = root / "Usque.app"
+            destination = root / "Gate.app"
             with patch.object(macos_package, "run", return_value=""):
                 macos_package.assemble_app(
                     source, engine, prototype, destination, "arm64", "0.3.3", "29"
                 )
-            stale = destination / "Contents/Helpers/UsqueProtonVerification.app"
+            stale = destination / "Contents/Helpers/gateprotonverification.app"
             stale.mkdir()
             with self.assertRaisesRegex(ValueError, "stale browser artifacts"):
                 macos_package.inspect_bundle(destination, "arm64")
@@ -464,7 +464,7 @@ class MacOSPackageTests(unittest.TestCase):
 
     def test_signs_unsigned_engine_before_sealing_outer_app(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            app = Path(directory) / "Usque.app"
+            app = Path(directory) / "Gate.app"
             flutter_fixture(app, "x86_64")
             write(app / "Contents/MacOS/gate-engine", macho("x86_64"))
             nested = app / "Contents/Helpers/Fixture.app"
@@ -506,7 +506,7 @@ class MacOSPackageTests(unittest.TestCase):
 
     def test_symbol_trimming_rejects_lost_exports_before_signing(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
-            app = Path(directory) / "Usque.app"
+            app = Path(directory) / "Gate.app"
             flutter_fixture(app)
             operations = []
             checks = 0
@@ -560,7 +560,7 @@ class MacOSPackageTests(unittest.TestCase):
                         arguments[-2] if modern else arguments[arguments.index("-srcfolder") + 1]
                     )
                     self.assertEqual((volume / "Applications").readlink(), Path("/Applications"))
-                    self.assertTrue((volume / "Usque.app").is_dir())
+                    self.assertTrue((volume / "Gate.app").is_dir())
                     Path(arguments[-1]).write_bytes(b"new image")
                 return ""
 
@@ -576,7 +576,7 @@ class MacOSPackageTests(unittest.TestCase):
                         )
                     self.assertEqual(operations, ["diskutil" if modern else "hdiutil", "verify"])
                     self.assertEqual(previous.read_bytes(), b"previous image")
-                    self.assertFalse((output / "Usque.app").exists())
+                    self.assertFalse((output / "Gate.app").exists())
 
 
 if __name__ == "__main__":

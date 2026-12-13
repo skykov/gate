@@ -174,27 +174,27 @@ SHA-256 为 `fe50a39b38e7fc59391449d905d9610846e04ba03f74010cad30d6dfd9f8f9ea`�
 
 对照当前源码核查后，后续产品集成可按以下顺序推进：
 
-1. 为 [InternalNetwork](../crates/usque-transport/src/internal_network.rs) 增加受限的
+1. 为 [InternalNetwork](../crates/gate-transport/src/internal_network.rs) 增加受限的
    结构化 HTTPS 响应，保留 status、必要 headers 和有上限的成功/失败正文。
    旧 `request_https` 只返回成功字节，非 2xx 只有状态，无法承载 HV 或限流合同。
    保留 TLS、主机名、取消、大小限制和网络隔离。
 2. 新增独立 Proton manager，参考
-   [WARP manager](../crates/usque-transport/src/warp_wireguard.rs) 的 job、generation、
+   [WARP manager](../crates/gate-transport/src/warp_wireguard.rs) 的 job、generation、
    单任务、取消和 `Outer.close`。控制面显式使用 WARP underlay handle，
    不使用尚未建立的 Proton 最终出口，失败不回退宿主网络。
-3. 在 [ChainSource](../crates/usque-core/src/chain_exit/mod.rs) 追加来源，输出经校验的
-   [WireGuardProfile](../crates/usque-core/src/chain_exit/wireguard.rs)，复用
-   [chain_session](../crates/usque-transport/src/chain_session.rs) 数据面。
+3. 在 [ChainSource](../crates/gate-core/src/chain_exit/mod.rs) 追加来源，输出经校验的
+   [WireGuardProfile](../crates/gate-core/src/chain_exit/wireguard.rs)，复用
+   [chain_session](../crates/gate-transport/src/chain_session.rs) 数据面。
    现有 WireGuard 要求 UDP/CONNECT-IP，继续拒绝 L4Proxy，保留 DNS/AllowedIPs/
    MTU/MSS 与显式直连规则。
-4. 使用 [ProfileCipher/ChainProfileStore](../crates/usque-core/src/chain_exit/store.rs)
+4. 使用 [ProfileCipher/ChainProfileStore](../crates/gate-core/src/chain_exit/store.rs)
    的平台加密和原子存储，另建 session、Ed25519 密钥、证书及到期/撤销记录。
    账号 token 不放进普通 `.conf` 或通用 metadata。认证与旧 generation 返回
    必须隔离；不使用已撤销密钥，也不通过降级 WARP-only 掩盖失败。
 5. 在用户态 WireGuard 之后实现并验证 local-agent，再设计追加 IPC 字段与既有
    GUI 组件交互；敏感值不进入状态/诊断，字段编号保持 append-only。
    Desktop/Android 接线可参考既有
-   [Engine](../crates/usque-engine/src/warp_wireguard.rs) 和
-   [Android](../crates/usque-android/src/warp_wireguard.rs) 任务入口。
+   [Engine](../crates/gate-engine/src/warp_wireguard.rs) 和
+   [Android](../crates/gate-android/src/warp_wireguard.rs) 任务入口。
 
 这些是后续设计，不是本轮已实现的产品接入或已完成的隧道验证。

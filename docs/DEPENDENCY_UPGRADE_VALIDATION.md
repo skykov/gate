@@ -79,15 +79,15 @@ Commands start at the repository root unless their working directory is noted.
 | `cargo test --manifest-path third_party/ts_netstack_smoltcp-0.7.1/Cargo.toml --locked --lib --tests --features std,tokio` | 19 passed, including migrated core and upstream socket tests |
 | `cargo test --manifest-path third_party/smoltcp-0.14.0/Cargo.toml --locked --lib` | 676 passed |
 | `python tool/check_openvpn_sources.py` | Five native source locks and notices verified |
-| `cargo clippy -p usque-openvpn --all-targets --features interop-test --locked -- -D warnings` | Passed |
-| `cargo test -p usque-openvpn --features interop-test --locked` | 16 passed; no OS socket or TUN opened |
+| `cargo clippy -p gate-openvpn --all-targets --features interop-test --locked -- -D warnings` | Passed |
+| `cargo test -p gate-openvpn --features interop-test --locked` | 16 passed; no OS socket or TUN opened |
 | `& ./tool/build_android_rust.ps1 -AbiFilter arm64-v8a -CargoAction clippy` | Passed |
 | `& ./tool/build_android_rust.ps1 -CargoAction build -AbiFilter all` | Debug JNI compiled for arm64-v8a, armeabi-v7a and x86_64 |
 | `python -m unittest discover -s tool -p "test_*.py" -v` | 360 run: 222 passed, 138 platform/tool-dependent skips |
 | `pwsh -NoProfile -File tool/check_source.ps1` | Passed: Rust, Dart, Kotlin, Ruff, PSScriptAnalyzer and Buf |
 | `actionlint -no-color` | Passed |
 
-From `apps/usque_gui`:
+From `apps/gate_gui`:
 
 | Command | Result |
 | --- | --- |
@@ -96,9 +96,9 @@ From `apps/usque_gui`:
 | `flutter analyze --no-pub` | Passed |
 | `flutter test --no-pub` | 1,711 passed; 49 skipped; includes applicable Windows goldens |
 | `flutter build apk --debug --config-only --no-pub` | Passed |
-| `flutter build apk --debug --no-pub` | Passed; archive contains both `libdartjni.so` and `libusque_android.so` for all three supported ABIs |
+| `flutter build apk --debug --no-pub` | Passed; archive contains both `libdartjni.so` and `libgate_android.so` for all three supported ABIs |
 
-From `apps/usque_gui/android`:
+From `apps/gate_gui/android`:
 
 | Command | Result |
 | --- | --- |
@@ -115,7 +115,7 @@ engine was restored with:
 python tool/flutter_windows_release_engine.py restore --architecture x64 --destination target/v034-release/engine-x64 --commit 0451d50de7e4eec9ff5e79f43f3571e965f65d84
 ```
 
-From `apps/usque_gui`, the local-engine arguments were:
+From `apps/gate_gui`, the local-engine arguments were:
 
 ```powershell
 $engineRoot = (Resolve-Path ../../target/v034-release/engine-x64).Path
@@ -138,8 +138,8 @@ No failed attempt was counted as a pass.
 
 The first repository policy run followed generated desktop JNI plugin links
 into the external Pub cache. Markdown selection now excludes only the ignored
-`apps/usque_gui/linux/flutter/ephemeral` and
-`apps/usque_gui/windows/flutter/ephemeral` trees. Regression tests retain checks
+`apps/gate_gui/linux/flutter/ephemeral` and
+`apps/gate_gui/windows/flutter/ephemeral` trees. Regression tests retain checks
 for neighboring first-party Flutter documents and other `ephemeral` directories.
 
 OSV's batch API returned zero matches for 525 version queries from the updated
@@ -153,8 +153,8 @@ of vulnerabilities in local patches.
 | --- | --- |
 | `Cargo.lock` | `8a6eb627c629146cd24c03e13cb0f2274309046b5c33df37f8f270542ae7071b` |
 | `third_party/ts_netstack_smoltcp-0.7.1/Cargo.lock` | `0d73d1918466168870a55f65de8b9113604b3189acc75693be56fbe706fd34ab` |
-| `apps/usque_gui/pubspec.lock` | `f1b215f8cfe85750f0c3787d841c5ca51bbb6a50425e467eadf213a5344b61b4` |
-| `apps/usque_gui/android/app/gradle.lockfile` | `bf1d1e0e86df955915909cee19415492749cf21942a04017df790f3ff39c9f48` |
+| `apps/gate_gui/pubspec.lock` | `f1b215f8cfe85750f0c3787d841c5ca51bbb6a50425e467eadf213a5344b61b4` |
+| `apps/gate_gui/android/app/gradle.lockfile` | `bf1d1e0e86df955915909cee19415492749cf21942a04017df790f3ff39c9f48` |
 
 ## Not run
 

@@ -31,7 +31,7 @@ def report(fixture, engine):
 
     directory = Path.home() / "Library/Logs/DiagnosticReports"
     for _ in range(12):
-        candidates = sorted(directory.glob("usque-engine*.ips"), key=os.path.getmtime)
+        candidates = sorted(directory.glob("gate-engine*.ips"), key=os.path.getmtime)
         if candidates:
             break
         time.sleep(1)

@@ -1,8 +1,8 @@
 # Contributing to Usque
 
-[![PR Check](https://github.com/GeorgeXie2333/usque-app/actions/workflows/pr-check.yml/badge.svg)](https://github.com/GeorgeXie2333/usque-app/actions/workflows/pr-check.yml)
-[![CI](https://github.com/GeorgeXie2333/usque-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GeorgeXie2333/usque-app/actions/workflows/ci.yml)
-[![Build](https://github.com/GeorgeXie2333/usque-app/actions/workflows/build.yml/badge.svg)](https://github.com/GeorgeXie2333/usque-app/actions/workflows/build.yml)
+[![PR Check](https://github.com/GeorgeXie2333/gate-app/actions/workflows/pr-check.yml/badge.svg)](https://github.com/GeorgeXie2333/gate-app/actions/workflows/pr-check.yml)
+[![CI](https://github.com/GeorgeXie2333/gate-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GeorgeXie2333/gate-app/actions/workflows/ci.yml)
+[![Build](https://github.com/GeorgeXie2333/gate-app/actions/workflows/build.yml/badge.svg)](https://github.com/GeorgeXie2333/gate-app/actions/workflows/build.yml)
 
 Thanks for helping. This project changes DNS, routes, credentials, and leak prevention, so keep diffs small, say what the security impact is, and test the paths you touch.
 
@@ -24,7 +24,7 @@ On a normal development machine, do not:
 - run `gate-uninstall.exe` against a live ProductCode;
 - start Windows VPN mode or create a TUN/Wintun session;
 - apply WFP filters, routes, interface DNS, or system-proxy changes;
-- run `usque-agent --recover-state`, `--emergency-remove-kill-switch`, or the engine `--purge-user-data` just to test a build;
+- run `gate-agent --recover-state`, `--emergency-remove-kill-switch`, or the engine `--purge-user-data` just to test a build;
 - install or exercise a release APK on a personal or shared Android device;
 - invoke `usque-reliability-runner`, provision its protected labels, or set `GATE_ISOLATED_SNAPSHOT_VM=1` as a workstation workaround.
 
@@ -51,7 +51,7 @@ channel; Android tests require a dedicated device or isolated emulator. Detailed
 runner and evidence contracts are in
 [docs/RELIABILITY_TESTING.md](docs/RELIABILITY_TESTING.md).
 
-These are safe on a development machine: SOCKS5 and HTTP loopback tests, compile-only builds, MSI table/ICE checks, `usque-agent --validate-only`, and `usque-uninstall --dry-run` without a live ProductCode.
+These are safe on a development machine: SOCKS5 and HTTP loopback tests, compile-only builds, MSI table/ICE checks, `gate-agent --validate-only`, and `gate-uninstall --dry-run` without a live ProductCode.
 
 How the Windows package uninstalls and when it deletes user data is in [docs/INSTALLATION.md](docs/INSTALLATION.md). Local Windows build traps (MSVC, CMake, Ninja, libclang) are covered under [Windows Rust and MSI authoring](#windows-rust-and-msi-authoring).
 
@@ -69,7 +69,7 @@ instruction files from published documents.
 - Ruff `0.16.0`, PSScriptAnalyzer `1.25.0`, Buf `1.72.0`, actionlint `1.7.12`
 - WiX `5.0.2` via the checked-in .NET tool manifest
 
-Flutter and Android SDK paths come from `apps/usque_gui/android/local.properties`
+Flutter and Android SDK paths come from `apps/gate_gui/android/local.properties`
 (`flutter.sdk` and `sdk.dir`). Use that Flutter SDK's `bin` directory for the
 `flutter` and `dart` commands below; do not assume a global installation is
 correct. Verify `flutter --version` against the version and full commit pinned
@@ -201,16 +201,16 @@ TUN and is excluded from production builds.
 
 ```shell
 python tool/check_openvpn_sources.py
-cargo clippy -p usque-openvpn --all-targets --features interop-test --locked -- -D warnings
-cargo test -p usque-openvpn --features interop-test --locked
+cargo clippy -p gate-openvpn --all-targets --features interop-test --locked -- -D warnings
+cargo test -p gate-openvpn --features interop-test --locked
 ```
 
 ### Flutter and Dart
 
-Analyzer settings live in `apps/usque_gui/analysis_options.yaml`.
+Analyzer settings live in `apps/gate_gui/analysis_options.yaml`.
 
 ```shell
-cd apps/usque_gui
+cd apps/gate_gui
 flutter pub get --enforce-lockfile
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze --no-pub
@@ -250,7 +250,7 @@ Linux preview changes additionally require a debug compile with the pinned SDK:
 flutter build linux --debug --no-pub -t lib/main_preview.dart
 ```
 
-Run this from `apps/usque_gui` after the Flutter checks above. The preview uses
+Run this from `apps/gate_gui` after the Flutter checks above. The preview uses
 an in-memory engine and does not establish native Linux VPN support or replace
 Windows validation.
 
@@ -258,7 +258,7 @@ Windows validation.
 
 Linux desktop changes require the Rust and Flutter sections above, both the
 independent preview debug compile and the production compile below. Run the
-Flutter command from `apps/usque_gui` with the verified SDK:
+Flutter command from `apps/gate_gui` with the verified SDK:
 
 ```shell
 flutter build linux --release --no-pub -t lib/main.dart
@@ -268,7 +268,7 @@ From the repository root, compile the real sidecars and run the Linux package
 contract fixtures. These commands do not install a package or change networking:
 
 ```shell
-cargo build --release --locked -p usque-engine -p usque-agent -p usque-update
+cargo build --release --locked -p gate-engine -p gate-agent -p gate-update
 python -m unittest discover -s tool -p "test_linux_package.py" -v
 ```
 
@@ -280,18 +280,18 @@ After the production compile, build and run the fixtures below for the host
 architecture:
 
 ```shell
-cmake --build apps/usque_gui/build/linux/x64/release --target usque_linux_socket_test
-apps/usque_gui/build/linux/x64/release/runner/usque_linux_socket_test
-cmake --build apps/usque_gui/build/linux/x64/release --target usque_proton_verification_test
-apps/usque_gui/build/linux/x64/release/runner/usque_proton_verification_test
-cmake --build apps/usque_gui/build/linux/x64/release --target usque_proton_resource_test
-apps/usque_gui/build/linux/x64/release/runner/usque_proton_resource_test
-cmake --build apps/usque_gui/build/linux/x64/release --target usque_linux_preferences_test
-apps/usque_gui/build/linux/x64/release/runner/usque_linux_preferences_test
-cmake --build apps/usque_gui/build/linux/x64/release --target usque_linux_startup_io_test usque_nm_dns_fixture
-apps/usque_gui/build/linux/x64/release/runner/usque_linux_startup_io_test
-GATE_NM_DNS_FIXTURE="$PWD/apps/usque_gui/build/linux/x64/release/runner/usque_nm_dns_fixture" \
-  cargo test --locked -p usque-agent --lib private_network_manager_bus -- --ignored
+cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_socket_test
+apps/gate_gui/build/linux/x64/release/runner/usque_linux_socket_test
+cmake --build apps/gate_gui/build/linux/x64/release --target usque_proton_verification_test
+apps/gate_gui/build/linux/x64/release/runner/usque_proton_verification_test
+cmake --build apps/gate_gui/build/linux/x64/release --target usque_proton_resource_test
+apps/gate_gui/build/linux/x64/release/runner/usque_proton_resource_test
+cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_preferences_test
+apps/gate_gui/build/linux/x64/release/runner/usque_linux_preferences_test
+cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_startup_io_test usque_nm_dns_fixture
+apps/gate_gui/build/linux/x64/release/runner/usque_linux_startup_io_test
+GATE_NM_DNS_FIXTURE="$PWD/apps/gate_gui/build/linux/x64/release/runner/usque_nm_dns_fixture" \
+  cargo test --locked -p gate-agent --lib private_network_manager_bus -- --ignored
 ```
 
 The startup I/O fixture holds storage and socket workers for two seconds while
@@ -302,7 +302,7 @@ the system bus. The Rust test is ignored in the generic suite and must be run
 explicitly with the compiled fixture above. It requires `dbus-daemon` and `busctl`.
 
 Use the `arm64` directory on a native arm64 host. The exact test target is defined
-in `apps/usque_gui/linux/runner/CMakeLists.txt`; no desktop session or VPN is
+in `apps/gate_gui/linux/runner/CMakeLists.txt`; no desktop session or VPN is
 started by these fixtures.
 
 Both native Ubuntu 22.04 builds in
@@ -328,7 +328,7 @@ and checks the arm64-v8a library without copying JNI output:
 Then run the Flutter configuration and Kotlin checks from the repository root:
 
 ```shell
-cd apps/usque_gui
+cd apps/gate_gui
 flutter pub get --enforce-lockfile
 flutter build apk --debug --config-only --no-pub
 
@@ -453,7 +453,7 @@ pages, add `-Preview` and open the separate `usque-setup-preview.exe`; it cannot
 enter Burn or execute installation actions, even without command-line flags.
 For the Rust uninstall preview, initialize the native environment through the
 Windows Rust helper, then use `cargo build --locked --release --target
-x86_64-pc-windows-msvc -p usque-uninstall --features preview --bin
+x86_64-pc-windows-msvc -p gate-uninstall --features preview --bin
 usque-uninstall-preview`. The preview binary is not enabled by default or
 included in the application payload. Never substitute the real installed
 uninstaller for a preview.
@@ -512,7 +512,7 @@ source builds use the following source-build section. Do not substitute a
 build-only command for format, analysis, and tests:
 
 ```powershell
-Set-Location apps/usque_gui
+Set-Location apps/gate_gui
 $engineRoot = (Resolve-Path ../../target/release-engine/engine-x64).Path
 $engineSource = (Resolve-Path "$engineRoot/flutter/engine/src").Path
 $engineArguments = @("--local-engine-src-path=$engineSource", "--local-engine=host_release", "--local-engine-host=host_release")
@@ -535,10 +535,10 @@ the global Android SDK CMake 3.22 cannot load the Visual Studio 18 generator;
 Flutter selects Visual Studio's bundled CMake instead.
 
 ```powershell
-cmake --build apps/usque_gui/build/windows/x64 --config Release --target usque_proton_verification_test
-& ./apps/usque_gui/build/windows/x64/tests/Release/usque_proton_verification_test.exe
-cmake --build apps/usque_gui/build/windows/x64 --config Release --target usque_proton_webview_test
-& ./apps/usque_gui/build/windows/x64/tests/Release/usque_proton_webview_test.exe
+cmake --build apps/gate_gui/build/windows/x64 --config Release --target usque_proton_verification_test
+& ./apps/gate_gui/build/windows/x64/tests/Release/usque_proton_verification_test.exe
+cmake --build apps/gate_gui/build/windows/x64 --config Release --target usque_proton_webview_test
+& ./apps/gate_gui/build/windows/x64/tests/Release/usque_proton_webview_test.exe
 ```
 
 Use the `arm64` directory for a Windows arm64 build. This fixture tests synthetic
@@ -648,7 +648,7 @@ Windows Rust, Flutter and runner checks above.
 Create a local validation MSI only when explicitly requested, after fresh Rust
 and Flutter release artifacts from the same working tree pass all applicable
 checks. Pass the current SemVer shared by `Cargo.toml` and
-`apps/usque_gui/pubspec.yaml`; `tool/build_windows_local_validation.ps1`
+`apps/gate_gui/pubspec.yaml`; `tool/build_windows_local_validation.ps1`
 otherwise copies whatever artifacts already exist.
 
 The local packaging script temporarily creates and trusts a self-signed
@@ -690,7 +690,7 @@ Do not bump `oracle/go/go.mod`, `go.sum`, or archived source in a routine depend
 - For Gradle, also update verification metadata on purpose:
 
 ```shell
-cd apps/usque_gui/android
+cd apps/gate_gui/android
 ./gradlew --no-daemon :app:dependencies --write-locks
 ./gradlew --no-daemon --write-verification-metadata sha256 help
 ```

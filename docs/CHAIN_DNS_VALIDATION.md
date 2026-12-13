@@ -133,7 +133,7 @@ helper, set `RUSTFLAGS=-C target-cpu=x86-64-v2` for subsequent Cargo commands,
 then compile with:
 
 ```powershell
-cargo test -p usque-engine live_wireguard_dns_through_loopback_socks_without_tun --locked --no-run
+cargo test -p gate-engine live_wireguard_dns_through_loopback_socks_without_tun --locked --no-run
 ```
 
 Run only the resulting engine **library test executable**, with the exact test

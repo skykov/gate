@@ -134,8 +134,8 @@ cargo fmt --all --check
 & ./tool/build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test
 python tool/check_openvpn_sources.py
 # Same helper-initialized PowerShell session:
-cargo clippy -p usque-openvpn --all-targets --features interop-test --locked -- -D warnings
-cargo test -p usque-openvpn --features interop-test --locked
+cargo clippy -p gate-openvpn --all-targets --features interop-test --locked -- -D warnings
+cargo test -p gate-openvpn --features interop-test --locked
 & ./tool/build_android_rust.ps1 -AbiFilter arm64-v8a -CargoAction clippy
 ```
 
@@ -150,7 +150,7 @@ cargo test -p usque-openvpn --features interop-test --locked
 ```
 
 ```powershell
-Set-Location apps/usque_gui
+Set-Location apps/gate_gui
 flutter pub get --enforce-lockfile
 dart format --output=none --set-exit-if-changed lib test
 flutter analyze --no-pub

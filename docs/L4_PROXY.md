@@ -81,7 +81,7 @@ uses the existing authenticated source once; a further mismatch fails closed.
 The Zero Trust mapping comes from
 [upstream issue 126](https://github.com/Diniboy1123/usque/issues/126), not an
 official long-term protocol guarantee. Source-derived vectors and attribution
-are in the [L4 interoperability fixture](../crates/usque-transport/tests/fixtures/l4/README.md);
+are in the [L4 interoperability fixture](../crates/gate-transport/tests/fixtures/l4/README.md);
 the fixture is offline and does not contact Cloudflare®.
 The [2026-10-14 fingerprint experiment](L4_CHROME_FINGERPRINT_VALIDATION.md)
 verified Consumer L4 CONNECT and HTTPS with Default and Chrome 131 profiles at

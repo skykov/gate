@@ -20,7 +20,7 @@ if ($DisableWireGuard -and $CargoAction -ne "build") {
     throw "DisableWireGuard is only supported for compile-only builds."
 }
 $repoRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
-$androidRoot = Join-Path $repoRoot "apps/usque_gui/android"
+$androidRoot = Join-Path $repoRoot "apps/gate_gui/android"
 $jniRoot = Join-Path $androidRoot "app/src/main/jniLibs"
 $ndkVersion = "29.0.14206865"
 $minimumApi = "26"
@@ -208,7 +208,7 @@ try {
             $cargoArguments = @(
                 "clippy",
                 "--locked",
-                "--package", "usque-android",
+                "--package", "gate-android",
                 "--lib",
                 "--target", $target.RustTarget
             )
@@ -228,7 +228,7 @@ try {
         $cargoArguments = @(
             "build",
             "--locked",
-            "--package", "usque-android",
+            "--package", "gate-android",
             "--target", $target.RustTarget
         )
         if ($BuildProfile -eq "release") {
@@ -244,13 +244,13 @@ try {
         }
 
         $artifactProfile = if ($BuildProfile -eq "release") { "release" } else { "debug" }
-        $source = Join-Path $repoRoot "target/$($target.RustTarget)/$artifactProfile/libusque_android.so"
+        $source = Join-Path $repoRoot "target/$($target.RustTarget)/$artifactProfile/libgate_android.so"
         if (-not (Test-Path -LiteralPath $source)) {
             throw "Expected Rust library was not produced: $source"
         }
         $destination = Join-Path $jniRoot $target.Abi
         New-Item -ItemType Directory -Path $destination -Force | Out-Null
-        Copy-Item -LiteralPath $source -Destination (Join-Path $destination "libusque_android.so") -Force
+        Copy-Item -LiteralPath $source -Destination (Join-Path $destination "libgate_android.so") -Force
     }
 } finally {
     Pop-Location

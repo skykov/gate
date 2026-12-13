@@ -22,7 +22,7 @@ import re
 import sys
 
 REPO = pathlib.Path(__file__).resolve().parent.parent
-DART_ROOT = REPO / "apps" / "usque_gui" / "lib"
+DART_ROOT = REPO / "apps" / "gate_gui" / "lib"
 RUST_ROOT = REPO / "crates"
 
 DART_LITERAL = re.compile(r"'([^'\\\n]|\\.)*'|\"([^\"\\\n]|\\.)*\"")
@@ -45,7 +45,7 @@ INTERNAL_TOKENS = (
     "usque_",
     "usque.",
     "usque-api",
-    "usque-app",
+    "gate-app",
     "usque-v",
     "usque-",
     "gate-updates",

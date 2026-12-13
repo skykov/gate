@@ -271,7 +271,7 @@ def verify_release_version(root: Path, tag: str, android_version_code: int) -> N
     if cargo_version != expected_version:
         raise ContractError(f"Cargo workspace version {cargo_version!r} does not match {tag!r}")
 
-    pubspec_path = root / "apps" / "usque_gui" / "pubspec.yaml"
+    pubspec_path = root / "apps" / "gate_gui" / "pubspec.yaml"
     pubspec_matches = FLUTTER_VERSION_PATTERN.findall(_read_text(pubspec_path))
     if len(pubspec_matches) != 1:
         raise ContractError(f"{pubspec_path} must contain one version name and build number")
@@ -283,7 +283,7 @@ def verify_release_version(root: Path, tag: str, android_version_code: int) -> N
             f"Android versionCode {flutter_build} does not match {android_version_code}"
         )
 
-    locale_directory = root / "apps" / "usque_gui" / "lib" / "core" / "l10n"
+    locale_directory = root / "apps" / "gate_gui" / "lib" / "core" / "l10n"
     registry_path = locale_directory / "catalogs.dart"
     # Feature translation tables are not full catalogs. Use the app's registry,
     # while still rejecting missing files/versions and unsupported import syntax.

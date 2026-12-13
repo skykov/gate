@@ -14,7 +14,7 @@ The behavior contract is in [Network settings](NETWORK_SETTINGS.md).
 
 Checks ran on the Windows x64 development machine. Rust 1.97.1 used locked
 dependencies and the supported Windows native helper. Flutter was resolved
-from `apps/usque_gui/android/local.properties` and verified as 3.44.7, full
+from `apps/gate_gui/android/local.properties` and verified as 3.44.7, full
 revision `84fc5cbb223bc12f83d65b647ff8a56caf779ffd`. Android used NDK
 29.0.14206865, SDK CMake 3.22.1 and process-local Temurin 17.0.20+8.
 
@@ -40,7 +40,7 @@ Commands start at the repository root except where another directory is named.
 | `python tool/check_repository_policy.py` | Passed |
 | `git diff --check` | Passed |
 
-In `apps/usque_gui`:
+In `apps/gate_gui`:
 
 | Exact command | Result |
 | --- | --- |
@@ -52,7 +52,7 @@ In `apps/usque_gui`:
 | `& ../../tool/prepare_windows_plugin_junctions.ps1 -FlutterProject .` | Passed |
 | `flutter build windows --release --no-pub --split-debug-info=build/symbols/windows` | Passed; compile only, application not launched |
 
-In `apps/usque_gui/android`:
+In `apps/gate_gui/android`:
 
 | Exact command | Result |
 | --- | --- |
@@ -176,7 +176,7 @@ network.
 
 | Exact command | Follow-up result |
 | --- | --- |
-| `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test -Package usque-transport` | 573 passed, zero failed; includes the real loopback blackhole test |
+| `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test -Package gate-transport` | 573 passed, zero failed; includes the real loopback blackhole test |
 | `cargo fmt --all --check` | Passed |
 | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction clippy` | Passed |
 | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test` | 1430 passed, zero failed, eight existing ignored tests |
@@ -211,7 +211,7 @@ Existing hot-attach rollback tests now explicitly exercise Custom mode.
 The Windows x64 environment used locked Rust 1.97.1, Flutter 3.44.7 at
 `84fc5cbb223bc12f83d65b647ff8a56caf779ffd`, pinned Android NDK 29.0.14206865
 and SDK CMake 3.22.1, and process-local Temurin 17.0.20+8. Flutter/Dart came
-from `apps/usque_gui/android/local.properties`; Python 3.12.14 came from the
+from `apps/gate_gui/android/local.properties`; Python 3.12.14 came from the
 bundled runtime. No global toolchain settings were changed.
 
 Commands start at the repository root unless a directory is specified.
@@ -226,7 +226,7 @@ Commands start at the repository root unless a directory is specified.
 | `python tool/check_repository_policy.py` | Passed |
 | `git diff --check` | Passed |
 
-In `apps/usque_gui`, using the pinned SDK:
+In `apps/gate_gui`, using the pinned SDK:
 
 | Exact command | Result |
 | --- | --- |
@@ -239,7 +239,7 @@ In `apps/usque_gui`, using the pinned SDK:
 | `& ../../tool/prepare_windows_plugin_junctions.ps1 -FlutterProject .` | Passed |
 | `flutter build windows --release --no-pub --split-debug-info=build/symbols/windows` | Passed; application not launched |
 
-In `apps/usque_gui/android`, using the process-local pinned JDK:
+In `apps/gate_gui/android`, using the process-local pinned JDK:
 
 | Exact command | Result |
 | --- | --- |

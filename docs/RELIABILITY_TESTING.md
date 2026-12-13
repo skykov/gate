@@ -389,7 +389,7 @@ evidence.
 
 ## Instance-local fault injection
 
-`usque-transport` extends its existing `FaultScript` (256 events) with H2
+`gate-transport` extends its existing `FaultScript` (256 events) with H2
 PING/capacity, batch partial/unsupported/truncated/WouldBlock, pool exhaustion,
 CID/candidate setup/validation, EMSGSIZE/PMTU, DoH TLS/HTTP/body, DoT prefix/EOF
 and DNS-pool cancellation points. Each due event is consumed once at the real

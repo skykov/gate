@@ -34,7 +34,7 @@
           "bytes": 620032,
           "sha256": "f5d8bd3b81ef2fc15e187e31b9a4ab60aed9d9986e70730fb2738727f6a4f5d9"
         },
-        "android/libusque_android.so": {
+        "android/libgate_android.so": {
           "bytes": 13174864,
           "sha256": "508602f69db8ba74d011063487a1d250ab01fa132c25d962ee5c317edf948bfb"
         },
@@ -70,7 +70,7 @@
           "bytes": 586240,
           "sha256": "0ad20325c6d35fc6c07674aab94e70154fe7b01d4ddda04e622369348226bbbc"
         },
-        "android/libusque_android.so": {
+        "android/libgate_android.so": {
           "bytes": 13174864,
           "sha256": "f8f72ab943f49a8746aa1743df98ba6b072bdb2cb4253ea40fef4e4172b7a5f6"
         },
@@ -106,7 +106,7 @@
           "bytes": 521216,
           "sha256": "8807266079cd0add64f982639cf34e9c30a4f6f49a0839b635676803bb6f047f"
         },
-        "android/libusque_android.so": {
+        "android/libgate_android.so": {
           "bytes": 11110632,
           "sha256": "0946e7617dae596c8a0def24f22713ab3f87c3b62f54c439d8c087069b1052fe"
         },

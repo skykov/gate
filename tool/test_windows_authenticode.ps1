@@ -15,7 +15,7 @@ function Assert-AuthenticodeTest {
 
 function Read-PublicCertificate {
     param([string]$Name)
-    $path = Join-Path $PSScriptRoot "../crates/usque-openvpn/tests/fixtures/$Name.crt"
+    $path = Join-Path $PSScriptRoot "../crates/gate-openvpn/tests/fixtures/$Name.crt"
     $pem = [IO.File]::ReadAllText($path)
     $match = [regex]::Match($pem, '(?s)-----BEGIN CERTIFICATE-----(.*?)-----END CERTIFICATE-----')
     $der = [Convert]::FromBase64String($match.Groups[1].Value)

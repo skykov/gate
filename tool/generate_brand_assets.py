@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageMath
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "assets" / "branding" / "usque-app-icon.png"
-FLUTTER = ROOT / "apps" / "usque_gui"
+FLUTTER = ROOT / "apps" / "gate_gui"
 ORANGE = "#C2500C"
 INK = "#191C1E"
 LIGHT_FILL = (194, 80, 12)

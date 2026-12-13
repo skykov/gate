@@ -52,7 +52,7 @@ for final commit, package and approval evidence.
 | --- | --- |
 | WARP exit DoH/DoT, separate from direct and chain DNS / WARP 出口加密 DNS，与直连及链 DNS 分离 | [WARP DNS](WARP_DNS.md) |
 | Confirmed Zero Trust endpoint edits and a Home risk notice / Zero Trust 端点风险确认与首页提示 | [Network settings](NETWORK_SETTINGS.md#zero-trust-endpoint-editing--zero-trust-端点编辑) |
-| Native localized Windows setup/removal, tray status, background notices, saved window placement and shortcuts / Windows 安装卸载、托盘、通知、窗口位置与快捷键 | [Installation](INSTALLATION.md), [Windows lifecycle](windows-lifecycle.md), [GUI conventions](../apps/usque_gui/README.md) |
+| Native localized Windows setup/removal, tray status, background notices, saved window placement and shortcuts / Windows 安装卸载、托盘、通知、窗口位置与快捷键 | [Installation](INSTALLATION.md), [Windows lifecycle](windows-lifecycle.md), [GUI conventions](../apps/gate_gui/README.md) |
 | Established Android ordinary CONNECT-IP recovery after protection failure / Android 已建立普通 CONNECT-IP 的保护失败恢复 | [H3 reliability](h3-client-reliability.md) |
 | Chain UDP receive corrections and smoltcp 0.14.0 / 链式 UDP 接收修复与网络栈更新 | [Chain DNS record](CHAIN_DNS_VALIDATION.md), [workspace dependencies](../Cargo.toml) |
 | Home traffic charts, readable exit details, refreshed branding and screenshots / 首页图表、出口信息、品牌与截图更新 | Six root READMEs and [implementation progress](IMPLEMENTATION.md) |
@@ -67,8 +67,8 @@ has occurred.
 - Configuration schema is **23**. Schema 22 adds WARP DNS; schema 23 adds
   per-account Zero Trust endpoint overrides. Registered Zero Trust addresses
   remain identity metadata. The supported value and migrations are defined by
-  [configuration](../crates/usque-core/src/config/mod.rs) and
-  [storage](../crates/usque-core/src/storage.rs).
+  [configuration](../crates/gate-core/src/config/mod.rs) and
+  [storage](../crates/gate-core/src/storage.rs).
 - v0.2.9 supports schema 21 and rejects newer configurations. After migration,
   reinstalling v0.2.9 does not make the new settings readable. Do not lower a
   stored schema number manually. Keep any older-version recovery material
@@ -79,7 +79,7 @@ has occurred.
 - Supported frontend changes can retain MASQUE. Replacing a SOCKS/HTTP
   listener closes its existing client flows; this is not a promise that all
   application connections remain uninterrupted. VPN attachment follows the
-  [core classification](../crates/usque-core/src/reconfigure.rs), including
+  [core classification](../crates/gate-core/src/reconfigure.rs), including
   routing, DNS, endpoint protection and chain requirements.
 - Zero Trust, L4 and BBRv3 keep their documented experimental boundaries.
   DoH/DoT does not imply anonymity or measured leak prevention, and local
@@ -161,9 +161,9 @@ passed all 29 tests.
 Read-only GitHub commands used for the source/release observations:
 
 ```shell
-gh run list --repo GeorgeXie2333/usque-app --commit ae12d6750049df8da30cdfa20990debb891db62d --limit 20 --json databaseId,workflowName,headSha,status,conclusion,url
-gh api repos/GeorgeXie2333/usque-app/branches/main --jq .commit.sha
-gh release view --repo GeorgeXie2333/usque-app --json tagName,isDraft,isPrerelease,publishedAt,url
+gh run list --repo GeorgeXie2333/gate-app --commit ae12d6750049df8da30cdfa20990debb891db62d --limit 20 --json databaseId,workflowName,headSha,status,conclusion,url
+gh api repos/GeorgeXie2333/gate-app/branches/main --jq .commit.sha
+gh release view --repo GeorgeXie2333/gate-app --json tagName,isDraft,isPrerelease,publishedAt,url
 ```
 
 The two environment APIs and repository ruleset API were also read for

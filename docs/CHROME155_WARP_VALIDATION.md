@@ -67,7 +67,7 @@ SNI, response headers/bodies or key logs.
 
 The initial test-only experiment was based on local `dev` commit
 `d9c40a292b07340daf5354ccd9489e0768e85f36` plus uncommitted probe/native changes.
-Its unit-test executable was `usque_transport-71dfbbe59a029077.exe`, SHA-256
+Its unit-test executable was `gate_transport-71dfbbe59a029077.exe`, SHA-256
 `961a13aae0a34a33fdcd0f0452bd12595cfcbf31edd1763d46cf4a780d9f7ada`.
 The local changed-source hash manifest had SHA-256
 `cb39148be60ca243656950b8a94a8b8d2c9e0e33d483b444b2ee434ac4b852d8`.
@@ -98,7 +98,7 @@ Asia/Taipei on 2026-10-17 (2026-10-16 21:20:55 UTC): **27/27 passed**, including
 This was a separate run from the initial test-only experiment. Its Chrome 155
 trials used the production configuration without enabling a test override.
 
-Final transport unit-test binary: `usque_transport-bcbfd1bead1fc724.exe`;
+Final transport unit-test binary: `gate_transport-bcbfd1bead1fc724.exe`;
 SHA-256 `974aa98778efa254d521e779a934c52944b385b1f802b18900852cfec437a013`.
 The final working-tree source/fixture manifest is retained locally as
 `target/chrome155-probe/production-source-manifest.json`, SHA-256
@@ -128,7 +128,7 @@ the base commit alone must not be treated as the complete tested source.
 | `pwsh -NoProfile -File tool/check_source.ps1` | Passed after Windows helper initialization |
 | Two named Chrome 155 live tests above | Passed: 18 H2/H3 trials plus 9 L4 trials in each of two separate runs |
 
-Flutter commands run in `apps/usque_gui`, and Gradle commands in its `android`
+Flutter commands run in `apps/gate_gui`, and Gradle commands in its `android`
 directory. All Cargo operations use the helpers' locked dependency settings.
 The two Windows golden updates were visually reviewed: only the 131-to-155
 digits changed (117 phone pixels and 330 TV pixels). The complete suite then

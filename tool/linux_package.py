@@ -504,7 +504,7 @@ POSTINSTALL = """#!/bin/sh
 set -eu
 update-desktop-database /usr/share/applications
 systemctl daemon-reload
-systemctl enable --now usque-agent.service
+systemctl enable --now gate-agent.service
 """
 POSTREMOVE = """#!/bin/sh
 set -eu
@@ -613,7 +613,7 @@ Version: {distribution_version(version)}
 Release: 1
 Summary: Desktop client compatible with Cloudflare WARP
 License: MIT
-URL: https://github.com/GeorgeXie2333/usque-app
+URL: https://github.com/GeorgeXie2333/gate-app
 BuildArch: {rpm_arch}
 Requires: gtk3, libsecret, mesa-libGL, systemd, polkit, nftables, iproute, python3, desktop-file-utils
 %description
@@ -682,7 +682,7 @@ def build(args: argparse.Namespace) -> None:
             args.output / f"linux-{args.architecture}-elf.json", json.dumps(report, indent=2) + "\n"
         )
         for source, target in (
-            ("usque-agent.service", SERVICE_FILES[3]),
+            ("gate-agent.service", SERVICE_FILES[3]),
             ("xyz.gate.vpn.policy", SERVICE_FILES[4]),
             (
                 "xyz.gate.vpn.desktop",
@@ -691,7 +691,7 @@ def build(args: argparse.Namespace) -> None:
         ):
             install_file(ROOT / "packaging/linux" / source, root / target)
         install_file(
-            ROOT / "apps/usque_gui/assets/branding/gate-ui-icon.png",
+            ROOT / "apps/gate_gui/assets/branding/gate-ui-icon.png",
             root / "usr/share/icons/hicolor/256x256/apps/xyz.gate.vpn.png",
         )
         install_file(ROOT / "LICENSE.md", root / "usr/share/doc/usque/copyright")
@@ -708,7 +708,7 @@ def build(args: argparse.Namespace) -> None:
             args.signing_key,
             test_signing=args.test_signing,
         )
-        appdir = temporary / "Usque.AppDir"
+        appdir = temporary / "Gate.appDir"
         shutil.copytree(root, appdir)
         copied = bundle_libraries(appdir / "usr/lib/usque", args.architecture)
         copied.update(bundle_gtk_resources(appdir))
@@ -719,7 +719,7 @@ def build(args: argparse.Namespace) -> None:
             appdir / "xyz.gate.vpn.desktop",
         )
         install_file(
-            ROOT / "apps/usque_gui/assets/branding/gate-ui-icon.png",
+            ROOT / "apps/gate_gui/assets/branding/gate-ui-icon.png",
             appdir / "xyz.gate.vpn.png",
         )
         appimagetool = download_dependency("appimagetool", args.architecture, dependencies)

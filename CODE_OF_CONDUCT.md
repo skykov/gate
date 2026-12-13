@@ -59,7 +59,7 @@ representative at an online or offline event.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported through GitHub's [private reporting form](https://github.com/GeorgeXie2333/usque-app/security/advisories/new).
+reported through GitHub's [private reporting form](https://github.com/GeorgeXie2333/gate-app/security/advisories/new).
 Begin the title with `[CODE OF CONDUCT]`. Do not file a public Issue.
 
 All complaints will be reviewed and investigated promptly and fairly.

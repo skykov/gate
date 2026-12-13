@@ -74,7 +74,7 @@ jobs:
           test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
       - name: Flutter regression tests
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: |
           flutter --suppress-analytics pub get
           flutter --suppress-analytics test test/vpn_gate_server_row_test.dart \
@@ -92,8 +92,8 @@ jobs:
       - name: Core VPN Gate regression tests
         run: |
           rustup toolchain install 1.97.1 --profile minimal
-          cargo +1.97.1 test --locked -p usque-core --lib vpngate:: --target x86_64-unknown-linux-gnu
-          cargo +1.97.1 test --locked -p usque-core --lib update::tests::redirects_are_limited_to_approved_update_hosts --target x86_64-unknown-linux-gnu
+          cargo +1.97.1 test --locked -p gate-core --lib vpngate:: --target x86_64-unknown-linux-gnu
+          cargo +1.97.1 test --locked -p gate-core --lib update::tests::redirects_are_limited_to_approved_update_hosts --target x86_64-unknown-linux-gnu
 
   windows:
     name: Windows x64
@@ -146,7 +146,7 @@ jobs:
           rustup toolchain install 1.97.1 --profile minimal
           rustup default 1.97.1
           rustup target add x86_64-pc-windows-msvc
-          cargo +1.97.1 test --locked -p usque-update --target x86_64-pc-windows-msvc
+          cargo +1.97.1 test --locked -p gate-update --target x86_64-pc-windows-msvc
 
       - name: Install Rust and build the engine binaries
         shell: pwsh
@@ -157,7 +157,7 @@ jobs:
           & ./tool/build_windows_rust_release.ps1 -Variant x64-v2
 
       - name: Build the Flutter Windows front end
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         shell: pwsh
         run: |
           flutter --suppress-analytics pub get
@@ -171,7 +171,7 @@ jobs:
         run: |
           Set-StrictMode -Version Latest
           $ErrorActionPreference = "Stop"
-          $directory = (Resolve-Path "apps/usque_gui/build/windows/x64/runner/Release").Path
+          $directory = (Resolve-Path "apps/gate_gui/build/windows/x64/runner/Release").Path
           # The Rust helper crates keep their upstream package names, so the
           # binaries are still usque-*.exe. The Dart side looks for exactly
           # those names next to the front-end executable (desktop_engine_client),
@@ -214,9 +214,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Inno Setup is unavailable." }
           $iscc = Join-Path ${env:ProgramFiles(x86)} "Inno Setup 6\ISCC.exe"
           if (-not (Test-Path -LiteralPath $iscc)) { throw "ISCC.exe was not installed." }
-          $release = (Resolve-Path "apps/usque_gui/build/windows/x64/runner/Release").Path
+          $release = (Resolve-Path "apps/gate_gui/build/windows/x64/runner/Release").Path
           $output = (Resolve-Path "dist").Path
-          $icon = (Resolve-Path "apps/usque_gui/windows/runner/resources/app_icon.ico").Path
+          $icon = (Resolve-Path "apps/gate_gui/windows/runner/resources/app_icon.ico").Path
           & $iscc "/DAppVersion=$env:GATE_VERSION" "/DSourceDir=$release" `
             "/DOutputDir=$output" "/DIconFile=$icon" "packaging/windows/gate.iss"
           if ($LASTEXITCODE -ne 0) { throw "The installer build failed." }
@@ -313,7 +313,7 @@ jobs:
           fi
 
       - name: Build the release APK
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         env:
           GATE_ANDROID_ABI: arm64-v8a
           GATE_ANDROID_KEYSTORE: ${{ runner.temp }}/gate-build.jks

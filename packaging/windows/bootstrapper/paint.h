@@ -2,7 +2,7 @@
 
 // Anti-aliased shapes for the setup window's custom-drawn controls. Pure:
 // shapes render into a top-down 32-bit DIB buffer that Win32 code blits,
-// after which it draws text natively. Mirrors crates/usque-uninstall/src/paint.rs.
+// after which it draws text natively. Mirrors crates/gate-uninstall/src/paint.rs.
 
 #include <windows.h>
 

@@ -13,7 +13,7 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-L10N = ROOT / "apps/usque_gui/lib/core/l10n"
+L10N = ROOT / "apps/gate_gui/lib/core/l10n"
 
 ENTRY = re.compile(r"'([A-Za-z0-9_]+)':\s*\n?\s*'((?:[^'\\]|\\.)*)'")
 

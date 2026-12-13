@@ -18,7 +18,7 @@ matches wgcf's initial Android TLS 1.2 ClientHello. WebPKI verifies the fixed
 API hostname, validity, server usage and CA trust. Ordinary private HTTPS
 requests retain their existing TLS configuration; API requests stay inside
 MASQUE. The wgcf MIT notice is included in
-[`assets/licenses/wgcf.txt`](../apps/usque_gui/assets/licenses/wgcf.txt) and the
+[`assets/licenses/wgcf.txt`](../apps/gate_gui/assets/licenses/wgcf.txt) and the
 application license screen.
 
 Endpoint scanning, pool/port tables, Cloudflare® trace/metadata probes and their

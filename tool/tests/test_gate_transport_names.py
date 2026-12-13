@@ -13,9 +13,9 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-RUST_IPC = ROOT / "crates/usque-engine/src/windows_ipc.rs"
-DART_TRANSPORT = ROOT / "apps/usque_gui/lib/services/desktop_engine_transport.dart"
-KOTLIN_ROOT = ROOT / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn"
+RUST_IPC = ROOT / "crates/gate-engine/src/windows_ipc.rs"
+DART_TRANSPORT = ROOT / "apps/gate_gui/lib/services/desktop_engine_transport.dart"
+KOTLIN_ROOT = ROOT / "apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn"
 
 
 def _read(path: pathlib.Path) -> str:
@@ -49,7 +49,7 @@ class AndroidChannelTest(unittest.TestCase):
             )
         self.assertTrue(kotlin, "the Android host no longer declares a channel name")
         dart = set()
-        for path in (ROOT / "apps/usque_gui/lib").rglob("*.dart"):
+        for path in (ROOT / "apps/gate_gui/lib").rglob("*.dart"):
             dart |= set(
                 re.findall(
                     r"""(?:Method|Event)Channel\(\s*['"]([^'"]+)['"]""",

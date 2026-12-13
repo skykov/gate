@@ -78,10 +78,10 @@ revision `84fc5cbb223bc12f83d65b647ff8a56caf779ffd`, matching CI.
 
 | Directory | Command | Result |
 | --- | --- | --- |
-| `apps/usque_gui` | `flutter pub get --enforce-lockfile` | Passed |
-| `apps/usque_gui` | `flutter build apk --debug --config-only --no-pub` | Passed |
-| `apps/usque_gui/android` | `./gradlew.bat --no-daemon :app:ktlintCheck` | Passed |
-| `apps/usque_gui/android` | `./gradlew.bat --no-daemon :app:testDebugUnitTest :app:lintDebug` | Passed |
+| `apps/gate_gui` | `flutter pub get --enforce-lockfile` | Passed |
+| `apps/gate_gui` | `flutter build apk --debug --config-only --no-pub` | Passed |
+| `apps/gate_gui/android` | `./gradlew.bat --no-daemon :app:ktlintCheck` | Passed |
+| `apps/gate_gui/android` | `./gradlew.bat --no-daemon :app:testDebugUnitTest :app:lintDebug` | Passed |
 
 ## Limits and safety
 

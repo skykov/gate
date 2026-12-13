@@ -125,7 +125,7 @@ read the Windows root certificate store; an access-denied sandbox is not
 evidence of a TLS regression, and verification must never be disabled to pass.
 
 The ordinary in-memory tests live in
-[`crates/usque-transport/src/h3/pmtu_tests.rs`](../../crates/usque-transport/src/h3/pmtu_tests.rs).
+[`crates/gate-transport/src/h3/pmtu_tests.rs`](../../crates/gate-transport/src/h3/pmtu_tests.rs).
 They use Usque's real QUIC buffer factory and ephemeral mutually pinned TLS
 identities; no sockets, TUN, platform-network changes or external peers are
 involved. See the
@@ -145,7 +145,7 @@ command in a fresh shell. The PMTU subset is also runnable in that configured
 shell with:
 
 ```powershell
-cargo test --locked -p usque-transport h3::pmtu_tests:: -- --test-threads=1
+cargo test --locked -p gate-transport h3::pmtu_tests:: -- --test-threads=1
 ```
 
 The root workspace gates compile this dependency but do not run quiche's

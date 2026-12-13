@@ -31,7 +31,7 @@ go.work.sum
 /.claude/
 config*.json*
 /usque
-usque.exe
+Gate.exe
 dist/.vscode/
 .vscode/
 

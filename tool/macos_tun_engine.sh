@@ -16,7 +16,7 @@ sudo -n true
 arch=$(uname -m)
 bash tool/build_macos_agent_maintenance.sh "$arch"
 fixture=$(mktemp -d /private/tmp/gate-engine-e2e.XXXXXX)
-contents="$fixture/Usque.app/Contents"
+contents="$fixture/Gate.app/Contents"
 mkdir -p "$contents/MacOS" "$contents/Helpers"
 cp "$engine" "$contents/MacOS/gate-engine"
 cp "$agent" "$contents/Helpers/gate-agent"

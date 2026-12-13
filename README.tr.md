@@ -29,17 +29,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases/latest"><img alt="En son sürümü indir" src="https://img.shields.io/github/v/release/GeorgeXie2333/usque-app?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/GeorgeXie2333/gate-app/releases/latest"><img alt="En son sürümü indir" src="https://img.shields.io/github/v/release/GeorgeXie2333/gate-app?style=for-the-badge&label=Download&color=C2500C"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases"><img alt="Toplam indirme" src="https://img.shields.io/github/downloads/GeorgeXie2333/usque-app/total?color=C2500C"></a>
+  <a href="https://github.com/GeorgeXie2333/gate-app/releases"><img alt="Toplam indirme" src="https://img.shields.io/github/downloads/GeorgeXie2333/gate-app/total?color=C2500C"></a>
   <img alt="Platformlar: Windows, macOS, Linux, Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
   <a href="LICENSE.md"><img alt="MIT Lisansı" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fusque-app | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fgate-app | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
@@ -156,7 +156,7 @@ flowchart LR
 Windows x64, **x86-64-v2** destekleyen bir CPU gerektirir; ARM64 Windows yerel ARM64 paketini kullanır. Android ABI bilinmiyorsa, her üç ABI'yi de içeren daha büyük evrensel APK'yı kullanın. Her sürümde uygulama içi güncellemeler için ayrılmış iki Windows MSI dosyası da bulunur; Windows'a elle kurulumu EXE ile yapın.
 
 > [!IMPORTANT]
-> **Resmi paketleri yalnızca [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) üzerinden indirin.** Pull Request derleme çıktıları, yerel derlemeler ve etiketlenmemiş ikili dosyalar resmi değildir.
+> **Resmi paketleri yalnızca [GitHub Releases](https://github.com/GeorgeXie2333/gate-app/releases) üzerinden indirin.** Pull Request derleme çıktıları, yerel derlemeler ve etiketlenmemiş ikili dosyalar resmi değildir.
 >
 > **Kurmadan önce doğrulayın.** Paket SHA-256 değerini `SHA256SUMS` ve GitHub'daki dosya özetiyle karşılaştırın, ardından sürüm notlarında yayımlanan imzalayıcı parmak izini doğrulayın. Linux'ta Ed25519 manifestini de doğrulayın. Herhangi bir değer farklıysa kurulumu durdurun.
 >
@@ -247,7 +247,7 @@ VPN/TUN (Windows, Linux, Android ve arka plan servisi kurulduktan sonra macOS'ta
 
 ### macOS
 
-Resmi macOS paketleri (macOS 13 ve üzeri için Apple Silicon `arm64` ve Intel `x86_64` DMG'leri) proje tarafından yönetilen kendinden imzalı sertifikayla [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) üzerinde yayımlanır (Apple notarization uygulanmamıştır).
+Resmi macOS paketleri (macOS 13 ve üzeri için Apple Silicon `arm64` ve Intel `x86_64` DMG'leri) proje tarafından yönetilen kendinden imzalı sertifikayla [GitHub Releases](https://github.com/GeorgeXie2333/gate-app/releases) üzerinde yayımlanır (Apple notarization uygulanmamıştır).
 
 - **Sistem genelinde TUN/VPN ve sistem proxy'si (v0.4.0'dan beri):** Sistem genelinde TUN/VPN (PF koruması ve DNS/rota kurtarma ile) ve sistem proxy'sini etkinleştirmek için ilk kurulumda veya **Ayarlar** içinde macOS arka plan servisini kurun. Yerel HTTP ve SOCKS5 proxy'leri arka plan servisini kurmadan doğrudan çalışır.
 - **Tek Anahtar Zinciri (Keychain) onayı:** Hesaplar ve paylaşılan sırlar tek bir Keychain kasa anahtarıyla mühürlenir; böylece uygulama güncellemelerinden sonra öğe başına değil yalnızca bir kez onay istenir.
@@ -292,13 +292,13 @@ Tıkanıklık kontrolü değişiklikleri mevcut oturuma veya otomatik yeniden ba
 
 ## Belgeler ve geliştirme
 
-Kurulum ve pratik eğitimler için [Wiki](https://github.com/GeorgeXie2333/usque-app/wiki/Home) ile başlayın. Tam referans için [belge dizinini](docs/README.md) kullanın; çoğu teknik belge İngilizcedir.
+Kurulum ve pratik eğitimler için [Wiki](https://github.com/GeorgeXie2333/gate-app/wiki/Home) ile başlayın. Tam referans için [belge dizinini](docs/README.md) kullanın; çoğu teknik belge İngilizcedir.
 
 | İhtiyaç | Okuyun |
 | --- | --- |
 | Kurulum, güncelleme, kaldırma veya kurtarma | [Kurulum](docs/INSTALLATION.md) |
 | Yerel Proton misafir/hesap kurulumu | [Proton VPN kılavuzu ve mevcut sınırlar](docs/PROTON_VPN.md) |
-| WARP tüneli üzerinden Proton VPN'e bağlanma | [MASQUE üzerinden WireGuard eğitimi](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE) |
+| WARP tüneli üzerinden Proton VPN'e bağlanma | [MASQUE üzerinden WireGuard eğitimi](https://github.com/GeorgeXie2333/gate-app/wiki/Proton-VPN-over-MASQUE) |
 | Yerel kalite kontrollerini anlama | [Network Doctor](docs/network-doctor.md) |
 | Değişiklikleri güvenle derleme ve test etme | [Katkıda Bulunma](CONTRIBUTING.md) |
 | Gerçekleştirim ve doğrulama durumunu anlama | [Gerçekleştirim durumu](docs/IMPLEMENTATION.md) |
@@ -312,16 +312,16 @@ Protokol davranışı [Diniboy1123/usque](https://github.com/Diniboy1123/usque) 
 
 Birinci taraf kaynak [MIT](LICENSE.md) lisanslıdır. Üçüncü taraf bileşenler kendi lisanslarını korur. İsteğe bağlı [zincir proxy](docs/CHAIN_PROXY.md), MPL-2.0 altında OpenVPN 3 Core ve Apache-2.0 altında Mbed TLS gömer. İlgili kaynak, incelenmiş yamalar ve lisans metinleri `third_party` içine dahildir; uygulama bildirimleri VPN Gate sayfasından gösterir. WireGuard BoringTun 0.7.1 (BSD-3-Clause), yerel SVG simgeler ise flutter_svg 2.5.1 (MIT) kullanır; bildirimleri uygulamanın lisans kaydındadır.
 
-Bağımsız Proton SRP uygulaması Proton go-srp'yi (MIT) referans alır; [telif hakkı ve tam lisansı](apps/usque_gui/assets/licenses/proton-srp.txt) kaynakta, test vektörlerinde ve uygulama lisans kaydında tutulur.
+Bağımsız Proton SRP uygulaması Proton go-srp'yi (MIT) referans alır; [telif hakkı ve tam lisansı](apps/gate_gui/assets/licenses/proton-srp.txt) kaynakta, test vektörlerinde ve uygulama lisans kaydında tutulur.
 
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#GeorgeXie2333/usque-app&Date">
+  <a href="https://star-history.com/#GeorgeXie2333/gate-app&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date&theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
-      <img alt="Star History Grafiği" src="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date&theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date">
+      <img alt="Star History Grafiği" src="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date">
     </picture>
   </a>
 </p>

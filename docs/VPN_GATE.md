@@ -133,7 +133,7 @@ the probe cancels pending requests and retries for the old session.
 ## Directory and saved configuration
 
 The mirror's [cumulative pool contract](https://github.com/GeorgeXie2333/vpngate-list-mirror/blob/main/docs/pool.md)
-is validated in `usque-core::vpngate`. Discovery requests Raw
+is validated in `gate-core::vpngate`. Discovery requests Raw
 `main/pool/latest.json`, then races the five complete, validated CDN responses
 at `cdn`, `fastly`, `gcore`, `testingcf` and `quantil.jsdelivr.net`, using
 `@latest/pool/latest.json`. A fast invalid response cannot win.
@@ -240,7 +240,7 @@ their own node metadata and configuration hashes.
 
 ## Native implementation and verification
 
-`usque-openvpn` embeds OpenVPN 3 Core 3.11.8 at
+`gate-openvpn` embeds OpenVPN 3 Core 3.11.8 at
 `4f3bdef73245d4ee9e8216c5d65baccc9568f6ef`, C++17 and Mbed TLS 3.6.7. Its C ABI
 exchanges bounded packets and typed events with a dedicated core thread.
 Transport generation checks reject old callbacks. Native input and output are
@@ -371,7 +371,7 @@ available from the VPN Gate page. Release SPDX generation includes these native
 packages, which Cargo/Gradle inventories alone do not discover.
 
 Use the complete [change-scoped checks](../CONTRIBUTING.md). Native protocol
-tests additionally run with `cargo test -p usque-openvpn --features interop-test
+tests additionally run with `cargo test -p gate-openvpn --features interop-test
 --locked` after initializing the supported Windows build environment. The
 memory peer uses public test identities, TLS 1.2, CBC/SHA1, UDP-shaped IP packets,
 rekeying and terminal authentication failures; it opens no OS sockets or TUN.

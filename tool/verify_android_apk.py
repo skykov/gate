@@ -11,7 +11,7 @@ import zipfile
 from pathlib import Path
 
 ABI_MACHINES = {"armeabi-v7a": (1, 40), "arm64-v8a": (2, 183), "x86_64": (2, 62)}
-REQUIRED_LIBRARIES = {"libapp.so", "libflutter.so", "libusque_android.so"}
+REQUIRED_LIBRARIES = {"libapp.so", "libflutter.so", "libgate_android.so"}
 
 
 def verify_no_dependency_info(apk: Path, central_directory: int) -> None:

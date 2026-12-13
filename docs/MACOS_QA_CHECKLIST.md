@@ -73,9 +73,9 @@ Mac 開發包沒有系統 VPN 能力；主要頁面與資料設定語義沿用 W
 
 相關原始碼與檢查：
 
-- [Mac 視窗與回調契約](../apps/usque_gui/macos/RunnerTests/DesktopContractMain.swift)
-- [無視窗介面與回調測試](../apps/usque_gui/test/macos_desktop_layout_test.dart)
-- [Mac 網路／鏈式交接測試](../crates/usque-engine/src/macos_parity_tests.rs)
-- [共享資料面與保護契約](../crates/usque-macos-runtime/tests/control.rs)
+- [Mac 視窗與回調契約](../apps/gate_gui/macos/RunnerTests/DesktopContractMain.swift)
+- [無視窗介面與回調測試](../apps/gate_gui/test/macos_desktop_layout_test.dart)
+- [Mac 網路／鏈式交接測試](../crates/gate-engine/src/macos_parity_tests.rs)
+- [共享資料面與保護契約](../crates/gate-macos-runtime/tests/control.rs)
 - [完整功能對照表](MACOS_WINDOWS_PARITY.md)
 - [開發包及簽署限制](MACOS_DEVELOPMENT_PACKAGING.md)

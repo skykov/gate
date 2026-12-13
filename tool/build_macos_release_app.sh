@@ -21,5 +21,5 @@ target="$arch-apple-darwin"
 if [[ "$arch" == arm64 ]]; then target=aarch64-apple-darwin; fi
 rustup target add "$target"
 cargo fetch --locked --target "$target"
-(cd apps/usque_gui && flutter pub get --enforce-lockfile)
+(cd apps/gate_gui && flutter pub get --enforce-lockfile)
 python3 tool/macos_package.py build --arch "$arch" --no-dmg --output "$RUNNER_TEMP/mac-app"

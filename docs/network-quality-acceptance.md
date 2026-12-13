@@ -70,7 +70,7 @@ evidence, never pass; numeric performance rows are not measured here.
 
 | ID / planned item | Code commit / source | Ordinary evidence | Protected artifact / status | Documentation |
 | --- | --- | --- | --- | --- |
-| H2-1 Explicit CONNECT-IP Builder | `d7bec07`, PR-12; `crates/usque-transport/src/h2.rs` | Builder/push/32 flag-combination window tests | `not_run`: observer | [metrics](network-quality-metrics.md), [rollback](network-quality-rollback.md) |
+| H2-1 Explicit CONNECT-IP Builder | `d7bec07`, PR-12; `crates/gate-transport/src/h2.rs` | Builder/push/32 flag-combination window tests | `not_run`: observer | [metrics](network-quality-metrics.md), [rollback](network-quality-rollback.md) |
 | H2-2 Reviewed production windows, missing lab data explicit | `d7bec07`, `f5cf93d`, PR-12 | Large receive, capacity, cancellation tests; production 4/8 MiB, rollback 65,535 | `not_run`: high-BDP lab | [testing](RELIABILITY_TESTING.md), [rollback](network-quality-rollback.md) |
 | H2-3 PING RTT, windows and capacity stall visible | `d7bec07`, `98ecc1e`, `1558ebf` | `h2.rs` PING timeout/EWMA/stall and telemetry tests; codec/UI tests | `not_run`: device/lab | [metrics](network-quality-metrics.md) |
 | H2-4 High-BDP within budget | `f5cf93d`; `tool/performance_budget.json` | `tool/test_performance_gate.py` validates boundaries, not measured performance | `not_run`: high-BDP lab | [testing](RELIABILITY_TESTING.md) |
@@ -94,7 +94,7 @@ evidence, never pass; numeric performance rows are not measured here.
 | PMTU-3 Drop without truncation or spin | `c5e50d3`, PR-12 and follow-up fixes | MTU1500-to1280, separate discovery/revalidation budgets, typed startup failure, burst/revalidation-during-migration and receive-metadata tests | `not_run`: PMTU lab | [invariants](reliability-invariants.md) |
 | PMTU-4 Oversized inner packet preserves PTB | `c5e50d3`, `91e0b22` | `icmp.rs`, `h3.rs`, packet-batch size/encode boundary tests | `not_run`: observer | [metrics](network-quality-metrics.md) |
 | PMTU-5 H2 Unsupported | `d45c8dd`, `98ecc1e`, `1558ebf` | `h2_marks_quic_only_metrics_as_unsupported`; H2 golden/model | `not_run`: device | [metrics](network-quality-metrics.md) |
-| UI-1 Complete page and 60-second trends | `1558ebf` | `apps/usque_gui/test/network_quality_screen_test.dart`, controller tests/goldens | `not_run`: dedicated device | [Doctor](network-doctor.md) |
+| UI-1 Complete page and 60-second trends | `1558ebf` | `apps/gate_gui/test/network_quality_screen_test.dart`, controller tests/goldens | `not_run`: dedicated device | [Doctor](network-doctor.md) |
 | UI-2 Standard read-only, <=2 s target | `1558ebf` | Engine before/after equality, runner deadline, Kotlin snapshot/budget tests | `not_run`: real-device timing | [Doctor](network-doctor.md) |
 | UI-3 Explicit Deep, <=15 s, cancel and cleanup | `1558ebf`, PR-12 | Session/group/dependency/deadline tests; loopback DNS/QUIC socket-permit cleanup; confirmation UI | `not_run`: protected device | [Doctor](network-doctor.md) |
 | UI-4 Local results do not claim external leak proof | `1558ebf`, PR-12 | Finding/export code allowlists, UI text and observer separation | `not_run`: external observer | [Doctor](network-doctor.md), [threat model](direct-dns-threat-model.md) |

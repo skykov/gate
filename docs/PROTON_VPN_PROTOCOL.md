@@ -529,7 +529,7 @@ token、原生窗口桥接或 API 请求身份。
 并验证结果 token 未拼接。未把官方 JavaScript 源码复制进仓库，也没有据此宣称
 真实 WebView 页面、服务端接受性或 WebView/API 出口一致性已经通过。
 
-[Windows WebView2 回归](../apps/usque_gui/windows/runner/proton_verification_webview_test.cpp)
+[Windows WebView2 回归](../apps/gate_gui/windows/runner/proton_verification_webview_test.cpp)
 另以真实浏览器内核加载两个不同 HTTPS origin 的合成文档，执行正式 Session 的
 注入、原生回调和关闭流程；所有请求均被拦截为本地合成响应。它验证跨来源结果
 会自动关闭窗口及错误来源、错误挑战被拒绝，不等价于真实 Proton 拼图或服务端验收。

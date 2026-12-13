@@ -84,10 +84,10 @@ jobs:
         env:
           CARGO_PROFILE_TEST_DEBUG: '0'
         run: |
-          cargo +1.97.1 test --locked -p usque-agent --lib --no-run \
+          cargo +1.97.1 test --locked -p gate-agent --lib --no-run \
             --message-format=json-render-diagnostics > "$RUNNER_TEMP/agent-build.jsonl"
           jq -ers '
-            map(select(.reason == "compiler-artifact" and .target.name == "usque_agent"
+            map(select(.reason == "compiler-artifact" and .target.name == "gate_agent"
                        and .profile.test and .executable != null))
             | if length == 1 then .[0].executable else error("expected one Agent library test binary") end
           ' "$RUNNER_TEMP/agent-build.jsonl" > "$RUNNER_TEMP/agent-test-path"
@@ -228,7 +228,7 @@ jobs:
             "sdk.dir=$(& $escape $androidSdk)"
             "flutter.sdk=$(& $escape $env:GATE_FLUTTER_ROOT)"
           )
-          Set-Content apps/usque_gui/android/local.properties $properties -Encoding utf8NoBOM
+          Set-Content apps/gate_gui/android/local.properties $properties -Encoding utf8NoBOM
 
       - name: Clippy Windows workspace through pinned helper
         if: matrix.run_clippy
@@ -266,7 +266,7 @@ jobs:
             --architecture "${{ matrix.flutter_arch }}" --destination $engineDirectory --commit "$env:GITHUB_SHA" 2>&1
           $legacyExit = $LASTEXITCODE
           if ($legacyExit -ne 0 -and $legacyExit -ne 3) { throw "Reviewed engine integrity or provenance validation failed: $restoreText" }
-          $version = ((Get-Content apps/usque_gui/pubspec.yaml | Where-Object { $_ -match '^version: ' }) -replace '^version:\s*', '').Trim()
+          $version = ((Get-Content apps/gate_gui/pubspec.yaml | Where-Object { $_ -match '^version: ' }) -replace '^version:\s*', '').Trim()
           if ($legacyExit -eq 3 -and $version -eq '0.4.0+33' -and $env:GITHUB_EVENT_NAME -eq 'workflow_dispatch' -and $env:GITHUB_REF -in @('refs/heads/dev', 'refs/heads/main')) {
             throw "The v0.4.0 release candidate must reuse the reviewed engine inputs."
           }
@@ -298,7 +298,7 @@ jobs:
           "GATE_FLUTTER_ENGINE_ROOT=$engineDirectory" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Build Flutter Windows Release
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         shell: pwsh
         run: |
           $engineSource = Join-Path $env:GATE_FLUTTER_ENGINE_ROOT "flutter/engine/src"
@@ -340,7 +340,7 @@ jobs:
       - name: Run Windows runner and shell integration tests
         shell: pwsh
         run: |
-          $testExecutable = "apps/usque_gui/build/windows/${{ matrix.flutter_arch }}/tests/Release/usque_zero_trust_test.exe"
+          $testExecutable = "apps/gate_gui/build/windows/${{ matrix.flutter_arch }}/tests/Release/usque_zero_trust_test.exe"
           if (-not (Test-Path -LiteralPath $testExecutable -PathType Leaf)) {
             throw "Windows runner test executable was not built: $testExecutable"
           }
@@ -353,7 +353,7 @@ jobs:
           Set-StrictMode -Version Latest
           $ErrorActionPreference = "Stop"
           $directory = (
-            Resolve-Path "apps/usque_gui/build/windows/${{ matrix.flutter_arch }}/runner/Release"
+            Resolve-Path "apps/gate_gui/build/windows/${{ matrix.flutter_arch }}/runner/Release"
           ).Path
           if ($env:GATE_ENGINE_RESTORE_MODE -eq 'legacy') {
             python tool/flutter_windows_release_engine.py verify-staged `
@@ -382,7 +382,7 @@ jobs:
             "third_party/wintun-0.14.1/wintun/bin/${{ matrix.wintun_arch }}/wintun.dll" `
             $directory
           $required = @(
-            "usque.exe"
+            "Gate.exe"
             "gate-engine.exe"
             "gate-agent.exe"
             "gate-uninstall.exe"
@@ -413,7 +413,7 @@ jobs:
       - name: Remove local build configuration
         if: ${{ always() }}
         shell: pwsh
-        run: Remove-Item apps/usque_gui/android/local.properties -Force -ErrorAction SilentlyContinue
+        run: Remove-Item apps/gate_gui/android/local.properties -Force -ErrorAction SilentlyContinue
 
   android:
     name: Android ARMv8, x64, ARMv7, and universal compile
@@ -471,7 +471,7 @@ jobs:
         run: ./tool/build_android_rust.ps1 -AbiFilter arm64-v8a -CargoAction clippy
 
       - name: Resolve locked Flutter packages
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: flutter --suppress-analytics pub get --enforce-lockfile
 
       - name: Create ephemeral build-only signing identity
@@ -490,7 +490,7 @@ jobs:
             -dname "CN=Untrusted Usque CI Build, O=Usque Development, C=XX"
 
       - name: Build split and universal Release APKs without release secrets
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         env:
           GATE_ANDROID_ABI: all
           GATE_ANDROID_KEYSTORE: ${{ runner.temp }}/usque-build-only.jks
@@ -523,8 +523,8 @@ jobs:
           test -n "$android_sdk"
           apksigner="$android_sdk/build-tools/36.0.0/apksigner"
           test -x "$apksigner"
-          source_dir=apps/usque_gui/build/app/outputs/flutter-apk
-          base_version_code="$(sed -nE 's/^version: [^+]+\+([0-9]+)\r?$/\1/p' apps/usque_gui/pubspec.yaml)"
+          source_dir=apps/gate_gui/build/app/outputs/flutter-apk
+          base_version_code="$(sed -nE 's/^version: [^+]+\+([0-9]+)\r?$/\1/p' apps/gate_gui/pubspec.yaml)"
           [[ "$base_version_code" =~ ^[1-9][0-9]*$ ]]
           declare -A abi_codes=(
             [app-arm64-v8a-release.apk]=2
@@ -560,7 +560,7 @@ jobs:
               exit 1
             }
             for abi in ${expected_abis[$name]}; do
-              grep -q "^lib/$abi/libusque_android\.so$" "$entries"
+              grep -q "^lib/$abi/libgate_android\.so$" "$entries"
             done
             if grep -Eq 'kernel_blob\.bin|libVkLayer_khronos_validation\.so' "$entries"; then
               echo "$name contains a forbidden debug artifact." >&2
@@ -575,7 +575,7 @@ jobs:
                 echo "$library in $name contains debug information." >&2
                 exit 1
               fi
-            done < <(grep '/libusque_android\.so$' "$entries")
+            done < <(grep '/libgate_android\.so$' "$entries")
             "$apksigner" verify --verbose --print-certs "$apk"
             count=$((count + 1))
           done
@@ -583,7 +583,7 @@ jobs:
           echo "ANDROID_BUILD_OK=$source_dir"
 
       - name: Archive matching Android Flutter symbols separately
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         shell: bash
         run: |
           set -euo pipefail
@@ -617,7 +617,7 @@ jobs:
         if: ${{ always() }}
         run: |
           rm -f "$RUNNER_TEMP/usque-build-only.jks"
-          rm -rf apps/usque_gui/build apps/usque_gui/android/app/src/main/jniLibs
+          rm -rf apps/gate_gui/build apps/gate_gui/android/app/src/main/jniLibs
 
   gate:
     name: Build / gate

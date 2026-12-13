@@ -5,8 +5,8 @@
   "shared_tested_source": "2f9dd642e1bf68ee546d5d3c17c154cc8b50381e",
   "shared_source_unchanged_in_follow_up": [
     "crates",
-    "apps/usque_gui/lib",
-    "apps/usque_gui/test"
+    "apps/gate_gui/lib",
+    "apps/gate_gui/test"
   ],
   "host": {
     "architecture": "arm64",
@@ -18,7 +18,7 @@
     "tree_matches": "1d44597ddb6dee7fca6700c0442e0d3856eea31b"
   },
   "development_branch": "codex/macos-parity-dev",
-  "pull_request": "https://github.com/JustinL330/usque-app/pull/3",
+  "pull_request": "https://github.com/JustinL330/gate-app/pull/3",
   "pull_request_base": "dev",
   "isolated_checks": {
     "rust_workspace": {
@@ -59,7 +59,7 @@
     },
     "cef_browser_free_contracts": {
       "passed": 5,
-      "command": "python3 tool/test_macos_proton_verification.py --app build/macos-proton-verification/arm64/UsqueProtonVerification.app"
+      "command": "python3 tool/test_macos_proton_verification.py --app build/macos-proton-verification/arm64/gateprotonverification.app"
     },
     "cef_focused_renderer_after_popup_fix": {
       "status": "passed_in_separate_popup_fix_check",

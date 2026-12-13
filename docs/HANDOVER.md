@@ -10,7 +10,7 @@ project it grew out of. This page is the map for whoever picks it up next.
 | Repository | `https://github.com/skykov/gate` (branch `main`) |
 | Local checkout | `D:\DSH_Desktop_Work\usque-src` |
 | Windows engine crates | `crates/usque-*` (crate names are internal; the shipped binaries are `gate-*`) |
-| Flutter front end | `apps/usque_gui` (Dart package name `gate`) |
+| Flutter front end | `apps/gate_gui` (Dart package name `gate`) |
 | Android application id | `xyz.gate.vpn` |
 | iOS / macOS bundles | `xyz.gate.vpn` |
 

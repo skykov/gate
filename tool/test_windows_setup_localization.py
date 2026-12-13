@@ -23,9 +23,9 @@ class SetupLocalizationTests(unittest.TestCase):
         sources = [
             ROOT / "packaging/windows/bootstrapper/main.cpp",
             ROOT / "packaging/windows/bootstrapper/state.h",
-            ROOT / "crates/usque-uninstall/src/state.rs",
-            ROOT / "crates/usque-uninstall/src/windows.rs",
-            *sorted((ROOT / "crates/usque-uninstall/src/windows/ui").glob("*.rs")),
+            ROOT / "crates/gate-uninstall/src/state.rs",
+            ROOT / "crates/gate-uninstall/src/windows.rs",
+            *sorted((ROOT / "crates/gate-uninstall/src/windows/ui").glob("*.rs")),
         ]
         for path in sources:
             text = path.read_text(encoding="utf-8")

@@ -118,11 +118,11 @@ Only the scanner platform differs from CI. Commands, from the repository root:
 
 ```powershell
 python tool/export_gradle_runtime_sbom.py `
-  apps/usque_gui/android/app/gradle.lockfile `
+  apps/gate_gui/android/app/gradle.lockfile `
   target/upstream-validation/android-release-runtime.cdx.json
 & ./target/upstream-validation/osv-scanner.exe scan --format json --all-packages `
   --output-file target/upstream-validation/osv-shipping.json `
-  --config osv-scanner.toml -L Cargo.lock -L apps/usque_gui/pubspec.lock `
+  --config osv-scanner.toml -L Cargo.lock -L apps/gate_gui/pubspec.lock `
   -L target/upstream-validation/android-release-runtime.cdx.json
 & ./target/upstream-validation/osv-scanner.exe scan --format json --all-packages `
   --output-file target/upstream-validation/osv-oracle.json `

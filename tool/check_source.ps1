@@ -70,7 +70,7 @@ try {
     }
 
     # --- Dart / Flutter GUI ---
-    $flutterRoot = Join-Path $RepoRoot "apps/usque_gui"
+    $flutterRoot = Join-Path $RepoRoot "apps/gate_gui"
     Invoke-Checked "Dart format (check-only)" {
         $dart = $null
         if (Get-Command dart -ErrorAction SilentlyContinue) {
@@ -120,7 +120,7 @@ try {
 
     # --- Kotlin (ktlint check-only) ---
     Invoke-Checked "Kotlin ktlintCheck" {
-        $androidRoot = Join-Path $RepoRoot "apps/usque_gui/android"
+        $androidRoot = Join-Path $RepoRoot "apps/gate_gui/android"
         $gradlew = if ($env:OS -eq "Windows_NT") {
             Join-Path $androidRoot "gradlew.bat"
         }

@@ -105,7 +105,7 @@ if ($null -eq $resourceCompiler) {
 $previousRcPath = $env:RC_PATH
 $env:RC_PATH = $resourceCompiler.Source
 
-$localProperties = Join-Path $repositoryRoot "apps\usque_gui\android\local.properties"
+$localProperties = Join-Path $repositoryRoot "apps\gate_gui\android\local.properties"
 $sdkRoot = $null
 $cmakeExecutable = $null
 $ninjaExecutable = $null
@@ -222,10 +222,10 @@ try {
                 "--target", $platform.RustTarget,
                 # Package names stay as they are; only the binaries were
                 # renamed, and each crate declares its Gate binary name.
-                "--package", "usque-agent",
-                "--package", "usque-engine",
-                "--package", "usque-update",
-                "--package", "usque-uninstall"
+                "--package", "gate-agent",
+                "--package", "gate-engine",
+                "--package", "gate-update",
+                "--package", "gate-uninstall"
             )
         }
         "test" {

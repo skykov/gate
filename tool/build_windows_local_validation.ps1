@@ -31,7 +31,7 @@ else {
 }
 $displayVersion = $Version.TrimStart("v")
 if ([string]::IsNullOrWhiteSpace($FlutterReleaseDirectory)) {
-    $FlutterReleaseDirectory = Join-Path $repositoryRoot "apps/usque_gui/build/windows/$($architecture.Flutter)/runner/Release"
+    $FlutterReleaseDirectory = Join-Path $repositoryRoot "apps/gate_gui/build/windows/$($architecture.Flutter)/runner/Release"
 }
 if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
     $OutputDirectory = Join-Path $repositoryRoot "dist/windows"

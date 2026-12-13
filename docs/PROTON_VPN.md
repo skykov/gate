@@ -344,5 +344,5 @@ See the [chain guide](CHAIN_PROXY.md), [pinned protocol reference](PROTON_VPN_PR
 and [native validation record](PROTON_VPN_NATIVE_VALIDATION.md). The standalone
 [Python PoC](../tool/proton_poc/README.md) remains a separate historical tool.
 The native SRP implementation retains the
-[Proton go-srp MIT notice](../apps/usque_gui/assets/licenses/proton-srp.txt) in
+[Proton go-srp MIT notice](../apps/gate_gui/assets/licenses/proton-srp.txt) in
 source and in the application's license registry.

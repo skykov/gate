@@ -79,7 +79,7 @@ They do not install or activate providers, change system routes/DNS, contact
 external VPN servers, or use real account credentials. Restricted runners must
 allow local loopback sockets. The native component build and its contract checks
 are documented alongside the providers under
-`apps/usque_gui/macos/NetworkExtensions`.
+`apps/gate_gui/macos/NetworkExtensions`.
 
 ## Acceptance record
 
@@ -156,7 +156,7 @@ authenticated physical endpoint discovery is still required for automatic mode.
 ### Control and recovery follow-up
 
 The prototype was squash-merged into `main` by
-[PR #1](https://github.com/JustinL330/usque-app/pull/1), commit
+[PR #1](https://github.com/JustinL330/gate-app/pull/1), commit
 `39f31f2d7e49526b7e29b756cdfef27930b16441`. The following implementation and
 isolated checks use code candidate `8c4191499dd8d76df111377f819ce2688a6e682a`.
 They supplement the historical record above.

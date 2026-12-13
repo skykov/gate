@@ -121,10 +121,10 @@ SystemConfiguration services and constructs a proxy plan in memory. No VM or
 system TUN is needed for these checks. The [local validation record](MACOS_PROXY_AGENT_VALIDATION.json) lists the exercised cases, remaining device tests and package identities.
 
 ```sh
-cargo test --offline --locked -p usque-agent macos::
-cargo test --offline --locked -p usque-engine macos_
-cargo test --offline --locked -p usque-ipc darwin_fd
-cargo test --offline --locked -p usque-platform reads_current_services_and_constructs -- --ignored
+cargo test --offline --locked -p gate-agent macos::
+cargo test --offline --locked -p gate-engine macos_
+cargo test --offline --locked -p gate-ipc darwin_fd
+cargo test --offline --locked -p gate-platform reads_current_services_and_constructs -- --ignored
 ```
 
 The next real-network run can use a contributor's disposable Mac or a remote
@@ -169,7 +169,7 @@ The public tunnel forwards only synthetic marker requests to the temporary
 receiver. The jobs use no WARP registration or personal account credentials.
 
 For a disposable Mac with console access, compile
-`cargo test --locked --offline -p usque-agent --lib --no-run` as an ordinary
+`cargo test --locked --offline -p gate-agent --lib --no-run` as an ordinary
 user. Run the resulting trusted test binary as administrator with
 `GATE_DISPOSABLE_MAC=1` and `--ignored --exact` plus the full test name.
 This stage requires no change to release gates. For end-to-end acceptance,
@@ -199,7 +199,7 @@ is still open and prevents replacing the app, an administrator can uninstall
 the old service with the existing installed app's maintenance tool:
 
 ```sh
-sudo /Applications/Usque.app/Contents/Helpers/gate-agent-maintenance uninstall
+sudo /Applications/Gate.app/Contents/Helpers/gate-agent-maintenance uninstall
 ```
 
 Wait for a successful result, retry **Disconnect and Exit**, replace the app,
@@ -220,7 +220,7 @@ Root-owned locations:
 A GUI-independent recovery entry point is included in the installed app:
 
 ```sh
-sudo /Applications/Usque.app/Contents/Helpers/gate-agent-maintenance recover
+sudo /Applications/Gate.app/Contents/Helpers/gate-agent-maintenance recover
 ```
 
 The maintenance tool stops the daemon, runs the Agent's root-only
@@ -233,7 +233,7 @@ administrator execution. It accepts no arbitrary command, network rules or
 recovery path. Uninstall first requires successful network recovery and retains
 user profiles/Keychain and clean recovery evidence. Never delete recovery records
 or globally flush PF to make an error disappear; preserve evidence for diagnosis.
-The root-only `usque-agent --validate-only` and `--readiness` commands provide
+The root-only `gate-agent --validate-only` and `--readiness` commands provide
 non-mutating installation checks.
 
 ## Validation and release gate
@@ -272,9 +272,9 @@ x86_64.
   and IPv6 probes during active and retained protection. The independent HTTPS
   receiver observed both architectures' positive controls and no protected
   requests.
-  [GitHub Actions run](https://github.com/GeorgeXie2333/usque-app/actions/runs/44214270081)
+  [GitHub Actions run](https://github.com/GeorgeXie2333/gate-app/actions/runs/44214270081)
 - Live WARP acceptance verified WARP Consumer registration, TUN traffic and
-  disconnect. [GitHub Actions run](https://github.com/GeorgeXie2333/usque-app/actions/runs/44214223883)
+  disconnect. [GitHub Actions run](https://github.com/GeorgeXie2333/gate-app/actions/runs/44214223883)
 
 Maintainer live testing of the TUN build has also been completed across macOS
 hardware prior to opening `RELEASE_APPROVED = true` for `v0.4.0`. Automated

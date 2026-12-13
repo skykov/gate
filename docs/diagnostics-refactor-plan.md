@@ -153,7 +153,7 @@ release-candidate or protected-runner evidence.
 | `buf breaking --against '.git#ref=b55fd04'` | Passed, append-only wire additions |
 | `pwsh -NoProfile -File tool/check_source.ps1` | Passed, initialized with the Windows helper in the same PowerShell session |
 
-Flutter commands ran in `apps/usque_gui`; Gradle commands ran in its `android`
+Flutter commands ran in `apps/gate_gui`; Gradle commands ran in its `android`
 directory. The pinned SDK's `bin` was prepended to PATH. Python commands above
 used `C:/Users/George/.cache/codex-runtimes/codex-primary-runtime/dependencies/python/python.exe`
 through the `$taskPython` PowerShell variable. The same Python directory and

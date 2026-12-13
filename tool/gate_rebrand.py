@@ -30,62 +30,62 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
     "core": [
         # ---- version ----
         ("Cargo.toml", [('version = "0.4.0"', 'version = "1.0.14"')]),
-        ("apps/usque_gui/pubspec.yaml", [("version: 0.4.0+33", "version: 1.0.14+8")]),
+        ("apps/gate_gui/pubspec.yaml", [("version: 0.4.0+33", "version: 1.0.14+8")]),
         ("tool/release_contract.py", [("'app_version':\\s*'Usque ", "'app_version':\\s*'Gate ")]),
         # ---- identity constants ----
-        ("crates/usque-core/src/lib.rs", [
+        ("crates/gate-core/src/lib.rs", [
             ('PRODUCT_NAME: &str = "Usque"', 'PRODUCT_NAME: &str = "Gate"'),
             ('APPLICATION_ID: &str = "xyz.gate.vpn"',
              'APPLICATION_ID: &str = "xyz.gate.vpn"'),
         ]),
-        ("crates/usque-engine/src/windows_ipc.rs", [
+        ("crates/gate-engine/src/windows_ipc.rs", [
             (PIPE_OLD + ".engine.v1", PIPE_NEW + ".engine.v1"),
         ]),
-        ("crates/usque-engine/src/windows_agent.rs", [
+        ("crates/gate-engine/src/windows_agent.rs", [
             (PIPE_OLD + ".agent.v1", PIPE_NEW + ".agent.v1"),
         ]),
-        ("crates/usque-agent/src/windows/server.rs", [
+        ("crates/gate-agent/src/windows/server.rs", [
             (PIPE_OLD + ".agent.v1", PIPE_NEW + ".agent.v1"),
         ]),
-        ("crates/usque-engine/src/windows_purge.rs", [
+        ("crates/gate-engine/src/windows_purge.rs", [
             ('ENGINE_DATA_DIRECTORY: &str = "Usque"', 'ENGINE_DATA_DIRECTORY: &str = "Gate"'),
             ('PREFERENCES_COMPANY_DIRECTORY: &str = "io.github.georgexie2333"',
              'PREFERENCES_COMPANY_DIRECTORY: &str = "xyz.gate"'),
             ('PREFERENCES_PRODUCT_DIRECTORY: &str = "Usque"',
              'PREFERENCES_PRODUCT_DIRECTORY: &str = "Gate"'),
         ]),
-        ("crates/usque-agent/src/windows/state_security.rs", [
+        ("crates/gate-agent/src/windows/state_security.rs", [
             ('eq_ignore_ascii_case("Usque")', 'eq_ignore_ascii_case("Gate")'),
         ]),
-        ("crates/usque-agent/src/main.rs", [('.join("Usque")', '.join("Gate")')]),
-        ("crates/usque-agent/src/windows/wintun.rs", [
+        ("crates/gate-agent/src/main.rs", [('.join("Usque")', '.join("Gate")')]),
+        ("crates/gate-agent/src/windows/wintun.rs", [
             ('wide_name("Usque")', 'wide_name("Gate")'),
         ]),
-        ("crates/usque-platform/src/windows_vault.rs", [
+        ("crates/gate-platform/src/windows_vault.rs", [
             ('TARGET_PREFIX: &str = "xyz.gate.vpn/identity"',
              'TARGET_PREFIX: &str = "xyz.gate.vpn/identity"'),
         ]),
-        ("crates/usque-uninstall/src/windows.rs", [
+        ("crates/gate-uninstall/src/windows.rs", [
             (r'WINDOW_PLACEMENT_KEY: &str = r"Software\io.github.georgexie2333\Usque"',
              r'WINDOW_PLACEMENT_KEY: &str = r"Software\xyz.gate\Gate"'),
             (r'SETTINGS_COMPANY_KEY: &str = r"Software\io.github.georgexie2333"',
              r'SETTINGS_COMPANY_KEY: &str = r"Software\xyz.gate"'),
             ('wide("Usque")', 'wide("Gate")'),
         ]),
-        ("crates/usque-uninstall/src/windows/ui/mod.rs", [
+        ("crates/gate-uninstall/src/windows/ui/mod.rs", [
             ('"Usque"', '"Gate"'),
         ]),
-        ("crates/usque-update/src/windows.rs", [
-            ('.join("usque.exe")', '.join("gate.exe")'),
+        ("crates/gate-update/src/windows.rs", [
+            ('.join("Gate.exe")', '.join("gate.exe")'),
             ('.join("Usque")', '.join("Gate")'),
         ]),
-        ("crates/usque-transport/src/http_proxy.rs", [
+        ("crates/gate-transport/src/http_proxy.rs", [
             ('Basic realm="Usque"', 'Basic realm="Gate"'),
         ]),
-        ("crates/usque-transport/src/proton_vpn/workflow.rs", [
+        ("crates/gate-transport/src/proton_vpn/workflow.rs", [
             ('"DeviceName":"Usque"', '"DeviceName":"Gate"'),
         ]),
-        ("crates/usque-agent/build.rs", [
+        ("crates/gate-agent/build.rs", [
             ('"CompanyName", "Usque contributors"', '"CompanyName", "Gate"'),
             ('"FileDescription", "Usque privileged network state agent"',
              '"FileDescription", "Gate privileged network state agent"'),
@@ -95,36 +95,36 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
             ('"OriginalFilename", "gate-agent.exe"', '"OriginalFilename", "gate-agent.exe"'),
             ('"ProductName", "Usque"', '"ProductName", "Gate"'),
         ]),
-        ("crates/usque-uninstall/build.rs", [
+        ("crates/gate-uninstall/build.rs", [
             ('_ => \\"Usque\\"', '_ => \\"Gate\\"'),
             ('"ProductName", "Usque"', '"ProductName", "Gate"'),
             ('"FileDescription", "Usque uninstall"', '"FileDescription", "Gate uninstall"'),
             ('"OriginalFilename", "gate-uninstall.exe"', '"OriginalFilename", "gate-uninstall.exe"'),
         ]),
-        ("crates/usque-engine/src/maintenance.rs", [("GitHub update client", "update client")]),
+        ("crates/gate-engine/src/maintenance.rs", [("GitHub update client", "update client")]),
         # ---- Dart transport ----
-        ("apps/usque_gui/lib/services/desktop_engine_transport.dart", [
+        ("apps/gate_gui/lib/services/desktop_engine_transport.dart", [
             (PIPE_OLD + ".engine.v1-ui-", PIPE_NEW + ".engine.v1-ui-"),
         ]),
     ],
     "ui": [
-        ("apps/usque_gui/lib/core/l10n/*.dart", [
+        ("apps/gate_gui/lib/core/l10n/*.dart", [
             ("Usque 0.4.0", "Gate 1.0.14"),
             ("Usque", "Gate"),
         ]),
-        ("apps/usque_gui/lib/core/l10n/features_*.dart", [("Usque", "Gate")]),
-        ("apps/usque_gui/lib/screens/about_screen.dart", [
+        ("apps/gate_gui/lib/core/l10n/features_*.dart", [("Usque", "Gate")]),
+        ("apps/gate_gui/lib/screens/about_screen.dart", [
             ("aboutListTileTitle('Usque')", "aboutListTileTitle('Gate')"),
             ("applicationName: 'Usque'", "applicationName: 'Gate'"),
         ]),
-        ("apps/usque_gui/lib/screens/settings_screen.dart", [
+        ("apps/gate_gui/lib/screens/settings_screen.dart", [
             ("aboutListTileTitle('Usque')", "aboutListTileTitle('Gate')"),
         ]),
-        ("apps/usque_gui/lib/screens/vpn_gate_chain_editor.dart", [
+        ("apps/gate_gui/lib/screens/vpn_gate_chain_editor.dart", [
             ("applicationName: 'Usque'", "applicationName: 'Gate'"),
         ]),
-        ("apps/usque_gui/lib/screens/shell_screen.dart", [("'Usque'", "'Gate'")]),
-        ("apps/usque_gui/lib/screens/onboarding_screen.dart", [
+        ("apps/gate_gui/lib/screens/shell_screen.dart", [("'Usque'", "'Gate'")]),
+        ("apps/gate_gui/lib/screens/onboarding_screen.dart", [
             ("'Usque'", "'Gate'"),
             # onboarding warm gradient -> green-tinted neutrals
             ("const <Color>[Color(0xFF1C120A), Color(0xFF121214)]",
@@ -132,45 +132,45 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
             ("const <Color>[Color(0xFFFFF3E8), Color(0xFFF7F5F0)]",
              "const <Color>[Color(0xFFECF6EF), Color(0xFFF7F5F0)]"),
         ]),
-        ("apps/usque_gui/lib/widgets/home/home_phone.dart", [("'Usque'", "'Gate'")]),
-        ("apps/usque_gui/lib/app.dart", [("title: 'Usque'", "title: 'Gate'")]),
-        ("apps/usque_gui/lib/dev/preview_app.dart", [("title: 'Usque'", "title: 'Gate'")]),
-        ("apps/usque_gui/lib/core/legal_links.dart", [
-            ("https://github.com/GeorgeXie2333/usque-app", "https://kr.903333.xyz/gate/"),
+        ("apps/gate_gui/lib/widgets/home/home_phone.dart", [("'Usque'", "'Gate'")]),
+        ("apps/gate_gui/lib/app.dart", [("title: 'Usque'", "title: 'Gate'")]),
+        ("apps/gate_gui/lib/dev/preview_app.dart", [("title: 'Usque'", "title: 'Gate'")]),
+        ("apps/gate_gui/lib/core/legal_links.dart", [
+            ("https://github.com/GeorgeXie2333/gate-app", "https://kr.903333.xyz/gate/"),
         ]),
     ],
     "windows": [
-        ("apps/usque_gui/windows/CMakeLists.txt", [
+        ("apps/gate_gui/windows/CMakeLists.txt", [
             ("project(usque LANGUAGES CXX)", "project(gate LANGUAGES CXX)"),
             ('set(BINARY_NAME "usque")', 'set(BINARY_NAME "gate")'),
         ]),
-        ("apps/usque_gui/windows/runner/Runner.rc", [
+        ("apps/gate_gui/windows/runner/Runner.rc", [
             ('"CompanyName", "io.github.georgexie2333"', '"CompanyName", "xyz.gate"'),
             ('"FileDescription", "Usque"', '"FileDescription", "Gate"'),
             ('"InternalName", "usque"', '"InternalName", "gate"'),
-            ('"OriginalFilename", "usque.exe"', '"OriginalFilename", "gate.exe"'),
+            ('"OriginalFilename", "Gate.exe"', '"OriginalFilename", "gate.exe"'),
             ('"ProductName", "Usque"', '"ProductName", "Gate"'),
         ]),
-        ("apps/usque_gui/windows/runner/main.cpp", [
+        ("apps/gate_gui/windows/runner/main.cpp", [
             ('L"Usque"', 'L"Gate"'),
         ]),
-        ("apps/usque_gui/windows/runner/flutter_window.cpp", [
+        ("apps/gate_gui/windows/runner/flutter_window.cpp", [
             ('L"Usque - "', 'L"Gate - "'),
         ]),
-        ("apps/usque_gui/windows/runner/shell_integration.cpp", [
+        ("apps/gate_gui/windows/runner/shell_integration.cpp", [
             ('L"Usque"', 'L"Gate"'),
             ('L"Usque.lnk"', 'L"Gate.lnk"'),
         ]),
-        ("apps/usque_gui/windows/runner/engine_ipc.cpp", [
+        ("apps/gate_gui/windows/runner/engine_ipc.cpp", [
             (PIPE_OLD + ".engine.v1-ui-", PIPE_NEW + ".engine.v1-ui-"),
             (PIPE_OLD + ".engine.v1", PIPE_NEW + ".engine.v1"),
         ]),
-        ("apps/usque_gui/windows/runner/zero_trust_protocol.cpp", [
+        ("apps/gate_gui/windows/runner/zero_trust_protocol.cpp", [
             ("UsqueBackup", "GateBackup"),
             ("UsquePending", "GatePending"),
         ]),
-        ("apps/usque_gui/windows/runner/proton_verification.cpp", [
-            ("UsqueProtonVerification", "GateProtonVerification"),
+        ("apps/gate_gui/windows/runner/proton_verification.cpp", [
+            ("gateprotonverification", "GateProtonVerification"),
             ('L"Usque \\u00b7 Proton VPN"', 'L"Gate \\u00b7 Proton VPN"'),
         ]),
     ],
@@ -181,22 +181,22 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
         ("packaging/windows/setup/strings.json", [("Usque", "Gate")]),
     ],
     "android": [
-        ("apps/usque_gui/android/app/build.gradle.kts", [
+        ("apps/gate_gui/android/app/build.gradle.kts", [
             ('val releaseApplicationId = "xyz.gate.vpn"',
              'val releaseApplicationId = "xyz.gate.vpn"'),
         ]),
-        ("apps/usque_gui/android/app/src/main/AndroidManifest.xml", [
+        ("apps/gate_gui/android/app/src/main/AndroidManifest.xml", [
             ('android:label="Usque"', 'android:label="Gate"'),
         ]),
-        ("apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidMaintenance.kt", [
+        ("apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidMaintenance.kt", [
             ('"usque_update_state_v1"', '"gate_update_state_v1"'),
-            ('"https://github.com/GeorgeXie2333/usque-app/releases/tag/"',
+            ('"https://github.com/GeorgeXie2333/gate-app/releases/tag/"',
              '"https://kr.903333.xyz/gate/notes/"'),
-            ('"https://github.com/GeorgeXie2333/usque-app/releases/download/"',
+            ('"https://github.com/GeorgeXie2333/gate-app/releases/download/"',
              '"https://kr.903333.xyz/gate/files/"'),
             ('"usque-$version-android-$variant.apk"', '"gate-v$version-android-$variant.apk"'),
         ]),
-        ("apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidUpdateInstaller.kt", [
+        ("apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidUpdateInstaller.kt", [
             ('"xyz.gate.vpn.UPDATE_INSTALL_STATUS"',
              '"xyz.gate.vpn.UPDATE_INSTALL_STATUS"'),
         ]),

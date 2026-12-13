@@ -36,7 +36,7 @@ the engine, Agent, updater and uninstaller; it excludes the benchmark executable
 Android already compiles the native dependencies with function/data sections.
 E therefore targets Windows only. The initial E attempt changed `CFLAGS` but
 reused CMake archives; only ring rebuilt. That incomplete attempt is excluded.
-The final E result follows scoped release cache cleaning of `usque-openvpn` and
+The final E result follows scoped release cache cleaning of `gate-openvpn` and
 `boring-sys`. Generated BoringSSL C11 and OpenVPN C++17 commands were checked for
 both `/Gy` and `/Gw` before its test executable was accepted.
 
@@ -92,7 +92,7 @@ fresh Android-only shells and the pinned helper with release/arm64-v8a.
 & ./tool/build_windows_rust_release.ps1 -Variant x64-v2
 # Same initialized native environment, with the same CPU baseline:
 $env:RUSTFLAGS = '-C target-cpu=x86-64-v2'
-cargo test --release --locked --target x86_64-pc-windows-msvc -p usque-transport --features wireguard --lib --no-run --message-format=json
+cargo test --release --locked --target x86_64-pc-windows-msvc -p gate-transport --features wireguard --lib --no-run --message-format=json
 # Preserve the emitted test executable, then run its ordinary tests:
 ./transport-tests.exe --test-threads=1
 # Run the memory-only harness, seven alternating pairs per comparison:
@@ -105,7 +105,7 @@ before building E, and again after clearing those environment variables to
 restore defaults:
 
 ```powershell
-cargo clean -p usque-openvpn --release --target x86_64-pc-windows-msvc
+cargo clean -p gate-openvpn --release --target x86_64-pc-windows-msvc
 cargo clean -p boring-sys --release --target x86_64-pc-windows-msvc
 ```
 
@@ -113,8 +113,8 @@ The additional exact native checks are:
 
 ```powershell
 python tool/check_openvpn_sources.py
-cargo clippy -p usque-openvpn --all-targets --features interop-test --locked -- -D warnings
-cargo test -p usque-openvpn --features interop-test --locked
+cargo clippy -p gate-openvpn --all-targets --features interop-test --locked -- -D warnings
+cargo test -p gate-openvpn --features interop-test --locked
 & ./tool/build_android_rust.ps1 -AbiFilter arm64-v8a -CargoAction clippy
 & ./tool/build_android_rust.ps1 -BuildProfile release -AbiFilter all -CargoAction build
 ```

@@ -162,7 +162,7 @@ It **requires the `TUN` device** to be available on the system. This means your 
 
 #### On Windows
 
-It requires the [wintun.dll](https://www.wintun.net/) file to be present in the same directory as the `usque.exe` binary. Then it will take care of bringing up the interface and setting the IP addresses. Normally this also requires administrative privileges.
+It requires the [wintun.dll](https://www.wintun.net/) file to be present in the same directory as the `Gate.exe` binary. Then it will take care of bringing up the interface and setting the IP addresses. Normally this also requires administrative privileges.
 
 To bring up a native tunnel, execute:
 
@@ -412,7 +412,7 @@ echo "nameserver 1.1.1.1" > /etc/resolv.conf
 On Windows you can point `--on-connect` / `--on-disconnect` at a `.bat`, `.cmd`, or `.exe`. Env vars are accessed as `%GATE_IFACE%`, `%GATE_IPV4%`, etc. Run `usque` in an elevated Command Prompt so the hook inherits the privileges needed to modify routes.
 
 ```cmd
-> usque.exe nativetun ^
+> Gate.exe nativetun ^
     --on-connect C:\usque\up.bat ^
     --on-disconnect C:\usque\down.bat
 ```

@@ -6,7 +6,7 @@ param(
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 if ([string]::IsNullOrWhiteSpace($FlutterProject)) {
-    $FlutterProject = Join-Path $PSScriptRoot "../apps/usque_gui"
+    $FlutterProject = Join-Path $PSScriptRoot "../apps/gate_gui"
 }
 $project = (Resolve-Path -LiteralPath $FlutterProject).Path
 $metadataPath = Join-Path $project ".flutter-plugins-dependencies"

@@ -6,7 +6,7 @@ still includes CEF; they do not measure a package built from current source.
 No replacement DMG or browser-free size measurement is recorded here. See the
 [current packaging guide](MACOS_DEVELOPMENT_PACKAGING.md) for build requirements.
 
-The earlier [compact dev preview](https://github.com/JustinL330/usque-app/releases/tag/macos-dev-v0.3.3-compact-12636756)
+The earlier [compact dev preview](https://github.com/JustinL330/gate-app/releases/tag/macos-dev-v0.3.3-compact-12636756)
 reduces both native DMGs while retaining the Proton CEF component, its sandbox
 and all Flutter application languages, including Traditional Chinese.
 

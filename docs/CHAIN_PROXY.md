@@ -657,7 +657,7 @@ Cargo and Flutter lockfiles contain transitive versions and checksums. BoringTun
 CLI, OS tunnel/device layer, JNI and C FFI features are not enabled. The
 `wireguard` feature defaults on in both desktop and Android crates and can be
 disabled for native size comparison. The editable monochrome SVGs in
-`apps/usque_gui/assets/icons/` were supplied by the project maintainer:
+`apps/gate_gui/assets/icons/` were supplied by the project maintainer:
 `openvpn.svg` and `wireguard.svg` use a 24×24 viewBox, and `warp-wireguard.svg`
 keeps its original `viewBox="120 80 250 330"`. OpenVPN's 32×32 path is scaled
 proportionally by 0.75. `proton-vpn.svg`, also supplied by the maintainer, uses
@@ -676,7 +676,7 @@ testing use the isolated runners described in [Contributing](../CONTRIBUTING.md)
 
 ## Imported record compatibility / 导入记录兼容
 
-The [shared configuration](../crates/usque-core/src/config/mod.rs) stores chain
+The [shared configuration](../crates/gate-core/src/config/mod.rs) stores chain
 configuration references, plus the
 optional **WARP via WireGuard** endpoint override (`ChainExitSettings` IPC fields
 5/6). HTTP/SOCKS5 records use version 5, appending `dns_transport` (`auto`, `doh`, `tcp`);

@@ -28,10 +28,10 @@ to the pinned SDK, and every Cargo operation uses locked dependencies.
 | `& ./tool/build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test` | passed: 2,037 tests, 13 ignored optional/live/platform/benchmark fixtures |
 | `& ./tool/build_windows_rust_release.ps1 -Variant x64-v2` | passed |
 | `& ./tool/build_android_rust.ps1 -AbiFilter arm64-v8a -CargoAction clippy` | passed |
-| `flutter build apk --debug --config-only --no-pub` in `apps/usque_gui` | passed |
-| `.\gradlew.bat --no-daemon :app:ktlintCheck` in `apps/usque_gui/android` | passed |
+| `flutter build apk --debug --config-only --no-pub` in `apps/gate_gui` | passed |
+| `.\gradlew.bat --no-daemon :app:ktlintCheck` in `apps/gate_gui/android` | passed |
 | `.\gradlew.bat --no-daemon :app:testDebugUnitTest :app:lintDebug` in that directory | passed: 488 tests; lint passed |
-| `flutter pub get --enforce-lockfile` in `apps/usque_gui` | passed on Windows and Linux |
+| `flutter pub get --enforce-lockfile` in `apps/gate_gui` | passed on Windows and Linux |
 | `dart format --output=none --set-exit-if-changed lib test` in that directory | passed: 265 files, no changes |
 | `flutter analyze --no-pub` in that directory | passed on Windows and Linux |
 | `flutter test --no-pub` on Windows | passed: 1,278 tests, 19 platform skips |
@@ -40,19 +40,19 @@ to the pinned SDK, and every Cargo operation uses locked dependencies.
 | `flutter build windows --release --no-pub --split-debug-info=build/symbols/windows` | passed |
 | `cargo clippy --workspace --all-targets --locked -- -D warnings` on Linux | passed |
 | `cargo test --workspace --all-targets --locked` on Linux | passed: 1,879 tests, 3 ignored optional/live/benchmark fixtures |
-| `cargo build --release --locked -p usque-engine -p usque-agent -p usque-update` on Linux | passed |
+| `cargo build --release --locked -p gate-engine -p gate-agent -p gate-update` on Linux | passed |
 | `python -m unittest discover -s tool -p "test_linux_package.py" -v` on Linux | passed: 20 tests, 1 platform skip |
 | `flutter test --no-pub --exclude-tags golden` on Linux | passed: 1,186 tests, 1 skip |
 | `flutter test --no-pub test/linux_desktop_golden_test.dart` on Linux | passed: 19 exact goldens |
 | `flutter build linux --debug --no-pub -t lib/main_preview.dart` | passed |
 | `flutter build linux --release --no-pub -t lib/main.dart` | passed |
-| `cmake --build apps/usque_gui/build/linux/x64/release --target usque_linux_socket_test`, then `apps/usque_gui/build/linux/x64/release/runner/usque_linux_socket_test` | passed |
-| `cmake --build apps/usque_gui/build/linux/x64/release --target usque_proton_verification_test`, then `apps/usque_gui/build/linux/x64/release/runner/usque_proton_verification_test` | passed |
+| `cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_socket_test`, then `apps/gate_gui/build/linux/x64/release/runner/usque_linux_socket_test` | passed |
+| `cmake --build apps/gate_gui/build/linux/x64/release --target usque_proton_verification_test`, then `apps/gate_gui/build/linux/x64/release/runner/usque_proton_verification_test` | passed |
 | `cargo test --manifest-path third_party/smoltcp-0.14.0/Cargo.toml --locked --lib` | passed on Windows: 676 tests |
 | `cargo test --manifest-path third_party/ts_netstack_smoltcp_core/Cargo.toml --locked --all-targets` | passed on Windows: 15 tests |
 | `python tool/check_openvpn_sources.py` | passed: 5 native source locks and license notices |
-| `cargo clippy -p usque-openvpn --all-targets --features interop-test --locked -- -D warnings` | passed on Windows |
-| `cargo test -p usque-openvpn --features interop-test --locked` | passed on Windows: 15 memory-only tests |
+| `cargo clippy -p gate-openvpn --all-targets --features interop-test --locked -- -D warnings` | passed on Windows |
+| `cargo test -p gate-openvpn --features interop-test --locked` | passed on Windows: 15 memory-only tests |
 | `buf lint` | passed |
 | `buf format --exit-code --diff` | passed |
 | `buf breaking --against '.git#ref=HEAD'` | passed |
@@ -153,9 +153,9 @@ are unchanged by this review; their initial validation remains listed above.
 | `& ./tool/build_windows_rust_release.ps1 -Variant x64-v2` | passed |
 | `cargo clippy --workspace --all-targets --locked -- -D warnings` on Linux | passed |
 | `cargo test --workspace --all-targets --locked` on Linux | passed: 1,893 tests, 3 ignored |
-| `cargo build --release --locked -p usque-engine -p usque-agent -p usque-update` on Linux | passed |
+| `cargo build --release --locked -p gate-engine -p gate-agent -p gate-update` on Linux | passed |
 | `& ./tool/build_android_rust.ps1 -AbiFilter arm64-v8a -CargoAction clippy` | passed |
-| `.\gradlew.bat --no-daemon :app:ktlintCheck` in `apps/usque_gui/android` | passed |
+| `.\gradlew.bat --no-daemon :app:ktlintCheck` in `apps/gate_gui/android` | passed |
 | `.\gradlew.bat --no-daemon :app:testDebugUnitTest :app:lintDebug` in that directory | passed: 490 tests; lint passed |
 | `python3 tool/check_repository_policy.py` on Linux (Python 3.14.4) | passed |
 | `git diff --check` | passed |

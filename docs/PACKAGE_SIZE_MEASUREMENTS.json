@@ -41,7 +41,7 @@
       "diff_from_base_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
       "locks_sha256": {
         "Cargo.lock": "9a59ef8f5750fefd691204314bcca36120143859fba2a071566ae7539703b641",
-        "apps/usque_gui/pubspec.lock": "45c6e64ef6ca06af44341fc5e8d23db6cfb3f89d1c8447c4f30c4716d891f817",
+        "apps/gate_gui/pubspec.lock": "45c6e64ef6ca06af44341fc5e8d23db6cfb3f89d1c8447c4f30c4716d891f817",
         "rust-toolchain.toml": "a3f065f2f558e3e6f02d17fd9202d17413677aa1d48d4c194f469e96e2c798c4"
       }
     },
@@ -51,7 +51,7 @@
       "diff_from_base_sha256": "b42bf4d31ce2529ed82f1e7d5a0fc95f1e1a0f5f83f0d99b0d44551f79c364ba",
       "locks_sha256": {
         "Cargo.lock": "9a59ef8f5750fefd691204314bcca36120143859fba2a071566ae7539703b641",
-        "apps/usque_gui/pubspec.lock": "f18f3229f7e61218e5b36278051108d71d3d25ee49ff78e1c876036506ef6b73",
+        "apps/gate_gui/pubspec.lock": "f18f3229f7e61218e5b36278051108d71d3d25ee49ff78e1c876036506ef6b73",
         "rust-toolchain.toml": "a3f065f2f558e3e6f02d17fd9202d17413677aa1d48d4c194f469e96e2c798c4"
       }
     },
@@ -61,7 +61,7 @@
       "diff_from_base_sha256": "09e900f39d56ce9249de3ffd319e5f72d0d07f16e7ec3f7b3e489d506ef5e274",
       "locks_sha256": {
         "Cargo.lock": "9a59ef8f5750fefd691204314bcca36120143859fba2a071566ae7539703b641",
-        "apps/usque_gui/pubspec.lock": "f18f3229f7e61218e5b36278051108d71d3d25ee49ff78e1c876036506ef6b73",
+        "apps/gate_gui/pubspec.lock": "f18f3229f7e61218e5b36278051108d71d3d25ee49ff78e1c876036506ef6b73",
         "rust-toolchain.toml": "a3f065f2f558e3e6f02d17fd9202d17413677aa1d48d4c194f469e96e2c798c4"
       }
     },
@@ -71,7 +71,7 @@
       "diff_from_base_sha256": "925eb902c8219fbaac52009e5861a2c5bb5119e003e9cb5ed8f7ed60a81661ba",
       "locks_sha256": {
         "Cargo.lock": "9a59ef8f5750fefd691204314bcca36120143859fba2a071566ae7539703b641",
-        "apps/usque_gui/pubspec.lock": "f18f3229f7e61218e5b36278051108d71d3d25ee49ff78e1c876036506ef6b73",
+        "apps/gate_gui/pubspec.lock": "f18f3229f7e61218e5b36278051108d71d3d25ee49ff78e1c876036506ef6b73",
         "rust-toolchain.toml": "a3f065f2f558e3e6f02d17fd9202d17413677aa1d48d4c194f469e96e2c798c4"
       }
     },
@@ -81,7 +81,7 @@
       "diff_from_base_sha256": "807b514760d8ac659111bddfc5dc42ce29b492debb1008ba4923e9f2738d5429",
       "locks_sha256": {
         "Cargo.lock": "9a59ef8f5750fefd691204314bcca36120143859fba2a071566ae7539703b641",
-        "apps/usque_gui/pubspec.lock": "f18f3229f7e61218e5b36278051108d71d3d25ee49ff78e1c876036506ef6b73",
+        "apps/gate_gui/pubspec.lock": "f18f3229f7e61218e5b36278051108d71d3d25ee49ff78e1c876036506ef6b73",
         "rust-toolchain.toml": "a3f065f2f558e3e6f02d17fd9202d17413677aa1d48d4c194f469e96e2c798c4"
       }
     },
@@ -91,7 +91,7 @@
       "diff_from_base_sha256": "2c7ae398e94823b7ab85f6f17cf786978f591813741ddc3b9461d858a4007cfc",
       "locks_sha256": {
         "Cargo.lock": "9a59ef8f5750fefd691204314bcca36120143859fba2a071566ae7539703b641",
-        "apps/usque_gui/pubspec.lock": "f18f3229f7e61218e5b36278051108d71d3d25ee49ff78e1c876036506ef6b73",
+        "apps/gate_gui/pubspec.lock": "f18f3229f7e61218e5b36278051108d71d3d25ee49ff78e1c876036506ef6b73",
         "rust-toolchain.toml": "a3f065f2f558e3e6f02d17fd9202d17413677aa1d48d4c194f469e96e2c798c4"
       }
     }
@@ -117,7 +117,7 @@
               "bytes": 98304,
               "sha256": "e973f0bf2cc19010f07c1df4e87b8d963a4c321fae5c695bdc8974cbf24f748d"
             },
-            "usque.exe": {
+            "Gate.exe": {
               "bytes": 262144,
               "sha256": "4a55667b974b91b877eaba718a6295a59b8041abf1d0f58f3820a0ec44096e96"
             },
@@ -1308,7 +1308,7 @@
               "method": 0,
               "sha256": "38f18760a549c9df23506eb82718bd389a5c845f5f274ab5a933f1b9e0f2e888"
             },
-            "lib/arm64-v8a/libusque_android.so": {
+            "lib/arm64-v8a/libgate_android.so": {
               "bytes": 13174864,
               "compressed_bytes": 13174864,
               "method": 0,
@@ -1440,7 +1440,7 @@
               "bytes": 98304,
               "sha256": "e973f0bf2cc19010f07c1df4e87b8d963a4c321fae5c695bdc8974cbf24f748d"
             },
-            "usque.exe": {
+            "Gate.exe": {
               "bytes": 262144,
               "sha256": "4a55667b974b91b877eaba718a6295a59b8041abf1d0f58f3820a0ec44096e96"
             },
@@ -2607,7 +2607,7 @@
               "method": 0,
               "sha256": "38f18760a549c9df23506eb82718bd389a5c845f5f274ab5a933f1b9e0f2e888"
             },
-            "lib/arm64-v8a/libusque_android.so": {
+            "lib/arm64-v8a/libgate_android.so": {
               "bytes": 13174864,
               "compressed_bytes": 13174864,
               "method": 0,
@@ -2703,7 +2703,7 @@
               "bytes": 98304,
               "sha256": "e973f0bf2cc19010f07c1df4e87b8d963a4c321fae5c695bdc8974cbf24f748d"
             },
-            "usque.exe": {
+            "Gate.exe": {
               "bytes": 262144,
               "sha256": "4a55667b974b91b877eaba718a6295a59b8041abf1d0f58f3820a0ec44096e96"
             },
@@ -3859,7 +3859,7 @@
               "bytes": 98304,
               "sha256": "e973f0bf2cc19010f07c1df4e87b8d963a4c321fae5c695bdc8974cbf24f748d"
             },
-            "usque.exe": {
+            "Gate.exe": {
               "bytes": 262144,
               "sha256": "4a55667b974b91b877eaba718a6295a59b8041abf1d0f58f3820a0ec44096e96"
             },
@@ -5026,7 +5026,7 @@
               "method": 0,
               "sha256": "38f18760a549c9df23506eb82718bd389a5c845f5f274ab5a933f1b9e0f2e888"
             },
-            "lib/arm64-v8a/libusque_android.so": {
+            "lib/arm64-v8a/libgate_android.so": {
               "bytes": 13174864,
               "compressed_bytes": 13174864,
               "method": 0,
@@ -5123,7 +5123,7 @@
               "method": 0,
               "sha256": "22dbd7ff9c6c30665f06c3be932041c08c7bbdb408ac0743d63c74942292771b"
             },
-            "lib/armeabi-v7a/libusque_android.so": {
+            "lib/armeabi-v7a/libgate_android.so": {
               "bytes": 8853120,
               "compressed_bytes": 8853120,
               "method": 0,
@@ -5220,7 +5220,7 @@
               "method": 0,
               "sha256": "38f18760a549c9df23506eb82718bd389a5c845f5f274ab5a933f1b9e0f2e888"
             },
-            "lib/arm64-v8a/libusque_android.so": {
+            "lib/arm64-v8a/libgate_android.so": {
               "bytes": 13174864,
               "compressed_bytes": 13174864,
               "method": 0,
@@ -5244,7 +5244,7 @@
               "method": 0,
               "sha256": "22dbd7ff9c6c30665f06c3be932041c08c7bbdb408ac0743d63c74942292771b"
             },
-            "lib/armeabi-v7a/libusque_android.so": {
+            "lib/armeabi-v7a/libgate_android.so": {
               "bytes": 8853120,
               "compressed_bytes": 8853120,
               "method": 0,
@@ -5268,7 +5268,7 @@
               "method": 0,
               "sha256": "2217a01d0821df3a1f5e8951f1b91c3f3f768bfa0ad549d5bb213735e0db5288"
             },
-            "lib/x86_64/libusque_android.so": {
+            "lib/x86_64/libgate_android.so": {
               "bytes": 14886728,
               "compressed_bytes": 14886728,
               "method": 0,
@@ -5365,7 +5365,7 @@
               "method": 0,
               "sha256": "2217a01d0821df3a1f5e8951f1b91c3f3f768bfa0ad549d5bb213735e0db5288"
             },
-            "lib/x86_64/libusque_android.so": {
+            "lib/x86_64/libgate_android.so": {
               "bytes": 14886728,
               "compressed_bytes": 14886728,
               "method": 0,
@@ -5461,7 +5461,7 @@
               "bytes": 98304,
               "sha256": "e973f0bf2cc19010f07c1df4e87b8d963a4c321fae5c695bdc8974cbf24f748d"
             },
-            "usque.exe": {
+            "Gate.exe": {
               "bytes": 262144,
               "sha256": "4a55667b974b91b877eaba718a6295a59b8041abf1d0f58f3820a0ec44096e96"
             },
@@ -6628,7 +6628,7 @@
               "method": 8,
               "sha256": "38f18760a549c9df23506eb82718bd389a5c845f5f274ab5a933f1b9e0f2e888"
             },
-            "lib/arm64-v8a/libusque_android.so": {
+            "lib/arm64-v8a/libgate_android.so": {
               "bytes": 13174864,
               "compressed_bytes": 6175339,
               "method": 8,
@@ -6725,7 +6725,7 @@
               "method": 8,
               "sha256": "22dbd7ff9c6c30665f06c3be932041c08c7bbdb408ac0743d63c74942292771b"
             },
-            "lib/armeabi-v7a/libusque_android.so": {
+            "lib/armeabi-v7a/libgate_android.so": {
               "bytes": 8853120,
               "compressed_bytes": 5307636,
               "method": 8,
@@ -6822,7 +6822,7 @@
               "method": 8,
               "sha256": "38f18760a549c9df23506eb82718bd389a5c845f5f274ab5a933f1b9e0f2e888"
             },
-            "lib/arm64-v8a/libusque_android.so": {
+            "lib/arm64-v8a/libgate_android.so": {
               "bytes": 13174864,
               "compressed_bytes": 6175339,
               "method": 8,
@@ -6846,7 +6846,7 @@
               "method": 8,
               "sha256": "22dbd7ff9c6c30665f06c3be932041c08c7bbdb408ac0743d63c74942292771b"
             },
-            "lib/armeabi-v7a/libusque_android.so": {
+            "lib/armeabi-v7a/libgate_android.so": {
               "bytes": 8853120,
               "compressed_bytes": 5307636,
               "method": 8,
@@ -6870,7 +6870,7 @@
               "method": 8,
               "sha256": "2217a01d0821df3a1f5e8951f1b91c3f3f768bfa0ad549d5bb213735e0db5288"
             },
-            "lib/x86_64/libusque_android.so": {
+            "lib/x86_64/libgate_android.so": {
               "bytes": 14886728,
               "compressed_bytes": 6519811,
               "method": 8,
@@ -6967,7 +6967,7 @@
               "method": 8,
               "sha256": "2217a01d0821df3a1f5e8951f1b91c3f3f768bfa0ad549d5bb213735e0db5288"
             },
-            "lib/x86_64/libusque_android.so": {
+            "lib/x86_64/libgate_android.so": {
               "bytes": 14886728,
               "compressed_bytes": 6519811,
               "method": 8,
@@ -7061,7 +7061,7 @@
           "bytes": 16625448
         },
         {
-          "name": "usque.exe",
+          "name": "Gate.exe",
           "bytes": 263976
         },
         {
@@ -8254,7 +8254,7 @@
           "bytes": 16625448
         },
         {
-          "name": "usque.exe",
+          "name": "Gate.exe",
           "bytes": 263976
         },
         {
@@ -9464,7 +9464,7 @@
           ]
         },
         {
-          "name": "lib/arm64-v8a/libusque_android.so",
+          "name": "lib/arm64-v8a/libgate_android.so",
           "raw_bytes": 13174864,
           "compressed_bytes": 6175339,
           "sha256": "053aa79d7191ad3a13b6c048436606a4d82e4a065a342ae92d10fc331160276b",
@@ -9516,7 +9516,7 @@
           ]
         },
         {
-          "name": "lib/armeabi-v7a/libusque_android.so",
+          "name": "lib/armeabi-v7a/libgate_android.so",
           "raw_bytes": 8853120,
           "compressed_bytes": 5307636,
           "sha256": "8a6afa6bb6de0c0bfb5c6ea12cfdccc5c331ab90b0bb8488e08223de021c1186",
@@ -9569,7 +9569,7 @@
           ]
         },
         {
-          "name": "lib/arm64-v8a/libusque_android.so",
+          "name": "lib/arm64-v8a/libgate_android.so",
           "raw_bytes": 13174864,
           "compressed_bytes": 6175339,
           "sha256": "053aa79d7191ad3a13b6c048436606a4d82e4a065a342ae92d10fc331160276b",
@@ -9612,7 +9612,7 @@
           ]
         },
         {
-          "name": "lib/armeabi-v7a/libusque_android.so",
+          "name": "lib/armeabi-v7a/libgate_android.so",
           "raw_bytes": 8853120,
           "compressed_bytes": 5307636,
           "sha256": "8a6afa6bb6de0c0bfb5c6ea12cfdccc5c331ab90b0bb8488e08223de021c1186",
@@ -9655,7 +9655,7 @@
           ]
         },
         {
-          "name": "lib/x86_64/libusque_android.so",
+          "name": "lib/x86_64/libgate_android.so",
           "raw_bytes": 14886728,
           "compressed_bytes": 6519811,
           "sha256": "34a612681b5d68e90700dcac32b6c0c822041d59e583f18a163bd4b148288ed4",
@@ -9707,7 +9707,7 @@
           ]
         },
         {
-          "name": "lib/x86_64/libusque_android.so",
+          "name": "lib/x86_64/libgate_android.so",
           "raw_bytes": 14886728,
           "compressed_bytes": 6519811,
           "sha256": "34a612681b5d68e90700dcac32b6c0c822041d59e583f18a163bd4b148288ed4",

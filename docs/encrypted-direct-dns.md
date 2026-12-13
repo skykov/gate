@@ -196,7 +196,7 @@ physical-system DNS.
 #### Profile/config schema 13 (introduction)
 
 Direct DNS was introduced in configuration schema 13; later
-[configuration migrations](../crates/usque-core/src/storage.rs) keep these fields.
+[configuration migrations](../crates/gate-core/src/storage.rs) keep these fields.
 `AppConfig.network.direct_dns` is hydrated into each account's runtime
 Profile. Old schema-12 configurations and missing protobuf Profile field 17
 canonicalize to System. Shared settings, not per-account endpoint overlays,

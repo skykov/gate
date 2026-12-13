@@ -5,10 +5,10 @@ from [FlagCDN](https://flagcdn.com/w80.zip). Flag images are identified as publi
 domain in the [provider's terms](https://flagpedia.net/terms). Attribution appears
 in the application's existing third-party license page.
 
-The original PNG files live in `apps/usque_gui/assets/flags/w80/`. The adjacent
+The original PNG files live in `apps/gate_gui/assets/flags/w80/`. The adjacent
 `manifest.json` records the source, retrieval time, archive SHA-256, and each
 file's dimensions and SHA-256. The matching Dart resource index is
-`apps/usque_gui/lib/core/country_flags.dart`. Update the PNG bundle, manifest
+`apps/gate_gui/lib/core/country_flags.dart`. Update the PNG bundle, manifest
 and index together when deliberately refreshing assets for an application
 release; ordinary builds and application startup never download flags.
 

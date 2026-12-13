@@ -13,13 +13,13 @@
   #define AppVersion "0.0.0"
 #endif
 #ifndef SourceDir
-  #define SourceDir "..\..\apps\usque_gui\build\windows\x64\runner\Release"
+  #define SourceDir "..\..\apps\gate_gui\build\windows\x64\runner\Release"
 #endif
 #ifndef OutputDir
   #define OutputDir "..\..\dist"
 #endif
 #ifndef IconFile
-  #define IconFile "..\..\apps\usque_gui\windows\runner\resources\app_icon.ico"
+  #define IconFile "..\..\apps\gate_gui\windows\runner\resources\app_icon.ico"
 #endif
 
 [Setup]

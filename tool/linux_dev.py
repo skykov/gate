@@ -14,7 +14,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-GUI = ROOT / "apps/usque_gui"
+GUI = ROOT / "apps/gate_gui"
 # One palette per animation; the last frame holds before the loop restarts.
 CONNECT_GIF_FILTER = (
     "tpad=stop_mode=clone:stop_duration=2,split[a][b];"
@@ -51,7 +51,7 @@ def flutter_sdk() -> Path:
     properties = GUI / "android/local.properties"
     if not properties.is_file():
         raise ValueError(
-            "Create apps/usque_gui/android/local.properties with flutter.sdk and sdk.dir."
+            "Create apps/gate_gui/android/local.properties with flutter.sdk and sdk.dir."
         )
     for line in properties.read_text(encoding="utf-8").splitlines():
         if line.startswith("flutter.sdk="):

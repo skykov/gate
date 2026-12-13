@@ -1047,6 +1047,292 @@ dependencies = [
 ]
 
 [[package]]
+name = "gate-agent"
+version = "1.0.14"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "clap",
+ "core-foundation",
+ "gate-core",
+ "gate-ipc",
+ "gate-platform",
+ "ipnet",
+ "libc",
+ "security-framework",
+ "serde",
+ "serde_json",
+ "sha2",
+ "socket2",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+ "windows-sys 0.61.2",
+ "winresource",
+]
+
+[[package]]
+name = "gate-android"
+version = "1.0.14"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "gate-core",
+ "gate-geo",
+ "gate-transport",
+ "ipnet",
+ "jni",
+ "libc",
+ "libloading 0.9.1",
+ "serde",
+ "serde_json",
+ "tempfile",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
+name = "gate-core"
+version = "1.0.14"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "bytes",
+ "futures",
+ "gate-geo",
+ "ipnet",
+ "jiff",
+ "libc",
+ "p256",
+ "proptest",
+ "reqwest",
+ "ring",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2",
+ "subtle",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "uuid",
+ "windows-sys 0.61.2",
+ "zeroize",
+]
+
+[[package]]
+name = "gate-engine"
+version = "1.0.14"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "bytes",
+ "clap",
+ "core-foundation",
+ "gate-core",
+ "gate-geo",
+ "gate-ipc",
+ "gate-macos-runtime",
+ "gate-platform",
+ "gate-transport",
+ "ipnet",
+ "libc",
+ "p256",
+ "ring",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "tracing",
+ "tracing-subscriber",
+ "uuid",
+ "windows-sys 0.61.2",
+ "zeroize",
+]
+
+[[package]]
+name = "gate-geo"
+version = "1.0.14"
+dependencies = [
+ "bytes",
+ "futures",
+ "ipnet",
+ "proptest",
+ "prost",
+ "regex",
+ "reqwest",
+ "sha2",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "windows-sys 0.61.2",
+]
+
+[[package]]
+name = "gate-ipc"
+version = "1.0.14"
+dependencies = [
+ "bytes",
+ "libc",
+ "prost",
+ "prost-build",
+ "protoc-bin-vendored",
+ "serde",
+ "thiserror",
+]
+
+[[package]]
+name = "gate-macos-runtime"
+version = "1.0.14"
+dependencies = [
+ "async-trait",
+ "bytes",
+ "gate-core",
+ "gate-geo",
+ "gate-transport",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tokio-util",
+ "uuid",
+ "zeroize",
+]
+
+[[package]]
+name = "gate-openvpn"
+version = "1.0.14"
+dependencies = [
+ "bytes",
+ "cmake",
+ "thiserror",
+ "tokio",
+ "zeroize",
+]
+
+[[package]]
+name = "gate-platform"
+version = "1.0.14"
+dependencies = [
+ "async-trait",
+ "core-foundation",
+ "libc",
+ "libloading 0.9.1",
+ "ring",
+ "security-framework",
+ "serde",
+ "sha2",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "uuid",
+ "windows-sys 0.61.2",
+ "zeroize",
+]
+
+[[package]]
+name = "gate-protocol"
+version = "1.0.14"
+dependencies = [
+ "bytes",
+ "proptest",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
+
+[[package]]
+name = "gate-transport"
+version = "1.0.14"
+dependencies = [
+ "async-trait",
+ "base64 0.23.1",
+ "bcrypt",
+ "boring",
+ "boring-sys",
+ "boringtun",
+ "brotli-decompressor",
+ "bytes",
+ "crypto-bigint",
+ "curve25519-dalek",
+ "foreign-types",
+ "gate-core",
+ "gate-geo",
+ "gate-openvpn",
+ "gate-platform",
+ "gate-protocol",
+ "h2",
+ "http",
+ "http-body-util",
+ "hyper",
+ "hyper-util",
+ "libc",
+ "p256",
+ "proptest",
+ "quiche",
+ "reqwest",
+ "rustls",
+ "serde",
+ "serde_json",
+ "sha2",
+ "smoltcp",
+ "socket2",
+ "subtle",
+ "tempfile",
+ "thiserror",
+ "tokio",
+ "tokio-boring",
+ "tokio-rustls",
+ "tokio-util",
+ "tracing",
+ "ts_netstack_smoltcp",
+ "uuid",
+ "webpki-roots",
+ "windows-sys 0.61.2",
+ "zeroize",
+]
+
+[[package]]
+name = "gate-uninstall"
+version = "1.0.14"
+dependencies = [
+ "gate-platform",
+ "serde_json",
+ "thiserror",
+ "windows-sys 0.61.2",
+ "winresource",
+]
+
+[[package]]
+name = "gate-update"
+version = "1.0.14"
+dependencies = [
+ "clap",
+ "gate-core",
+ "gate-platform",
+ "libc",
+ "serde",
+ "serde_json",
+ "sha2",
+ "tempfile",
+ "thiserror",
+ "windows-sys 0.61.2",
+ "zip",
+]
+
+[[package]]
 name = "generic-array"
 version = "0.14.7"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3083,292 +3369,6 @@ dependencies = [
  "idna",
  "percent-encoding",
  "serde",
-]
-
-[[package]]
-name = "usque-agent"
-version = "1.0.14"
-dependencies = [
- "async-trait",
- "bytes",
- "clap",
- "core-foundation",
- "ipnet",
- "libc",
- "security-framework",
- "serde",
- "serde_json",
- "sha2",
- "socket2",
- "tempfile",
- "thiserror",
- "tokio",
- "tracing",
- "tracing-subscriber",
- "usque-core",
- "usque-ipc",
- "usque-platform",
- "uuid",
- "windows-sys 0.61.2",
- "winresource",
-]
-
-[[package]]
-name = "usque-android"
-version = "1.0.14"
-dependencies = [
- "async-trait",
- "bytes",
- "ipnet",
- "jni",
- "libc",
- "libloading 0.9.1",
- "serde",
- "serde_json",
- "tempfile",
- "tokio",
- "tokio-util",
- "tracing",
- "usque-core",
- "usque-geo",
- "usque-transport",
- "uuid",
- "zeroize",
-]
-
-[[package]]
-name = "usque-core"
-version = "1.0.14"
-dependencies = [
- "async-trait",
- "base64 0.23.1",
- "bytes",
- "futures",
- "ipnet",
- "jiff",
- "libc",
- "p256",
- "proptest",
- "reqwest",
- "ring",
- "rustls",
- "serde",
- "serde_json",
- "sha2",
- "subtle",
- "tempfile",
- "thiserror",
- "tokio",
- "tokio-util",
- "usque-geo",
- "uuid",
- "windows-sys 0.61.2",
- "zeroize",
-]
-
-[[package]]
-name = "usque-engine"
-version = "1.0.14"
-dependencies = [
- "async-trait",
- "base64 0.23.1",
- "bytes",
- "clap",
- "core-foundation",
- "ipnet",
- "libc",
- "p256",
- "ring",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror",
- "tokio",
- "tokio-util",
- "tracing",
- "tracing-subscriber",
- "usque-core",
- "usque-geo",
- "usque-ipc",
- "usque-macos-runtime",
- "usque-platform",
- "usque-transport",
- "uuid",
- "windows-sys 0.61.2",
- "zeroize",
-]
-
-[[package]]
-name = "usque-geo"
-version = "1.0.14"
-dependencies = [
- "bytes",
- "futures",
- "ipnet",
- "proptest",
- "prost",
- "regex",
- "reqwest",
- "sha2",
- "tempfile",
- "thiserror",
- "tokio",
- "windows-sys 0.61.2",
-]
-
-[[package]]
-name = "usque-ipc"
-version = "1.0.14"
-dependencies = [
- "bytes",
- "libc",
- "prost",
- "prost-build",
- "protoc-bin-vendored",
- "serde",
- "thiserror",
-]
-
-[[package]]
-name = "usque-macos-runtime"
-version = "1.0.14"
-dependencies = [
- "async-trait",
- "bytes",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror",
- "tokio",
- "tokio-util",
- "usque-core",
- "usque-geo",
- "usque-transport",
- "uuid",
- "zeroize",
-]
-
-[[package]]
-name = "usque-openvpn"
-version = "1.0.14"
-dependencies = [
- "bytes",
- "cmake",
- "thiserror",
- "tokio",
- "zeroize",
-]
-
-[[package]]
-name = "usque-platform"
-version = "1.0.14"
-dependencies = [
- "async-trait",
- "core-foundation",
- "libc",
- "libloading 0.9.1",
- "ring",
- "security-framework",
- "serde",
- "sha2",
- "tempfile",
- "thiserror",
- "tokio",
- "uuid",
- "windows-sys 0.61.2",
- "zeroize",
-]
-
-[[package]]
-name = "usque-protocol"
-version = "1.0.14"
-dependencies = [
- "bytes",
- "proptest",
- "serde",
- "serde_json",
- "thiserror",
-]
-
-[[package]]
-name = "usque-transport"
-version = "1.0.14"
-dependencies = [
- "async-trait",
- "base64 0.23.1",
- "bcrypt",
- "boring",
- "boring-sys",
- "boringtun",
- "brotli-decompressor",
- "bytes",
- "crypto-bigint",
- "curve25519-dalek",
- "foreign-types",
- "h2",
- "http",
- "http-body-util",
- "hyper",
- "hyper-util",
- "libc",
- "p256",
- "proptest",
- "quiche",
- "reqwest",
- "rustls",
- "serde",
- "serde_json",
- "sha2",
- "smoltcp",
- "socket2",
- "subtle",
- "tempfile",
- "thiserror",
- "tokio",
- "tokio-boring",
- "tokio-rustls",
- "tokio-util",
- "tracing",
- "ts_netstack_smoltcp",
- "usque-core",
- "usque-geo",
- "usque-openvpn",
- "usque-platform",
- "usque-protocol",
- "uuid",
- "webpki-roots",
- "windows-sys 0.61.2",
- "zeroize",
-]
-
-[[package]]
-name = "usque-uninstall"
-version = "1.0.14"
-dependencies = [
- "serde_json",
- "thiserror",
- "usque-platform",
- "windows-sys 0.61.2",
- "winresource",
-]
-
-[[package]]
-name = "usque-update"
-version = "1.0.14"
-dependencies = [
- "clap",
- "libc",
- "serde",
- "serde_json",
- "sha2",
- "tempfile",
- "thiserror",
- "usque-core",
- "usque-platform",
- "windows-sys 0.61.2",
- "zip",
 ]
 
 [[package]]

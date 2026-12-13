@@ -15,9 +15,9 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-KOTLIN = ROOT / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn"
+KOTLIN = ROOT / "apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn"
 NATIVE_ENGINE = KOTLIN / "NativeEngine.kt"
-RUST_ROOT = ROOT / "crates/usque-android/src"
+RUST_ROOT = ROOT / "crates/gate-android/src"
 
 
 def _declaring_class() -> tuple[str, str]:
@@ -71,7 +71,7 @@ class JniSymbolNamingTest(unittest.TestCase):
 
     def test_the_proguard_rules_keep_the_declaring_class(self) -> None:
         package, class_name = _declaring_class()
-        rules = (ROOT / "apps/usque_gui/android/app/proguard-rules.pro").read_text(
+        rules = (ROOT / "apps/gate_gui/android/app/proguard-rules.pro").read_text(
             encoding="utf-8"
         )
         self.assertIn(

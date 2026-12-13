@@ -75,7 +75,7 @@ jobs:
           git -C "$flutter_root" checkout --detach "refs/tags/$FLUTTER_VERSION"
           test "$(git -C "$flutter_root" rev-parse HEAD)" = "$FLUTTER_COMMIT"
           echo "$flutter_root/bin" >> "$GITHUB_PATH"
-          echo "flutter.sdk=$flutter_root" > apps/usque_gui/android/local.properties
+          echo "flutter.sdk=$flutter_root" > apps/gate_gui/android/local.properties
 
       - name: Compile and test native Rust without system mutations
         run: |
@@ -83,10 +83,10 @@ jobs:
           cargo fmt --all --check
           cargo clippy --workspace --all-targets --locked -- -D warnings
           cargo test --workspace --all-targets --locked
-          cargo build --release --locked --target "${{ matrix.rust_target }}" -p usque-engine -p usque-agent -p usque-update
+          cargo build --release --locked --target "${{ matrix.rust_target }}" -p gate-engine -p gate-agent -p gate-update
 
       - name: Build real desktop and separate debug preview
-        working-directory: apps/usque_gui
+        working-directory: apps/gate_gui
         run: |
           flutter --suppress-analytics pub get --enforce-lockfile
           dart format --output=none --set-exit-if-changed lib test
@@ -103,7 +103,7 @@ jobs:
           cmake --build "build/linux/${{ matrix.flutter_arch }}/release" --target usque_linux_startup_io_test usque_nm_dns_fixture
           "build/linux/${{ matrix.flutter_arch }}/release/runner/usque_linux_startup_io_test"
           GATE_NM_DNS_FIXTURE="$PWD/build/linux/${{ matrix.flutter_arch }}/release/runner/usque_nm_dns_fixture" \
-            cargo test --locked -p usque-agent --lib private_network_manager_bus -- --ignored
+            cargo test --locked -p gate-agent --lib private_network_manager_bus -- --ignored
 
       - name: Generate ephemeral compile-only signing identity
         if: ${{ !inputs.release }}
@@ -130,7 +130,7 @@ jobs:
           extra=()
           if [ "$RELEASE_BUILD" != true ]; then extra+=(--test-signing); fi
           python3 tool/linux_package.py \
-            --bundle "apps/usque_gui/build/linux/${{ matrix.flutter_arch }}/release/bundle" \
+            --bundle "apps/gate_gui/build/linux/${{ matrix.flutter_arch }}/release/bundle" \
             --rust "target/${{ matrix.rust_target }}/release" \
             --output "$RUNNER_TEMP/linux-packages" \
             --architecture "${{ matrix.architecture }}" --version "$version" \

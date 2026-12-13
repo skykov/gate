@@ -2,7 +2,7 @@
 
 This plan was agreed on 2026-11-06. It covers the presentation of the native
 setup window (`packaging/windows/bootstrapper`, WiX 5.0.2 Burn) and the
-persistent uninstall window (`crates/usque-uninstall`). Burn, the MSI and the
+persistent uninstall window (`crates/gate-uninstall`). Burn, the MSI and the
 uninstall helper keep ownership of the transaction, recovery, rollback, data
 deletion and registration cleanup; this work changes what the windows show.
 Each batch is an independently reviewable change. The starting source is
@@ -96,7 +96,7 @@ All five batches were implemented on 2026-11-06.
   shared metrics. `tool/generate_windows_setup_tokens.py` writes the
   checked-in `setup_tokens.h` and `tokens_generated.rs`; its test rejects stale
   projections and any value that differs from `usque_theme.dart`.
-- `crates/usque-uninstall/src/paint.rs` and
+- `crates/gate-uninstall/src/paint.rs` and
   `packaging/windows/bootstrapper/paint.h` implement the same pure,
   anti-aliased rasterizer, bar renderer, bar motion and button roles, each
   with its own tests. Text stays native GDI.
@@ -180,7 +180,7 @@ libclang.
 | `cargo test --workspace --all-targets --locked` (Linux) | Passed |
 | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction clippy` | Passed |
 | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test` | Passed |
-| Helper-initialized `cargo clippy` and release build of `usque-uninstall` with `--features preview` | Passed |
+| Helper-initialized `cargo clippy` and release build of `gate-uninstall` with `--features preview` | Passed |
 | `& ./tool/build_windows_bootstrapper.ps1 -Variant x64-v2 -OutputDirectory <absolute> -Test -Preview` | Passed, `BOOTSTRAPPER_STATE_TESTS=PASS` |
 | `& ./tool/test_windows_installer_authoring.ps1 -Variant x64-v2 ...` | Passed; bootstrapper and installer execution `not_run` by design |
 | `python tool/check_repository_policy.py`, `git diff --check` | Passed |
@@ -211,7 +211,7 @@ Windows copy arrangement as batch 1.
 | `python tool/generate_windows_setup_tokens.py --check` | Passed |
 | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction clippy` | Passed |
 | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test` | Passed |
-| Helper-initialized `cargo clippy` and release build of `usque-uninstall` with `--features preview` | Passed |
+| Helper-initialized `cargo clippy` and release build of `gate-uninstall` with `--features preview` | Passed |
 | `& ./tool/build_windows_bootstrapper.ps1 -Variant x64-v2 -OutputDirectory <absolute> -Test -Preview` | Passed, `BOOTSTRAPPER_STATE_TESTS=PASS` |
 | `& ./tool/test_windows_installer_authoring.ps1 -Variant x64-v2 ...` | Passed; bootstrapper and installer execution `not_run` by design |
 | `python tool/check_repository_policy.py`, `git diff --check` | Passed |

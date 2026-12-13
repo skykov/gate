@@ -2,7 +2,7 @@
 
 ## Authority and defaults
 
-`crates/usque-transport/src/feature_flags.rs` is the single internal build
+`crates/gate-transport/src/feature_flags.rs` is the single internal build
 decision point. All five production flags are true following deterministic
 correctness/resource/compatibility checks; protected performance and leak
 measurements remain `not_run`, not a claim of improvement. No ordinary user

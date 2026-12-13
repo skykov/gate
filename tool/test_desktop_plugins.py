@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-POLICY = ROOT / "apps/usque_gui/native/desktop_plugins.cmake"
+POLICY = ROOT / "apps/gate_gui/native/desktop_plugins.cmake"
 CMAKE = shutil.which("cmake")
 
 
@@ -143,7 +143,7 @@ class DesktopPluginIntegrationTests(unittest.TestCase):
     def test_both_desktop_builds_use_the_shared_plugin_policy(self) -> None:
         for platform in ("linux", "windows"):
             with self.subTest(platform=platform):
-                source = (ROOT / f"apps/usque_gui/{platform}/CMakeLists.txt").read_text(
+                source = (ROOT / f"apps/gate_gui/{platform}/CMakeLists.txt").read_text(
                     encoding="utf-8"
                 )
                 self.assertIn('include("../native/desktop_plugins.cmake")', source)

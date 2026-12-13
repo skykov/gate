@@ -108,14 +108,14 @@ jobs:
       - name: Build ordinary-user Engine and privileged Agent with test TUN enabled
         id: native_build
         run: |
-          cargo build --locked --no-default-features -p usque-engine -p usque-agent \
-            --features usque-engine/macos-test-tun,usque-agent/macos-test-tun \
-            --bin usque-engine --bin usque-agent
-          cargo test --locked --no-default-features -p usque-engine --features macos-test-tun \
+          cargo build --locked --no-default-features -p gate-engine -p gate-agent \
+            --features gate-engine/macos-test-tun,gate-agent/macos-test-tun \
+            --bin gate-engine --bin gate-agent
+          cargo test --locked --no-default-features -p gate-engine --features macos-test-tun \
             --test macos_tun_exit --no-run --message-format=json-render-diagnostics > "$RUNNER_TEMP/engine-build.jsonl"
-          cargo test --locked -p usque-agent --features macos-test-tun --lib \
+          cargo test --locked -p gate-agent --features macos-test-tun --lib \
             --no-run --message-format=json-render-diagnostics > "$RUNNER_TEMP/agent-build.jsonl"
-          for pair in 'engine macos_tun_exit' 'agent usque_agent'; do
+          for pair in 'engine macos_tun_exit' 'agent gate_agent'; do
             read -r package name <<< "$pair"
             jq -ers --arg name "$name" '
               map(select(.reason == "compiler-artifact" and .target.name == $name
@@ -131,7 +131,7 @@ jobs:
             | tee "$RUNNER_TEMP/subscription-agent-result.txt"
           grep -Fx "test $agent_test ... ok" "$RUNNER_TEMP/subscription-agent-result.txt"
           engine_test=endpoint_subscriptions::tests::a_macos_agent_install_without_clean_evidence_blocks_physical_work
-          cargo test --locked --no-default-features -p usque-engine --features macos-test-tun --lib "$engine_test" \
+          cargo test --locked --no-default-features -p gate-engine --features macos-test-tun --lib "$engine_test" \
             -- --exact --format=pretty --color=never | tee "$RUNNER_TEMP/subscription-engine-result.txt"
           grep -Fx "test $engine_test ... ok" "$RUNNER_TEMP/subscription-engine-result.txt"
       - name: Save native dependencies before fault injection

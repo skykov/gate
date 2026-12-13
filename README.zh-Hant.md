@@ -29,17 +29,17 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases/latest"><img alt="下載最新版本" src="https://img.shields.io/github/v/release/GeorgeXie2333/usque-app?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/GeorgeXie2333/gate-app/releases/latest"><img alt="下載最新版本" src="https://img.shields.io/github/v/release/GeorgeXie2333/gate-app?style=for-the-badge&label=Download&color=C2500C"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/usque-app/releases"><img alt="總下載量" src="https://img.shields.io/github/downloads/GeorgeXie2333/usque-app/total?color=C2500C"></a>
+  <a href="https://github.com/GeorgeXie2333/gate-app/releases"><img alt="總下載量" src="https://img.shields.io/github/downloads/GeorgeXie2333/gate-app/total?color=C2500C"></a>
   <img alt="平台：Windows、macOS、Linux、Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
   <a href="LICENSE.md"><img alt="MIT 授權" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fusque-app | Trendshift" width="250" height="55"/></a>
+  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fgate-app | Trendshift" width="250" height="55"/></a>
 </p>
 
 <p align="center">
@@ -156,7 +156,7 @@ flowchart LR
 Windows x64 需要支援 **x86-64-v2** 的 CPU；ARM64 Windows 使用原生 ARM64 安裝套件。不清楚 Android 裝置架構時，可使用體積更大、包含全部三種 ABI 的通用 APK。每個版本另有兩個僅供應用程式內更新使用的 Windows MSI 檔案；手動安裝 Windows 版請使用 EXE。
 
 > [!IMPORTANT]
-> **請僅從 [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) 下載正式安裝套件。** Pull Request 建置、本機建置及未加標籤的二進位檔案均非正式發佈。
+> **請僅從 [GitHub Releases](https://github.com/GeorgeXie2333/gate-app/releases) 下載正式安裝套件。** Pull Request 建置、本機建置及未加標籤的二進位檔案均非正式發佈。
 >
 > **安裝前先驗證。** 將套件 SHA-256 與 `SHA256SUMS` 及 GitHub 顯示的檔案校驗值比對，再驗證發行說明中的簽署者指紋；Linux 還需驗證 Ed25519 簽章清單。任何一項不一致都應停止安裝。
 >
@@ -249,7 +249,7 @@ Windows、Linux、Android（以及安裝背景服務後的 macOS）預設開啟 
 
 ### macOS
 
-正式 macOS 安裝套件（適用於 macOS 13 及以上版本的 Apple Silicon `arm64` 和 Intel `x86_64` DMG）在 [GitHub Releases](https://github.com/GeorgeXie2333/usque-app/releases) 發佈，使用專案固定自我簽署憑證（未經 Apple 公證）。
+正式 macOS 安裝套件（適用於 macOS 13 及以上版本的 Apple Silicon `arm64` 和 Intel `x86_64` DMG）在 [GitHub Releases](https://github.com/GeorgeXie2333/gate-app/releases) 發佈，使用專案固定自我簽署憑證（未經 Apple 公證）。
 
 - **系統層級 TUN/VPN 與系統代理（自 v0.4.0 起）：** 在首次引導或 **設定** 中安裝 macOS 背景服務後，即可啟用系統層級 TUN/VPN（含 PF 保護與 DNS/路由復原）和系統代理；未安裝背景服務時仍可直接使用本機 HTTP 和 SOCKS5 代理。
 - **單一鑰匙圈授權：** 帳戶與共用認證資料以單一鑰匙圈保險庫金鑰密封儲存，更新應用程式後只需授權一次，無需逐項彈窗。
@@ -294,13 +294,13 @@ Zero Trust 端點初始使用註冊位址。在進階網路設定中選擇 **編
 
 ## 文件與開發
 
-從 [Wiki 使用指南（簡體中文）](https://github.com/GeorgeXie2333/usque-app/wiki/Home-zh-CN)開始，查找設定步驟與實用教學；完整參考請見[文件索引](docs/README.md)，技術文件目前以英文為主。
+從 [Wiki 使用指南（簡體中文）](https://github.com/GeorgeXie2333/gate-app/wiki/Home-zh-CN)開始，查找設定步驟與實用教學；完整參考請見[文件索引](docs/README.md)，技術文件目前以英文為主。
 
 | 需要瞭解 | 閱讀文件 |
 | --- | --- |
 | 安裝、更新、解除安裝與復原 | [安裝指南](docs/INSTALLATION.md) |
 | 原生 Proton 遊客／帳戶準備 | [Proton VPN 使用指南與目前限制](docs/PROTON_VPN.md) |
-| 透過 WARP 隧道連線 Proton VPN | [WireGuard over MASQUE 教學（簡體中文）](https://github.com/GeorgeXie2333/usque-app/wiki/Proton-VPN-over-MASQUE-zh-CN) |
+| 透過 WARP 隧道連線 Proton VPN | [WireGuard over MASQUE 教學（簡體中文）](https://github.com/GeorgeXie2333/gate-app/wiki/Proton-VPN-over-MASQUE-zh-CN) |
 | 本機網路品質檢查 | [Network Doctor](docs/network-doctor.md) |
 | 安全地建置和測試改動 | [貢獻指南](CONTRIBUTING.md) |
 | 實作與驗證狀態 | [實作進度](docs/IMPLEMENTATION.md) |
@@ -314,16 +314,16 @@ Zero Trust 端點初始使用註冊位址。在進階網路設定中選擇 **編
 
 第一方原始碼採用 [MIT License](LICENSE.md)，第三方元件保留各自授權條款。可選的[鏈式代理](docs/CHAIN_PROXY.md)內嵌 OpenVPN 3 Core（MPL-2.0）和 Mbed TLS（Apache-2.0）。對應原始碼、修補程式和授權文字儲存在 `third_party`；應用程式中的 VPN Gate 頁面可查看原生相依元件的授權聲明。WireGuard 使用 BoringTun 0.7.1（BSD-3-Clause），本機 SVG 圖示使用 flutter_svg 2.5.1（MIT）；相應聲明已納入應用程式授權條款清單。
 
-獨立 Proton SRP 實作參考 Proton go-srp（MIT）；其[版權聲明與完整授權](apps/usque_gui/assets/licenses/proton-srp.txt)保留在原始碼、測試向量及應用程式授權條款清單中。
+獨立 Proton SRP 實作參考 Proton go-srp（MIT）；其[版權聲明與完整授權](apps/gate_gui/assets/licenses/proton-srp.txt)保留在原始碼、測試向量及應用程式授權條款清單中。
 
 ## Star History
 
 <p align="center">
-  <a href="https://star-history.com/#GeorgeXie2333/usque-app&Date">
+  <a href="https://star-history.com/#GeorgeXie2333/gate-app&Date">
     <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date&theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
-      <img alt="Star History 圖表" src="https://api.star-history.com/svg?repos=GeorgeXie2333/usque-app&type=Date">
+      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date&theme=dark">
+      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date">
+      <img alt="Star History 圖表" src="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date">
     </picture>
   </a>
 </p>

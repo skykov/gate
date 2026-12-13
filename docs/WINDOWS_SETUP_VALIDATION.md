@@ -42,11 +42,11 @@ PowerShell commands ran from the repository root unless noted.
 | `pwsh -NoProfile -File tool/check_source.ps1` | Passed after initializing the Windows helper environment; Rust, Dart, Flutter analysis, Kotlin style, Python, PowerShell and protobuf checks |
 | `python -m unittest discover -s tool -p "test_*.py" -v` | 113 tests, passed; 5 Linux-only cases skipped on Windows |
 | `ruff check tool` and `ruff format --check tool` | Passed |
-| `& ./apps/usque_gui/build/windows/x64/tests/Release/usque_zero_trust_test.exe` | Passed, `windows_runner_test: ok`; inert registry, pipe and shortcut fixtures |
+| `& ./apps/gate_gui/build/windows/x64/tests/Release/usque_zero_trust_test.exe` | Passed, `windows_runner_test: ok`; inert registry, pipe and shortcut fixtures |
 | `python tool/check_repository_policy.py` | Passed |
 | `actionlint -no-color` and `git diff --check` | Passed |
 
-From `apps/usque_gui`, the complete required sequence passed:
+From `apps/gate_gui`, the complete required sequence passed:
 
 ```powershell
 flutter pub get --enforce-lockfile
@@ -67,7 +67,7 @@ the same build with an explicit process PATH containing the pinned SDK and Git
 succeeded. Neither environment failure was reported as a pass.
 
 After the full workspace checks, focused uninstall checks were repeated with
-`-Package usque-uninstall` for the helper's `test`, `clippy` and default release
+`-Package gate-uninstall` for the helper's `test`, `clippy` and default release
 actions. The suite passed 29 tests, including cancellation permissions,
 irreversible deletion, partial results, restart confirmation and a preview
 callback that must never call the operating system. The preview executable was
@@ -182,7 +182,7 @@ cargo fmt --all --check
 & ./tool/build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction clippy
 & ./tool/build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test
 & ./tool/build_windows_rust_release.ps1 -Variant x64-v2
-cargo build --locked --release --target x86_64-pc-windows-msvc -p usque-uninstall --features preview --bin usque-uninstall-preview
+cargo build --locked --release --target x86_64-pc-windows-msvc -p gate-uninstall --features preview --bin usque-uninstall-preview
 & ./tool/build_windows_bootstrapper.ps1 -Variant x64-v2 -OutputDirectory target/bootstrapper-visual-refinement -Test -Preview -PythonPath 'C:\Users\George\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
 pwsh -NoProfile -File tool/check_source.ps1
 python -m unittest discover -s tool -p "test_windows_setup_*.py" -v
@@ -257,10 +257,10 @@ cargo fmt --all --check
 & .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction clippy
 & .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test
 & .\tool\build_windows_rust_release.ps1 -Variant x64-v2
-cargo build --locked --release --target x86_64-pc-windows-msvc -p usque-uninstall --features preview --bin usque-uninstall-preview
+cargo build --locked --release --target x86_64-pc-windows-msvc -p gate-uninstall --features preview --bin usque-uninstall-preview
 & ./tool/build_windows_bootstrapper.ps1 -Variant x64-v2 -OutputDirectory target/bootstrapper-ux-final -PythonPath 'C:\Users\George\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -Test -Preview
 flutter --version --machine
-Push-Location apps/usque_gui
+Push-Location apps/gate_gui
 flutter pub get --enforce-lockfile
 Pop-Location
 pwsh -NoProfile -File tool/check_source.ps1

@@ -16,7 +16,7 @@ appended; an existing identifier must not be reused for a different property.
 | `INV-DIAGNOSTICS-READ-ONLY` | Standard diagnostics do not mutate connection or platform state. Deep-diagnostic temporary resources are guarded and restored. | Diagnostic runner cancellation and before/after snapshot tests. |
 | `INV-EXPORT-SANITIZED` | Export data is allowlisted and excludes secrets, profile names, endpoints, full addresses, hostnames, user paths, SSIDs, and package lists. | Adversarial diagnostic-bundle fixtures. |
 | `INV-BOUNDED-WORK` | Every queue, loop, retry, probe, and diagnostic check has a capacity, timeout, and cancellation path. | Queue-capacity, timeout, cancellation, and task-drain tests. |
-| `INV-PROTOCOL-APPEND-ONLY` | Existing protobuf field numbers and wire fixtures remain unchanged. | `usque-ipc` checked-in wire snapshot tests. |
+| `INV-PROTOCOL-APPEND-ONLY` | Existing protobuf field numbers and wire fixtures remain unchanged. | `gate-ipc` checked-in wire snapshot tests. |
 
 ## Release reporting
 
@@ -65,18 +65,18 @@ using an `inv_` prefix instead of the literal `INV-` string:
 
 | Identifier | Test |
 | --- | --- |
-| `INV-SINGLE-ACTIVE-TUNNEL` | `usque-transport` `telemetry.rs::inv_single_active_tunnel_records_only_first_packet_markers_per_attempt` |
-| `INV-BOUNDED-WORK` | `usque-transport` `telemetry.rs::inv_bounded_work_timeline_evicts_oldest_records` |
-| `INV-DIAGNOSTICS-READ-ONLY` | `usque-engine` `diagnostics/mod.rs::inv_diagnostics_read_only_duplicate_start_is_rejected` |
-| `INV-EXPORT-SANITIZED` | `usque-core` `failure.rs::inv_export_sanitized_detail_rejects_endpoints_and_paths` and `usque-engine` `maintenance.rs::inv_export_sanitized_rejects_hostile_diagnostic_session_values` |
-| `INV-MIGRATION-CANDIDATE-NO-APP-SEND`, `INV-MIGRATION-VALIDATED-BEFORE-PROMOTION`, `INV-MIGRATION-ATOMIC-PROMOTION` | `usque-transport` `h3/migration.rs::inv_migration_candidate_no_app_send_validated_atomic_promotion_and_grace` (one combined test) |
+| `INV-SINGLE-ACTIVE-TUNNEL` | `gate-transport` `telemetry.rs::inv_single_active_tunnel_records_only_first_packet_markers_per_attempt` |
+| `INV-BOUNDED-WORK` | `gate-transport` `telemetry.rs::inv_bounded_work_timeline_evicts_oldest_records` |
+| `INV-DIAGNOSTICS-READ-ONLY` | `gate-engine` `diagnostics/mod.rs::inv_diagnostics_read_only_duplicate_start_is_rejected` |
+| `INV-EXPORT-SANITIZED` | `gate-core` `failure.rs::inv_export_sanitized_detail_rejects_endpoints_and_paths` and `gate-engine` `maintenance.rs::inv_export_sanitized_rejects_hostile_diagnostic_session_values` |
+| `INV-MIGRATION-CANDIDATE-NO-APP-SEND`, `INV-MIGRATION-VALIDATED-BEFORE-PROMOTION`, `INV-MIGRATION-ATOMIC-PROMOTION` | `gate-transport` `h3/migration.rs::inv_migration_candidate_no_app_send_validated_atomic_promotion_and_grace` (one combined test) |
 
 Outside this catalogue, only
 [direct-DNS threat model](direct-dns-threat-model.md) names an identifier
 (`INV-DIRECT-DNS-NO-PLAINTEXT-FALLBACK`). No test, report or CI job references
 the remaining identifiers. Three `inv_`-prefixed tests name
 properties that are not registered here:
-`usque-core` `failure.rs::inv_failure_catalog_codes_are_unique_and_complete`,
+`gate-core` `failure.rs::inv_failure_catalog_codes_are_unique_and_complete`,
 `failure.rs::inv_h3_fallback_matrix_never_masks_identity_or_platform_failures`,
 and `diagnostics.rs::inv_diagnostics_session_progress_is_bounded_and_recoverable`.
 They are unregistered test names, not invariant identifiers.

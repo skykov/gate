@@ -13,7 +13,7 @@ src = ["tool"]
 extend-exclude = [
     "oracle",
     "third_party",
-    "apps/usque_gui/build",
+    "apps/gate_gui/build",
     "target",
 ]
 

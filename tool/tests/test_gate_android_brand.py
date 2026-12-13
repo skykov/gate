@@ -6,7 +6,7 @@ import xml.etree.ElementTree as ET
 
 
 ROOT = Path(__file__).resolve().parents[2]
-ANDROID = ROOT / "apps/usque_gui/android/app/src/main"
+ANDROID = ROOT / "apps/gate_gui/android/app/src/main"
 KOTLIN = ANDROID / "kotlin/xyz/gate/vpn"
 
 

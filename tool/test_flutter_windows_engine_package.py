@@ -339,7 +339,7 @@ class EnginePackageTests(unittest.TestCase):
         trigger = workflow.split("concurrency:", 1)[0]
         self.assertNotIn("pull_request", trigger)
         self.assertNotIn("secrets.", workflow)
-        self.assertIn("github.repository == 'GeorgeXie2333/usque-app'", workflow)
+        self.assertIn("github.repository == 'GeorgeXie2333/gate-app'", workflow)
         self.assertIn("github.ref == 'refs/heads/main'", workflow)
         self.assertIn("github.ref == 'refs/heads/dev'", workflow)
         self.assertIn("-RunTests:$runEngineTests", workflow)

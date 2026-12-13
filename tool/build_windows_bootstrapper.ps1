@@ -13,7 +13,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 $repositoryRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
 $sourceRoot = Join-Path $repositoryRoot "packaging\windows\bootstrapper"
-$runnerRoot = Join-Path $repositoryRoot "apps\usque_gui\windows\runner"
+$runnerRoot = Join-Path $repositoryRoot "apps\gate_gui\windows\runner"
 if ([string]::IsNullOrWhiteSpace($OutputDirectory)) {
     $OutputDirectory = Join-Path $repositoryRoot "target\bootstrapper-$Variant"
 }

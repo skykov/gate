@@ -213,7 +213,7 @@ network settings. No replacement installer was packaged or published.
 
 ## PR #147 follow-up (2026-11-05)
 
-This follow-up addresses the [November 4 review](https://github.com/GeorgeXie2333/usque-app/pull/147#pullrequestreview-5765085399).
+This follow-up addresses the [November 4 review](https://github.com/GeorgeXie2333/gate-app/pull/147#pullrequestreview-5765085399).
 It does not establish Windows-equivalent system-wide networking. The existing
 development installer predates this source; no replacement installer was built
 or published.
@@ -251,14 +251,14 @@ regression and Debug build were repeated afterward. Rust sources were unchanged.
 | `bash tool/test_macos_desktop_contracts.sh` | 10 groups passed |
 | `bash tool/test_macos_native_contracts.sh` | Passed; no provider installed or activated |
 | `bash tool/build_macos_network_prototype.sh --typecheck --arch arm64` and `--arch x86_64` | Four providers and control helper passed for both architectures |
-| `cargo check -p usque-engine --locked --offline --target x86_64-apple-darwin` | Passed; no Intel hardware execution |
+| `cargo check -p gate-engine --locked --offline --target x86_64-apple-darwin` | Passed; no Intel hardware execution |
 | `flutter build macos --debug --no-pub` | Passed after final Dart change; Xcode reported an unrelated out-of-date iOS simulator framework |
 | Committed-source repository policy and `git diff --check` | Passed |
 
 CEF was rebuilt with `python3 tool/build_macos_proton_verification.py --arch
 arm64`. Its 22 harness tests passed. The browser-free guard command
 `python3 tool/test_macos_proton_verification.py --app
-build/macos-proton-verification/arm64/UsqueProtonVerification.app
+build/macos-proton-verification/arm64/gateprotonverification.app
 --no-interactive --output
 build/macos-proton-verification/arm64/review-no-interactive.json` passed six
 rejection/handoff cases, with zero renderer smokes. These checks do not initialize
@@ -378,7 +378,7 @@ Final integration source: `90c57bf9d5ef1ec0607a99ae5dd1ae76e9220495`.
 - Python tool suite: 354 cases, 21 skipped, no failures (includes the 18
   packaging cases). Its initial restricted run could not open test sockets;
   the permitted rerun passed.
-- `cargo check -p usque-engine --locked --offline --target x86_64-apple-darwin`:
+- `cargo check -p gate-engine --locked --offline --target x86_64-apple-darwin`:
   passed. This is not Intel hardware execution.
 - Final Apple Silicon debug GUI build and committed-source repository policy:
   passed. Xcode logged an unrelated iOS simulator version warning while the
@@ -426,7 +426,7 @@ the unsigned release launcher continues to refuse real credential handoffs.
 
 The earlier [candidate validation record](MACOS_DESKTOP_VALIDATION.json) binds
 its build, artifacts and incomplete device results separately. That candidate's
-review is preserved in [PR #3](https://github.com/JustinL330/usque-app/pull/3),
+review is preserved in [PR #3](https://github.com/JustinL330/gate-app/pull/3),
 targeting `dev`; subsequent work continues directly on `dev`.
 - The earlier [network prototype record](MACOS_NETWORK_VALIDATION.json) preserves
   the first milestone's distinct code candidates and results.

@@ -13,9 +13,9 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-CATALOG = ROOT / "apps/usque_gui/lib/core/l10n/en.dart"
-CONTRACT = ROOT / "apps/usque_gui/lib/core/diagnostics_contract_generated.dart"
-PROTON = ROOT / "apps/usque_gui/lib/core/proton_strings.dart"
+CATALOG = ROOT / "apps/gate_gui/lib/core/l10n/en.dart"
+CONTRACT = ROOT / "apps/gate_gui/lib/core/diagnostics_contract_generated.dart"
+PROTON = ROOT / "apps/gate_gui/lib/core/proton_strings.dart"
 
 # Not reachable from a user action: the tray sends it over IPC and the client
 # only echoes it back into the log.
@@ -35,7 +35,7 @@ def named_codes() -> set[str]:
 
 def thrown_codes() -> set[str]:
     found: set[str] = set()
-    for path in (ROOT / "apps/usque_gui/lib").rglob("*.dart"):
+    for path in (ROOT / "apps/gate_gui/lib").rglob("*.dart"):
         if "l10n" in path.parts:
             continue
         text = path.read_text(encoding="utf-8")
@@ -69,7 +69,7 @@ class FailureCodeCoverageTest(unittest.TestCase):
         # A title without advice is still a dead end; the switch that picks the
         # advice lives next to the code table, so both move together.
         source = (
-            ROOT / "apps/usque_gui/lib/core/user_facing_errors.dart"
+            ROOT / "apps/gate_gui/lib/core/user_facing_errors.dart"
         ).read_text(encoding="utf-8")
         self.assertIn("'diag_fix_default'", source)
         for code in ("CHAIN_FILE_TOO_LARGE", "UPDATE_PACKAGE_INVALID"):
@@ -92,7 +92,7 @@ class FailureCodeCoverageTest(unittest.TestCase):
         # renders `diag_fix_<token>` and quietly falls back to "try again" for
         # anything it does not know. A new token that skips the catalog turns
         # specific advice into generic advice without any visible error.
-        engine = (ROOT / "crates/usque-core/src/failure.rs").read_text(encoding="utf-8")
+        engine = (ROOT / "crates/gate-core/src/failure.rs").read_text(encoding="utf-8")
         start = engine.find("fn metadata")
         assert start != -1, "failure.rs no longer carries metadata()"
         tokens = set(
@@ -107,7 +107,7 @@ class FailureCodeCoverageTest(unittest.TestCase):
         assert block is not None, "the contract no longer declares remediationKeys"
         known = set(re.findall(r"'([a-z0-9_]+)'", block.group(1)))
         renderer = (
-            ROOT / "apps/usque_gui/lib/core/diagnostics_strings.dart"
+            ROOT / "apps/gate_gui/lib/core/diagnostics_strings.dart"
         ).read_text(encoding="utf-8")
         special_cased = set(re.findall(r"key == '([a-z0-9_]+)'", renderer))
         orphaned = sorted(tokens - known - special_cased)

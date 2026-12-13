@@ -90,7 +90,7 @@ ignored `android/local.properties`; both hosts completed locked pub resolution.
 | Rust format | `cargo fmt --all --check` | passed |
 | Linux Rust static | `cargo clippy --workspace --all-targets --locked -- -D warnings` | passed |
 | Linux Rust tests | `cargo test --workspace --all-targets --locked` | passed: 1902 passed, four ignored; private D-Bus test run separately |
-| Linux sidecars | `cargo build --release --locked -p usque-engine -p usque-agent -p usque-update` | passed |
+| Linux sidecars | `cargo build --release --locked -p gate-engine -p gate-agent -p gate-update` | passed |
 | Windows Rust static | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction clippy` | passed |
 | Windows Rust tests | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test` | passed: 2052 passed, 13 ignored |
 | Windows Rust release | `& .\tool\build_windows_rust_release.ps1 -Variant x64-v2` | passed |
@@ -120,16 +120,16 @@ ignored `android/local.properties`; both hosts completed locked pub resolution.
 All native fixture commands below completed successfully:
 
 ```sh
-cmake --build apps/usque_gui/build/linux/x64/release --target usque_linux_socket_test
-apps/usque_gui/build/linux/x64/release/runner/usque_linux_socket_test
-cmake --build apps/usque_gui/build/linux/x64/release --target usque_proton_verification_test
-apps/usque_gui/build/linux/x64/release/runner/usque_proton_verification_test
-cmake --build apps/usque_gui/build/linux/x64/release --target usque_linux_preferences_test
-apps/usque_gui/build/linux/x64/release/runner/usque_linux_preferences_test
-cmake --build apps/usque_gui/build/linux/x64/release --target usque_linux_startup_io_test usque_nm_dns_fixture
-apps/usque_gui/build/linux/x64/release/runner/usque_linux_startup_io_test
-GATE_NM_DNS_FIXTURE="$PWD/apps/usque_gui/build/linux/x64/release/runner/usque_nm_dns_fixture" \
-  cargo test --locked -p usque-agent --lib private_network_manager_bus -- --ignored
+cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_socket_test
+apps/gate_gui/build/linux/x64/release/runner/usque_linux_socket_test
+cmake --build apps/gate_gui/build/linux/x64/release --target usque_proton_verification_test
+apps/gate_gui/build/linux/x64/release/runner/usque_proton_verification_test
+cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_preferences_test
+apps/gate_gui/build/linux/x64/release/runner/usque_linux_preferences_test
+cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_startup_io_test usque_nm_dns_fixture
+apps/gate_gui/build/linux/x64/release/runner/usque_linux_startup_io_test
+GATE_NM_DNS_FIXTURE="$PWD/apps/gate_gui/build/linux/x64/release/runner/usque_nm_dns_fixture" \
+  cargo test --locked -p gate-agent --lib private_network_manager_bus -- --ignored
 ```
 
 Earlier failed runs are not counted as passes. The native file-mode test exposed

@@ -67,7 +67,7 @@ def create_image(
         work = Path(directory)
         volume = work / "volume"
         volume.mkdir()
-        bundled = volume / "Usque.app"
+        bundled = volume / "Gate.app"
         shutil.copytree(app, bundled, symlinks=True)
         sign_app(bundled, identity, keychain)
         check_source(bundled, arch, tag, build_number)

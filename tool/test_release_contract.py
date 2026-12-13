@@ -534,7 +534,7 @@ class ReleaseVersionContractTests(unittest.TestCase):
         self.temporary = tempfile.TemporaryDirectory()
         self.root = Path(self.temporary.name)
         (self.root / ".github" / "workflows").mkdir(parents=True)
-        self.locale_directory = self.root / "apps" / "usque_gui" / "lib" / "core" / "l10n"
+        self.locale_directory = self.root / "apps" / "gate_gui" / "lib" / "core" / "l10n"
         self.locale_directory.mkdir(parents=True)
         (self.locale_directory / "catalogs.dart").write_text(
             "import 'en.dart';\nimport 'zh_cn.dart';\n", encoding="utf-8"
@@ -543,7 +543,7 @@ class ReleaseVersionContractTests(unittest.TestCase):
             '[workspace]\n[workspace.package]\nversion = "0.4.0"\n',
             encoding="utf-8",
         )
-        (self.root / "apps" / "usque_gui" / "pubspec.yaml").write_text(
+        (self.root / "apps" / "gate_gui" / "pubspec.yaml").write_text(
             "name: usque\nversion: 0.4.0+33\n", encoding="utf-8"
         )
         for name in ("en.dart", "zh_cn.dart"):
@@ -643,14 +643,14 @@ class ReleaseVersionContractTests(unittest.TestCase):
             '[workspace]\n[workspace.package]\nversion = "0.4.0"\n',
             encoding="utf-8",
         )
-        (self.root / "apps" / "usque_gui" / "pubspec.yaml").write_text(
+        (self.root / "apps" / "gate_gui" / "pubspec.yaml").write_text(
             "name: usque\nversion: 0.4.1+33\n", encoding="utf-8"
         )
         with self.assertRaises(release_contract.ContractError):
             release_contract.verify_release_version(self.root, "v0.4.0", 33)
 
     def test_rejects_locale_or_workflow_version_drift(self) -> None:
-        locale = self.root / "apps" / "usque_gui" / "lib" / "core" / "l10n" / "en.dart"
+        locale = self.root / "apps" / "gate_gui" / "lib" / "core" / "l10n" / "en.dart"
         locale.write_text(
             "const catalog = <String, String>{\n  'app_version': 'Usque 0.2.1',\n};\n",
             encoding="utf-8",

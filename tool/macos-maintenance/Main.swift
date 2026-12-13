@@ -28,7 +28,7 @@ enum MacMaintenanceMain {
       let userApplications = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Applications", isDirectory: true)
       guard [URL(fileURLWithPath: "/Applications", isDirectory: true), userApplications].contains(root),
         root.resolvingSymlinksInPath() == root else { throw MacMaintenanceError.invalidInstallation }
-      let installed = root.appendingPathComponent("Usque.app")
+      let installed = root.appendingPathComponent("Gate.app")
       if NSRunningApplication.runningApplications(withBundleIdentifier: MacReleaseTrust.identifier).contains(where: {
         $0.bundleURL?.standardizedFileURL == installed && !$0.isTerminated
       }) { throw MacMaintenanceError.applicationRunning }
@@ -53,7 +53,7 @@ enum MacMaintenanceMain {
         defer { try? FileManager.default.removeItem(at: mount) }
         _ = try nativeOutput("/usr/bin/hdiutil", ["attach", "-readonly", "-nobrowse", "-noautoopen", "-mountpoint", mount.path, "-plist", image.path], maximum: 1024 * 1024)
         defer { try? nativeCommand("/usr/bin/hdiutil", ["detach", mount.path]) }
-        let candidate = mount.appendingPathComponent("Usque.app")
+        let candidate = mount.appendingPathComponent("Gate.app")
         try verifier.verify(candidate, version: expected.version, architecture: expected.variant)
         if request.operation == "install" {
           _ = try transaction.install(candidate: candidate, version: expected.version, architecture: expected.variant)

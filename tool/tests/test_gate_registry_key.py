@@ -13,8 +13,8 @@ import re
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
-HEADER = ROOT / "apps/usque_gui/windows/runner/window_placement.h"
-UNINSTALL = ROOT / "crates/usque-uninstall/src/windows.rs"
+HEADER = ROOT / "apps/gate_gui/windows/runner/window_placement.h"
+UNINSTALL = ROOT / "crates/gate-uninstall/src/windows.rs"
 
 
 def _header_key() -> str:

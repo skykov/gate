@@ -157,7 +157,7 @@ Messages are fixed text. They never repeat file contents or backend details.
 
 ## Implementation notes
 
-- Parsing and export live in `usque-core` (`upstream_config`). The Dart side
+- Parsing and export live in `gate-core` (`upstream_config`). The Dart side
   never parses the secret: it sends the file's bytes and wipes them afterwards.
 - The wire protocol reuses the provisioning method `IMPORT_SECRET` (value 2) and
   its `warp_secret` field, which now carry the file (at most 32 KiB). The

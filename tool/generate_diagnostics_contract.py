@@ -18,10 +18,10 @@ NAMES = {
     "log_event_codes": "logEventCodes",
 }
 OUTPUTS = {
-    "rust": ROOT / "crates/usque-core/src/diagnostics_contract_generated.rs",
+    "rust": ROOT / "crates/gate-core/src/diagnostics_contract_generated.rs",
     "kotlin": ROOT
-    / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/DiagnosticsContract.kt",
-    "dart": ROOT / "apps/usque_gui/lib/core/diagnostics_contract_generated.dart",
+    / "apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/DiagnosticsContract.kt",
+    "dart": ROOT / "apps/gate_gui/lib/core/diagnostics_contract_generated.dart",
 }
 
 

@@ -115,7 +115,7 @@ try {
     $summary.current_check = "inert_payload"
     New-Item -ItemType Directory -Path (Join-Path $payload "data") -Force | Out-Null
     $fixture = Join-Path $repositoryRoot "third_party/wintun-0.14.1/wintun/bin/$wintunArchitecture/wintun.dll"
-    foreach ($name in @("usque.exe", "gate-engine.exe", "gate-agent.exe", "gate-uninstall.exe", "gate-update.exe", "wintun.dll")) {
+    foreach ($name in @("Gate.exe", "gate-engine.exe", "gate-agent.exe", "gate-uninstall.exe", "gate-update.exe", "wintun.dll")) {
         Copy-Item -LiteralPath $fixture -Destination (Join-Path $payload $name)
     }
     Copy-Item -LiteralPath (Join-Path $repositoryRoot "LICENSE.md") -Destination (Join-Path $payload "data/LICENSE.md")

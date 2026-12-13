@@ -6,12 +6,12 @@ executable contracts are [release.yml](../.github/workflows/release.yml) and
 [release_contract.py](../tool/release_contract.py).
 
 The checked-in application metadata and workflow target `v0.4.0` /
-`0.4.0+33`. The current stable release is [v0.3.5](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.5),
-followed by the [v0.3.6-beta.1](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.6-beta.1) prerelease.
-[v0.3.3](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.3) was
+`0.4.0+33`. The current stable release is [v0.3.5](https://github.com/GeorgeXie2333/gate-app/releases/tag/v0.3.5),
+followed by the [v0.3.6-beta.1](https://github.com/GeorgeXie2333/gate-app/releases/tag/v0.3.6-beta.1) prerelease.
+[v0.3.3](https://github.com/GeorgeXie2333/gate-app/releases/tag/v0.3.3) was
 published as the stable Latest on 2026-10-26 (UTC) from
 `1d44597ddb6dee7fca6700c0442e0d3856eea31b` with 34 public assets.
-[v0.3.2](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.2) was
+[v0.3.2](https://github.com/GeorgeXie2333/gate-app/releases/tag/v0.3.2) was
 published on 2026-10-17 from `02685ee399debf93731751f59b33cdfaef49dcdf`.
 See [Preparing v0.4.0](#preparing-v040). Published release tags must not
 be moved or reused. A stable tag must match the current main tip and its
@@ -279,7 +279,7 @@ supply-chain and approval requirements.
 This historical anchor remains for review links. v0.3.1 was published from
 `6916ae97575f01664b4c227978d791597951cf7a`, using `0.3.1+25`,
 configuration schema 24 and recovery journal 5. Its
-[tagged release guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.1/docs/RELEASE.md)
+[tagged release guide](https://github.com/GeorgeXie2333/gate-app/blob/v0.3.1/docs/RELEASE.md)
 and [readiness review](RELEASE_V0.3.1_READINESS.md) retain their original scope
 and limits; later source changes do not retroactively alter its validation.
 
@@ -287,8 +287,8 @@ and limits; later source changes do not retroactively alter its validation.
 
 This anchor is retained for historical review links. v0.3.0 was published on
 2026-10-07 from `274bc3c2a51f78d141972ea78d0828b7d43f8f8e`, using `0.3.0+24`
-and configuration schema 23. Its [tagged release guide](https://github.com/GeorgeXie2333/usque-app/blob/v0.3.0/docs/RELEASE.md)
-and [published release](https://github.com/GeorgeXie2333/usque-app/releases/tag/v0.3.0)
+and configuration schema 23. Its [tagged release guide](https://github.com/GeorgeXie2333/gate-app/blob/v0.3.0/docs/RELEASE.md)
+and [published release](https://github.com/GeorgeXie2333/gate-app/releases/tag/v0.3.0)
 define that version's scope. The earlier [readiness review](RELEASE_V0.3.0_READINESS.md)
 retains its original source and unavailable checks; later publication does not
 retroactively make that review final-candidate validation.

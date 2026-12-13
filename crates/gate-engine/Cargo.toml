@@ -1,0 +1,59 @@
+[package]
+name = "gate-engine"
+description = "Unprivileged Usque engine process"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[features]
+macos-test-tun = []
+default = ["wireguard"]
+wireguard = ["gate-transport/wireguard"]
+
+[[bin]]
+name = "gate-engine"
+path = "src/main.rs"
+
+[dependencies]
+async-trait.workspace = true
+bytes.workspace = true
+clap.workspace = true
+ipnet.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ring.workspace = true
+sha2.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true
+tokio.workspace = true
+tokio-util.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+gate-core = { path = "../gate-core" }
+gate-geo = { path = "../gate-geo" }
+gate-ipc = { path = "../gate-ipc" }
+gate-platform = { path = "../gate-platform" }
+gate-transport = { path = "../gate-transport" }
+uuid.workspace = true
+zeroize.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows-sys.workspace = true
+
+[target.'cfg(any(target_os = "macos", target_os = "linux"))'.dependencies]
+libc.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+core-foundation.workspace = true
+gate-macos-runtime = { path = "../gate-macos-runtime" }
+tokio = { workspace = true, features = ["process"] }
+
+[dev-dependencies]
+tokio = { workspace = true, features = ["test-util"] }
+base64.workspace = true
+p256.workspace = true
+
+[lints]
+workspace = true
