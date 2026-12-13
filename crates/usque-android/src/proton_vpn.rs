@@ -156,7 +156,7 @@ fn command(
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_github_georgexie2333_usque_NativeEngine_nativeProtonVpn<'local>(
+pub extern "system" fn Java_xyz_gate_vpn_NativeEngine_nativeProtonVpn<'local>(
     mut environment: EnvUnowned<'local>,
     _class: JClass<'local>,
     config_path: JString<'local>,

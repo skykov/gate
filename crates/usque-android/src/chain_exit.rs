@@ -14,7 +14,7 @@ fn proton_selection() -> &'static Mutex<usque_core::proton_vpn::ConnectionSelect
 }
 
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_github_georgexie2333_usque_NativeEngine_nativeResetProtonSelection<
+pub extern "system" fn Java_xyz_gate_vpn_NativeEngine_nativeResetProtonSelection<
     'local,
 >(
     mut environment: EnvUnowned<'local>,
@@ -92,7 +92,7 @@ impl ProfileCipher for AndroidCipher {
     }
 }
 #[unsafe(no_mangle)]
-pub extern "system" fn Java_io_github_georgexie2333_usque_NativeEngine_nativeInitializeChainCrypto<
+pub extern "system" fn Java_xyz_gate_vpn_NativeEngine_nativeInitializeChainCrypto<
     'local,
 >(
     mut environment: EnvUnowned<'local>,
