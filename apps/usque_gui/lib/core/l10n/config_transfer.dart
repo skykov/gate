@@ -1,4 +1,4 @@
-// Importing and exporting an upstream Gate config.json. Error messages are
+// Importing and exporting the official WARP client's config.json. Error messages are
 // fixed text; never interpolate file contents or backend diagnostics. The only
 // placeholder, {scene}, is the name of the scene an import saved, which comes
 // from the account name rather than from the file.
@@ -6,7 +6,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'en': {
     'cfg_import_title': "Import config.json",
     'cfg_import_subtitle':
-        "Use an account file made by Gate or another Gate app.",
+        "Use an account file made by WARP or another WARP client.",
     'cfg_relogin_title': "Sign in again",
     'cfg_choose_file': "Choose config.json…",
     'cfg_change_file': "Choose another file…",
@@ -14,16 +14,16 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "No file chosen.",
     'cfg_zero_trust_switch': "This is an organization (Zero Trust) account",
     'cfg_zero_trust_switch_hint':
-        "Files from upstream Gate do not say whether the account belongs to an organization. Files exported by this app do.",
+        "Files from the official WARP client do not say whether the account belongs to an organization. Files exported by this app do.",
     'cfg_note_consumer':
         "Custom endpoint addresses in the file are saved as a new scene bound to this account. The endpoint settings of your accounts do not change. Only import a file from a source you trust.",
     'cfg_note_zero_trust':
         "The endpoint addresses in the file are applied to this organization account only, without checking that they belong to Cloudflare. Only import a file from a source you trust.",
     'cfg_export_title': "Export config.json?",
     'cfg_export_body':
-        "The file holds this account's private key and access token in plain text, in the format upstream Gate reads, together with the endpoint addresses. Anyone who has it can use the account, so keep it private.",
+        "The file holds this account's private key and access token in plain text, in the format the official WARP client reads, together with the endpoint addresses. Anyone who has it can use the account, so keep it private.",
     'cfg_export_body_zero_trust':
-        "The file holds this device's organization-issued credentials in plain text, in the format upstream Gate reads, together with the endpoint addresses. Anyone who has it can use the device. Removing the account here does not revoke it: ask your administrator to remove the device in the Zero Trust dashboard.",
+        "The file holds this device's organization-issued credentials in plain text, in the format the official WARP client reads, together with the endpoint addresses. Anyone who has it can use the device. Removing the account here does not revoke it: ask your administrator to remove the device in the Zero Trust dashboard.",
     'cfg_export_action': "Export",
     'cfg_err_invalid':
         "This is not a usable Gate config.json. It needs the account keys, the endpoint public key, an ID, an access token and both addresses.",
@@ -51,22 +51,22 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   },
   'zh_CN': {
     'cfg_import_title': "导入 config.json",
-    'cfg_import_subtitle': "使用 Gate 或其他 Gate 应用生成的账号文件。",
+    'cfg_import_subtitle': "使用 WARP 或其他兼容客户端生成的账号文件。",
     'cfg_relogin_title': "重新登录",
     'cfg_choose_file': "选择 config.json…",
     'cfg_change_file': "选择其他文件…",
     'cfg_file_selected': "已选文件：",
     'cfg_file_none': "尚未选择文件。",
     'cfg_zero_trust_switch': "这是组织（Zero Trust）账号",
-    'cfg_zero_trust_switch_hint': "上游 Gate 生成的文件不会标明账号是否属于组织；本应用导出的文件会标明。",
+    'cfg_zero_trust_switch_hint': "官方 WARP 客户端生成的文件不会标明账号是否属于组织；本应用导出的文件会标明。",
     'cfg_note_consumer': "文件中的自定义端点地址会保存为绑定此账号的新场景，各账号的端点设置不会改变。请只导入来源可信的文件。",
     'cfg_note_zero_trust':
         "文件中的端点地址只应用于此组织账号，且不会检查它们是否属于 Cloudflare。请只导入来源可信的文件。",
     'cfg_export_title': "导出 config.json？",
     'cfg_export_body':
-        "该文件以明文保存此账号的私钥和访问令牌（格式与上游 Gate 一致），并附带端点地址。任何拿到它的人都可以使用此账号，请妥善保管。",
+        "该文件以明文保存此账号的私钥和访问令牌（格式与官方 WARP 客户端一致），并附带端点地址。任何拿到它的人都可以使用此账号，请妥善保管。",
     'cfg_export_body_zero_trust':
-        "该文件以明文保存此设备由组织签发的凭据（格式与上游 Gate 一致），并附带端点地址。任何拿到它的人都可以使用此设备。在此删除账号并不会吊销该设备，请联系管理员在 Zero Trust 后台移除设备。",
+        "该文件以明文保存此设备由组织签发的凭据（格式与官方 WARP 客户端一致），并附带端点地址。任何拿到它的人都可以使用此设备。在此删除账号并不会吊销该设备，请联系管理员在 Zero Trust 后台移除设备。",
     'cfg_export_action': "导出",
     'cfg_err_invalid': "这不是可用的 Gate config.json。文件必须包含账号密钥、端点公钥、ID、访问令牌和两个地址。",
     'cfg_err_too_large': "文件过大，不是有效的 config.json（上限为 32 KiB）。",
@@ -86,22 +86,22 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   },
   'zh_TW': {
     'cfg_import_title': "匯入 config.json",
-    'cfg_import_subtitle': "使用 Gate 或其他 Gate 應用程式產生的帳號檔案。",
+    'cfg_import_subtitle': "使用 WARP 或其他相容用戶端產生的帳號檔案。",
     'cfg_relogin_title': "重新登入",
     'cfg_choose_file': "選擇 config.json…",
     'cfg_change_file': "選擇其他檔案…",
     'cfg_file_selected': "已選檔案：",
     'cfg_file_none': "尚未選擇檔案。",
     'cfg_zero_trust_switch': "這是組織（Zero Trust）帳號",
-    'cfg_zero_trust_switch_hint': "上游 Gate 產生的檔案不會標明帳號是否屬於組織；本應用程式匯出的檔案會標明。",
+    'cfg_zero_trust_switch_hint': "官方 WARP 用戶端產生的檔案不會標明帳號是否屬於組織；本應用程式匯出的檔案會標明。",
     'cfg_note_consumer': "檔案中的自訂端點位址會儲存為綁定此帳號的新情境，各帳號的端點設定不會改變。請只匯入來源可信的檔案。",
     'cfg_note_zero_trust':
         "檔案中的端點位址只會套用於此組織帳號，且不會檢查它們是否屬於 Cloudflare。請只匯入來源可信的檔案。",
     'cfg_export_title': "匯出 config.json？",
     'cfg_export_body':
-        "此檔案會以純文字儲存此帳號的私密金鑰與存取權杖（格式與上游 Gate 相同），並附帶端點位址。任何取得它的人都能使用此帳號，請妥善保管。",
+        "此檔案會以純文字儲存此帳號的私密金鑰與存取權杖（格式與官方 WARP 用戶端相同），並附帶端點位址。任何取得它的人都能使用此帳號，請妥善保管。",
     'cfg_export_body_zero_trust':
-        "此檔案會以純文字儲存此裝置由組織核發的憑證（格式與上游 Gate 相同），並附帶端點位址。任何取得它的人都能使用此裝置。在此刪除帳號並不會撤銷該裝置，請聯絡管理員在 Zero Trust 後台移除裝置。",
+        "此檔案會以純文字儲存此裝置由組織核發的憑證（格式與官方 WARP 用戶端相同），並附帶端點位址。任何取得它的人都能使用此裝置。在此刪除帳號並不會撤銷該裝置，請聯絡管理員在 Zero Trust 後台移除裝置。",
     'cfg_export_action': "匯出",
     'cfg_err_invalid':
         "這不是可用的 Gate config.json。檔案必須包含帳號金鑰、端點公開金鑰、ID、存取權杖與兩個位址。",
@@ -122,22 +122,22 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   },
   'zh_HK': {
     'cfg_import_title': "匯入 config.json",
-    'cfg_import_subtitle': "使用 Gate 或其他 Gate 應用程式產生的帳戶檔案。",
+    'cfg_import_subtitle': "使用 WARP 或其他相容用戶端產生的帳戶檔案。",
     'cfg_relogin_title': "重新登入",
     'cfg_choose_file': "選擇 config.json…",
     'cfg_change_file': "選擇其他檔案…",
     'cfg_file_selected': "已選檔案：",
     'cfg_file_none': "尚未選擇檔案。",
     'cfg_zero_trust_switch': "這是組織（Zero Trust）帳戶",
-    'cfg_zero_trust_switch_hint': "上游 Gate 產生的檔案不會註明帳戶是否屬於組織；本應用程式匯出的檔案會註明。",
+    'cfg_zero_trust_switch_hint': "官方 WARP 用戶端產生的檔案不會註明帳戶是否屬於組織；本應用程式匯出的檔案會註明。",
     'cfg_note_consumer': "檔案中的自訂端點位址會儲存為綁定此帳戶的新情境，各帳戶的端點設定不會改變。請只匯入來源可信的檔案。",
     'cfg_note_zero_trust':
         "檔案中的端點位址只會套用於此組織帳戶，亦不會檢查它們是否屬於 Cloudflare。請只匯入來源可信的檔案。",
     'cfg_export_title': "匯出 config.json？",
     'cfg_export_body':
-        "此檔案會以純文字儲存此帳戶的私人金鑰與存取權杖（格式與上游 Gate 相同），並附帶端點位址。任何取得它的人都可使用此帳戶，請妥善保管。",
+        "此檔案會以純文字儲存此帳戶的私人金鑰與存取權杖（格式與官方 WARP 用戶端相同），並附帶端點位址。任何取得它的人都可使用此帳戶，請妥善保管。",
     'cfg_export_body_zero_trust':
-        "此檔案會以純文字儲存此裝置由組織發出的憑證（格式與上游 Gate 相同），並附帶端點位址。任何取得它的人都可使用此裝置。在此刪除帳戶並不會撤銷該裝置，請聯絡管理員在 Zero Trust 後台移除裝置。",
+        "此檔案會以純文字儲存此裝置由組織發出的憑證（格式與官方 WARP 用戶端相同），並附帶端點位址。任何取得它的人都可使用此裝置。在此刪除帳戶並不會撤銷該裝置，請聯絡管理員在 Zero Trust 後台移除裝置。",
     'cfg_export_action': "匯出",
     'cfg_err_invalid':
         "這不是可用的 Gate config.json。檔案必須包含帳戶金鑰、端點公開金鑰、ID、存取權杖及兩個位址。",
