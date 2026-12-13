@@ -176,6 +176,36 @@ String userFacingFailure(
         'CHAIN_FILE_TOO_LARGE' ||
         'CHAIN_FILE_COUNT_LIMIT' ||
         'CHAIN_FILE_ENCODING_INVALID' => 'diag_fix_choose_chain_file',
+        // The engine already carries this advice for every transport failure
+        // (`failure.rs` `default_remediation` feeds `remediation_key`), so the
+        // banner and the diagnostics page must not answer the same code with
+        // two different suggestions.
+        'H3_CONNECTION_CLOSED' ||
+        'H3_HANDSHAKE_TIMEOUT' ||
+        'H3_PROTOCOL_ERROR' ||
+        'H3_UDP_UNREACHABLE' ||
+        'PMTU_REVALIDATION_EXHAUSTED' => 'diag_fix_try_http2',
+        'PHYSICAL_DNS_UNAVAILABLE' ||
+        'PHYSICAL_IPV4_UNAVAILABLE' ||
+        'PHYSICAL_IPV6_UNAVAILABLE' ||
+        'PHYSICAL_NETWORK_CHANGED' ||
+        'SOCKET_AFFINITY_INVALID' => 'diag_fix_check_physical_network',
+        'DNS_APPLY_FAILED' ||
+        'DNS_RESTORE_INCOMPLETE' ||
+        'KILL_SWITCH_APPLY_FAILED' ||
+        'KILL_SWITCH_STATE_MISMATCH' ||
+        'ROUTE_APPLY_FAILED' ||
+        'ROUTE_RESTORE_INCOMPLETE' ||
+        'SOCKET_PROTECTION_FAILED' ||
+        'SYSTEM_PROXY_STALE' ||
+        'SYSTEM_PROXY_STATE_MISMATCH' => 'diag_fix_restore_platform_state',
+        'ENDPOINT_PIN_REFRESH_FAILED' ||
+        'ENDPOINT_PIN_RETRY_FAILED' ||
+        'INTERNAL' => 'diag_fix_export_diagnostics',
+        'ENDPOINT_PIN_MISMATCH' => 'diag_fix_refresh_or_replace_identity',
+        'ADDRESS_ASSIGNMENT_INVALID' => 'diag_fix_review_configuration',
+        'DIAGNOSTIC_DEPENDENCY_FAILED' => 'diag_fix_resolve_dependency',
+        'DIAGNOSTIC_CANCELLED' => 'diag_fix_none',
         _ => 'diag_fix_default',
       };
       return '$title\n${strings.get(remediation)}';

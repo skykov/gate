@@ -507,4 +507,43 @@ void main() {
       }
     }
   });
+
+  test('the banner repeats the advice the engine already attached', () {
+    // `failure.rs` records `default_remediation` in every transport failure, so
+    // a code the diagnostics page can explain must get the same remedy here.
+    const remedies = <String, String>{
+      'H3_UDP_UNREACHABLE': 'diag_fix_try_http2',
+      'PMTU_REVALIDATION_EXHAUSTED': 'diag_fix_try_http2',
+      'PHYSICAL_NETWORK_CHANGED': 'diag_fix_check_physical_network',
+      'KILL_SWITCH_APPLY_FAILED': 'diag_fix_restore_platform_state',
+      'SYSTEM_PROXY_STATE_MISMATCH': 'diag_fix_restore_platform_state',
+      'ENDPOINT_PIN_RETRY_FAILED': 'diag_fix_export_diagnostics',
+      'INTERNAL': 'diag_fix_export_diagnostics',
+      'ENDPOINT_PIN_MISMATCH': 'diag_fix_refresh_or_replace_identity',
+      'ADDRESS_ASSIGNMENT_INVALID': 'diag_fix_review_configuration',
+      'DIAGNOSTIC_DEPENDENCY_FAILED': 'diag_fix_resolve_dependency',
+      'DIAGNOSTIC_CANCELLED': 'diag_fix_none',
+    };
+    for (final id in kCatalogs.keys) {
+      final parts = id.split('_');
+      final strings = AppStrings(
+        LocalePreference.system,
+        systemLocale: Locale(parts.first, parts.length > 1 ? parts[1] : null),
+      );
+      for (final entry in remedies.entries) {
+        final message = userFacingFailure(strings, code: entry.key);
+        expect(
+          message,
+          '${strings.get('diag_fail_${entry.key}')}\n'
+          '${strings.get(entry.value)}',
+          reason: '$id/${entry.key}',
+        );
+        expect(
+          message,
+          isNot(contains(strings.get('diag_fix_default'))),
+          reason: '$id/${entry.key}',
+        );
+      }
+    }
+  });
 }

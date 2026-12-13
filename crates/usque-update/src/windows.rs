@@ -24,7 +24,9 @@ use windows_sys::Win32::{
         LocalFree, SetHandleInformation, WAIT_FAILED, WAIT_TIMEOUT,
     },
     Security::{GetTokenInformation, TOKEN_ELEVATION, TOKEN_QUERY, TokenElevation},
-    Storage::FileSystem::SYNCHRONIZE,
+    Storage::FileSystem::{
+        MOVEFILE_REPLACE_EXISTING, MOVEFILE_WRITE_THROUGH, MoveFileExW, SYNCHRONIZE,
+    },
     System::{
         ApplicationInstallationAndServicing::{
             MSIDBOPEN_READONLY, MSIHANDLE, MsiCloseHandle, MsiDatabaseOpenViewW,
@@ -641,26 +643,80 @@ fn copy_replacing(source: &Path, destination: &Path) -> Result<(), UpdateError> 
     if let Some(parent) = destination.parent() {
         fs::create_dir_all(parent)?;
     }
+    // Copy beside the target and swap at the end. `fs::copy` truncates the
+    // destination before it writes, so a failure halfway through would leave a
+    // zero-byte launcher with nothing runnable to fall back to. The sibling name
+    // keeps the final rename on the same volume, which is what makes it atomic.
+    let staged = staged_copy_path(destination);
+    let _ = fs::remove_file(&staged);
     let mut attempt = 0;
     loop {
-        match fs::copy(source, destination) {
-            Ok(_) => return Ok(()),
-            // A file that arrived read-only fails the write with a permission
-            // error rather than a sharing violation. Clearing the attribute and
-            // retrying once keeps the update from stopping halfway.
-            Err(error)
-                if attempt == 0
-                    && error.kind() == io::ErrorKind::PermissionDenied
-                    && clear_read_only(destination) =>
-            {
+        match fs::copy(source, &staged) {
+            Ok(_) => break,
+            Err(error) if attempt + 1 < COPY_ATTEMPTS && is_retryable_copy_error(&error) => {
+                attempt += 1;
+                thread::sleep(COPY_RETRY_DELAY);
+            }
+            Err(error) => {
+                let _ = fs::remove_file(&staged);
+                return Err(error.into());
+            }
+        }
+    }
+    if let Err(error) = replace_staged(&staged, destination) {
+        let _ = fs::remove_file(&staged);
+        return Err(error);
+    }
+    Ok(())
+}
+
+/// The name a finished copy waits under before it takes the destination's place.
+fn staged_copy_path(destination: &Path) -> PathBuf {
+    let mut name = destination
+        .file_name()
+        .map(|name| name.to_os_string())
+        .unwrap_or_else(|| OsStr::new("gate-update").to_os_string());
+    name.push(".new");
+    destination.with_file_name(name)
+}
+
+/// Move a finished copy onto `destination`, replacing it in one step.
+fn replace_staged(staged: &Path, destination: &Path) -> Result<(), UpdateError> {
+    let mut attempt = 0;
+    loop {
+        match move_file_replacing(staged, destination) {
+            Ok(()) => return Ok(()),
+            // A read-only destination refuses the replacement rather than a
+            // sharing violation. Clear the attribute and retry once.
+            Err(error) if attempt == 0 && clear_read_only(destination) => {
                 attempt += 1;
             }
             Err(error) if attempt + 1 < COPY_ATTEMPTS && is_retryable_copy_error(&error) => {
                 attempt += 1;
                 thread::sleep(COPY_RETRY_DELAY);
             }
-            Err(error) => return Err(error.into()),
+            Err(_) => {
+                // Nothing atomic worked: drop the old file and put the complete
+                // copy in its place rather than leaving the truncated original.
+                fs::remove_file(destination)?;
+                return fs::rename(staged, destination).map_err(UpdateError::from);
+            }
         }
+    }
+}
+
+/// `MoveFileExW` with replace semantics, so an open handle on the destination
+/// still lets the new launcher land.
+fn move_file_replacing(from: &Path, to: &Path) -> io::Result<()> {
+    let from = wide_string(&from.to_string_lossy());
+    let to = wide_string(&to.to_string_lossy());
+    let flags = MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH;
+    // SAFETY: both arguments are NUL-terminated wide strings that outlive the call.
+    let moved = unsafe { MoveFileExW(from.as_ptr(), to.as_ptr(), flags) };
+    if moved == 0 {
+        Err(io::Error::last_os_error())
+    } else {
+        Ok(())
     }
 }
 
@@ -684,11 +740,15 @@ fn clear_read_only(path: &Path) -> bool {
 /// keeps a mapped executable locked until that process really exits. Treat a
 /// sharing violation as transient and retry instead of failing the update.
 fn is_retryable_copy_error(error: &io::Error) -> bool {
+    const ERROR_ACCESS_DENIED: i32 = 5;
     const ERROR_SHARING_VIOLATION: i32 = 32;
     const ERROR_LOCK_VIOLATION: i32 = 33;
     matches!(
         error.raw_os_error(),
-        Some(ERROR_SHARING_VIOLATION) | Some(ERROR_LOCK_VIOLATION)
+        // Denial is usually an antivirus scan holding the fresh file for a
+        // moment, so it belongs with the sharing violations rather than with
+        // the errors that mean the update cannot proceed.
+        Some(ERROR_ACCESS_DENIED) | Some(ERROR_SHARING_VIOLATION) | Some(ERROR_LOCK_VIOLATION)
     )
 }
 
@@ -1743,10 +1803,7 @@ mod tests {
         let staging = root.join("archive.zip");
         write_archive(
             &staging,
-            &[
-                ("gate.exe", b"new-gui"),
-                ("gate-engine.exe", b"new-engine"),
-            ],
+            &[("gate.exe", b"new-gui"), ("gate-engine.exe", b"new-engine")],
         );
         let install = root.join("install");
         fs::create_dir_all(&install).expect("create install");
@@ -1762,6 +1819,45 @@ mod tests {
 
         assert_eq!(fs::read(&engine).unwrap(), b"new-engine");
         assert!(!fs::metadata(&engine).unwrap().permissions().readonly());
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_failed_copy_leaves_the_previous_launcher_intact() {
+        // The launcher is what the user double-clicks. A copy that fails after it
+        // truncated the target would leave nothing to start, so the new bytes
+        // must not reach the destination until they are complete.
+        let root = scratch_directory("gate-copy-atomic");
+        let source = root.join("missing-source.exe");
+        let destination = root.join("Gate.exe");
+        fs::write(&destination, b"previous-launcher").expect("write launcher");
+
+        copy_replacing(&source, &destination).expect_err("a missing source must fail");
+
+        assert_eq!(
+            fs::read(&destination).unwrap(),
+            b"previous-launcher",
+            "the launcher must survive a failed copy"
+        );
+        assert!(
+            !staged_copy_path(&destination).exists(),
+            "a failed copy must not leave its partial file behind"
+        );
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_copy_replaces_the_launcher_in_one_step() {
+        let root = scratch_directory("gate-copy-replace");
+        let source = root.join("incoming.exe");
+        let destination = root.join("Gate.exe");
+        fs::write(&source, b"next-launcher").expect("write source");
+        fs::write(&destination, b"previous-launcher").expect("write launcher");
+
+        copy_replacing(&source, &destination).expect("replace the launcher");
+
+        assert_eq!(fs::read(&destination).unwrap(), b"next-launcher");
+        assert!(!staged_copy_path(&destination).exists());
         let _ = fs::remove_dir_all(root);
     }
 
