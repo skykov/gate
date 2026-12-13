@@ -28,7 +28,7 @@ class ReliabilityCatalogueTest(unittest.TestCase):
         )
         android = (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/DiagnosticsContract.kt"
+            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/DiagnosticsContract.kt"
         ).read_text(encoding="utf-8")
         rust_codes = set(
             re.findall(
@@ -95,15 +95,15 @@ class ReliabilityCatalogueTest(unittest.TestCase):
         rust += (ROOT / "crates/usque-engine/src/diagnostics/probes.rs").read_text(encoding="utf-8")
         android = (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/AndroidDiagnosticsCoordinator.kt"
+            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidDiagnosticsCoordinator.kt"
         ).read_text(encoding="utf-8")
         android += (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/NetworkDiagnosticChecks.kt"
+            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/NetworkDiagnosticChecks.kt"
         ).read_text(encoding="utf-8")
         android_maintenance = (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/AndroidMaintenance.kt"
+            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidMaintenance.kt"
         ).read_text(encoding="utf-8")
         english_catalog = (ROOT / "apps/usque_gui/lib/core/l10n/en.dart").read_text(
             encoding="utf-8"
@@ -126,7 +126,7 @@ class ReliabilityCatalogueTest(unittest.TestCase):
         self.assertIn("CHECK_IDS = DiagnosticsContract.checkIds", android_maintenance)
         generated_android = (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/DiagnosticsContract.kt"
+            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/DiagnosticsContract.kt"
         ).read_text(encoding="utf-8")
         android_export_ids = set(
             re.findall(pattern, _section(generated_android, "val checkIds", "val eventTypes"))

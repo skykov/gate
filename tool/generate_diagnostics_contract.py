@@ -20,7 +20,7 @@ NAMES = {
 OUTPUTS = {
     "rust": ROOT / "crates/usque-core/src/diagnostics_contract_generated.rs",
     "kotlin": ROOT
-    / "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/DiagnosticsContract.kt",
+    / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/DiagnosticsContract.kt",
     "dart": ROOT / "apps/usque_gui/lib/core/diagnostics_contract_generated.dart",
 }
 

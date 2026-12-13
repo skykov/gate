@@ -20,7 +20,7 @@ mod tests {
     #[test]
     fn android_service_uses_the_same_recovery_timing() {
         let android = include_str!(
-            "../../../apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/SessionNetworkRecovery.kt"
+            "../../../apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/SessionNetworkRecovery.kt"
         );
         assert!(android.contains("RETRY_INTERVAL_MILLIS = 1_000L"));
         assert!(android.contains("NETWORK_SETTLE_MILLIS = 100L"));

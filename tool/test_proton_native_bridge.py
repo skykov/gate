@@ -170,7 +170,7 @@ class NativeBridgeTest(unittest.TestCase):
             ).stdout
         source = (
             ROOT
-            / "apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/ProtonVerificationSession.kt"
+            / "apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/ProtonVerificationSession.kt"
         ).read_text(encoding="utf-8")
         template = source.split('return """', 1)[1].split('""".trimIndent()', 1)[0]
         cls.scripts["android"] = textwrap.dedent(template).replace(

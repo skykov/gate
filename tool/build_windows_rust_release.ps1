@@ -220,10 +220,12 @@ try {
                 "--locked",
                 "--release",
                 "--target", $platform.RustTarget,
-                "--package", "gate-agent",
-                "--package", "gate-engine",
-                "--package", "gate-update",
-                "--package", "gate-uninstall"
+                # Package names stay as they are; only the binaries were
+                # renamed, and each crate declares its Gate binary name.
+                "--package", "usque-agent",
+                "--package", "usque-engine",
+                "--package", "usque-update",
+                "--package", "usque-uninstall"
             )
         }
         "test" {

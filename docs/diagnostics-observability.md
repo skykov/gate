@@ -206,7 +206,7 @@ On reopen, an unfinished tail fragment is isolated before fresh records are
 accepted; recovery is counted and the invalid fragment remains rejectable.
 
 Android
-[AndroidLogStore.kt](../apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/AndroidLogStore.kt)
+[AndroidLogStore.kt](../apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidLogStore.kt)
 uses a bounded serial owner and directory locks for append, rotation, capture
 and clear. Service log snapshots include an ordered capture barrier; unavailable
 service snapshots can fall back to explicitly marked persisted-only reads.

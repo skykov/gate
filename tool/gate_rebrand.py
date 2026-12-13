@@ -188,7 +188,7 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
         ("apps/usque_gui/android/app/src/main/AndroidManifest.xml", [
             ('android:label="Usque"', 'android:label="Gate"'),
         ]),
-        ("apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/AndroidMaintenance.kt", [
+        ("apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidMaintenance.kt", [
             ('"usque_update_state_v1"', '"gate_update_state_v1"'),
             ('"https://github.com/GeorgeXie2333/usque-app/releases/tag/"',
              '"https://kr.903333.xyz/gate/notes/"'),
@@ -196,7 +196,7 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
              '"https://kr.903333.xyz/gate/files/"'),
             ('"usque-$version-android-$variant.apk"', '"gate-v$version-android-$variant.apk"'),
         ]),
-        ("apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/AndroidUpdateInstaller.kt", [
+        ("apps/usque_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidUpdateInstaller.kt", [
             ('"xyz.gate.vpn.UPDATE_INSTALL_STATUS"',
              '"xyz.gate.vpn.UPDATE_INSTALL_STATUS"'),
         ]),
