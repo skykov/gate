@@ -169,6 +169,13 @@ String userFacingFailure(
         'UPDATE_HELPER_UNAVAILABLE' => 'diag_fix_check_engine_files',
         'UPDATE_PLATFORM_UNSUPPORTED' ||
         'UPDATE_INSTALL_LAUNCH_FAILED' => 'diag_fix_install_manually',
+        // A chain profile Gate cannot read is almost always the wrong file;
+        // only a file another program still holds open is worth a retry.
+        'CHAIN_FILE_BUSY' => 'diag_fix_retry',
+        'CHAIN_FILE_UNAVAILABLE' ||
+        'CHAIN_FILE_TOO_LARGE' ||
+        'CHAIN_FILE_COUNT_LIMIT' ||
+        'CHAIN_FILE_ENCODING_INVALID' => 'diag_fix_choose_chain_file',
         _ => 'diag_fix_default',
       };
       return '$title\n${strings.get(remediation)}';

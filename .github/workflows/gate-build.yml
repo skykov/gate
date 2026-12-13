@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version stamped into the artefact names, e.g. 1.0.12"
+        description: "Version stamped into the artefact names, e.g. 1.0.13"
         required: true
-        default: "1.0.12"
+        default: "1.0.13"
       only:
         description: "Which job to run"
         required: false
@@ -54,6 +54,10 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_update_cache_path
       - name: Visible branding audit
         run: python3 -m unittest tool.tests.test_gate_brand_audit
+      - name: Failure code coverage
+        run: python3 -m unittest tool.tests.test_failure_code_coverage
+      - name: Version bump collateral
+        run: python3 -m unittest tool.tests.test_version_bump_collateral
       - name: Install pinned Flutter
         run: |
           git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
