@@ -363,7 +363,7 @@ const Map<String, String> kNlCatalog = <String, String>{
       'Controleer verbindingsproblemen, exporteer logboeken en beheer lokale gegevens.',
   'engine_status': 'Verbindingsinformatie',
   'version': 'Versie',
-  'app_version': 'Gate 1.0.11',
+  'app_version': 'Gate 1.0.12',
   'logs': 'Lokale logboeken',
   'export_diagnostics': 'Diagnostisch pakket exporteren',
   'diagnostics_saved': 'Diagnostisch pakket opgeslagen in',
@@ -556,6 +556,11 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_ENGINE_START_FAILED': 'Het verbindingsprogramma kon niet starten',
   'diag_fail_ENGINE_START_TIMEOUT': 'Het starten van het verbindingsprogramma is verlopen',
   'diag_fix_check_engine_files': 'Controleer of antivirus de programma\'s van Gate in quarantaine heeft gezet. Heb je net een archief uitgepakt, download dan het volledige pakket opnieuw en installeer het over de bestaande map.',
+    'diag_fail_UPDATE_STORAGE_UNAVAILABLE': 'Gate kan de update hier niet opslaan',
+  'diag_fail_UPDATE_PACKAGE_INVALID': 'Het updatebestand is onvolledig of beschadigd',
+  'diag_fail_UPDATE_HELPER_UNAVAILABLE': 'De updatehelper van Gate ontbreekt',
+  'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Deze installatie kan zichzelf niet bijwerken',
+  'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate kon het updateprogramma niet starten',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Verbindingsdienst van Gate niet beschikbaar',
   'diag_fail_AGENT_UNREACHABLE':
@@ -639,6 +644,8 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fix_retry': 'Probeer het binnenkort opnieuw.',
   'diag_fix_none': 'Geen actie vereist.',
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate kan de gegevensmap niet openen',
+    'diag_fix_download_update_again': 'Download de update opnieuw via de releasepagina en probeer het daarna vanuit Gate.',
+  'diag_fix_install_manually': 'Download de nieuwe versie via de releasepagina en installeer deze over de huidige map.',
   'diag_fix_check_app_data': 'Controleer of antivirus of een beveiligingsbeleid verhindert dat Gate in je gebruikersmap schrijft en open Gate opnieuw.',
   'diag_fix_default':
       'Probeer het opnieuw. Open bij aanhoudende problemen Diagnostiek en exporteer een diagnostisch pakket voor ondersteuning.',

@@ -29,8 +29,8 @@ PIPE_NEW = APP_ID
 BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
     "core": [
         # ---- version ----
-        ("Cargo.toml", [('version = "0.4.0"', 'version = "1.0.11"')]),
-        ("apps/usque_gui/pubspec.yaml", [("version: 0.4.0+33", "version: 1.0.11+8")]),
+        ("Cargo.toml", [('version = "0.4.0"', 'version = "1.0.12"')]),
+        ("apps/usque_gui/pubspec.yaml", [("version: 0.4.0+33", "version: 1.0.12+8")]),
         ("tool/release_contract.py", [("'app_version':\\s*'Usque ", "'app_version':\\s*'Gate ")]),
         # ---- identity constants ----
         ("crates/usque-core/src/lib.rs", [
@@ -109,7 +109,7 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
     ],
     "ui": [
         ("apps/usque_gui/lib/core/l10n/*.dart", [
-            ("Usque 0.4.0", "Gate 1.0.11"),
+            ("Usque 0.4.0", "Gate 1.0.12"),
             ("Usque", "Gate"),
         ]),
         ("apps/usque_gui/lib/core/l10n/features_*.dart", [("Usque", "Gate")]),

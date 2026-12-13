@@ -3087,7 +3087,7 @@ dependencies = [
 
 [[package]]
 name = "usque-agent"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "async-trait",
  "bytes",
@@ -3115,7 +3115,7 @@ dependencies = [
 
 [[package]]
 name = "usque-android"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "async-trait",
  "bytes",
@@ -3138,7 +3138,7 @@ dependencies = [
 
 [[package]]
 name = "usque-core"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -3168,7 +3168,7 @@ dependencies = [
 
 [[package]]
 name = "usque-engine"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -3201,7 +3201,7 @@ dependencies = [
 
 [[package]]
 name = "usque-geo"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "bytes",
  "futures",
@@ -3219,7 +3219,7 @@ dependencies = [
 
 [[package]]
 name = "usque-ipc"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "bytes",
  "libc",
@@ -3232,7 +3232,7 @@ dependencies = [
 
 [[package]]
 name = "usque-macos-runtime"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "async-trait",
  "bytes",
@@ -3252,7 +3252,7 @@ dependencies = [
 
 [[package]]
 name = "usque-openvpn"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "bytes",
  "cmake",
@@ -3263,7 +3263,7 @@ dependencies = [
 
 [[package]]
 name = "usque-platform"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "async-trait",
  "core-foundation",
@@ -3283,7 +3283,7 @@ dependencies = [
 
 [[package]]
 name = "usque-protocol"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "bytes",
  "proptest",
@@ -3294,7 +3294,7 @@ dependencies = [
 
 [[package]]
 name = "usque-transport"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "async-trait",
  "base64 0.23.1",
@@ -3345,7 +3345,7 @@ dependencies = [
 
 [[package]]
 name = "usque-uninstall"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "serde_json",
  "thiserror",
@@ -3356,7 +3356,7 @@ dependencies = [
 
 [[package]]
 name = "usque-update"
-version = "1.0.11"
+version = "1.0.12"
 dependencies = [
  "clap",
  "libc",

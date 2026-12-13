@@ -368,7 +368,7 @@ const Map<String, String> kItCatalog = <String, String>{
       'Controlla i problemi di connessione, esporta i registri e gestisci i dati locali.',
   'engine_status': 'Informazioni sulla connessione',
   'version': 'Versione',
-  'app_version': 'Gate 1.0.11',
+  'app_version': 'Gate 1.0.12',
   'logs': 'Log locali',
   'export_diagnostics': 'Esporta pacchetto diagnostico',
   'diagnostics_saved': 'Pacchetto diagnostico salvato in',
@@ -567,6 +567,11 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_ENGINE_START_FAILED': 'Impossibile avviare il servizio di connessione',
   'diag_fail_ENGINE_START_TIMEOUT': 'Timeout durante l\'avvio del servizio di connessione',
   'diag_fix_check_engine_files': 'Verifica se l\'antivirus ha messo in quarantena i file di Gate. Se hai appena estratto un archivio, scarica di nuovo il pacchetto completo e installalo sopra la cartella esistente.',
+    'diag_fail_UPDATE_STORAGE_UNAVAILABLE': 'Gate non può salvare l\'aggiornamento qui',
+  'diag_fail_UPDATE_PACKAGE_INVALID': 'Il file di aggiornamento è incompleto o danneggiato',
+  'diag_fail_UPDATE_HELPER_UNAVAILABLE': 'Manca l\'helper di aggiornamento di Gate',
+  'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Questa installazione non può aggiornarsi da sola',
+  'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate non è riuscito ad avviare il programma di aggiornamento',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Servizio di connessione Gate non disponibile',
   'diag_fail_AGENT_UNREACHABLE':
@@ -651,6 +656,8 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fix_retry': 'Riprova tra poco.',
   'diag_fix_none': 'Nessuna azione richiesta.',
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate non riesce ad aprire la cartella dati',
+    'diag_fix_download_update_again': 'Scarica di nuovo l\'aggiornamento dalla pagina delle release e riprova da Gate.',
+  'diag_fix_install_manually': 'Scarica la nuova versione dalla pagina delle release e installala sopra la cartella attuale.',
   'diag_fix_check_app_data': 'Verifica se l\'antivirus o un criterio di sicurezza impedisce a Gate di scrivere nella cartella utente, quindi riapri Gate.',
   'diag_fix_default':
       'Riprova. Se il problema persiste, apri Diagnostica ed esporta un pacchetto diagnostico per chiedere assistenza.',

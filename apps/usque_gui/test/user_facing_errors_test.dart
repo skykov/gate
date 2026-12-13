@@ -474,4 +474,37 @@ void main() {
       }
     }
   });
+
+  test('a broken update names its own repair, never a retry', () {
+    // Retrying from inside Gate cannot fix any of these: the package is
+    // already on disk, and the install shape or the helper is what failed.
+    const remedies = <String, String>{
+      'UPDATE_STORAGE_UNAVAILABLE': 'diag_fix_check_app_data',
+      'UPDATE_PACKAGE_INVALID': 'diag_fix_download_update_again',
+      'UPDATE_HELPER_UNAVAILABLE': 'diag_fix_check_engine_files',
+      'UPDATE_PLATFORM_UNSUPPORTED': 'diag_fix_install_manually',
+      'UPDATE_INSTALL_LAUNCH_FAILED': 'diag_fix_install_manually',
+    };
+    for (final id in kCatalogs.keys) {
+      final parts = id.split('_');
+      final strings = AppStrings(
+        LocalePreference.system,
+        systemLocale: Locale(parts.first, parts.length > 1 ? parts[1] : null),
+      );
+      for (final entry in remedies.entries) {
+        final message = userFacingFailure(strings, code: entry.key);
+        expect(
+          message,
+          '${strings.get('diag_fail_${entry.key}')}\n'
+          '${strings.get(entry.value)}',
+          reason: '$id/${entry.key}',
+        );
+        expect(
+          message,
+          isNot(contains(strings.get('operation_failed'))),
+          reason: '$id/${entry.key}',
+        );
+      }
+    }
+  });
 }

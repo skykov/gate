@@ -162,6 +162,13 @@ String userFacingFailure(
         'ENGINE_BINARY_MISSING' ||
         'ENGINE_START_FAILED' ||
         'ENGINE_START_TIMEOUT' => 'diag_fix_check_engine_files',
+        // Retrying from Gate cannot repair a truncated package or an install
+        // shape that has no writable update directory.
+        'UPDATE_STORAGE_UNAVAILABLE' => 'diag_fix_check_app_data',
+        'UPDATE_PACKAGE_INVALID' => 'diag_fix_download_update_again',
+        'UPDATE_HELPER_UNAVAILABLE' => 'diag_fix_check_engine_files',
+        'UPDATE_PLATFORM_UNSUPPORTED' ||
+        'UPDATE_INSTALL_LAUNCH_FAILED' => 'diag_fix_install_manually',
         _ => 'diag_fix_default',
       };
       return '$title\n${strings.get(remediation)}';
