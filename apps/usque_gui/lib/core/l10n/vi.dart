@@ -356,7 +356,7 @@ const Map<String, String> kViCatalog = <String, String>{
       'Kiểm tra sự cố kết nối, xuất nhật ký và quản lý dữ liệu cục bộ.',
   'engine_status': 'Thông tin kết nối',
   'version': 'Phiên bản',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'Nhật ký cục bộ',
   'export_diagnostics': 'Xuất gói chẩn đoán',
   'diagnostics_saved': 'Đã lưu gói chẩn đoán vào',
@@ -623,6 +623,8 @@ const Map<String, String> kViCatalog = <String, String>{
   'diag_fix_retry': 'Thử lại sau một lúc.',
   'diag_fix_none': 'Không cần thao tác.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate không thể mở thư mục dữ liệu',
+  'diag_fix_check_app_data': 'Hãy kiểm tra xem phần mềm diệt vi-rút hoặc chính sách bảo mật có chặn Gate ghi vào thư mục người dùng không, rồi mở lại Gate.',
       'Thử lại. Nếu vẫn gặp lỗi, hãy mở Chẩn đoán và xuất gói chẩn đoán để gửi cho bộ phận hỗ trợ.',
   'diag_event_attempt_started': 'Đã bắt đầu thử kết nối',
   'diag_event_endpoint_resolved': 'Đã phân giải địa chỉ điểm cuối',

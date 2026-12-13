@@ -356,7 +356,7 @@ const Map<String, String> kThCatalog = <String, String>{
       'ตรวจสอบปัญหาการเชื่อมต่อ ส่งออกบันทึก และจัดการข้อมูลในเครื่อง',
   'engine_status': 'ข้อมูลการเชื่อมต่อ',
   'version': 'เวอร์ชัน',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'บันทึกในเครื่อง',
   'export_diagnostics': 'ส่งออกชุดข้อมูลวินิจฉัย',
   'diagnostics_saved': 'บันทึกชุดข้อมูลวินิจฉัยไปที่',
@@ -616,6 +616,8 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_fix_retry': 'ลองใหม่ในอีกสักครู่',
   'diag_fix_none': 'ไม่ต้องดำเนินการ',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate เปิดโฟลเดอร์ข้อมูลไม่ได้',
+  'diag_fix_check_app_data': 'ตรวจสอบว่าโปรแกรมป้องกันไวรัสหรือนโยบายความปลอดภัยบล็อกการเขียนในโฟลเดอร์ผู้ใช้หรือไม่ แล้วเปิด Gate อีกครั้ง',
       'ลองอีกครั้ง หากยังมีปัญหา ให้เปิด “การวินิจฉัย” แล้วส่งออกชุดข้อมูลวินิจฉัยเพื่อส่งให้ฝ่ายสนับสนุน',
   'diag_event_attempt_started': 'เริ่มพยายามเชื่อมต่อแล้ว',
   'diag_event_endpoint_resolved': 'ค้นหาที่อยู่ปลายทางแล้ว',

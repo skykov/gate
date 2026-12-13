@@ -367,7 +367,7 @@ const Map<String, String> kEsCatalog = <String, String>{
       'Revisa problemas de conexión, exporta registros y administra los datos locales.',
   'engine_status': 'Información de conexión',
   'version': 'Versión',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'Registros locales',
   'export_diagnostics': 'Exportar paquete de diagnóstico',
   'diagnostics_saved': 'Paquete de diagnóstico guardado en',
@@ -644,6 +644,8 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fix_retry': 'Vuelve a intentarlo en breve.',
   'diag_fix_none': 'No se requiere ninguna acción.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate no puede abrir su carpeta de datos',
+  'diag_fix_check_app_data': 'Comprueba si el antivirus o una política de seguridad impide que Gate escriba en tu carpeta de usuario y vuelve a abrir Gate.',
       'Inténtalo de nuevo. Si el problema persiste, abre Diagnóstico y exporta un paquete de diagnóstico para solicitar ayuda.',
   'diag_event_attempt_started': 'Intento de conexión iniciado',
   'diag_event_endpoint_resolved': 'Dirección del extremo resuelta',

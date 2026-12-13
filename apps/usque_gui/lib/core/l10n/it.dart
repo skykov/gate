@@ -368,7 +368,7 @@ const Map<String, String> kItCatalog = <String, String>{
       'Controlla i problemi di connessione, esporta i registri e gestisci i dati locali.',
   'engine_status': 'Informazioni sulla connessione',
   'version': 'Versione',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'Log locali',
   'export_diagnostics': 'Esporta pacchetto diagnostico',
   'diagnostics_saved': 'Pacchetto diagnostico salvato in',
@@ -647,6 +647,8 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fix_retry': 'Riprova tra poco.',
   'diag_fix_none': 'Nessuna azione richiesta.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate non riesce ad aprire la cartella dati',
+  'diag_fix_check_app_data': 'Verifica se l\'antivirus o un criterio di sicurezza impedisce a Gate di scrivere nella cartella utente, quindi riapri Gate.',
       'Riprova. Se il problema persiste, apri Diagnostica ed esporta un pacchetto diagnostico per chiedere assistenza.',
   'diag_event_attempt_started': 'Tentativo di connessione avviato',
   'diag_event_endpoint_resolved': 'Indirizzo dell’endpoint risolto',

@@ -368,7 +368,7 @@ const Map<String, String> kDeCatalog = <String, String>{
       'Verbindungsprobleme prüfen, Protokolle exportieren und lokale Daten verwalten.',
   'engine_status': 'Verbindungsinformationen',
   'version': 'Version',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'Lokale Protokolle',
   'export_diagnostics': 'Diagnosepaket exportieren',
   'diagnostics_saved': 'Diagnosepaket gespeichert unter',
@@ -640,6 +640,8 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fix_retry': 'In Kürze erneut versuchen.',
   'diag_fix_none': 'Keine Aktion erforderlich.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate kann seinen Datenordner nicht öffnen',
+  'diag_fix_check_app_data': 'Prüfen Sie, ob Antivirus oder eine Sicherheitsrichtlinie verhindert, dass Gate in Ihren Benutzerordner schreibt, und öffnen Sie Gate erneut.',
       'Versuche es erneut. Besteht das Problem weiter, öffne Diagnose und exportiere ein Diagnosepaket für den Support.',
   'diag_event_attempt_started': 'Verbindungsversuch gestartet',
   'diag_event_endpoint_resolved': 'Endpunktadresse aufgelöst',

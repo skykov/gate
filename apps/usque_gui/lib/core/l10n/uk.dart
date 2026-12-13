@@ -360,7 +360,7 @@ const Map<String, String> kUkCatalog = <String, String>{
       'Перевірте проблеми зі з’єднанням, експортуйте журнали та керуйте локальними даними.',
   'engine_status': 'Відомості про з’єднання',
   'version': 'Версія',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'Локальні журнали',
   'export_diagnostics': 'Експортувати діагностичний пакет',
   'diagnostics_saved': 'Діагностичний пакет збережено до',
@@ -630,6 +630,8 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fix_retry': 'Повторіть спробу трохи згодом.',
   'diag_fix_none': 'Дій не потрібно.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate не може відкрити теку даних',
+  'diag_fix_check_app_data': 'Перевірте, чи не блокує антивірус або політика безпеки запис у вашу теку користувача, і відкрийте Gate знову.',
       'Спробуйте ще раз. Якщо проблема залишиться, відкрийте Діагностику й експортуйте діагностичний пакет для служби підтримки.',
   'diag_event_attempt_started': 'Спробу з’єднання розпочато',
   'diag_event_endpoint_resolved': 'Адресу кінцевої точки визначено',

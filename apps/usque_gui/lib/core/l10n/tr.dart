@@ -362,7 +362,7 @@ const Map<String, String> kTrCatalog = <String, String>{
       'Bağlantı sorunlarını kontrol edin, günlükleri dışa aktarın ve yerel verileri yönetin.',
   'engine_status': 'Bağlantı bilgileri',
   'version': 'Sürüm',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'Yerel günlükler',
   'export_diagnostics': 'Tanılama paketini dışa aktar',
   'diagnostics_saved': 'Tanılama paketi şuraya kaydedildi',
@@ -630,6 +630,8 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_fix_retry': 'Kısa süre sonra yeniden deneyin.',
   'diag_fix_none': 'İşlem gerekmez.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate veri klasörünü açamıyor',
+  'diag_fix_check_app_data': 'Antivirüs veya bir güvenlik ilkesinin Gate\'in kullanıcı klasörüne yazmasını engelleyip engellemediğini denetleyin ve Gate\'i yeniden açın.',
       'Yeniden deneyin. Sorun sürerse Tanılama’yı açıp destek için bir tanılama paketi dışa aktarın.',
   'diag_event_attempt_started': 'Bağlantı denemesi başladı',
   'diag_event_endpoint_resolved': 'Uç nokta adresi çözümlendi',

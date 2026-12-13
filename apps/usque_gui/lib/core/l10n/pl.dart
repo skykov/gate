@@ -364,7 +364,7 @@ const Map<String, String> kPlCatalog = <String, String>{
       'Sprawdzaj problemy z połączeniem, eksportuj dzienniki i zarządzaj danymi lokalnymi.',
   'engine_status': 'Informacje o połączeniu',
   'version': 'Wersja',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'Dzienniki lokalne',
   'export_diagnostics': 'Eksportuj pakiet diagnostyczny',
   'diagnostics_saved': 'Pakiet diagnostyczny zapisano w',
@@ -637,6 +637,8 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diag_fix_retry': 'Spróbuj ponownie za chwilę.',
   'diag_fix_none': 'Nie jest wymagane żadne działanie.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate nie może otworzyć folderu danych',
+  'diag_fix_check_app_data': 'Sprawdź, czy program antywirusowy lub zasada zabezpieczeń nie blokuje zapisu Gate w Twoim folderze użytkownika, i otwórz Gate ponownie.',
       'Spróbuj ponownie. Jeśli problem pozostanie, otwórz Diagnostykę i wyeksportuj pakiet diagnostyczny, aby uzyskać pomoc.',
   'diag_event_attempt_started': 'Rozpoczęto próbę połączenia',
   'diag_event_endpoint_resolved': 'Rozwiązano adres punktu końcowego',

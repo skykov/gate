@@ -359,7 +359,7 @@ const Map<String, String> kIdCatalog = <String, String>{
       'Periksa masalah koneksi, ekspor log, dan kelola data lokal.',
   'engine_status': 'Informasi koneksi',
   'version': 'Versi',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'Log lokal',
   'export_diagnostics': 'Ekspor bundel diagnostik',
   'diagnostics_saved': 'Bundel diagnostik disimpan ke',
@@ -624,6 +624,8 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fix_retry': 'Coba lagi sebentar lagi.',
   'diag_fix_none': 'Tidak ada tindakan yang diperlukan.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate tidak dapat membuka folder datanya',
+  'diag_fix_check_app_data': 'Periksa apakah antivirus atau kebijakan keamanan menghalangi Gate menulis ke folder pengguna Anda, lalu buka Gate lagi.',
       'Coba lagi. Jika masalah berlanjut, buka Diagnostik dan ekspor bundel diagnostik untuk meminta bantuan.',
   'diag_event_attempt_started': 'Percobaan koneksi dimulai',
   'diag_event_endpoint_resolved': 'Alamat endpoint berhasil diresolusi',

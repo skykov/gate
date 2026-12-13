@@ -361,7 +361,7 @@ const Map<String, String> kRuCatalog = <String, String>{
       'Проверяйте проблемы подключения, экспортируйте журналы и управляйте локальными данными.',
   'engine_status': 'Сведения о подключении',
   'version': 'Версия',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'Локальные журналы',
   'export_diagnostics': 'Экспортировать диагностический пакет',
   'diagnostics_saved': 'Диагностический пакет сохранён в',
@@ -630,6 +630,8 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_fix_retry': 'Повторите попытку чуть позже.',
   'diag_fix_none': 'Действий не требуется.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate не удаётся открыть папку данных',
+  'diag_fix_check_app_data': 'Проверьте, не блокирует ли антивирус или политика безопасности запись в вашу папку пользователя, и откройте Gate снова.',
       'Повторите попытку. Если проблема остаётся, откройте Диагностику и экспортируйте диагностический пакет для поддержки.',
   'diag_event_attempt_started': 'Попытка соединения начата',
   'diag_event_endpoint_resolved': 'Адрес конечной точки разрешён',

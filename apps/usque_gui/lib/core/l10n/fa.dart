@@ -358,7 +358,7 @@ const Map<String, String> kFaCatalog = <String, String>{
       'مشکلات اتصال را بررسی کنید، گزارش‌ها را خروجی بگیرید و داده‌های محلی را مدیریت کنید.',
   'engine_status': 'اطلاعات اتصال',
   'version': 'نسخه',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'گزارش‌های محلی',
   'export_diagnostics': 'صادر کردن بستهٔ عیب‌یابی',
   'diagnostics_saved': 'بستهٔ عیب‌یابی در این مسیر ذخیره شد:',
@@ -623,6 +623,8 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fix_retry': 'کمی بعد دوباره تلاش کنید.',
   'diag_fix_none': 'اقدامی لازم نیست.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate نمی‌تواند پوشه داده خود را باز کند',
+  'diag_fix_check_app_data': 'بررسی کنید آنتی‌ویروس یا خط‌مشی امنیتی مانع نوشتن Gate در پوشه کاربری شما می‌شود، سپس Gate را دوباره باز کنید.',
       'دوباره تلاش کنید. اگر مشکل ادامه داشت، عیب‌یابی را باز کنید و بستهٔ عیب‌یابی را برای پشتیبانی صادر کنید.',
   'diag_event_attempt_started': 'تلاش اتصال آغاز شد',
   'diag_event_endpoint_resolved': 'نشانی نقطهٔ پایانی یافت شد',

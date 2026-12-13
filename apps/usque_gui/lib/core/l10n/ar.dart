@@ -352,7 +352,7 @@ const Map<String, String> kArCatalog = <String, String>{
       'تحقق من مشكلات الاتصال وصدّر السجلات وأدِر البيانات المحلية.',
   'engine_status': 'معلومات الاتصال',
   'version': 'الإصدار',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'السجلات المحلية',
   'export_diagnostics': 'تصدير حزمة التشخيص',
   'diagnostics_saved': 'تم حفظ حزمة التشخيص في',
@@ -612,6 +612,8 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fix_retry': 'حاول مجددًا بعد قليل.',
   'diag_fix_none': 'لا يلزم أي إجراء.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'لا يمكن لـ Gate فتح مجلد البيانات',
+  'diag_fix_check_app_data': 'تحقق مما إذا كان برنامج مكافحة الفيروسات أو سياسة أمان يمنع Gate من الكتابة في مجلد المستخدم، ثم افتح Gate مرة أخرى.',
       'حاول مجددًا. إذا استمرت المشكلة، فافتح التشخيص وصدّر حزمة تشخيص لمشاركتها مع الدعم.',
   'diag_event_attempt_started': 'بدأت محاولة الاتصال',
   'diag_event_endpoint_resolved': 'حُلّ عنوان نقطة النهاية',

@@ -2,8 +2,10 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/l10n/catalogs.dart';
 import 'package:gate/core/user_facing_errors.dart';
 import 'package:gate/models/app_models.dart';
 import 'package:gate/screens/proxy_screen.dart';
@@ -427,4 +429,25 @@ void main() {
       }
     },
   );
+
+  test('a data folder Gate cannot reach names the folder, not a retry', () {
+    for (final id in kCatalogs.keys) {
+      final parts = id.split('_');
+      final strings = AppStrings(
+        LocalePreference.system,
+        systemLocale: Locale(parts.first, parts.length > 1 ? parts[1] : null),
+      );
+      final message = userFacingFailure(strings, code: 'APP_DATA_UNAVAILABLE');
+      expect(
+        message,
+        '${strings.get('diag_fail_APP_DATA_UNAVAILABLE')}\n'
+        '${strings.get('diag_fix_check_app_data')}',
+        reason: id,
+      );
+      // The generic fallback would tell the user to retry and export a
+      // bundle, which cannot clear a blocked write.
+      expect(message, isNot(contains(strings.get('operation_failed'))));
+      expect(message, isNot(contains(strings.get('diag_fix_default'))));
+    }
+  });
 }

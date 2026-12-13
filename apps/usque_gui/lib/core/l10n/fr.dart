@@ -371,7 +371,7 @@ const Map<String, String> kFrCatalog = <String, String>{
       'Vérifiez les problèmes de connexion, exportez les journaux et gérez les données locales.',
   'engine_status': 'Informations de connexion',
   'version': 'Version',
-  'app_version': 'Gate 1.0.9',
+  'app_version': 'Gate 1.0.10',
   'logs': 'Journaux locaux',
   'export_diagnostics': 'Exporter l’archive de diagnostic',
   'diagnostics_saved': 'Archive de diagnostic enregistrée dans',
@@ -647,6 +647,8 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fix_retry': 'Réessayez sous peu.',
   'diag_fix_none': 'Aucune action n’est requise.',
   'diag_fix_default':
+  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate ne peut pas ouvrir son dossier de données',
+  'diag_fix_check_app_data': 'Vérifiez si un antivirus ou une stratégie de sécurité empêche Gate d’écrire dans votre dossier utilisateur, puis rouvrez Gate.',
       'Réessayez. Si le problème persiste, ouvrez Diagnostics et exportez une archive de diagnostic pour obtenir de l’aide.',
   'diag_event_attempt_started': 'Tentative de connexion démarrée',
   'diag_event_endpoint_resolved': 'Adresse du point de terminaison résolue',

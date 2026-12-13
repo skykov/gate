@@ -154,9 +154,13 @@ String userFacingFailure(
     final titleKey = 'diag_fail_$code';
     final title = strings.get(titleKey);
     if (title != titleKey) {
-      final remediation = code == 'H3_DATAGRAM_UNAVAILABLE'
-          ? 'diag_fix_try_http2'
-          : 'diag_fix_default';
+      // A data folder Gate cannot write to needs its own advice: retrying or
+      // exporting a bundle cannot clear an antivirus rule.
+      final remediation = switch (code) {
+        'H3_DATAGRAM_UNAVAILABLE' => 'diag_fix_try_http2',
+        'APP_DATA_UNAVAILABLE' => 'diag_fix_check_app_data',
+        _ => 'diag_fix_default',
+      };
       return '$title\n${strings.get(remediation)}';
     }
   }
