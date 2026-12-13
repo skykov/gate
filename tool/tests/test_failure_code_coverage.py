@@ -87,6 +87,36 @@ class FailureCodeCoverageTest(unittest.TestCase):
             + ", ".join(unnamed),
         )
 
+    def test_every_engine_remediation_has_a_message(self) -> None:
+        # The engine attaches a remediation token to each failure; the page
+        # renders `diag_fix_<token>` and quietly falls back to "try again" for
+        # anything it does not know. A new token that skips the catalog turns
+        # specific advice into generic advice without any visible error.
+        engine = (ROOT / "crates/usque-core/src/failure.rs").read_text(encoding="utf-8")
+        start = engine.find("fn metadata")
+        assert start != -1, "failure.rs no longer carries metadata()"
+        tokens = set(
+            re.findall(
+                r',\s*"([a-z][a-z0-9_]*)"\s*,\s*(?:true|false)\s*\)',
+                engine[start : start + 40000],
+            )
+        )
+        self.assertTrue(tokens, "no remediation tokens were found")
+        contract = CONTRACT.read_text(encoding="utf-8")
+        block = re.search(r"remediationKeys = <String>\{(.*?)\};", contract, re.S)
+        assert block is not None, "the contract no longer declares remediationKeys"
+        known = set(re.findall(r"'([a-z0-9_]+)'", block.group(1)))
+        renderer = (
+            ROOT / "apps/usque_gui/lib/core/diagnostics_strings.dart"
+        ).read_text(encoding="utf-8")
+        special_cased = set(re.findall(r"key == '([a-z0-9_]+)'", renderer))
+        orphaned = sorted(tokens - known - special_cased)
+        self.assertEqual(
+            orphaned,
+            [],
+            "the engine asks for advice the app cannot show: " + ", ".join(orphaned),
+        )
+
 
 if __name__ == "__main__":
     unittest.main()
