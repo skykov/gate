@@ -17,6 +17,7 @@ request, and writes nothing to any remote.
 | Supply | Source it feeds | Sampled | Working | Median | Verdict |
 | --- | --- | --- | --- | --- | --- |
 | VPN Gate CSV feed | **VPN Gate** (OpenVPN) | 40 entry points | 39 | 41 ms | Primary supply; already integrated |
+| VPN Gate CSV feed (2026-12-13 re-run) | **VPN Gate** (OpenVPN) | 60 entry points | 56 | 38 ms | Still the primary supply after a week |
 | ProxyScrape free lists | **SOCKS5**, **HTTP** | 20 + 20 entries | 12 + 12 | — | Usable spare capacity, short-lived |
 | TheSpeedX `PROXY-List` | **SOCKS5**, **HTTP** | 20 + 20 entries | 4 + 2 | — | Mostly dead; not worth wiring |
 | Own host via SSH `-D` | **SOCKS5** | 1 (verified twice) | 1 | — | Best private exit; nothing to guess |
@@ -29,14 +30,16 @@ request, and writes nothing to any remote.
 `https://www.vpngate.net/api/iphone/` 是一份 CSV，第 15 列是 base64 的 OpenVPN
 配置，监听端口只在配置里的 `remote` 行出现——列表本身没有端口列，所以「能看到
 的国家」和「能连的端口」必须分别解析。2026-12-12 从一台欧洲 VPS 取前 40 个 TCP
-入口点握手：39 个可达，中位 41 ms。UDP 入口点不参与 TCP 握手，脚本会跳过而不是
-记为失败。
+入口点握手：39 个可达，中位 41 ms；2026-12-13 在同一台 VPS 上重跑 60 个入口点：
+56 个可达，中位 38 ms（证据 `_release/gate-1.0.8/probe-from-vps.json`）。UDP
+入口点不参与 TCP 握手，脚本会跳过而不是记为失败。
 
 The CSV's fifteenth column is a base64 OpenVPN profile; the listening port only
 exists inside its `remote` line, so country and port have to be parsed
 separately. Probing the first 40 TCP entry points from a European VPS on
-2026-12-12 reached 39, median 41 ms. UDP entry points are skipped rather than
-counted as down.
+2026-12-12 reached 39, median 41 ms; re-running 60 entry points from the same
+VPS on 2026-12-13 reached 56, median 38 ms (`_release/gate-1.0.8/probe-from-vps.json`).
+UDP entry points are skipped rather than counted as down.
 
 镜像发布的 `vpn_probe` 结果由第三方定时任务产生，可能是几十分钟前的观测；应用
 因此把超过 15 分钟的远端结果显示为「待复测」，并在页面上做本设备的 TCP 检测。
