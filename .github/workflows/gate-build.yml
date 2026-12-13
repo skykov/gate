@@ -54,6 +54,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_jni_symbols
       - name: Window placement key contract
         run: python3 -m unittest tool.tests.test_gate_registry_key
+      - name: Transport name contract
+        run: python3 -m unittest tool.tests.test_gate_transport_names
       - name: Update cache contract
         run: python3 -m unittest tool.tests.test_gate_update_cache_path
       - name: Visible branding audit
