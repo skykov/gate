@@ -389,4 +389,45 @@ void main() {
       throwsA(isA<UpdateDownloadException>()),
     );
   });
+
+  test('the mirror the release actually uses is an accepted asset', () {
+    final downloader = UpdateDownloader(_CacheEngine(root.path));
+    UpdatePackage packageNamed(String downloadUrl) => UpdatePackage(
+      name: 'Gate-1.0.12-windows-x64.zip',
+      downloadUrl: downloadUrl,
+      size: 1,
+      sha256: List<String>.filled(32, 'a5').join(),
+      platform: 'windows',
+      variant: 'x64-v2',
+    );
+
+    // The exact shape `latest.json` publishes today. It only ever fails later,
+    // at the network, so acceptance is what keeps the download reachable.
+    expect(
+      downloader.acceptsAsset(
+        packageNamed(
+          'https://github.com/skykov/gate-dist/releases/download/'
+          'v1.0.12/Gate-1.0.12-windows-x64.zip',
+        ),
+      ),
+      isTrue,
+    );
+    // A mirror that renames the asset is not the published package.
+    expect(
+      downloader.acceptsAsset(
+        packageNamed(
+          'https://github.com/skykov/gate-dist/releases/download/'
+          'v1.0.12/Gate-1.0.12-windows-arm64.zip',
+        ),
+      ),
+      isFalse,
+    );
+    // The self-hosted origin still works as the fallback.
+    expect(
+      downloader.acceptsAsset(
+        packageNamed('https://dl.903333.xyz/files/Gate-1.0.12-windows-x64.zip'),
+      ),
+      isTrue,
+    );
+  });
 }

@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
+
 import '../models/app_models.dart';
 import 'engine_client.dart';
 
@@ -334,46 +336,55 @@ class UpdateDownloader {
       );
     }
     if (uriPolicy == null) {
-      final uri = Uri.tryParse(package.downloadUrl);
-      final segments = uri?.pathSegments ?? const <String>[];
-      // Either the published self-hosted layout (`/files/<name>`) or the
-      // packaged upstream GitHub asset, and in both cases the URL must end in
-      // exactly the declared package name.
-      final selfHostedAsset =
-          uri != null &&
-          segments.length == 2 &&
-          segments[0] == 'files' &&
-          segments[1] == package.name &&
-          _approvedDownloadHosts.contains(uri.host.toLowerCase());
-      final exactRepositoryAsset =
-          uri != null &&
-          segments.length == 6 &&
-          segments[0] == 'GeorgeXie2333' &&
-          segments[1] == 'usque-app' &&
-          segments[2] == 'releases' &&
-          segments[3] == 'download' &&
-          segments[5] == package.name &&
-          package.name ==
-              'usque-${segments[4]}-${package.platform}-${package.variant}'
-                  '${package.name.substring(package.name.lastIndexOf('.'))}';
-      // A release asset mirrored onto any repository is accepted as long as the
-      // URL still ends in exactly the declared asset name; the download host
-      // itself is the slow part on a phone, so a fast mirror must be usable
-      // without weakening the name check.
-      final mirroredReleaseAsset =
-          uri != null &&
-          uri.host.toLowerCase() == 'github.com' &&
-          segments.length == 6 &&
-          segments[2] == 'releases' &&
-          segments[3] == 'download' &&
-          segments[5] == package.name;
-      if (!selfHostedAsset && !exactRepositoryAsset && !mirroredReleaseAsset) {
+      if (!acceptsAsset(package)) {
         throw const UpdateDownloadException(
           'The update package was not an exact release asset.',
           code: 'asset_mismatch',
         );
       }
     }
+  }
+
+  /// Whether the production policy accepts [package]'s download URL.
+  ///
+  /// Exposed so the accepted shapes can be tested without starting a download:
+  /// an accepted URL only fails later, at the network.
+  @visibleForTesting
+  bool acceptsAsset(UpdatePackage package) {
+    final uri = Uri.tryParse(package.downloadUrl);
+    final segments = uri?.pathSegments ?? const <String>[];
+    // Either the published self-hosted layout (`/files/<name>`) or the
+    // packaged upstream GitHub asset, and in both cases the URL must end in
+    // exactly the declared package name.
+    final selfHostedAsset =
+        uri != null &&
+        segments.length == 2 &&
+        segments[0] == 'files' &&
+        segments[1] == package.name &&
+        _approvedDownloadHosts.contains(uri.host.toLowerCase());
+    final exactRepositoryAsset =
+        uri != null &&
+        segments.length == 6 &&
+        segments[0] == 'GeorgeXie2333' &&
+        segments[1] == 'usque-app' &&
+        segments[2] == 'releases' &&
+        segments[3] == 'download' &&
+        segments[5] == package.name &&
+        package.name ==
+            'usque-${segments[4]}-${package.platform}-${package.variant}'
+                '${package.name.substring(package.name.lastIndexOf('.'))}';
+    // A release asset mirrored onto any repository is accepted as long as the
+    // URL still ends in exactly the declared asset name; the download host
+    // itself is the slow part on a phone, so a fast mirror must be usable
+    // without weakening the name check.
+    final mirroredReleaseAsset =
+        uri != null &&
+        uri.host.toLowerCase() == 'github.com' &&
+        segments.length == 6 &&
+        segments[2] == 'releases' &&
+        segments[3] == 'download' &&
+        segments[5] == package.name;
+    return selfHostedAsset || exactRepositoryAsset || mirroredReleaseAsset;
   }
 
   void _validateDownloadUri(Uri uri, {required bool initial}) {
