@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../core/usque_theme.dart';
+import '../../core/gate_theme.dart';
 import '../../models/app_models.dart';
 import '../../state/app_controller.dart';
 import '../controller_selector.dart';
@@ -40,10 +40,10 @@ class HomeLocalProxies extends StatelessWidget {
       // A Wrap moves the address under its name when large text leaves no
       // room beside it.
       Widget output(String name, bool enabled, String address) => Padding(
-        padding: const EdgeInsets.only(top: UsqueSpace.xxs + 2),
+        padding: const EdgeInsets.only(top: GateSpace.xxs + 2),
         child: Wrap(
-          spacing: UsqueSpace.xs,
-          runSpacing: UsqueSpace.xxs,
+          spacing: GateSpace.xs,
+          runSpacing: GateSpace.xxs,
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
             ConstrainedBox(
@@ -59,7 +59,7 @@ class HomeLocalProxies extends StatelessWidget {
             if (enabled)
               _ListenerAddresses(addresses: address)
             else
-              Text('—', style: UsqueTheme.address(context, color: muted)),
+              Text('—', style: GateTheme.address(context, color: muted)),
           ],
         ),
       );
@@ -143,7 +143,7 @@ class _ListenerAddressesState extends State<_ListenerAddresses> {
       bucket: _textStorage,
       child: SelectableText.rich(
         TextSpan(children: spans),
-        style: UsqueTheme.address(context, weight: FontWeight.w500),
+        style: GateTheme.address(context, weight: FontWeight.w500),
       ),
     );
   }

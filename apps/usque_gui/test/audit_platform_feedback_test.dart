@@ -2,12 +2,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/desktop_engine_transport.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/diagnostics_controller.dart';
-import 'package:usque/widgets/external_link.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/services/desktop_engine_transport.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/diagnostics_controller.dart';
+import 'package:gate/widgets/external_link.dart';
 import 'diagnostics_controller_test.dart' show DiagnosticsEngineStub;
 
 class ExportFailureEngine extends DiagnosticsEngineStub {
@@ -24,7 +24,7 @@ void main() {
   testWidgets(
     'native destination errors use the EngineException contract; cancel remains null',
     (tester) async {
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('xyz.gate.vpn/engine');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {

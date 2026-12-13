@@ -4,20 +4,20 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/app_strings.dart';
-import '../core/usque_motion.dart';
+import '../core/gate_motion.dart';
 import '../models/app_models.dart';
 import '../services/engine_client.dart';
 import '../state/app_controller.dart';
 import 'common.dart';
 import 'identity_import_editor.dart';
 import 'tv_text_input.dart';
-import 'usque_dialog.dart';
+import 'gate_dialog.dart';
 import 'zero_trust_enrollment_editor.dart';
 
 Future<bool> showProfileIdentityDialog(
   BuildContext context, {
   required AppController controller,
-  UsqueProfile? profile,
+  GateProfile? profile,
 }) async {
   return await showDialog<bool>(
         context: context,
@@ -32,7 +32,7 @@ class _ProfileIdentityDialog extends StatefulWidget {
   const _ProfileIdentityDialog({required this.controller, this.profile});
 
   final AppController controller;
-  final UsqueProfile? profile;
+  final GateProfile? profile;
 
   @override
   State<_ProfileIdentityDialog> createState() => _ProfileIdentityDialogState();
@@ -234,7 +234,7 @@ class _ProfileIdentityDialogState extends State<_ProfileIdentityDialog> {
     final step = _step == 0
         ? _buildNameStep(key: const ValueKey<String>('name'))
         : _buildIdentityStep(key: const ValueKey<String>('identity'));
-    return UsqueDialog(
+    return GateDialog(
       icon: _step == 0
           ? LucideIcons.layers3
           : _method == IdentityProvisioningMethod.zeroTrust
@@ -246,14 +246,14 @@ class _ProfileIdentityDialogState extends State<_ProfileIdentityDialog> {
       subtitle: _strings.get(
         _step == 0 ? 'profile_name' : 'identity_and_license',
       ),
-      content: UsqueMotion.reduced(context)
+      content: GateMotion.reduced(context)
           ? step
           : AnimatedSize(
-              duration: UsqueMotion.of(context, UsqueMotion.base),
-              curve: UsqueMotion.emphasized,
+              duration: GateMotion.of(context, GateMotion.base),
+              curve: GateMotion.emphasized,
               alignment: Alignment.topCenter,
               child: FadeThroughSwitcher(
-                duration: UsqueMotion.base,
+                duration: GateMotion.base,
                 child: step,
               ),
             ),

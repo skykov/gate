@@ -6,14 +6,14 @@ import '../../core/app_strings.dart';
 import '../../core/chain_home_status.dart';
 import '../../core/chain_scope_presentation.dart';
 import '../../core/chain_strings.dart';
-import '../../core/usque_theme.dart';
+import '../../core/gate_theme.dart';
 import '../../models/app_models.dart';
 import '../../state/app_controller.dart';
 import '../chain_exit_summary.dart';
 import '../chain_source_icon.dart';
 import '../common.dart';
 import '../controller_selector.dart';
-import '../usque_logo.dart';
+import '../gate_logo.dart';
 import 'home_details.dart';
 import 'home_endpoint_subscription.dart';
 import 'home_scenario.dart';
@@ -37,13 +37,13 @@ class HomePhoneHeader extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              const UsqueLogo(size: 40),
-              const SizedBox(width: UsqueSpace.s),
+              const GateLogo(size: 40),
+              const SizedBox(width: GateSpace.s),
               Text('Gate', style: theme.textTheme.titleLarge),
             ],
           ),
         ),
-        const SizedBox(width: UsqueSpace.m),
+        const SizedBox(width: GateSpace.m),
         Expanded(
           child: Align(
             alignment: AlignmentDirectional.centerEnd,
@@ -99,7 +99,7 @@ class _AccountChip extends StatelessWidget {
                       size: 18,
                       color: theme.colorScheme.onSurfaceVariant,
                     ),
-                    const SizedBox(width: UsqueSpace.xs - 2),
+                    const SizedBox(width: GateSpace.xs - 2),
                     Flexible(
                       child: Text(
                         name,
@@ -186,7 +186,7 @@ class HomeChainSummary extends StatelessWidget {
             controller: controller,
             section: AppSection.home,
             builder: (context, chain) => Padding(
-              padding: const EdgeInsets.only(bottom: UsqueSpace.l),
+              padding: const EdgeInsets.only(bottom: GateSpace.l),
               child: Semantics(
                 container: true,
                 liveRegion: true,
@@ -197,7 +197,7 @@ class HomeChainSummary extends StatelessWidget {
                   child: Row(
                     children: [
                       ChainSourceIcon(source: chain.source, size: 20),
-                      const SizedBox(width: UsqueSpace.s),
+                      const SizedBox(width: GateSpace.s),
                       Expanded(
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
@@ -227,7 +227,7 @@ class HomeChainSummary extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const SizedBox(width: UsqueSpace.xs),
+                      const SizedBox(width: GateSpace.xs),
                       Icon(LucideIcons.chevronRightDir, size: 18, color: muted),
                     ],
                   ),
@@ -332,7 +332,7 @@ class HomeStatusCard extends StatelessWidget {
           value: Text(
             protocol.isEmpty ? strings.get('not_available') : protocol,
             textAlign: TextAlign.end,
-            style: UsqueTheme.readout(context, size: 14),
+            style: GateTheme.readout(context, size: 14),
           ),
         )
       else
@@ -348,13 +348,13 @@ class HomeStatusCard extends StatelessWidget {
                 color: theme.colorScheme.onSurfaceVariant,
               ),
             ),
-            const SizedBox(height: UsqueSpace.xs),
+            const SizedBox(height: GateSpace.xs),
             if (!view.outputs.any && !view.systemProxy)
               Text(strings.get('channel_only_warning'))
             else
               Wrap(
-                spacing: UsqueSpace.xs,
-                runSpacing: UsqueSpace.xs,
+                spacing: GateSpace.xs,
+                runSpacing: GateSpace.xs,
                 children: [
                   if (view.outputs.tunnel)
                     _OutputTag(strings.tunnelOutputLabel(theme.platform)),
@@ -376,11 +376,11 @@ class HomeStatusCard extends StatelessWidget {
           ScenarioHomeLink(controller: controller, compact: true),
           EndpointSubscriptionHomeLink(controller: controller, compact: true),
           for (var i = 0; i < rows.length; i++) ...[
-            if (i > 0) const SizedBox(height: UsqueSpace.m),
+            if (i > 0) const SizedBox(height: GateSpace.m),
             rows[i],
           ],
-          const SizedBox(height: UsqueSpace.s),
-          Divider(height: 1, color: UsqueTokens.of(context).hairline),
+          const SizedBox(height: GateSpace.s),
+          Divider(height: 1, color: GateTokens.of(context).hairline),
           HomeDetails(controller: controller, strings: strings),
         ],
       ),
@@ -400,7 +400,7 @@ class _OutputTag extends StatelessWidget {
     return DecoratedBox(
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerHigh,
-        borderRadius: BorderRadius.circular(UsqueRadii.chip - 2),
+        borderRadius: BorderRadius.circular(GateRadii.chip - 2),
       ),
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),

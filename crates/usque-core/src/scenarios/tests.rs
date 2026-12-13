@@ -1291,7 +1291,7 @@ fn gui_scene_settings_contract_fixture_matches_the_rust_projection() {
     }))
     .unwrap()
         + "\n";
-    if std::env::var_os("USQUE_UPDATE_CONTRACT_FIXTURES").is_some() {
+    if std::env::var_os("GATE_UPDATE_CONTRACT_FIXTURES").is_some() {
         std::fs::write(&path, &expected).unwrap();
     }
     assert_eq!(
@@ -1299,7 +1299,7 @@ fn gui_scene_settings_contract_fixture_matches_the_rust_projection() {
             .unwrap_or_default()
             .replace("\r\n", "\n"),
         expected,
-        "scene settings changed; regenerate with USQUE_UPDATE_CONTRACT_FIXTURES=1 and update the GUI projection",
+        "scene settings changed; regenerate with GATE_UPDATE_CONTRACT_FIXTURES=1 and update the GUI projection",
     );
 }
 

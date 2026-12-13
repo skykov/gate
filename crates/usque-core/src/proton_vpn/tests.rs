@@ -8,11 +8,11 @@ use std::time::{Duration, Instant};
 
 #[test]
 fn lifecycle_lease_child_process_probe() {
-    let Some(parent) = std::env::var_os("USQUE_PROTON_LEASE_TEST_DIR") else {
+    let Some(parent) = std::env::var_os("GATE_PROTON_LEASE_TEST_DIR") else {
         return;
     };
     let result = lifecycle_lease(Path::new(&parent));
-    if std::env::var_os("USQUE_PROTON_LEASE_TEST_BUSY").is_some() {
+    if std::env::var_os("GATE_PROTON_LEASE_TEST_BUSY").is_some() {
         assert_eq!(result.unwrap_err().reason, "proton_operation_busy");
     } else {
         assert!(result.is_ok());
@@ -33,9 +33,9 @@ fn a_job_lease_excludes_another_native_process_until_its_last_owner_exits() {
                 "proton_vpn::tests::lifecycle_lease_child_process_probe",
                 "--nocapture",
             ])
-            .env("USQUE_PROTON_LEASE_TEST_DIR", directory.path());
+            .env("GATE_PROTON_LEASE_TEST_DIR", directory.path());
         if busy {
-            command.env("USQUE_PROTON_LEASE_TEST_BUSY", "1");
+            command.env("GATE_PROTON_LEASE_TEST_BUSY", "1");
         }
         let output = command.output().unwrap();
         assert!(

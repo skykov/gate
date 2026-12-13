@@ -58,5 +58,5 @@ void main() {
   if (!kIsWeb && (Platform.isWindows || Platform.isMacOS)) {
     WindowFrame.instance.enable();
   }
-  runApp(const UsqueBootstrap());
+  runApp(const GateBootstrap());
 }

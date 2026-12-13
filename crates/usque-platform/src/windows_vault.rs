@@ -293,17 +293,17 @@ mod tests {
         let profile = Uuid::parse_str("8c30b771-9ebd-457a-b67b-bbc74a1ddba6").unwrap();
         assert_eq!(
             target_name(profile, SecretRecord::EndpointPin),
-            "io.github.georgexie2333.usque/identity/8c30b771-9ebd-457a-b67b-bbc74a1ddba6/endpoint-pin"
+            "xyz.gate.vpn/identity/8c30b771-9ebd-457a-b67b-bbc74a1ddba6/endpoint-pin"
         );
         assert_eq!(
             enumeration_filter(),
-            "io.github.georgexie2333.usque/identity/*"
+            "xyz.gate.vpn/identity/*"
         );
         assert!(is_namespaced_target(
-            "io.github.georgexie2333.usque/identity/profile/warp-secret"
+            "xyz.gate.vpn/identity/profile/warp-secret"
         ));
         assert!(!is_namespaced_target(
-            "io.github.georgexie2333.usque/identity-other/profile/warp-secret"
+            "xyz.gate.vpn/identity-other/profile/warp-secret"
         ));
     }
 

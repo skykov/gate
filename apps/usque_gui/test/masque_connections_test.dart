@@ -2,11 +2,11 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'congestion_control_test.dart' show codec, decodeProfile, response;
@@ -14,24 +14,24 @@ import 'ui_workflow_test.dart' show workflowHost;
 
 void main() {
   test('count persists through JSON, optional protobuf and reset', () {
-    for (var count = 1; count <= UsqueProfile.maxMasqueConnections; count++) {
-      final profile = UsqueProfile.defaultProfile().copyWith(
+    for (var count = 1; count <= GateProfile.maxMasqueConnections; count++) {
+      final profile = GateProfile.defaultProfile().copyWith(
         masqueConnections: count,
       );
-      expect(UsqueProfile.fromMap(profile.toMap()).masqueConnections, count);
+      expect(GateProfile.fromMap(profile.toMap()).masqueConnections, count);
       expect(
         decodeProfile(codec.encodeProfile(profile)).masqueConnections,
         count,
       );
       expect(profile.resetAdvancedDefaults().masqueConnections, 1);
     }
-    final legacy = UsqueProfile.defaultProfile().toMap()
+    final legacy = GateProfile.defaultProfile().toMap()
       ..remove('masque_connections');
-    expect(UsqueProfile.fromMap(legacy).masqueConnections, 1);
+    expect(GateProfile.fromMap(legacy).masqueConnections, 1);
     expect(decodeProfile(Uint8List(0)).masqueConnections, 1);
     for (final value in [0, 9, -1, 1.5, '2', null]) {
       expect(
-        () => UsqueProfile.fromMap({...legacy, 'masque_connections': value}),
+        () => GateProfile.fromMap({...legacy, 'masque_connections': value}),
         throwsFormatException,
       );
     }
@@ -95,7 +95,7 @@ void main() {
     bool l4Supported = true,
     bool h2 = false,
     double scale = 1,
-    int maximum = UsqueProfile.maxMasqueConnections,
+    int maximum = GateProfile.maxMasqueConnections,
   }) async {
     tester.view.physicalSize = const Size(430, 1000);
     tester.view.devicePixelRatio = 1;

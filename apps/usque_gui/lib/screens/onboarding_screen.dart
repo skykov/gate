@@ -7,8 +7,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/app_strings.dart';
 import '../core/legal_links.dart';
-import '../core/usque_motion.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_motion.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../models/onboarding_models.dart';
 import '../state/app_controller.dart';
@@ -21,7 +21,7 @@ import '../widgets/macos_service_section.dart';
 import '../widgets/setup_handoff.dart';
 import '../widgets/stacking_action_bar.dart';
 import '../widgets/tv_text_input.dart';
-import '../widgets/usque_logo.dart';
+import '../widgets/gate_logo.dart';
 import '../widgets/zero_trust_enrollment_editor.dart';
 import 'shell_screen.dart';
 
@@ -331,7 +331,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
           _ExitFade(
             animation: _exit,
             interval: SetupHandoffTiming.canvas,
-            child: ColoredBox(color: UsqueTokens.of(context).canvas),
+            child: ColoredBox(color: GateTokens.of(context).canvas),
           ),
           SafeArea(child: LayoutBuilder(builder: _layoutBody)),
         ],
@@ -415,7 +415,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         _OnboardingAnimatedSize(
           child: _step == 2
               ? Padding(
-                  padding: const EdgeInsets.only(bottom: UsqueSpace.s),
+                  padding: const EdgeInsets.only(bottom: GateSpace.s),
                   child: _StepTransition(
                     step: _step,
                     forward: _forward,
@@ -431,7 +431,7 @@ class _OnboardingScreenState extends State<OnboardingScreen>
         ),
         _buildActions(context),
         if (!layout.pinned && attribution != null) ...<Widget>[
-          const SizedBox(height: UsqueSpace.l),
+          const SizedBox(height: GateSpace.l),
           attribution,
         ],
       ],
@@ -717,7 +717,7 @@ class _PinnedFooterLayoutState extends State<_PinnedFooterLayout> {
   @override
   Widget build(BuildContext context) {
     final padding = widget.padding;
-    final scrollPadding = padding.copyWith(bottom: UsqueSpace.l);
+    final scrollPadding = padding.copyWith(bottom: GateSpace.l);
     final note = widget.note;
     return Column(
       children: <Widget>[
@@ -738,9 +738,9 @@ class _PinnedFooterLayoutState extends State<_PinnedFooterLayout> {
                 ],
                 stops: <double>[
                   0,
-                  bounds.height <= UsqueSpace.l
+                  bounds.height <= GateSpace.l
                       ? 0
-                      : 1 - UsqueSpace.l / bounds.height,
+                      : 1 - GateSpace.l / bounds.height,
                   1,
                 ],
               ).createShader(bounds),
@@ -765,7 +765,7 @@ class _PinnedFooterLayoutState extends State<_PinnedFooterLayout> {
                               widget.body,
                               Padding(
                                 padding: const EdgeInsets.only(
-                                  top: UsqueSpace.l,
+                                  top: GateSpace.l,
                                 ),
                                 child: note,
                               ),
@@ -787,14 +787,14 @@ class _PinnedFooterLayoutState extends State<_PinnedFooterLayout> {
                 opacity: _continues ? 1 : 0,
                 child: Divider(
                   height: 1,
-                  color: UsqueTokens.of(context).hairline,
+                  color: GateTokens.of(context).hairline,
                 ),
               ),
             ),
           ),
         ),
         Padding(
-          padding: padding.copyWith(top: UsqueSpace.m),
+          padding: padding.copyWith(top: GateSpace.m),
           child: widget.footer,
         ),
       ],
@@ -808,11 +808,11 @@ class _OnboardingAnimatedSize extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => UsqueMotion.reduced(context)
+  Widget build(BuildContext context) => GateMotion.reduced(context)
       ? child
       : AnimatedSize(
-          duration: UsqueMotion.gentle,
-          curve: UsqueMotion.emphasized,
+          duration: GateMotion.gentle,
+          curve: GateMotion.emphasized,
           alignment: Alignment.topCenter,
           child: child,
         );
@@ -837,8 +837,8 @@ class _StepTransition extends StatelessWidget {
     return TweenAnimationBuilder<double>(
       key: key,
       tween: Tween<double>(begin: 0, end: 1),
-      duration: UsqueMotion.of(context, UsqueMotion.gentle),
-      curve: UsqueMotion.emphasized,
+      duration: GateMotion.of(context, GateMotion.gentle),
+      curve: GateMotion.emphasized,
       builder: (context, value, child) => Opacity(
         opacity: value,
         child: FractionalTranslation(
@@ -883,7 +883,7 @@ class _BrandPane extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final UsqueTokens tokens = UsqueTokens.of(context);
+    final GateTokens tokens = GateTokens.of(context);
     final bool dark = theme.brightness == Brightness.dark;
     final bool rtl = Directionality.of(context) == TextDirection.rtl;
     const Rect target = ShellScreen.railBrandLogo;
@@ -923,8 +923,8 @@ class _BrandPane extends StatelessWidget {
                 child: RepaintBoundary(
                   child: TweenAnimationBuilder<double>(
                     tween: Tween<double>(end: progress),
-                    duration: UsqueMotion.of(context, UsqueMotion.gentle),
-                    curve: UsqueMotion.emphasized,
+                    duration: GateMotion.of(context, GateMotion.gentle),
+                    curve: GateMotion.emphasized,
                     builder: (context, reached, _) => AnimatedBuilder(
                       animation: exit,
                       builder: (context, _) => CustomPaint(
@@ -985,7 +985,7 @@ class _BrandPane extends StatelessWidget {
                                             height: 1.5,
                                           ),
                                     ),
-                                    const SizedBox(height: UsqueSpace.s),
+                                    const SizedBox(height: GateSpace.s),
                                     _TrademarkAttribution(strings: strings),
                                   ],
                                 ),
@@ -1068,7 +1068,7 @@ class _BrandPane extends StatelessWidget {
                   ),
                 );
               },
-              child: const UsqueLogo(size: _logoSize),
+              child: const GateLogo(size: _logoSize),
             ),
           ),
         ],
@@ -1166,7 +1166,7 @@ class _StepIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final UsqueTokens tokens = UsqueTokens.of(context);
+    final GateTokens tokens = GateTokens.of(context);
     final Color muted = theme.colorScheme.onSurfaceVariant;
     return Semantics(
       label: strings
@@ -1181,8 +1181,8 @@ class _StepIndicator extends StatelessWidget {
               final bool reached = index <= step;
               return Expanded(
                 child: AnimatedContainer(
-                  duration: UsqueMotion.of(context, UsqueMotion.base),
-                  curve: UsqueMotion.emphasized,
+                  duration: GateMotion.of(context, GateMotion.base),
+                  curve: GateMotion.emphasized,
                   height: 3,
                   margin: EdgeInsetsDirectional.only(
                     end: index == total - 1 ? 0 : 6,
@@ -1203,7 +1203,7 @@ class _StepIndicator extends StatelessWidget {
               Text(
                 '${step + 1} / $total',
                 textDirection: TextDirection.ltr,
-                style: UsqueTheme.address(context, size: 12, color: muted),
+                style: GateTheme.address(context, size: 12, color: muted),
               ),
               if (next case final next?) ...<Widget>[
                 const SizedBox(width: 12),
@@ -1249,7 +1249,7 @@ class _StepHeading extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: <Widget>[
         if (brand)
-          const UsqueLogo(size: 48)
+          const GateLogo(size: 48)
         else
           // The tinted tile Home and Settings use for a lit feature.
           ExcludeSemantics(
@@ -1258,9 +1258,9 @@ class _StepHeading extends StatelessWidget {
               height: 44,
               decoration: BoxDecoration(
                 color: theme.colorScheme.primary.withValues(
-                  alpha: UsqueTokens.of(context).tint,
+                  alpha: GateTokens.of(context).tint,
                 ),
-                borderRadius: BorderRadius.circular(UsqueRadii.control),
+                borderRadius: BorderRadius.circular(GateRadii.control),
               ),
               child: Icon(icon, color: theme.colorScheme.primary, size: 22),
             ),
@@ -1334,7 +1334,7 @@ class _IntroStep extends StatelessWidget {
                       child: Text(
                         '${index + 2}',
                         textDirection: TextDirection.ltr,
-                        style: UsqueTheme.address(
+                        style: GateTheme.address(
                           context,
                           size: 12,
                           color: muted,
@@ -1378,7 +1378,7 @@ class _PermissionsStep extends StatelessWidget {
         const SizedBox(height: 22),
         if (controller.supportsLinuxServiceMaintenance) ...<Widget>[
           LinuxServiceSection(controller: controller),
-          const SizedBox(height: UsqueSpace.m),
+          const SizedBox(height: GateSpace.m),
         ],
         if (controller.supportsMacosServiceMaintenance)
           MacosServiceSection(controller: controller, onboarding: true)

@@ -36,7 +36,7 @@ for probe in a b; do
   cat > "$work/$probe/AndroidManifest.xml" << EOF
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="io.github.georgexie2333.usque.e2e.probe$probe"
+    package="xyz.gate.vpn.e2e.probe$probe"
     android:versionCode="1" android:versionName="1">
     <uses-permission android:name="android.permission.INTERNET" />
     <application android:label="Usque probe ${probe^^}" android:hasCode="false" />

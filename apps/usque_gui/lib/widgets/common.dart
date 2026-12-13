@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../core/usque_motion.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_motion.dart';
+import '../core/gate_theme.dart';
 
 /// Scrolling frame shared by every section: an eyebrow-free title row, an
 /// optional header slot, and a width-limited content column.
@@ -63,7 +63,7 @@ class PageFrame extends StatelessWidget {
       ),
     );
     return Material(
-      color: UsqueTokens.of(context).canvas,
+      color: GateTokens.of(context).canvas,
       child: CustomScrollView(
         key: PageStorageKey<String>(title),
         slivers: <Widget>[
@@ -491,7 +491,7 @@ class ContentList extends StatelessWidget {
     children: [
       for (var index = 0; index < children.length; index++) ...[
         if (index > 0)
-          Divider(height: 1, color: UsqueTokens.of(context).hairline),
+          Divider(height: 1, color: GateTokens.of(context).hairline),
         children[index],
       ],
     ],
@@ -618,7 +618,7 @@ class _ActionRowState extends State<ActionRow> {
     child: Material(
       color: Colors.transparent,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(UsqueRadii.chip),
+        borderRadius: BorderRadius.circular(GateRadii.chip),
         side: BorderSide(
           width: 2,
           color: _focused
@@ -629,7 +629,7 @@ class _ActionRowState extends State<ActionRow> {
       child: InkWell(
         onTap: widget.onTap,
         onFocusChange: (focused) => setState(() => _focused = focused),
-        borderRadius: BorderRadius.circular(UsqueRadii.chip),
+        borderRadius: BorderRadius.circular(GateRadii.chip),
         child: ConstrainedBox(
           constraints: BoxConstraints(minHeight: widget.minHeight),
           child: Padding(padding: widget.padding, child: widget.child),
@@ -906,7 +906,7 @@ class _PanelState extends State<Panel> {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final UsqueTokens tokens = UsqueTokens.of(context);
+    final GateTokens tokens = GateTokens.of(context);
     final bool interactive = widget.onTap != null;
     final bool focused = interactive && _focused;
     final bool lifted = interactive && (_hovered || focused);
@@ -920,7 +920,7 @@ class _PanelState extends State<Panel> {
         onTap: widget.onTap,
         onHover: (value) => setState(() => _hovered = value),
         onFocusChange: (value) => setState(() => _focused = value),
-        borderRadius: BorderRadius.circular(UsqueRadii.card),
+        borderRadius: BorderRadius.circular(GateRadii.card),
         child: panelChild,
       );
     }
@@ -930,10 +930,10 @@ class _PanelState extends State<Panel> {
     // InkWell so touch, pointer, keyboard, and D-pad input share one state
     // layer and focus model.
     Widget content = AnimatedContainer(
-      duration: UsqueMotion.of(context, UsqueMotion.fast),
-      curve: UsqueMotion.standard,
+      duration: GateMotion.of(context, GateMotion.fast),
+      curve: GateMotion.standard,
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(UsqueRadii.card),
+        borderRadius: BorderRadius.circular(GateRadii.card),
         boxShadow: lifted
             ? <BoxShadow>[
                 BoxShadow(
@@ -946,9 +946,9 @@ class _PanelState extends State<Panel> {
       ),
       child: Material(
         color: widget.color ?? theme.colorScheme.surface,
-        animationDuration: UsqueMotion.of(context, UsqueMotion.fast),
+        animationDuration: GateMotion.of(context, GateMotion.fast),
         shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(UsqueRadii.card),
+          borderRadius: BorderRadius.circular(GateRadii.card),
           side: border,
         ),
         clipBehavior: Clip.antiAlias,
@@ -1014,9 +1014,9 @@ class SectionTitle extends StatelessWidget {
           alignment: Alignment.center,
           decoration: BoxDecoration(
             color: theme.colorScheme.primary.withValues(
-              alpha: UsqueTokens.of(context).tint,
+              alpha: GateTokens.of(context).tint,
             ),
-            borderRadius: BorderRadius.circular(UsqueRadii.chip),
+            borderRadius: BorderRadius.circular(GateRadii.chip),
           ),
           child: Icon(icon, size: 17, color: theme.colorScheme.primary),
         ),
@@ -1052,7 +1052,7 @@ enum StatusTone { success, warning, danger, brand, neutral }
 /// Foreground colour for a tone, resolved against the current theme.
 Color statusToneColor(BuildContext context, StatusTone tone) {
   final ThemeData theme = Theme.of(context);
-  final UsqueTokens tokens = UsqueTokens.of(context);
+  final GateTokens tokens = GateTokens.of(context);
   return switch (tone) {
     StatusTone.success => tokens.success,
     StatusTone.warning => tokens.caution,
@@ -1089,7 +1089,7 @@ class StatusPill extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final UsqueTokens tokens = UsqueTokens.of(context);
+    final GateTokens tokens = GateTokens.of(context);
     final Color foreground = statusToneColor(context, tone);
     final Color background = tone == StatusTone.neutral
         ? theme.colorScheme.surfaceContainerHigh
@@ -1108,12 +1108,12 @@ class StatusPill extends StatelessWidget {
     );
 
     return AnimatedContainer(
-      duration: UsqueMotion.of(context, UsqueMotion.base),
-      curve: UsqueMotion.standard,
+      duration: GateMotion.of(context, GateMotion.base),
+      curve: GateMotion.standard,
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
       decoration: BoxDecoration(
         color: dim ? Colors.transparent : background,
-        borderRadius: BorderRadius.circular(UsqueRadii.pill),
+        borderRadius: BorderRadius.circular(GateRadii.pill),
         border: dim ? Border.all(color: tokens.hairline) : null,
       ),
       child: !showIndicator
@@ -1141,7 +1141,7 @@ class _StatusDot extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AnimatedContainer(
-      duration: UsqueMotion.of(context, UsqueMotion.base),
+      duration: GateMotion.of(context, GateMotion.base),
       width: 7,
       height: 7,
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
@@ -1172,7 +1172,7 @@ class WarningBanner extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final UsqueTokens tokens = UsqueTokens.of(context);
+    final GateTokens tokens = GateTokens.of(context);
     final Color foreground = danger ? tokens.danger : tokens.caution;
     return Semantics(
       liveRegion: true,
@@ -1180,7 +1180,7 @@ class WarningBanner extends StatelessWidget {
         decoration: BoxDecoration(
           color: foreground.withValues(alpha: danger ? 0.09 : 0.10),
           border: Border.all(color: foreground.withValues(alpha: 0.30)),
-          borderRadius: BorderRadius.circular(UsqueRadii.control),
+          borderRadius: BorderRadius.circular(GateRadii.control),
         ),
         child: Padding(
           padding: const EdgeInsets.fromLTRB(14, 13, 10, 13),
@@ -1261,10 +1261,10 @@ class BannerSlot extends StatelessWidget {
     // A zero-duration AnimatedSize can synchronously re-dirty itself when
     // large text changes the banner's measured height. Reduced motion should
     // bypass layout animation altogether, not animate with a zero duration.
-    if (UsqueMotion.reduced(context)) return content;
+    if (GateMotion.reduced(context)) return content;
     return AnimatedSize(
-      duration: UsqueMotion.of(context, UsqueMotion.gentle),
-      curve: UsqueMotion.emphasized,
+      duration: GateMotion.of(context, GateMotion.gentle),
+      curve: GateMotion.emphasized,
       alignment: Alignment.topCenter,
       child: FadeThroughSwitcher(child: content),
     );
@@ -1401,7 +1401,7 @@ class _MonoValueState extends State<MonoValue> {
       child: SelectableText(
         widget.value,
         textAlign: TextAlign.end,
-        style: UsqueTheme.address(
+        style: GateTheme.address(
           context,
           size: widget.size,
           weight: FontWeight.w500,

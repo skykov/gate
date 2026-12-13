@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/country_strings.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/geo_direct_settings_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/widgets/save_changes_bar.dart';
+import 'package:gate/core/country_strings.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/geo_direct_settings_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/widgets/save_changes_bar.dart';
 import 'audit_forms_test.dart' show FormEngine, appFor;
 import 'ui_workflow_test.dart' show workflowHost;
 
@@ -15,7 +15,7 @@ class RejectRuleEngine extends FormEngine {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> changedFields,
   ) async {
     throw EngineException(
@@ -33,7 +33,7 @@ class ConflictRuleEngine extends FormEngine {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> changedFields,
   ) async {
     if (attempts++ > 0 && timeoutOnRetry) {

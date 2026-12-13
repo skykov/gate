@@ -8,7 +8,7 @@ plugins {
 }
 
 android {
-    namespace = "io.github.georgexie2333.usque"
+    namespace = "xyz.gate.vpn"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = "29.0.14206865"
 
@@ -19,16 +19,16 @@ android {
 
     defaultConfig {
         // Release stays on the public id. Local validation sets
-        // USQUE_ANDROID_APPLICATION_ID so a sideload does not replace it.
+        // GATE_ANDROID_APPLICATION_ID so a sideload does not replace it.
         val releaseApplicationId = "xyz.gate.vpn"
         val requestedApplicationId =
-            System.getenv("USQUE_ANDROID_APPLICATION_ID")?.trim().orEmpty()
+            System.getenv("GATE_ANDROID_APPLICATION_ID")?.trim().orEmpty()
         if (requestedApplicationId.isNotEmpty()) {
             val applicationIdPattern =
                 Regex("^[a-zA-Z][A-Za-z0-9_]*(\\.[a-zA-Z][A-Za-z0-9_]*)+$")
             if (!applicationIdPattern.matches(requestedApplicationId)) {
                 throw GradleException(
-                    "USQUE_ANDROID_APPLICATION_ID is not an Android application id: $requestedApplicationId",
+                    "GATE_ANDROID_APPLICATION_ID is not an Android application id: $requestedApplicationId",
                 )
             }
         }
@@ -52,12 +52,12 @@ android {
 
     signingConfigs {
         create("release") {
-            val keystorePath = System.getenv("USQUE_ANDROID_KEYSTORE")
+            val keystorePath = System.getenv("GATE_ANDROID_KEYSTORE")
             if (keystorePath != null) {
                 storeFile = file(keystorePath)
-                storePassword = System.getenv("USQUE_ANDROID_STORE_PASSWORD")
-                keyAlias = System.getenv("USQUE_ANDROID_KEY_ALIAS")
-                keyPassword = System.getenv("USQUE_ANDROID_KEY_PASSWORD")
+                storePassword = System.getenv("GATE_ANDROID_STORE_PASSWORD")
+                keyAlias = System.getenv("GATE_ANDROID_KEY_ALIAS")
+                keyPassword = System.getenv("GATE_ANDROID_KEY_PASSWORD")
             }
         }
     }
@@ -134,10 +134,10 @@ gradle.taskGraph.whenReady {
     if (releaseRequested) {
         val requiredVariables =
             listOf(
-                "USQUE_ANDROID_KEYSTORE",
-                "USQUE_ANDROID_STORE_PASSWORD",
-                "USQUE_ANDROID_KEY_ALIAS",
-                "USQUE_ANDROID_KEY_PASSWORD",
+                "GATE_ANDROID_KEYSTORE",
+                "GATE_ANDROID_STORE_PASSWORD",
+                "GATE_ANDROID_KEY_ALIAS",
+                "GATE_ANDROID_KEY_PASSWORD",
             )
         val missing = requiredVariables.filter { System.getenv(it).isNullOrBlank() }
         if (missing.isNotEmpty()) {
@@ -182,7 +182,7 @@ dependencyLocking {
     // A single-ABI validation build intentionally does not resolve Flutter's
     // other engine artifacts. Keep normal/all-ABI CI strict, while permitting
     // unused locked ABI entries for an explicitly filtered local build.
-    val filteredAbi = System.getenv("USQUE_ANDROID_ABI")
+    val filteredAbi = System.getenv("GATE_ANDROID_ABI")
     lockMode.set(
         if (filteredAbi.isNullOrBlank() || filteredAbi == "all") {
             org.gradle.api.artifacts.dsl.LockMode.STRICT
@@ -193,7 +193,7 @@ dependencyLocking {
 }
 
 val rustBuildScript = rootProject.file("../../../tool/build_android_rust.ps1")
-val rustAbiFilter = providers.environmentVariable("USQUE_ANDROID_ABI").orElse("all")
+val rustAbiFilter = providers.environmentVariable("GATE_ANDROID_ABI").orElse("all")
 val powerShellExecutable =
     if (System.getProperty("os.name").startsWith("Windows", ignoreCase = true)) {
         "powershell.exe"

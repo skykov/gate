@@ -121,7 +121,7 @@ git diff --check
 
 | Validation | Status and reason |
 | --- | --- |
-| Live Cloudflare registration and endpoint scanning | `not_run`: no dedicated MASQUE test configuration supplied through `USQUE_LIVE_CONFIG` |
+| Live Cloudflare registration and endpoint scanning | `not_run`: no dedicated MASQUE test configuration supplied through `GATE_LIVE_CONFIG` |
 | Live verification of selected-user versus scan-identity countries | `not_run`: requires live enrollment and two real tunnels; multiple countries are not a success requirement |
 | Windows VPN/Wintun, routes, DNS/WFP mutations and restoration | `not_run`: requires the isolated snapshot VM and independent management channel |
 | Externally observed IPv4/IPv6/DNS leak and fail-closed behavior | `not_run`: requires the network-observer environment |

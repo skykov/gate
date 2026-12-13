@@ -8,35 +8,35 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/app.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/diagnostics_strings.dart';
-import 'package:usque/core/l10n/catalogs.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/diagnostics_models.dart';
-import 'package:usque/screens/about_screen.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/screens/diagnostics_screen.dart';
-import 'package:usque/screens/geo_direct_settings_screen.dart';
-import 'package:usque/screens/home_screen.dart';
-import 'package:usque/screens/onboarding_screen.dart';
-import 'package:usque/screens/per_app_proxy_screen.dart';
-import 'package:usque/screens/profiles_screen.dart';
-import 'package:usque/screens/proxy_screen.dart';
-import 'package:usque/screens/settings_screen.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/services/control_codec.dart' as wire;
-import 'package:usque/services/desktop_engine_client.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/update_downloader.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/clear_data_panel.dart';
-import 'package:usque/widgets/common.dart';
-import 'package:usque/widgets/connection_ring.dart';
-import 'package:usque/widgets/controller_selector.dart';
-import 'package:usque/widgets/profile_identity_dialog.dart';
-import 'package:usque/widgets/usque_logo.dart';
+import 'package:gate/app.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/diagnostics_strings.dart';
+import 'package:gate/core/l10n/catalogs.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/diagnostics_models.dart';
+import 'package:gate/screens/about_screen.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/screens/diagnostics_screen.dart';
+import 'package:gate/screens/geo_direct_settings_screen.dart';
+import 'package:gate/screens/home_screen.dart';
+import 'package:gate/screens/onboarding_screen.dart';
+import 'package:gate/screens/per_app_proxy_screen.dart';
+import 'package:gate/screens/profiles_screen.dart';
+import 'package:gate/screens/proxy_screen.dart';
+import 'package:gate/screens/settings_screen.dart';
+import 'package:gate/screens/shell_screen.dart';
+import 'package:gate/services/control_codec.dart' as wire;
+import 'package:gate/services/desktop_engine_client.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/services/update_downloader.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/clear_data_panel.dart';
+import 'package:gate/widgets/common.dart';
+import 'package:gate/widgets/connection_ring.dart';
+import 'package:gate/widgets/controller_selector.dart';
+import 'package:gate/widgets/profile_identity_dialog.dart';
+import 'package:gate/widgets/gate_logo.dart';
 
 class FakeEngineClient
     implements
@@ -86,7 +86,7 @@ class FakeEngineClient
 
   @override
   Future<InitialIdentityState> initializeIdentity(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required String operationId,
     required IdentityProvisioningMethod method,
     bool resumeOnly = false,
@@ -138,7 +138,7 @@ class FakeEngineClient
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> changedFields,
   ) async {
     final normalized = values.frontends.http
@@ -197,12 +197,12 @@ class FakeEngineClient
   bool failProfileIdentityCreation = false;
   bool failProfileUpsert = false;
   final List<String> calls = <String>[];
-  UsqueProfile? lastConnectedProfile;
+  GateProfile? lastConnectedProfile;
   EngineSnapshot current = const EngineSnapshot();
-  List<UsqueProfile> storedProfiles = <UsqueProfile>[
-    UsqueProfile.defaultProfile(),
+  List<GateProfile> storedProfiles = <GateProfile>[
+    GateProfile.defaultProfile(),
   ];
-  String storedActiveProfileId = UsqueProfile.defaultProfileId;
+  String storedActiveProfileId = GateProfile.defaultProfileId;
   bool legacyProfilesImported = false;
   Map<String, ProfileIdentityStatus> storedIdentityStatuses =
       <String, ProfileIdentityStatus>{};
@@ -218,18 +218,18 @@ class FakeEngineClient
 
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<GateProfile> profiles,
     String activeProfileId,
   ) async {
     if (!legacyProfilesImported) {
       if (profiles.isNotEmpty) {
-        storedProfiles = List<UsqueProfile>.from(profiles);
+        storedProfiles = List<GateProfile>.from(profiles);
         storedActiveProfileId = activeProfileId;
       }
       legacyProfilesImported = true;
     }
     return ProfileCatalog(
-      profiles: List<UsqueProfile>.unmodifiable(storedProfiles),
+      profiles: List<GateProfile>.unmodifiable(storedProfiles),
       activeProfileId: storedActiveProfileId,
       identityStates: <String, ProfileIdentityState>{
         for (final profile in storedProfiles)
@@ -242,7 +242,7 @@ class FakeEngineClient
   bool _preservesEndpointIps(String id) =>
       storedIdentityStatuses[id]?.provider == IdentityProvider.zeroTrust;
 
-  UsqueProfile _hydrate(UsqueProfile account, UsqueProfile network) {
+  GateProfile _hydrate(GateProfile account, GateProfile network) {
     final keepEndpointIps = _preservesEndpointIps(account.id);
     return network.copyWith(
       id: account.id,
@@ -256,7 +256,7 @@ class FakeEngineClient
     );
   }
 
-  UsqueProfile _currentNetwork(UsqueProfile fallback) {
+  GateProfile _currentNetwork(GateProfile fallback) {
     if (storedProfiles.isEmpty) {
       return fallback;
     }
@@ -266,15 +266,15 @@ class FakeEngineClient
     );
     if (_preservesEndpointIps(source.id)) {
       return source.copyWith(
-        endpointIpv4: UsqueProfile.defaultEndpointIpv4,
-        endpointIpv6: UsqueProfile.defaultEndpointIpv6,
+        endpointIpv4: GateProfile.defaultEndpointIpv4,
+        endpointIpv6: GateProfile.defaultEndpointIpv6,
       );
     }
     return source;
   }
 
   @override
-  Future<void> upsertProfile(UsqueProfile profile) async {
+  Future<void> upsertProfile(GateProfile profile) async {
     if (failProfileUpsert) {
       throw const EngineException(
         'PROFILE_SAVE_FAILED',
@@ -285,7 +285,7 @@ class FakeEngineClient
       (stored) => stored.id == profile.id,
     );
     if (index < 0) {
-      storedProfiles = <UsqueProfile>[
+      storedProfiles = <GateProfile>[
         ...storedProfiles,
         _hydrate(profile, _currentNetwork(profile)),
       ];
@@ -341,7 +341,7 @@ class FakeEngineClient
 
   @override
   Future<void> provisionIdentity(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -385,7 +385,7 @@ class FakeEngineClient
 
   @override
   Future<ProfileCatalog> createProfileWithIdentity(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -414,7 +414,7 @@ class FakeEngineClient
             endpointIpv6: '2606:4700:102::2',
           )
         : profile;
-    storedProfiles = <UsqueProfile>[...storedProfiles, storedProfile];
+    storedProfiles = <GateProfile>[...storedProfiles, storedProfile];
     storedIdentityStatuses = <String, ProfileIdentityStatus>{
       ...storedIdentityStatuses,
       profile.id: switch (method) {
@@ -439,7 +439,7 @@ class FakeEngineClient
       },
     };
     return ProfileCatalog(
-      profiles: List<UsqueProfile>.unmodifiable(storedProfiles),
+      profiles: List<GateProfile>.unmodifiable(storedProfiles),
       activeProfileId: storedActiveProfileId,
       identityStates: <String, ProfileIdentityState>{
         for (final stored in storedProfiles)
@@ -450,7 +450,7 @@ class FakeEngineClient
   }
 
   @override
-  Future<void> reconfigureActiveProfile(UsqueProfile profile) =>
+  Future<void> reconfigureActiveProfile(GateProfile profile) =>
       upsertProfile(profile);
 
   @override
@@ -598,7 +598,7 @@ class FakeEngineClient
   Completer<EngineSnapshot>? pendingConnect;
 
   @override
-  Future<EngineSnapshot> connect(UsqueProfile profile) async {
+  Future<EngineSnapshot> connect(GateProfile profile) async {
     calls.add('connect');
     if (connectError != null) {
       throw connectError!;
@@ -728,8 +728,8 @@ class FakeEngineClient
     current = const EngineSnapshot();
     settingsState = null;
     settingsEpoch = 'test-engine-reset-${++_dataResets}';
-    storedProfiles = <UsqueProfile>[UsqueProfile.defaultProfile()];
-    storedActiveProfileId = UsqueProfile.defaultProfileId;
+    storedProfiles = <GateProfile>[GateProfile.defaultProfile()];
+    storedActiveProfileId = GateProfile.defaultProfileId;
     legacyProfilesImported = false;
     provisioned = false;
     initialSetupState = null;
@@ -762,7 +762,7 @@ class ConcurrentGeoEngineClient extends FakeEngineClient {
   bool downloadedWhileConnecting = false;
 
   @override
-  Future<EngineSnapshot> connect(UsqueProfile profile) {
+  Future<EngineSnapshot> connect(GateProfile profile) {
     calls.add('connect');
     connectStarted.complete();
     return connectResult.future;
@@ -866,8 +866,8 @@ void main() {
     });
     final engine = FakeEngineClient()
       ..legacyProfilesImported = true
-      ..storedProfiles = <UsqueProfile>[
-        UsqueProfile.defaultProfile().copyWith(autoConnect: true),
+      ..storedProfiles = <GateProfile>[
+        GateProfile.defaultProfile().copyWith(autoConnect: true),
       ]
       ..pendingConnect = Completer<EngineSnapshot>();
     final controller = AppController(engine);
@@ -993,7 +993,7 @@ void main() {
   test('Windows profile defaults match the product contract', () {
     debugDefaultTargetPlatformOverride = TargetPlatform.windows;
     try {
-      final profile = UsqueProfile.defaultProfile();
+      final profile = GateProfile.defaultProfile();
       expect(profile.endpointIpv4, '162.159.198.2');
       expect(profile.endpointIpv6, '2606:4700:103::2');
       expect(profile.endpointPort, 443);
@@ -1018,7 +1018,7 @@ void main() {
   test('Android profile output defaults remain unchanged', () {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     try {
-      final profile = UsqueProfile.defaultProfile();
+      final profile = GateProfile.defaultProfile();
       expect(profile.frontends.tunnel, isTrue);
       expect(profile.frontends.socks5, isTrue);
       expect(profile.frontends.http, isTrue);
@@ -1185,7 +1185,7 @@ void main() {
       await engine.connectStarted.future;
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: Scaffold(body: HomeScreen(controller: controller)),
         ),
       );
@@ -1206,7 +1206,7 @@ void main() {
   );
 
   test('advanced defaults preserve countries managed on their own page', () {
-    final reset = UsqueProfile.defaultProfile()
+    final reset = GateProfile.defaultProfile()
         .copyWith(
           geoDirectCountries: const <String>['CN', 'US'],
           bypassCidrs: const ['192.0.2.0/24'],
@@ -1234,7 +1234,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: ControllerSelector<ThemePreference>(
           controller: controller,
           selector: (controller) => controller.themePreference,
@@ -1380,7 +1380,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: DiagnosticsScreen(controller: controller),
       ),
     );
@@ -1416,7 +1416,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: DiagnosticsScreen(controller: controller),
       ),
     );
@@ -2250,14 +2250,14 @@ void main() {
   test(
     'direct DNS profile defaults and unknown mode are backward compatible',
     () {
-      final profile = UsqueProfile.defaultProfile();
+      final profile = GateProfile.defaultProfile();
       final legacy = Map<String, Object?>.from(profile.toMap())
         ..remove('direct_dns');
-      expect(UsqueProfile.fromMap(legacy).directDns, const DirectDnsSettings());
+      expect(GateProfile.fromMap(legacy).directDns, const DirectDnsSettings());
       final unknown = Map<String, Object?>.from(profile.toMap())
         ..['direct_dns'] = <String, Object?>{'mode': 'futureMode'};
       expect(
-        UsqueProfile.fromMap(unknown).directDns.mode,
+        GateProfile.fromMap(unknown).directDns.mode,
         DirectDnsMode.unknown,
       );
     },
@@ -2341,7 +2341,7 @@ void main() {
   });
 
   test('Dart profile codec appends canonical direct DNS field seventeen', () {
-    final profile = UsqueProfile.defaultProfile().copyWith(
+    final profile = GateProfile.defaultProfile().copyWith(
       directDns: const DirectDnsSettings(
         mode: DirectDnsMode.doh,
         serverName: 'dns.example.com',
@@ -2437,7 +2437,7 @@ void main() {
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: ListenableBuilder(
           listenable: controller,
           builder: (context, _) => ProxyScreen(controller: controller),
@@ -2472,7 +2472,7 @@ void main() {
     expect(controller.activeProfile.dnsIpv6, '2001:4860:4860::8888');
   });
   test('proxy profile JSON stores username and never password bytes', () {
-    final profile = UsqueProfile.defaultProfile().copyWith(
+    final profile = GateProfile.defaultProfile().copyWith(
       proxy: const ProxySettings(authUsername: 'lan-user'),
     );
     final encoded = jsonEncode(profile.toMap());
@@ -2482,7 +2482,7 @@ void main() {
   });
 
   test('profile model survives its versioned map representation', () {
-    const profile = UsqueProfile(
+    const profile = GateProfile(
       id: '4cf46553-86ea-4bf7-a283-dc26fa58ed79',
       name: 'Hotel Wi-Fi',
       mode: OperatingMode.socks5,
@@ -2508,7 +2508,7 @@ void main() {
       ),
     );
 
-    final restored = UsqueProfile.fromMap(profile.toMap());
+    final restored = GateProfile.fromMap(profile.toMap());
     expect(restored.toMap(), profile.toMap());
   });
 
@@ -2582,12 +2582,12 @@ void main() {
     'failed shared endpoint save restores the authoritative network',
     () async {
       SharedPreferences.setMockInitialValues(<String, Object>{});
-      final authoritative = UsqueProfile.defaultProfile().copyWith(
+      final authoritative = GateProfile.defaultProfile().copyWith(
         sni: 'before.example.com',
       );
       final engine = FakeEngineClient()
         ..legacyProfilesImported = true
-        ..storedProfiles = <UsqueProfile>[authoritative];
+        ..storedProfiles = <GateProfile>[authoritative];
       final controller = AppController(engine);
       await controller.initialize();
       addTearDown(controller.dispose);
@@ -2720,7 +2720,7 @@ void main() {
     });
     final engine = FakeEngineClient();
 
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
@@ -2768,7 +2768,7 @@ void main() {
     });
     final engine = FakeEngineClient();
 
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
@@ -2835,15 +2835,15 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{
       'onboarding_complete': true,
     });
-    final registered = UsqueProfile.defaultProfile().copyWith(
+    final registered = GateProfile.defaultProfile().copyWith(
       endpointIpv4: '162.159.197.2',
       endpointIpv6: '2606:4700:102::2',
     );
     final engine = FakeEngineClient()
       ..legacyProfilesImported = true
-      ..storedProfiles = <UsqueProfile>[registered]
+      ..storedProfiles = <GateProfile>[registered]
       ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
-        UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+        GateProfile.defaultProfileId: const ProfileIdentityStatus(
           state: ProfileIdentityState.ready,
           licenseState: LicenseState.notApplicable,
           accountType: 'Zero Trust',
@@ -2857,7 +2857,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: AdvancedSettingsScreen(controller: controller),
       ),
     );
@@ -2905,7 +2905,7 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{
       'onboarding_complete': true,
     });
-    final consumer = UsqueProfile.defaultProfile().copyWith(
+    final consumer = GateProfile.defaultProfile().copyWith(
       sni: 'consumer.example.com',
     );
     final zeroTrust = consumer.copyWith(
@@ -2916,7 +2916,7 @@ void main() {
     );
     final engine = FakeEngineClient()
       ..legacyProfilesImported = true
-      ..storedProfiles = <UsqueProfile>[consumer, zeroTrust]
+      ..storedProfiles = <GateProfile>[consumer, zeroTrust]
       ..storedActiveProfileId = zeroTrust.id
       ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
         zeroTrust.id: const ProfileIdentityStatus(
@@ -2959,7 +2959,7 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{
       'onboarding_complete': true,
     });
-    final consumer = UsqueProfile.defaultProfile();
+    final consumer = GateProfile.defaultProfile();
     final zeroTrust = consumer.copyWith(
       id: 'aaaaaaaa-bbbb-4ccc-8ddd-eeeeeeeeeeee',
       name: 'Work',
@@ -2968,7 +2968,7 @@ void main() {
     );
     final engine = FakeEngineClient()
       ..legacyProfilesImported = true
-      ..storedProfiles = <UsqueProfile>[consumer, zeroTrust]
+      ..storedProfiles = <GateProfile>[consumer, zeroTrust]
       ..storedActiveProfileId = consumer.id
       ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
         zeroTrust.id: const ProfileIdentityStatus(
@@ -3019,7 +3019,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: Scaffold(
           body: Builder(
             builder: (context) => TextButton(
@@ -3055,7 +3055,7 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
 
     expect(controller.profiles, hasLength(1));
-    expect(controller.activeProfileId, UsqueProfile.defaultProfileId);
+    expect(controller.activeProfileId, GateProfile.defaultProfileId);
     expect(controller.lastError, isNotNull);
     expect(preferences.getString('profiles_v1_corrupt_backup'), isNotNull);
     controller.dispose();
@@ -3078,7 +3078,7 @@ void main() {
     final preferences = await SharedPreferences.getInstance();
     expect(controller.onboardingComplete, isFalse);
     expect(controller.profiles, hasLength(1));
-    expect(controller.activeProfileId, UsqueProfile.defaultProfileId);
+    expect(controller.activeProfileId, GateProfile.defaultProfileId);
     expect(controller.themePreference, ThemePreference.system);
     expect(controller.localePreference, LocalePreference.system);
     expect(engine.provisioned, isFalse);
@@ -3110,7 +3110,7 @@ void main() {
   ) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final engine = FakeEngineClient();
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
 
     expect(find.text('Welcome to Usque'), findsOneWidget);
@@ -3145,7 +3145,7 @@ void main() {
 
   testWidgets('typing a WARP license key enables Finish setup', (tester) async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
-    await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+    await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
     await tester.pumpAndSettle();
 
     await advanceToOnboardingIdentity(tester);
@@ -3176,7 +3176,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final engine = FakeEngineClient();
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
     await advanceToOnboardingIdentity(tester);
 
@@ -3223,7 +3223,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final engine = FakeEngineClient();
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
     await advanceToOnboardingIdentity(tester);
     await tester.tap(find.text('Cloudflare Zero Trust'));
@@ -3268,7 +3268,7 @@ void main() {
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: OnboardingScreen(controller: controller),
       ),
     );
@@ -3341,7 +3341,7 @@ void main() {
     addTearDown(controller.dispose);
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: OnboardingScreen(controller: controller),
       ),
     );
@@ -3385,7 +3385,7 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final engine = FakeEngineClient();
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
     await advanceToOnboardingIdentity(tester);
     await tester.tap(find.text('Cloudflare Zero Trust'));
@@ -3435,7 +3435,7 @@ void main() {
       addTearDown(controller.dispose);
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(
               context,
@@ -3501,7 +3501,7 @@ void main() {
       'onboarding_complete': true,
     });
     final engine = FakeEngineClient();
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Connect'));
@@ -3523,7 +3523,7 @@ void main() {
         });
         final engine = FakeEngineClient()
           ..connectError = EngineException(code, 'Cancelled');
-        await tester.pumpWidget(UsqueBootstrap(engine: engine));
+        await tester.pumpWidget(GateBootstrap(engine: engine));
         await tester.pumpAndSettle();
         await tester.tap(find.text('Connect'));
         await tester.pumpAndSettle();
@@ -3551,7 +3551,7 @@ void main() {
     });
     final engine = FakeEngineClient();
     engine.connectError = const FormatException('Invalid listener port');
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
 
     await tester.tap(find.text('Connect'));
@@ -3573,7 +3573,7 @@ void main() {
       'onboarding_complete': true,
     });
 
-    await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+    await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
     await tester.pumpAndSettle();
 
     expect(tester.takeException(), isNull);
@@ -3603,7 +3603,7 @@ void main() {
       'onboarding_complete': true,
     });
 
-    await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+    await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
     await tester.pumpAndSettle();
 
     expect(find.byType(SafeArea), findsAtLeastNWidgets(2));
@@ -3614,8 +3614,8 @@ void main() {
             widget is Image &&
             widget.image is AssetImage &&
             <String>{
-              UsqueLogo.lightAsset,
-              UsqueLogo.darkAsset,
+              GateLogo.lightAsset,
+              GateLogo.darkAsset,
             }.contains((widget.image as AssetImage).assetName) &&
             widget.width == 40,
       ),
@@ -3641,7 +3641,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: ShellScreen(controller: controller),
         ),
       );
@@ -3701,7 +3701,7 @@ void main() {
       });
       final engine = EventEngineClient();
 
-      await tester.pumpWidget(UsqueBootstrap(engine: engine));
+      await tester.pumpWidget(GateBootstrap(engine: engine));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
@@ -3778,7 +3778,7 @@ void main() {
         'locale': 'simplifiedChinese',
       });
 
-      await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+      await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
       await tester.pumpAndSettle();
 
       expect(tester.takeException(), isNull);
@@ -3811,7 +3811,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: ShellScreen(controller: controller),
       ),
     );
@@ -3859,7 +3859,7 @@ void main() {
       'onboarding_complete': true,
     });
 
-    await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+    await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
     await tester.pumpAndSettle();
 
     final Finder rail = find.byType(NavigationRail);
@@ -3874,8 +3874,8 @@ void main() {
           widget is Image &&
           widget.image is AssetImage &&
           <String>{
-            UsqueLogo.lightAsset,
-            UsqueLogo.darkAsset,
+            GateLogo.lightAsset,
+            GateLogo.darkAsset,
           }.contains((widget.image as AssetImage).assetName) &&
           widget.width == 30,
     );
@@ -3907,7 +3907,7 @@ void main() {
       'onboarding_complete': true,
     });
 
-    await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+    await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
     await tester.pumpAndSettle();
 
     final Finder rail = find.byType(NavigationRail);
@@ -3919,8 +3919,8 @@ void main() {
           widget is Image &&
           widget.image is AssetImage &&
           <String>{
-            UsqueLogo.lightAsset,
-            UsqueLogo.darkAsset,
+            GateLogo.lightAsset,
+            GateLogo.darkAsset,
           }.contains((widget.image as AssetImage).assetName) &&
           widget.width == 30,
     );
@@ -3957,7 +3957,7 @@ void main() {
         'onboarding_complete': true,
       });
 
-      await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+      await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
@@ -3999,7 +3999,7 @@ void main() {
   testWidgets('Windows settings hide the per-app proxy picker', (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.windows;
     try {
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('xyz.gate.vpn/engine');
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {
         if (call.method == 'getWindowVisibility') return true;
@@ -4009,7 +4009,7 @@ void main() {
       SharedPreferences.setMockInitialValues(<String, Object>{
         'onboarding_complete': true,
       });
-      await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+      await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
       await tester.pumpAndSettle();
       expect(
         tester
@@ -4069,7 +4069,7 @@ void main() {
         controller.updateTotalBytes = 20 * 1024 * 1024;
 
         Widget app() => MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: SettingsScreen(controller: controller),
         );
 
@@ -4109,7 +4109,7 @@ void main() {
           await tester.pump();
           await tester.pumpWidget(
             MaterialApp(
-              theme: UsqueTheme.dark(),
+              theme: GateTheme.dark(),
               builder: (context, child) => MediaQuery(
                 data: MediaQuery.of(context).copyWith(
                   textScaler: const TextScaler.linear(2),
@@ -4153,7 +4153,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: SettingsScreen(controller: controller),
         ),
       );
@@ -4207,7 +4207,7 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           key: ValueKey<double>(size.width),
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: ShellScreen(controller: controller),
         ),
       );
@@ -4284,7 +4284,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: SettingsScreen(controller: controller),
       ),
     );
@@ -4315,7 +4315,7 @@ void main() {
       'update_checks_enabled': false,
     });
 
-    await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+    await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
@@ -4358,7 +4358,7 @@ void main() {
     final engine = FakeEngineClient()
       ..clearAllDataError = const FormatException('clear failed');
 
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
@@ -4420,7 +4420,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: GeoDirectSettingsScreen(controller: controller),
       ),
     );
@@ -4470,7 +4470,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: GeoDirectSettingsScreen(controller: controller),
         ),
       );
@@ -4524,7 +4524,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: PerAppProxyScreen(controller: controller),
         ),
       );
@@ -4535,7 +4535,7 @@ void main() {
       expect(find.text('Browser'), findsOneWidget);
       expect(find.text('Mail'), findsOneWidget);
       expect(find.text('Settings'), findsNothing);
-      expect(find.text('io.github.georgexie2333.usque'), findsNothing);
+      expect(find.text('xyz.gate.vpn'), findsNothing);
 
       await tester.tap(find.text('Select visible'));
       await tester.pump();
@@ -4573,7 +4573,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: PerAppProxyScreen(controller: controller),
         ),
       );
@@ -4651,7 +4651,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: PerAppProxyScreen(controller: controller),
         ),
       );
@@ -4680,7 +4680,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: PerAppProxyScreen(controller: controller),
         ),
       );
@@ -4716,7 +4716,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(
               context,
@@ -4754,14 +4754,14 @@ void main() {
     }
   });
 
-  test('per-app settings stay off UsqueProfile maps', () {
-    final profile = UsqueProfile.defaultProfile();
+  test('per-app settings stay off GateProfile maps', () {
+    final profile = GateProfile.defaultProfile();
     expect(profile.toMap().containsKey('per_app_proxy'), isFalse);
     expect(
       PerAppProxySettings(
         mode: PerAppMode.include,
-        packageNames: const <String>['io.github.georgexie2333.usque'],
-      ).validationError(selfPackage: 'io.github.georgexie2333.usque'),
+        packageNames: const <String>['xyz.gate.vpn'],
+      ).validationError(selfPackage: 'xyz.gate.vpn'),
       'ANDROID_PER_APP_EMPTY',
     );
     expect(
@@ -4807,7 +4807,7 @@ void main() {
         mode: PerAppMode.include,
         packageNames: <String>['com.example.browser'],
       );
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);
     expect(find.textContaining('Per-app proxy'), findsNothing);
@@ -4815,7 +4815,7 @@ void main() {
   });
 
   test('kill switch status key follows profile flag and live state', () {
-    final tunnelOn = UsqueProfile.defaultProfile();
+    final tunnelOn = GateProfile.defaultProfile();
     final tunnelOff = tunnelOn.copyWith(
       frontends: tunnelOn.frontends.copyWith(tunnel: false),
     );
@@ -4912,7 +4912,7 @@ void main() {
     Future<void> pumpHome() async {
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: HomeScreen(controller: controller),
         ),
       );
@@ -4970,7 +4970,7 @@ void main() {
       Future<void> pumpHome() async {
         await tester.pumpWidget(
           MaterialApp(
-            theme: UsqueTheme.light(),
+            theme: GateTheme.light(),
             home: HomeScreen(controller: controller),
           ),
         );
@@ -5047,7 +5047,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: HomeScreen(controller: controller),
         ),
       );
@@ -5116,7 +5116,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: HomeScreen(controller: controller),
         ),
       );
@@ -5143,8 +5143,8 @@ void main() {
       });
       final engine = FakeEngineClient();
       engine.legacyProfilesImported = true;
-      engine.storedProfiles = <UsqueProfile>[
-        UsqueProfile.defaultProfile().copyWith(autoConnect: true),
+      engine.storedProfiles = <GateProfile>[
+        GateProfile.defaultProfile().copyWith(autoConnect: true),
       ];
       final controller = AppController(engine);
       await controller.initialize();
@@ -5166,7 +5166,7 @@ void main() {
   ) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.windows;
     try {
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('xyz.gate.vpn/engine');
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {
         if (call.method == 'getWindowVisibility') return true;
@@ -5181,7 +5181,7 @@ void main() {
         'onboarding_complete': true,
       });
 
-      await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+      await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
@@ -5262,7 +5262,7 @@ void main() {
         'onboarding_complete': true,
       });
 
-      await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+      await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
@@ -5292,7 +5292,7 @@ void main() {
       'onboarding_complete': true,
     });
 
-    await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+    await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
@@ -5354,14 +5354,14 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{
       'onboarding_complete': true,
     });
-    final plus = UsqueProfile.defaultProfile();
+    final plus = GateProfile.defaultProfile();
     final zeroTrust = plus.copyWith(
       id: 'aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee',
       name: 'Work',
     );
     final engine = FakeEngineClient()
       ..legacyProfilesImported = true
-      ..storedProfiles = <UsqueProfile>[plus, zeroTrust]
+      ..storedProfiles = <GateProfile>[plus, zeroTrust]
       ..storedActiveProfileId = plus.id
       ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
         plus.id: const ProfileIdentityStatus(
@@ -5378,7 +5378,7 @@ void main() {
         ),
       };
 
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
@@ -5406,14 +5406,14 @@ void main() {
     final engine = FakeEngineClient()
       ..legacyProfilesImported = true
       ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
-        UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+        GateProfile.defaultProfileId: const ProfileIdentityStatus(
           state: ProfileIdentityState.ready,
           licenseState: LicenseState.free,
           accountType: 'Free',
         ),
       };
 
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
     await tester.tap(
       find.descendant(
@@ -5440,18 +5440,18 @@ void main() {
       const nameLabel = 'Work laptop';
       final engine = FakeEngineClient()
         ..legacyProfilesImported = true
-        ..storedProfiles = <UsqueProfile>[
-          UsqueProfile.defaultProfile().copyWith(name: nameLabel),
+        ..storedProfiles = <GateProfile>[
+          GateProfile.defaultProfile().copyWith(name: nameLabel),
         ]
         ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
-          UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+          GateProfile.defaultProfileId: const ProfileIdentityStatus(
             state: ProfileIdentityState.ready,
             licenseState: LicenseState.free,
             accountType: 'Free',
           ),
         };
 
-      await tester.pumpWidget(UsqueBootstrap(engine: engine));
+      await tester.pumpWidget(GateBootstrap(engine: engine));
       await tester.pumpAndSettle();
       await tester.tap(find.text('Profiles').last);
       await tester.pumpAndSettle();

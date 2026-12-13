@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/widgets/connection_ring.dart';
-import 'package:usque/widgets/usque_dialog.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/widgets/connection_ring.dart';
+import 'package:gate/widgets/gate_dialog.dart';
 
 import 'ui_workflow_test.dart';
 
@@ -72,7 +72,7 @@ void main() {
     expect(find.text(app.strings.get('retry')), findsNothing);
     await tester.tap(find.descendant(of: ring, matching: find.byType(InkWell)));
     await tester.pumpAndSettle();
-    expect(find.byType(UsqueDialog), findsOneWidget);
+    expect(find.byType(GateDialog), findsOneWidget);
     expect(engine.calls, isNot(contains('retry')));
     expect(engine.calls, isNot(contains('connect')));
   });

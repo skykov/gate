@@ -22,7 +22,7 @@ so local C API edits invalidate both the native library and generated bindings.
 ## Fixed TLS fingerprint preference
 
 `ssl.h` and `ssl_lib.cc` expose the small C ABI adapter
-`USQUE_SSL_CTX_set_aes_cipher_preference`. It calls the existing C++ per-context
+`GATE_SSL_CTX_set_aes_cipher_preference`. It calls the existing C++ per-context
 `SSL_CTX_set_aes_hw_override_for_testing(ctx, true)` preference setter, allowing
 the Rust client to keep the Chrome TLS 1.3 cipher order and ECH GREASE AEAD
 stable on devices without AES acceleration. Bindgen generates its declaration
@@ -38,7 +38,7 @@ revision and must be reviewed if that revision changes.
 
 ## Chrome 155 extensions and interoperability probe
 
-`USQUE_SSL_CTX_set_chrome155_extensions` opts one context into the ClientHello
+`GATE_SSL_CTX_set_chrome155_extensions` opts one context into the ClientHello
 additions from uTLS commit `ff1b50fbbe9a6dff1dcb1cfc0493bd5b0f073f67`:
 ALPS codepoint 17613, signature GREASE from independent seed slot 7 followed by
 ML-DSA-44/65/87, and the 28 ordered public trust-anchor IDs from Chrome

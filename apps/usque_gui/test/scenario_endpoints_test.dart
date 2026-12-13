@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/scenarios.dart';
-import 'package:usque/screens/profiles_hub_screen.dart';
-import 'package:usque/screens/scenario_editor_screen.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/scenario_endpoint_editor.dart';
-import 'package:usque/widgets/zero_trust_endpoint_warning.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/scenarios.dart';
+import 'package:gate/screens/profiles_hub_screen.dart';
+import 'package:gate/screens/scenario_editor_screen.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/scenario_endpoint_editor.dart';
+import 'package:gate/widgets/zero_trust_endpoint_warning.dart';
 
 import 'scenarios_test.dart' show SceneEngine;
 import 'ui_workflow_test.dart' show pumpWorkflow, workflowHost;
@@ -63,7 +63,7 @@ void main() {
     testWidgets(
       '${bindingOnly ? 'binding-only' : 'name-only'} scene save preserves the complete managed snapshot',
       (tester) async {
-        final profile = UsqueProfile.defaultProfile().copyWith(
+        final profile = GateProfile.defaultProfile().copyWith(
           endpointSelection: EndpointSelection.custom,
           endpointPresetRegion: EndpointPresetRegion.de,
           endpointIpv4: '192.0.2.40',
@@ -88,7 +88,7 @@ void main() {
           licenseState: LicenseState.free,
         );
         engine.storedIdentityStatuses = {
-          UsqueProfile.defaultProfileId: ready,
+          GateProfile.defaultProfileId: ready,
           'account-b': ready,
         };
         final app = await editor(tester, engine);
@@ -133,7 +133,7 @@ void main() {
           'state': {'modified': true},
         }
         ..settingsOverride = ScenarioSettings.fromProfile(
-          UsqueProfile.defaultProfile().copyWith(endpointPort: 8443),
+          GateProfile.defaultProfile().copyWith(endpointPort: 8443),
         ).toMap();
       final app = await pumpWorkflow(
         tester,
@@ -203,7 +203,7 @@ void main() {
                 as Map)['endpoint']
             as Map;
     expect(value['selection'], 'automatic');
-    expect(value['ipv4'], UsqueProfile.defaultEndpointIpv4);
+    expect(value['ipv4'], GateProfile.defaultEndpointIpv4);
     expect(value['port'], 8443);
   });
 
@@ -212,7 +212,7 @@ void main() {
     (tester) async {
       final engine = SceneEngine();
       engine.storedIdentityStatuses = {
-        UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+        GateProfile.defaultProfileId: const ProfileIdentityStatus(
           state: ProfileIdentityState.ready,
           licenseState: LicenseState.free,
         ),
@@ -242,7 +242,7 @@ void main() {
       expect((settings['endpoint'] as Map)['preset_region'], 'us');
       expect(
         (settings['endpoint'] as Map)['ipv6'],
-        UsqueProfile.defaultEndpointIpv6,
+        GateProfile.defaultEndpointIpv6,
       );
       expect(engine.writes, 0);
     },
@@ -269,7 +269,7 @@ void main() {
     (tester) async {
       final engine = SceneEngine();
       engine.storedIdentityStatuses = {
-        UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+        GateProfile.defaultProfileId: const ProfileIdentityStatus(
           state: ProfileIdentityState.ready,
           provider: IdentityProvider.zeroTrust,
           registeredEndpointIpv4: '162.159.197.2',
@@ -347,13 +347,13 @@ void main() {
   test(
     'endpoint differences have localized values and survive the profile projection',
     () {
-      final profile = UsqueProfile.defaultProfile().copyWith(
+      final profile = GateProfile.defaultProfile().copyWith(
         endpointSelection: EndpointSelection.custom,
         endpointPresetRegion: EndpointPresetRegion.fi,
         endpointPort: 8443,
       );
       final settings = ScenarioSettings.fromProfile(profile);
-      final restored = settings.toProfile(UsqueProfile.defaultProfile());
+      final restored = settings.toProfile(GateProfile.defaultProfile());
       expect(restored.endpointPresetRegion, EndpointPresetRegion.fi);
       expect(restored.endpointPort, 8443);
       final engine = SceneEngine();

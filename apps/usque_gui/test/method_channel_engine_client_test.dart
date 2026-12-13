@@ -1,8 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/frontend_presentation.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/engine_client.dart';
+import 'package:gate/core/frontend_presentation.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/services/engine_client.dart';
 
 const _connectedAndroidSnapshot = <Object?, Object?>{
   'phase': 'connected',
@@ -41,7 +41,7 @@ List<String> _outputLabels(EngineSnapshot snapshot) => [
 ];
 
 Future<EngineSnapshot> _readSnapshot(Map<Object?, Object?> value) async {
-  const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+  const channel = MethodChannel('xyz.gate.vpn/engine');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(channel, (call) async => value);
@@ -55,7 +55,7 @@ void main() {
   test(
     'Android settings readback preserves durable operation receipts',
     () async {
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('xyz.gate.vpn/engine');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(
@@ -76,7 +76,7 @@ void main() {
   );
 
   test('reconfigureActiveProfile does not follow up with connect', () async {
-    const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+    const channel = MethodChannel('xyz.gate.vpn/engine');
     final calls = <String>[];
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(channel, (MethodCall call) async {
@@ -89,7 +89,7 @@ void main() {
     });
 
     final client = MethodChannelEngineClient();
-    await client.reconfigureActiveProfile(UsqueProfile.defaultProfile());
+    await client.reconfigureActiveProfile(GateProfile.defaultProfile());
     expect(calls, <String>['reconfigureActiveProfile']);
   });
 
@@ -97,7 +97,7 @@ void main() {
     'snapshotEvents wraps Android maps as non-null snapshot events',
     () async {
       const events = EventChannel(
-        'io.github.georgexie2333.usque/engine_events',
+        'xyz.gate.vpn/engine_events',
       );
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
           .setMockStreamHandler(
@@ -126,7 +126,7 @@ void main() {
 
   for (final method in ['connect', 'retry', 'snapshot', 'disconnect']) {
     test('$method decodes Android runtime outputs from its reply', () async {
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('xyz.gate.vpn/engine');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {
@@ -136,7 +136,7 @@ void main() {
       addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
       final client = MethodChannelEngineClient();
       final snapshot = await switch (method) {
-        'connect' => client.connect(UsqueProfile.defaultProfile()),
+        'connect' => client.connect(GateProfile.defaultProfile()),
         'retry' => client.retry(),
         'disconnect' => client.disconnect(),
         _ => client.snapshot(),
@@ -157,7 +157,7 @@ void main() {
     'Android events update outputs when TUN and listeners disappear',
     () async {
       const events = EventChannel(
-        'io.github.georgexie2333.usque/engine_events',
+        'xyz.gate.vpn/engine_events',
       );
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

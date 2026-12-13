@@ -14,7 +14,7 @@ import 'chain_editor_layout.dart';
 import 'common.dart';
 import 'country_flag.dart';
 import 'tv_text_input.dart';
-import 'usque_dialog.dart';
+import 'gate_dialog.dart';
 
 /// Native controls around a native-owned, cancellable authentication job.
 class ProtonVpnPanel extends StatefulWidget {
@@ -411,7 +411,7 @@ class ProtonVpnPanelState extends State<ProtonVpnPanel> {
     if (id is! String || _blocked) return;
     final action = await showDialog<String>(
       context: context,
-      builder: (context) => UsqueDialog(
+      builder: (context) => GateDialog(
         icon: LucideIcons.trash2,
         danger: true,
         title: p('remove_account'),
@@ -770,13 +770,13 @@ class ProtonVpnPanelState extends State<ProtonVpnPanel> {
         await _cancel();
       } else {
         if (jsonDecode(utf8.decode(answer))['type'] ==
-            'USQUE_VERIFICATION_NETWORK_FAILED') {
+            'GATE_VERIFICATION_NETWORK_FAILED') {
           _resumeVerificationJob = jobId;
         }
         await _command({
           'action':
               jsonDecode(utf8.decode(answer))['type'] ==
-                  'USQUE_VERIFICATION_NETWORK_FAILED'
+                  'GATE_VERIFICATION_NETWORK_FAILED'
               ? 'verification_failed'
               : 'verify',
           'job_id': jobId,
@@ -1151,7 +1151,7 @@ class _ProtonServerPickerState extends State<_ProtonServerPicker> {
     final available =
         MediaQuery.sizeOf(context).height -
         MediaQuery.viewInsetsOf(context).bottom;
-    return UsqueDialog(
+    return GateDialog(
       icon: LucideIcons.globe,
       title: widget.text('choose_server'),
       content: SizedBox(
@@ -1277,7 +1277,7 @@ class _ProtonLoginDialogState extends State<_ProtonLoginDialog> {
   @override
   Widget build(BuildContext context) {
     final strings = widget.controller.strings;
-    return UsqueDialog(
+    return GateDialog(
       icon: LucideIcons.user,
       title: strings.proton('login'),
       content: Column(

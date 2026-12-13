@@ -171,7 +171,7 @@ receiver. The jobs use no WARP registration or personal account credentials.
 For a disposable Mac with console access, compile
 `cargo test --locked --offline -p usque-agent --lib --no-run` as an ordinary
 user. Run the resulting trusted test binary as administrator with
-`USQUE_DISPOSABLE_MAC=1` and `--ignored --exact` plus the full test name.
+`GATE_DISPOSABLE_MAC=1` and `--ignored --exact` plus the full test name.
 This stage requires no change to release gates. For end-to-end acceptance,
 capture on its test gateway as well as at a
 controlled destination. Compare direct and proxied IPv4/IPv6 TCP/UDP probes,

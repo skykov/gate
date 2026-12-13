@@ -1,5 +1,5 @@
-#ifndef USQUE_LINUX_PREFERENCES_WRITER_H_
-#define USQUE_LINUX_PREFERENCES_WRITER_H_
+#ifndef GATE_LINUX_PREFERENCES_WRITER_H_
+#define GATE_LINUX_PREFERENCES_WRITER_H_
 
 #include <functional>
 #include <memory>

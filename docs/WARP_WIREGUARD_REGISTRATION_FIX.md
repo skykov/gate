@@ -128,7 +128,7 @@ git diff --check
 
 | Validation | Status and reason |
 | --- | --- |
-| Live Cloudflare® registration, generated-profile traffic and endpoint scanning | `not_run`: no dedicated MASQUE test configuration supplied through `USQUE_LIVE_CONFIG`; fixtures do not prove live service compatibility |
+| Live Cloudflare® registration, generated-profile traffic and endpoint scanning | `not_run`: no dedicated MASQUE test configuration supplied through `GATE_LIVE_CONFIG`; fixtures do not prove live service compatibility |
 | Android/TV disconnected registration and scanning on device, process/Doze/Lockdown recovery | `not_run`: no dedicated device or isolated emulator |
 | Windows VPN/Wintun, platform changes and restoration | `not_run`: requires the isolated snapshot VM and independent management channel |
 | Externally observed IPv4/IPv6/DNS leak behavior | `not_run`: requires the network-observer environment |

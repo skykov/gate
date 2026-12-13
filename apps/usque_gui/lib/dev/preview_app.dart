@@ -7,7 +7,7 @@ import 'package:shared_preferences_platform_interface/shared_preferences_platfor
 import '../app.dart';
 import '../core/app_strings.dart';
 import '../core/connection_presentation.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../services/engine_client.dart';
 import 'preview_engine.dart';
@@ -81,12 +81,12 @@ class _PreviewAppState extends State<PreviewApp> {
       ? MaterialApp(
           title: 'Gate',
           debugShowCheckedModeBanner: false,
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           ),
         )
-      : UsqueBootstrap(
+      : GateBootstrap(
           key: ValueKey(_generation),
           engine: _engine,
           updateDownloader: PreviewUpdateDownloader(_engine),

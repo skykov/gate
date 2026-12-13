@@ -436,7 +436,7 @@ bool FlutterWindow::OnCreate() {
   engine_channel_ =
       std::make_unique<flutter::MethodChannel<flutter::EncodableValue>>(
           flutter_controller_->engine()->messenger(),
-          "io.github.georgexie2333.usque/engine",
+          "xyz.gate.vpn/engine",
           &flutter::StandardMethodCodec::GetInstance());
   proton_verification_ = std::make_unique<ProtonVerification>(GetHandle());
   engine_channel_->SetMethodCallHandler(
@@ -607,7 +607,7 @@ bool FlutterWindow::OnCreate() {
         if (call.method_name() == "selectDiagnosticsDestination") {
           const SaveDialogResult selection =
               SelectDestination(GetHandle(), L"ZIP archive (*.zip)", L"*.zip",
-                                L"zip", L"usque-diagnostics.zip");
+                                L"zip", L"gate-diagnostics.zip");
           if (!selection.error.empty()) {
             result->Error("DIAGNOSTICS_DESTINATION_FAILED", selection.error);
           } else if (selection.path.has_value()) {
@@ -632,8 +632,8 @@ bool FlutterWindow::OnCreate() {
                   ? std::get_if<std::string>(&iterator->second)
                   : nullptr;
           const wchar_t* file_name =
-              suggested != nullptr && *suggested == "usque-warp-secret.json"
-                  ? L"usque-warp-secret.json"
+              suggested != nullptr && *suggested == "gate-warp-secret.json"
+                  ? L"gate-warp-secret.json"
                   : L"config.json";
           const SaveDialogResult selection =
               SelectDestination(GetHandle(), L"JSON file (*.json)", L"*.json",
@@ -836,7 +836,7 @@ bool FlutterWindow::OnCreate() {
   engine_event_channel_ =
       std::make_unique<flutter::EventChannel<flutter::EncodableValue>>(
           flutter_controller_->engine()->messenger(),
-          "io.github.georgexie2333.usque/engine_events",
+          "xyz.gate.vpn/engine_events",
           &flutter::StandardMethodCodec::GetInstance());
   engine_event_channel_->SetStreamHandler(
       std::make_unique<

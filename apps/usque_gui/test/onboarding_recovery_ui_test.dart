@@ -4,12 +4,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/onboarding_models.dart';
-import 'package:usque/screens/onboarding_screen.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/stacking_action_bar.dart';
-import 'package:usque/widgets/zero_trust_enrollment_editor.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/onboarding_models.dart';
+import 'package:gate/screens/onboarding_screen.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/stacking_action_bar.dart';
+import 'package:gate/widgets/zero_trust_enrollment_editor.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -206,7 +206,7 @@ void main() {
     (tester) async {
       final engine = FakeEngineClient()
         ..initialSetupState = const InitialIdentityState(
-          profileId: UsqueProfile.defaultProfileId,
+          profileId: GateProfile.defaultProfileId,
           phase: InitialIdentityPhase.pending,
         );
       final app = AppController(engine)
@@ -352,7 +352,7 @@ void main() {
     (tester) async {
       final engine = FakeEngineClient()
         ..storedIdentityStatuses = {
-          UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+          GateProfile.defaultProfileId: const ProfileIdentityStatus(
             state: ProfileIdentityState.ready,
             provider: IdentityProvider.zeroTrust,
             organization: 'example-team',
@@ -392,7 +392,7 @@ void main() {
     (tester) async {
       final engine = FakeEngineClient()
         ..initialSetupState = const InitialIdentityState(
-          profileId: UsqueProfile.defaultProfileId,
+          profileId: GateProfile.defaultProfileId,
           phase: InitialIdentityPhase.interrupted,
         );
       final app = AppController(engine)

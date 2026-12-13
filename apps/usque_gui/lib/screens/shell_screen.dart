@@ -5,14 +5,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../state/app_controller.dart';
 import '../widgets/animated_index_stack.dart';
 import '../widgets/controller_selector.dart';
 import '../widgets/desktop_shortcuts.dart';
 import '../widgets/section_navigator.dart';
-import '../widgets/usque_logo.dart';
+import '../widgets/gate_logo.dart';
 import 'diagnostics_screen.dart';
 import 'home_screen.dart';
 import 'profiles_screen.dart';
@@ -576,7 +576,7 @@ class _ShellScreenState extends State<ShellScreen> {
                     bool busy,
                     String? error,
                     String? notice,
-                    UsqueProfile profile,
+                    GateProfile profile,
                   })
                 >(
                   key: const ValueKey<String>('settings-controller-selector'),
@@ -672,7 +672,7 @@ class _ShellScreenState extends State<ShellScreen> {
                       VerticalDivider(
                         width: 1,
                         thickness: 1,
-                        color: UsqueTokens.of(context).hairline,
+                        color: GateTokens.of(context).hairline,
                       ),
                     ],
                     Expanded(
@@ -691,7 +691,7 @@ class _ShellScreenState extends State<ShellScreen> {
                       decoration: BoxDecoration(
                         border: Border(
                           top: BorderSide(
-                            color: UsqueTokens.of(context).hairline,
+                            color: GateTokens.of(context).hairline,
                           ),
                         ),
                       ),
@@ -777,7 +777,7 @@ class _RailLeading extends StatelessWidget {
           children: <Widget>[
             SizedBox(
               width: _railMinWidth,
-              child: Center(child: const UsqueLogo(size: _railLogoSize)),
+              child: Center(child: const GateLogo(size: _railLogoSize)),
             ),
             Expanded(
               child: Text(

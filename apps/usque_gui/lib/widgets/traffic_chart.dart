@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 
 /// Download and upload history drawn over one shared scale, so the two
 /// directions compare honestly. The top guide names the scale; missing
@@ -35,7 +35,7 @@ class TrafficChart extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final tokens = UsqueTokens.of(context);
+    final tokens = GateTokens.of(context);
     return Semantics(
       label: semanticLabel,
       image: true,
@@ -50,7 +50,7 @@ class TrafficChart extends StatelessWidget {
             uploadColor: uploadColor,
             guide: tokens.hairline,
             background: theme.colorScheme.surface,
-            labelStyle: UsqueTheme.readout(
+            labelStyle: GateTheme.readout(
               context,
               size: 11,
               color: theme.colorScheme.onSurfaceVariant,

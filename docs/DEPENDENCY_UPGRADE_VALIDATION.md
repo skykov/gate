@@ -40,7 +40,7 @@ legacy migrations and the optional SharedPreferences backend; persisted keys
 and formats remain upstream-compatible. Obsolete BinaryMessenger tracking and
 its tests were replaced with JNI admission and completion regressions.
 
-`UsqueFlutterFragment` supplies an unstarted engine so MainActivity finishes
+`GateFlutterFragment` supplies an unstarted engine so MainActivity finishes
 plugin registration before Dart can resolve a JNI registrar. It retains the
 embedding's arguments and restoration policy and explicitly destroys its owned
 engine with the Fragment. Device lifecycle behavior is still `not_run` below.

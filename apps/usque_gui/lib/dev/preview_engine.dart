@@ -21,7 +21,7 @@ class PreviewEngine
 
   PreviewEngine({bool identityReady = true}) {
     _profiles = [
-      UsqueProfile.defaultProfile().copyWith(
+      GateProfile.defaultProfile().copyWith(
         name: 'Preview account',
         autoConnect: false,
       ),
@@ -403,8 +403,8 @@ class PreviewEngine
     }
   }
 
-  late List<UsqueProfile> _profiles;
-  String _activeId = UsqueProfile.defaultProfileId;
+  late List<GateProfile> _profiles;
+  String _activeId = GateProfile.defaultProfileId;
   final _identities = <String, ProfileIdentityStatus>{};
   final _events = StreamController<EngineSnapshotEvent>.broadcast();
   Timer? _ticker;
@@ -419,7 +419,7 @@ class PreviewEngine
   DateTime? _connectedAt;
   bool _disposed = false;
 
-  UsqueProfile get _active =>
+  GateProfile get _active =>
       _profiles.firstWhere((profile) => profile.id == _activeId);
 
   ProfileCatalog get _catalog => ProfileCatalog(
@@ -537,7 +537,7 @@ class PreviewEngine
   Future<EngineCapabilities?> getCapabilities() async => _capabilities;
 
   @override
-  Future<EngineSnapshot> connect(UsqueProfile profile) async {
+  Future<EngineSnapshot> connect(GateProfile profile) async {
     if (_disposed) _unavailable();
     showPhase(ConnectionPhase.connectingH3);
     final intent = _intent;
@@ -557,12 +557,12 @@ class PreviewEngine
 
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<GateProfile> profiles,
     String activeProfileId,
   ) async => _catalog;
 
   @override
-  Future<void> upsertProfile(UsqueProfile profile) async {
+  Future<void> upsertProfile(GateProfile profile) async {
     _settings = null;
     final exists = _profiles.any((value) => value.id == profile.id);
     _profiles = [
@@ -602,7 +602,7 @@ class PreviewEngine
 
   @override
   Future<void> provisionIdentity(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -613,7 +613,7 @@ class PreviewEngine
 
   @override
   Future<ProfileCatalog> createProfileWithIdentity(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -636,7 +636,7 @@ class PreviewEngine
 
   @override
   Future<InitialIdentityState> initializeIdentity(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required String operationId,
     required IdentityProvisioningMethod method,
     bool resumeOnly = false,
@@ -671,7 +671,7 @@ class PreviewEngine
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> changedFields,
   ) async {
     await upsertProfile(values);
@@ -689,7 +689,7 @@ class PreviewEngine
   }
 
   @override
-  Future<void> reconfigureActiveProfile(UsqueProfile profile) =>
+  Future<void> reconfigureActiveProfile(GateProfile profile) =>
       upsertProfile(profile);
   @override
   Future<void> updateProxyAuth(
@@ -811,12 +811,12 @@ class PreviewEngine
     _diagnostics = null;
     showPhase(ConnectionPhase.disconnected);
     _profiles = [
-      UsqueProfile.defaultProfile().copyWith(
+      GateProfile.defaultProfile().copyWith(
         name: 'Preview account',
         autoConnect: false,
       ),
     ];
-    _activeId = UsqueProfile.defaultProfileId;
+    _activeId = GateProfile.defaultProfileId;
   }
 
   @override

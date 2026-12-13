@@ -26,7 +26,7 @@ On a normal development machine, do not:
 - apply WFP filters, routes, interface DNS, or system-proxy changes;
 - run `usque-agent --recover-state`, `--emergency-remove-kill-switch`, or the engine `--purge-user-data` just to test a build;
 - install or exercise a release APK on a personal or shared Android device;
-- invoke `usque-reliability-runner`, provision its protected labels, or set `USQUE_ISOLATED_SNAPSHOT_VM=1` as a workstation workaround.
+- invoke `usque-reliability-runner`, provision its protected labels, or set `GATE_ISOLATED_SNAPSHOT_VM=1` as a workstation workaround.
 
 Windows VPN, recovery, upgrade, and uninstall tests need a snapshot VM with another way in. Android VPN lifecycle tests need a dedicated device or isolated emulator.
 
@@ -290,7 +290,7 @@ cmake --build apps/usque_gui/build/linux/x64/release --target usque_linux_prefer
 apps/usque_gui/build/linux/x64/release/runner/usque_linux_preferences_test
 cmake --build apps/usque_gui/build/linux/x64/release --target usque_linux_startup_io_test usque_nm_dns_fixture
 apps/usque_gui/build/linux/x64/release/runner/usque_linux_startup_io_test
-USQUE_NM_DNS_FIXTURE="$PWD/apps/usque_gui/build/linux/x64/release/runner/usque_nm_dns_fixture" \
+GATE_NM_DNS_FIXTURE="$PWD/apps/usque_gui/build/linux/x64/release/runner/usque_nm_dns_fixture" \
   cargo test --locked -p usque-agent --lib private_network_manager_bus -- --ignored
 ```
 
@@ -613,7 +613,7 @@ Plan at least 40 GiB of free space for a fresh source build with x64 engine test
 The Windows workflows use `create-build-directory` in
 `tool/flutter_windows_engine.py` to select a sufficiently large volume under
 `RUNNER_TEMP` or `LOCALAPPDATA`. They export the fresh owned directory as
-`USQUE_FLUTTER_ENGINE_ROOT` for all later engine inputs. Insufficient capacity is
+`GATE_FLUTTER_ENGINE_ROOT` for all later engine inputs. Insufficient capacity is
 an explicit preparation failure; no global tool directories are removed.
 
 For ARM64, build with `-Architecture arm64` and use `host_release_arm64` for

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/app_strings.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 
 /// A page-local acknowledgement, never a persisted security preference.
 class ZeroTrustEndpointWarning extends StatefulWidget {
@@ -31,7 +31,7 @@ class _ZeroTrustEndpointWarningState extends State<ZeroTrustEndpointWarning> {
     final strings = widget.strings;
     final theme = Theme.of(context);
     return Dialog.fullscreen(
-      backgroundColor: UsqueColors.danger,
+      backgroundColor: GateColors.danger,
       child: Shortcuts(
         shortcuts: const {
           SingleActivator(LogicalKeyboardKey.escape): DismissIntent(),
@@ -52,10 +52,10 @@ class _ZeroTrustEndpointWarningState extends State<ZeroTrustEndpointWarning> {
                 displayColor: Colors.white,
               ),
               colorScheme: theme.colorScheme.copyWith(
-                surface: UsqueColors.danger,
+                surface: GateColors.danger,
                 onSurface: Colors.white,
                 primary: Colors.white,
-                onPrimary: UsqueColors.danger,
+                onPrimary: GateColors.danger,
                 outline: Colors.white,
                 onSurfaceVariant: Colors.white,
               ),
@@ -67,7 +67,7 @@ class _ZeroTrustEndpointWarningState extends State<ZeroTrustEndpointWarning> {
                       ? Colors.white
                       : Colors.transparent,
                 ),
-                checkColor: const WidgetStatePropertyAll(UsqueColors.danger),
+                checkColor: const WidgetStatePropertyAll(GateColors.danger),
               ),
             ),
             child: DefaultTextStyle.merge(
@@ -152,7 +152,7 @@ class _ZeroTrustEndpointWarningState extends State<ZeroTrustEndpointWarning> {
                                 ),
                                 style: FilledButton.styleFrom(
                                   backgroundColor: Colors.white,
-                                  foregroundColor: UsqueColors.danger,
+                                  foregroundColor: GateColors.danger,
                                   disabledBackgroundColor: Colors.white24,
                                   disabledForegroundColor: Colors.white70,
                                   minimumSize: const Size(48, 48),

@@ -4,17 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/common.dart';
-import 'package:usque/widgets/home_desktop_controls.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/common.dart';
+import 'package:gate/widgets/home_desktop_controls.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
 class _ControlsEngine extends FakeEngineClient {
-  final edits = <(UsqueProfile, List<String>)>[];
+  final edits = <(GateProfile, List<String>)>[];
   final operationIds = <String>[];
   Completer<void>? saveBarrier;
   Object? saveFailure;
@@ -41,7 +41,7 @@ class _ControlsEngine extends FakeEngineClient {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> changedFields,
   ) async {
     edits.add((values, List.of(changedFields)));
@@ -79,7 +79,7 @@ class _ControlsEngine extends FakeEngineClient {
 Future<AppController> _app(
   WidgetTester tester,
   _ControlsEngine engine, {
-  UsqueProfile? profile,
+  GateProfile? profile,
   VoidCallback? onOpen,
   double width = 320,
   double scale = 1,
@@ -88,7 +88,7 @@ Future<AppController> _app(
 }) async {
   SharedPreferences.setMockInitialValues({'update_checks_enabled': false});
   engine.legacyProfilesImported = true;
-  engine.storedProfiles = [profile ?? UsqueProfile.defaultProfile()];
+  engine.storedProfiles = [profile ?? GateProfile.defaultProfile()];
   final app = AppController(engine);
   await app.initialize();
   app.localePreference = locale;
@@ -96,8 +96,8 @@ Future<AppController> _app(
   await tester.pumpWidget(
     MaterialApp(
       theme: brightness == Brightness.light
-          ? UsqueTheme.light()
-          : UsqueTheme.dark(),
+          ? GateTheme.light()
+          : GateTheme.dark(),
       home: MediaQuery(
         data: MediaQueryData(textScaler: TextScaler.linear(scale)),
         child: Scaffold(
@@ -128,7 +128,7 @@ void main() {
     'TUN saves only its field and waits for confirmation',
     (tester) async {
       final engine = _ControlsEngine();
-      final original = UsqueProfile.defaultProfile().copyWith(
+      final original = GateProfile.defaultProfile().copyWith(
         mtu: 1400,
         endpointPort: 8443,
         proxy: const ProxySettings(httpPort: 9090, systemProxy: true),
@@ -164,7 +164,7 @@ void main() {
     'system proxy preserves listeners and requires HTTP',
     (tester) async {
       final engine = _ControlsEngine();
-      final profile = UsqueProfile.defaultProfile().copyWith(
+      final profile = GateProfile.defaultProfile().copyWith(
         proxy: const ProxySettings(httpPort: 9090, socksPort: 1180),
       );
       final app = await _app(tester, engine, profile: profile);
@@ -226,7 +226,7 @@ void main() {
         final app = await _app(
           tester,
           engine,
-          profile: UsqueProfile.defaultProfile().copyWith(
+          profile: GateProfile.defaultProfile().copyWith(
             chainExit: selection,
             vpnGate: gate,
           ),
@@ -258,7 +258,7 @@ void main() {
         final app = await _app(
           tester,
           engine,
-          profile: UsqueProfile.defaultProfile().copyWith(
+          profile: GateProfile.defaultProfile().copyWith(
             vpnGate: selection,
             chainExit: legacy
                 ? null
@@ -293,7 +293,7 @@ void main() {
           tester,
           engine,
           onOpen: () => opened++,
-          profile: UsqueProfile.defaultProfile().copyWith(
+          profile: GateProfile.defaultProfile().copyWith(
             chainExit: ChainExitSettings(source: source),
           ),
         );
@@ -310,7 +310,7 @@ void main() {
         tester,
         engine,
         onOpen: () => opened++,
-        profile: UsqueProfile.defaultProfile().copyWith(
+        profile: GateProfile.defaultProfile().copyWith(
           chainExit: const ChainExitSettings(
             source: ChainSource.httpProxy,
             profileId: 'saved-profile',

@@ -8,7 +8,7 @@ final class ControlChannel {
     func start() throws {
         try ProviderIdentity.gate()
         let identifiers = [ProviderIdentity.control, ProviderIdentity.prefix,
-                           "io.github.georgexie2333.usque.engine"] + ProviderRole.allCases.map(\.identifier)
+                           "xyz.gate.vpn.engine"] + ProviderRole.allCases.map(\.identifier)
         listener = try ProviderIdentity.service(role).withCString { service in
             try ProviderIdentity.requirement(identifiers).withCString { requirement in
                 usque_native_xpc_listen(service, requirement, { context, identity, owner, bytes, length in

@@ -876,8 +876,8 @@ class AppController extends ChangeNotifier {
 
   bool get supportsLiveAds =>
       _engine is AdsRulesClient && (engineCapabilities?.liveAdsRules ?? false);
-  List<UsqueProfile> profiles = <UsqueProfile>[UsqueProfile.defaultProfile()];
-  String activeProfileId = UsqueProfile.defaultProfileId;
+  List<GateProfile> profiles = <GateProfile>[GateProfile.defaultProfile()];
+  String activeProfileId = GateProfile.defaultProfileId;
   Map<String, ProfileIdentityState> profileIdentityStates =
       <String, ProfileIdentityState>{};
   Map<String, ProfileIdentityStatus> profileIdentityStatuses =
@@ -908,7 +908,7 @@ class AppController extends ChangeNotifier {
     _ => false,
   };
 
-  UsqueProfile sharedNetwork = UsqueProfile.defaultProfile();
+  GateProfile sharedNetwork = GateProfile.defaultProfile();
   NetworkSettingsState? _acceptedSettings;
   bool _profilesLoaded = false;
   Future<void>? _profileLoadWork;
@@ -924,10 +924,10 @@ class AppController extends ChangeNotifier {
   final Set<String> _managedAccountIds = {};
   final List<void Function()> _pendingAccountViews = [];
 
-  UsqueProfile get activeProfile {
+  GateProfile get activeProfile {
     final account = profiles.firstWhere(
       (profile) => profile.id == activeProfileId,
-      orElse: UsqueProfile.defaultProfile,
+      orElse: GateProfile.defaultProfile,
     );
     return _hydrateAccount(account);
   }
@@ -947,7 +947,7 @@ class AppController extends ChangeNotifier {
     };
   }
 
-  UsqueProfile _hydrateAccount(UsqueProfile account) {
+  GateProfile _hydrateAccount(GateProfile account) {
     final zeroTrust =
         identityStatus(account.id).provider == IdentityProvider.zeroTrust;
     final subCatalog = endpointSubscriptions.catalog;
@@ -991,7 +991,7 @@ class AppController extends ChangeNotifier {
   /// Warn for a saved override or a still-running custom session. A draft
   /// or a saved reset cannot describe what the active session is using.
   bool get hasCustomZeroTrustEndpointRisk {
-    bool custom(UsqueProfile profile, {bool fallback = false}) {
+    bool custom(GateProfile profile, {bool fallback = false}) {
       final identity = identityStatus(profile.id);
       if (identity.provider != IdentityProvider.zeroTrust) return false;
       if (profile.endpointSubscriptionId != null) return true;
@@ -1027,7 +1027,7 @@ class AppController extends ChangeNotifier {
 
   void _captureSharedNetwork() {
     if (profiles.isEmpty) {
-      sharedNetwork = UsqueProfile.defaultProfile();
+      sharedNetwork = GateProfile.defaultProfile();
       return;
     }
     final source = profiles.firstWhere(
@@ -1039,8 +1039,8 @@ class AppController extends ChangeNotifier {
         identityStatus(source.id).provider == IdentityProvider.zeroTrust;
     sharedNetwork = zeroTrust
         ? source.copyWith(
-            endpointIpv4: UsqueProfile.defaultEndpointIpv4,
-            endpointIpv6: UsqueProfile.defaultEndpointIpv6,
+            endpointIpv4: GateProfile.defaultEndpointIpv4,
+            endpointIpv6: GateProfile.defaultEndpointIpv6,
             // Zero Trust bindings are account-owned, never shared settings.
             clearEndpointSubscriptionId: true,
           )
@@ -1402,7 +1402,7 @@ class AppController extends ChangeNotifier {
     final generation = _bootstrapGeneration;
     final preferences = _preferences;
     final raw = preferences?.getString(_profilesKey);
-    var legacyProfiles = <UsqueProfile>[UsqueProfile.defaultProfile()];
+    var legacyProfiles = <GateProfile>[GateProfile.defaultProfile()];
     var legacyActiveProfileId = legacyProfiles.first.id;
     if (preferences != null && raw != null) {
       try {
@@ -1420,7 +1420,7 @@ class AppController extends ChangeNotifier {
               if (value is! Map) {
                 throw const FormatException('Invalid profile entry');
               }
-              return UsqueProfile.fromMap(Map<String, Object?>.from(value));
+              return GateProfile.fromMap(Map<String, Object?>.from(value));
             })
             .toList(growable: false);
         if (decodedProfiles.isEmpty || decodedProfiles.length > 128) {
@@ -2012,7 +2012,7 @@ class AppController extends ChangeNotifier {
     });
   }
 
-  void _requireDataPlaneCapability(UsqueProfile profile) {
+  void _requireDataPlaneCapability(GateProfile profile) {
     if (profile.tlsFingerprint != TlsFingerprint.defaultProfile &&
         !(engineCapabilities?.tlsFingerprints.contains(
               profile.tlsFingerprint,
@@ -2531,7 +2531,7 @@ class AppController extends ChangeNotifier {
     if (_clearing) return;
     final generation = _dataGeneration;
     final catalog = await _engine.importLegacyProfiles(
-      const <UsqueProfile>[],
+      const <GateProfile>[],
       '',
     );
     if (_disposed || generation != _dataGeneration || _clearing) return;
@@ -3114,12 +3114,12 @@ class AppController extends ChangeNotifier {
           localePreference = LocalePreference.system;
           section = AppSection.home;
           snapshot = const EngineSnapshot();
-          sharedNetwork = UsqueProfile.defaultProfile();
+          sharedNetwork = GateProfile.defaultProfile();
           _acceptedSettings = null;
           _managedAccountIds.clear();
           _pendingAccountViews.clear();
-          profiles = <UsqueProfile>[UsqueProfile.defaultProfile()];
-          activeProfileId = UsqueProfile.defaultProfileId;
+          profiles = <GateProfile>[GateProfile.defaultProfile()];
+          activeProfileId = GateProfile.defaultProfileId;
           profileIdentityStates = <String, ProfileIdentityState>{};
           profileIdentityStatuses = <String, ProfileIdentityStatus>{};
           networkSettings.reset();
@@ -3583,7 +3583,7 @@ class AppController extends ChangeNotifier {
     }
     final id = _newUuidV4();
     final added = sharedNetwork.copyWith(id: id, name: normalized);
-    profiles = <UsqueProfile>[...profiles, added];
+    profiles = <GateProfile>[...profiles, added];
     profileIdentityStates = <String, ProfileIdentityState>{
       ...profileIdentityStates,
       added.id: ProfileIdentityState.missing,
@@ -3709,7 +3709,7 @@ class AppController extends ChangeNotifier {
   }
 
   Future<bool> provisionProfileIdentity(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -3841,7 +3841,7 @@ class AppController extends ChangeNotifier {
         }
       });
 
-  void updateProfile(UsqueProfile updated) {
+  void updateProfile(GateProfile updated) {
     updateNetwork(updated);
   }
 
@@ -3870,12 +3870,12 @@ class AppController extends ChangeNotifier {
     );
   }
 
-  void updateNetwork(UsqueProfile updated, {List<String>? changedFields}) {
+  void updateNetwork(GateProfile updated, {List<String>? changedFields}) {
     unawaited(saveNetwork(updated, changedFields: changedFields));
   }
 
   Future<bool> saveNetwork(
-    UsqueProfile updated, {
+    GateProfile updated, {
     List<String>? changedFields,
   }) async {
     if (!profileWritesAllowed || updated.id != activeProfileId) return false;

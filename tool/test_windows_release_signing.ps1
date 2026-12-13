@@ -103,9 +103,9 @@ try {
         $script:Scenario = $scenario
         $script:CertificatePresent = $false
         $script:PrivateKeyPresent = $false
-        $env:USQUE_CERT_THUMBPRINT = $null
-        $env:USQUE_PFX_PATH = $null
-        $env:USQUE_SIGNTOOL = $null
+        $env:GATE_CERT_THUMBPRINT = $null
+        $env:GATE_PFX_PATH = $null
+        $env:GATE_SIGNTOOL = $null
         $env:WINDOWS_SIGNER_SHA256 = if ($scenario -eq "wrong-fingerprint") { "0" * 64 } else { $fingerprint }
         $env:WINDOWS_SIGNING_PFX_PASSWORD = if ($scenario -eq "missing-secret") { "" } else { "inert-test-password" }
         [IO.File]::WriteAllText($env:GITHUB_ENV, "")
@@ -123,7 +123,7 @@ try {
         foreach ($line in [IO.File]::ReadAllLines($env:GITHUB_ENV)) {
             if ([string]::IsNullOrWhiteSpace($line)) { continue }
             $name, $value = $line.Split('=', 2)
-            Assert-SigningTest ($name -in @("USQUE_CERT_THUMBPRINT", "USQUE_PFX_PATH", "USQUE_SIGNTOOL")) "unexpected environment output"
+            Assert-SigningTest ($name -in @("GATE_CERT_THUMBPRINT", "GATE_PFX_PATH", "GATE_SIGNTOOL")) "unexpected environment output"
             [Environment]::SetEnvironmentVariable($name, $value, "Process")
         }
         $cleanupError = $null

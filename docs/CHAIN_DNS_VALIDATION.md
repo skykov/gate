@@ -122,10 +122,10 @@ sanitized timings, counts, the candidate digest and test-executable hash.
 
 The ignored live entry point is
 `chain_dns_live_tests::live_wireguard_dns_through_loopback_socks_without_tun`.
-It requires explicit `USQUE_LIVE_CONFIG` (enrolled app settings) and
-`USQUE_LIVE_WIREGUARD` (temporary configuration) environment variables.
-`USQUE_LIVE_WARP_ONLY=1` enables the separate WARP-only control;
-`USQUE_LIVE_TRANSPORT=h3` or `h2` selects the outer transport.
+It requires explicit `GATE_LIVE_CONFIG` (enrolled app settings) and
+`GATE_LIVE_WIREGUARD` (temporary configuration) environment variables.
+`GATE_LIVE_WARP_ONLY=1` enables the separate WARP-only control;
+`GATE_LIVE_TRANSPORT=h3` or `h2` selects the outer transport.
 Neither variable permits TUN. Do not enable the unrelated live tests as a group.
 
 In a fresh PowerShell process, initialize MSVC/Ninja/libclang with the Windows

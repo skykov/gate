@@ -3,11 +3,11 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/scenarios.dart' show ConnectionScenario;
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/usque_dialog.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/scenarios.dart' show ConnectionScenario;
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/gate_dialog.dart';
 
 import 'android_passive_observation_test.dart' show storedCatalog;
 import 'scenarios_recovery_test.dart' show LostActivationEngine;
@@ -112,7 +112,7 @@ class OwnerRecoveryEngine extends LostActivationEngine
   }
 
   @override
-  Future<EngineSnapshot> connect(UsqueProfile profile) {
+  Future<EngineSnapshot> connect(GateProfile profile) {
     expect(owners, isNotEmpty);
     expect(serviceAlive, true);
     return super.connect(profile);
@@ -165,7 +165,7 @@ void main() {
     expect(engine.owners, hasLength(1));
     await tester.tap(
       find.descendant(
-        of: find.byType(UsqueDialog),
+        of: find.byType(GateDialog),
         matching: find.text(app.strings.get('cancel')),
       ),
     );
@@ -207,7 +207,7 @@ void main() {
         } else {
           await tester.tap(
             find.descendant(
-              of: find.byType(UsqueDialog),
+              of: find.byType(GateDialog),
               matching: find.text(app.strings.get('cancel')),
             ),
           );

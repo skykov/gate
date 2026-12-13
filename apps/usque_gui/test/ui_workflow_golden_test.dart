@@ -5,35 +5,35 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/chain_strings.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/encrypted_dns_endpoint.dart';
-import 'package:usque/models/network_settings.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/screens/diagnostics_screen.dart';
-import 'package:usque/screens/geo_direct_settings_screen.dart';
-import 'package:usque/screens/home_screen.dart';
-import 'package:usque/screens/onboarding_screen.dart';
-import 'package:usque/screens/settings_screen.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/screens/vpn_gate_chain_editor.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/network_quality_controller.dart';
-import 'package:usque/state/window_frame.dart';
-import 'package:usque/widgets/chain_proxy_entry.dart';
-import 'package:usque/widgets/chain_source_picker.dart';
-import 'package:usque/widgets/common.dart';
-import 'package:usque/widgets/connection_ring.dart';
-import 'package:usque/widgets/country_flag.dart';
-import 'package:usque/widgets/usque_dialog.dart';
-import 'package:usque/widgets/usque_logo.dart';
-import 'package:usque/widgets/vpn_gate_server_row.dart';
-import 'package:usque/widgets/warp_dns_editor.dart';
-import 'package:usque/widgets/window_titlebar.dart';
-import 'package:usque/widgets/zero_trust_endpoint_warning.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/chain_strings.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/encrypted_dns_endpoint.dart';
+import 'package:gate/models/network_settings.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/screens/chain_proxy_screen.dart';
+import 'package:gate/screens/diagnostics_screen.dart';
+import 'package:gate/screens/geo_direct_settings_screen.dart';
+import 'package:gate/screens/home_screen.dart';
+import 'package:gate/screens/onboarding_screen.dart';
+import 'package:gate/screens/settings_screen.dart';
+import 'package:gate/screens/shell_screen.dart';
+import 'package:gate/screens/vpn_gate_chain_editor.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/network_quality_controller.dart';
+import 'package:gate/state/window_frame.dart';
+import 'package:gate/widgets/chain_proxy_entry.dart';
+import 'package:gate/widgets/chain_source_picker.dart';
+import 'package:gate/widgets/common.dart';
+import 'package:gate/widgets/connection_ring.dart';
+import 'package:gate/widgets/country_flag.dart';
+import 'package:gate/widgets/gate_dialog.dart';
+import 'package:gate/widgets/gate_logo.dart';
+import 'package:gate/widgets/vpn_gate_server_row.dart';
+import 'package:gate/widgets/warp_dns_editor.dart';
+import 'package:gate/widgets/window_titlebar.dart';
+import 'package:gate/widgets/zero_trust_endpoint_warning.dart';
 
 import 'quality_test_support.dart' show qualityFixture;
 import 'ui_workflow_test.dart'
@@ -186,7 +186,7 @@ void main() {
           key: boundary,
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
-            theme: fixture.dark ? UsqueTheme.dark() : UsqueTheme.light(),
+            theme: fixture.dark ? GateTheme.dark() : GateTheme.light(),
             home: Directionality(
               textDirection: fixture.rtl
                   ? TextDirection.rtl
@@ -292,7 +292,7 @@ void main() {
           key: boundary,
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
-            theme: doh ? UsqueTheme.light() : UsqueTheme.dark(),
+            theme: doh ? GateTheme.light() : GateTheme.dark(),
             home: Scaffold(
               body: SingleChildScrollView(
                 padding: const EdgeInsets.all(24),
@@ -356,7 +356,7 @@ void main() {
           maxMasqueConnections: 8,
         );
       app.profileIdentityStatuses = {
-        UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+        GateProfile.defaultProfileId: const ProfileIdentityStatus(
           state: ProfileIdentityState.ready,
           licenseState: LicenseState.free,
         ),
@@ -416,7 +416,7 @@ void main() {
           tlsFingerprints: TlsFingerprint.values,
         );
       app.profileIdentityStatuses = {
-        UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+        GateProfile.defaultProfileId: const ProfileIdentityStatus(
           state: ProfileIdentityState.ready,
           licenseState: LicenseState.warpPlus,
         ),
@@ -599,7 +599,7 @@ void main() {
           ..localePreference = phone
               ? LocalePreference.simplifiedChinese
               : LocalePreference.english
-          ..sharedNetwork = UsqueProfile.defaultProfile().copyWith(
+          ..sharedNetwork = GateProfile.defaultProfile().copyWith(
             chainExit: const ChainExitSettings(source: ChainSource.vpnGate),
           );
         final boundary = GlobalKey();
@@ -737,7 +737,7 @@ void main() {
           key: boundary,
           child: MaterialApp(
             debugShowCheckedModeBanner: false,
-            theme: enabled ? UsqueTheme.light() : UsqueTheme.dark(),
+            theme: enabled ? GateTheme.light() : GateTheme.dark(),
             home: Scaffold(
               body: SingleChildScrollView(
                 padding: const EdgeInsets.all(16),
@@ -802,7 +802,7 @@ void main() {
           : TargetPlatform.windows;
       final app = AppController(GateEngine())
         ..localePreference = LocalePreference.simplifiedChinese
-        ..sharedNetwork = UsqueProfile.defaultProfile().copyWith(
+        ..sharedNetwork = GateProfile.defaultProfile().copyWith(
           vpnGate: const VpnGateSettings(enabled: true),
         )
         ..snapshot = phone
@@ -850,7 +850,7 @@ void main() {
           await Future.wait([
             precacheImage(
               AssetImage(
-                UsqueLogo.assetFor(dark ? Brightness.dark : Brightness.light),
+                GateLogo.assetFor(dark ? Brightness.dark : Brightness.light),
               ),
               context,
             ),
@@ -937,7 +937,7 @@ void main() {
         final context = tester.element(find.byType(VpnGateChainEditor));
         await Future.wait([
           precacheImage(const AssetImage('assets/flags/w80/jp.png'), context),
-          precacheImage(const AssetImage(UsqueLogo.darkAsset), context),
+          precacheImage(const AssetImage(GateLogo.darkAsset), context),
         ]);
       });
       await tester.pumpAndSettle();
@@ -967,7 +967,7 @@ void main() {
             vpnGatePoolFavorites: true,
           )
           ..localePreference = LocalePreference.simplifiedChinese
-          ..sharedNetwork = UsqueProfile.defaultProfile().copyWith(
+          ..sharedNetwork = GateProfile.defaultProfile().copyWith(
             vpnGate: const VpnGateSettings(
               enabled: true,
             ).copyWith(server: current),
@@ -1007,7 +1007,7 @@ void main() {
         await Future.wait([
           precacheImage(const AssetImage('assets/flags/w80/jp.png'), context),
           precacheImage(const AssetImage('assets/flags/w80/kr.png'), context),
-          precacheImage(const AssetImage(UsqueLogo.darkAsset), context),
+          precacheImage(const AssetImage(GateLogo.darkAsset), context),
         ]);
       });
       await tester.pumpAndSettle();
@@ -1262,7 +1262,7 @@ void main() {
               if (dpi == 1.25 && !connected && zh) {
                 await tester.runAsync(
                   () => precacheImage(
-                    const AssetImage(UsqueLogo.lightAsset),
+                    const AssetImage(GateLogo.lightAsset),
                     tester.element(find.byType(MaterialApp)),
                   ),
                 );
@@ -1826,7 +1826,7 @@ void main() {
           final context = tester.element(find.byType(MaterialApp));
           await precacheImage(
             AssetImage(
-              UsqueLogo.assetFor(
+              GateLogo.assetFor(
                 scene.dark ? Brightness.dark : Brightness.light,
               ),
             ),
@@ -1998,7 +1998,7 @@ void main() {
             'onboarding' => OnboardingScreen(controller: app),
             'diagnostics' => DiagnosticsScreen(controller: app),
             _ => Scaffold(
-              body: UsqueDialog(
+              body: GateDialog(
                 icon: LucideIcons.pencil,
                 title: app.strings.get('edit'),
                 subtitle: app.activeProfile.name,
@@ -2032,7 +2032,7 @@ void main() {
           await tester.runAsync(
             () => precacheImage(
               AssetImage(
-                UsqueLogo.assetFor(phone ? Brightness.light : Brightness.dark),
+                GateLogo.assetFor(phone ? Brightness.light : Brightness.dark),
               ),
               tester.element(find.byType(MaterialApp)),
             ),

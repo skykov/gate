@@ -350,7 +350,7 @@ bool usque_proton_verification_method(GtkWindow* parent,FlMethodCall* call) {
   const char* name=fl_method_call_get_name(call);
   if (strcmp(name,"cancelProtonHumanVerification")==0) { Finish(); fl_method_call_respond_success(call,nullptr,nullptr); return true; }
   if (strcmp(name,"completeProtonHumanVerification")!=0) return false;
-#ifdef USQUE_PREVIEW
+#ifdef GATE_PREVIEW
   (void)parent;
   fl_method_call_respond_error(call,"PROTON_VERIFICATION_UNAVAILABLE","Verification is unavailable in preview.",nullptr,nullptr);
 #else

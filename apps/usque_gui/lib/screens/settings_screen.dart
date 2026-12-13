@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../models/network_settings.dart';
 import '../state/app_controller.dart';
@@ -10,7 +10,7 @@ import '../widgets/common.dart';
 import '../widgets/external_link.dart';
 import '../widgets/linux_service_section.dart';
 import '../widgets/macos_service_section.dart';
-import '../widgets/usque_dialog.dart';
+import '../widgets/gate_dialog.dart';
 import 'about_screen.dart';
 import 'advanced_settings_screen.dart';
 import 'diagnostics_screen.dart';
@@ -594,7 +594,7 @@ class _UpdateActions extends StatelessWidget {
                 key: const ValueKey('settings-app-version'),
                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(
                   color: Theme.of(context).colorScheme.onSurfaceVariant,
-                  fontFeatures: UsqueTheme.tabularFigures,
+                  fontFeatures: GateTheme.tabularFigures,
                 ),
               ),
             );
@@ -623,7 +623,7 @@ class _UpdateActions extends StatelessWidget {
     final package = controller.updateResult?.package;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => UsqueDialog(
+      builder: (context) => GateDialog(
         icon: LucideIcons.refreshCw,
         title: strings.get('update_confirm_title'),
         width: 430,
@@ -733,8 +733,8 @@ class _Picker<T> extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           color: theme.colorScheme.surfaceContainerLow,
-          borderRadius: BorderRadius.circular(UsqueRadii.control),
-          border: Border.all(color: UsqueTokens.of(context).hairline),
+          borderRadius: BorderRadius.circular(GateRadii.control),
+          border: Border.all(color: GateTokens.of(context).hairline),
         ),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -745,7 +745,7 @@ class _Picker<T> extends StatelessWidget {
                 value: value,
                 isExpanded: true,
                 isDense: true,
-                borderRadius: BorderRadius.circular(UsqueRadii.control),
+                borderRadius: BorderRadius.circular(GateRadii.control),
                 icon: const Padding(
                   padding: EdgeInsetsDirectional.only(start: 6),
                   child: Icon(LucideIcons.chevronDown, size: 16),

@@ -731,8 +731,8 @@ class ProfileCatalog {
     this.sharedNetwork,
   });
 
-  final UsqueProfile? sharedNetwork;
-  final List<UsqueProfile> profiles;
+  final GateProfile? sharedNetwork;
+  final List<GateProfile> profiles;
   final String activeProfileId;
   final Map<String, ProfileIdentityState> identityStates;
   final Map<String, ProfileIdentityStatus> identityStatuses;
@@ -960,11 +960,11 @@ class ProxySettings {
   }
 }
 
-class UsqueProfile {
+class GateProfile {
   static const defaultMasqueConnections = 1;
   static const maxMasqueConnections = 8;
 
-  const UsqueProfile({
+  const GateProfile({
     required this.id,
     required this.name,
     this.mode = OperatingMode.vpn,
@@ -1051,9 +1051,9 @@ class UsqueProfile {
           ? ChainSource.vpnGate
           : ChainSource.openvpnCustom);
 
-  factory UsqueProfile.defaultProfile() {
+  factory GateProfile.defaultProfile() {
     final android = defaultTargetPlatform == TargetPlatform.android;
-    return UsqueProfile(
+    return GateProfile(
       id: defaultProfileId,
       name: 'Default',
       frontends: android
@@ -1075,7 +1075,7 @@ class UsqueProfile {
     return OperatingMode.socks5;
   }
 
-  UsqueProfile resetAdvancedDefaults() {
+  GateProfile resetAdvancedDefaults() {
     return copyWith(
       congestionControl: CongestionControlAlgorithm.cubic,
       masqueConnections: defaultMasqueConnections,
@@ -1102,7 +1102,7 @@ class UsqueProfile {
     );
   }
 
-  UsqueProfile copyWith({
+  GateProfile copyWith({
     String? id,
     String? name,
     OperatingMode? mode,
@@ -1145,7 +1145,7 @@ class UsqueProfile {
     final nextMode = frontends != null
         ? modeFromFrontends(nextFrontends)
         : (mode ?? this.mode);
-    return UsqueProfile(
+    return GateProfile(
       id: id ?? this.id,
       name: name ?? this.name,
       mode: nextMode,
@@ -1227,7 +1227,7 @@ class UsqueProfile {
     };
   }
 
-  factory UsqueProfile.fromMap(Map<String, Object?> map) {
+  factory GateProfile.fromMap(Map<String, Object?> map) {
     final id = _string(map, 'id').trim();
     final name = _string(map, 'name').trim();
     if (!RegExp(
@@ -1272,7 +1272,7 @@ class UsqueProfile {
             http: legacyMode == OperatingMode.httpProxy,
           );
 
-    return UsqueProfile(
+    return GateProfile(
       id: id,
       name: name,
       mode: modeFromFrontends(migratedFrontends),

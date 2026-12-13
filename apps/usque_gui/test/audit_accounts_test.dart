@@ -3,11 +3,11 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/network_settings.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/engine_client.dart' show EngineException;
-import 'package:usque/state/app_controller.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/network_settings.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/engine_client.dart' show EngineException;
+import 'package:gate/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -26,7 +26,7 @@ class HeldAccountSave extends FakeEngineClient {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> fields,
   ) async {
     final result = await super.saveNetworkSettings(
@@ -50,7 +50,7 @@ void main() {
   );
 
   test('failed earlier mutation preserves the later rename intent', () async {
-    final a = UsqueProfile.defaultProfile();
+    final a = GateProfile.defaultProfile();
     final engine = FailingAccountSelection()
       ..legacyProfilesImported = true
       ..storedProfiles = [a, a.copyWith(id: 'b', name: 'B')];
@@ -69,7 +69,7 @@ void main() {
 
   test('disabled Kill Switch survives a proto3 omitted bool', () {
     const codec = ControlCodec();
-    final profile = UsqueProfile.defaultProfile().copyWith(killSwitch: false);
+    final profile = GateProfile.defaultProfile().copyWith(killSwitch: false);
     final catalog = ControlPayloadWriter()
       ..message(1, codec.encodeProfile(profile))
       ..string(2, profile.id);
@@ -108,7 +108,7 @@ void main() {
   test(
     'second-account credentials and rename preserve confirmed network',
     () async {
-      final a = UsqueProfile.defaultProfile();
+      final a = GateProfile.defaultProfile();
       final b = a.copyWith(id: 'b', name: 'B');
       final engine = FakeEngineClient()
         ..legacyProfilesImported = true
@@ -145,7 +145,7 @@ void main() {
   );
 
   test('delete during save retains global acknowledgement', () async {
-    final a = UsqueProfile.defaultProfile();
+    final a = GateProfile.defaultProfile();
     final engine = HeldAccountSave()
       ..legacyProfilesImported = true
       ..storedProfiles = [a, a.copyWith(id: 'b', name: 'B')];
@@ -166,7 +166,7 @@ void main() {
   test(
     'queued rename then delete does not restore a phantom account',
     () async {
-      final a = UsqueProfile.defaultProfile();
+      final a = GateProfile.defaultProfile();
       final engine = FakeEngineClient()
         ..legacyProfilesImported = true
         ..storedProfiles = [a, a.copyWith(id: 'b', name: 'B')];

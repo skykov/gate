@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/widgets/live_duration.dart';
+import 'package:gate/widgets/live_duration.dart';
 
 Widget _host({
   required DateTime? since,

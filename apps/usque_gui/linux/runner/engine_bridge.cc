@@ -259,7 +259,7 @@ bool usque_engine_method(FlMethodCall* call) {
 void usque_register_engine_events(FlBinaryMessenger* messenger) {
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
   g_autoptr(FlEventChannel) channel = fl_event_channel_new(
-      messenger, "io.github.georgexie2333.usque/engine_events", FL_METHOD_CODEC(codec));
+      messenger, "xyz.gate.vpn/engine_events", FL_METHOD_CODEC(codec));
   fl_event_channel_set_stream_handlers(channel, listen_events, cancel_events,
       new std::shared_ptr<EventBridge>(std::make_shared<EventBridge>()), [](gpointer value) {
         auto* owner = static_cast<std::shared_ptr<EventBridge>*>(value);

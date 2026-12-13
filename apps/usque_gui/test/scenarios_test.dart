@@ -5,25 +5,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/chain_strings.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/scenarios.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/screens/profiles_hub_screen.dart';
-import 'package:usque/screens/profiles_screen.dart' show AccountsPage;
-import 'package:usque/screens/scenario_editor_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/platform_shell_bridge.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/scenarios_controller.dart';
-import 'package:usque/widgets/common.dart';
-import 'package:usque/widgets/usque_dialog.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/chain_strings.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/scenarios.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/screens/profiles_hub_screen.dart';
+import 'package:gate/screens/profiles_screen.dart' show AccountsPage;
+import 'package:gate/screens/scenario_editor_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/services/platform_shell_bridge.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/scenarios_controller.dart';
+import 'package:gate/widgets/common.dart';
+import 'package:gate/widgets/gate_dialog.dart';
 
 import 'ui_workflow_test.dart'
     show WorkflowEngine, fieldWithLabel, pumpWorkflow, workflowHost;
 
-const _shellChannel = MethodChannel('io.github.georgexie2333.usque/engine');
+const _shellChannel = MethodChannel('xyz.gate.vpn/engine');
 
 Future<Object?> nativeTrayCommand(WidgetTester tester, String command) {
   final reply = Completer<Object?>();
@@ -87,12 +87,12 @@ Map<String, Object?> fixture({
           'revision': 'revision-a',
           'bound_account_id': null,
           'settings': ScenarioSettings.fromProfile(
-            UsqueProfile.defaultProfile(),
+            GateProfile.defaultProfile(),
           ).toMap(),
         },
       ],
   'current_settings': ScenarioSettings.fromProfile(
-    UsqueProfile.defaultProfile(),
+    GateProfile.defaultProfile(),
   ).toMap(),
   'current_account_id': account,
   'selection': selected == null
@@ -102,7 +102,7 @@ Map<String, Object?> fixture({
           'scenario_revision': 'revision-a',
           'bound_account_id': null,
           'settings': ScenarioSettings.fromProfile(
-            UsqueProfile.defaultProfile(),
+            GateProfile.defaultProfile(),
           ).toMap(),
         },
   'state': {
@@ -137,7 +137,7 @@ class SceneEngine extends WorkflowEngine {
       'revision': 'revision-a',
       'bound_account_id': null,
       'settings': ScenarioSettings.fromProfile(
-        UsqueProfile.defaultProfile(),
+        GateProfile.defaultProfile(),
       ).toMap(),
     },
   ];
@@ -206,7 +206,7 @@ class SceneEngine extends WorkflowEngine {
           'before_settings':
               settingsOverride ??
               ScenarioSettings.fromProfile(
-                UsqueProfile.defaultProfile(),
+                GateProfile.defaultProfile(),
               ).toMap(),
           'target_settings': entries
               .where((entry) => entry['id'] == command['id'])
@@ -231,10 +231,10 @@ class SceneEngine extends WorkflowEngine {
           'before_settings':
               settingsOverride ??
               ScenarioSettings.fromProfile(
-                UsqueProfile.defaultProfile(),
+                GateProfile.defaultProfile(),
               ).toMap(),
           'target_settings': ScenarioSettings.fromProfile(
-            UsqueProfile.defaultProfile(),
+            GateProfile.defaultProfile(),
           ).toMap(),
           'actual_changed_fields': actualPreviewFields,
           'preview_token': 'token-reset',
@@ -251,11 +251,11 @@ class SceneEngine extends WorkflowEngine {
 /// A library whose rows differ by endpoint, transport, IP version and binding,
 /// with a modified selection, a confirmed running session and a restore point.
 SceneEngine richSceneEngine() {
-  final base = UsqueProfile.defaultProfile();
+  final base = GateProfile.defaultProfile();
   Map<String, Object?> scene(
     String id,
     String name,
-    UsqueProfile profile, {
+    GateProfile profile, {
     String? account,
   }) => {
     'id': id,
@@ -306,7 +306,7 @@ SceneEngine richSceneEngine() {
 /// Accounts in each normal identity state, for account screenshots. Normal
 /// flows always provision an identity, so none of them needs setup.
 void seedGoldenAccounts(SceneEngine engine, AppController app) {
-  final base = UsqueProfile.defaultProfile();
+  final base = GateProfile.defaultProfile();
   engine.storedProfiles = [
     base,
     base.copyWith(id: 'account-b', name: 'Work laptop'),
@@ -419,7 +419,7 @@ class ProtonSceneEngine extends SceneEngine
 
 Map<String, Object?> protonSceneSettings(String server) =>
     ScenarioSettings.fromProfile(
-      UsqueProfile.defaultProfile().copyWith(
+      GateProfile.defaultProfile().copyWith(
         chainExit: ChainExitSettings(
           enabled: true,
           source: ChainSource.protonVpn,
@@ -1004,7 +1004,7 @@ void main() {
   testWidgets(
     'scene editor binds a managed account without capturing device DNS settings',
     (tester) async {
-      final current = UsqueProfile.defaultProfile().copyWith(
+      final current = GateProfile.defaultProfile().copyWith(
         dnsIpv4: '9.9.9.9',
         dnsIpv6: '2606:4700:4700::1111',
       );
@@ -1065,7 +1065,7 @@ void main() {
               'name': 'New scene',
               'revision': 'r',
               'settings': ScenarioSettings.fromProfile(
-                UsqueProfile.defaultProfile(),
+                GateProfile.defaultProfile(),
               ).toMap(),
             },
           ],
@@ -1079,7 +1079,7 @@ void main() {
     final saved = await controller.save(
       name: 'New scene',
       boundAccountId: null,
-      settings: ScenarioSettings.fromProfile(UsqueProfile.defaultProfile()),
+      settings: ScenarioSettings.fromProfile(GateProfile.defaultProfile()),
     );
     expect(saved?.id, 'new');
     oldQuery.complete(fixture());
@@ -1133,7 +1133,7 @@ void main() {
       await controller.save(
         name: 'Work',
         boundAccountId: null,
-        settings: ScenarioSettings.fromProfile(UsqueProfile.defaultProfile()),
+        settings: ScenarioSettings.fromProfile(GateProfile.defaultProfile()),
       ),
       isNull,
     );
@@ -1168,7 +1168,7 @@ void main() {
   test(
     'scene projection includes endpoints but omits secrets and device protection',
     () {
-      final profile = UsqueProfile.defaultProfile().copyWith(
+      final profile = GateProfile.defaultProfile().copyWith(
         killSwitch: false,
         endpointIpv4: '192.0.2.1',
         autoConnect: true,
@@ -1210,7 +1210,7 @@ void main() {
                 'name': 'New',
                 'revision': 'r',
                 'settings': ScenarioSettings.fromProfile(
-                  UsqueProfile.defaultProfile(),
+                  GateProfile.defaultProfile(),
                 ).toMap(),
               },
             ],
@@ -1222,7 +1222,7 @@ void main() {
       final result = await c.save(
         name: 'New',
         boundAccountId: null,
-        settings: ScenarioSettings.fromProfile(UsqueProfile.defaultProfile()),
+        settings: ScenarioSettings.fromProfile(GateProfile.defaultProfile()),
       );
       expect(result, isNull);
       expect(c.unconfirmed, true);
@@ -1315,7 +1315,7 @@ void main() {
     final pending = c.save(
       name: 'New',
       boundAccountId: null,
-      settings: ScenarioSettings.fromProfile(UsqueProfile.defaultProfile()),
+      settings: ScenarioSettings.fromProfile(GateProfile.defaultProfile()),
     );
     c.reset();
     reply.complete({...fixture(), 'persisted': true});
@@ -1573,7 +1573,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('scenario-use-scene-a')));
     await tester.pumpAndSettle();
     Finder inDialog(String text) => find.descendant(
-      of: find.byType(UsqueDialog),
+      of: find.byType(GateDialog),
       matching: find.text(text),
     );
     final note = inDialog(app.strings.get('scenario_will_reconnect'));
@@ -1621,7 +1621,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text(app.strings.get('delete')).last);
     await tester.pumpAndSettle();
-    expect(tester.widget<UsqueDialog>(find.byType(UsqueDialog)).danger, isTrue);
+    expect(tester.widget<GateDialog>(find.byType(GateDialog)).danger, isTrue);
     expect(engine.sceneCalls.where((r) => r['action'] == 'delete'), isEmpty);
   });
 
@@ -1732,7 +1732,7 @@ void main() {
         hasLength(1),
       );
       expect(engine.selected, 'scene-a');
-      final dialog = find.byType(UsqueDialog);
+      final dialog = find.byType(GateDialog);
       expect(
         find.descendant(
           of: dialog,
@@ -1820,7 +1820,7 @@ void main() {
       await tester.tap(find.text('Daily'));
       await tester.pumpAndSettle();
       // Nothing is running and nothing needs review, so no dialog asks.
-      expect(find.byType(UsqueDialog), findsNothing);
+      expect(find.byType(GateDialog), findsNothing);
       final activate = engine.sceneCalls.singleWhere(
         (r) => r['action'] == 'activate',
       );

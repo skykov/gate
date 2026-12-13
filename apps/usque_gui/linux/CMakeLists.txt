@@ -7,13 +7,13 @@ project(runner LANGUAGES CXX)
 file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/flutter/ephemeral/generated_config.cmake"
   FLUTTER_TARGET_CONFIG REGEX "FLUTTER_TARGET=")
 if(FLUTTER_TARGET_CONFIG MATCHES "FLUTTER_TARGET=([^\"]*/)?lib/main_preview[.]dart")
-  set(USQUE_PREVIEW ON)
+  set(GATE_PREVIEW ON)
   set(BINARY_NAME "usque_ui_preview")
-  set(APPLICATION_ID "io.github.georgexie2333.usque.preview")
+  set(APPLICATION_ID "xyz.gate.vpn.preview")
 else()
-  set(USQUE_PREVIEW OFF)
+  set(GATE_PREVIEW OFF)
   set(BINARY_NAME "usque")
-  set(APPLICATION_ID "io.github.georgexie2333.usque")
+  set(APPLICATION_ID "xyz.gate.vpn")
 endif()
 
 # Explicitly opt in to modern CMake behaviors to avoid warnings with recent
@@ -42,7 +42,7 @@ if(NOT CMAKE_BUILD_TYPE AND NOT CMAKE_CONFIGURATION_TYPES)
 endif()
 
 # Never permit simulated code in a release bundle.
-if(USQUE_PREVIEW AND NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
+if(GATE_PREVIEW AND NOT CMAKE_BUILD_TYPE STREQUAL "Debug")
   message(FATAL_ERROR "The Linux runner supports debug UI previews only.")
 endif()
 

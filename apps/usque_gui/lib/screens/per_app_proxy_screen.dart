@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/user_facing_errors.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../state/app_controller.dart';
 import '../widgets/common.dart';
@@ -376,7 +376,7 @@ class _PerAppProxyScreenState extends State<PerAppProxyScreen> {
       physics: const NeverScrollableScrollPhysics(),
       itemCount: visible.length,
       separatorBuilder: (_, _) =>
-          Divider(height: 1, color: UsqueTokens.of(context).hairline),
+          Divider(height: 1, color: GateTokens.of(context).hairline),
       itemBuilder: (context, index) {
         final app = visible[index];
         final icon = _icons[app.packageName];
@@ -404,19 +404,19 @@ class _PerAppProxyScreenState extends State<PerAppProxyScreen> {
                 ? DecoratedBox(
                     decoration: BoxDecoration(
                       color: Theme.of(context).colorScheme.surfaceContainerHigh,
-                      borderRadius: BorderRadius.circular(UsqueRadii.chip),
+                      borderRadius: BorderRadius.circular(GateRadii.chip),
                     ),
                     child: const Icon(LucideIcons.layers3, size: 18),
                   )
                 : ClipRRect(
-                    borderRadius: BorderRadius.circular(UsqueRadii.chip),
+                    borderRadius: BorderRadius.circular(GateRadii.chip),
                     child: Image.memory(icon, gaplessPlayback: true),
                   ),
           ),
           title: Text(app.label),
           subtitle: Text(
             app.packageName,
-            style: UsqueTheme.mono(
+            style: GateTheme.mono(
               context,
               size: 11.5,
               color: Theme.of(context).colorScheme.onSurfaceVariant,

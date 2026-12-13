@@ -22,7 +22,7 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-IDENTIFIER = "io.github.georgexie2333.usque"
+IDENTIFIER = "xyz.gate.vpn"
 ARCHITECTURES = {"arm64": (0x0100000C, 0), "x86_64": (0x01000007, 3)}
 RUST_TARGETS = {"arm64": "aarch64-apple-darwin", "x86_64": "x86_64-apple-darwin"}
 PROVIDERS = {

@@ -1,7 +1,7 @@
 /// Renders the README banners, social preview, screenshots, gallery and the
 /// connect animation frames from fixture data with the bundled fonts.
 ///
-/// Skipped unless `USQUE_README_ASSETS` names the repository root. Run it with
+/// Skipped unless `GATE_README_ASSETS` names the repository root. Run it with
 /// `tool/dev.sh readme-assets`, which also assembles the animation. Every
 /// address is a documentation address and every engine call is local.
 @Tags(['readme-assets'])
@@ -17,27 +17,27 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/country_flags.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/screens/geo_direct_settings_screen.dart';
-import 'package:usque/screens/network_quality_screen.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/network_quality_controller.dart';
-import 'package:usque/state/window_frame.dart';
-import 'package:usque/widgets/usque_logo.dart';
-import 'package:usque/widgets/window_titlebar.dart';
+import 'package:gate/core/country_flags.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/chain_proxy_screen.dart';
+import 'package:gate/screens/geo_direct_settings_screen.dart';
+import 'package:gate/screens/network_quality_screen.dart';
+import 'package:gate/screens/shell_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/network_quality_controller.dart';
+import 'package:gate/state/window_frame.dart';
+import 'package:gate/widgets/gate_logo.dart';
+import 'package:gate/widgets/window_titlebar.dart';
 
 import 'quality_test_support.dart' show qualityFixture;
 import 'scenarios_test.dart' show SceneEngine, richSceneEngine;
 import 'support/linux_golden_support.dart';
 import 'ui_workflow_test.dart' show workflowHost;
 
-final String? _root = Platform.environment['USQUE_README_ASSETS'];
-final String? _frames = Platform.environment['USQUE_README_FRAMES'];
+final String? _root = Platform.environment['GATE_README_ASSETS'];
+final String? _frames = Platform.environment['GATE_README_FRAMES'];
 const _platforms = 'Windows · macOS · Linux · Android';
 
 const _capabilities = EngineCapabilities(
@@ -270,7 +270,7 @@ _ReadmeEngine _engine() {
       'state': {'modified': false, 'apply_status': 'not_required'},
       'session_id': 'session-a',
       'observation_session_id': 'session-a',
-      'applied_account_id': UsqueProfile.defaultProfile().id,
+      'applied_account_id': GateProfile.defaultProfile().id,
       'applied_scenario_id': 'scene-a',
       'applied_scene_confirmed': true,
     };
@@ -316,7 +316,7 @@ Future<void> _precache(
     await Future.wait([
       precacheImage(
         AssetImage(
-          UsqueLogo.assetFor(dark ? Brightness.dark : Brightness.light),
+          GateLogo.assetFor(dark ? Brightness.dark : Brightness.light),
         ),
         context,
       ),
@@ -440,7 +440,7 @@ class _Backdrop extends CustomPainter {
         radius,
         Paint()
           ..color = dark
-              ? UsqueColors.ember.withValues(alpha: 0.11 * strength)
+              ? GateColors.ember.withValues(alpha: 0.11 * strength)
               : Color.lerp(Colors.white, const Color(0xFFFFE3CC), strength)!,
       );
     }
@@ -459,7 +459,7 @@ class _Chip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = UsqueTokens.of(context);
+    final tokens = GateTokens.of(context);
     return Container(
       padding: EdgeInsets.symmetric(
         horizontal: fontSize * 0.8,
@@ -467,14 +467,14 @@ class _Chip extends StatelessWidget {
       ),
       decoration: BoxDecoration(
         color: tokens.brandSoft,
-        borderRadius: BorderRadius.circular(UsqueRadii.pill),
+        borderRadius: BorderRadius.circular(GateRadii.pill),
         border: Border.all(color: tokens.brand.withValues(alpha: 0.28)),
       ),
       child: Text(
         label,
         style: TextStyle(
-          fontFamily: UsqueFonts.body,
-          fontFamilyFallback: UsqueFonts.fallback,
+          fontFamily: GateFonts.body,
+          fontFamilyFallback: GateFonts.fallback,
           fontWeight: FontWeight.w700,
           fontSize: fontSize,
           height: 1.2,
@@ -493,7 +493,7 @@ class _Banner extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = UsqueTokens.of(context);
+    final tokens = GateTokens.of(context);
     final muted = Theme.of(context).colorScheme.onSurfaceVariant;
     return ColoredBox(
       color: dark ? const Color(0xFF0D1117) : Colors.white,
@@ -510,7 +510,7 @@ class _Banner extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             children: [
               // 128 logical pixels at 2x is the bundled logo's native size.
-              const UsqueLogo(size: 128),
+              const GateLogo(size: 128),
               const SizedBox(width: 48),
               Column(
                 mainAxisSize: MainAxisSize.min,
@@ -519,7 +519,7 @@ class _Banner extends StatelessWidget {
                   Text(
                     'Usque',
                     style: TextStyle(
-                      fontFamily: UsqueFonts.display,
+                      fontFamily: GateFonts.display,
                       fontWeight: FontWeight.w700,
                       fontSize: 84,
                       height: 1,
@@ -541,7 +541,7 @@ class _Banner extends StatelessWidget {
                   Text(
                     _platforms,
                     style: TextStyle(
-                      fontFamily: UsqueFonts.body,
+                      fontFamily: GateFonts.body,
                       fontWeight: FontWeight.w600,
                       fontSize: 17,
                       letterSpacing: 0.2,
@@ -567,10 +567,10 @@ class _SocialPreview extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final tokens = UsqueTokens.of(context);
+    final tokens = GateTokens.of(context);
     final scheme = Theme.of(context).colorScheme;
     TextStyle body(double size, FontWeight weight, Color color) => TextStyle(
-      fontFamily: UsqueFonts.body,
+      fontFamily: GateFonts.body,
       fontWeight: weight,
       fontSize: size,
       height: 1.3,
@@ -617,12 +617,12 @@ class _SocialPreview extends StatelessWidget {
                 children: [
                   Row(
                     children: [
-                      const UsqueLogo(size: 96),
+                      const GateLogo(size: 96),
                       const SizedBox(width: 24),
                       Text(
                         'Usque',
                         style: TextStyle(
-                          fontFamily: UsqueFonts.display,
+                          fontFamily: GateFonts.display,
                           fontWeight: FontWeight.w700,
                           fontSize: 78,
                           height: 1,
@@ -686,7 +686,7 @@ Future<Uint8List> _renderArt(
       key: boundary,
       child: MaterialApp(
         debugShowCheckedModeBanner: false,
-        theme: dark ? UsqueTheme.dark() : UsqueTheme.light(),
+        theme: dark ? GateTheme.dark() : GateTheme.light(),
         home: Material(type: MaterialType.transparency, child: child),
       ),
     ),
@@ -766,7 +766,7 @@ Future<void> _renderConnectFrames(WidgetTester tester, bool dark) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   final skip = _root == null
-      ? 'Set USQUE_README_ASSETS; use tool/dev.sh readme-assets.'
+      ? 'Set GATE_README_ASSETS; use tool/dev.sh readme-assets.'
       : !(Platform.isLinux && Abi.current() == Abi.linuxX64)
       ? 'README assets use the Linux amd64 font fixtures.'
       : null;
@@ -838,7 +838,7 @@ void main() {
 
       testWidgets('connect animation frames$suffix', (tester) async {
         if (_frames == null) {
-          markTestSkipped('USQUE_README_FRAMES is not set.');
+          markTestSkipped('GATE_README_FRAMES is not set.');
           return;
         }
         await _renderConnectFrames(tester, dark);

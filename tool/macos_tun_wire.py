@@ -364,13 +364,13 @@ def main() -> None:
     if (
         sys.platform != "darwin"
         or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
-        or os.environ.get("USQUE_DISPOSABLE_MAC") != "1"
+        or os.environ.get("GATE_DISPOSABLE_MAC") != "1"
         or os.environ.get("GITHUB_ACTIONS") != "true"
     ):
         raise RuntimeError("this test requires a disposable GitHub-hosted macOS runner")
     if args.command != "send" and os.geteuid() != 0:
         raise RuntimeError("virtual wire setup/capture requires root")
-    config = Path(os.environ["USQUE_TUN_OBSERVER_CONFIG"])
+    config = Path(os.environ["GATE_TUN_OBSERVER_CONFIG"])
     directory = config.parent / "wire"
     if args.command == "setup":
         setup(directory)

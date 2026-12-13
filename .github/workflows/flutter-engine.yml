@@ -70,7 +70,7 @@ jobs:
             --parent "$env:RUNNER_TEMP" --parent "$env:LOCALAPPDATA"
           if ($LASTEXITCODE -ne 0) { throw "A fresh engine directory with at least 40 GiB free is required." }
           $engineDirectory = ($selectionText -join "`n" | ConvertFrom-Json).path
-          "USQUE_FLUTTER_ENGINE_ROOT=$engineDirectory" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "GATE_FLUTTER_ENGINE_ROOT=$engineDirectory" | Out-File -FilePath $env:GITHUB_ENV -Append
           $runEngineTests = "${{ matrix.architecture }}" -eq "x64"
           & ./tool/build_flutter_windows_engine.ps1 `
             -Architecture "${{ matrix.architecture }}" `
@@ -83,7 +83,7 @@ jobs:
         run: |
           $packageText = python tool/flutter_windows_engine_package.py pack `
             --architecture "${{ matrix.architecture }}" `
-            --build-root "$env:USQUE_FLUTTER_ENGINE_ROOT" `
+            --build-root "$env:GATE_FLUTTER_ENGINE_ROOT" `
             --output "$env:RUNNER_TEMP/engine-package/engine.zip"
           if ($LASTEXITCODE -ne 0) { throw "Engine package validation failed." }
           $package = $packageText -join "`n" | ConvertFrom-Json

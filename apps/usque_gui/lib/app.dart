@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/app_strings.dart';
-import 'core/usque_theme.dart';
+import 'core/gate_theme.dart';
 import 'models/app_models.dart';
 import 'screens/onboarding_screen.dart';
 import 'screens/shell_screen.dart';
@@ -33,8 +33,8 @@ typedef _BootstrapView = ({
   bool uiVisible,
 });
 
-class UsqueBootstrap extends StatefulWidget {
-  const UsqueBootstrap({
+class GateBootstrap extends StatefulWidget {
+  const GateBootstrap({
     super.key,
     this.engine,
     this.updateDownloader,
@@ -46,10 +46,10 @@ class UsqueBootstrap extends StatefulWidget {
   final TransitionBuilder? builder;
 
   @override
-  State<UsqueBootstrap> createState() => _UsqueBootstrapState();
+  State<GateBootstrap> createState() => _GateBootstrapState();
 }
 
-class _UsqueBootstrapState extends State<UsqueBootstrap>
+class _GateBootstrapState extends State<GateBootstrap>
     with WidgetsBindingObserver {
   late final AppController controller;
   late final PlatformShellBridge shellBridge;
@@ -151,8 +151,8 @@ class _UsqueBootstrapState extends State<UsqueBootstrap>
           return MaterialApp(
             title: 'Gate',
             debugShowCheckedModeBanner: false,
-            theme: UsqueTheme.light(),
-            darkTheme: UsqueTheme.dark(),
+            theme: GateTheme.light(),
+            darkTheme: GateTheme.dark(),
             themeMode: themeMode,
             locale: locale,
             localeListResolutionCallback: (locales, _) => AppStrings(

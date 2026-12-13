@@ -47,10 +47,10 @@ file(GLOB_RECURSE CORE_HEADERS CONFIGURE_DEPENDS
 set_source_files_properties(bridge.cpp "${CORE}/client/ovpncli.cpp"
     "${CORE}/openvpn/crypto/data_epoch.cpp" test_peer.cpp
     PROPERTIES OBJECT_DEPENDS "${CMAKE_CURRENT_SOURCE_DIR}/privacy_log.h;${CORE_HEADERS}")
-option(USQUE_INTEROP_TEST "Build the memory-only protocol test peer" OFF)
-if(USQUE_INTEROP_TEST)
+option(GATE_INTEROP_TEST "Build the memory-only protocol test peer" OFF)
+if(GATE_INTEROP_TEST)
     target_sources(usque_openvpn PRIVATE test_peer.cpp)
-    target_compile_definitions(usque_openvpn PRIVATE USQUE_INTEROP_TEST)
+    target_compile_definitions(usque_openvpn PRIVATE GATE_INTEROP_TEST)
 endif()
 if(WIN32)
     target_compile_definitions(usque_openvpn PRIVATE _WIN32_WINNT=0x0A00

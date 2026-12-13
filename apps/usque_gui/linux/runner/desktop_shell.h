@@ -1,5 +1,5 @@
-#ifndef USQUE_LINUX_DESKTOP_SHELL_H_
-#define USQUE_LINUX_DESKTOP_SHELL_H_
+#ifndef GATE_LINUX_DESKTOP_SHELL_H_
+#define GATE_LINUX_DESKTOP_SHELL_H_
 
 #include <flutter_linux/flutter_linux.h>
 #include <gtk/gtk.h>

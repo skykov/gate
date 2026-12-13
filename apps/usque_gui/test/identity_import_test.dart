@@ -4,12 +4,12 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/app.dart';
-import 'package:usque/core/user_facing_errors.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/scenarios.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:gate/app.dart';
+import 'package:gate/core/user_facing_errors.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/scenarios.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient, advanceToOnboardingIdentity;
 
@@ -78,13 +78,13 @@ class _ImportEngine extends FakeEngineClient
         'revision': 'r-$id',
         'bound_account_id': account,
         'settings': ScenarioSettings.fromProfile(
-          UsqueProfile.defaultProfile(),
+          GateProfile.defaultProfile(),
         ).toMap(),
       };
 
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<GateProfile> profiles,
     String activeProfileId,
   ) async {
     final base = await super.importLegacyProfiles(profiles, activeProfileId);
@@ -103,7 +103,7 @@ class _ImportEngine extends FakeEngineClient
 
   /// The Engine saves the file's pair as a scene bound to [profile]; the
   /// shared endpoint every account dials stays as it was.
-  void _saveImportedScene(UsqueProfile profile) {
+  void _saveImportedScene(GateProfile profile) {
     if (!savesScene) return;
     sceneLibrary.add(
       scene(
@@ -136,7 +136,7 @@ class _ImportEngine extends FakeEngineClient
 
   @override
   Future<InitialIdentityState> initializeIdentityFromConfiguration(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required String operationId,
     required IdentityConfigurationFile file,
     String? teamName,
@@ -154,7 +154,7 @@ class _ImportEngine extends FakeEngineClient
 
   @override
   Future<ProfileCatalog> createProfileFromConfiguration(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   }) async {
@@ -166,7 +166,7 @@ class _ImportEngine extends FakeEngineClient
     );
     _saveImportedScene(profile);
     return ProfileCatalog(
-      profiles: List<UsqueProfile>.unmodifiable(storedProfiles),
+      profiles: List<GateProfile>.unmodifiable(storedProfiles),
       activeProfileId: catalog.activeProfileId,
       identityStates: catalog.identityStates,
       identityStatuses: catalog.identityStatuses,
@@ -175,7 +175,7 @@ class _ImportEngine extends FakeEngineClient
 
   @override
   Future<void> provisionIdentityFromConfiguration(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   }) async {
@@ -439,19 +439,19 @@ void main() {
       () async {
         final engine = _ImportEngine(scenes: true)
           ..savesScene = true
-          ..missingIdentities.add(UsqueProfile.defaultProfileId);
+          ..missingIdentities.add(GateProfile.defaultProfileId);
         // A scene the account already had is not the one the import saved.
         engine.sceneLibrary.add(
           engine.scene(
             'existing',
             'Existing',
-            account: UsqueProfile.defaultProfileId,
+            account: GateProfile.defaultProfileId,
           ),
         );
         final controller = await _controller(engine);
         final shared = controller.sharedNetwork;
         expect(
-          controller.identityState(UsqueProfile.defaultProfileId),
+          controller.identityState(GateProfile.defaultProfileId),
           ProfileIdentityState.missing,
         );
 
@@ -466,7 +466,7 @@ void main() {
 
         expect(engine.imports.single.kind, 'provision');
         expect(
-          controller.identityState(UsqueProfile.defaultProfileId),
+          controller.identityState(GateProfile.defaultProfileId),
           ProfileIdentityState.ready,
         );
         expect(controller.sharedNetwork.endpointIpv4, shared.endpointIpv4);
@@ -581,7 +581,7 @@ void main() {
       SharedPreferences.setMockInitialValues(<String, Object>{
         'onboarding_complete': true,
       });
-      await tester.pumpWidget(UsqueBootstrap(engine: engine));
+      await tester.pumpWidget(GateBootstrap(engine: engine));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
@@ -790,7 +790,7 @@ void main() {
       SharedPreferences.setMockInitialValues(<String, Object>{
         'onboarding_complete': true,
       });
-      await tester.pumpWidget(UsqueBootstrap(engine: engine));
+      await tester.pumpWidget(GateBootstrap(engine: engine));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
@@ -811,9 +811,9 @@ void main() {
       tester,
     ) async {
       final engine = _ImportEngine()
-        ..missingIdentities.add(UsqueProfile.defaultProfileId)
+        ..missingIdentities.add(GateProfile.defaultProfileId)
         ..nextPick = _file();
-      await openRepair(tester, engine, UsqueProfile.defaultProfileId);
+      await openRepair(tester, engine, GateProfile.defaultProfileId);
 
       expect(find.text('Cloudflare Zero Trust'), findsNothing);
       expect(find.text('Import config.json'), findsOneWidget);
@@ -834,7 +834,7 @@ void main() {
       tester,
     ) async {
       final engine = _ImportEngine();
-      final id = UsqueProfile.defaultProfileId;
+      final id = GateProfile.defaultProfileId;
       engine
         ..missingIdentities.add(id)
         ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
@@ -872,7 +872,7 @@ void main() {
       tester,
     ) async {
       final engine = _ImportEngine(importCapability: false);
-      final id = UsqueProfile.defaultProfileId;
+      final id = GateProfile.defaultProfileId;
       engine
         ..missingIdentities.add(id)
         ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
@@ -895,7 +895,7 @@ void main() {
       'a Zero Trust account without its organization offers no import',
       (tester) async {
         final engine = _ImportEngine();
-        final id = UsqueProfile.defaultProfileId;
+        final id = GateProfile.defaultProfileId;
         engine
           ..missingIdentities.add(id)
           ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
@@ -931,7 +931,7 @@ void main() {
       SharedPreferences.setMockInitialValues(<String, Object>{
         'onboarding_complete': true,
       });
-      await tester.pumpWidget(UsqueBootstrap(engine: engine));
+      await tester.pumpWidget(GateBootstrap(engine: engine));
       await tester.pumpAndSettle();
       await tester.tap(
         find.descendant(
@@ -940,7 +940,7 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      const id = UsqueProfile.defaultProfileId;
+      const id = GateProfile.defaultProfileId;
       await tester.tap(find.byKey(const ValueKey('profile-menu-$id')));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('profile-menu-identity-$id')));
@@ -968,7 +968,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('config-export-confirm')));
       await tester.pumpAndSettle();
-      expect(engine.exported, const <String>[UsqueProfile.defaultProfileId]);
+      expect(engine.exported, const <String>[GateProfile.defaultProfileId]);
     });
 
     testWidgets('a Zero Trust account can export too, with its own warning', (
@@ -976,7 +976,7 @@ void main() {
     ) async {
       final engine = _ImportEngine()
         ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
-          UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+          GateProfile.defaultProfileId: const ProfileIdentityStatus(
             state: ProfileIdentityState.ready,
             licenseState: LicenseState.notApplicable,
             accountType: 'Zero Trust',
@@ -1006,7 +1006,7 @@ void main() {
     ) async {
       final engine = _ImportEngine(importCapability: false)
         ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
-          UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+          GateProfile.defaultProfileId: const ProfileIdentityStatus(
             state: ProfileIdentityState.ready,
             licenseState: LicenseState.notApplicable,
             accountType: 'Zero Trust',
@@ -1030,7 +1030,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('config-export')));
       await tester.pumpAndSettle();
       expect(find.text('Export config.json?'), findsNothing);
-      expect(engine.exported, const <String>[UsqueProfile.defaultProfileId]);
+      expect(engine.exported, const <String>[GateProfile.defaultProfileId]);
     });
   });
 
@@ -1042,7 +1042,7 @@ void main() {
       addTearDown(tester.view.resetPhysicalSize);
       SharedPreferences.setMockInitialValues(<String, Object>{});
       final engine = _ImportEngine()..nextPick = _file('{"id":"onboarding"}');
-      await tester.pumpWidget(UsqueBootstrap(engine: engine));
+      await tester.pumpWidget(GateBootstrap(engine: engine));
       await tester.pumpAndSettle();
       await advanceToOnboardingIdentity(tester);
 
@@ -1081,7 +1081,7 @@ void main() {
           name: 'config.json',
           bytes: bytes,
         );
-      await tester.pumpWidget(UsqueBootstrap(engine: engine));
+      await tester.pumpWidget(GateBootstrap(engine: engine));
       await tester.pumpAndSettle();
       await advanceToOnboardingIdentity(tester);
 
@@ -1109,14 +1109,14 @@ class _FailingImportEngine extends _ImportEngine {
 
   @override
   Future<ProfileCatalog> createProfileFromConfiguration(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   }) async => throw EngineException(code, 'secret detail from the backend');
 
   @override
   Future<void> provisionIdentityFromConfiguration(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   }) async => throw EngineException(code, 'secret detail from the backend');

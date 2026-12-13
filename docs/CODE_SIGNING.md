@@ -20,7 +20,7 @@ A v1.0.0 change of signing identity is a separate release. Until then, the pre-1
 ## Android developer verification
 
 Official Android releases require the package name
-`io.github.georgexie2333.usque` and current official release certificate to be
+`xyz.gate.vpn` and current official release certificate to be
 registered to a verified developer identity through
 [Android developer verification](https://developer.android.com/developer-verification).
 This is Usque's release policy; platform enforcement scope follows Android's

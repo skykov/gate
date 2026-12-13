@@ -150,9 +150,9 @@ the native build helper above first, replace the local config placeholder, and
 run only this named ignored test. Do not run the whole ignored suite.
 
 ```powershell
-$env:USQUE_LIVE_CHROME_PROBE = '1'
-$env:USQUE_LIVE_CONFIG = '<authorized local Usque config.json path>'
-$env:USQUE_LIVE_ENDPOINT = '162.159.199.2:443'
+$env:GATE_LIVE_CHROME_PROBE = '1'
+$env:GATE_LIVE_CONFIG = '<authorized local Usque config.json path>'
+$env:GATE_LIVE_ENDPOINT = '162.159.199.2:443'
 & .\target\debug\deps\usque_transport-bcbfd1bead1fc724.exe 'chrome_fingerprint_tests::live::cloudflare_accepts_chrome_h2_and_h3_without_tun' --exact --ignored --nocapture --test-threads=1
 ```
 
@@ -284,9 +284,9 @@ foreach ($maskAes in @($false, $true)) {
     $start.ArgumentList.Add('--ignored')
     $start.ArgumentList.Add('--nocapture')
     $start.ArgumentList.Add('--test-threads=1')
-    $start.Environment['USQUE_LIVE_CHROME_PROBE'] = '1'
-    $start.Environment['USQUE_LIVE_CONFIG'] = $probeConfig
-    $start.Environment['USQUE_LIVE_ENDPOINT'] = '162.159.199.2:443'
+    $start.Environment['GATE_LIVE_CHROME_PROBE'] = '1'
+    $start.Environment['GATE_LIVE_CONFIG'] = $probeConfig
+    $start.Environment['GATE_LIVE_ENDPOINT'] = '162.159.199.2:443'
     $start.Environment.Remove('OPENSSL_ia32cap') | Out-Null
     if ($maskAes) {
         $start.Environment['OPENSSL_ia32cap'] = '~0x200000000000000'

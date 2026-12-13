@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/geo_direct_settings_screen.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/save_changes_bar.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/geo_direct_settings_screen.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/save_changes_bar.dart';
 
 import 'audit_forms_test.dart' show FormEngine;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -214,7 +214,7 @@ void main() {
       });
       final engine = AdsEngine()..legacyProfilesImported = true;
       engine.storedProfiles = [
-        UsqueProfile.defaultProfile().copyWith(
+        GateProfile.defaultProfile().copyWith(
           routing: const RoutingSettings(adsEnabled: true),
         ),
       ];

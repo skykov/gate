@@ -4,10 +4,10 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -19,7 +19,7 @@ class CongestionSaveEngine extends FakeEngineClient {
   final runtimeReconfigure = Completer<void>();
 
   @override
-  Future<void> reconfigureActiveProfile(UsqueProfile profile) async {
+  Future<void> reconfigureActiveProfile(GateProfile profile) async {
     reconfigurations++;
     await runtimeReconfigure.future;
     await super.reconfigureActiveProfile(profile);
@@ -33,14 +33,14 @@ Uint8List response(int field, Uint8List payload) => codec.frame(
       .takeBytes(),
 );
 
-UsqueProfile decodeProfile(Uint8List payload) => codec
+GateProfile decodeProfile(Uint8List payload) => codec
     .requireProfileCatalog(
       codec.decodeResponse(
         response(
           12,
           (ControlPayloadWriter()
                 ..message(1, payload)
-                ..string(2, UsqueProfile.defaultProfileId))
+                ..string(2, GateProfile.defaultProfileId))
               .takeBytes(),
         ),
         'cc',
@@ -52,11 +52,11 @@ UsqueProfile decodeProfile(Uint8List payload) => codec
 void main() {
   test('four exact values round-trip JSON and appended protobuf field 18', () {
     for (final algorithm in CongestionControlAlgorithm.values) {
-      final profile = UsqueProfile.defaultProfile().copyWith(
+      final profile = GateProfile.defaultProfile().copyWith(
         congestionControl: algorithm,
       );
       expect(
-        UsqueProfile.fromMap(profile.toMap()).congestionControl,
+        GateProfile.fromMap(profile.toMap()).congestionControl,
         algorithm,
       );
       final encoded = codec.encodeProfile(profile);
@@ -71,20 +71,20 @@ void main() {
         CongestionControlAlgorithm.cubic,
       );
     }
-    final legacy = UsqueProfile.defaultProfile().toMap()
+    final legacy = GateProfile.defaultProfile().toMap()
       ..remove('congestion_control');
     expect(
-      UsqueProfile.fromMap(legacy).congestionControl,
+      GateProfile.fromMap(legacy).congestionControl,
       CongestionControlAlgorithm.cubic,
     );
-    final encoded = codec.encodeProfile(UsqueProfile.defaultProfile());
+    final encoded = codec.encodeProfile(GateProfile.defaultProfile());
     expect(
       decodeProfile(encoded.sublist(0, encoded.length - 6)).congestionControl,
       CongestionControlAlgorithm.cubic,
     );
     for (final value in ['bbr2', 'BBR3', 'unknown', null, 4]) {
       expect(
-        () => UsqueProfile.fromMap({...legacy, 'congestion_control': value}),
+        () => GateProfile.fromMap({...legacy, 'congestion_control': value}),
         throwsFormatException,
       );
     }

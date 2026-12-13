@@ -98,7 +98,7 @@ jobs:
           set -euo pipefail
           binary=$(cat "$RUNNER_TEMP/agent-test-path")
           test_name=macos::utun::tests::disposable_mac_real_utun_descriptor_handoff
-          sudo -n /usr/bin/env USQUE_DISPOSABLE_MAC=1 "$binary" \
+          sudo -n /usr/bin/env GATE_DISPOSABLE_MAC=1 "$binary" \
             --ignored --exact "$test_name" --test-threads=1 --format=pretty --color=never \
             | tee "$RUNNER_TEMP/utun-result.txt"
           grep -Fx "test $test_name ... ok" "$RUNNER_TEMP/utun-result.txt"
@@ -176,7 +176,7 @@ jobs:
             throw "Flutter revision mismatch."
           }
           (Join-Path $flutter "bin") | Out-File -FilePath $env:GITHUB_PATH -Append
-          "USQUE_FLUTTER_ROOT=$flutter" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "GATE_FLUTTER_ROOT=$flutter" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Install pinned Rust and native build tools
         shell: pwsh
@@ -226,7 +226,7 @@ jobs:
           }
           $properties = @(
             "sdk.dir=$(& $escape $androidSdk)"
-            "flutter.sdk=$(& $escape $env:USQUE_FLUTTER_ROOT)"
+            "flutter.sdk=$(& $escape $env:GATE_FLUTTER_ROOT)"
           )
           Set-Content apps/usque_gui/android/local.properties $properties -Encoding utf8NoBOM
 
@@ -259,7 +259,7 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python tool/flutter_windows_engine.py verify-framework "$env:USQUE_FLUTTER_ROOT"
+          python tool/flutter_windows_engine.py verify-framework "$env:GATE_FLUTTER_ROOT"
           if ($LASTEXITCODE -ne 0) { throw "Flutter framework and engine recipe differ." }
           $engineDirectory = Join-Path $env:RUNNER_TEMP ("engine-package-" + [Guid]::NewGuid().ToString("N"))
           $restoreText = python tool/flutter_windows_release_engine.py restore `
@@ -272,11 +272,11 @@ jobs:
           }
           if ($legacyExit -eq 0) {
             $restore = $restoreText -join "`n" | ConvertFrom-Json
-            "USQUE_ENGINE_RESTORE_MODE=legacy" | Out-File -FilePath $env:GITHUB_ENV -Append
+            "GATE_ENGINE_RESTORE_MODE=legacy" | Out-File -FilePath $env:GITHUB_ENV -Append
             "Reused verified engine: artifact $($restore.artifact_id), producer run $($restore.producer_run_id)" |
               Out-File -FilePath $env:GITHUB_STEP_SUMMARY -Append
           } else {
-            "USQUE_ENGINE_RESTORE_MODE=current" | Out-File -FilePath $env:GITHUB_ENV -Append
+            "GATE_ENGINE_RESTORE_MODE=current" | Out-File -FilePath $env:GITHUB_ENV -Append
             $restoreText = python tool/flutter_windows_engine_package.py restore `
               --architecture "${{ matrix.flutter_arch }}" --destination $engineDirectory
             if ($LASTEXITCODE -ne 0) { throw "Engine package integrity or provenance validation failed." }
@@ -295,13 +295,13 @@ jobs:
                 -Python "${{ steps.python.outputs.python-path }}"
             }
           }
-          "USQUE_FLUTTER_ENGINE_ROOT=$engineDirectory" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "GATE_FLUTTER_ENGINE_ROOT=$engineDirectory" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Build Flutter Windows Release
         working-directory: apps/usque_gui
         shell: pwsh
         run: |
-          $engineSource = Join-Path $env:USQUE_FLUTTER_ENGINE_ROOT "flutter/engine/src"
+          $engineSource = Join-Path $env:GATE_FLUTTER_ENGINE_ROOT "flutter/engine/src"
           $engineRecipe = Get-Content ../../tool/flutter_windows_engine_manifest.json -Raw | ConvertFrom-Json
           $localEngine = $engineRecipe.architectures."${{ matrix.flutter_arch }}"
           $engineArguments = @("--local-engine-src-path=$engineSource", "--local-engine=$localEngine", "--local-engine-host=$localEngine")
@@ -330,10 +330,10 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Flutter symbol validation failed." }
           $engineSymbols = Join-Path $env:RUNNER_TEMP "flutter-symbol-archives/windows-engine-${{ matrix.variant }}"
           New-Item -ItemType Directory -Path $engineSymbols -Force | Out-Null
-          Copy-Item (Join-Path $env:USQUE_FLUTTER_ENGINE_ROOT "engine-build-${{ matrix.flutter_arch }}.json") $engineSymbols
+          Copy-Item (Join-Path $env:GATE_FLUTTER_ENGINE_ROOT "engine-build-${{ matrix.flutter_arch }}.json") $engineSymbols
           Copy-Item (Join-Path $engineSource "out/$localEngine/flutter_windows.dll.pdb") $engineSymbols
-          if ($env:USQUE_ENGINE_RESTORE_MODE -eq 'legacy') {
-            Copy-Item (Join-Path $env:USQUE_FLUTTER_ENGINE_ROOT "engine-restore.json") $engineSymbols
+          if ($env:GATE_ENGINE_RESTORE_MODE -eq 'legacy') {
+            Copy-Item (Join-Path $env:GATE_FLUTTER_ENGINE_ROOT "engine-restore.json") $engineSymbols
           }
 
       # These tests use fake engines and inert shell fixtures, not a live VPN.
@@ -355,14 +355,14 @@ jobs:
           $directory = (
             Resolve-Path "apps/usque_gui/build/windows/${{ matrix.flutter_arch }}/runner/Release"
           ).Path
-          if ($env:USQUE_ENGINE_RESTORE_MODE -eq 'legacy') {
+          if ($env:GATE_ENGINE_RESTORE_MODE -eq 'legacy') {
             python tool/flutter_windows_release_engine.py verify-staged `
-              --dll (Join-Path $directory "flutter_windows.dll") --build-root "$env:USQUE_FLUTTER_ENGINE_ROOT" `
+              --dll (Join-Path $directory "flutter_windows.dll") --build-root "$env:GATE_FLUTTER_ENGINE_ROOT" `
               --architecture "${{ matrix.flutter_arch }}" --commit "$env:GITHUB_SHA"
           } else {
             python tool/flutter_windows_engine.py verify-staged `
               --dll (Join-Path $directory "flutter_windows.dll") `
-              --build-manifest (Join-Path $env:USQUE_FLUTTER_ENGINE_ROOT "engine-build-${{ matrix.flutter_arch }}.json") `
+              --build-manifest (Join-Path $env:GATE_FLUTTER_ENGINE_ROOT "engine-build-${{ matrix.flutter_arch }}.json") `
               --architecture "${{ matrix.flutter_arch }}"
           }
           if ($LASTEXITCODE -ne 0) { throw "Application does not contain the verified patched engine." }
@@ -492,11 +492,11 @@ jobs:
       - name: Build split and universal Release APKs without release secrets
         working-directory: apps/usque_gui
         env:
-          USQUE_ANDROID_ABI: all
-          USQUE_ANDROID_KEYSTORE: ${{ runner.temp }}/usque-build-only.jks
-          USQUE_ANDROID_STORE_PASSWORD: usque-build-only-password
-          USQUE_ANDROID_KEY_ALIAS: usque-build-only
-          USQUE_ANDROID_KEY_PASSWORD: usque-build-only-password
+          GATE_ANDROID_ABI: all
+          GATE_ANDROID_KEYSTORE: ${{ runner.temp }}/usque-build-only.jks
+          GATE_ANDROID_STORE_PASSWORD: usque-build-only-password
+          GATE_ANDROID_KEY_ALIAS: usque-build-only
+          GATE_ANDROID_KEY_PASSWORD: usque-build-only-password
         run: |
           set -euo pipefail
           symbol_root="$RUNNER_TEMP/flutter-symbols-android"

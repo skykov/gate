@@ -3,16 +3,16 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/l10n/l4.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/screens/proxy_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/network_settings_controller.dart';
-import 'package:usque/widgets/home_desktop_controls.dart';
-import 'package:usque/widgets/save_changes_bar.dart';
+import 'package:gate/core/l10n/l4.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/screens/chain_proxy_screen.dart';
+import 'package:gate/screens/proxy_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/network_settings_controller.dart';
+import 'package:gate/widgets/home_desktop_controls.dart';
+import 'package:gate/widgets/save_changes_bar.dart';
 
 import 'chain_proxy_test.dart' show ChainEngine, chooseSource;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -28,8 +28,8 @@ ChainExitSettings _selection(ChainSource source, {bool enabled = true}) =>
       revision: source == ChainSource.vpnGate ? null : 'revision-1',
     );
 
-UsqueProfile _initial({DataPlaneMode mode = DataPlaneMode.connectIp}) =>
-    UsqueProfile.defaultProfile().copyWith(
+GateProfile _initial({DataPlaneMode mode = DataPlaneMode.connectIp}) =>
+    GateProfile.defaultProfile().copyWith(
       dataPlane: mode,
       chainExit: _selection(ChainSource.httpProxy),
       dnsIpv4: '9.9.9.9',
@@ -42,7 +42,7 @@ UsqueProfile _initial({DataPlaneMode mode = DataPlaneMode.connectIp}) =>
     );
 
 class _TransitionEngine extends ChainEngine {
-  final edits = <(UsqueProfile, List<String>)>[];
+  final edits = <(GateProfile, List<String>)>[];
   Completer<void>? firstSaveBarrier;
   bool rejectSave = false;
 
@@ -67,7 +67,7 @@ class _TransitionEngine extends ChainEngine {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> changedFields,
   ) async {
     edits.add((values, List.of(changedFields)));
@@ -94,7 +94,7 @@ class _TransitionEngine extends ChainEngine {
 
 NetworkSettingsController _controller(
   _TransitionEngine engine,
-  UsqueProfile profile,
+  GateProfile profile,
 ) {
   engine.storedProfiles = [profile];
   final controller = NetworkSettingsController(engine)
@@ -111,7 +111,7 @@ NetworkSettingsController _controller(
   return controller;
 }
 
-void _expectDnsAddresses(UsqueProfile actual, UsqueProfile original) {
+void _expectDnsAddresses(GateProfile actual, GateProfile original) {
   expect(actual.dnsIpv4, original.dnsIpv4);
   expect(actual.dnsIpv6, original.dnsIpv6);
   expect(actual.proxy.dnsIpv4, original.proxy.dnsIpv4);
@@ -121,7 +121,7 @@ void _expectDnsAddresses(UsqueProfile actual, UsqueProfile original) {
 Future<AppController> _host(
   WidgetTester tester,
   _TransitionEngine engine,
-  UsqueProfile profile,
+  GateProfile profile,
   Widget Function(AppController) page, {
   LocalePreference locale = LocalePreference.english,
 }) async {

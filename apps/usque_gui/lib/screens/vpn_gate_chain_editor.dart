@@ -72,22 +72,22 @@ class VpnGateChainEditor extends StatefulWidget {
   /// Whether another source on the chain page holds an unapplied draft, so
   /// leaving the page still asks before discarding it.
   final bool otherPending;
-  final UsqueProfile? draftProfile;
-  final ValueChanged<UsqueProfile>? onDraftSelected;
+  final GateProfile? draftProfile;
+  final ValueChanged<GateProfile>? onDraftSelected;
   final ScenarioGateLease? preparedGateDraft;
   final ValueChanged<ScenarioGateLease?>? onDraftGateLease;
   final ScenarioGateLease? retainedGateDraft;
   final ValueChanged<ScenarioGateLease>? onRetainPreparedGate;
 
   /// Whether [draft] would change what is stored, seen from the chain page.
-  static bool chainPending(UsqueProfile profile, VpnGateSettings draft) =>
+  static bool chainPending(GateProfile profile, VpnGateSettings draft) =>
       draft != chainBaseline(profile);
 
   /// The stored settings as the chain page sees them: the page switch belongs
   /// to the chain as a whole, and a server counts as selected only while
   /// VPN Gate is the stored source. Looking at this source while another one
   /// is stored is therefore not an edit; picking a server is.
-  static VpnGateSettings chainBaseline(UsqueProfile profile) =>
+  static VpnGateSettings chainBaseline(GateProfile profile) =>
       profile.chainSource == ChainSource.vpnGate
       ? profile.vpnGate.copyWith(enabled: profile.chainEnabled)
       : VpnGateSettings(enabled: profile.chainEnabled);
@@ -130,7 +130,7 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
   bool get _foreground => _appResumed && widget.active;
   bool _accepted = false;
   bool get _sceneDraft => widget.draftProfile != null;
-  UsqueProfile get _profile => widget.draftProfile ?? _controller.activeProfile;
+  GateProfile get _profile => widget.draftProfile ?? _controller.activeProfile;
   ScenarioGateLease? _borrowedReference(VpnGateSettings selection) {
     if (!_sceneDraft || !selection.hasSelection) return null;
     final references = [

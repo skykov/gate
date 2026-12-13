@@ -4,7 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../core/app_strings.dart';
 import '../core/country_strings.dart';
 import '../core/iso_countries.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../state/app_controller.dart';
 import '../widgets/ads_rules_section.dart';
@@ -78,7 +78,7 @@ class _GeoDirectSettingsScreenState extends State<GeoDirectSettingsScreen> {
     widget.controller.refreshGeoRules();
   }
 
-  void _load(UsqueProfile profile) {
+  void _load(GateProfile profile) {
     _enabled = profile.geoDirectCountries.toSet();
     _routing = profile.routing;
     if (!_customAvailable && _routing.rules.isEmpty) {
@@ -405,7 +405,7 @@ class _GeoDirectSettingsScreenState extends State<GeoDirectSettingsScreen> {
               shrinkWrap: true,
               itemCount: countries.length,
               separatorBuilder: (context, _) =>
-                  Divider(height: 1, color: UsqueTokens.of(context).hairline),
+                  Divider(height: 1, color: GateTokens.of(context).hairline),
               itemBuilder: (context, index) {
                 final country = countries[index];
                 final entry = byCode[country.code];

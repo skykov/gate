@@ -239,7 +239,7 @@
           "bytes": 17547,
           "sha256": "fc5df19ac1042b6edc8d66aa2c0b2ef9ff7a9b676b92f0ed1bf87160fe344b9c"
         },
-        "data/flutter_assets/assets/branding/usque-ui-icon.png": {
+        "data/flutter_assets/assets/branding/gate-ui-icon.png": {
           "bytes": 45068,
           "sha256": "b5d369b610f84c4ec4843e88d617decf7c531bf955dd8b3eeff0f618ef6bcfe5"
         },
@@ -1384,7 +1384,7 @@
           "bytes": 17620,
           "sha256": "e4a5bd86f38a16c159ea106f9052d8a49e672ed9b52fe05a9b5c55a9574db2df"
         },
-        "data/flutter_assets/assets/branding/usque-ui-icon.png": {
+        "data/flutter_assets/assets/branding/gate-ui-icon.png": {
           "bytes": 45068,
           "sha256": "b5d369b610f84c4ec4843e88d617decf7c531bf955dd8b3eeff0f618ef6bcfe5"
         },
@@ -2533,7 +2533,7 @@
           "bytes": 17750,
           "sha256": "cb8dbc089aa68650cdaa0b35d2314fcdd9ad2c785874048bce3b7342bdfc37d1"
         },
-        "data/flutter_assets/assets/branding/usque-ui-icon.png": {
+        "data/flutter_assets/assets/branding/gate-ui-icon.png": {
           "bytes": 45068,
           "sha256": "b5d369b610f84c4ec4843e88d617decf7c531bf955dd8b3eeff0f618ef6bcfe5"
         },

@@ -4,8 +4,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/app_strings.dart';
 import '../../core/chain_home_status.dart';
 import '../../core/connection_presentation.dart';
-import '../../core/usque_motion.dart';
-import '../../core/usque_theme.dart';
+import '../../core/gate_motion.dart';
+import '../../core/gate_theme.dart';
 import '../../models/app_models.dart';
 import '../../state/app_controller.dart';
 import '../common.dart';
@@ -160,7 +160,7 @@ class HomeConnectionHero extends StatelessWidget {
         chainStatus.drivesHome ? chainStatus.labelKey : view.phase,
       ),
       color: presentation.indicatorColor(
-        UsqueTokens.of(context),
+        GateTokens.of(context),
         theme.colorScheme,
       ),
       centered: compact,
@@ -194,18 +194,18 @@ class HomeConnectionHero extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               Center(child: ring(size)),
-              const SizedBox(height: UsqueSpace.m),
+              const SizedBox(height: GateSpace.m),
               headline,
               // A failure is explained by the banner below, not a location.
               if (!error) ...[
-                const SizedBox(height: UsqueSpace.xs - 2),
+                const SizedBox(height: GateSpace.xs - 2),
                 _CompactSessionLine(controller: controller),
               ],
-              const SizedBox(height: UsqueSpace.m),
+              const SizedBox(height: GateSpace.m),
               ?banner,
               if (retry != null) ...[
                 Center(child: retry),
-                const SizedBox(height: UsqueSpace.m),
+                const SizedBox(height: GateSpace.m),
               ],
             ],
           );
@@ -222,12 +222,12 @@ class HomeConnectionHero extends StatelessWidget {
           strings: strings,
           onOpen: controller.openAccounts,
         ),
-        const SizedBox(height: UsqueSpace.xs),
+        const SizedBox(height: GateSpace.xs),
         headline,
-        const SizedBox(height: UsqueSpace.s),
+        const SizedBox(height: GateSpace.s),
         _DesktopSessionReadout(controller: controller),
         if (retry != null) ...[
-          const SizedBox(height: UsqueSpace.m),
+          const SizedBox(height: GateSpace.m),
           Align(alignment: AlignmentDirectional.centerStart, child: retry),
         ],
       ],
@@ -237,7 +237,7 @@ class HomeConnectionHero extends StatelessWidget {
       body = Row(
         children: [
           ring(size),
-          const SizedBox(width: UsqueSpace.xl),
+          const SizedBox(width: GateSpace.xl),
           Expanded(child: session),
         ],
       );
@@ -247,7 +247,7 @@ class HomeConnectionHero extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Center(child: ring(constraints.maxWidth.clamp(180.0, 260.0))),
-            const SizedBox(height: UsqueSpace.l),
+            const SizedBox(height: GateSpace.l),
             session,
           ],
         ),
@@ -268,8 +268,8 @@ class HomeConnectionHero extends StatelessWidget {
         else
           body,
         if (footer case final footer?) ...[
-          const SizedBox(height: UsqueSpace.m),
-          Divider(height: 1, color: UsqueTokens.of(context).hairline),
+          const SizedBox(height: GateSpace.m),
+          Divider(height: 1, color: GateTokens.of(context).hairline),
           footer,
         ],
       ],
@@ -325,8 +325,8 @@ class _StatusHeadline extends StatelessWidget {
         children: [
           ExcludeSemantics(
             child: AnimatedContainer(
-              duration: UsqueMotion.of(context, UsqueMotion.base),
-              curve: UsqueMotion.standard,
+              duration: GateMotion.of(context, GateMotion.base),
+              curve: GateMotion.standard,
               width: lampSize,
               height: lampSize,
               decoration: BoxDecoration(
@@ -341,7 +341,7 @@ class _StatusHeadline extends StatelessWidget {
               ),
             ),
           ),
-          const SizedBox(width: UsqueSpace.s - 2),
+          const SizedBox(width: GateSpace.s - 2),
           Flexible(
             child: FadeThroughSwitcher(
               alignment: centered
@@ -390,7 +390,7 @@ class _AccountEyebrow extends StatelessWidget {
             key: const ValueKey('home-active-account'),
             children: [
               Icon(LucideIcons.circleUserRound, size: 16, color: muted),
-              const SizedBox(width: UsqueSpace.xs - 2),
+              const SizedBox(width: GateSpace.xs - 2),
               Flexible(
                 child: Text(
                   name,
@@ -466,13 +466,13 @@ class _DesktopSessionReadout extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(label, style: theme.textTheme.bodySmall?.copyWith(color: muted)),
-          const SizedBox(height: UsqueSpace.xxs),
+          const SizedBox(height: GateSpace.xxs),
           value,
         ],
       );
       Widget reading(String? value) => value == null
           ? const EmptyValue(label: '—')
-          : Text(value, style: UsqueTheme.readout(context, size: 15));
+          : Text(value, style: GateTheme.readout(context, size: 15));
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         mainAxisSize: MainAxisSize.min,
@@ -481,10 +481,10 @@ class _DesktopSessionReadout extends StatelessWidget {
             key: const ValueKey('home-exit-location'),
             children: [
               Icon(LucideIcons.mapPin, size: 16, color: muted),
-              const SizedBox(width: UsqueSpace.xs),
+              const SizedBox(width: GateSpace.xs),
               if (view.connected) ...[
                 CountryFlag(countryCode: view.countryCode),
-                const SizedBox(width: UsqueSpace.xs),
+                const SizedBox(width: GateSpace.xs),
               ],
               Expanded(
                 child: Text(
@@ -500,10 +500,10 @@ class _DesktopSessionReadout extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: UsqueSpace.l - 4),
+          const SizedBox(height: GateSpace.l - 4),
           Wrap(
-            spacing: UsqueSpace.l,
-            runSpacing: UsqueSpace.s,
+            spacing: GateSpace.l,
+            runSpacing: GateSpace.s,
             children: [
               metric(strings.get('protocol'), reading(view.transport)),
               metric(strings.get('address_family'), reading(view.family)),
@@ -511,12 +511,12 @@ class _DesktopSessionReadout extends StatelessWidget {
                 strings.get('duration'),
                 LiveDuration(
                   since: view.since,
-                  style: UsqueTheme.readout(context, size: 15),
+                  style: GateTheme.readout(context, size: 15),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: UsqueSpace.l - 4),
+          const SizedBox(height: GateSpace.l - 4),
           ScenarioHomeLink(controller: controller),
           EndpointSubscriptionHomeLink(controller: controller),
           HomeProtectionLine(
@@ -560,11 +560,11 @@ class HomeProtectionLine extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       children: [
         ExcludeSemantics(child: Icon(icon, size: 16, color: iconColor)),
-        const SizedBox(width: UsqueSpace.xs - 2),
+        const SizedBox(width: GateSpace.xs - 2),
         // Long translations wrap the value under its label.
         Flexible(
           child: Wrap(
-            spacing: UsqueSpace.xs - 2,
+            spacing: GateSpace.xs - 2,
             children: [
               Text(
                 label,
@@ -588,8 +588,8 @@ class HomeProtectionLine extends StatelessWidget {
     return Wrap(
       key: const ValueKey('home-protection'),
       crossAxisAlignment: WrapCrossAlignment.center,
-      spacing: UsqueSpace.m,
-      runSpacing: UsqueSpace.xs,
+      spacing: GateSpace.m,
+      runSpacing: GateSpace.xs,
       children: [
         item(
           icon,
@@ -644,8 +644,8 @@ class _CompactSessionLine extends StatelessWidget {
         key: const ValueKey('home-exit-location'),
         alignment: WrapAlignment.center,
         crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: UsqueSpace.xs,
-        runSpacing: UsqueSpace.xxs,
+        spacing: GateSpace.xs,
+        runSpacing: GateSpace.xxs,
         children: [
           Tooltip(
             message: '${strings.get('home_exit_region')}: ${view.location}',
@@ -653,7 +653,7 @@ class _CompactSessionLine extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 CountryFlag(countryCode: view.countryCode),
-                const SizedBox(width: UsqueSpace.xs),
+                const SizedBox(width: GateSpace.xs),
                 Flexible(
                   child: Text(
                     view.location,
@@ -678,7 +678,7 @@ class _CompactSessionLine extends StatelessWidget {
               label: strings.get('duration'),
               child: LiveDuration(
                 since: view.since,
-                style: UsqueTheme.readout(context, size: 14, color: muted),
+                style: GateTheme.readout(context, size: 14, color: muted),
               ),
             ),
           ],

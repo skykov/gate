@@ -115,7 +115,7 @@ flutter build linux --release --no-pub -t lib/main.dart
 flutter build apk --debug --config-only --no-pub
 ```
 
-From `apps/usque_gui/android`, with `USQUE_ANDROID_ABI=arm64-v8a` for the final
+From `apps/usque_gui/android`, with `GATE_ANDROID_ABI=arm64-v8a` for the final
 JNI compile-only dependency of the Kotlin gates:
 
 ```shell
@@ -180,7 +180,7 @@ page CSP or server acceptance. Record their harness/source identity if used.
 | Windows WebView2 SDK | Microsoft.Web.WebView2 `1.0.4258.31`; headers/static loader only, installed runtime required |
 | SDK package SHA-256 | `56f7f4b8bf9aee4b8efefbbdd4f67d5f74ebd1b100ed0806da71bf76af481aa9` |
 | SDK digest provenance | Fixed bytes retrieved from the official HTTPS NuGet package; no independent official SHA-512 verification was obtained |
-| SDK build policy | Hash-checked CMake extraction, optional local `USQUE_WEBVIEW2_NUPKG` still requires the same hash; no browser runtime installation |
+| SDK build policy | Hash-checked CMake extraction, optional local `GATE_WEBVIEW2_NUPKG` still requires the same hash; no browser runtime installation |
 | SDK license | [Microsoft notice](../apps/usque_gui/windows/runner/WebView2-LICENSE.txt), installed with the Windows payload |
 | Linux WebView | Dynamic system WebKitGTK 4.1/4.0; mandatory ephemeral context and required API symbols, otherwise unavailable |
 | Android WebView | App-default system WebView profile, normal open/close cookie and WebStorage cleanup; no ephemeral/process-death cleanup claim; per-job one-use message port |
@@ -1263,7 +1263,7 @@ and Flutter pins. These are workstation checks, not protected-runner evidence.
 | Linux `flutter test --no-pub --tags linux-golden` | passed | 19 exact bitmap comparisons; no baselines changed |
 | Linux `flutter build linux --debug --no-pub -t lib/main_preview.dart`; `flutter build linux --release --no-pub -t lib/main.dart` | passed | Both preview and production runner; final WebKit symbol correction rebuilt |
 | Linux CMake socket, Proton policy, preferences, startup-I/O and NetworkManager fixture targets | passed | Corresponding inert executables completed; no system networking changed |
-| `USQUE_NM_DNS_FIXTURE=... cargo test --locked -p usque-agent --lib private_network_manager_bus -- --ignored` | passed | One explicitly selected private D-Bus test; synthetic NetworkManager only |
+| `GATE_NM_DNS_FIXTURE=... cargo test --locked -p usque-agent --lib private_network_manager_bus -- --ignored` | passed | One explicitly selected private D-Bus test; synthetic NetworkManager only |
 | `python -m unittest discover -s tool -p "test_linux_package.py" -v` | passed | 20 tests, one skip; no package installation |
 | `pwsh -NoProfile -File tool/check_source.ps1` | passed | Complete aggregate gate, after supported Windows native initialization |
 | `buf lint`; `buf format --exit-code --diff` | passed | Append-only capability field 52 |
@@ -1356,7 +1356,7 @@ Cargo cache. Logs and generated artifacts remain ignored local files.
 | Linux locked pub resolution, format and analyzer checks; `flutter test --no-pub --exclude-tags golden`; `flutter test --no-pub --tags linux-golden` | passed; 1,203 widget tests, one skip; 19 goldens |
 | Linux `flutter build linux --debug --no-pub -t lib/main_preview.dart`; `flutter build linux --release --no-pub -t lib/main.dart` | passed |
 | Linux CMake socket, Proton policy/resource, preferences, startup-I/O and NetworkManager fixtures | passed; resource fixture covers network/TLS errors, policy exclusions and stale callbacks |
-| `USQUE_NM_DNS_FIXTURE=... cargo test --locked -p usque-agent --lib private_network_manager_bus -- --ignored`; `python -m unittest discover -s tool -p "test_linux_package.py" -v` | passed; one private D-Bus test; 20 package tests, one skip |
+| `GATE_NM_DNS_FIXTURE=... cargo test --locked -p usque-agent --lib private_network_manager_bus -- --ignored`; `python -m unittest discover -s tool -p "test_linux_package.py" -v` | passed; one private D-Bus test; 20 package tests, one skip |
 | `pwsh -NoProfile -File tool/check_source.ps1` | passed |
 | `python tool/check_repository_policy.py`; `git diff --check` | passed |
 
@@ -1416,7 +1416,7 @@ The server-name cache is bounded and contains only display metadata.
 | Linux locked pub resolution, Dart format, `flutter analyze --no-pub`, `flutter test --no-pub --exclude-tags golden`; `flutter test --no-pub --tags linux-golden` | passed; 1,207 widget tests, one skip; 19 goldens |
 | `flutter build linux --debug --no-pub -t lib/main_preview.dart`; `flutter build linux --release --no-pub -t lib/main.dart` | passed |
 | Linux CMake socket, Proton policy/resource, preferences and startup-I/O fixtures from `CONTRIBUTING.md` | passed |
-| `USQUE_NM_DNS_FIXTURE=... cargo test --locked -p usque-agent --lib private_network_manager_bus -- --ignored`; `python -m unittest discover -s tool -p "test_linux_package.py" -v` | passed; one private D-Bus test; 20 package tests, one skip |
+| `GATE_NM_DNS_FIXTURE=... cargo test --locked -p usque-agent --lib private_network_manager_bus -- --ignored`; `python -m unittest discover -s tool -p "test_linux_package.py" -v` | passed; one private D-Bus test; 20 package tests, one skip |
 | `pwsh -NoProfile -File tool/check_source.ps1` | passed |
 | `python tool/check_repository_policy.py`; `git diff --check` | passed |
 

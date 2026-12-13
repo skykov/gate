@@ -23,7 +23,7 @@ final class DNSProxyProvider: NEDNSProxyProvider {
     }
     private func request(_ data:Data,peer:String)->Data {
         do {
-            guard [ProviderIdentity.control,ProviderIdentity.prefix,"io.github.georgexie2333.usque.engine"].contains(peer) else { throw NativeFailure.permissionDenied }
+            guard [ProviderIdentity.control,ProviderIdentity.prefix,"xyz.gate.vpn.engine"].contains(peer) else { throw NativeFailure.permissionDenied }
             if let object = try JSONSerialization.jsonObject(with:data) as? [String:Any],object["native_action"] as? String == "snapshot" { return encodeJSON(["accepted":true,"snapshot":state.snapshot()]) }
             let envelope = try ControlEnvelope(data)
             return try state.transact(envelope) {

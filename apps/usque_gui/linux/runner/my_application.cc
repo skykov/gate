@@ -9,7 +9,7 @@
 #include "desktop_shell.h"
 #include "startup_observation.h"
 
-#ifdef USQUE_PREVIEW
+#ifdef GATE_PREVIEW
 constexpr const char* kWindowTitle = "Gate UI preview";
 #else
 constexpr const char* kWindowTitle = "Gate";
@@ -90,7 +90,7 @@ static void my_application_activate(GApplication* application) {
   gtk_widget_realize(GTK_WIDGET(view));
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
-#ifndef USQUE_PREVIEW
+#ifndef GATE_PREVIEW
   usque_register_desktop_shell(GTK_APPLICATION(application), window,
       fl_engine_get_binary_messenger(fl_view_get_engine(view)));
 #endif
@@ -127,7 +127,7 @@ static gboolean my_application_local_command_line(GApplication* application,
 
 static void my_application_open(GApplication* application, GFile** files, gint count, const gchar*) {
   g_application_activate(application);
-#ifndef USQUE_PREVIEW
+#ifndef GATE_PREVIEW
   for (gint i = 0; i < count; ++i) {
     g_autofree gchar* uri = g_file_get_uri(files[i]);
     usque_desktop_open_uri(uri);

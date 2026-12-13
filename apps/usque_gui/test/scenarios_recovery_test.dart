@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/scenarios.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/scenarios_controller.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/scenarios.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/scenarios_controller.dart';
 
 import 'scenarios_test.dart' show SceneEngine;
 
@@ -17,7 +17,7 @@ class LostActivationEngine extends SceneEngine {
   final catalogReadStarted = Completer<void>();
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<GateProfile> profiles,
     String activeProfileId,
   ) async {
     final result = await super.importLegacyProfiles(profiles, activeProfileId);
@@ -272,7 +272,7 @@ void main() {
       addTearDown(controller.dispose);
       final query = controller.refresh();
       final settings = ScenarioSettings.fromProfile(
-        UsqueProfile.defaultProfile(),
+        GateProfile.defaultProfile(),
       );
       final entry = ConnectionScenario.fromMap(
         scene('scene-a', 'A', 'account-a', settings),
@@ -338,7 +338,7 @@ void main() {
     'creation retry returns newly saved B instead of earlier unseen A',
     () async {
       final settings = ScenarioSettings.fromProfile(
-        UsqueProfile.defaultProfile(),
+        GateProfile.defaultProfile(),
       );
       final persistedScenes = <Map<String, Object?>>[];
       var saves = 0;
@@ -404,7 +404,7 @@ void main() {
     'later acknowledged activation clears prior template-save uncertainty',
     () async {
       final settings = ScenarioSettings.fromProfile(
-        UsqueProfile.defaultProfile(),
+        GateProfile.defaultProfile(),
       );
       String? operation;
       final controller = ScenariosController((request) async {

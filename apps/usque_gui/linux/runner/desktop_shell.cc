@@ -196,7 +196,7 @@ FlValue* installation_record() {
 bool compatible_record(FlValue* record) {
   FlValue* protocol = field(record, "protocol_version");
   FlValue* schema = field(record, "schema_version");
-  return strcmp(string(record, "version"), USQUE_VERSION) == 0 &&
+  return strcmp(string(record, "version"), GATE_VERSION) == 0 &&
          protocol != nullptr && fl_value_get_type(protocol) == FL_VALUE_TYPE_INT &&
          fl_value_get_int(protocol) == 3 &&
          schema != nullptr && fl_value_get_type(schema) == FL_VALUE_TYPE_INT &&
@@ -791,10 +791,10 @@ void method_call(FlMethodChannel*, FlMethodCall* call, gpointer data) {
     // Only the two names the app suggests for an export: an upstream
     // config.json, or the secret file of an Engine that cannot import one.
     const char* export_name =
-        strcmp(string(args, "suggested_name"), "usque-warp-secret.json") == 0
-            ? "usque-warp-secret.json" : "config.json";
+        strcmp(string(args, "suggested_name"), "gate-warp-secret.json") == 0
+            ? "gate-warp-secret.json" : "config.json";
     gtk_file_chooser_set_current_name(GTK_FILE_CHOOSER(dialog),
-        strcmp(method, "selectDiagnosticsDestination") == 0 ? "usque-diagnostics.zip" : export_name);
+        strcmp(method, "selectDiagnosticsDestination") == 0 ? "gate-diagnostics.zip" : export_name);
     g_autoptr(FlValue) value = nullptr;
     if (gtk_native_dialog_run(GTK_NATIVE_DIALOG(dialog)) == GTK_RESPONSE_ACCEPT) {
       g_autofree gchar* path = gtk_file_chooser_get_filename(GTK_FILE_CHOOSER(dialog));
@@ -894,7 +894,7 @@ void load_shell_files(Shell* self) {
       files->executable = name;
       auto dot = files->executable.rfind('.');
       if (dot != std::string::npos && dot != 0) files->executable.resize(dot);
-      auto path = std::string(directory) + "/data/flutter_assets/assets/branding/usque-ui-icon.png";
+      auto path = std::string(directory) + "/data/flutter_assets/assets/branding/gate-ui-icon.png";
       files->icon = gdk_pixbuf_new_from_file_at_scale(path.c_str(), 32, 32, TRUE, nullptr);
     }
     g_autoptr(GError) error = nullptr;
@@ -946,7 +946,7 @@ void usque_register_desktop_shell(GtkApplication* application, GtkWindow* window
   }
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
   shell->channel = fl_method_channel_new(messenger,
-      "io.github.georgexie2333.usque/engine", FL_METHOD_CODEC(codec));
+      "xyz.gate.vpn/engine", FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(shell->channel, method_call, shell, nullptr);
   usque_register_engine_events(messenger);
   g_autoptr(GSimpleAction) show = g_simple_action_new("show-window", nullptr);

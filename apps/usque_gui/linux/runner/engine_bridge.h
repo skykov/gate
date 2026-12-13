@@ -1,5 +1,5 @@
-#ifndef USQUE_LINUX_ENGINE_BRIDGE_H_
-#define USQUE_LINUX_ENGINE_BRIDGE_H_
+#ifndef GATE_LINUX_ENGINE_BRIDGE_H_
+#define GATE_LINUX_ENGINE_BRIDGE_H_
 
 #include <flutter_linux/flutter_linux.h>
 

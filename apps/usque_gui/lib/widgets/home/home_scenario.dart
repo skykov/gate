@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../../core/usque_theme.dart';
+import '../../core/gate_theme.dart';
 import '../../models/scenarios.dart';
 import '../../screens/profiles_hub_screen.dart' show previewAndUseScenario;
 import '../../state/app_controller.dart';
@@ -133,10 +133,10 @@ class ScenarioHomeLink extends StatelessWidget {
                     ExcludeSemantics(
                       child: Icon(LucideIcons.layers3, size: 16, color: muted),
                     ),
-                    const SizedBox(width: UsqueSpace.xs - 2),
+                    const SizedBox(width: GateSpace.xs - 2),
                     Flexible(
                       child: Wrap(
-                        spacing: UsqueSpace.xs - 2,
+                        spacing: GateSpace.xs - 2,
                         children: [
                           Text(
                             label,

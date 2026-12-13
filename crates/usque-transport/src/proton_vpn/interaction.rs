@@ -105,7 +105,7 @@ impl JobIo {
                 let failed = request.action == "verification_failed"
                     && serde_json::from_slice::<serde_json::Value>(&input).is_ok_and(|v| {
                         v.get("type").and_then(|v| v.as_str())
-                            == Some("USQUE_VERIFICATION_NETWORK_FAILED")
+                            == Some("GATE_VERIFICATION_NETWORK_FAILED")
                             && v.get("route_epoch").and_then(|v| v.as_u64()) == Some(*epoch)
                     });
                 (request.action == "verify" || failed)
@@ -246,7 +246,7 @@ impl Interaction for JobIo {
         );
         if modern
             && value.get("type").and_then(|v| v.as_str())
-                == Some("USQUE_VERIFICATION_NETWORK_FAILED")
+                == Some("GATE_VERIFICATION_NETWORK_FAILED")
             && value.get("route_epoch").and_then(|v| v.as_u64()) == Some(epoch)
         {
             return Err(Failure::new("verification_network_failed"));
@@ -314,7 +314,7 @@ mod tests {
         let payload = |epoch| {
             Zeroizing::new(
                 serde_json::to_vec(
-                    &json!({"type":"USQUE_VERIFICATION_NETWORK_FAILED","route_epoch":epoch}),
+                    &json!({"type":"GATE_VERIFICATION_NETWORK_FAILED","route_epoch":epoch}),
                 )
                 .unwrap(),
             )

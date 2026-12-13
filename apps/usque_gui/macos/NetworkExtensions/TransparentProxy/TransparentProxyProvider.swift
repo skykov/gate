@@ -25,7 +25,7 @@ final class TransparentProxyProvider: NETransparentProxyProvider {
     }
     private func request(_ data: Data, peer: String) -> Data {
         do {
-            guard [ProviderIdentity.control,ProviderIdentity.prefix,"io.github.georgexie2333.usque.engine"].contains(peer) else { throw NativeFailure.permissionDenied }
+            guard [ProviderIdentity.control,ProviderIdentity.prefix,"xyz.gate.vpn.engine"].contains(peer) else { throw NativeFailure.permissionDenied }
             if let object = try JSONSerialization.jsonObject(with:data) as? [String:Any], object["native_action"] as? String == "snapshot" {
                 return encodeJSON(["accepted":true,"snapshot":state.snapshot()])
             }
@@ -62,7 +62,7 @@ final class TransparentProxyProvider: NETransparentProxyProvider {
     private func route(_ flow: NEAppProxyFlow, remote: NWHostEndpoint, proto: Int) -> Bool {
         guard let key = state.flowSession() else { return reject(flow) }
         var hostname = flow.remoteHostname
-        if flow.metaData.sourceAppSigningIdentifier == "io.github.georgexie2333.usque.engine" {
+        if flow.metaData.sourceAppSigningIdentifier == "xyz.gate.vpn.engine" {
             // Resolving a hostname before opening BSD sockets erases that intent.
             // Recover it only through exact tuple + source-audit-token metadata.
             guard let id = flow.metaData.filterFlowIdentifier,

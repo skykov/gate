@@ -239,7 +239,7 @@ fn parse_window_origin(value: &str) -> Option<(i32, i32)> {
 impl UninstallRequest {
     pub fn command_line(&self) -> String {
         format!(
-            "msiexec /x {} USQUE_REMOVE_USER_DATA={} /qb /norestart",
+            "msiexec /x {} GATE_REMOVE_USER_DATA={} /qb /norestart",
             self.product_code,
             if self.remove_user_data { "1" } else { "0" }
         )
@@ -250,7 +250,7 @@ impl UninstallRequest {
             "/x".to_owned(),
             self.product_code.clone(),
             format!(
-                "USQUE_REMOVE_USER_DATA={}",
+                "GATE_REMOVE_USER_DATA={}",
                 if self.remove_user_data { "1" } else { "0" }
             ),
             if quiet { "/qn" } else { "/qb" }.to_owned(),
@@ -662,10 +662,10 @@ mod tests {
         };
         assert_eq!(
             request.command_line(),
-            "msiexec /x {076CF387-E447-4666-9153-2DA16049A390} USQUE_REMOVE_USER_DATA=0 /qb /norestart"
+            "msiexec /x {076CF387-E447-4666-9153-2DA16049A390} GATE_REMOVE_USER_DATA=0 /qb /norestart"
         );
         assert!(request.command_line().contains("/qb"));
-        assert!(!request.command_line().contains("USQUE_REMOVE_USER_DATA=1"));
+        assert!(!request.command_line().contains("GATE_REMOVE_USER_DATA=1"));
     }
 
     #[test]
@@ -682,7 +682,7 @@ mod tests {
         };
         assert_eq!(
             request.command_line(),
-            "msiexec /x {076CF387-E447-4666-9153-2DA16049A390} USQUE_REMOVE_USER_DATA=1 /qb /norestart"
+            "msiexec /x {076CF387-E447-4666-9153-2DA16049A390} GATE_REMOVE_USER_DATA=1 /qb /norestart"
         );
     }
 
@@ -811,7 +811,7 @@ mod tests {
             [
                 "/x",
                 "{076CF387-E447-4666-9153-2DA16049A390}",
-                "USQUE_REMOVE_USER_DATA=0",
+                "GATE_REMOVE_USER_DATA=0",
                 "/qb",
                 "/norestart",
             ]

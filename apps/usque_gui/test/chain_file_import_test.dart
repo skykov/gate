@@ -2,11 +2,11 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/services/engine_client.dart';
+import 'package:gate/services/engine_client.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = 'io.github.georgexie2333.usque/engine';
+  const channel = 'xyz.gate.vpn/engine';
   const codec = StandardMethodCodec();
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

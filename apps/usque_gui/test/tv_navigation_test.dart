@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/screens/scenario_editor_screen.dart';
-import 'package:usque/widgets/tv_input_scope.dart';
-import 'package:usque/widgets/usque_dialog.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/screens/scenario_editor_screen.dart';
+import 'package:gate/widgets/tv_input_scope.dart';
+import 'package:gate/widgets/gate_dialog.dart';
 
 import 'scenarios_test.dart' show SceneEngine;
 import 'section_navigation_test.dart' show openSettingsRow;
@@ -41,7 +41,7 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.byType(AdvancedSettingsScreen), findsOneWidget);
-      expect(find.byType(UsqueDialog), findsNothing);
+      expect(find.byType(GateDialog), findsNothing);
       expect(tester.widget<TextField>(field).controller!.text, 'tv.example');
       expect(tester.widget<TextField>(field).focusNode!.hasFocus, isTrue);
       await tester.binding.handlePopRoute();
@@ -85,7 +85,7 @@ void main() {
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.byType(ScenarioEditorScreen), findsOneWidget);
-      expect(find.byType(UsqueDialog), findsNothing);
+      expect(find.byType(GateDialog), findsNothing);
       await tester.tap(
         find.byKey(const ValueKey('scenario-account-management')),
       );
@@ -102,14 +102,14 @@ void main() {
       await tester.pumpAndSettle();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.byType(UsqueDialog), findsOneWidget);
+      expect(find.byType(GateDialog), findsOneWidget);
       expect(
         tester.widget<TextField>(name).controller!.text,
         'TV account draft',
       );
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
-      expect(find.byType(UsqueDialog), findsNothing);
+      expect(find.byType(GateDialog), findsNothing);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(

@@ -3,8 +3,8 @@ import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/app_strings.dart';
-import '../core/usque_motion.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_motion.dart';
+import '../core/gate_theme.dart';
 import 'common.dart';
 import 'desktop_shortcuts.dart';
 
@@ -106,7 +106,7 @@ class SaveChangesBar extends StatelessWidget {
       child: DecoratedBox(
         decoration: BoxDecoration(
           border: Border(
-            top: BorderSide(color: UsqueTokens.of(context).hairline),
+            top: BorderSide(color: GateTokens.of(context).hairline),
           ),
         ),
         child: SafeArea(
@@ -269,9 +269,9 @@ class RevealedSaveBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => AnimatedSwitcher(
-    duration: UsqueMotion.of(context, UsqueMotion.fast),
-    switchInCurve: UsqueMotion.standard,
-    switchOutCurve: UsqueMotion.exit,
+    duration: GateMotion.of(context, GateMotion.fast),
+    switchInCurve: GateMotion.standard,
+    switchOutCurve: GateMotion.exit,
     transitionBuilder: (child, animation) => SizeTransition(
       sizeFactor: animation,
       alignment: AlignmentDirectional.topStart,

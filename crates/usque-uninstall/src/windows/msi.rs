@@ -155,7 +155,7 @@ fn execute(request: UninstallRequest, owner: HWND, shared: &Arc<Shared>) -> Comp
         return failed(1605);
     }
     let properties = wide(&format!(
-        "USQUE_REMOVE_USER_DATA={} REBOOT=ReallySuppress",
+        "GATE_REMOVE_USER_DATA={} REBOOT=ReallySuppress",
         if request.remove_user_data { "1" } else { "0" }
     ));
     let mut context = CallbackContext::new(shared.clone());

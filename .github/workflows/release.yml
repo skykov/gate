@@ -174,7 +174,7 @@ jobs:
             throw "Flutter checkout does not match FLUTTER_COMMIT."
           }
           (Join-Path $flutter "bin") | Out-File -FilePath $env:GITHUB_PATH -Append
-          "USQUE_FLUTTER_ROOT=$flutter" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "GATE_FLUTTER_ROOT=$flutter" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Build locked Rust binaries
         shell: pwsh
@@ -191,19 +191,19 @@ jobs:
           WINDOWS_SIGNING_PFX_BASE64: ""
           WINDOWS_SIGNING_PFX_PASSWORD: ""
         run: |
-          python tool/flutter_windows_engine.py verify-framework "$env:USQUE_FLUTTER_ROOT"
+          python tool/flutter_windows_engine.py verify-framework "$env:GATE_FLUTTER_ROOT"
           if ($LASTEXITCODE -ne 0) { throw "Flutter framework and engine recipe differ." }
           $engineDirectory = Join-Path $env:RUNNER_TEMP ("release-engine-" + [Guid]::NewGuid().ToString("N"))
           python tool/flutter_windows_release_engine.py restore `
             --architecture "${{ matrix.flutter_arch }}" --destination $engineDirectory --commit "$env:GITHUB_SHA"
           if ($LASTEXITCODE -ne 0) { throw "Reviewed engine artifact or provenance verification failed." }
-          "USQUE_FLUTTER_ENGINE_ROOT=$engineDirectory" | Out-File -FilePath $env:GITHUB_ENV -Append
+          "GATE_FLUTTER_ENGINE_ROOT=$engineDirectory" | Out-File -FilePath $env:GITHUB_ENV -Append
 
       - name: Build locked Flutter host
         working-directory: apps/usque_gui
         shell: pwsh
         run: |
-          $engineSource = Join-Path $env:USQUE_FLUTTER_ENGINE_ROOT "flutter/engine/src"
+          $engineSource = Join-Path $env:GATE_FLUTTER_ENGINE_ROOT "flutter/engine/src"
           $engineRecipe = Get-Content ../../tool/flutter_windows_engine_manifest.json -Raw | ConvertFrom-Json
           $localEngine = $engineRecipe.architectures."${{ matrix.flutter_arch }}"
           $engineArguments = @("--local-engine-src-path=$engineSource", "--local-engine=$localEngine", "--local-engine-host=$localEngine")
@@ -224,9 +224,9 @@ jobs:
           if ($LASTEXITCODE -ne 0) { throw "Flutter symbol validation failed." }
           $engineSymbols = Join-Path $env:RUNNER_TEMP "flutter-symbol-archives/windows-engine-${{ matrix.variant }}"
           New-Item -ItemType Directory -Path $engineSymbols -Force | Out-Null
-          Copy-Item (Join-Path $env:USQUE_FLUTTER_ENGINE_ROOT "engine-build-${{ matrix.flutter_arch }}.json") $engineSymbols
+          Copy-Item (Join-Path $env:GATE_FLUTTER_ENGINE_ROOT "engine-build-${{ matrix.flutter_arch }}.json") $engineSymbols
           Copy-Item (Join-Path $engineSource "out/$localEngine/flutter_windows.dll.pdb") $engineSymbols
-          Copy-Item (Join-Path $env:USQUE_FLUTTER_ENGINE_ROOT "engine-restore.json") $engineSymbols
+          Copy-Item (Join-Path $env:GATE_FLUTTER_ENGINE_ROOT "engine-restore.json") $engineSymbols
 
       - name: Assemble unsigned application payload
         shell: pwsh
@@ -235,7 +235,7 @@ jobs:
             Resolve-Path "apps/usque_gui/build/windows/${{ matrix.flutter_arch }}/runner/Release"
           ).Path
           python tool/flutter_windows_release_engine.py verify-staged `
-            --dll (Join-Path $releaseDirectory "flutter_windows.dll") --build-root "$env:USQUE_FLUTTER_ENGINE_ROOT" `
+            --dll (Join-Path $releaseDirectory "flutter_windows.dll") --build-root "$env:GATE_FLUTTER_ENGINE_ROOT" `
             --architecture "${{ matrix.flutter_arch }}" --commit "$env:GITHUB_SHA"
           if ($LASTEXITCODE -ne 0) { throw "Application does not contain the verified patched engine." }
           $payload = Join-Path $env:RUNNER_TEMP "usque-payload-${{ matrix.variant }}"
@@ -302,7 +302,7 @@ jobs:
           }
 
           # Record cleanup state before fingerprint or SignTool checks can fail.
-          "USQUE_CERT_THUMBPRINT=$($certificate.Thumbprint)" |
+          "GATE_CERT_THUMBPRINT=$($certificate.Thumbprint)" |
             Out-File $env:GITHUB_ENV -Append
 
           $sha = [Security.Cryptography.SHA256]::Create()
@@ -334,8 +334,8 @@ jobs:
             Select-Object -First 1
           if ($null -eq $signTool) { throw "SignTool was not found." }
 
-          "USQUE_PFX_PATH=$pfx" | Out-File $env:GITHUB_ENV -Append
-          "USQUE_SIGNTOOL=$($signTool.FullName)" |
+          "GATE_PFX_PATH=$pfx" | Out-File $env:GITHUB_ENV -Append
+          "GATE_SIGNTOOL=$($signTool.FullName)" |
             Out-File $env:GITHUB_ENV -Append
 
       - name: Sign and verify every project binary
@@ -356,8 +356,8 @@ jobs:
             ) {
               continue
             }
-            & $env:USQUE_SIGNTOOL sign `
-              /sha1 $env:USQUE_CERT_THUMBPRINT `
+            & $env:GATE_SIGNTOOL sign `
+              /sha1 $env:GATE_CERT_THUMBPRINT `
               /s My `
               /fd SHA256 `
               /tr $env:WINDOWS_TIMESTAMP_URL `
@@ -398,8 +398,8 @@ jobs:
           if (-not (Test-Path -LiteralPath $msi -PathType Leaf)) {
             throw "MSI was not produced: $msi"
           }
-          & $env:USQUE_SIGNTOOL sign `
-            /sha1 $env:USQUE_CERT_THUMBPRINT `
+          & $env:GATE_SIGNTOOL sign `
+            /sha1 $env:GATE_CERT_THUMBPRINT `
             /s My `
             /fd SHA256 `
             /tr $env:WINDOWS_TIMESTAMP_URL `
@@ -420,8 +420,8 @@ jobs:
             -OutputDirectory $directory `
             -Test
           $bootstrapper = Join-Path $directory "usque-setup.exe"
-          & $env:USQUE_SIGNTOOL sign `
-            /sha1 $env:USQUE_CERT_THUMBPRINT `
+          & $env:GATE_SIGNTOOL sign `
+            /sha1 $env:GATE_CERT_THUMBPRINT `
             /s My `
             /fd SHA256 `
             /tr $env:WINDOWS_TIMESTAMP_URL `
@@ -476,8 +476,8 @@ jobs:
             -engine $engine
           if ($LASTEXITCODE -ne 0) { throw "Burn engine detach failed." }
 
-          & $env:USQUE_SIGNTOOL sign `
-            /sha1 $env:USQUE_CERT_THUMBPRINT `
+          & $env:GATE_SIGNTOOL sign `
+            /sha1 $env:GATE_CERT_THUMBPRINT `
             /s My `
             /fd SHA256 `
             /tr $env:WINDOWS_TIMESTAMP_URL `
@@ -495,8 +495,8 @@ jobs:
             -out $bundle
           if ($LASTEXITCODE -ne 0) { throw "Burn engine reattach failed." }
 
-          & $env:USQUE_SIGNTOOL sign `
-            /sha1 $env:USQUE_CERT_THUMBPRINT `
+          & $env:GATE_SIGNTOOL sign `
+            /sha1 $env:GATE_CERT_THUMBPRINT `
             /s My `
             /fd SHA256 `
             /tr $env:WINDOWS_TIMESTAMP_URL `
@@ -534,7 +534,7 @@ jobs:
         shell: pwsh
         run: |
           try {
-            $thumbprint = $env:USQUE_CERT_THUMBPRINT
+            $thumbprint = $env:GATE_CERT_THUMBPRINT
             if (-not [string]::IsNullOrWhiteSpace($thumbprint)) {
               $path = "Cert:\CurrentUser\My\$thumbprint"
               if (Test-Path -LiteralPath $path) {
@@ -561,10 +561,10 @@ jobs:
       attestations: write
       artifact-metadata: write
     env:
-      USQUE_ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
-      USQUE_ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_STORE_PASSWORD }}
-      USQUE_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
-      USQUE_ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
+      GATE_ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_RELEASE_KEYSTORE_BASE64 }}
+      GATE_ANDROID_STORE_PASSWORD: ${{ secrets.ANDROID_RELEASE_STORE_PASSWORD }}
+      GATE_ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_RELEASE_KEY_ALIAS }}
+      GATE_ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_RELEASE_KEY_PASSWORD }}
       ANDROID_SIGNER_SHA256: ${{ vars.ANDROID_SIGNER_SHA256 }}
     steps:
       - name: Checkout exact tag
@@ -614,19 +614,19 @@ jobs:
         run: |
           set -euo pipefail
           for value in \
-            "$USQUE_ANDROID_KEYSTORE_BASE64" \
-            "$USQUE_ANDROID_STORE_PASSWORD" \
-            "$USQUE_ANDROID_KEY_ALIAS" \
-            "$USQUE_ANDROID_KEY_PASSWORD"; do
+            "$GATE_ANDROID_KEYSTORE_BASE64" \
+            "$GATE_ANDROID_STORE_PASSWORD" \
+            "$GATE_ANDROID_KEY_ALIAS" \
+            "$GATE_ANDROID_KEY_PASSWORD"; do
             test -n "$value" || {
               echo "::error::Protected Android signing secrets are missing."
               exit 1
             }
           done
           keystore="$RUNNER_TEMP/usque-release.keystore"
-          printf '%s' "$USQUE_ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
+          printf '%s' "$GATE_ANDROID_KEYSTORE_BASE64" | base64 --decode > "$keystore"
           chmod 600 "$keystore"
-          echo "USQUE_ANDROID_KEYSTORE=$keystore" >> "$GITHUB_ENV"
+          echo "GATE_ANDROID_KEYSTORE=$keystore" >> "$GITHUB_ENV"
 
       - name: Resolve locked Flutter packages
         working-directory: apps/usque_gui
@@ -635,7 +635,7 @@ jobs:
       - name: Build signed split and universal APKs
         working-directory: apps/usque_gui
         env:
-          USQUE_ANDROID_ABI: all
+          GATE_ANDROID_ABI: all
         run: |
           set -euo pipefail
           symbol_root="$RUNNER_TEMP/flutter-symbols-android"
@@ -810,8 +810,8 @@ jobs:
       - name: Remove Android signing material
         if: always()
         run: |
-          if [[ -n "${USQUE_ANDROID_KEYSTORE:-}" && -f "$USQUE_ANDROID_KEYSTORE" ]]; then
-            rm -f -- "$USQUE_ANDROID_KEYSTORE"
+          if [[ -n "${GATE_ANDROID_KEYSTORE:-}" && -f "$GATE_ANDROID_KEYSTORE" ]]; then
+            rm -f -- "$GATE_ANDROID_KEYSTORE"
           fi
 
   macos:
@@ -1118,7 +1118,7 @@ jobs:
       - name: Run lifecycle matrix only inside a verified Linux snapshot VM
         shell: bash
         env:
-          USQUE_ISOLATED_LINUX_SNAPSHOT_VM: "1"
+          GATE_ISOLATED_LINUX_SNAPSHOT_VM: "1"
         run: |
           set -euo pipefail
           usque-reliability-runner linux \
@@ -1164,7 +1164,7 @@ jobs:
       - name: Run destructive lifecycle matrix only inside the snapshot VM
         shell: pwsh
         env:
-          USQUE_ISOLATED_SNAPSHOT_VM: "1"
+          GATE_ISOLATED_SNAPSHOT_VM: "1"
         run: |
           Set-StrictMode -Version Latest
           $ErrorActionPreference = "Stop"

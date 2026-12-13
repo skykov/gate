@@ -4,12 +4,12 @@ import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/desktop_engine_client.dart';
-import 'package:usque/services/desktop_engine_transport.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/desktop_engine_client.dart';
+import 'package:gate/services/desktop_engine_transport.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -31,7 +31,7 @@ class FirstCatalogFailure extends FakeEngineClient {
   int loads = 0;
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<GateProfile> profiles,
     String activeId,
   ) {
     if (++loads == 1) {
@@ -57,7 +57,7 @@ class TransientCapabilities extends FakeEngineClient {
   }
 
   @override
-  Future<EngineSnapshot> connect(UsqueProfile profile) async {
+  Future<EngineSnapshot> connect(GateProfile profile) async {
     final snapshot = await super.connect(profile);
     if (!connected.isCompleted) connected.complete();
     return snapshot;
@@ -91,7 +91,7 @@ class HeldIdentityMutation extends FakeEngineClient {
   Future<void> unbindLicenseKey(String id) => hold();
   @override
   Future<void> provisionIdentity(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -127,7 +127,7 @@ void main() {
       final engine = DelayedBootstrap()
         ..legacyProfilesImported = true
         ..storedProfiles = [
-          UsqueProfile.defaultProfile().copyWith(
+          GateProfile.defaultProfile().copyWith(
             autoConnect: true,
             dataPlane: DataPlaneMode.l4Proxy,
           ),
@@ -167,7 +167,7 @@ void main() {
     'initial catalogue failure is recovered before using a placeholder',
     () async {
       final engine = FirstCatalogFailure()..legacyProfilesImported = true;
-      final profile = UsqueProfile.defaultProfile().copyWith(
+      final profile = GateProfile.defaultProfile().copyWith(
         id: 'saved-account',
         name: 'Saved',
       );
@@ -186,7 +186,7 @@ void main() {
     final engine = TransientCapabilities()
       ..legacyProfilesImported = true
       ..storedProfiles = [
-        UsqueProfile.defaultProfile().copyWith(autoConnect: true),
+        GateProfile.defaultProfile().copyWith(autoConnect: true),
       ];
     final app = AppController(engine);
     addTearDown(app.dispose);
@@ -209,7 +209,7 @@ void main() {
         final engine = PresetTransientCapabilities()
           ..legacyProfilesImported = true
           ..storedProfiles = [
-            UsqueProfile.defaultProfile().copyWith(
+            GateProfile.defaultProfile().copyWith(
               autoConnect: true,
               endpointSelection: EndpointSelection.custom,
               endpointPresetRegion: EndpointPresetRegion.fi,
@@ -217,7 +217,7 @@ void main() {
             ),
           ]
           ..storedIdentityStatuses = {
-            UsqueProfile.defaultProfileId: ProfileIdentityStatus(
+            GateProfile.defaultProfileId: ProfileIdentityStatus(
               state: ProfileIdentityState.ready,
               provider: zeroTrust
                   ? IdentityProvider.zeroTrust
@@ -253,7 +253,7 @@ void main() {
     final engine = TransientCapabilities()
       ..legacyProfilesImported = true
       ..storedProfiles = [
-        UsqueProfile.defaultProfile().copyWith(autoConnect: true),
+        GateProfile.defaultProfile().copyWith(autoConnect: true),
       ];
     final app = AppController(engine);
     addTearDown(app.dispose);
@@ -273,14 +273,14 @@ void main() {
     TransientCapabilities chromeBootstrap() => TransientCapabilities()
       ..legacyProfilesImported = true
       ..storedProfiles = [
-        UsqueProfile.defaultProfile().copyWith(
+        GateProfile.defaultProfile().copyWith(
           autoConnect: true,
           endpointSelection: EndpointSelection.custom,
           tlsFingerprint: TlsFingerprint.chrome155,
         ),
       ]
       ..storedIdentityStatuses = {
-        UsqueProfile.defaultProfileId: ProfileIdentityStatus(
+        GateProfile.defaultProfileId: ProfileIdentityStatus(
           state: ProfileIdentityState.ready,
           provider: zeroTrust
               ? IdentityProvider.zeroTrust
@@ -342,7 +342,7 @@ void main() {
     () async {
       for (final action in ['license', 'unbind', 'provision', 'switch']) {
         final engine = HeldIdentityMutation()..legacyProfilesImported = true;
-        final a = UsqueProfile.defaultProfile();
+        final a = GateProfile.defaultProfile();
         engine.storedProfiles = [a, a.copyWith(id: 'b', name: 'B')];
         final app = AppController(engine);
         addTearDown(app.dispose);
@@ -384,7 +384,7 @@ void main() {
       );
       addTearDown(client.dispose);
       await expectLater(
-        client.upsertProfile(UsqueProfile.defaultProfile()),
+        client.upsertProfile(GateProfile.defaultProfile()),
         throwsA(isA<EngineException>()),
       );
       expect(count, 1);
@@ -425,7 +425,7 @@ void main() {
         await entered.future;
         final connecting = retry
             ? client.retry()
-            : client.connect(UsqueProfile.defaultProfile());
+            : client.connect(GateProfile.defaultProfile());
         final cancelled = expectLater(
           connecting,
           throwsA(
@@ -461,7 +461,7 @@ void main() {
         ),
       );
       addTearDown(client.dispose);
-      final connect = client.connect(UsqueProfile.defaultProfile());
+      final connect = client.connect(GateProfile.defaultProfile());
       final cancelled = expectLater(connect, throwsA(isA<EngineException>()));
       await Future<void>.delayed(Duration.zero);
       final disconnect = client.disconnect();

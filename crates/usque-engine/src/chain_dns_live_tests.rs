@@ -234,7 +234,7 @@ async fn sample_https(network: &usque_transport::InternalNetwork) -> bool {
 }
 
 #[tokio::test]
-#[ignore = "explicit USQUE_LIVE_CONFIG and USQUE_LIVE_WIREGUARD; loopback SOCKS only, never TUN"]
+#[ignore = "explicit GATE_LIVE_CONFIG and GATE_LIVE_WIREGUARD; loopback SOCKS only, never TUN"]
 async fn live_wireguard_dns_through_loopback_socks_without_tun() {
     let _ = tracing_subscriber::fmt()
         .with_env_filter("usque_transport::vpngate=info,usque_transport::internal_network=debug")
@@ -242,22 +242,22 @@ async fn live_wireguard_dns_through_loopback_socks_without_tun() {
         .with_writer(std::io::stderr)
         .try_init();
     use usque_core::chain_exit::store::{ChainProfileStore, WindowsProfileCipher};
-    let source = std::env::var_os("USQUE_LIVE_CONFIG").expect("explicit enrolled config path");
+    let source = std::env::var_os("GATE_LIVE_CONFIG").expect("explicit enrolled config path");
     let wg_file =
-        std::env::var_os("USQUE_LIVE_WIREGUARD").expect("explicit temporary WireGuard path");
+        std::env::var_os("GATE_LIVE_WIREGUARD").expect("explicit temporary WireGuard path");
     let directory = tempfile::tempdir().unwrap();
     let staged = directory.path().join("config.json");
     std::fs::copy(source, &staged).unwrap();
     let service = ControlService::open(ConfigStore::new(&staged)).unwrap();
     let mut profile = service.config_snapshot().await.active_profile().unwrap();
-    if let Ok(transport) = std::env::var("USQUE_LIVE_TRANSPORT") {
+    if let Ok(transport) = std::env::var("GATE_LIVE_TRANSPORT") {
         profile.transport = match transport.as_str() {
             "h3" => TransportPolicy::Http3,
             "h2" => TransportPolicy::Http2,
             _ => panic!("test transport must be h3 or h2"),
         };
     }
-    let warp_only = std::env::var("USQUE_LIVE_WARP_ONLY").is_ok_and(|v| v == "1");
+    let warp_only = std::env::var("GATE_LIVE_WARP_ONLY").is_ok_and(|v| v == "1");
     let text = ImportSecrets::new(std::fs::read_to_string(wg_file).unwrap());
     let parsed = ValidatedProfile::parse(ChainSource::WireguardCustom, &text).unwrap();
     let ValidatedProfile::WireGuard(wg) = parsed else {
@@ -353,7 +353,7 @@ async fn live_wireguard_dns_through_loopback_socks_without_tun() {
     let result = if activated.is_ok() {
         tokio::time::timeout(Duration::from_secs(150), async {
             let dns = sample_dns(proxy, &servers).await;
-            if std::env::var("USQUE_LIVE_HTTPS").is_ok_and(|v| v == "1") {
+            if std::env::var("GATE_LIVE_HTTPS").is_ok_and(|v| v == "1") {
                 sample_https(&runtime.internal_network()).await && dns
             } else {
                 dns

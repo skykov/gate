@@ -1,19 +1,19 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/chain_exit_presentation.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/widgets/common.dart' show StatusTone;
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/chain_exit_presentation.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/widgets/common.dart' show StatusTone;
 
 import 'chain_proxy_test.dart' show imported;
 import 'vpngate_test.dart' show server;
 
-UsqueProfile _profile({
+GateProfile _profile({
   bool enabled = false,
   ChainSource source = ChainSource.openvpnCustom,
   String? profileId,
   bool gateSelection = false,
 }) {
-  final base = UsqueProfile.defaultProfile();
+  final base = GateProfile.defaultProfile();
   return source == ChainSource.vpnGate
       ? base.copyWith(
           vpnGate: VpnGateSettings(

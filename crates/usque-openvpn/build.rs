@@ -11,7 +11,7 @@ fn main() {
     }
     build.define("CMAKE_POSITION_INDEPENDENT_CODE", "ON");
     build.define(
-        "USQUE_INTEROP_TEST",
+        "GATE_INTEROP_TEST",
         if std::env::var_os("CARGO_FEATURE_INTEROP_TEST").is_some() {
             "ON"
         } else {

@@ -4,16 +4,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/connection_presentation.dart';
-import 'package:usque/core/user_facing_errors.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/home_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/platform_shell_bridge.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/connection_ring.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/connection_presentation.dart';
+import 'package:gate/core/user_facing_errors.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/home_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/services/platform_shell_bridge.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/connection_ring.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -37,7 +37,7 @@ class _RecoveryControlsEngine extends FakeEngineClient {
   Stream<EngineSnapshotEvent> get snapshotEvents => events.stream;
 
   @override
-  Future<void> upsertProfile(UsqueProfile profile) async {
+  Future<void> upsertProfile(GateProfile profile) async {
     final blocker = saveBlocker;
     if (blocker != null) await blocker.future;
     await super.upsertProfile(profile);
@@ -103,12 +103,12 @@ class _RecoveryControlsEngine extends FakeEngineClient {
 Future<void> _pumpHome(WidgetTester tester, AppController app) =>
     tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: HomeScreen(controller: app),
       ),
     );
 
-const _trayChannel = MethodChannel('io.github.georgexie2333.usque/engine');
+const _trayChannel = MethodChannel('xyz.gate.vpn/engine');
 
 List<Map<Object?, Object?>> _attachTray(AppController app) {
   final messenger =
@@ -218,7 +218,7 @@ void main() {
     (tester) async {
       final engine = _RecoveryControlsEngine()
         ..storedIdentityStatuses = <String, ProfileIdentityStatus>{
-          UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+          GateProfile.defaultProfileId: const ProfileIdentityStatus(
             state: ProfileIdentityState.missing,
           ),
         };
@@ -337,7 +337,7 @@ void main() {
         expect(userFacingFailure(strings, code: code), expected, reason: code);
       }
 
-      final proxyOnly = UsqueProfile.defaultProfile().copyWith(
+      final proxyOnly = GateProfile.defaultProfile().copyWith(
         killSwitch: false,
         frontends: const FrontendSettings(
           tunnel: false,

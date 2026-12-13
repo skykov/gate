@@ -21,7 +21,7 @@ use crate::{SecretRecord, SecretVault, VaultError};
 
 const MAX_SECRET_BYTES: usize = 2560;
 const OPERATION_TIMEOUT: Duration = Duration::from_secs(120);
-const APPLICATION: &std::ffi::CStr = c"io.github.georgexie2333.usque.identity";
+const APPLICATION: &std::ffi::CStr = c"xyz.gate.vpn.identity";
 
 #[derive(Debug, Default, Clone, Copy)]
 pub struct LinuxSecretServiceVault;
@@ -469,7 +469,7 @@ mod tests {
         assert!(validate_size(1).is_ok());
         assert_eq!(
             APPLICATION.to_str().unwrap(),
-            "io.github.georgexie2333.usque.identity"
+            "xyz.gate.vpn.identity"
         );
         for record in SecretRecord::ALL {
             assert!(!record.key().contains('\0'));

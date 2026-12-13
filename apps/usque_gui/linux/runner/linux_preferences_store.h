@@ -1,5 +1,5 @@
-#ifndef USQUE_LINUX_PREFERENCES_STORE_H_
-#define USQUE_LINUX_PREFERENCES_STORE_H_
+#ifndef GATE_LINUX_PREFERENCES_STORE_H_
+#define GATE_LINUX_PREFERENCES_STORE_H_
 #include <functional>
 #include <memory>
 #include <string>

@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/services/zero_trust_callback.dart';
+import 'package:gate/services/zero_trust_callback.dart';
 
 void main() {
   group('ZeroTrustCallbackSession', () {

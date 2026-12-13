@@ -205,7 +205,7 @@ The final command results for this fix pass are:
 | Repository root | `ruff format --check tool` | Passed |
 | Repository root | `python -m unittest discover -s tool -p "test_*.py" -v` | Passed: 137 tests |
 | Repository root | `python -m unittest discover -s tool -p "test_linux_package.py" -v` | Passed: 19 tests |
-| Repository root | `desktop-file-validate packaging/linux/io.github.georgexie2333.usque.desktop` | Passed |
+| Repository root | `desktop-file-validate packaging/linux/xyz.gate.vpn.desktop` | Passed |
 | `apps/usque_gui` | `flutter pub get --enforce-lockfile` | Passed |
 | `apps/usque_gui` | `dart format --output=none --set-exit-if-changed lib test` | Passed |
 | `apps/usque_gui` | `flutter analyze --no-pub` | Passed |
@@ -372,7 +372,7 @@ commit with `bash tool/dev.sh doctor`.
 | Repository root | `python -m unittest discover -s tool -p "test_*.py" -v` | Passed: 139 tests, no skips |
 | Repository root | `python -m unittest discover -s tool -p "test_linux_package.py" -v` | Passed: 19 tests, no skips |
 | Repository root | `python -m unittest discover -s tool -p "test_release_contract.py" -v` | Passed: 33 tests after the template correction |
-| Repository root | `desktop-file-validate packaging/linux/io.github.georgexie2333.usque.desktop` | Passed |
+| Repository root | `desktop-file-validate packaging/linux/xyz.gate.vpn.desktop` | Passed |
 | Repository root | `buf lint` | Passed |
 | Repository root | `buf format --exit-code --diff` | Passed |
 | Repository root | `go install github.com/rhysd/actionlint/cmd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca` | Passed |

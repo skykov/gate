@@ -3,14 +3,14 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/app_strings.dart';
 import '../core/user_facing_errors.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../state/app_controller.dart';
 import '../widgets/common.dart';
 import '../widgets/profile_identity_dialog.dart';
 import '../widgets/profiles_status.dart';
 import '../widgets/tv_text_input.dart';
-import '../widgets/usque_dialog.dart';
+import '../widgets/gate_dialog.dart';
 
 export 'profiles_hub_screen.dart' show ProfilesScreen;
 
@@ -131,14 +131,14 @@ class AccountsScreen extends StatelessWidget {
   /// asks first. A disconnected or failed session switches directly.
   Future<void> _activateProfile(
     BuildContext context,
-    UsqueProfile profile,
+    GateProfile profile,
     AppStrings strings,
   ) async {
     final snapshot = controller.snapshot;
     if (snapshot.isConnected || snapshot.isTransitional) {
       final confirmed = await showDialog<bool>(
         context: context,
-        builder: (context) => UsqueDialog(
+        builder: (context) => GateDialog(
           icon: LucideIcons.refreshCw,
           title: strings.get('set_active'),
           subtitle: strings.accountName(profile),
@@ -164,10 +164,10 @@ class AccountsScreen extends StatelessWidget {
 
   Future<void> _editProfile(
     BuildContext context,
-    UsqueProfile profile,
+    GateProfile profile,
     AppStrings strings,
   ) async {
-    final updated = await showDialog<UsqueProfile>(
+    final updated = await showDialog<GateProfile>(
       context: context,
       builder: (context) => AnimatedBuilder(
         animation: controller,
@@ -185,7 +185,7 @@ class AccountsScreen extends StatelessWidget {
 
   Future<void> _showIdentityManagement(
     BuildContext context,
-    UsqueProfile profile,
+    GateProfile profile,
     ProfileIdentityStatus status,
     AppStrings strings,
   ) async {
@@ -202,7 +202,7 @@ class AccountsScreen extends StatelessWidget {
 
   Future<void> _deleteProfile(
     BuildContext context,
-    UsqueProfile profile,
+    GateProfile profile,
     AppStrings strings,
   ) async {
     if (controller.profiles.length == 1) {
@@ -216,7 +216,7 @@ class AccountsScreen extends StatelessWidget {
         IdentityProvider.zeroTrust;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => UsqueDialog(
+      builder: (context) => GateDialog(
         icon: LucideIcons.trash2,
         title: strings.get('delete_profile'),
         subtitle: strings.accountName(profile),
@@ -337,7 +337,7 @@ class _ProfileEditDialog extends StatefulWidget {
   });
 
   final AppStrings strings;
-  final UsqueProfile profile;
+  final GateProfile profile;
   final bool enabled;
 
   @override
@@ -381,7 +381,7 @@ class _ProfileEditDialogState extends State<_ProfileEditDialog> {
 
   @override
   Widget build(BuildContext context) {
-    return UsqueDialog(
+    return GateDialog(
       icon: LucideIcons.pencil,
       title: widget.strings.get('edit_profile'),
       subtitle: widget.strings.accountName(widget.profile),
@@ -429,7 +429,7 @@ class _IdentityManagementDialog extends StatefulWidget {
   });
 
   final AppController controller;
-  final UsqueProfile profile;
+  final GateProfile profile;
   final ProfileIdentityStatus status;
   final AppStrings strings;
 
@@ -524,7 +524,7 @@ class _IdentityManagementDialogState extends State<_IdentityManagementDialog> {
     final zeroTrust = widget.status.provider == IdentityProvider.zeroTrust;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => UsqueDialog(
+      builder: (context) => GateDialog(
         icon: LucideIcons.download,
         title: strings.get('cfg_export_title'),
         subtitle: strings.accountName(widget.profile),
@@ -555,7 +555,7 @@ class _IdentityManagementDialogState extends State<_IdentityManagementDialog> {
   Widget build(BuildContext context) {
     final plus = widget.status.licenseState == LicenseState.warpPlus;
     final zeroTrust = widget.status.provider == IdentityProvider.zeroTrust;
-    return UsqueDialog(
+    return GateDialog(
       icon: zeroTrust ? LucideIcons.building2 : LucideIcons.keyRound,
       title: widget.strings.get('identity_and_license'),
       subtitle: widget.strings.accountName(widget.profile),
@@ -700,7 +700,7 @@ class _ManagedAccountRow extends StatelessWidget {
     required this.onDelete,
   });
 
-  final UsqueProfile profile;
+  final GateProfile profile;
   final bool selected, connected, canDelete;
   final ProfileIdentityState identityState;
   final ProfileIdentityStatus identityStatus;
@@ -735,7 +735,7 @@ class _ManagedAccountRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final tokens = UsqueTokens.of(context);
+    final tokens = GateTokens.of(context);
     final ready = identityState.canConnect;
     final tags = <Widget>[
       // A saved choice, not a confirmed connection: brand, no check.
@@ -958,10 +958,10 @@ class _AccountGlyphTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: lit
               ? theme.colorScheme.primary.withValues(
-                  alpha: UsqueTokens.of(context).tint,
+                  alpha: GateTokens.of(context).tint,
                 )
               : theme.colorScheme.surfaceContainerHigh,
-          borderRadius: BorderRadius.circular(UsqueRadii.chip),
+          borderRadius: BorderRadius.circular(GateRadii.chip),
         ),
         child: Icon(
           icon,

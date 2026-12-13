@@ -130,7 +130,7 @@ class LinuxDevTests(unittest.TestCase):
             calls.append((args, env))
             if "readme-assets" in args:
                 for theme in ("light", "dark"):
-                    frames = Path(env["USQUE_README_FRAMES"]) / f"connect-{theme}"
+                    frames = Path(env["GATE_README_FRAMES"]) / f"connect-{theme}"
                     frames.mkdir()
                     (frames / "frame_0000.png").write_bytes(b"")
             return ""
@@ -142,7 +142,7 @@ class LinuxDevTests(unittest.TestCase):
         ):
             linux_dev.readme_assets(Path("/opt/usque-test/flutter"))
         render = next(env for args, env in calls if "readme-assets" in args)
-        self.assertEqual(render["USQUE_README_ASSETS"], str(linux_dev.ROOT))
+        self.assertEqual(render["GATE_README_ASSETS"], str(linux_dev.ROOT))
         outputs = [args[-1] for args, _ in calls if args[0] == "/usr/bin/ffmpeg"]
         self.assertEqual(
             outputs,

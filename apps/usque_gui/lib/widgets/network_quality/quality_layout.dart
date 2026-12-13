@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../core/app_strings.dart';
 import '../../core/quality_presentation.dart';
-import '../../core/usque_theme.dart';
+import '../../core/gate_theme.dart';
 import '../../models/app_models.dart';
 import '../../models/network_quality_models.dart';
 import '../common.dart';
@@ -93,7 +93,7 @@ class QualityReadouts extends StatelessWidget {
                   Text(
                     value,
                     style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontFamily: UsqueFonts.display,
+                      fontFamily: GateFonts.display,
                       fontFeatures: const <FontFeature>[
                         FontFeature.tabularFigures(),
                       ],
@@ -154,7 +154,7 @@ class QueueReadout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final pressure = queuePressure(queue);
-    final tokens = UsqueTokens.of(context);
+    final tokens = GateTokens.of(context);
     final color = queue.dropItems > 0 || (pressure ?? 0) >= .8
         ? tokens.danger
         : (pressure ?? 0) >= .5

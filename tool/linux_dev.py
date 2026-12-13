@@ -153,8 +153,8 @@ def readme_assets(sdk: Path) -> None:
     with tempfile.TemporaryDirectory(prefix="usque-readme-frames-") as frames:
         environment = {
             **os.environ,
-            "USQUE_README_ASSETS": str(ROOT),
-            "USQUE_README_FRAMES": frames,
+            "GATE_README_ASSETS": str(ROOT),
+            "GATE_README_FRAMES": frames,
         }
         run(
             [

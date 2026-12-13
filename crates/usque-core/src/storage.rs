@@ -850,7 +850,7 @@ mod tests {
     #[test]
     fn sidecar_lock_survives_config_replacement_and_releases_on_drop() {
         let directory = tempfile::tempdir().unwrap();
-        let store = ConfigStore::new(directory.path().join("usque_config/profiles-v2.json"));
+        let store = ConfigStore::new(directory.path().join("gate_config/profiles-v2.json"));
         let guard = store.lock_exclusive().unwrap();
         assert!(!store.path().exists());
         let probe = open_lock_probe(&store);
@@ -917,7 +917,7 @@ mod tests {
     // without running Rust destructors or touching real application state.
     #[test]
     fn profile_lock_child_process() {
-        let Some(path) = std::env::var_os("USQUE_TEST_PROFILE_LOCK_PATH") else {
+        let Some(path) = std::env::var_os("GATE_TEST_PROFILE_LOCK_PATH") else {
             return;
         };
         let store = ConfigStore::new(PathBuf::from(path));
@@ -947,7 +947,7 @@ mod tests {
         let mut child = ReapChild(
             Command::new(std::env::current_exe().unwrap())
                 .args(["--exact", "storage::tests::profile_lock_child_process"])
-                .env("USQUE_TEST_PROFILE_LOCK_PATH", store.path())
+                .env("GATE_TEST_PROFILE_LOCK_PATH", store.path())
                 .stdin(Stdio::null())
                 .stdout(Stdio::null())
                 .spawn()

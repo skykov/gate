@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/network_settings_controller.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/network_settings_controller.dart';
 
 import 'network_settings_test.dart' show SettingsEngine;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -19,7 +19,7 @@ class _ReceiptEngine extends SettingsEngine {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> fields,
   ) async {
     final saved = await super.saveNetworkSettings(
@@ -52,12 +52,12 @@ const _offline = EngineException('ENGINE_IPC_UNAVAILABLE', 'unavailable');
 const _endpointFields = ['endpoint.selection', 'endpoint.ipv4'];
 
 void main() {
-  final invalid = UsqueProfile.defaultProfile().copyWith(
+  final invalid = GateProfile.defaultProfile().copyWith(
     endpointSelection: EndpointSelection.custom,
     endpointIpv4: '192.0.2.1',
   );
   final corrected = invalid.copyWith(
-    endpointIpv4: UsqueProfile.defaultEndpointIpv4,
+    endpointIpv4: GateProfile.defaultEndpointIpv4,
   );
 
   for (final platform in [TargetPlatform.windows, TargetPlatform.android]) {

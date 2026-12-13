@@ -4,8 +4,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/app_strings.dart';
 import '../../core/diagnostics_presentation.dart';
 import '../../core/diagnostics_strings.dart';
-import '../../core/usque_motion.dart';
-import '../../core/usque_theme.dart';
+import '../../core/gate_motion.dart';
+import '../../core/gate_theme.dart';
 import '../../models/diagnostics_models.dart';
 import '../../state/app_controller.dart';
 import '../common.dart';
@@ -39,8 +39,8 @@ class DiagnosticRowKeys {
     Scrollable.ensureVisible(
       row,
       alignment: 0.1,
-      duration: UsqueMotion.of(context, UsqueMotion.base),
-      curve: UsqueMotion.standard,
+      duration: GateMotion.of(context, GateMotion.base),
+      curve: GateMotion.standard,
     );
   }
 }
@@ -182,7 +182,7 @@ class _Conclusion extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final tokens = UsqueTokens.of(context);
+    final tokens = GateTokens.of(context);
     final problems = diagnosticProblems(findings);
     if (problems.isEmpty) {
       return InlineStatus(

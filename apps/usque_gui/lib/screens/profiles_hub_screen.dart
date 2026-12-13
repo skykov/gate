@@ -8,7 +8,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../core/app_strings.dart';
 import '../core/chain_strings.dart';
 import '../core/proton_strings.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../models/scenarios.dart';
 import '../state/app_controller.dart';
@@ -19,7 +19,7 @@ import '../widgets/endpoint_subscription_dialog.dart';
 import '../widgets/endpoint_subscriptions_view.dart';
 import '../widgets/profiles_status.dart';
 import '../widgets/proton_vpn_panel.dart' show loadCachedProtonServers;
-import '../widgets/usque_dialog.dart';
+import '../widgets/gate_dialog.dart';
 import '../widgets/zero_trust_endpoint_warning.dart';
 import 'profiles_screen.dart'
     show AccountsPage, AccountsScreen, AddAccountButton;
@@ -126,7 +126,7 @@ class _ProfilesScreenState extends State<ProfilesScreen> {
     final strings = app.strings;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => UsqueDialog(
+      builder: (context) => GateDialog(
         icon: LucideIcons.trash2,
         title: strings.get('scenario_delete_title'),
         subtitle: scene.name,
@@ -179,7 +179,7 @@ class _ProfilesScreenState extends State<ProfilesScreen> {
         .toList();
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => UsqueDialog(
+      builder: (context) => GateDialog(
         icon: LucideIcons.save,
         title: strings.get('scenario_update_current'),
         subtitle: scene.name,
@@ -269,8 +269,8 @@ class _ProfilesScreenState extends State<ProfilesScreen> {
   /// transport or IP version, and a bound account. Defaults stay unstated.
   List<Widget> _facts(
     ConnectionScenario scene,
-    UsqueProfile profile,
-    UsqueProfile? account,
+    GateProfile profile,
+    GateProfile? account,
   ) {
     final strings = app.strings;
     return [
@@ -528,7 +528,7 @@ class _ProfilesScreenState extends State<ProfilesScreen> {
     Widget? menu,
   }) {
     final theme = Theme.of(context);
-    final tokens = UsqueTokens.of(context);
+    final tokens = GateTokens.of(context);
     return Semantics(
       selected: selected,
       container: true,
@@ -1408,7 +1408,7 @@ Future<bool> _previewAndUseScenario(
   };
   final confirmed = await showDialog<bool>(
     context: context,
-    builder: (context) => UsqueDialog(
+    builder: (context) => GateDialog(
       icon: LucideIcons.layers3,
       title: strings.get(
         preview.reset
@@ -1683,7 +1683,7 @@ Map<String, String> _catalogSubscriptionNames(AppController app) {
 /// country, a bound subscription, or the first manual address.
 String scenarioEndpointLabel(
   AppStrings strings,
-  UsqueProfile profile, {
+  GateProfile profile, {
   Map<String, String> subscriptionNames = const {},
 }) {
   if (profile.endpointSelection == EndpointSelection.automatic) {

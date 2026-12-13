@@ -12,7 +12,7 @@ def main() -> int:
     if (
         sys.platform != "darwin"
         or os.geteuid() == 0
-        or os.environ.get("USQUE_DISPOSABLE_MAC") != "1"
+        or os.environ.get("GATE_DISPOSABLE_MAC") != "1"
         or os.environ.get("RUNNER_ENVIRONMENT") != "github-hosted"
         or os.environ.get("GITHUB_ACTIONS") != "true"
     ):
@@ -21,7 +21,7 @@ def main() -> int:
     with subprocess.Popen(sys.argv[1:], start_new_session=True) as child:  # noqa: S603
         try:
             status = child.wait(
-                timeout=360 if os.environ.get("USQUE_TEST_LIVE_WARP") == "1" else 180
+                timeout=360 if os.environ.get("GATE_TEST_LIVE_WARP") == "1" else 180
             )
         except subprocess.TimeoutExpired:
             print("TUN test exceeded its local deadline; terminating the test group", flush=True)

@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/vpngate_models.dart';
-import 'package:usque/services/control_codec.dart';
+import 'package:gate/models/vpngate_models.dart';
+import 'package:gate/services/control_codec.dart';
 
 void main() {
   test('probe port preserves only valid integers and accepts old engines', () {

@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/user_facing_errors.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/proxy_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/update_downloader.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/direct_dns_editor.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/user_facing_errors.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/proxy_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/services/update_downloader.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/direct_dns_editor.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -34,7 +34,7 @@ class _FailingConnection extends FakeEngineClient {
 class _LockedAccountEngine extends FakeEngineClient {
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<GateProfile> profiles,
     String activeProfileId,
   ) async {
     final catalog = await super.importLegacyProfiles(profiles, activeProfileId);
@@ -76,7 +76,7 @@ void main() {
       final engine = _LockedAccountEngine()
         ..legacyProfilesImported = true
         ..storedProfiles = [
-          UsqueProfile.defaultProfile().copyWith(autoConnect: true),
+          GateProfile.defaultProfile().copyWith(autoConnect: true),
         ];
       final controller = AppController(engine);
       addTearDown(controller.dispose);

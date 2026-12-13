@@ -152,7 +152,7 @@ mod tests {
             time::{Duration, Instant},
         };
         use usque_ipc::darwin_fd::{peer_identity, receive_frame, send_frame};
-        assert_eq!(std::env::var("USQUE_DISPOSABLE_MAC").as_deref(), Ok("1"));
+        assert_eq!(std::env::var("GATE_DISPOSABLE_MAC").as_deref(), Ok("1"));
         let (agent, engine) = UnixStream::pair().unwrap();
         engine
             .set_read_timeout(Some(Duration::from_secs(2)))

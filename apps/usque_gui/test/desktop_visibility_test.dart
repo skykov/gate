@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/app.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/diagnostics_models.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/platform_shell_bridge.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/network_quality_controller.dart';
-import 'package:usque/widgets/controller_selector.dart';
-import 'package:usque/widgets/listenable_selector.dart';
+import 'package:gate/app.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/diagnostics_models.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/services/platform_shell_bridge.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/network_quality_controller.dart';
+import 'package:gate/widgets/controller_selector.dart';
+import 'package:gate/widgets/listenable_selector.dart';
 
 import 'app_test.dart' show EventEngineClient;
 import 'quality_test_support.dart';
@@ -57,7 +57,7 @@ class _DesktopEngine extends EventEngineClient {
   }
 }
 
-const _channel = MethodChannel('io.github.georgexie2333.usque/engine');
+const _channel = MethodChannel('xyz.gate.vpn/engine');
 
 Future<void> _nativeVisibility(WidgetTester tester, bool visible) {
   final delivered = Completer<void>();
@@ -277,7 +277,7 @@ void main() {
       final engine = _DesktopEngine();
       bool? tickersEnabled;
       await tester.pumpWidget(
-        UsqueBootstrap(
+        GateBootstrap(
           engine: engine,
           builder: (_, _) => Builder(
             builder: (context) {

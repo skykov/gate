@@ -2,7 +2,7 @@
 # Only for fresh GitHub-hosted Macs. Build as the ordinary user before calling this script.
 set -euo pipefail
 [[ ${GITHUB_ACTIONS:-} == true && ${RUNNER_ENVIRONMENT:-} == github-hosted &&
-   ${USQUE_DISPOSABLE_MAC:-} == 1 && $(uname -s) == Darwin && $(id -u) != 0 ]]
+   ${GATE_DISPOSABLE_MAC:-} == 1 && $(uname -s) == Darwin && $(id -u) != 0 ]]
 [[ $# == 3 ]]
 umask 077
 engine=$1
@@ -38,7 +38,7 @@ cleanup() {
     sudo -n launchctl bootout system/com.usque.agent || result=1
     # The deadline supervisor handles recovery after the daemon releases its lock.
   fi
-  if (( result != 0 )) && [[ ${USQUE_TEST_LIVE_WARP:-} != 1 ]]; then
+  if (( result != 0 )) && [[ ${GATE_TEST_LIVE_WARP:-} != 1 ]]; then
     python3 tool/macos_tun_engine_failure.py "$fixture" "$installed/gate-engine"
   fi
   if [[ -f "$keychain" ]]; then
@@ -66,15 +66,15 @@ security unlock-keychain -p "$password" "$keychain"
 security list-keychains -d user -s "$keychain"
 security default-keychain -d user -s "$keychain"
 unset password
-export USQUE_TEST_KEYCHAIN="$keychain"
-export USQUE_TEST_DIRECTORY="$fixture"
+export GATE_TEST_KEYCHAIN="$keychain"
+export GATE_TEST_DIRECTORY="$fixture"
 iface=$(route -n get -inet default | awk '$1 == "interface:" { print $2 }')
-USQUE_TEST_PHYSICAL_V4=$(ipconfig getifaddr "$iface")
-export USQUE_TEST_PHYSICAL_V4
-if [[ ${USQUE_TEST_LIVE_WARP:-} == 1 ]]; then
+GATE_TEST_PHYSICAL_V4=$(ipconfig getifaddr "$iface")
+export GATE_TEST_PHYSICAL_V4
+if [[ ${GATE_TEST_LIVE_WARP:-} == 1 ]]; then
   scenarios=(live_warp_connect_disconnect_and_exit)
 else
-  test -x "$USQUE_TEST_PEER"
+  test -x "$GATE_TEST_PEER"
   scenarios=(failed_endpoint_disconnect_and_exit connected_peer_loss_disconnect_and_exit unanswered_h3_handshake_disconnect_and_exit)
 fi
 for scenario in "${scenarios[@]}"; do

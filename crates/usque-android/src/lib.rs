@@ -4225,14 +4225,14 @@ fn detach_tun_engine() -> jint {
 
 fn register_consumer_warp(locale: &str) -> Result<Zeroizing<String>, String> {
     if locale.trim().is_empty() || locale.chars().count() > 32 {
-        return Err("USQUE_CONSUMER_INVALID_LOCALE".to_owned());
+        return Err("GATE_CONSUMER_INVALID_LOCALE".to_owned());
     }
     let runtime = tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()
-        .map_err(|_| "USQUE_CONSUMER_RUNTIME_INITIALIZATION_FAILED".to_owned())?;
+        .map_err(|_| "GATE_CONSUMER_RUNTIME_INITIALIZATION_FAILED".to_owned())?;
     let client = ConsumerRegistrationClient::new()
-        .map_err(|_| "USQUE_CONSUMER_HTTP_CLIENT_INITIALIZATION_FAILED".to_owned())?;
+        .map_err(|_| "GATE_CONSUMER_HTTP_CLIENT_INITIALIZATION_FAILED".to_owned())?;
     let identity = runtime
         .block_on(client.register(&RegistrationOptions {
             terms_accepted: true,
@@ -4243,7 +4243,7 @@ fn register_consumer_warp(locale: &str) -> Result<Zeroizing<String>, String> {
         .map_err(|error| safe_consumer_registration_error(&error))?;
     identity
         .to_portable_secret_json()
-        .map_err(|_| "USQUE_CONSUMER_IDENTITY_SERIALIZATION_FAILED".to_owned())
+        .map_err(|_| "GATE_CONSUMER_IDENTITY_SERIALIZATION_FAILED".to_owned())
 }
 
 fn register_consumer_warp_with_license(
@@ -4251,14 +4251,14 @@ fn register_consumer_warp_with_license(
     license_key: &str,
 ) -> Result<Zeroizing<String>, String> {
     if locale.trim().is_empty() || locale.chars().count() > 32 {
-        return Err("USQUE_CONSUMER_INVALID_LOCALE".to_owned());
+        return Err("GATE_CONSUMER_INVALID_LOCALE".to_owned());
     }
     let runtime = tokio::runtime::Builder::new_current_thread()
         .enable_all()
         .build()
-        .map_err(|_| "USQUE_CONSUMER_RUNTIME_INITIALIZATION_FAILED".to_owned())?;
+        .map_err(|_| "GATE_CONSUMER_RUNTIME_INITIALIZATION_FAILED".to_owned())?;
     let client = ConsumerRegistrationClient::new()
-        .map_err(|_| "USQUE_CONSUMER_HTTP_CLIENT_INITIALIZATION_FAILED".to_owned())?;
+        .map_err(|_| "GATE_CONSUMER_HTTP_CLIENT_INITIALIZATION_FAILED".to_owned())?;
     let identity = runtime
         .block_on(client.register_with_license(
             &RegistrationOptions {
@@ -4272,17 +4272,17 @@ fn register_consumer_warp_with_license(
         .map_err(|error| safe_consumer_registration_error(&error))?;
     identity
         .to_portable_secret_json()
-        .map_err(|_| "USQUE_CONSUMER_IDENTITY_SERIALIZATION_FAILED".to_owned())
+        .map_err(|_| "GATE_CONSUMER_IDENTITY_SERIALIZATION_FAILED".to_owned())
 }
 
 fn safe_consumer_registration_error(error: &RegistrationError) -> String {
     match error {
-        RegistrationError::InvalidLicenseKey => "USQUE_CONSUMER_INVALID_LICENSE_KEY".to_owned(),
-        RegistrationError::Http(_) => "USQUE_CONSUMER_NETWORK".to_owned(),
+        RegistrationError::InvalidLicenseKey => "GATE_CONSUMER_INVALID_LICENSE_KEY".to_owned(),
+        RegistrationError::Http(_) => "GATE_CONSUMER_NETWORK".to_owned(),
         RegistrationError::Api { status, .. } => {
-            format!("USQUE_CONSUMER_HTTP:{}", status.as_u16())
+            format!("GATE_CONSUMER_HTTP:{}", status.as_u16())
         }
-        _ => "USQUE_CONSUMER_REGISTRATION_FAILED".to_owned(),
+        _ => "GATE_CONSUMER_REGISTRATION_FAILED".to_owned(),
     }
 }
 
@@ -4325,19 +4325,19 @@ fn register_zero_trust_warp(
     let secret = result
         .identity
         .to_portable_secret_json()
-        .map_err(|_| "USQUE_ZT_LOCAL_COMMIT_FAILED".to_owned())?;
+        .map_err(|_| "GATE_ZT_LOCAL_COMMIT_FAILED".to_owned())?;
     let metadata = result
         .identity
         .provider()
         .to_metadata_json()
-        .map_err(|_| "USQUE_ZT_LOCAL_COMMIT_FAILED".to_owned())?;
+        .map_err(|_| "GATE_ZT_LOCAL_COMMIT_FAILED".to_owned())?;
     let metadata =
-        std::str::from_utf8(&metadata).map_err(|_| "USQUE_ZT_LOCAL_COMMIT_FAILED".to_owned())?;
+        std::str::from_utf8(&metadata).map_err(|_| "GATE_ZT_LOCAL_COMMIT_FAILED".to_owned())?;
     let organization = result
         .identity
         .provider()
         .organization()
-        .ok_or_else(|| "USQUE_ZT_CONTRACT_CHANGED".to_owned())?;
+        .ok_or_else(|| "GATE_ZT_CONTRACT_CHANGED".to_owned())?;
     serde_json::to_string(&AndroidZeroTrustRegistration {
         warp_secret: &secret,
         identity_metadata: metadata,
@@ -4348,45 +4348,45 @@ fn register_zero_trust_warp(
         organization,
     })
     .map(Zeroizing::new)
-    .map_err(|_| "USQUE_ZT_LOCAL_COMMIT_FAILED".to_owned())
+    .map_err(|_| "GATE_ZT_LOCAL_COMMIT_FAILED".to_owned())
 }
 
 fn safe_zero_trust_registration_error(error: &RegistrationError) -> String {
     match error {
-        RegistrationError::InvalidZeroTrustTeam => "USQUE_ZT_TEAM_INVALID".to_owned(),
-        RegistrationError::InvalidZeroTrustCallback => "USQUE_ZT_CALLBACK_INVALID".to_owned(),
-        RegistrationError::ZeroTrustLoginExpired => "USQUE_ZT_LOGIN_EXPIRED".to_owned(),
-        RegistrationError::ZeroTrustLoginDenied => "USQUE_ZT_LOGIN_DENIED".to_owned(),
+        RegistrationError::InvalidZeroTrustTeam => "GATE_ZT_TEAM_INVALID".to_owned(),
+        RegistrationError::InvalidZeroTrustCallback => "GATE_ZT_CALLBACK_INVALID".to_owned(),
+        RegistrationError::ZeroTrustLoginExpired => "GATE_ZT_LOGIN_EXPIRED".to_owned(),
+        RegistrationError::ZeroTrustLoginDenied => "GATE_ZT_LOGIN_DENIED".to_owned(),
         RegistrationError::ZeroTrustRegistrationFailed { stage, status } => {
-            format!("USQUE_ZT_HTTP:{}:{}", stage.as_code(), status.as_u16())
+            format!("GATE_ZT_HTTP:{}:{}", stage.as_code(), status.as_u16())
         }
         RegistrationError::ZeroTrustNetwork { stage } => {
-            format!("USQUE_ZT_NETWORK:{}", stage.as_code())
+            format!("GATE_ZT_NETWORK:{}", stage.as_code())
         }
-        RegistrationError::ZeroTrustContractChanged => "USQUE_ZT_CONTRACT_CHANGED".to_owned(),
-        RegistrationError::TermsNotAccepted => "USQUE_ZT_DIAGNOSTIC:terms_not_accepted".to_owned(),
+        RegistrationError::ZeroTrustContractChanged => "GATE_ZT_CONTRACT_CHANGED".to_owned(),
+        RegistrationError::TermsNotAccepted => "GATE_ZT_DIAGNOSTIC:terms_not_accepted".to_owned(),
         RegistrationError::InvalidRegistrationOptions => {
-            "USQUE_ZT_DIAGNOSTIC:invalid_registration_options".to_owned()
+            "GATE_ZT_DIAGNOSTIC:invalid_registration_options".to_owned()
         }
-        RegistrationError::InvalidApiUrl => "USQUE_ZT_DIAGNOSTIC:invalid_api_url".to_owned(),
-        RegistrationError::InvalidDeviceId => "USQUE_ZT_DIAGNOSTIC:invalid_device_id".to_owned(),
+        RegistrationError::InvalidApiUrl => "GATE_ZT_DIAGNOSTIC:invalid_api_url".to_owned(),
+        RegistrationError::InvalidDeviceId => "GATE_ZT_DIAGNOSTIC:invalid_device_id".to_owned(),
         RegistrationError::InvalidLicenseKey => {
-            "USQUE_ZT_DIAGNOSTIC:unexpected_license_error".to_owned()
+            "GATE_ZT_DIAGNOSTIC:unexpected_license_error".to_owned()
         }
         RegistrationError::ApiResponseTooLarge => {
-            "USQUE_ZT_DIAGNOSTIC:response_too_large".to_owned()
+            "GATE_ZT_DIAGNOSTIC:response_too_large".to_owned()
         }
         RegistrationError::InvalidApiResponse => {
-            "USQUE_ZT_DIAGNOSTIC:invalid_api_response".to_owned()
+            "GATE_ZT_DIAGNOSTIC:invalid_api_response".to_owned()
         }
         RegistrationError::RequestSerialization => {
-            "USQUE_ZT_DIAGNOSTIC:request_serialization".to_owned()
+            "GATE_ZT_DIAGNOSTIC:request_serialization".to_owned()
         }
         RegistrationError::Api { status, .. } => {
-            format!("USQUE_ZT_HTTP:unknown:{}", status.as_u16())
+            format!("GATE_ZT_HTTP:unknown:{}", status.as_u16())
         }
-        RegistrationError::Http(_) => "USQUE_ZT_NETWORK:unknown".to_owned(),
-        RegistrationError::Identity(_) => "USQUE_ZT_DIAGNOSTIC:identity_contract".to_owned(),
+        RegistrationError::Http(_) => "GATE_ZT_NETWORK:unknown".to_owned(),
+        RegistrationError::Identity(_) => "GATE_ZT_DIAGNOSTIC:identity_contract".to_owned(),
     }
 }
 
@@ -4728,7 +4728,7 @@ mod tests {
         let network = safe_zero_trust_registration_error(&RegistrationError::ZeroTrustNetwork {
             stage: usque_core::ZeroTrustRegistrationStage::MasqueEnrollment,
         });
-        assert_eq!(network, "USQUE_ZT_NETWORK:masque_enrollment");
+        assert_eq!(network, "GATE_ZT_NETWORK:masque_enrollment");
         assert!(!network.contains("token"));
     }
 
@@ -4738,7 +4738,7 @@ mod tests {
             register_consumer_warp("").unwrap_err(),
             register_consumer_warp_with_license("", "unused").unwrap_err(),
         ] {
-            assert!(!error.contains("USQUE_ZT_"), "{error}");
+            assert!(!error.contains("GATE_ZT_"), "{error}");
         }
     }
 
@@ -5921,7 +5921,7 @@ mod tests {
     #[test]
     fn rust_profile_store_imports_flutter_data_only_once() {
         let directory = tempfile::tempdir().unwrap();
-        let config_path = directory.path().join("usque_config/profiles-v2.json");
+        let config_path = directory.path().join("gate_config/profiles-v2.json");
         let profile: serde_json::Value = serde_json::from_str(&valid_profile_json()).unwrap();
         let import = serde_json::json!({
             "command": "import_legacy_profiles",
@@ -6616,7 +6616,7 @@ mod real_jvm_exception_tests {
     use std::sync::OnceLock;
 
     /// A service whose JNI upcall throws, like a failing
-    /// `UsqueVpnService.cataloguePhysicalAllowed()`.
+    /// `GateVpnService.cataloguePhysicalAllowed()`.
     const THROWING_SERVICE: &str = "public final class ThrowingService {\n\
         public boolean cataloguePhysicalAllowed() {\n\
             throw new IllegalStateException(\"injected upcall failure\");\n\

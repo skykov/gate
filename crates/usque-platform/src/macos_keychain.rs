@@ -27,7 +27,7 @@ use zeroize::Zeroizing;
 use crate::{SecretRecord, SecretVault, VaultError};
 
 const MAX_SECRET_BYTES: usize = 5 * 512;
-const KEYCHAIN_SERVICE: &str = "io.github.georgexie2333.usque.identity";
+const KEYCHAIN_SERVICE: &str = "xyz.gate.vpn.identity";
 #[cfg(target_os = "macos")]
 const KEYCHAIN_LABEL: &str = "Usque";
 const ERR_SEC_ITEM_NOT_FOUND: i32 = -25_300;
@@ -735,7 +735,7 @@ mod tests {
             account_name(profile, SecretRecord::EndpointPin),
             "8c30b771-9ebd-457a-b67b-bbc74a1ddba6/endpoint-pin"
         );
-        assert_eq!(KEYCHAIN_SERVICE, "io.github.georgexie2333.usque.identity");
+        assert_eq!(KEYCHAIN_SERVICE, "xyz.gate.vpn.identity");
     }
 
     #[tokio::test]

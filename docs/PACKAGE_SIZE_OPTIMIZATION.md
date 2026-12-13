@@ -253,9 +253,9 @@ disposable, never official. `keytool -list -v -keystore <temporary.jks>` recorde
 the independent SHA-256 fingerprint before cleanup. From the GUI directory:
 
 ```powershell
-# Independent arm64 analysis: USQUE_ANDROID_ABI=arm64-v8a, temporary signer set.
+# Independent arm64 analysis: GATE_ANDROID_ABI=arm64-v8a, temporary signer set.
 flutter build apk --release --split-per-abi --target-platform android-arm64 --no-pub --analyze-size
-# Final builds: USQUE_ANDROID_ABI=all; separate split and universal symbol dirs.
+# Final builds: GATE_ANDROID_ABI=all; separate split and universal symbol dirs.
 flutter build apk --release --split-per-abi --target-platform android-arm,android-arm64,android-x64 --no-pub --split-debug-info=../../tmp/size-work/symbols/final-android/split
 flutter build apk --release --target-platform android-arm,android-arm64,android-x64 --no-pub --split-debug-info=../../tmp/size-work/symbols/final-android/universal
 ```

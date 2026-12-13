@@ -1,11 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/platform_shell_bridge.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/connection_notice_tracker.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/services/platform_shell_bridge.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/connection_notice_tracker.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -27,7 +27,7 @@ class _OutputsEngine extends FakeEngineClient {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> changedFields,
   ) {
     edits.add(List.of(changedFields));
@@ -167,7 +167,7 @@ void main() {
     }) async {
       SharedPreferences.setMockInitialValues({'update_checks_enabled': false});
       final engine = _OutputsEngine()..legacyProfilesImported = true;
-      final profile = UsqueProfile.defaultProfile();
+      final profile = GateProfile.defaultProfile();
       engine.storedProfiles = [
         profile.copyWith(
           frontends: profile.frontends.copyWith(tunnel: false, http: http),

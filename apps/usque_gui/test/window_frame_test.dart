@@ -3,14 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/state/window_frame.dart';
-import 'package:usque/widgets/window_titlebar.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/state/window_frame.dart';
+import 'package:gate/widgets/window_titlebar.dart';
 
 void main() {
-  const channel = MethodChannel('io.github.georgexie2333.usque/window_frame');
+  const channel = MethodChannel('xyz.gate.vpn/window_frame');
   tearDown(WindowFrame.instance.debugReset);
 
   for (final active in [true, false]) {
@@ -133,7 +133,7 @@ void main() {
     WindowFrame.instance.debugEnable(captionHover: CaptionHover.close);
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: WindowTitleBar(
           strings: AppStrings(LocalePreference.english),
           phase: ConnectionPhase.disconnected,
@@ -156,7 +156,7 @@ void main() {
       WindowFrame.instance.debugEnable();
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: WindowFrameScaffold(
             strings: AppStrings(LocalePreference.english),
             phase: ConnectionPhase.disconnected,

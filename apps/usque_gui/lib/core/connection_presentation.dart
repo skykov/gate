@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../models/app_models.dart';
 import '../widgets/common.dart';
-import 'usque_theme.dart';
+import 'gate_theme.dart';
 
 /// How the connection bezel behaves for a given engine phase.
 enum RingMode {
@@ -50,7 +50,7 @@ class ConnectionPresentation {
   bool get scanning => mode == RingMode.scan;
 
   /// Colour of the ring accent and the caption lamp.
-  Color indicatorColor(UsqueTokens tokens, ColorScheme scheme) {
+  Color indicatorColor(GateTokens tokens, ColorScheme scheme) {
     if (mode == RingMode.idle) {
       return tokens.hairlineStrong;
     }

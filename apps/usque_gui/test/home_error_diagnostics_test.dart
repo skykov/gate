@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/diagnostics_models.dart';
-import 'package:usque/screens/diagnostics_screen.dart';
-import 'package:usque/screens/settings_screen.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/diagnostics_models.dart';
+import 'package:gate/screens/diagnostics_screen.dart';
+import 'package:gate/screens/settings_screen.dart';
+import 'package:gate/screens/shell_screen.dart';
+import 'package:gate/state/app_controller.dart';
 
 import 'quality_test_support.dart';
 
 void main() {
   Widget shell(AppController app) => MaterialApp(
-    theme: UsqueTheme.light(),
+    theme: GateTheme.light(),
     builder: (context, child) => MediaQuery(
       data: MediaQuery.of(context).copyWith(disableAnimations: true),
       child: child!,

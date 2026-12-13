@@ -65,7 +65,7 @@ jobs:
       - name: Build the debug APK with x86_64 JNI
         working-directory: apps/usque_gui
         env:
-          USQUE_ANDROID_ABI: x86_64
+          GATE_ANDROID_ABI: x86_64
         run: |
           set -euo pipefail
           flutter --suppress-analytics build apk --debug --no-pub \

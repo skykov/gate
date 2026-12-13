@@ -3,8 +3,8 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/widgets/tv_input_scope.dart';
-import 'package:usque/widgets/tv_text_input.dart';
+import 'package:gate/widgets/tv_input_scope.dart';
+import 'package:gate/widgets/tv_text_input.dart';
 
 import 'tv_text_input_test.dart' show FakeTvPlatform, host;
 

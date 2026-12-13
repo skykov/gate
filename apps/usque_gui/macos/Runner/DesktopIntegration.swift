@@ -28,7 +28,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
     self.window = window
     self.defaults = defaults
     channel = FlutterMethodChannel(
-      name: "io.github.georgexie2333.usque/engine", binaryMessenger: messenger)
+      name: "xyz.gate.vpn/engine", binaryMessenger: messenger)
     super.init()
     tray.status = text(tray.status)
     tray.open = text(tray.open)
@@ -233,7 +233,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
     case "readChainConfigurations": readConfigurations(result)
     case "readWarpConfiguration": readWarpConfiguration(result)
     case "selectDiagnosticsDestination":
-      selectDestination(name: "usque-diagnostics.zip", title: "Export diagnostics", type: .zip, result: result)
+      selectDestination(name: "gate-diagnostics.zip", title: "Export diagnostics", type: .zip, result: result)
     case "selectWarpSecretDestination":
       selectDestination(
         name: DesktopConfigurationFiles.warpSecretExportName(values?["suggested_name"]),

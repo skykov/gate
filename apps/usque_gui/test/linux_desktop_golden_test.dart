@@ -6,28 +6,28 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/chain_strings.dart';
-import 'package:usque/core/country_flags.dart';
-import 'package:usque/core/proton_strings.dart';
-import 'package:usque/core/user_facing_errors.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/diagnostics_models.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/screens/diagnostics_screen.dart';
-import 'package:usque/screens/geo_direct_settings_screen.dart';
-import 'package:usque/screens/network_quality_screen.dart';
-import 'package:usque/screens/onboarding_screen.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/network_quality_controller.dart';
-import 'package:usque/widgets/chain_source_picker.dart';
-import 'package:usque/widgets/diagnostic_finding_card.dart';
-import 'package:usque/widgets/linux_service_section.dart';
-import 'package:usque/widgets/proton_vpn_panel.dart';
-import 'package:usque/widgets/usque_logo.dart';
-import 'package:usque/widgets/window_titlebar.dart';
+import 'package:gate/core/chain_strings.dart';
+import 'package:gate/core/country_flags.dart';
+import 'package:gate/core/proton_strings.dart';
+import 'package:gate/core/user_facing_errors.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/diagnostics_models.dart';
+import 'package:gate/screens/chain_proxy_screen.dart';
+import 'package:gate/screens/diagnostics_screen.dart';
+import 'package:gate/screens/geo_direct_settings_screen.dart';
+import 'package:gate/screens/network_quality_screen.dart';
+import 'package:gate/screens/onboarding_screen.dart';
+import 'package:gate/screens/shell_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/network_quality_controller.dart';
+import 'package:gate/widgets/chain_source_picker.dart';
+import 'package:gate/widgets/diagnostic_finding_card.dart';
+import 'package:gate/widgets/linux_service_section.dart';
+import 'package:gate/widgets/proton_vpn_panel.dart';
+import 'package:gate/widgets/gate_logo.dart';
+import 'package:gate/widgets/window_titlebar.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'quality_test_support.dart' show qualityFixture;
@@ -636,7 +636,7 @@ Widget _host(AppController app, _Fixture fixture) {
   };
   return MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: fixture.dark ? UsqueTheme.dark() : UsqueTheme.light(),
+    theme: fixture.dark ? GateTheme.dark() : GateTheme.light(),
     locale: locale,
     supportedLocales: const [Locale('en'), Locale('zh', 'CN'), Locale('fa')],
     localizationsDelegates: const [
@@ -932,7 +932,7 @@ void main() {
               final context = tester.element(find.byType(MaterialApp));
               await precacheImage(
                 AssetImage(
-                  UsqueLogo.assetFor(
+                  GateLogo.assetFor(
                     fixture.dark ? Brightness.dark : Brightness.light,
                   ),
                 ),

@@ -7,7 +7,7 @@ import '../models/endpoint_subscriptions.dart';
 import '../state/app_controller.dart';
 import 'common.dart';
 import 'tv_text_input.dart';
-import 'usque_dialog.dart';
+import 'gate_dialog.dart';
 
 /// Opens the Add or Edit Subscription modal dialog and saves through Engine/Android.
 Future<EndpointSubscription?> showEndpointSubscriptionDialog(
@@ -146,7 +146,7 @@ class _EndpointSubscriptionDialogState
   Widget build(BuildContext context) {
     final strings = widget.controller.strings;
     final isEdit = widget.existing != null;
-    return UsqueDialog(
+    return GateDialog(
       icon: isEdit ? LucideIcons.pencil : LucideIcons.listPlus,
       title: strings.get(isEdit ? 'sub_edit' : 'sub_add'),
       width: 520,

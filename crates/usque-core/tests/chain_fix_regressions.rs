@@ -195,9 +195,9 @@ fn version_one_ipv6_and_incomplete_auth_records_remain_manageable() {
 }
 
 #[test]
-#[ignore = "optional supplied public profile; set USQUE_CHAIN_OVPN_TEST_FILE"]
+#[ignore = "optional supplied public profile; set GATE_CHAIN_OVPN_TEST_FILE"]
 fn supplied_proton_file_validates_without_rewriting_its_content() {
-    let path = std::env::var_os("USQUE_CHAIN_OVPN_TEST_FILE").expect("provide a test input path");
+    let path = std::env::var_os("GATE_CHAIN_OVPN_TEST_FILE").expect("provide a test input path");
     let text = ImportSecrets::new(std::fs::read_to_string(path).expect("read test input"));
     let profile =
         ValidatedProfile::parse(ChainSource::OpenvpnCustom, &text).expect("valid profile");

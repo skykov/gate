@@ -668,7 +668,7 @@ pub enum Error {
     #[error("Linux maintenance recovery is incomplete; protected recovery copies were retained")]
     RecoveryRequired,
     #[error(
-        "USQUE_LINUX_DEPENDENCIES_MISSING: install systemd, nftables and the host libsecret-1 library with your system package manager, then retry; a Secret Service keyring is required in your login session"
+        "GATE_LINUX_DEPENDENCIES_MISSING: install systemd, nftables and the host libsecret-1 library with your system package manager, then retry; a Secret Service keyring is required in your login session"
     )]
     Dependencies,
     #[error(transparent)]

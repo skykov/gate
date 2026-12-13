@@ -2096,7 +2096,7 @@ int WINAPI wWinMain(HINSTANCE, HINSTANCE, LPWSTR, int) {
   using namespace usque::setup;
   int count = 0;
   LPWSTR* args = CommandLineToArgvW(GetCommandLineW(), &count);
-#ifdef USQUE_PREVIEW_ONLY
+#ifdef GATE_PREVIEW_ONLY
   const bool preview = true;
 #else
   const bool preview = count >= 2 && std::wstring_view(args[1]) == L"--preview";

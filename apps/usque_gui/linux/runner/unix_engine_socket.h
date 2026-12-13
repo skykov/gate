@@ -1,5 +1,5 @@
-#ifndef USQUE_LINUX_UNIX_ENGINE_SOCKET_H_
-#define USQUE_LINUX_UNIX_ENGINE_SOCKET_H_
+#ifndef GATE_LINUX_UNIX_ENGINE_SOCKET_H_
+#define GATE_LINUX_UNIX_ENGINE_SOCKET_H_
 #include <cstdint>
 #include <string>
 #include <sys/types.h>

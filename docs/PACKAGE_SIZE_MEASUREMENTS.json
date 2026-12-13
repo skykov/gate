@@ -157,7 +157,7 @@
               "bytes": 17624,
               "sha256": "62a899ff4e168ac6ca888ce7c2f40e5d3fbf8ca20a1c3ded781a116a6d7907e2"
             },
-            "data/flutter_assets/assets/branding/usque-ui-icon.png": {
+            "data/flutter_assets/assets/branding/gate-ui-icon.png": {
               "bytes": 45068,
               "sha256": "b5d369b610f84c4ec4843e88d617decf7c531bf955dd8b3eeff0f618ef6bcfe5"
             },
@@ -1480,7 +1480,7 @@
               "bytes": 17624,
               "sha256": "62a899ff4e168ac6ca888ce7c2f40e5d3fbf8ca20a1c3ded781a116a6d7907e2"
             },
-            "data/flutter_assets/assets/branding/usque-ui-icon.png": {
+            "data/flutter_assets/assets/branding/gate-ui-icon.png": {
               "bytes": 45068,
               "sha256": "b5d369b610f84c4ec4843e88d617decf7c531bf955dd8b3eeff0f618ef6bcfe5"
             },
@@ -2743,7 +2743,7 @@
               "bytes": 17624,
               "sha256": "62a899ff4e168ac6ca888ce7c2f40e5d3fbf8ca20a1c3ded781a116a6d7907e2"
             },
-            "data/flutter_assets/assets/branding/usque-ui-icon.png": {
+            "data/flutter_assets/assets/branding/gate-ui-icon.png": {
               "bytes": 45068,
               "sha256": "b5d369b610f84c4ec4843e88d617decf7c531bf955dd8b3eeff0f618ef6bcfe5"
             },
@@ -3899,7 +3899,7 @@
               "bytes": 17624,
               "sha256": "62a899ff4e168ac6ca888ce7c2f40e5d3fbf8ca20a1c3ded781a116a6d7907e2"
             },
-            "data/flutter_assets/assets/branding/usque-ui-icon.png": {
+            "data/flutter_assets/assets/branding/gate-ui-icon.png": {
               "bytes": 45068,
               "sha256": "b5d369b610f84c4ec4843e88d617decf7c531bf955dd8b3eeff0f618ef6bcfe5"
             },
@@ -5501,7 +5501,7 @@
               "bytes": 17624,
               "sha256": "62a899ff4e168ac6ca888ce7c2f40e5d3fbf8ca20a1c3ded781a116a6d7907e2"
             },
-            "data/flutter_assets/assets/branding/usque-ui-icon.png": {
+            "data/flutter_assets/assets/branding/gate-ui-icon.png": {
               "bytes": 45068,
               "sha256": "b5d369b610f84c4ec4843e88d617decf7c531bf955dd8b3eeff0f618ef6bcfe5"
             },
@@ -7121,7 +7121,7 @@
           "bytes": 17624
         },
         {
-          "name": "usque-ui-icon.png",
+          "name": "gate-ui-icon.png",
           "bytes": 45068
         },
         {
@@ -8314,7 +8314,7 @@
           "bytes": 17624
         },
         {
-          "name": "usque-ui-icon.png",
+          "name": "gate-ui-icon.png",
           "bytes": 45068
         },
         {

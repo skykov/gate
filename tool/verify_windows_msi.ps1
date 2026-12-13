@@ -237,7 +237,7 @@ try {
     Assert-Equal $propertyMap.ARPSYSTEMCOMPONENT "1" "hidden MSI ARP entry"
     Assert-Equal $propertyMap.MSIRMSHUTDOWN "1" "forced Restart Manager fallback"
     Assert-Equal $propertyMap.MSIDISABLERMRESTART "1" "Restart Manager relaunch suppression"
-    Assert-Equal $propertyMap.USQUE_UPDATE_VARIANT $Variant "in-app update variant"
+    Assert-Equal $propertyMap.GATE_UPDATE_VARIANT $Variant "in-app update variant"
     if ($propertyMap.ContainsKey("REINSTALLMODE")) {
         throw "Payload overwrite mode must be scoped to new-install sequences, not the Property table."
     }
@@ -280,14 +280,14 @@ try {
         }
     }
     if (
-        $propertyMap.ContainsKey("USQUE_REMOVE_USER_DATA") -and
-        -not [string]::IsNullOrEmpty([string]$propertyMap.USQUE_REMOVE_USER_DATA)
+        $propertyMap.ContainsKey("GATE_REMOVE_USER_DATA") -and
+        -not [string]::IsNullOrEmpty([string]$propertyMap.GATE_REMOVE_USER_DATA)
     ) {
-        throw "USQUE_REMOVE_USER_DATA must not have a default Property table value."
+        throw "GATE_REMOVE_USER_DATA must not have a default Property table value."
     }
 
     $secureProperties = @($propertyMap.SecureCustomProperties -split ";")
-    foreach ($secureProperty in @("INSTALLFOLDER", "USQUE_REMOVE_USER_DATA")) {
+    foreach ($secureProperty in @("INSTALLFOLDER", "GATE_REMOVE_USER_DATA")) {
         if ($secureProperties -notcontains $secureProperty) {
             throw "$secureProperty must be listed in SecureCustomProperties."
         }
@@ -355,7 +355,7 @@ try {
     if (-not [StringComparer]::Ordinal.Equals($arpQuietUninstall.Value, $expectedQuietCommand)) {
         throw "QuietUninstallString does not match the trusted synchronous launcher."
     }
-    if ($arpQuietUninstall.Value -like "*USQUE_REMOVE_USER_DATA=1*") {
+    if ($arpQuietUninstall.Value -like "*GATE_REMOVE_USER_DATA=1*") {
         throw "QuietUninstallString must not request user-data deletion."
     }
 
@@ -423,7 +423,7 @@ try {
     Assert-Equal $removeDataCheckbox.Type "CheckBox" "uninstall data control type"
     Assert-Equal `
         $removeDataCheckbox.Property `
-        "USQUE_REMOVE_USER_DATA" `
+        "GATE_REMOVE_USER_DATA" `
         "uninstall data checkbox property"
     if ([string]::IsNullOrWhiteSpace($removeDataCheckbox.Text)) {
         throw "Uninstall data checkbox must have a user-visible label."
@@ -432,7 +432,7 @@ try {
     $removeDataCheckboxValue = Assert-OneRow `
     (Invoke-MsiQuery `
             -Database $database `
-            -Query "SELECT ``Property``,``Value`` FROM ``CheckBox`` WHERE ``Property``='USQUE_REMOVE_USER_DATA'" `
+            -Query "SELECT ``Property``,``Value`` FROM ``CheckBox`` WHERE ``Property``='GATE_REMOVE_USER_DATA'" `
             -Columns @("Property", "Value")) `
         "uninstall data checkbox value"
     Assert-Equal $removeDataCheckboxValue.Value "1" "uninstall data checked value"
@@ -761,7 +761,7 @@ try {
     Assert-Equal $sequences.RecoverAgentState.Condition 'REMOVE~="ALL"' "recovery condition"
     Assert-Equal `
         $sequences.PurgeUserData.Condition `
-        'REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE AND USQUE_REMOVE_USER_DATA="1"' `
+        'REMOVE~="ALL" AND NOT UPGRADINGPRODUCTCODE AND GATE_REMOVE_USER_DATA="1"' `
         "current-user purge condition"
     Assert-Equal `
         $sequences.RemoveUserStartupRegistration.Condition `

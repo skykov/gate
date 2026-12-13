@@ -2,16 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/encrypted_dns_endpoint.dart';
-import 'package:usque/models/network_settings.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/save_changes_bar.dart';
-import 'package:usque/widgets/warp_dns_editor.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/encrypted_dns_endpoint.dart';
+import 'package:gate/models/network_settings.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/save_changes_bar.dart';
+import 'package:gate/widgets/warp_dns_editor.dart';
 
 import 'audit_forms_test.dart' show FormEngine, decode;
 import 'congestion_control_test.dart' show response;
@@ -31,7 +31,7 @@ class ScopedDnsEngine extends FormEngine {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> changedFields,
   ) {
     final prior = storedProfiles.firstWhere(
@@ -141,9 +141,9 @@ void main() {
   test(
     'WARP DNS maps, protobuf 24, reset and mask preserve ordinary addresses',
     () {
-      final plain = UsqueProfile.defaultProfile();
+      final plain = GateProfile.defaultProfile();
       final encrypted = plain.copyWith(warpDns: custom);
-      expect(UsqueProfile.fromMap(encrypted.toMap()).warpDns, custom);
+      expect(GateProfile.fromMap(encrypted.toMap()).warpDns, custom);
       expect(
         decode(const ControlCodec().encodeProfile(encrypted)).warpDns,
         custom,
@@ -156,7 +156,7 @@ void main() {
       expect(encrypted.dnsIpv4, plain.dnsIpv4);
       expect(encrypted.dnsIpv6, plain.dnsIpv6);
       expect(
-        UsqueProfile.fromMap(plain.toMap()..remove('warp_dns')).warpDns,
+        GateProfile.fromMap(plain.toMap()..remove('warp_dns')).warpDns,
         const WarpDnsSettings(),
       );
       expect(
@@ -203,7 +203,7 @@ void main() {
           final strings = AppStrings(locale);
           await tester.pumpWidget(
             MaterialApp(
-              theme: dark ? UsqueTheme.dark() : UsqueTheme.light(),
+              theme: dark ? GateTheme.dark() : GateTheme.light(),
               home: Builder(
                 builder: (context) => MediaQuery(
                   data: MediaQuery.of(

@@ -24,7 +24,7 @@ class ChainScopePresentation {
 
   static ChainScopePresentation of(
     EngineSnapshot snapshot,
-    UsqueProfile? appliedProfile, {
+    GateProfile? appliedProfile, {
     required bool isAndroid,
   }) {
     if (snapshot.phase == ConnectionPhase.disconnected ||

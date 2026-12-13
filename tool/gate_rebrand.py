@@ -22,7 +22,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 PRODUCT = "Gate"
 ORG = "xyz.gate"
 APP_ID = "xyz.gate.vpn"
-PIPE_OLD = r"io.github.georgexie2333.usque"
+PIPE_OLD = r"xyz.gate.vpn"
 PIPE_NEW = APP_ID
 
 # (relative path or glob, [(old, new), ...])
@@ -35,7 +35,7 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
         # ---- identity constants ----
         ("crates/usque-core/src/lib.rs", [
             ('PRODUCT_NAME: &str = "Usque"', 'PRODUCT_NAME: &str = "Gate"'),
-            ('APPLICATION_ID: &str = "io.github.georgexie2333.usque"',
+            ('APPLICATION_ID: &str = "xyz.gate.vpn"',
              'APPLICATION_ID: &str = "xyz.gate.vpn"'),
         ]),
         ("crates/usque-engine/src/windows_ipc.rs", [
@@ -62,7 +62,7 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
             ('wide_name("Usque")', 'wide_name("Gate")'),
         ]),
         ("crates/usque-platform/src/windows_vault.rs", [
-            ('TARGET_PREFIX: &str = "io.github.georgexie2333.usque/identity"',
+            ('TARGET_PREFIX: &str = "xyz.gate.vpn/identity"',
              'TARGET_PREFIX: &str = "xyz.gate.vpn/identity"'),
         ]),
         ("crates/usque-uninstall/src/windows.rs", [
@@ -182,7 +182,7 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
     ],
     "android": [
         ("apps/usque_gui/android/app/build.gradle.kts", [
-            ('val releaseApplicationId = "io.github.georgexie2333.usque"',
+            ('val releaseApplicationId = "xyz.gate.vpn"',
              'val releaseApplicationId = "xyz.gate.vpn"'),
         ]),
         ("apps/usque_gui/android/app/src/main/AndroidManifest.xml", [
@@ -197,7 +197,7 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
             ('"usque-$version-android-$variant.apk"', '"gate-v$version-android-$variant.apk"'),
         ]),
         ("apps/usque_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/AndroidUpdateInstaller.kt", [
-            ('"io.github.georgexie2333.usque.UPDATE_INSTALL_STATUS"',
+            ('"xyz.gate.vpn.UPDATE_INSTALL_STATUS"',
              '"xyz.gate.vpn.UPDATE_INSTALL_STATUS"'),
         ]),
     ],

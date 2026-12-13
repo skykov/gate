@@ -154,7 +154,7 @@ these figures do not deduplicate hardlinks or measure filesystem compression.
 40 GiB provides space for these inputs and build temporaries. This is larger than
 the standard runner's [documented 14 GB workspace](https://docs.github.com/en/actions/reference/runners/github-hosted-runners).
 All subsequent engine source, receipt, and PDB input paths use the selected
-`USQUE_FLUTTER_ENGINE_ROOT`. If neither volume has enough space, engine preparation
+`GATE_FLUTTER_ENGINE_ROOT`. If neither volume has enough space, engine preparation
 fails before downloading engine dependencies or compiling engine targets. It
 does not delete global tools, select paid
 runners, or substitute an unpatched DLL. Capacity selection does not establish

@@ -51,7 +51,7 @@ Ad-hoc identity has no Team ID and is rejected.
 ## Signed experiment, pending resources
 
 An explicitly compiled `--signed-poc` uses separate `.poc` identifiers. A later
-Developer ID build can use `--identity` and `USQUE_MACOS_TEAM_ID`, with matching
+Developer ID build can use `--identity` and `GATE_MACOS_TEAM_ID`, with matching
 Apple provisioning profiles installed externally. This switch permits the
 experiment to run without falsely declaring production acceptance. Nothing in
 this task requests a certificate, creates profiles or enables system extension

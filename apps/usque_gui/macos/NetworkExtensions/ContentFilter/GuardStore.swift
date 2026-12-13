@@ -35,7 +35,7 @@ final class GuardStore {
             if object["native_event"] as? String == "peer_disconnected" {
                 leases.removeAll { $0["owner"] as? String == owner }; return encodeJSON(["accepted":true])
             }
-            let isController = [ProviderIdentity.control, ProviderIdentity.prefix, "io.github.georgexie2333.usque.engine"].contains(peer)
+            let isController = [ProviderIdentity.control, ProviderIdentity.prefix, "xyz.gate.vpn.engine"].contains(peer)
             if let action = object["native_action"] as? String {
                 guard object["version"] as? Int == 1 else { throw NativeFailure.unsupportedVersion }
                 switch action {
@@ -54,7 +54,7 @@ final class GuardStore {
                     prune(); guard flows.count < 4096 else { throw NativeFailure.providerUnavailable }
                     var flow = object; flow["expires"] = Date().addingTimeInterval(30)
                     if let encoded = object["source_audit"] as? String, let audit = Data(base64Encoded:encoded),
-                       let requirement = try? ProviderIdentity.requirement(["io.github.georgexie2333.usque.engine"]) {
+                       let requirement = try? ProviderIdentity.requirement(["xyz.gate.vpn.engine"]) {
                         let result = audit.withUnsafeBytes { bytes in requirement.withCString { usque_native_audit_identity(bytes.bindMemory(to: UInt8.self).baseAddress, audit.count, $0) } }
                         if let result { flow["engine_authenticated"] = true; usque_native_free(result) }
                     }

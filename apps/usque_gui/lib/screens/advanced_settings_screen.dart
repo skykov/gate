@@ -17,7 +17,7 @@ import '../widgets/endpoint_fields.dart';
 import '../widgets/save_changes_bar.dart';
 import '../widgets/tv_text_input.dart';
 import '../widgets/unsaved_changes_guard.dart';
-import '../widgets/usque_dialog.dart';
+import '../widgets/gate_dialog.dart';
 import '../widgets/warp_dns_editor.dart';
 import '../widgets/zero_trust_endpoint_warning.dart';
 
@@ -146,10 +146,10 @@ class _AdvancedSettingsScreenState extends State<AdvancedSettingsScreen> {
 
   int get _maxMasqueConnections =>
       (widget.controller.engineCapabilities?.maxMasqueConnections ?? 0)
-          .clamp(0, UsqueProfile.maxMasqueConnections)
+          .clamp(0, GateProfile.maxMasqueConnections)
           .toInt();
   bool get _masqueConnectionsSupported =>
-      _maxMasqueConnections >= UsqueProfile.defaultMasqueConnections &&
+      _maxMasqueConnections >= GateProfile.defaultMasqueConnections &&
       (_dataPlane != DataPlaneMode.l4Proxy ||
           (widget.controller.engineCapabilities?.l4MasqueConnections ?? false));
   void _edited() {
@@ -326,7 +326,7 @@ class _AdvancedSettingsScreenState extends State<AdvancedSettingsScreen> {
     widget.controller.addListener(_accountChanged);
   }
 
-  void _load(UsqueProfile profile, {bool baseline = true}) {
+  void _load(GateProfile profile, {bool baseline = true}) {
     _loading = true;
     _endpointV4.text = profile.endpointIpv4;
     _endpointV6.text = profile.endpointIpv6;
@@ -1353,7 +1353,7 @@ class _AdvancedSettingsScreenState extends State<AdvancedSettingsScreen> {
     final strings = widget.controller.strings;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => UsqueDialog(
+      builder: (context) => GateDialog(
         icon: LucideIcons.rotateCcw,
         title: strings.get('reset_defaults'),
         width: 420,

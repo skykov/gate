@@ -279,7 +279,7 @@ async fn h2_authentication_case(correct_pin: bool, chrome155: bool) {
     crate::h2::configure_client_identity_and_pin(&mut acceptor, &server_identity).unwrap();
     if chrome155 {
         // SAFETY: acceptor exclusively owns a live context before SSL creation.
-        unsafe { boring_sys::USQUE_SSL_CTX_set_chrome155_extensions(acceptor.as_ptr(), 1) };
+        unsafe { boring_sys::GATE_SSL_CTX_set_chrome155_extensions(acceptor.as_ptr(), 1) };
         acceptor.set_alpn_select_callback(|_, _| Ok(b"h2"));
     }
     let acceptor = acceptor.build();
@@ -504,7 +504,7 @@ fn chrome155_advertisement_does_not_enable_unsupported_signature_verification() 
     let builder = SslContextBuilder::new(SslMethod::tls()).unwrap();
     // SAFETY: live, exclusively owned context; each list is one valid u16.
     unsafe {
-        boring_sys::USQUE_SSL_CTX_set_chrome155_extensions(builder.as_ptr(), 1);
+        boring_sys::GATE_SSL_CTX_set_chrome155_extensions(builder.as_ptr(), 1);
         for algorithm in [0x0904u16, 0x0905, 0x0906] {
             assert_eq!(
                 boring_sys::SSL_CTX_set_verify_algorithm_prefs(builder.as_ptr(), &algorithm, 1),

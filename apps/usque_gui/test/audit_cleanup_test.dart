@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/diagnostics_models.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/update_downloader.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/diagnostics_models.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/services/update_downloader.dart';
+import 'package:gate/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -119,7 +119,7 @@ void main() {
         ),
       );
       await Future.wait([settings, diagnostic]);
-      expect(app.sharedNetwork.mtu, UsqueProfile.defaultProfile().mtu);
+      expect(app.sharedNetwork.mtu, GateProfile.defaultProfile().mtu);
       expect(app.networkSettings.state, isNull);
       expect(app.diagnostics.session, isNull);
       expect(app.diagnostics.timeline.events, isEmpty);

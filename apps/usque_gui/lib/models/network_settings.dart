@@ -49,12 +49,12 @@ class NetworkSettingsState {
         sequence: 0,
         runtimeObserved: false,
         storedProfile: map['stored_profile'] is Map
-            ? UsqueProfile.fromMap(
+            ? GateProfile.fromMap(
                 Map<String, Object?>.from(map['stored_profile'] as Map),
               )
             : null,
         sharedNetwork: map['shared_network_profile'] is Map
-            ? UsqueProfile.fromMap(
+            ? GateProfile.fromMap(
                 Map<String, Object?>.from(map['shared_network_profile'] as Map),
               )
             : null,
@@ -71,8 +71,8 @@ class NetworkSettingsState {
         operations.any((id) => id is! String || id.isEmpty || id.length > 36)) {
       throw const FormatException('Invalid settings persistence receipts');
     }
-    UsqueProfile? profile(String key) => map[key] is Map
-        ? UsqueProfile.fromMap(Map<String, Object?>.from(map[key] as Map))
+    GateProfile? profile(String key) => map[key] is Map
+        ? GateProfile.fromMap(Map<String, Object?>.from(map[key] as Map))
         : null;
     return NetworkSettingsState(
       sourceEpoch: epoch,
@@ -98,9 +98,9 @@ class NetworkSettingsState {
   final bool runtimeObserved;
   final String? operationId;
   final String? sessionId;
-  final UsqueProfile? storedProfile;
-  final UsqueProfile? sharedNetwork;
-  final UsqueProfile? appliedProfile;
+  final GateProfile? storedProfile;
+  final GateProfile? sharedNetwork;
+  final GateProfile? appliedProfile;
   final NetworkSettingsApplyStatus status;
   final List<String> deferredFields;
   final String? errorCode;
@@ -110,8 +110,8 @@ class NetworkSettingsState {
 
 /// Computes an edit mask only. Runtime policy belongs to Rust.
 List<String> networkSettingsChangedFields(
-  UsqueProfile before,
-  UsqueProfile after,
+  GateProfile before,
+  GateProfile after,
 ) {
   final a = _fields(before);
   final b = _fields(after);
@@ -126,7 +126,7 @@ List<String> networkSettingsChangedFields(
       .toList(growable: false);
 }
 
-Map<String, Object?> _fields(UsqueProfile p) => {
+Map<String, Object?> _fields(GateProfile p) => {
   'frontends.tunnel': p.frontends.tunnel,
   'frontends.socks5': p.frontends.socks5,
   'frontends.http': p.frontends.http,

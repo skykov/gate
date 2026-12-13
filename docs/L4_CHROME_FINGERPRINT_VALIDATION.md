@@ -80,9 +80,9 @@ Run each mode in a fresh PowerShell process, with an explicitly authorized
 existing config and ingress:
 
 ```powershell
-$env:USQUE_LIVE_L4_CHROME_PROBE = '1'
-$env:USQUE_LIVE_CONFIG = '<authorized local Usque config.json path>'
-$env:USQUE_LIVE_ENDPOINT = '162.159.199.2:443'
+$env:GATE_LIVE_L4_CHROME_PROBE = '1'
+$env:GATE_LIVE_CONFIG = '<authorized local Usque config.json path>'
+$env:GATE_LIVE_ENDPOINT = '162.159.199.2:443'
 # For the masked process only:
 # $env:OPENSSL_ia32cap = '~0x200000000000000'
 & .\target\debug\deps\usque_transport-bcbfd1bead1fc724.exe 'chrome_fingerprint_tests::l4_live::cloudflare_accepts_chrome_l4_and_transfers_https_without_tun' --exact --ignored --nocapture --test-threads=1

@@ -344,7 +344,7 @@ before installing or upgrading.
 
 The app is distributed outside Google Play. Android may ask you to allow
 installation from the browser or file manager you used to open the APK.
-Official packages use the package name `io.github.georgexie2333.usque` and the
+Official packages use the package name `xyz.gate.vpn` and the
 release signing certificate published in the release notes. The project
 registers that pair through
 [Android developer verification](https://developer.android.com/developer-verification);

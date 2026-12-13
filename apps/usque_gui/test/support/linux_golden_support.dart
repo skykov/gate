@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/services.dart';
-import 'package:usque/core/usque_theme.dart';
+import 'package:gate/core/gate_theme.dart';
 
 const _fallbackFonts = <String, Map<String, String>>{
   'Noto Sans CJK SC': {
@@ -48,8 +48,8 @@ Future<void> loadLinuxGoldenFonts() async {
     'dc5c8578f5f46765ab2764558d910c48e3b36c0841db30e58b5e89bd33890ee9',
   );
   for (final family in {
-    ...UsqueFonts.fallback,
-    ...UsqueFonts.monoFallback,
+    ...GateFonts.fallback,
+    ...GateFonts.monoFallback,
   }.difference(_fallbackFonts.keys.toSet())) {
     await (FontLoader(family)..addFont(Future.value(missingFamily))).load();
   }

@@ -87,8 +87,8 @@ set_target_properties(usque_proton_webview_test PROPERTIES
 apply_standard_settings(usque_proton_webview_test)
 target_compile_definitions(usque_proton_webview_test PRIVATE "NOMINMAX")
 target_include_directories(usque_proton_webview_test SYSTEM PRIVATE
-  "${USQUE_WEBVIEW2_ROOT}/build/native/include"
+  "${GATE_WEBVIEW2_ROOT}/build/native/include"
   "${FLUTTER_MANAGED_DIR}/ephemeral/cpp_client_wrapper/include")
 target_link_libraries(usque_proton_webview_test PRIVATE
-  "${USQUE_WEBVIEW2_ROOT}/build/native/${USQUE_WEBVIEW2_ARCH}/WebView2LoaderStatic.lib"
+  "${GATE_WEBVIEW2_ROOT}/build/native/${GATE_WEBVIEW2_ARCH}/WebView2LoaderStatic.lib"
   "bcrypt.lib" "advapi32.lib" "ole32.lib" "oleaut32.lib" "user32.lib" "shlwapi.lib" "version.lib" "ws2_32.lib" "windowsapp.lib")

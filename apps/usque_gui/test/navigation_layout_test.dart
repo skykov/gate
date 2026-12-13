@@ -7,15 +7,15 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/screens/diagnostics_screen.dart';
-import 'package:usque/screens/proxy_screen.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/screens/diagnostics_screen.dart';
+import 'package:gate/screens/proxy_screen.dart';
+import 'package:gate/screens/shell_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -148,7 +148,7 @@ void main() {
               key: ValueKey<String>(
                 'nav-${size.width}-$textScaleFactor-${preference.name}',
               ),
-              theme: UsqueTheme.light(),
+              theme: GateTheme.light(),
               locale: locale,
               supportedLocales: <Locale>[locale],
               localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -250,7 +250,7 @@ void main() {
           await tester.pumpWidget(
             MaterialApp(
               key: ValueKey<String>('rail-${preference.name}'),
-              theme: UsqueTheme.light(),
+              theme: GateTheme.light(),
               locale: locale,
               supportedLocales: <Locale>[locale],
               localizationsDelegates: const <LocalizationsDelegate<dynamic>>[
@@ -356,7 +356,7 @@ void main() {
           await tester.pumpWidget(const SizedBox.shrink());
           await tester.pumpWidget(
             MaterialApp(
-              theme: rtl ? UsqueTheme.dark() : UsqueTheme.light(),
+              theme: rtl ? GateTheme.dark() : GateTheme.light(),
               locale: locale,
               supportedLocales: [locale],
               localizationsDelegates: const [

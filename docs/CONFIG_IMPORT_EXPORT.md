@@ -25,7 +25,7 @@ from a source you trust.
   suggested name is `config.json`, so the file can be passed directly to
   `usque -c`. An older Engine that cannot import config.json still writes the
   earlier "WARP login information" format; for it the GUI exports without the
-  new confirmation and suggests `usque-warp-secret.json`.
+  new confirmation and suggests `gate-warp-secret.json`.
 
 Desktop exports are written to a private temporary file in the chosen folder,
 flushed, and then renamed over the destination, so no reader ever sees a

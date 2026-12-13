@@ -110,7 +110,7 @@ class DesktopEngineClient
     ], runInShell: false);
     if (result.exitCode != 0) {
       if (result.stderr.toString().contains(
-        'USQUE_LINUX_DEPENDENCIES_MISSING',
+        'GATE_LINUX_DEPENDENCIES_MISSING',
       )) {
         throw const EngineException(
           'LINUX_SERVICE_DEPENDENCIES_MISSING',
@@ -128,7 +128,7 @@ class DesktopEngineClient
 
   @override
   Future<InitialIdentityState> initializeIdentity(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required String operationId,
     required IdentityProvisioningMethod method,
     bool resumeOnly = false,
@@ -200,7 +200,7 @@ class DesktopEngineClient
 
   @override
   Future<InitialIdentityState> initializeIdentityFromConfiguration(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required String operationId,
     required IdentityConfigurationFile file,
     String? teamName,
@@ -222,7 +222,7 @@ class DesktopEngineClient
 
   @override
   Future<ProfileCatalog> createProfileFromConfiguration(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   }) => _serialized(() async {
@@ -242,7 +242,7 @@ class DesktopEngineClient
 
   @override
   Future<void> provisionIdentityFromConfiguration(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityConfigurationFile file,
     String? teamName,
   }) => _serialized(() async {
@@ -521,7 +521,7 @@ class DesktopEngineClient
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> changedFields,
   ) async {
     final payload = ControlPayloadWriter()
@@ -615,7 +615,7 @@ class DesktopEngineClient
 
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<GateProfile> profiles,
     String activeProfileId,
   ) {
     return _serialized(() async {
@@ -630,7 +630,7 @@ class DesktopEngineClient
   }
 
   @override
-  Future<void> upsertProfile(UsqueProfile profile) =>
+  Future<void> upsertProfile(GateProfile profile) =>
       _serialized(() => _upsertProfile(profile));
 
   @override
@@ -670,7 +670,7 @@ class DesktopEngineClient
 
   @override
   Future<void> provisionIdentity(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -702,7 +702,7 @@ class DesktopEngineClient
 
   @override
   Future<ProfileCatalog> createProfileWithIdentity(
-    UsqueProfile profile, {
+    GateProfile profile, {
     required IdentityProvisioningMethod method,
     String? licenseKey,
     String? teamName,
@@ -736,7 +736,7 @@ class DesktopEngineClient
   }
 
   @override
-  Future<void> reconfigureActiveProfile(UsqueProfile profile) {
+  Future<void> reconfigureActiveProfile(GateProfile profile) {
     return _serialized(() async {
       final payload = ControlPayloadWriter()
         ..message(1, _codec.encodeProfile(profile));
@@ -829,7 +829,7 @@ class DesktopEngineClient
     final destination = await _transport.selectWarpSecretDestination(
       suggestedName: (capabilities?.warpConfigImport ?? false)
           ? 'config.json'
-          : 'usque-warp-secret.json',
+          : 'gate-warp-secret.json',
     );
     if (destination == null || destination.isEmpty) return null;
     final payload = ControlPayloadWriter()
@@ -917,7 +917,7 @@ class DesktopEngineClient
 
   @override
   Future<EngineSnapshot> connect(
-    UsqueProfile profile, {
+    GateProfile profile, {
     bool background = false,
   }) {
     final intent = ++_connectionIntent;
@@ -1247,10 +1247,13 @@ class DesktopEngineClient
         'In-app package installation is available only on Windows and Android.',
       );
     }
-    final helper = File(
-      '${File(Platform.resolvedExecutable).parent.path}'
-      '${Platform.pathSeparator}gate-update.exe',
-    );
+    final directory = File(Platform.resolvedExecutable).parent.path;
+    var helper = File('$directory${Platform.pathSeparator}gate-update.exe');
+    if (!await helper.exists()) {
+      // Folders laid down before the rename still carry the old helper name.
+      final legacy = File('$directory${Platform.pathSeparator}usque-update.exe');
+      if (await legacy.exists()) helper = legacy;
+    }
     if (!helper.isAbsolute || !await helper.exists()) {
       throw const EngineException(
         'UPDATE_HELPER_UNAVAILABLE',
@@ -1302,7 +1305,7 @@ class DesktopEngineClient
     });
   }
 
-  Future<void> _upsertProfile(UsqueProfile profile) async {
+  Future<void> _upsertProfile(GateProfile profile) async {
     final request = ControlPayloadWriter()
       ..message(1, _codec.encodeProfile(profile));
     await _request(15, request.takeBytes());

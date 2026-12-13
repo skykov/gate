@@ -263,7 +263,7 @@ fn configured_tun_disconnect_restores_network() -> io::Result<()> {
     // SAFETY: geteuid only reads the process identity.
     check(unsafe { libc::geteuid() } == 0, "requires root")?;
     for (name, value) in [
-        ("USQUE_DISPOSABLE_MAC", "1"),
+        ("GATE_DISPOSABLE_MAC", "1"),
         ("GITHUB_ACTIONS", "true"),
         ("RUNNER_ENVIRONMENT", "github-hosted"),
     ] {
@@ -273,7 +273,7 @@ fn configured_tun_disconnect_restores_network() -> io::Result<()> {
         )?;
     }
     let mut observer = Observer {
-        program: std::env::var_os("USQUE_TUN_OBSERVER")
+        program: std::env::var_os("GATE_TUN_OBSERVER")
             .ok_or_else(|| io::Error::other("missing independent observer"))?,
         failures: Vec::new(),
     };

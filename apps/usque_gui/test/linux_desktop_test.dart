@@ -6,21 +6,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/l10n/linux_desktop.dart';
-import 'package:usque/core/user_facing_errors.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/desktop_engine_client.dart';
-import 'package:usque/services/desktop_engine_transport.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/platform_shell_bridge.dart';
-import 'package:usque/services/update_downloader.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/home_desktop_controls.dart';
-import 'package:usque/widgets/linux_service_section.dart';
-import 'package:usque/widgets/local_proxy_outputs.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/l10n/linux_desktop.dart';
+import 'package:gate/core/user_facing_errors.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/desktop_engine_client.dart';
+import 'package:gate/services/desktop_engine_transport.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/services/platform_shell_bridge.dart';
+import 'package:gate/services/update_downloader.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/home_desktop_controls.dart';
+import 'package:gate/widgets/linux_service_section.dart';
+import 'package:gate/widgets/local_proxy_outputs.dart';
 
 import 'app_test.dart' show FakeEngineClient, RecordingUpdateDownloader;
 import 'ui_workflow_test.dart' show WorkflowEngine, pumpWorkflow, workflowHost;
@@ -123,7 +123,7 @@ void main() {
     'Linux sensitive clipboard uses explicit native ownership and wipes the IPC frame',
     () async {
       if (!Platform.isLinux) return;
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('xyz.gate.vpn/engine');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       final secret =
@@ -347,7 +347,7 @@ void main() {
       );
 
       Widget harness(Key key) => MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: Scaffold(
           body: SingleChildScrollView(
             key: key,
@@ -411,7 +411,7 @@ void main() {
   testWidgets(
     'a returning Linux tray host restores the saved close-to-tray preference',
     (tester) async {
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('xyz.gate.vpn/engine');
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async => null);
       addTearDown(() => messenger.setMockMethodCallHandler(channel, null));

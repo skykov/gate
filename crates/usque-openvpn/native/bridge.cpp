@@ -585,7 +585,7 @@ extern "C" int usque_ovpn_pop_filtered(usque_ovpn_session *session, usque_ovpn_e
 }
 extern "C" size_t usque_ovpn_event_size(void) { return sizeof(usque_ovpn_event); }
 
-#ifdef USQUE_INTEROP_TEST
+#ifdef GATE_INTEROP_TEST
 // Finished, worker-free output fixture: packet readers can close while the
 // lifecycle reader still has the terminal authentication result to consume.
 extern "C" usque_ovpn_session *usque_test_finished_outputs(usque_ovpn_notify notify,

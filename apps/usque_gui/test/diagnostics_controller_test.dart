@@ -4,15 +4,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/diagnostics_models.dart';
-import 'package:usque/screens/diagnostics_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/diagnostics_controller.dart';
-import 'package:usque/widgets/diagnostic_finding_card.dart';
-import 'package:usque/widgets/diagnostics/diagnostic_results.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/diagnostics_models.dart';
+import 'package:gate/screens/diagnostics_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/diagnostics_controller.dart';
+import 'package:gate/widgets/diagnostic_finding_card.dart';
+import 'package:gate/widgets/diagnostics/diagnostic_results.dart';
 
 class DiagnosticsEngineStub implements EngineClient {
   @override
@@ -235,7 +235,7 @@ void main() {
   testWidgets(
     'timeline accepts the Android timeout fallback after bridge delivery',
     (tester) async {
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('xyz.gate.vpn/engine');
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       var fallbackReplies = 0;
@@ -489,7 +489,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: DiagnosticsScreen(controller: app),
       ),
     );
@@ -632,7 +632,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: DiagnosticsScreen(controller: app),
       ),
     );
@@ -667,7 +667,7 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.dark(),
+        theme: GateTheme.dark(),
         home: DiagnosticsScreen(controller: app),
       ),
     );
@@ -710,7 +710,7 @@ void main() {
 
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: DiagnosticsScreen(controller: app),
         ),
       );

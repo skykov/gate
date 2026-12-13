@@ -8,15 +8,15 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/platform_shell_bridge.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/window_frame.dart';
-import 'package:usque/widgets/local_proxy_outputs.dart';
-import 'package:usque/widgets/window_titlebar.dart';
-import 'package:usque/widgets/zero_trust_enrollment_editor.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/shell_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/services/platform_shell_bridge.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/window_frame.dart';
+import 'package:gate/widgets/local_proxy_outputs.dart';
+import 'package:gate/widgets/window_titlebar.dart';
+import 'package:gate/widgets/zero_trust_enrollment_editor.dart';
 
 import 'ui_workflow_test.dart' show WorkflowEngine, workflowHost;
 
@@ -134,7 +134,7 @@ Future<AppController> _controller(
     'update_checks_enabled': false,
     'onboarding_complete': true,
   });
-  final profile = UsqueProfile.defaultProfile();
+  final profile = GateProfile.defaultProfile();
   engine
     ..legacyProfilesImported = true
     ..storedProfiles = [
@@ -151,7 +151,7 @@ Future<AppController> _controller(
 }
 
 Future<void> _saveSimulation(WidgetTester tester, String scene) async {
-  final destination = Platform.environment['USQUE_MACOS_QA_ARTIFACTS'];
+  final destination = Platform.environment['GATE_MACOS_QA_ARTIFACTS'];
   if (destination == null) return;
   final boundary = tester.renderObject<RenderRepaintBoundary>(
     find.byKey(const ValueKey('desktop-qa-capture')),
@@ -400,7 +400,7 @@ void main() {
   testWidgets(
     'macOS tray publishes unavailable capabilities and shortcuts only disable saved outputs',
     (tester) async {
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('xyz.gate.vpn/engine');
       final states = <Map<Object?, Object?>>[];
       final messenger = tester.binding.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {

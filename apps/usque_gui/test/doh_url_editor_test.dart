@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/encrypted_dns_endpoint.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/widgets/direct_dns_editor.dart';
-import 'package:usque/widgets/warp_dns_editor.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/encrypted_dns_endpoint.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/widgets/direct_dns_editor.dart';
+import 'package:gate/widgets/warp_dns_editor.dart';
 
 import 'audit_forms_test.dart' show decode;
 
@@ -146,7 +146,7 @@ void main() {
           expect(current['port'], 9443);
           expect(current['doh_path'], '/new%2Fpath');
           expect(current['bootstrap_ips'], legacy['bootstrap_ips']);
-          final profile = UsqueProfile.defaultProfile();
+          final profile = GateProfile.defaultProfile();
           final updated = warp
               ? profile.copyWith(warpDns: WarpDnsSettings.fromMap(current))
               : profile.copyWith(directDns: DirectDnsSettings.fromMap(current));

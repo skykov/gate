@@ -5,12 +5,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
-import 'package:usque/app.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/profiles_screen.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:gate/app.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/profiles_screen.dart';
+import 'package:gate/screens/shell_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -23,7 +23,7 @@ class _LockedStartupEngine extends FakeEngineClient
   _LockedStartupEngine() {
     legacyProfilesImported = true;
     storedProfiles = [
-      UsqueProfile.defaultProfile().copyWith(
+      GateProfile.defaultProfile().copyWith(
         id: 'saved-account',
         name: 'Saved account',
         autoConnect: true,
@@ -43,7 +43,7 @@ class _LockedStartupEngine extends FakeEngineClient
 
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<GateProfile> profiles,
     String activeProfileId,
   ) async {
     imports++;
@@ -75,7 +75,7 @@ class _RetryingStartupEngine extends _LockedStartupEngine {
 
   @override
   Future<ProfileCatalog> importLegacyProfiles(
-    List<UsqueProfile> profiles,
+    List<GateProfile> profiles,
     String activeProfileId,
   ) async {
     if (++attempts == 1) {
@@ -119,7 +119,7 @@ void main() {
     final preferences = _RetryablePreferences();
     SharedPreferencesStorePlatform.instance = preferences;
     final engine = _LockedStartupEngine();
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 16));
     }
@@ -144,7 +144,7 @@ void main() {
     tester,
   ) async {
     final engine = _LockedStartupEngine();
-    await tester.pumpWidget(UsqueBootstrap(engine: engine));
+    await tester.pumpWidget(GateBootstrap(engine: engine));
     // Deliberately never resolve the vault during these frames.
     for (var i = 0; i < 8; i++) {
       await tester.pump(const Duration(milliseconds: 16));

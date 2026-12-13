@@ -7,12 +7,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:usque/core/country_flags.dart';
-import 'package:usque/core/iso_countries.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/home_screen.dart';
-import 'package:usque/widgets/country_flag.dart';
+import 'package:gate/core/country_flags.dart';
+import 'package:gate/core/iso_countries.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/home_screen.dart';
+import 'package:gate/widgets/country_flag.dart';
 
 import 'ui_workflow_test.dart' show WorkflowEngine, pumpWorkflow, workflowHost;
 import 'vpngate_test.dart' show server;
@@ -71,7 +71,7 @@ void main() {
     (tester) async {
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: const Scaffold(
             body: Row(
               children: [
@@ -102,7 +102,7 @@ void main() {
       for (final code in <String?>['ALL', null, '../jp', 'ZZ', 'JP']) {
         await tester.pumpWidget(
           MaterialApp(
-            theme: UsqueTheme.dark(),
+            theme: GateTheme.dark(),
             home: MediaQuery(
               data: const MediaQueryData(
                 navigationMode: NavigationMode.directional,

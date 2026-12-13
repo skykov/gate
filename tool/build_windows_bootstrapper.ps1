@@ -127,7 +127,7 @@ try {
         $previewArguments = foreach ($argument in $arguments) {
             if ($argument -eq "/Fe$executable") { "/Fe$previewExecutable" } else { $argument }
         }
-        & cl.exe /DUSQUE_PREVIEW_ONLY @previewArguments
+        & cl.exe /DGATE_PREVIEW_ONLY @previewArguments
         if ($LASTEXITCODE -ne 0) { throw "Bootstrapper preview compilation failed: $LASTEXITCODE." }
         Write-Output "BOOTSTRAPPER_PREVIEW_EXE=$previewExecutable"
     }

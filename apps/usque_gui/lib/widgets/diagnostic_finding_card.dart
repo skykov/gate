@@ -5,7 +5,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../core/app_strings.dart';
 import '../core/diagnostics_presentation.dart';
 import '../core/diagnostics_strings.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../models/diagnostics_models.dart';
 
 class DiagnosticFindingCard extends StatelessWidget {
@@ -24,7 +24,7 @@ class DiagnosticFindingCard extends StatelessWidget {
     final observation = finding.observation;
     final evidence = finding.publicEvidence;
     final theme = Theme.of(context);
-    final tokens = UsqueTokens.of(context);
+    final tokens = GateTokens.of(context);
     final color = diagnosticCheckStatusColor(tokens, finding.status);
     final remediation =
         finding.remediationKey.isNotEmpty && finding.remediationKey != 'none'
@@ -41,7 +41,7 @@ class DiagnosticFindingCard extends StatelessWidget {
         border: emphasized
             ? Border.all(color: color.withValues(alpha: 0.32))
             : null,
-        borderRadius: BorderRadius.circular(UsqueRadii.control),
+        borderRadius: BorderRadius.circular(GateRadii.control),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -73,8 +73,8 @@ class DiagnosticFindingCard extends StatelessWidget {
                     overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.end,
                     style: theme.textTheme.labelSmall?.copyWith(
-                      fontFamily: UsqueFonts.mono,
-                      fontFamilyFallback: UsqueFonts.monoFallback,
+                      fontFamily: GateFonts.mono,
+                      fontFamilyFallback: GateFonts.monoFallback,
                       color: color,
                     ),
                   ),
@@ -151,7 +151,7 @@ class DiagnosticFindingCard extends StatelessWidget {
                         'evidence-value-${finding.checkId}-${entry.$1}',
                       ),
                       entry.$2,
-                      style: UsqueTheme.mono(context, size: 12),
+                      style: GateTheme.mono(context, size: 12),
                     ),
                   )
                   .toList(growable: false),

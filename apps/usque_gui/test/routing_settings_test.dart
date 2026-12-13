@@ -3,8 +3,8 @@ import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/control_codec.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/services/control_codec.dart';
 
 import 'audit_forms_test.dart' show decode;
 import 'congestion_control_test.dart' show codec, response;
@@ -52,8 +52,8 @@ void main() {
         RoutingRule.create('2001:db8::1', RoutingAction.proxy),
       ],
     );
-    final profile = UsqueProfile.defaultProfile().copyWith(routing: settings);
-    expect(UsqueProfile.fromMap(profile.toMap()).routing, settings);
+    final profile = GateProfile.defaultProfile().copyWith(routing: settings);
+    expect(GateProfile.fromMap(profile.toMap()).routing, settings);
     expect(decode(debugEncodeProfilePayload(profile)).routing, settings);
     expect(profile.resetAdvancedDefaults().routing, settings);
     expect(

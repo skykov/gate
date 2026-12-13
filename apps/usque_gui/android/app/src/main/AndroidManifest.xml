@@ -20,7 +20,7 @@
 
     <application
         android:label="Gate"
-        android:name=".UsqueApplication"
+        android:name=".GateApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="false"
@@ -70,7 +70,7 @@
             </intent-filter>
         </activity>
         <service
-            android:name=".UsqueVpnService"
+            android:name=".GateVpnService"
             android:exported="false"
             android:foregroundServiceType="specialUse"
             android:permission="android.permission.BIND_VPN_SERVICE"
@@ -83,10 +83,10 @@
                 android:value="Cloudflare WARP or experimental Zero Trust VPN tunnel or local proxy service" />
         </service>
         <service
-            android:name=".UsqueTileService"
+            android:name=".GateTileService"
             android:enabled="true"
             android:exported="true"
-            android:icon="@drawable/ic_stat_usque"
+            android:icon="@drawable/ic_stat_gate"
             android:label="Gate"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:process=":vpn">
@@ -101,7 +101,7 @@
             </intent-filter>
         </service>
         <receiver
-            android:name=".UsqueBootReceiver"
+            android:name=".GateBootReceiver"
             android:enabled="true"
             android:exported="true">
             <intent-filter>

@@ -56,7 +56,7 @@ class ScenarioSettings {
     return scenarioMap(jsonDecode(jsonEncode(value)));
   }
 
-  factory ScenarioSettings.fromProfile(UsqueProfile profile) =>
+  factory ScenarioSettings.fromProfile(GateProfile profile) =>
       ScenarioSettings({
         'endpoint': {
           'selection': profile.endpointSelection.name,
@@ -80,7 +80,7 @@ class ScenarioSettings {
   final Map<String, Object?> values;
   Map<String, Object?> toMap() => scenarioMap(jsonDecode(jsonEncode(values)));
 
-  UsqueProfile toProfile(UsqueProfile base) {
+  GateProfile toProfile(GateProfile base) {
     final endpoint = scenarioMap(values['endpoint']);
     return base.copyWith(
       endpointSelection: EndpointSelection.values.byName(

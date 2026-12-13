@@ -401,7 +401,7 @@ def main() -> None:
     elif args.command == "wait":
         wait(args.path)
     else:
-        config = Path(os.environ["USQUE_TUN_OBSERVER_CONFIG"])
+        config = Path(os.environ["GATE_TUN_OBSERVER_CONFIG"])
         if args.command == "prepare":
             prepare(args.path, config)
         else:

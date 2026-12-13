@@ -32,7 +32,7 @@ mkdir -p "$module_cache" "$output"
 export CLANG_MODULE_CACHE_PATH="$module_cache"
 export MACOSX_DEPLOYMENT_TARGET=13.0
 flags=(-swift-version 5 -sdk "$sdk" -target "$arch-apple-macos13.0" -module-cache-path "$module_cache" -import-objc-header "$extension_root/include/usque_native.h" -parse-as-library)
-prefix=io.github.georgexie2333.usque
+prefix=xyz.gate.vpn
 if ((signed_poc)); then flags+=(-D SIGNED_POC); prefix+=.poc; fi
 common=("$extension_root/Shared/PacketBatch.swift" "$extension_root/Shared/Protocol.swift" "$extension_root/Shared/PhysicalPathState.swift" "$extension_root/Shared/PhysicalNetwork.swift" "$extension_root/Shared/Identity.swift" "$extension_root/Shared/ControlChannel.swift" "$extension_root/Shared/Policy.swift")
 frameworks=(-framework Foundation -framework Security -framework Network -framework NetworkExtension -framework SystemExtensions)
@@ -52,8 +52,8 @@ fi
 if [[ -z "$runtime_library" ]]; then runtime_library="$repo_root/target/$rust_target/debug/libusque_macos_runtime.a"; fi
 [[ -f "$runtime_library" ]] || { echo "Missing Rust runtime library. Build usque-macos-runtime for $rust_target or pass --runtime-library." >&2; exit 2; }
 [[ "$(lipo -archs "$runtime_library")" = "$arch" ]] || { echo "Rust library does not match $arch" >&2; exit 2; }
-team=${USQUE_MACOS_TEAM_ID:-UNSIGNED}
-if [[ "$identity" != - && ! "$team" =~ ^[A-Z0-9]{10}$ ]]; then echo "A signing identity requires USQUE_MACOS_TEAM_ID" >&2; exit 2; fi
+team=${GATE_MACOS_TEAM_ID:-UNSIGNED}
+if [[ "$identity" != - && ! "$team" =~ ^[A-Z0-9]{10}$ ]]; then echo "A signing identity requires GATE_MACOS_TEAM_ID" >&2; exit 2; fi
 app="$output/UsqueNetworkPrototype.app"
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Library/SystemExtensions" "$app/Contents/Resources"
 native_object="$output/AuthenticatedXPC.o"

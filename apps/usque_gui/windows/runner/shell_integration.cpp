@@ -15,7 +15,7 @@ namespace usque::shell {
 namespace {
 
 using Microsoft::WRL::ComPtr;
-constexpr wchar_t kAppId[] = L"io.github.georgexie2333.usque";
+constexpr wchar_t kAppId[] = L"xyz.gate.vpn";
 constexpr wchar_t kRunKey[] =
     L"Software\\Microsoft\\Windows\\CurrentVersion\\Run";
 constexpr wchar_t kRunValue[] = L"Gate";

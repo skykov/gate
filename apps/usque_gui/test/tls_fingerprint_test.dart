@@ -2,12 +2,12 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'congestion_control_test.dart' show codec, decodeProfile, response;
@@ -16,29 +16,29 @@ import 'ui_workflow_test.dart' show workflowHost;
 void main() {
   test('TLS fingerprints round trip and default to Chrome 155', () {
     expect(
-      UsqueProfile.defaultProfile().tlsFingerprint,
+      GateProfile.defaultProfile().tlsFingerprint,
       TlsFingerprint.chrome155,
     );
     expect(
-      const UsqueProfile(id: 'new', name: 'New').tlsFingerprint,
+      const GateProfile(id: 'new', name: 'New').tlsFingerprint,
       TlsFingerprint.chrome155,
     );
     for (final value in TlsFingerprint.values) {
-      final profile = UsqueProfile.defaultProfile().copyWith(
+      final profile = GateProfile.defaultProfile().copyWith(
         tlsFingerprint: value,
       );
       expect(profile.toMap()['tls_fingerprint'], value.wireName);
-      expect(UsqueProfile.fromMap(profile.toMap()).tlsFingerprint, value);
+      expect(GateProfile.fromMap(profile.toMap()).tlsFingerprint, value);
       expect(decodeProfile(codec.encodeProfile(profile)).tlsFingerprint, value);
       expect(
         profile.resetAdvancedDefaults().tlsFingerprint,
         TlsFingerprint.chrome155,
       );
     }
-    final legacy = UsqueProfile.defaultProfile().toMap()
+    final legacy = GateProfile.defaultProfile().toMap()
       ..remove('tls_fingerprint');
     expect(
-      UsqueProfile.fromMap(legacy).tlsFingerprint,
+      GateProfile.fromMap(legacy).tlsFingerprint,
       TlsFingerprint.chrome155,
     );
     expect(
@@ -62,7 +62,7 @@ void main() {
       2,
     ]) {
       expect(
-        () => UsqueProfile.fromMap({...legacy, 'tls_fingerprint': value}),
+        () => GateProfile.fromMap({...legacy, 'tls_fingerprint': value}),
         throwsFormatException,
       );
     }
@@ -123,7 +123,7 @@ void main() {
   );
 
   test('fingerprint-only edit has its own shared network field', () {
-    final profile = UsqueProfile.defaultProfile();
+    final profile = GateProfile.defaultProfile();
     expect(
       networkSettingsChangedFields(
         profile,
@@ -148,7 +148,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     final engine = FakeEngineClient()
       ..storedProfiles = [
-        UsqueProfile.defaultProfile().copyWith(tlsFingerprint: value),
+        GateProfile.defaultProfile().copyWith(tlsFingerprint: value),
       ];
     final app = AppController(engine)
       ..localePreference = locale

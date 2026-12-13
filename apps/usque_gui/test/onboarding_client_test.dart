@@ -3,11 +3,11 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/desktop_engine_client.dart';
-import 'package:usque/services/desktop_engine_transport.dart';
-import 'package:usque/services/engine_client.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/desktop_engine_client.dart';
+import 'package:gate/services/desktop_engine_transport.dart';
+import 'package:gate/services/engine_client.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -15,7 +15,7 @@ void main() {
     'initial identity appended wire fields preserve terms and license boundaries',
     () async {
       const codec = ControlCodec();
-      final profile = UsqueProfile.defaultProfile();
+      final profile = GateProfile.defaultProfile();
       final state = ControlPayloadWriter()
         ..string(1, 'operation')
         ..string(2, profile.id)
@@ -125,7 +125,7 @@ void main() {
     addTearDown(client.dispose);
     await expectLater(
       client.initializeIdentity(
-        UsqueProfile.defaultProfile(),
+        GateProfile.defaultProfile(),
         operationId: 'operation',
         method: IdentityProvisioningMethod.register,
       ),
@@ -158,7 +158,7 @@ void main() {
       );
       addTearDown(client.dispose);
       await expectLater(
-        client.getInitialIdentityState(UsqueProfile.defaultProfileId),
+        client.getInitialIdentityState(GateProfile.defaultProfileId),
         throwsA(
           isA<EngineException>().having(
             (error) => error.code,
@@ -174,7 +174,7 @@ void main() {
   test(
     'Android permission adapter never issues a connection command',
     () async {
-      const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+      const channel = MethodChannel('xyz.gate.vpn/engine');
       final calls = <MethodCall>[];
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;

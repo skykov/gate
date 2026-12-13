@@ -143,7 +143,7 @@ impl Probe {
             // SAFETY: builder uniquely owns a live context before SSL creation.
             // Only the legacy control overrides the production advertisement.
             unsafe {
-                boring_sys::USQUE_SSL_CTX_set_chrome155_extensions(
+                boring_sys::GATE_SSL_CTX_set_chrome155_extensions(
                     builder.as_ptr(),
                     i32::from(enabled),
                 )
@@ -331,7 +331,7 @@ fn h3_chrome_tls_client_hello_is_verified_without_network() {
 #[cfg(any(target_arch = "x86", target_arch = "x86_64"))]
 #[tokio::test]
 async fn no_aes_profile_child() {
-    if std::env::var_os("USQUE_TEST_TLS_NO_AES").as_deref() != Some(std::ffi::OsStr::new("1")) {
+    if std::env::var_os("GATE_TEST_TLS_NO_AES").as_deref() != Some(std::ffi::OsStr::new("1")) {
         return;
     }
     boring::init();
@@ -375,7 +375,7 @@ async fn no_aes_profile_child() {
     }
     // Prove the exact child test ran; an accidentally renamed filter must not
     // pass merely because libtest reports success with zero matching tests.
-    let marker = std::env::var_os("USQUE_TEST_TLS_NO_AES_RESULT").expect("parent result path");
+    let marker = std::env::var_os("GATE_TEST_TLS_NO_AES_RESULT").expect("parent result path");
     std::fs::write(marker, b"h2,h3:chrome,default").unwrap();
 }
 
@@ -406,8 +406,8 @@ fn chrome_and_default_profiles_without_aes_hardware() {
             // Disable AES-NI in this child only. The child also asserts that
             // BoringSSL reports no AES hardware; no capability bits are added.
             .env("OPENSSL_ia32cap", "~0x200000000000000")
-            .env("USQUE_TEST_TLS_NO_AES", "1")
-            .env("USQUE_TEST_TLS_NO_AES_RESULT", &marker)
+            .env("GATE_TEST_TLS_NO_AES", "1")
+            .env("GATE_TEST_TLS_NO_AES_RESULT", &marker)
             .stdin(Stdio::null())
             .stdout(Stdio::null())
             .stderr(Stdio::inherit())

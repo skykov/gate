@@ -3,7 +3,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/app_strings.dart';
 import '../core/chain_strings.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../services/vpn_gate_live_probe.dart';
 import 'chain_editor_layout.dart';
@@ -159,7 +159,7 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
       decoration: BoxDecoration(
         color: scheme.onSurfaceVariant.withValues(alpha: 0.06),
         borderRadius: BorderRadius.circular(6),
-        border: Border.all(color: UsqueTokens.of(context).hairline),
+        border: Border.all(color: GateTokens.of(context).hairline),
       ),
       child: Text(text, style: style),
     );
@@ -173,7 +173,7 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
         Flexible(
           child: Text(
             '${server.countryCode ?? '—'} · ${server.ip}',
-            style: const TextStyle(fontFeatures: UsqueTheme.tabularFigures),
+            style: const TextStyle(fontFeatures: GateTheme.tabularFigures),
           ),
         ),
         if (server.protocol case final protocol?) ...[
@@ -470,7 +470,7 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
                         padding: const EdgeInsets.all(12),
                         decoration: BoxDecoration(
                           border: Border.all(
-                            color: UsqueTokens.of(context).hairline,
+                            color: GateTokens.of(context).hairline,
                           ),
                           borderRadius: BorderRadius.circular(8),
                         ),
@@ -538,7 +538,7 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
             height: 1,
             indent: widget.chainLayout ? 0 : 16,
             endIndent: widget.chainLayout ? 0 : 16,
-            color: UsqueTokens.of(context).hairline,
+            color: GateTokens.of(context).hairline,
           ),
         ],
       ),

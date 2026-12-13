@@ -74,7 +74,7 @@ class ProxySectionState extends State<ProxySection> {
     rootName: '/proxy',
     onSubpageChanged: widget.onSubpageChanged,
     onInteractionChanged: widget.onInteractionChanged,
-    builder: (context) => ControllerSelector<UsqueProfile>(
+    builder: (context) => ControllerSelector<GateProfile>(
       controller: widget.controller,
       active: (controller) => controller.section == AppSection.proxy,
       selector: (controller) => controller.activeProfile,

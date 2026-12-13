@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/vpngate_models.dart';
-import 'package:usque/services/vpn_gate_live_probe.dart';
+import 'package:gate/models/vpngate_models.dart';
+import 'package:gate/services/vpn_gate_live_probe.dart';
 
 VpnGateServer node(int? port, {String protocol = 'tcp', String ip = '127.0.0.1'}) =>
     VpnGateServer(

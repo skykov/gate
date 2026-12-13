@@ -1,5 +1,5 @@
-#ifndef USQUE_NATIVE_H
-#define USQUE_NATIVE_H
+#ifndef GATE_NATIVE_H
+#define GATE_NATIVE_H
 #include <stddef.h>
 #include <stdint.h>
 #include <stdbool.h>

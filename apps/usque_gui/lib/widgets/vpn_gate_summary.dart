@@ -3,11 +3,11 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/app_strings.dart';
 import '../core/chain_strings.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import 'country_flag.dart';
 import 'save_changes_bar.dart';
-import 'usque_dialog.dart';
+import 'gate_dialog.dart';
 
 class VpnGateNodeIdentity extends StatelessWidget {
   const VpnGateNodeIdentity({required this.server, super.key});
@@ -22,7 +22,7 @@ class VpnGateNodeIdentity extends StatelessWidget {
         child: Text(
           '${server.countryCode ?? '—'} · ${server.ip}',
           style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-            fontFeatures: UsqueTheme.tabularFigures,
+            fontFeatures: GateTheme.tabularFigures,
           ),
         ),
       ),
@@ -118,7 +118,7 @@ class VpnGateSelectionBar extends StatelessWidget {
                 if (server != null && server!.matches(draft))
                   VpnGateNodeIdentity(server: server!)
                 else
-                  Text(draft.serverId, style: UsqueTheme.mono(context)),
+                  Text(draft.serverId, style: GateTheme.mono(context)),
               ],
             )
           : null,
@@ -161,7 +161,7 @@ class VpnGateSelectionBar extends StatelessWidget {
 void showVpnGateError(BuildContext context, AppStrings strings, String error) {
   showDialog<void>(
     context: context,
-    builder: (context) => UsqueDialog(
+    builder: (context) => GateDialog(
       title: strings.get('gate_error_details'),
       icon: LucideIcons.info,
       content: SingleChildScrollView(child: SelectableText(error)),

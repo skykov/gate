@@ -2,12 +2,12 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/l10n/endpoint_presets.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/network_settings.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/widgets/zero_trust_endpoint_warning.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/l10n/endpoint_presets.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/network_settings.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/widgets/zero_trust_endpoint_warning.dart';
 
 import 'endpoint_selection_test.dart'
     show EndpointEngine, screen, choose, apply, decodeProfile, response;
@@ -15,7 +15,7 @@ import 'endpoint_selection_test.dart'
 class PresetEngine extends EndpointEngine {
   PresetEngine() {
     storedIdentityStatuses = {
-      UsqueProfile.defaultProfileId: const ProfileIdentityStatus(
+      GateProfile.defaultProfileId: const ProfileIdentityStatus(
         state: ProfileIdentityState.ready,
         licenseState: LicenseState.free,
       ),
@@ -72,13 +72,13 @@ void main() {
   test(
     'preset JSON and appended protobuf round-trip and reset clears source',
     () {
-      final profile = UsqueProfile.defaultProfile().copyWith(
+      final profile = GateProfile.defaultProfile().copyWith(
         endpointSelection: EndpointSelection.custom,
         endpointPresetRegion: EndpointPresetRegion.de,
         ipPolicy: IpPolicy.ipv6Only,
       );
       expect(
-        UsqueProfile.fromMap(profile.toMap()).endpointPresetRegion,
+        GateProfile.fromMap(profile.toMap()).endpointPresetRegion,
         EndpointPresetRegion.de,
       );
       expect(
@@ -100,9 +100,9 @@ void main() {
         ['endpoint.preset_region'],
       );
       final legacy = profile.toMap()..remove('endpoint_preset_region');
-      expect(UsqueProfile.fromMap(legacy).endpointPresetRegion, isNull);
+      expect(GateProfile.fromMap(legacy).endpointPresetRegion, isNull);
       expect(
-        () => UsqueProfile.fromMap({
+        () => GateProfile.fromMap({
           ...legacy,
           'endpoint_preset_region': 'unknown',
         }),
@@ -173,7 +173,7 @@ void main() {
       await apply(tester, app);
       expect(engine.submitted!.endpointPresetRegion, EndpointPresetRegion.us);
       expect(engine.submitted!.ipPolicy, IpPolicy.ipv6Only);
-      expect(engine.submitted!.endpointIpv6, UsqueProfile.defaultEndpointIpv6);
+      expect(engine.submitted!.endpointIpv6, GateProfile.defaultEndpointIpv6);
       expect(
         engine.fields,
         containsAll([
@@ -199,7 +199,7 @@ void main() {
     (tester) async {
       final engine = PresetEngine()
         ..storedProfiles = [
-          UsqueProfile.defaultProfile().copyWith(ipPolicy: IpPolicy.preferIpv6),
+          GateProfile.defaultProfile().copyWith(ipPolicy: IpPolicy.preferIpv6),
         ];
       final app = await screen(tester, engine);
       await choose(tester, 'Custom');
@@ -261,7 +261,7 @@ void main() {
     final engine = PresetEngine()
       ..storedIdentityStatuses = {}
       ..storedProfiles = [
-        UsqueProfile.defaultProfile().copyWith(
+        GateProfile.defaultProfile().copyWith(
           endpointSelection: EndpointSelection.custom,
           endpointPresetRegion: EndpointPresetRegion.us,
           ipPolicy: IpPolicy.ipv6Only,
@@ -280,7 +280,7 @@ void main() {
     tester,
   ) async {
     final engine = PresetEngine();
-    final profile = UsqueProfile.defaultProfile().copyWith(
+    final profile = GateProfile.defaultProfile().copyWith(
       endpointSelection: EndpointSelection.custom,
       endpointIpv4: '192.0.2.45',
       endpointIpv6: '2001:db8::45',

@@ -2,15 +2,15 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/chain_strings.dart';
-import 'package:usque/core/l10n/catalogs.dart';
-import 'package:usque/core/l10n/scenarios.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/network_settings.dart';
-import 'package:usque/screens/profiles_hub_screen.dart';
-import 'package:usque/widgets/save_changes_bar.dart';
-import 'package:usque/widgets/usque_dialog.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/chain_strings.dart';
+import 'package:gate/core/l10n/catalogs.dart';
+import 'package:gate/core/l10n/scenarios.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/network_settings.dart';
+import 'package:gate/screens/profiles_hub_screen.dart';
+import 'package:gate/widgets/save_changes_bar.dart';
+import 'package:gate/widgets/gate_dialog.dart';
 
 import 'scenarios_test.dart' show SceneEngine;
 import 'ui_workflow_test.dart' show pumpWorkflow, workflowHost;
@@ -39,7 +39,7 @@ void main() {
   });
 
   test('default account localization preserves stored and custom names', () {
-    final account = UsqueProfile.defaultProfile();
+    final account = GateProfile.defaultProfile();
     final before = account.toMap();
     final chinese = AppStrings(LocalePreference.simplifiedChinese);
     final japanese = AppStrings(LocalePreference.japanese);
@@ -86,7 +86,7 @@ void main() {
     testWidgets('account rows use account word forms in ${locale.name}', (
       tester,
     ) async {
-      final base = UsqueProfile.defaultProfile();
+      final base = GateProfile.defaultProfile();
       final work = base.copyWith(id: 'work', name: 'Work');
       final engine = SceneEngine()
         ..storedProfiles = [base, work]
@@ -156,7 +156,7 @@ void main() {
         await tester.pumpAndSettle();
         expect(
           find.descendant(
-            of: find.byType(UsqueDialog),
+            of: find.byType(GateDialog),
             matching: find.text(app.strings.get('scenario_discard_title')),
           ),
           findsOneWidget,

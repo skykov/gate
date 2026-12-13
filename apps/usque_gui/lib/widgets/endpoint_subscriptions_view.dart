@@ -5,15 +5,15 @@ import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/app_strings.dart';
-import '../core/usque_motion.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_motion.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../models/endpoint_subscriptions.dart';
 import '../state/app_controller.dart';
 import 'common.dart';
 import 'endpoint_subscription_dialog.dart';
 import 'tv_text_input.dart';
-import 'usque_dialog.dart';
+import 'gate_dialog.dart';
 import 'zero_trust_endpoint_warning.dart';
 
 enum _EndpointFilter { all, ipv4, ipv6, domain, pinned }
@@ -117,7 +117,7 @@ class _EndpointSubscriptionsViewState extends State<EndpointSubscriptionsView> {
       useSafeArea: true,
       isScrollControlled: true,
       showDragHandle: true,
-      sheetAnimationStyle: UsqueMotion.reduced(context)
+      sheetAnimationStyle: GateMotion.reduced(context)
           ? AnimationStyle.noAnimation
           : null,
       builder: (sheetContext) => SafeArea(
@@ -184,7 +184,7 @@ class _EndpointSubscriptionsViewState extends State<EndpointSubscriptionsView> {
         : (live ? 'sub_scene_drift_reconnect' : 'sub_scene_drift_body');
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => UsqueDialog(
+      builder: (dialogContext) => GateDialog(
         icon: LucideIcons.triangleAlert,
         title: strings.get('sub_scene_drift_title'),
         content: Text(strings.get(bodyKey).replaceAll('{name}', selected.name)),
@@ -291,7 +291,7 @@ class _EndpointSubscriptionsViewState extends State<EndpointSubscriptionsView> {
     final strings = app.strings;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (dialogContext) => UsqueDialog(
+      builder: (dialogContext) => GateDialog(
         icon: LucideIcons.trash2,
         title: strings.get('sub_delete_title'),
         subtitle: sub.name,
@@ -1038,7 +1038,7 @@ class _EndpointSubscriptionsViewState extends State<EndpointSubscriptionsView> {
   }) {
     final strings = app.strings;
     final theme = Theme.of(context);
-    final tokens = UsqueTokens.of(context);
+    final tokens = GateTokens.of(context);
     final subs = app.endpointSubscriptions;
     final defaultPort = app.activeProfile.endpointPort;
     final kindLabel = switch (ep.kind) {
@@ -1099,7 +1099,7 @@ class _EndpointSubscriptionsViewState extends State<EndpointSubscriptionsView> {
                     Text(
                       ep.addressLabel(defaultPort),
                       textDirection: TextDirection.ltr,
-                      style: UsqueTheme.readout(
+                      style: GateTheme.readout(
                         context,
                         size: 12,
                       ).copyWith(color: theme.colorScheme.onSurfaceVariant),

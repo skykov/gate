@@ -73,7 +73,7 @@ cargo test -p usque-openvpn --features interop-test --locked
 cargo test --manifest-path third_party/ts_netstack_smoltcp_core/Cargo.toml --lib --locked
 ```
 
-The optional supplied-file check uses `USQUE_CHAIN_OVPN_TEST_FILE` with
+The optional supplied-file check uses `GATE_CHAIN_OVPN_TEST_FILE` with
 `cargo test -p usque-core --test chain_fix_regressions supplied_proton_file --locked -- --ignored`.
 Only pass/fail and test names are logged; configuration contents are not printed.
 

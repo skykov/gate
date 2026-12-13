@@ -89,10 +89,10 @@ class DesktopEngineTransport {
        _fixedEndpoint = 'test-endpoint';
 
   static const MethodChannel _nativeTransport = MethodChannel(
-    'io.github.georgexie2333.usque/engine',
+    'xyz.gate.vpn/engine',
   );
   static const EventChannel _nativeEvents = EventChannel(
-    'io.github.georgexie2333.usque/engine_events',
+    'xyz.gate.vpn/engine_events',
   );
 
   final Future<Uint8List> Function(Uint8List request)? _testExchange;
@@ -358,7 +358,7 @@ class DesktopEngineTransport {
 
   /// Asks the native save dialog for a destination, starting with
   /// [suggestedName]. The runners accept only `config.json` and
-  /// `usque-warp-secret.json`; anything else starts as `config.json`.
+  /// `gate-warp-secret.json`; anything else starts as `config.json`.
   Future<String?> selectWarpSecretDestination({
     required String suggestedName,
   }) async {
@@ -452,7 +452,7 @@ class DesktopEngineTransport {
     var executable = _engineExecutable();
     if (Platform.isMacOS &&
         !(kDebugMode &&
-            (Platform.environment['USQUE_ENGINE_PATH'] ?? '')
+            (Platform.environment['GATE_ENGINE_PATH'] ?? '')
                 .trim()
                 .isNotEmpty) &&
         await _nativeTransport.invokeMethod<bool>('macosUseInstalledEngine') ==
@@ -713,14 +713,21 @@ Future<Uint8List> readFrame(Stream<List<int>> stream) async {
 }
 
 String _engineExecutable() {
-  final override = Platform.environment['USQUE_ENGINE_PATH'];
+  final override = Platform.environment['GATE_ENGINE_PATH'];
   if (kDebugMode && override != null && override.trim().isNotEmpty) {
     return override;
   }
   final appExecutable = File(Platform.resolvedExecutable);
   if (Platform.isWindows) {
-    return '${appExecutable.parent.path}${Platform.pathSeparator}'
-        'gate-engine.exe';
+    final directory = appExecutable.parent.path;
+    final current = File('$directory${Platform.pathSeparator}gate-engine.exe');
+    if (current.existsSync()) return current.path;
+    // A folder that was never replaced file-by-file still holds the pre-1.0.7
+    // engine. Running it is better than a "cannot start" screen; the next
+    // in-place update renames everything.
+    final legacy = File('$directory${Platform.pathSeparator}usque-engine.exe');
+    if (legacy.existsSync()) return legacy.path;
+    return current.path;
   }
   if (Platform.isLinux) {
     return '${appExecutable.parent.path}/gate-engine';

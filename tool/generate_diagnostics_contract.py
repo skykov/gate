@@ -102,7 +102,7 @@ def render(contract):
         rust += ["    },"]
     rust += ["];", ""]
     kotlin = [
-        "package io.github.georgexie2333.usque",
+        "package xyz.gate.vpn",
         "",
         f"// {notice}",
         "internal object DiagnosticsContract {",

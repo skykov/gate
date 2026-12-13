@@ -1,5 +1,5 @@
-#ifndef USQUE_OPENVPN_BRIDGE_H
-#define USQUE_OPENVPN_BRIDGE_H
+#ifndef GATE_OPENVPN_BRIDGE_H
+#define GATE_OPENVPN_BRIDGE_H
 #include <stddef.h>
 #include <stdint.h>
 #ifdef __cplusplus

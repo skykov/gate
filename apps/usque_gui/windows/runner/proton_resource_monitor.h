@@ -1,5 +1,5 @@
-#ifndef USQUE_PROTON_RESOURCE_MONITOR_H_
-#define USQUE_PROTON_RESOURCE_MONITOR_H_
+#ifndef GATE_PROTON_RESOURCE_MONITOR_H_
+#define GATE_PROTON_RESOURCE_MONITOR_H_
 
 #include <windows.data.json.h>
 #include <wrl.h>

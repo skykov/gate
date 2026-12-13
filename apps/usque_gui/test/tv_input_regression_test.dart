@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/widgets/warp_dns_editor.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/widgets/warp_dns_editor.dart';
 
 void main() {
   testWidgets(
@@ -20,7 +20,7 @@ void main() {
       addTearDown(after.dispose);
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(
               context,

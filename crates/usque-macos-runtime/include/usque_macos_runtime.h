@@ -1,5 +1,5 @@
-#ifndef USQUE_MACOS_RUNTIME_H
-#define USQUE_MACOS_RUNTIME_H
+#ifndef GATE_MACOS_RUNTIME_H
+#define GATE_MACOS_RUNTIME_H
 #include <stddef.h>
 #include <stdint.h>
 #ifdef __cplusplus

@@ -7,7 +7,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[2]
 ANDROID = ROOT / "apps/usque_gui/android/app/src/main"
-KOTLIN = ANDROID / "kotlin/io/github/georgexie2333/usque"
+KOTLIN = ANDROID / "kotlin/xyz/gate/vpn"
 
 
 class AndroidBrandTests(unittest.TestCase):
@@ -31,15 +31,15 @@ class AndroidBrandTests(unittest.TestCase):
     def test_notification_and_tiles_use_application_label(self):
         sources = {
             name: (KOTLIN / name).read_text(encoding="utf-8")
-            for name in ["VpnNotificationController.kt", "UsqueTileService.kt", "MainActivity.kt"]
+            for name in ["VpnNotificationController.kt", "GateTileService.kt", "MainActivity.kt"]
         }
         for name, source in sources.items():
             with self.subTest(file=name):
                 self.assertIn("applicationInfo.loadLabel(", source)
                 self.assertNotIn('"Usque"', source)
                 self.assertNotIn('"Usque,', source)
-        self.assertIn('CHANNEL_ID = "usque_vpn"', sources["VpnNotificationController.kt"])
-        self.assertIn("package io.github.georgexie2333.usque", sources["MainActivity.kt"])
+        self.assertIn('CHANNEL_ID = "gate_vpn"', sources["VpnNotificationController.kt"])
+        self.assertIn("package xyz.gate.vpn", sources["MainActivity.kt"])
 
     def test_all_translated_status_strings_keep_keys_and_format_arguments(self):
         paths = sorted((ANDROID / "res").glob("values*/strings.xml"))

@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/proxy_screen.dart';
-import 'package:usque/screens/settings_screen.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/proxy_screen.dart';
+import 'package:gate/screens/settings_screen.dart';
 
 import 'ui_workflow_test.dart';
 

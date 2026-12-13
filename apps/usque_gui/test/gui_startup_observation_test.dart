@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/services/gui_startup_observation.dart';
+import 'package:gate/services/gui_startup_observation.dart';
 
 Map<int, List<Object>> fields(Uint8List bytes) {
   var offset = 0;
@@ -33,7 +33,7 @@ Map<int, List<Object>> fields(Uint8List bytes) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+  const channel = MethodChannel('xyz.gate.vpn/engine');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   tearDown(() => messenger.setMockMethodCallHandler(channel, null));

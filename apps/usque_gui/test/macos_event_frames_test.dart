@@ -2,9 +2,9 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/desktop_engine_transport.dart';
-import 'package:usque/services/engine_client.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/desktop_engine_transport.dart';
+import 'package:gate/services/engine_client.dart';
 
 Uint8List frame(List<int> body) => Uint8List(body.length + 4)
   ..buffer.asByteData().setUint32(0, body.length)

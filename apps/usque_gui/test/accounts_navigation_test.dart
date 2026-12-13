@@ -4,13 +4,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/profiles_screen.dart';
-import 'package:usque/screens/scenario_editor_screen.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/tv_input_scope.dart';
-import 'package:usque/widgets/usque_dialog.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/profiles_screen.dart';
+import 'package:gate/screens/scenario_editor_screen.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/tv_input_scope.dart';
+import 'package:gate/widgets/gate_dialog.dart';
 
 import 'scenarios_test.dart' show SceneEngine;
 import 'section_navigation_test.dart' show railItem;
@@ -425,14 +425,14 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Renamed here'), findsNothing);
     expect(find.byType(AccountsPage), findsOneWidget);
-    expect(app.activeProfileId, UsqueProfile.defaultProfileId);
+    expect(app.activeProfileId, GateProfile.defaultProfileId);
     expect(engine.accountWrites, 0);
   });
 
   testWidgets(
     'hidden account subpage keeps its presentation quiet and catches up on restore',
     (tester) async {
-      final first = UsqueProfile.defaultProfile().copyWith(
+      final first = GateProfile.defaultProfile().copyWith(
         name: 'Before hiding',
       );
       final engine = _AccountsEngine()
@@ -474,7 +474,7 @@ void main() {
     (tester) async {
       final engine = _AccountsEngine();
       engine.storedProfiles.add(
-        UsqueProfile.defaultProfile().copyWith(id: 'work', name: 'Work'),
+        GateProfile.defaultProfile().copyWith(id: 'work', name: 'Work'),
       );
       final app = await _profiles(tester, engine);
       app.snapshot = const EngineSnapshot(phase: ConnectionPhase.connected);
@@ -492,7 +492,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('profile-switch-confirm')));
       await tester.pumpAndSettle();
       expect(engine.accountWrites, 1);
-      expect(app.activeProfileId, UsqueProfile.defaultProfileId);
+      expect(app.activeProfileId, GateProfile.defaultProfileId);
       expect(app.lastError, isNotNull);
       expect(find.text(app.lastError!), findsOneWidget);
       expect(find.byType(AccountsPage), findsOneWidget);
@@ -558,7 +558,7 @@ void main() {
       Focus.of(tester.element(add)).requestFocus();
       await tester.pumpAndSettle();
       await _key(tester, LogicalKeyboardKey.select);
-      expect(find.byType(UsqueDialog), findsOneWidget);
+      expect(find.byType(GateDialog), findsOneWidget);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(find.byType(AccountsPage), findsOneWidget);
@@ -574,7 +574,7 @@ void main() {
   testWidgets(
     'account rows mark only the confirmed live account and name Zero Trust teams',
     (tester) async {
-      final base = UsqueProfile.defaultProfile();
+      final base = GateProfile.defaultProfile();
       final work = base.copyWith(id: 'work', name: 'Work');
       final engine = _AccountsEngine()
         ..storedProfiles = [base, work]
@@ -632,7 +632,7 @@ void main() {
   testWidgets(
     'a damaged identity keeps its warning and offers repair from the menu',
     (tester) async {
-      final base = UsqueProfile.defaultProfile();
+      final base = GateProfile.defaultProfile();
       final engine = _AccountsEngine()
         ..storedProfiles = [base, base.copyWith(id: 'work', name: 'Work')];
       final app = await _profiles(tester, engine);
@@ -651,14 +651,14 @@ void main() {
       expect(find.text(app.strings.get('identity_and_license')), findsNothing);
       await tester.tap(find.text(app.strings.get('configure_identity')));
       await tester.pumpAndSettle();
-      expect(find.byType(UsqueDialog), findsOneWidget);
+      expect(find.byType(GateDialog), findsOneWidget);
     },
   );
 
   testWidgets(
     'scene account picker picks on activation and names the followed account',
     (tester) async {
-      final base = UsqueProfile.defaultProfile();
+      final base = GateProfile.defaultProfile();
       final engine = SceneEngine()
         ..storedProfiles = [base, base.copyWith(id: 'work', name: 'Work')];
       final app = await _profiles(tester, engine);
@@ -715,7 +715,7 @@ void main() {
   testWidgets('arrow keys browse the account picker without picking', (
     tester,
   ) async {
-    final base = UsqueProfile.defaultProfile();
+    final base = GateProfile.defaultProfile();
     final engine = SceneEngine()
       ..storedProfiles = [base, base.copyWith(id: 'work', name: 'Work')];
     final app = await _profiles(tester, engine);
@@ -769,7 +769,7 @@ void main() {
   testWidgets(
     'no account claims the selection while an unconfirmed read may replace it',
     (tester) async {
-      final base = UsqueProfile.defaultProfile();
+      final base = GateProfile.defaultProfile();
       final engine = _UnreadableScenesEngine()
         ..storedProfiles = [base, base.copyWith(id: 'work', name: 'Work')]
         ..extraState = {'current_account_id': 'work'};

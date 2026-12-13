@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/windows_paths.dart';
+import 'package:gate/core/windows_paths.dart';
 
 void main() {
   test('prefers the environment value when the shell provided one', () {

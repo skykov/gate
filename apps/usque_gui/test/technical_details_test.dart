@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/diagnostics_strings.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/diagnostics_models.dart';
-import 'package:usque/screens/about_screen.dart';
-import 'package:usque/screens/network_quality_screen.dart';
-import 'package:usque/widgets/diagnostic_finding_card.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/diagnostics_strings.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/diagnostics_models.dart';
+import 'package:gate/screens/about_screen.dart';
+import 'package:gate/screens/network_quality_screen.dart';
+import 'package:gate/widgets/diagnostic_finding_card.dart';
 
 import 'quality_test_support.dart';
 import 'ui_workflow_test.dart' show workflowHost;

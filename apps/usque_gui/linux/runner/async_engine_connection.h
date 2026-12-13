@@ -1,5 +1,5 @@
-#ifndef USQUE_ASYNC_ENGINE_CONNECTION_H_
-#define USQUE_ASYNC_ENGINE_CONNECTION_H_
+#ifndef GATE_ASYNC_ENGINE_CONNECTION_H_
+#define GATE_ASYNC_ENGINE_CONNECTION_H_
 #include <functional>
 #include <memory>
 #include <string>

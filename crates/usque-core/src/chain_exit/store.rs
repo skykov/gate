@@ -436,7 +436,7 @@ fn windows_crypt(id: Uuid, value: &[u8], encrypt: bool) -> Result<Zeroizing<Vec<
         cbData: value.len().try_into().map_err(|_| storage_error())?,
         pbData: value.as_ptr().cast_mut(),
     };
-    let entropy = format!("Usque/chain-profiles/v1/{id}");
+    let entropy = format!("Gate/chain-profiles/v1/{id}");
     let entropy = CRYPT_INTEGER_BLOB {
         cbData: entropy.len() as u32,
         pbData: entropy.as_ptr().cast_mut(),

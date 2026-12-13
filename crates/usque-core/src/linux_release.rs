@@ -20,7 +20,7 @@ pub const SERVICE_FILES: [&str; 5] = [
     "usr/lib/usque/gate-engine",
     "usr/lib/usque/gate-update",
     "usr/lib/systemd/system/gate-agent.service",
-    "usr/share/polkit-1/actions/io.github.georgexie2333.usque.policy",
+    "usr/share/polkit-1/actions/xyz.gate.vpn.policy",
 ];
 
 const RELEASE_KEY: &str = include_str!("../../../packaging/linux/release-public-key.hex");

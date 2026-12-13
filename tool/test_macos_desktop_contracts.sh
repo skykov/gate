@@ -7,7 +7,7 @@ mkdir -p "$CONTENTS/MacOS" "$CONTENTS/Resources" "$TASK_ROOT/.toolchains/cache/c
 cat > "$CONTENTS/Info.plist" <<'PLIST'
 <?xml version="1.0" encoding="UTF-8"?>
 <plist version="1.0"><dict>
-  <key>CFBundleIdentifier</key><string>io.github.georgexie2333.usque.desktop-contracts</string>
+  <key>CFBundleIdentifier</key><string>xyz.gate.vpn.desktop-contracts</string>
   <key>CFBundleExecutable</key><string>desktop-contracts</string>
   <key>CFBundlePackageType</key><string>APPL</string>
 </dict></plist>

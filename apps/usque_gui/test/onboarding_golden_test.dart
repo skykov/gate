@@ -6,12 +6,12 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/onboarding_models.dart';
-import 'package:usque/screens/onboarding_screen.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/usque_logo.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/onboarding_models.dart';
+import 'package:gate/screens/onboarding_screen.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/gate_logo.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -31,7 +31,7 @@ Widget _host(AppController app, {required bool dark, double scale = 1}) {
   };
   return MaterialApp(
     debugShowCheckedModeBanner: false,
-    theme: dark ? UsqueTheme.dark() : UsqueTheme.light(),
+    theme: dark ? GateTheme.dark() : GateTheme.light(),
     locale: locale,
     supportedLocales: const [Locale('en'), Locale('zh', 'CN'), Locale('fa')],
     localizationsDelegates: const [
@@ -260,7 +260,7 @@ void _scene(
       await tester.runAsync(
         () => precacheImage(
           AssetImage(
-            UsqueLogo.assetFor(dark ? Brightness.dark : Brightness.light),
+            GateLogo.assetFor(dark ? Brightness.dark : Brightness.light),
           ),
           tester.element(find.byType(MaterialApp)),
         ),

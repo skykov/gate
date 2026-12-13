@@ -2,16 +2,16 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/diagnostics_strings.dart';
-import 'package:usque/core/l10n/catalogs.dart';
-import 'package:usque/core/l10n/diagnostics.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/diagnostics_models.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/widgets/connection_timeline.dart';
-import 'package:usque/widgets/diagnostic_finding_card.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/diagnostics_strings.dart';
+import 'package:gate/core/l10n/catalogs.dart';
+import 'package:gate/core/l10n/diagnostics.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/diagnostics_models.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/widgets/connection_timeline.dart';
+import 'package:gate/widgets/diagnostic_finding_card.dart';
 
 Uint8List _timelineFrame(Uint8List timeline) {
   final body =
@@ -24,7 +24,7 @@ Uint8List _timelineFrame(Uint8List timeline) {
 }
 
 Widget _host(Widget child) => MaterialApp(
-  theme: UsqueTheme.light(),
+  theme: GateTheme.light(),
   home: Scaffold(body: SingleChildScrollView(child: child)),
 );
 

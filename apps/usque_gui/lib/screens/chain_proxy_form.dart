@@ -87,7 +87,7 @@ class _ProxyDialogState extends State<_ProxyDialog> {
     final s = widget.controller.strings;
     return PopScope(
       canPop: !_busy,
-      child: UsqueDialog(
+      child: GateDialog(
         icon: widget.source == ChainSource.socks5Proxy
             ? LucideIcons.cable
             : LucideIcons.server,

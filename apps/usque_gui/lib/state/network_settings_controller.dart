@@ -233,7 +233,7 @@ class NetworkSettingsController extends ChangeNotifier {
     }
   }
 
-  Future<bool> save(UsqueProfile values, List<String> fields) {
+  Future<bool> save(GateProfile values, List<String> fields) {
     final generation = _dataGeneration;
     final requestedFields = List<String>.of(fields);
     final completion = Completer<bool>();
@@ -440,10 +440,10 @@ class NetworkSettingsController extends ChangeNotifier {
 
 /// Rebase the exit/DNS dependencies of every field-scoped edit before encoding.
 /// Only exit/mode edits repair an inherited, now unsupported DNS choice.
-({UsqueProfile values, List<String> fields}) _prepareExitDns(
-  UsqueProfile values,
+({GateProfile values, List<String> fields}) _prepareExitDns(
+  GateProfile values,
   List<String> fields,
-  UsqueProfile? confirmed,
+  GateProfile? confirmed,
 ) {
   final changesExit = fields.any(
     (field) => const ['chain_exit', 'vpn_gate', 'data_plane'].contains(field),

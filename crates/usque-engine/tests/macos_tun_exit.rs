@@ -23,7 +23,7 @@ use usque_platform::SecretRecord;
 use uuid::Uuid;
 
 const ENGINE: &str = "/Library/PrivilegedHelperTools/com.usque.agent/gate-engine";
-const SERVICE: &str = "io.github.georgexie2333.usque.identity";
+const SERVICE: &str = "xyz.gate.vpn.identity";
 
 fn control(socket: &Path, payload: Payload) -> v1::ControlResponse {
     let mut stream = UnixStream::connect(socket).unwrap();
@@ -212,7 +212,7 @@ fn host_network() -> HostNetwork {
 }
 
 fn seed_identity(id: Uuid, pin: &[u8]) {
-    let keychain = std::env::var("USQUE_TEST_KEYCHAIN").unwrap();
+    let keychain = std::env::var("GATE_TEST_KEYCHAIN").unwrap();
     // Ephemeral login fixture. Only the pinned Engine is granted permission to
     // read these synthetic values. No remote registration or user tokens.
     let private = MasqueKeyPair::generate().private_sec1_der().unwrap();
@@ -272,17 +272,17 @@ fn wait_until(description: &str, timeout: Duration, mut condition: impl FnMut() 
 
 fn fixture(name: &str) -> (PathBuf, Ipv4Addr) {
     for (key, value) in [
-        ("USQUE_DISPOSABLE_MAC", "1"),
+        ("GATE_DISPOSABLE_MAC", "1"),
         ("GITHUB_ACTIONS", "true"),
         ("RUNNER_ENVIRONMENT", "github-hosted"),
     ] {
         assert_eq!(std::env::var(key).as_deref(), Ok(value));
     }
-    let host: Ipv4Addr = std::env::var("USQUE_TEST_PHYSICAL_V4")
+    let host: Ipv4Addr = std::env::var("GATE_TEST_PHYSICAL_V4")
         .unwrap()
         .parse()
         .unwrap();
-    let fixture = std::env::var("USQUE_TEST_DIRECTORY").unwrap();
+    let fixture = std::env::var("GATE_TEST_DIRECTORY").unwrap();
     let dir = Path::new(&fixture).join(name);
     fs::create_dir(&dir).unwrap();
     (dir, host)
@@ -499,7 +499,7 @@ fn connected_peer_loss_disconnect_and_exit() {
     let (dir, host) = fixture("peer-state");
     let nonce = Uuid::new_v4().to_string();
     let mut peer = TestProcess(
-        Command::new(std::env::var("USQUE_TEST_PEER").unwrap())
+        Command::new(std::env::var("GATE_TEST_PEER").unwrap())
             .arg(&dir)
             .arg(host.to_string())
             .arg(&nonce)
@@ -881,7 +881,7 @@ fn report_physical_route(baseline: &HostNetwork) {
 #[test]
 #[ignore = "explicit enrollment on disposable GitHub Macs only; uses real Cloudflare WARP"]
 fn live_warp_connect_disconnect_and_exit() {
-    assert_eq!(std::env::var("USQUE_TEST_LIVE_WARP").as_deref(), Ok("1"));
+    assert_eq!(std::env::var("GATE_TEST_LIVE_WARP").as_deref(), Ok("1"));
     let (dir, _) = fixture("live-warp");
     let baseline = host_network();
     assert_eq!(warp_trace().as_deref(), Ok("off"), "runner baseline trace");

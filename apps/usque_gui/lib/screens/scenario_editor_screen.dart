@@ -49,7 +49,7 @@ class _ScenarioEditorScreenState extends State<ScenarioEditorScreen> {
   final _form = GlobalKey<FormState>();
   var _endpointKey = GlobalKey<ScenarioEndpointEditorState>();
   late final TextEditingController _name;
-  late UsqueProfile _draft;
+  late GateProfile _draft;
   String? _binding, _endpointAccountId, _error;
   bool _bindingChanged = false;
   ConnectionScenario? _savedScene;
@@ -57,7 +57,7 @@ class _ScenarioEditorScreenState extends State<ScenarioEditorScreen> {
   Map<String, String> _exitNames = {};
   ScenarioGateLease? _leasedGate;
 
-  UsqueProfile get _accountBase {
+  GateProfile get _accountBase {
     final account = app.profiles.where((p) => p.id == _binding).firstOrNull;
     if (account == null) return app.activeProfile;
     final managed =
@@ -126,7 +126,7 @@ class _ScenarioEditorScreenState extends State<ScenarioEditorScreen> {
   Future<void> _releaseGate(ScenarioGateLease? gate) =>
       ScenarioGateLeases.of(app).release(gate);
 
-  void _edit(UsqueProfile value) {
+  void _edit(GateProfile value) {
     setState(() {
       _draft = value;
       _dirty = true;
@@ -184,7 +184,7 @@ class _ScenarioEditorScreenState extends State<ScenarioEditorScreen> {
 
   Future<void> _chooseChain() async {
     ScenarioGateLease? transferredGate;
-    final choice = await Navigator.of(context).push<UsqueProfile>(
+    final choice = await Navigator.of(context).push<GateProfile>(
       MaterialPageRoute(
         builder: (context) => ChainProxyScreen(
           controller: app,

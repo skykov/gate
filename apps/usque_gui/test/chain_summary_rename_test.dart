@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/state/app_controller.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/chain_proxy_screen.dart';
+import 'package:gate/state/app_controller.dart';
 
 import 'chain_proxy_test.dart' show ChainEngine, imported;
 import 'ui_workflow_test.dart' show workflowHost;

@@ -2,13 +2,13 @@ import 'dart:async';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/scenarios.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/network_settings_controller.dart';
-import 'package:usque/state/scenario_gate_leases.dart';
-import 'package:usque/state/scenarios_controller.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/scenarios.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/network_settings_controller.dart';
+import 'package:gate/state/scenario_gate_leases.dart';
+import 'package:gate/state/scenarios_controller.dart';
 
 import 'network_settings_test.dart' show SettingsEngine;
 import 'scenario_gate_leases_test.dart' show LeaseEngine, host;
@@ -18,7 +18,7 @@ import 'vpngate_test.dart' show server;
 NetworkSettingsState storedSettings({int mtu = 1400}) =>
     NetworkSettingsState.fromMap({
       'runtime_observed': false,
-      'stored_profile': UsqueProfile.defaultProfile()
+      'stored_profile': GateProfile.defaultProfile()
           .copyWith(mtu: mtu)
           .toMap(),
     });
@@ -174,8 +174,8 @@ void main() {
       'operation_id': 'unconfirmed-write',
       'persisted': true,
       'persisted_operation_ids': ['unconfirmed-write'],
-      'applied_profile': UsqueProfile.defaultProfile().toMap(),
-      'stored_profile': UsqueProfile.defaultProfile()
+      'applied_profile': GateProfile.defaultProfile().toMap(),
+      'stored_profile': GateProfile.defaultProfile()
           .copyWith(mtu: 1400)
           .toMap(),
     });
@@ -247,7 +247,7 @@ void main() {
     final controller = NetworkSettingsController(engine)..supported = true;
     addTearDown(controller.dispose);
     expect(
-      await controller.save(UsqueProfile.defaultProfile().copyWith(mtu: 1400), [
+      await controller.save(GateProfile.defaultProfile().copyWith(mtu: 1400), [
         'mtu',
       ]),
       false,
@@ -277,7 +277,7 @@ void main() {
       expect(controller.unconfirmed, false);
       expect(
         await controller.save(
-          UsqueProfile.defaultProfile().copyWith(mtu: 1450),
+          GateProfile.defaultProfile().copyWith(mtu: 1450),
           ['mtu'],
         ),
         true,
@@ -335,7 +335,7 @@ void main() {
         await controller.save(
           name: 'Changed',
           boundAccountId: null,
-          settings: ScenarioSettings.fromProfile(UsqueProfile.defaultProfile()),
+          settings: ScenarioSettings.fromProfile(GateProfile.defaultProfile()),
         ),
         isNull,
       );

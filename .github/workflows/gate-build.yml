@@ -300,11 +300,11 @@ jobs:
       - name: Build the release APK
         working-directory: apps/usque_gui
         env:
-          USQUE_ANDROID_ABI: arm64-v8a
-          USQUE_ANDROID_KEYSTORE: ${{ runner.temp }}/gate-build.jks
-          USQUE_ANDROID_STORE_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
-          USQUE_ANDROID_KEY_ALIAS: ${{ secrets.GATE_KEY_ALIAS || 'gate-build-only' }}
-          USQUE_ANDROID_KEY_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
+          GATE_ANDROID_ABI: arm64-v8a
+          GATE_ANDROID_KEYSTORE: ${{ runner.temp }}/gate-build.jks
+          GATE_ANDROID_STORE_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
+          GATE_ANDROID_KEY_ALIAS: ${{ secrets.GATE_KEY_ALIAS || 'gate-build-only' }}
+          GATE_ANDROID_KEY_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
         run: |
           set -euo pipefail
           flutter --suppress-analytics pub get

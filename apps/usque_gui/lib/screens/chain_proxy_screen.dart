@@ -6,8 +6,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/chain_strings.dart';
 import '../core/proton_strings.dart';
-import '../core/usque_motion.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_motion.dart';
+import '../core/gate_theme.dart';
 import '../core/warp_strings.dart';
 import '../models/app_models.dart';
 import '../services/engine_client.dart';
@@ -21,7 +21,7 @@ import '../widgets/proton_vpn_panel.dart';
 import '../widgets/save_changes_bar.dart';
 import '../widgets/tv_text_input.dart';
 import '../widgets/unsaved_changes_guard.dart';
-import '../widgets/usque_dialog.dart';
+import '../widgets/gate_dialog.dart';
 import '../widgets/warp_wireguard_panel.dart';
 import 'vpn_gate_chain_editor.dart';
 
@@ -45,8 +45,8 @@ class ChainProxyScreen extends StatefulWidget {
 
   /// A scene's local settings. In this mode only library operations are live;
   /// selecting an exit returns a draft and never applies network settings.
-  final UsqueProfile? draftProfile;
-  final ValueChanged<UsqueProfile>? onDraftSelected;
+  final GateProfile? draftProfile;
+  final ValueChanged<GateProfile>? onDraftSelected;
 
   /// An unsaved VPN Gate selection whose temporary reference the scene owns.
   /// Nested edits borrow it and must not release it when cancelled.
@@ -62,7 +62,7 @@ class ChainProxyScreen extends StatefulWidget {
 
 /// The stored chain settings, or their legacy equivalent before the first
 /// chain-exit save.
-ChainExitSettings _storedChainExit(UsqueProfile profile) =>
+ChainExitSettings _storedChainExit(GateProfile profile) =>
     profile.chainExit ??
     ChainExitSettings(
       enabled: profile.vpnGate.enabled,
@@ -108,7 +108,7 @@ class _ChainProxyScreenState extends State<ChainProxyScreen> {
   _CarriedImport? _carried;
   late ChainExitSettings? _storedExit = _profile.chainExit;
   AppController get _app => widget.controller;
-  UsqueProfile get _profile => widget.draftProfile ?? _app.activeProfile;
+  GateProfile get _profile => widget.draftProfile ?? _app.activeProfile;
 
   @override
   void initState() {
@@ -134,7 +134,7 @@ class _ChainProxyScreenState extends State<ChainProxyScreen> {
     }
   }
 
-  void _selectDraft(UsqueProfile selected) {
+  void _selectDraft(GateProfile selected) {
     final lease = [_acceptedGate, _retainedGate, widget.preparedGateDraft]
         .where((reference) => reference?.matches(selected.vpnGate) == true)
         .firstOrNull;
@@ -277,9 +277,9 @@ class _ChainProxyScreenState extends State<ChainProxyScreen> {
     // With nothing to apply or report, the bar would only hold a disabled
     // button, so it appears with the first edit, save or status instead.
     bottomBar: AnimatedSwitcher(
-      duration: UsqueMotion.of(context, UsqueMotion.fast),
-      switchInCurve: UsqueMotion.standard,
-      switchOutCurve: UsqueMotion.exit,
+      duration: GateMotion.of(context, GateMotion.fast),
+      switchInCurve: GateMotion.standard,
+      switchOutCurve: GateMotion.exit,
       transitionBuilder: (child, animation) => SizeTransition(
         sizeFactor: animation,
         alignment: AlignmentDirectional.topStart,
@@ -375,8 +375,8 @@ class _CustomChainEditor extends StatefulWidget {
   final bool otherPending;
   final _CarriedImport? carriedImport;
   final void Function(ChainSource, _CarriedImport) onSwitchWithImport;
-  final UsqueProfile? draftProfile;
-  final ValueChanged<UsqueProfile>? onDraftSelected;
+  final GateProfile? draftProfile;
+  final ValueChanged<GateProfile>? onDraftSelected;
   final ValueChanged<ScenarioGateLease?>? onDraftGateLease;
   @override
   State<_CustomChainEditor> createState() => _CustomChainEditorState();
@@ -399,7 +399,7 @@ class _CustomChainEditorState extends State<_CustomChainEditor> {
   String? _libraryError;
   AppController get _app => widget.controller;
   bool get _sceneDraft => widget.draftProfile != null;
-  UsqueProfile get _profile => widget.draftProfile ?? _app.activeProfile;
+  GateProfile get _profile => widget.draftProfile ?? _app.activeProfile;
   bool get _dirty => _chainPending(_baseline, _draft);
   bool get _supported =>
       ChainSourcePicker.available(_app.engineCapabilities, widget.source) &&
@@ -670,7 +670,7 @@ class _CustomChainEditorState extends State<_CustomChainEditor> {
     if (action == 'details') {
       await showDialog<void>(
         context: context,
-        builder: (context) => UsqueDialog(
+        builder: (context) => GateDialog(
           icon: LucideIcons.info,
           title: strings.get('technical_details'),
           subtitle: profile.name,
@@ -716,7 +716,7 @@ class _CustomChainEditorState extends State<_CustomChainEditor> {
     final name = TextEditingController(text: profile.name);
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => UsqueDialog(
+      builder: (context) => GateDialog(
         icon: action == 'remove' ? LucideIcons.trash2 : LucideIcons.pencil,
         danger: action == 'remove',
         title: strings.chain(action == 'remove' ? 'delete' : 'rename'),
@@ -1001,7 +1001,7 @@ class _CustomChainEditorState extends State<_CustomChainEditor> {
                               widget.source == ChainSource.protonVpn
                                   ? strings.proton('resolve_on_connect')
                                   : '${(_draft.endpointOverride ?? ChainEndpoint(_selected!.host, _selected!.port)).label} · ${_selected!.transportLabel}',
-                              style: UsqueTheme.address(
+                              style: GateTheme.address(
                                 context,
                                 color: theme.colorScheme.onSurfaceVariant,
                               ),
@@ -1294,7 +1294,7 @@ class _ProfileRow extends StatelessWidget {
         children: [
           Text(
             '${profile.host}:${profile.port} · ${profile.transportLabel}',
-            style: UsqueTheme.address(
+            style: GateTheme.address(
               context,
               color: enabled
                   ? theme.colorScheme.onSurfaceVariant
@@ -1693,7 +1693,7 @@ class _ImportDialogState extends State<_ImportDialog> {
         : widget.configuration!.trimRight().split('\n').length;
     return PopScope(
       canPop: !_busy,
-      child: UsqueDialog(
+      child: GateDialog(
         icon: importing ? LucideIcons.fileUp : LucideIcons.keyRound,
         title: importing
             ? s.chainSourceLabel(widget.source)
@@ -1714,7 +1714,7 @@ class _ImportDialogState extends State<_ImportDialog> {
                     autofocus: true,
                     autocorrect: false,
                     enableSuggestions: false,
-                    style: UsqueTheme.mono(context),
+                    style: GateTheme.mono(context),
                     decoration: InputDecoration(
                       labelText: s.chain('configuration'),
                       alignLabelWithHint: true,

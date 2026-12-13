@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../state/app_controller.dart';
 import 'common.dart';
 import 'controller_selector.dart';
-import 'usque_dialog.dart';
+import 'gate_dialog.dart';
 
 /// The isolated danger area that deletes every account, setting, cache and
 /// diagnostic record on this device after an explicit confirmation.
@@ -27,7 +27,7 @@ class _ClearDataPanelState extends State<ClearDataPanel> {
     final strings = controller.strings;
     final confirmed = await showDialog<bool>(
       context: context,
-      builder: (context) => UsqueDialog(
+      builder: (context) => GateDialog(
         icon: LucideIcons.triangleAlert,
         title: strings.get('clear_all_data'),
         subtitle: strings.get('clear_all_data_help'),
@@ -41,7 +41,7 @@ class _ClearDataPanelState extends State<ClearDataPanel> {
           ),
           FilledButton.icon(
             style: FilledButton.styleFrom(
-              backgroundColor: UsqueTokens.of(context).danger,
+              backgroundColor: GateTokens.of(context).danger,
               foregroundColor: Theme.of(context).colorScheme.onError,
             ),
             onPressed: () => Navigator.of(context).pop(true),
@@ -72,7 +72,7 @@ class _ClearDataPanelState extends State<ClearDataPanel> {
     selector: (app) => (catalog: app.strings.catalogId, busy: app.busy),
     builder: (context, view) {
       final strings = controller.strings;
-      final danger = UsqueTokens.of(context).danger;
+      final danger = GateTokens.of(context).danger;
       return Panel(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,

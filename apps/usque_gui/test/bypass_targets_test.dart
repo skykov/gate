@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/bypass_targets.dart';
+import 'package:gate/models/bypass_targets.dart';
 
 void main() {
   test('mixed rules canonicalize networks, literals and domain syntax', () {

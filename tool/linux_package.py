@@ -25,7 +25,7 @@ SERVICE_FILES = (
     "usr/lib/usque/gate-engine",
     "usr/lib/usque/gate-update",
     "usr/lib/systemd/system/gate-agent.service",
-    "usr/share/polkit-1/actions/io.github.georgexie2333.usque.policy",
+    "usr/share/polkit-1/actions/xyz.gate.vpn.policy",
 )
 VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-beta\.([1-9][0-9]*))?")
 GTK_SCHEMAS = tuple(
@@ -683,16 +683,16 @@ def build(args: argparse.Namespace) -> None:
         )
         for source, target in (
             ("usque-agent.service", SERVICE_FILES[3]),
-            ("io.github.georgexie2333.usque.policy", SERVICE_FILES[4]),
+            ("xyz.gate.vpn.policy", SERVICE_FILES[4]),
             (
-                "io.github.georgexie2333.usque.desktop",
-                "usr/share/applications/io.github.georgexie2333.usque.desktop",
+                "xyz.gate.vpn.desktop",
+                "usr/share/applications/xyz.gate.vpn.desktop",
             ),
         ):
             install_file(ROOT / "packaging/linux" / source, root / target)
         install_file(
-            ROOT / "apps/usque_gui/assets/branding/usque-ui-icon.png",
-            root / "usr/share/icons/hicolor/256x256/apps/io.github.georgexie2333.usque.png",
+            ROOT / "apps/usque_gui/assets/branding/gate-ui-icon.png",
+            root / "usr/share/icons/hicolor/256x256/apps/xyz.gate.vpn.png",
         )
         install_file(ROOT / "LICENSE.md", root / "usr/share/doc/usque/copyright")
         write(root / "usr/bin/usque", '#!/bin/sh\nexec /usr/lib/usque/usque "$@"\n', 0o755)
@@ -715,12 +715,12 @@ def build(args: argparse.Namespace) -> None:
         bundle_distribution_licenses(appdir, copied)
         install_file(ROOT / "packaging/linux/AppRun", appdir / "AppRun", 0o755)
         install_file(
-            ROOT / "packaging/linux/io.github.georgexie2333.usque.desktop",
-            appdir / "io.github.georgexie2333.usque.desktop",
+            ROOT / "packaging/linux/xyz.gate.vpn.desktop",
+            appdir / "xyz.gate.vpn.desktop",
         )
         install_file(
-            ROOT / "apps/usque_gui/assets/branding/usque-ui-icon.png",
-            appdir / "io.github.georgexie2333.usque.png",
+            ROOT / "apps/usque_gui/assets/branding/gate-ui-icon.png",
+            appdir / "xyz.gate.vpn.png",
         )
         appimagetool = download_dependency("appimagetool", args.architecture, dependencies)
         runtime = download_dependency("runtime", args.architecture, dependencies)

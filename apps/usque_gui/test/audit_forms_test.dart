@@ -3,17 +3,17 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/screens/geo_direct_settings_screen.dart';
-import 'package:usque/screens/per_app_proxy_screen.dart';
-import 'package:usque/screens/profiles_screen.dart';
-import 'package:usque/screens/proxy_screen.dart';
-import 'package:usque/screens/settings_screen.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/save_changes_bar.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/screens/geo_direct_settings_screen.dart';
+import 'package:gate/screens/per_app_proxy_screen.dart';
+import 'package:gate/screens/profiles_screen.dart';
+import 'package:gate/screens/proxy_screen.dart';
+import 'package:gate/screens/settings_screen.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/save_changes_bar.dart';
 import 'app_test.dart' show FakeEngineClient;
 import 'ui_workflow_test.dart' show workflowHost;
 
@@ -21,13 +21,13 @@ class FormEngine extends FakeEngineClient {
   Completer<void>? pendingSave;
   bool failPerApp = false;
   int saves = 0, perAppSaves = 0, licenseSaves = 0;
-  UsqueProfile? savedValues;
+  GateProfile? savedValues;
   List<String>? savedFields;
   @override
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> changedFields,
   ) async {
     saves++;
@@ -59,7 +59,7 @@ class FormEngine extends FakeEngineClient {
   }
 }
 
-UsqueProfile decode(Uint8List profile) => debugDecodeProfileCatalogFrame(
+GateProfile decode(Uint8List profile) => debugDecodeProfileCatalogFrame(
   const ControlCodec().frame(
     (ControlPayloadWriter()
           ..string(1, 'r')
@@ -67,7 +67,7 @@ UsqueProfile decode(Uint8List profile) => debugDecodeProfileCatalogFrame(
             12,
             (ControlPayloadWriter()
                   ..message(1, profile)
-                  ..string(2, UsqueProfile.defaultProfileId))
+                  ..string(2, GateProfile.defaultProfileId))
                 .takeBytes(),
           ))
         .takeBytes(),
@@ -94,7 +94,7 @@ void main() {
   test(
     'complete listeners survive protobuf, Android maps and unrelated edits',
     () {
-      final original = UsqueProfile.defaultProfile().copyWith(
+      final original = GateProfile.defaultProfile().copyWith(
         proxy: const ProxySettings(
           socksListeners: listeners,
           httpListeners: [],
@@ -104,7 +104,7 @@ void main() {
       final decoded = decode(const ControlCodec().encodeProfile(original));
       expect(decoded.proxy.socksListeners, listeners);
       expect(decoded.proxy.httpListeners, isEmpty);
-      final mapped = UsqueProfile.fromMap(decoded.toMap()).copyWith(
+      final mapped = GateProfile.fromMap(decoded.toMap()).copyWith(
         name: 'Renamed',
         proxy: decoded.proxy.copyWith(dnsMode: ProxyDnsMode.system),
       );

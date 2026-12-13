@@ -3,12 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/app.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/diagnostics_models.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/diagnostics_controller.dart';
-import 'package:usque/state/network_quality_controller.dart';
+import 'package:gate/app.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/diagnostics_models.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/diagnostics_controller.dart';
+import 'package:gate/state/network_quality_controller.dart';
 
 import 'app_test.dart' show EventEngineClient;
 import 'diagnostics_controller_test.dart'
@@ -469,7 +469,7 @@ void main() {
           AppLifecycleState.resumed,
         );
         await tester.pumpWidget(
-          UsqueBootstrap(engine: engine, builder: (_, _) => const SizedBox()),
+          GateBootstrap(engine: engine, builder: (_, _) => const SizedBox()),
         );
         await tester.pumpAndSettle();
         expect(engine.eventControllers, hasLength(1));

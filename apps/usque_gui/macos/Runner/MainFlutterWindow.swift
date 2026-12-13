@@ -27,7 +27,7 @@ class MainFlutterWindow: NSWindow {
 
     RegisterGeneratedPlugins(registry: flutterViewController)
     let channel = FlutterMethodChannel(
-      name: "io.github.georgexie2333.usque/window_frame",
+      name: "xyz.gate.vpn/window_frame",
       binaryMessenger: flutterViewController.engine.binaryMessenger)
     frameChannel = channel
     channel.setMethodCallHandler { [weak self] call, result in

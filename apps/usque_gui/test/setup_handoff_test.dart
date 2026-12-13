@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/app.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/screens/onboarding_screen.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/usque_logo.dart';
+import 'package:gate/app.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/screens/onboarding_screen.dart';
+import 'package:gate/screens/shell_screen.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/gate_logo.dart';
 
 import 'app_test.dart' show FakeEngineClient, advanceToOnboardingIdentity;
 
@@ -38,7 +38,7 @@ Future<void> _pumpUntilShell(WidgetTester tester) async {
 
 Finder _setupLogo() => find.descendant(
   of: find.byType(OnboardingScreen),
-  matching: find.byType(UsqueLogo),
+  matching: find.byType(GateLogo),
 );
 
 void main() {
@@ -48,7 +48,7 @@ void main() {
     tester,
   ) async {
     _useSize(tester, _desktop);
-    await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+    await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
     await tester.pumpAndSettle();
     await _finishSetup(tester);
     await _pumpUntilShell(tester);
@@ -89,7 +89,7 @@ void main() {
     tester.platformDispatcher.accessibilityFeaturesTestValue =
         const FakeAccessibilityFeatures(disableAnimations: true);
     addTearDown(tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
-    await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+    await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
     await tester.pumpAndSettle();
     await _finishSetup(tester);
     await _pumpUntilShell(tester);
@@ -106,12 +106,12 @@ void main() {
     SharedPreferences.setMockInitialValues(<String, Object>{
       'onboarding_complete': true,
     });
-    await tester.pumpWidget(UsqueBootstrap(engine: FakeEngineClient()));
+    await tester.pumpWidget(GateBootstrap(engine: FakeEngineClient()));
     await tester.pumpAndSettle();
     final rail = find.byType(NavigationRail);
     final railLogo = find.descendant(
       of: rail,
-      matching: find.byType(UsqueLogo),
+      matching: find.byType(GateLogo),
     );
     expect(tester.getRect(railLogo), ShellScreen.railBrandLogo);
     expect(
@@ -126,7 +126,7 @@ void main() {
     Future<Rect> setupLogoAt(double exit) async {
       await tester.pumpWidget(
         MaterialApp(
-          theme: UsqueTheme.light(),
+          theme: GateTheme.light(),
           home: OnboardingScreen(
             controller: app,
             exit: exit == 0 ? null : AlwaysStoppedAnimation<double>(exit),

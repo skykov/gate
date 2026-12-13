@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/desktop_engine_client.dart';
-import 'package:usque/services/desktop_engine_transport.dart';
-import 'package:usque/services/engine_client.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/desktop_engine_client.dart';
+import 'package:gate/services/desktop_engine_transport.dart';
+import 'package:gate/services/engine_client.dart';
 
 void main() {
   for (final linux in [false, true]) {
@@ -78,7 +78,7 @@ void main() {
     testWidgets(
       'Android initialization ${completes ? 'accepts slow fallback completion' : 'times out without replaying registration'}',
       (tester) async {
-        const channel = MethodChannel('io.github.georgexie2333.usque/engine');
+        const channel = MethodChannel('xyz.gate.vpn/engine');
         final messenger =
             TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
         final response = Completer<Map<Object?, Object?>>();
@@ -93,7 +93,7 @@ void main() {
         Object? failure;
         final operation = MethodChannelEngineClient()
             .initializeIdentity(
-              UsqueProfile.defaultProfile(),
+              GateProfile.defaultProfile(),
               operationId: 'operation',
               method: IdentityProvisioningMethod.registerWithLicense,
               licenseKey: 'test-license',
@@ -114,7 +114,7 @@ void main() {
         }
         response.complete({
           'operation_id': 'operation',
-          'profile_id': UsqueProfile.defaultProfileId,
+          'profile_id': GateProfile.defaultProfileId,
           'phase': 'completed',
         });
         await tester.pump();
@@ -128,7 +128,7 @@ void main() {
 }
 
 Future<void> _startRegistration(DesktopEngineClient client, int field) {
-  final profile = UsqueProfile.defaultProfile();
+  final profile = GateProfile.defaultProfile();
   return switch (field) {
     23 => client.provisionIdentity(
       profile,
@@ -160,7 +160,7 @@ Future<void> _startRegistration(DesktopEngineClient client, int field) {
 
 Uint8List _registrationResponse(int field) {
   const codec = ControlCodec();
-  final profile = UsqueProfile.defaultProfile();
+  final profile = GateProfile.defaultProfile();
   final response = ControlPayloadWriter()..string(1, 'registration');
   if (field == 26) {
     response.message(

@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/app_strings.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../state/app_controller.dart';
 import '../widgets/common.dart';
@@ -88,13 +88,13 @@ class HomeScreen extends StatelessWidget {
                 compact: true,
                 banner: errorSlot,
               ),
-              SizedBox(height: UsqueSpace.xs + expansion * UsqueSpace.m),
+              SizedBox(height: GateSpace.xs + expansion * GateSpace.m),
               HomeTrafficCard(
                 controller: controller,
                 compact: true,
                 chartHeight: 64 + expansion * 24,
               ),
-              const SizedBox(height: UsqueSpace.m),
+              const SizedBox(height: GateSpace.m),
               HomeStatusCard(controller: controller, strings: strings),
             ],
           ),
@@ -148,8 +148,8 @@ class _DesktopHome extends StatelessWidget {
 
   /// Content width from which the output card sits beside the session card.
   static const double _sideBySide = 860;
-  static const double _cardGap = UsqueSpace.m;
-  static const double _heroPadding = UsqueSpace.l;
+  static const double _cardGap = GateSpace.m;
+  static const double _heroPadding = GateSpace.l;
 
   /// Narrowest session readout beside the ring.
   static const double _readoutMin = 220;
@@ -171,9 +171,9 @@ class _DesktopHome extends StatelessWidget {
             controller: controller,
             onOpenChainProxy: onOpenChainProxy,
           ),
-          if (fill) const Spacer() else const SizedBox(height: UsqueSpace.xxs),
-          Divider(height: 1, color: UsqueTokens.of(context).hairline),
-          const SizedBox(height: UsqueSpace.s),
+          if (fill) const Spacer() else const SizedBox(height: GateSpace.xxs),
+          Divider(height: 1, color: GateTokens.of(context).hairline),
+          const SizedBox(height: GateSpace.s),
           HomeLocalProxies(controller: controller),
         ],
       );
@@ -182,14 +182,14 @@ class _DesktopHome extends StatelessWidget {
         _heroPadding,
         _heroPadding,
         _heroPadding,
-        UsqueSpace.xs,
+        GateSpace.xs,
       );
       final traffic = HomeTrafficCard(controller: controller);
 
       if (width >= _sideBySide && !largeText) {
         final outputsWidth = width >= 960 ? 340.0 : 312.0;
         final heroInner = width - _cardGap - outputsWidth - 2 * _heroPadding;
-        final ring = (heroInner - _readoutMin - UsqueSpace.xl).clamp(
+        final ring = (heroInner - _readoutMin - GateSpace.xl).clamp(
           200.0,
           264.0,
         );
@@ -234,7 +234,7 @@ class _DesktopHome extends StatelessWidget {
       // enough, and moves above them otherwise.
       final heroInner = width - 2 * _heroPadding;
       final ring = heroInner >= 520 && !largeText
-          ? (heroInner - _readoutMin - UsqueSpace.xl).clamp(200.0, 264.0)
+          ? (heroInner - _readoutMin - GateSpace.xl).clamp(200.0, 264.0)
           : null;
       return FillColumn(
         maxLastExtent: _maxTrafficExtent,
@@ -284,7 +284,7 @@ class _HomeAdvisoryNotices extends StatelessWidget {
       children: [
         if (state.$2)
           Padding(
-            padding: const EdgeInsets.only(bottom: UsqueSpace.m),
+            padding: const EdgeInsets.only(bottom: GateSpace.m),
             child: HintText(
               controller.strings.get('endpoint_preset_fallback_active'),
               key: const ValueKey('home-endpoint-preset-fallback'),
@@ -292,7 +292,7 @@ class _HomeAdvisoryNotices extends StatelessWidget {
           ),
         if (state.$3)
           Padding(
-            padding: const EdgeInsets.only(bottom: UsqueSpace.m),
+            padding: const EdgeInsets.only(bottom: GateSpace.m),
             child: WarningBanner(
               key: const ValueKey('home-macos-keychain-access'),
               title: controller.strings.get('macos_keychain_unlock_title'),
@@ -307,7 +307,7 @@ class _HomeAdvisoryNotices extends StatelessWidget {
           ),
         if (state.$1)
           Padding(
-            padding: const EdgeInsets.only(bottom: UsqueSpace.m),
+            padding: const EdgeInsets.only(bottom: GateSpace.m),
             child: WarningBanner(
               key: const ValueKey('home-zero-trust-endpoint-risk'),
               danger: true,

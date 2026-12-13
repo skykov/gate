@@ -499,7 +499,7 @@ BSSL_NAMESPACE_END
 
 using namespace bssl;
 
-void USQUE_SSL_CTX_set_aes_cipher_preference(SSL_CTX *ctx) {
+void GATE_SSL_CTX_set_aes_cipher_preference(SSL_CTX *ctx) {
   // The existing per-context preference affects TLS cipher ordering and ECH
   // GREASE AEAD selection, never the crypto implementation's CPU dispatch.
   bssl::SSL_CTX_set_aes_hw_override_for_testing(ctx, true);
@@ -2935,7 +2935,7 @@ void SSL_CTX_set_grease_enabled(SSL_CTX *ctx, int enabled) {
   ctx->grease_enabled = !!enabled;
 }
 
-void USQUE_SSL_CTX_set_chrome155_extensions(SSL_CTX *ctx, int enabled) {
+void GATE_SSL_CTX_set_chrome155_extensions(SSL_CTX *ctx, int enabled) {
   ctx->usque_chrome155_extensions = !!enabled;
 }
 

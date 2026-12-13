@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/app_strings.dart';
-import '../../core/usque_theme.dart';
+import '../../core/gate_theme.dart';
 import '../../models/app_models.dart';
 import '../../state/app_controller.dart';
 import '../common.dart';
@@ -11,7 +11,7 @@ import '../controller_selector.dart';
 /// Catalog key for the Home Kill Switch value. Driven by the profile flag
 /// and live engine state, not "the tunnel frontend is enabled".
 String killSwitchStatusKey({
-  required UsqueProfile profile,
+  required GateProfile profile,
   required EngineSnapshot snapshot,
 }) {
   if (snapshot.killSwitchState == 'active') {
@@ -60,7 +60,7 @@ class HomeDetails extends StatelessWidget {
       color: Colors.transparent,
       child: ListTileTheme.merge(
         minLeadingWidth: 20,
-        horizontalTitleGap: UsqueSpace.s,
+        horizontalTitleGap: GateSpace.s,
         child: ExpansionTile(
           key: const PageStorageKey('home-connection-details'),
           leading: Icon(
@@ -135,14 +135,14 @@ class _ConnectionDetailsReadout extends StatelessWidget {
       };
       return Padding(
         key: const ValueKey('home-connection-detail-values'),
-        padding: const EdgeInsets.only(bottom: UsqueSpace.s),
+        padding: const EdgeInsets.only(bottom: GateSpace.s),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             Wrap(
               key: const ValueKey('home-exit-ip'),
-              spacing: UsqueSpace.xs,
-              runSpacing: UsqueSpace.xxs,
+              spacing: GateSpace.xs,
+              runSpacing: GateSpace.xxs,
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
@@ -158,7 +158,7 @@ class _ConnectionDetailsReadout extends StatelessWidget {
               ],
             ),
             if (interfaces.isNotEmpty) ...[
-              const SizedBox(height: UsqueSpace.xs),
+              const SizedBox(height: GateSpace.xs),
               Text(
                 strings
                     .get('home_enabled_interfaces')

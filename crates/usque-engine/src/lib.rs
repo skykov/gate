@@ -9463,24 +9463,24 @@ mod tests {
     /// loopback SOCKS5 mode and never prepares a TUN or changes host routing.
     #[cfg(windows)]
     #[tokio::test]
-    #[ignore = "requires enrolled Windows credentials and explicit USQUE_LIVE_CONFIG"]
+    #[ignore = "requires enrolled Windows credentials and explicit GATE_LIVE_CONFIG"]
     async fn live_socks5_connects_and_relays_http_without_tun() {
         use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
         let source_config_path =
-            std::env::var_os("USQUE_LIVE_CONFIG").expect("USQUE_LIVE_CONFIG is required");
+            std::env::var_os("GATE_LIVE_CONFIG").expect("GATE_LIVE_CONFIG is required");
         let directory = tempfile::tempdir().expect("live config staging directory");
         let config_path = directory.path().join("config.json");
         std::fs::copy(source_config_path, &config_path)
             .expect("stage live config without mutation");
         let store = ConfigStore::new(&config_path);
         let mut config = store.load().expect("load staged live config");
-        if let Ok(transport) = std::env::var("USQUE_LIVE_TRANSPORT") {
+        if let Ok(transport) = std::env::var("GATE_LIVE_TRANSPORT") {
             config.network.transport = match transport.as_str() {
                 "auto" => TransportPolicy::Auto,
                 "h3" => TransportPolicy::Http3,
                 "h2" => TransportPolicy::Http2,
-                other => panic!("unsupported USQUE_LIVE_TRANSPORT value: {other}"),
+                other => panic!("unsupported GATE_LIVE_TRANSPORT value: {other}"),
             };
             store.save(&config).expect("save staged transport override");
         }
@@ -9660,12 +9660,12 @@ mod tests {
     /// the SOCKS5 test, this binds loopback only and cannot create a TUN.
     #[cfg(windows)]
     #[tokio::test]
-    #[ignore = "requires enrolled Windows credentials and explicit USQUE_LIVE_CONFIG"]
+    #[ignore = "requires enrolled Windows credentials and explicit GATE_LIVE_CONFIG"]
     async fn live_http_proxy_connect_and_forward_without_tun() {
         use tokio::io::{AsyncReadExt, AsyncWriteExt};
 
         let source_config_path =
-            std::env::var_os("USQUE_LIVE_CONFIG").expect("USQUE_LIVE_CONFIG is required");
+            std::env::var_os("GATE_LIVE_CONFIG").expect("GATE_LIVE_CONFIG is required");
         let directory = tempfile::tempdir().expect("live config staging directory");
         let config_path = directory.path().join("config.json");
         std::fs::copy(source_config_path, &config_path)
@@ -9681,12 +9681,12 @@ mod tests {
         config.network.frontends.socks5 = false;
         config.network.frontends.http = true;
         config.network.proxy.http_listeners = vec![listener];
-        if let Ok(transport) = std::env::var("USQUE_LIVE_TRANSPORT") {
+        if let Ok(transport) = std::env::var("GATE_LIVE_TRANSPORT") {
             config.network.transport = match transport.as_str() {
                 "auto" => TransportPolicy::Auto,
                 "h3" => TransportPolicy::Http3,
                 "h2" => TransportPolicy::Http2,
-                other => panic!("unsupported USQUE_LIVE_TRANSPORT value: {other}"),
+                other => panic!("unsupported GATE_LIVE_TRANSPORT value: {other}"),
             };
         }
         store.save(&config).expect("save staged HTTP profile");

@@ -304,14 +304,14 @@ pass. Publication does not wait for these supplemental jobs:
 
 Each runner supplies a protected `usque-reliability-runner` executable. The
 repository workflow passes it the exact candidate directory, commit and output
-directory. The workflow always sets `USQUE_ISOLATED_SNAPSHOT_VM=1` for the
+directory. The workflow always sets `GATE_ISOLATED_SNAPSHOT_VM=1` for the
 Windows command as the protected runner's own interlock. That variable is not
 evidence of isolation; isolation comes only from the snapshot VM and its
 independent management channel. Do not provision these runner labels or set
 that variable on a developer workstation.
 
 Linux uses the distinct `linux_snapshot_vm` environment kind and
-`USQUE_ISOLATED_LINUX_SNAPSHOT_VM` interlock. Reports require a nonempty
+`GATE_ISOLATED_LINUX_SNAPSHOT_VM` interlock. Reports require a nonempty
 `snapshot_id` and `management_channel_id`; neither a label nor the Windows
 interlock establishes Linux isolation. `tool/reliability_gate.py` appends the
 Linux gates without changing existing invariant identifiers. Linux leak claims

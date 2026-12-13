@@ -1,5 +1,5 @@
-#ifndef USQUE_NATIVE_PROTON_VERIFICATION_H_
-#define USQUE_NATIVE_PROTON_VERIFICATION_H_
+#ifndef GATE_NATIVE_PROTON_VERIFICATION_H_
+#define GATE_NATIVE_PROTON_VERIFICATION_H_
 
 // This bridge is deliberately limited to the official Proton challenge page.
 // It never automates a puzzle or exposes a general-purpose browser interface.
@@ -153,7 +153,7 @@ struct Handoff {
   std::string ProbeHttps() const { return "https://"+proxy_nonce+".usque-proton-proxy.invalid/"; }
   std::string Ready(const Digest& sha) const { return "usque-proxy-ready://"+proxy_nonce+"/"+sha(proxy_password); }
   bool ProbeUrl(const std::string& candidate) const { return proxy_port && (candidate==Probe() || candidate==Probe("ready") || candidate==ProbeHttps()); }
-  std::string NetworkFailure() const { return "{\"type\":\"USQUE_VERIFICATION_NETWORK_FAILED\",\"route_epoch\":"+std::to_string(route_epoch)+"}"; }
+  std::string NetworkFailure() const { return "{\"type\":\"GATE_VERIFICATION_NETWORK_FAILED\",\"route_epoch\":"+std::to_string(route_epoch)+"}"; }
 
   ~Handoff() { Wipe(url); Wipe(proxy_username); Wipe(proxy_password); Wipe(proxy_nonce); }
   bool Matches(const std::string& candidate, const Digest& sha, int64_t now = Now()) const {

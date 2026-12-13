@@ -13,7 +13,7 @@ import '../services/zero_trust_callback.dart';
 import '../state/app_controller.dart';
 import 'common.dart';
 import 'tv_text_input.dart';
-import 'usque_dialog.dart';
+import 'gate_dialog.dart';
 
 class ZeroTrustEnrollmentDraft {
   const ZeroTrustEnrollmentDraft({

@@ -128,7 +128,7 @@ cmake --build apps/usque_gui/build/linux/x64/release --target usque_linux_prefer
 apps/usque_gui/build/linux/x64/release/runner/usque_linux_preferences_test
 cmake --build apps/usque_gui/build/linux/x64/release --target usque_linux_startup_io_test usque_nm_dns_fixture
 apps/usque_gui/build/linux/x64/release/runner/usque_linux_startup_io_test
-USQUE_NM_DNS_FIXTURE="$PWD/apps/usque_gui/build/linux/x64/release/runner/usque_nm_dns_fixture" \
+GATE_NM_DNS_FIXTURE="$PWD/apps/usque_gui/build/linux/x64/release/runner/usque_nm_dns_fixture" \
   cargo test --locked -p usque-agent --lib private_network_manager_bus -- --ignored
 ```
 

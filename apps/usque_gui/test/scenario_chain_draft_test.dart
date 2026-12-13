@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/chain_strings.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/scenario_gate_leases.dart';
-import 'package:usque/widgets/chain_current_connection.dart';
-import 'package:usque/widgets/proton_vpn_panel.dart';
-import 'package:usque/widgets/save_changes_bar.dart';
-import 'package:usque/widgets/vpn_gate_server_row.dart';
+import 'package:gate/core/chain_strings.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/chain_proxy_screen.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/scenario_gate_leases.dart';
+import 'package:gate/widgets/chain_current_connection.dart';
+import 'package:gate/widgets/proton_vpn_panel.dart';
+import 'package:gate/widgets/save_changes_bar.dart';
+import 'package:gate/widgets/vpn_gate_server_row.dart';
 
 import 'chain_proxy_test.dart' show ChainEngine, imported, chooseSource;
 import 'proton_vpn_test.dart' show ProtonEngine;
@@ -30,8 +30,8 @@ const _proxy = ChainProfileSummary(
 Future<AppController> _host(
   WidgetTester tester,
   ChainEngine engine, {
-  required UsqueProfile Function(UsqueProfile) draft,
-  required ValueChanged<UsqueProfile> selected,
+  required GateProfile Function(GateProfile) draft,
+  required ValueChanged<GateProfile> selected,
   VpnGateSettings? preparedGateDraft,
   ValueChanged<VpnGateSettings?>? onDraftGateLease,
 }) async {
@@ -92,7 +92,7 @@ Future<void> _accept(WidgetTester tester) async {
   await tester.pumpAndSettle();
 }
 
-void _unchanged(ChainEngine engine, AppController app, UsqueProfile before) {
+void _unchanged(ChainEngine engine, AppController app, GateProfile before) {
   expect(engine.saves, 0);
   expect(engine.calls, isNot(contains('connect')));
   expect(engine.calls, isNot(contains('disconnect')));
@@ -104,7 +104,7 @@ void main() {
     tester,
   ) async {
     final engine = ChainEngine()..previewProfile = _proxy;
-    UsqueProfile? result;
+    GateProfile? result;
     final app = await _host(
       tester,
       engine,
@@ -155,7 +155,7 @@ void main() {
   ) async {
     final engine = ChainEngine()..library = [_proxy];
     final leases = <VpnGateSettings?>[];
-    UsqueProfile? result;
+    GateProfile? result;
     final app = await _host(
       tester,
       engine,
@@ -186,7 +186,7 @@ void main() {
     tester,
   ) async {
     final engine = ChainEngine()..library = [_proxy];
-    UsqueProfile? result;
+    GateProfile? result;
     final app = await _host(
       tester,
       engine,
@@ -214,7 +214,7 @@ void main() {
 
   testWidgets('scene UDP exit cannot change global L4 mode', (tester) async {
     final engine = ChainEngine()..library = [imported];
-    UsqueProfile? result;
+    GateProfile? result;
     final app = await _host(
       tester,
       engine,
@@ -240,7 +240,7 @@ void main() {
   ) async {
     final engine = ChainEngine();
     final leases = <VpnGateSettings?>[];
-    UsqueProfile? result;
+    GateProfile? result;
     final app = await _host(
       tester,
       engine,
@@ -313,7 +313,7 @@ void main() {
         savedAt: DateTime(2026),
       ),
     );
-    UsqueProfile? result;
+    GateProfile? result;
     final app = await _host(
       tester,
       engine,
@@ -352,7 +352,7 @@ void main() {
         enabled: true,
       ).copyWith(server: server);
       final leases = <VpnGateSettings?>[];
-      UsqueProfile? result;
+      GateProfile? result;
       final app = await _host(
         tester,
         engine,
@@ -400,7 +400,7 @@ void main() {
           ),
         );
         final leases = <VpnGateSettings?>[];
-        UsqueProfile? result;
+        GateProfile? result;
         final app = await _host(
           tester,
           engine,

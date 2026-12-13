@@ -136,7 +136,7 @@ void PathsAndOwnershipAreStrict() {
   Expect(ShortcutTargetsExecutable(exe, L"", exe), "sameTargetRecognized");
   Expect(!ShortcutTargetsExecutable(exe, L"--background", exe),
          "desktopArgumentsNotOwned");
-  Expect(ShortcutOwned(exe, L"", L"io.github.georgexie2333.usque", exe),
+  Expect(ShortcutOwned(exe, L"", L"xyz.gate.vpn", exe),
          "productAndTargetOwned");
   Expect(!ShortcutOwned(exe, L"", L"", exe), "unmarkedLinkNotDeleted");
   Expect(!ShortcutOwned(exe, L"", L"other.product", exe), "otherProductNotDeleted");
@@ -497,7 +497,7 @@ int RunShellIntegrationTests() {
   return failures;
 }
 
-#ifdef USQUE_SHELL_INTEGRATION_TEST_MAIN
+#ifdef GATE_SHELL_INTEGRATION_TEST_MAIN
 int main() {
   const int count = RunShellIntegrationTests();
   if (count != 0) return 1;

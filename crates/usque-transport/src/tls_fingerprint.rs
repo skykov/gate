@@ -36,10 +36,10 @@ pub(crate) fn configure_context(
         // SAFETY: builder exclusively owns a live SSL_CTX before SSL creation.
         // The pinned C adapter only changes this context's handshake preference;
         // cryptographic CPU dispatch continues to use the real hardware flags.
-        unsafe { boring_sys::USQUE_SSL_CTX_set_aes_cipher_preference(builder.as_ptr()) };
+        unsafe { boring_sys::GATE_SSL_CTX_set_aes_cipher_preference(builder.as_ptr()) };
         // SAFETY: this context is exclusively owned and has no SSL connections.
         // Wire additions do not relax supported peer signatures or SPKI checks.
-        unsafe { boring_sys::USQUE_SSL_CTX_set_chrome155_extensions(builder.as_ptr(), 1) };
+        unsafe { boring_sys::GATE_SSL_CTX_set_chrome155_extensions(builder.as_ptr(), 1) };
         builder.set_min_proto_version(Some(match carrier {
             Carrier::H2 => SslVersion::TLS1_2,
             Carrier::H3 => SslVersion::TLS1_3,

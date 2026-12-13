@@ -24,7 +24,7 @@ class LinuxPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             applications = Path(directory) / "applications"
             applications.mkdir()
-            name = "io.github.georgexie2333.usque.desktop"
+            name = "xyz.gate.vpn.desktop"
             shutil.copyfile(linux_package.ROOT / "packaging/linux" / name, applications / name)
             linux_package.run(["update-desktop-database", applications])
             cache = (applications / "mimeinfo.cache").read_text()

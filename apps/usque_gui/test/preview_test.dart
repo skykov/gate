@@ -3,16 +3,16 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/dev/preview_app.dart';
-import 'package:usque/dev/preview_engine.dart';
-import 'package:usque/dev/preview_update_downloader.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/onboarding_screen.dart';
-import 'package:usque/screens/shell_screen.dart';
-import 'package:usque/services/desktop_engine_client.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/services/engine_client_factory.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/dev/preview_app.dart';
+import 'package:gate/dev/preview_engine.dart';
+import 'package:gate/dev/preview_update_downloader.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/onboarding_screen.dart';
+import 'package:gate/screens/shell_screen.dart';
+import 'package:gate/services/desktop_engine_client.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/services/engine_client_factory.dart';
 
 void main() {
   testWidgets('disconnect cancels a pending simulated connection', (
@@ -20,7 +20,7 @@ void main() {
   ) async {
     final engine = PreviewEngine();
     addTearDown(engine.dispose);
-    final pending = engine.connect(UsqueProfile.defaultProfile());
+    final pending = engine.connect(GateProfile.defaultProfile());
     expect((await engine.snapshot()).phase, ConnectionPhase.connectingH3);
     await engine.disconnect();
     await tester.pump(const Duration(milliseconds: 400));
@@ -40,7 +40,7 @@ void main() {
     engine.showPhase(ConnectionPhase.connected);
     await tester.pump(const Duration(milliseconds: 1100));
     expect((await engine.snapshot()).downloadedBytes, greaterThan(0));
-    final pending = engine.connect(UsqueProfile.defaultProfile());
+    final pending = engine.connect(GateProfile.defaultProfile());
     engine.dispose();
     await tester.pump(const Duration(milliseconds: 400));
     expect(streamClosed, isTrue);

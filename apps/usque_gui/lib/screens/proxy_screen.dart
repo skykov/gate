@@ -419,7 +419,7 @@ class _ProxyScreenState extends State<ProxyScreen> {
     },
   );
 
-  Widget _listenerPanel(UsqueProfile profile, {required bool socks5}) {
+  Widget _listenerPanel(GateProfile profile, {required bool socks5}) {
     final strings = widget.controller.strings;
     final enabled = socks5 ? profile.frontends.socks5 : profile.frontends.http;
     final start = socks5 ? 0 : 3;
@@ -576,7 +576,7 @@ class _AuthPanelState extends State<_AuthPanel> {
     }
   }
 
-  void _load(UsqueProfile profile) {
+  void _load(GateProfile profile) {
     _loadedProfileId = profile.id;
     _username.text = profile.proxy.authUsername;
     _password.clear();

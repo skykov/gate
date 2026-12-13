@@ -169,13 +169,13 @@ pub(super) async fn l4_identity(config: &AppConfig) -> MasqueTlsIdentity {
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-#[ignore = "explicit L4 permission and USQUE_LIVE_L4_CHROME_PROBE=1, USQUE_LIVE_CONFIG, USQUE_LIVE_ENDPOINT; no TUN"]
+#[ignore = "explicit L4 permission and GATE_LIVE_L4_CHROME_PROBE=1, GATE_LIVE_CONFIG, GATE_LIVE_ENDPOINT; no TUN"]
 async fn cloudflare_accepts_chrome_l4_and_transfers_https_without_tun() {
     run(false).await;
 }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-#[ignore = "explicit Chrome155 WARP probe; USQUE_LIVE_CHROME155_PROBE=1 and existing config/endpoint; no TUN"]
+#[ignore = "explicit Chrome155 WARP probe; GATE_LIVE_CHROME155_PROBE=1 and existing config/endpoint; no TUN"]
 async fn cloudflare_observes_chrome155_l4_without_tun() {
     run(true).await;
 }
@@ -183,18 +183,18 @@ async fn cloudflare_observes_chrome155_l4_without_tun() {
 async fn run(chrome155: bool) {
     assert_eq!(
         std::env::var(if chrome155 {
-            "USQUE_LIVE_CHROME155_PROBE"
+            "GATE_LIVE_CHROME155_PROBE"
         } else {
-            "USQUE_LIVE_L4_CHROME_PROBE"
+            "GATE_LIVE_L4_CHROME_PROBE"
         })
         .as_deref(),
         Ok("1")
     );
-    let config_path = std::env::var_os("USQUE_LIVE_CONFIG").expect("explicit config path");
+    let config_path = std::env::var_os("GATE_LIVE_CONFIG").expect("explicit config path");
     let config: AppConfig =
         serde_json::from_slice(&std::fs::read(config_path).expect("read config"))
             .expect("current app config");
-    let endpoint: SocketAddr = std::env::var("USQUE_LIVE_ENDPOINT")
+    let endpoint: SocketAddr = std::env::var("GATE_LIVE_ENDPOINT")
         .expect("explicit WARP endpoint")
         .parse()
         .expect("endpoint address");

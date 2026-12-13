@@ -418,22 +418,22 @@ async fn queued_connect_cannot_restart_after_disconnect() {
 /// is reachable. This checks the handshake and final-channel IP lookup only.
 #[cfg(windows)]
 #[tokio::test]
-#[ignore = "requires enrolled Windows credentials and explicit USQUE_LIVE_CONFIG"]
+#[ignore = "requires enrolled Windows credentials and explicit GATE_LIVE_CONFIG"]
 async fn live_saved_vpngate_handshake_without_tun() {
     use usque_core::vpngate::{CatalogueStore, GateStage};
     use usque_transport::{DataPlaneRuntime, VpnGateStart};
-    let source = PathBuf::from(std::env::var_os("USQUE_LIVE_CONFIG").expect("USQUE_LIVE_CONFIG"));
+    let source = PathBuf::from(std::env::var_os("GATE_LIVE_CONFIG").expect("GATE_LIVE_CONFIG"));
     let directory = tempfile::tempdir().unwrap();
     let staged = directory.path().join("config.json");
     std::fs::copy(&source, &staged).unwrap();
     let service = ControlService::open(ConfigStore::new(&staged)).unwrap();
     let mut profile = service.config_snapshot().await.active_profile().unwrap();
-    if let Ok(transport) = std::env::var("USQUE_LIVE_TRANSPORT") {
+    if let Ok(transport) = std::env::var("GATE_LIVE_TRANSPORT") {
         profile.transport = match transport.as_str() {
             "h2" => TransportPolicy::Http2,
             "h3" => TransportPolicy::Http3,
             "auto" => TransportPolicy::Auto,
-            _ => panic!("USQUE_LIVE_TRANSPORT must be auto, h2 or h3"),
+            _ => panic!("GATE_LIVE_TRANSPORT must be auto, h2 or h3"),
         };
     }
     let selected = CatalogueStore::new(source.parent().unwrap())

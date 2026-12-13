@@ -26,11 +26,11 @@ class ScenarioEndpointEditor extends StatefulWidget {
     this.inheritsSubscriptionConfirmation = true,
     super.key,
   });
-  final UsqueProfile value, account;
+  final GateProfile value, account;
   final ProfileIdentityStatus identity;
   final EngineCapabilities? capabilities;
   final AppStrings strings;
-  final ValueChanged<UsqueProfile> onChanged;
+  final ValueChanged<GateProfile> onChanged;
   final bool enabled;
   final List<EndpointSubscription> subscriptions;
   final EndpointSubscriptionTier? accountTier;

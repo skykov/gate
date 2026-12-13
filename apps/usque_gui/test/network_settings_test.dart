@@ -4,17 +4,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/usque_theme.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/screens/proxy_screen.dart';
-import 'package:usque/screens/settings_screen.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/state/network_settings_controller.dart';
-import 'package:usque/widgets/save_changes_bar.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/gate_theme.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/screens/proxy_screen.dart';
+import 'package:gate/screens/settings_screen.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/state/network_settings_controller.dart';
+import 'package:gate/widgets/save_changes_bar.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 
@@ -29,7 +29,7 @@ class SettingsEngine extends FakeEngineClient {
   Future<NetworkSettingsState> saveNetworkSettings(
     String operationId,
     String accountId,
-    UsqueProfile values,
+    GateProfile values,
     List<String> fields,
   ) async {
     submitted.add(operationId);
@@ -91,8 +91,8 @@ void main() {
           await tester.pumpWidget(
             MaterialApp(
               theme: brightness == Brightness.light
-                  ? UsqueTheme.light()
-                  : UsqueTheme.dark(),
+                  ? GateTheme.light()
+                  : GateTheme.dark(),
               home: MediaQuery(
                 data: const MediaQueryData(textScaler: TextScaler.linear(2)),
                 child: Scaffold(
@@ -144,7 +144,7 @@ void main() {
       final engine = SettingsEngine()..response = Completer();
       final controller = NetworkSettingsController(engine)..supported = true;
       addTearDown(controller.dispose);
-      final profile = UsqueProfile.defaultProfile().copyWith(mtu: 1400);
+      final profile = GateProfile.defaultProfile().copyWith(mtu: 1400);
       final save = controller.save(profile, ['mtu']);
       await Future<void>.delayed(Duration.zero);
       expect(controller.state, isNull);
@@ -174,7 +174,7 @@ void main() {
         final engine = SettingsEngine()..response = reply;
         final controller = NetworkSettingsController(engine)..supported = true;
         addTearDown(controller.dispose);
-        final profile = UsqueProfile.defaultProfile().copyWith(mtu: 1400);
+        final profile = GateProfile.defaultProfile().copyWith(mtu: 1400);
         bool? saved;
         unawaited(
           controller.save(profile, ['mtu']).then((value) => saved = value),
@@ -233,7 +233,7 @@ void main() {
       bool? saved;
       unawaited(
         controller
-            .save(UsqueProfile.defaultProfile(), ['mtu'])
+            .save(GateProfile.defaultProfile(), ['mtu'])
             .then((value) => saved = value),
       );
       await tester.pump();
@@ -310,7 +310,7 @@ void main() {
     engine.response = reply;
     await tester.pumpWidget(
       MaterialApp(
-        theme: UsqueTheme.light(),
+        theme: GateTheme.light(),
         home: AdvancedSettingsScreen(controller: app),
       ),
     );
@@ -371,7 +371,7 @@ void main() {
         final engine = SettingsEngine()..response = Completer();
         final controller = NetworkSettingsController(engine)..supported = true;
         addTearDown(controller.dispose);
-        final profile = UsqueProfile.defaultProfile();
+        final profile = GateProfile.defaultProfile();
         controller.accept(
           NetworkSettingsState(
             sourceEpoch: 'one',
@@ -712,7 +712,7 @@ void main() {
         await app.networkSettings.refresh();
         await tester.pumpWidget(
           MaterialApp(
-            theme: UsqueTheme.dark(),
+            theme: GateTheme.dark(),
             home: MediaQuery(
               data: const MediaQueryData(
                 size: Size(360, 900),
@@ -768,7 +768,7 @@ void main() {
     () {
       final controller = NetworkSettingsController(SettingsEngine());
       addTearDown(controller.dispose);
-      final profile = UsqueProfile.defaultProfile();
+      final profile = GateProfile.defaultProfile();
       controller.accept(
         NetworkSettingsState(
           sourceEpoch: 'one',
@@ -804,7 +804,7 @@ void main() {
     final controller = NetworkSettingsController(engine)..supported = true;
     addTearDown(controller.dispose);
     expect(
-      await controller.save(UsqueProfile.defaultProfile(), ['mtu']),
+      await controller.save(GateProfile.defaultProfile(), ['mtu']),
       isFalse,
     );
     expect(engine.submitted, hasLength(1));
@@ -828,7 +828,7 @@ void main() {
           );
         final controller = NetworkSettingsController(engine)..supported = true;
         addTearDown(controller.dispose);
-        final profile = UsqueProfile.defaultProfile();
+        final profile = GateProfile.defaultProfile();
         expect(await controller.save(profile, ['mtu']), isFalse);
         final first = engine.submitted.single;
 
@@ -907,7 +907,7 @@ void main() {
         );
       final controller = NetworkSettingsController(engine)..supported = true;
       addTearDown(controller.dispose);
-      final profile = UsqueProfile.defaultProfile();
+      final profile = GateProfile.defaultProfile();
       expect(await controller.save(profile, ['mtu']), isFalse);
       expect(
         await controller.save(profile.copyWith(mtu: 1400), ['mtu']),
@@ -948,7 +948,7 @@ void main() {
       final controller = NetworkSettingsController(engine)..supported = true;
       addTearDown(controller.dispose);
       await controller.refresh();
-      final saving = controller.save(UsqueProfile.defaultProfile(), ['mtu']);
+      final saving = controller.save(GateProfile.defaultProfile(), ['mtu']);
       await Future<void>.delayed(Duration.zero);
       expect(controller.unconfirmed, isTrue);
       engine.response!.completeError(
@@ -979,7 +979,7 @@ void main() {
       final controller = NetworkSettingsController(engine)..supported = true;
       addTearDown(controller.dispose);
       expect(
-        await controller.save(UsqueProfile.defaultProfile(), ['mtu']),
+        await controller.save(GateProfile.defaultProfile(), ['mtu']),
         isFalse,
       );
       final operation = engine.submitted.single;
@@ -1028,7 +1028,7 @@ void main() {
     final engine = SettingsEngine()..response = Completer();
     final controller = NetworkSettingsController(engine)..supported = true;
     addTearDown(controller.dispose);
-    final save = controller.save(UsqueProfile.defaultProfile(), ['mtu']);
+    final save = controller.save(GateProfile.defaultProfile(), ['mtu']);
     await Future<void>.delayed(Duration.zero);
     engine.response!.complete(
       NetworkSettingsState(
@@ -1168,7 +1168,7 @@ void main() {
       final controller = NetworkSettingsController(engine)..supported = true;
       addTearDown(controller.dispose);
       expect(
-        await controller.save(UsqueProfile.defaultProfile(), ['mtu']),
+        await controller.save(GateProfile.defaultProfile(), ['mtu']),
         isFalse,
       );
       final operation = engine.submitted.single;
@@ -1215,7 +1215,7 @@ void main() {
         );
       final controller = NetworkSettingsController(engine)..supported = true;
       addTearDown(controller.dispose);
-      final saving = controller.save(UsqueProfile.defaultProfile(), ['mtu']);
+      final saving = controller.save(GateProfile.defaultProfile(), ['mtu']);
       await Future<void>.delayed(Duration.zero);
       controller.accept(
         NetworkSettingsState(

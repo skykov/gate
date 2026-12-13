@@ -4,17 +4,17 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/models/network_settings.dart';
-import 'package:usque/screens/about_screen.dart';
-import 'package:usque/screens/advanced_settings_screen.dart';
-import 'package:usque/screens/geo_direct_settings_screen.dart';
-import 'package:usque/screens/proxy_screen.dart';
-import 'package:usque/screens/settings_screen.dart';
-import 'package:usque/state/app_controller.dart';
-import 'package:usque/widgets/common.dart';
-import 'package:usque/widgets/local_proxy_outputs.dart';
-import 'package:usque/widgets/save_changes_bar.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/models/network_settings.dart';
+import 'package:gate/screens/about_screen.dart';
+import 'package:gate/screens/advanced_settings_screen.dart';
+import 'package:gate/screens/geo_direct_settings_screen.dart';
+import 'package:gate/screens/proxy_screen.dart';
+import 'package:gate/screens/settings_screen.dart';
+import 'package:gate/state/app_controller.dart';
+import 'package:gate/widgets/common.dart';
+import 'package:gate/widgets/local_proxy_outputs.dart';
+import 'package:gate/widgets/save_changes_bar.dart';
 
 import 'ui_workflow_test.dart'
     show WorkflowEngine, fieldWithLabel, pumpWorkflow, workflowHost;
@@ -82,7 +82,7 @@ void main() {
           find.byKey(const ValueKey('settings-kill-switch-row')),
         )
         .value;
-    Future<void> show(UsqueProfile profile) async {
+    Future<void> show(GateProfile profile) async {
       app.sharedNetwork = profile;
       await tester.pumpWidget(
         workflowHost(app, home: SettingsScreen(controller: app)),

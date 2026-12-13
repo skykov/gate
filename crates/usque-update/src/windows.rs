@@ -54,11 +54,16 @@ const PARENT_EXIT_TIMEOUT_MS: u32 = 60_000;
 /// The launcher inside a portable archive; an update without it is not Gate.
 const PORTABLE_ENTRY: &str = "Gate.exe";
 const PORTABLE_MANIFEST: &str = "gate-install.json";
-const GATE_ROOT_EXECUTABLES: [&str; 4] = [
+// The legacy names are listed on purpose: an in-place upgrade has to sweep the
+// pre-1.0.7 files out of the install directory.
+const GATE_ROOT_EXECUTABLES: [&str; 7] = [
     "Gate.exe",
     "gate-engine.exe",
-    "gate-engine.exe",
+    "gate-agent.exe",
     "gate-update.exe",
+    "usque-engine.exe",
+    "usque-agent.exe",
+    "usque-update.exe",
 ];
 const COPY_RETRY_DELAY: Duration = Duration::from_millis(250);
 const COPY_ATTEMPTS: u32 = 120;
@@ -998,7 +1003,7 @@ impl MsiIdentity {
         let database = MsiHandle(database);
         let upgrade_code = msi_property(database.0, "UpgradeCode")?;
         let product_version = msi_property(database.0, "ProductVersion")?;
-        let variant = msi_property(database.0, "USQUE_UPDATE_VARIANT")?;
+        let variant = msi_property(database.0, "GATE_UPDATE_VARIANT")?;
         let template = msi_template(database.0)?;
         Ok(Self {
             upgrade_code,
@@ -1389,9 +1394,9 @@ mod tests {
         },
     };
 
-    const HANDLE_PROBE_STDOUT_HANDLE: &str = "USQUE_UPDATE_TEST_STDOUT_HANDLE";
-    const HANDLE_PROBE_STDERR_HANDLE: &str = "USQUE_UPDATE_TEST_STDERR_HANDLE";
-    const HANDLE_PROBE_HANDOFF_CHILD: &str = "USQUE_UPDATE_TEST_HANDOFF_CHILD";
+    const HANDLE_PROBE_STDOUT_HANDLE: &str = "GATE_UPDATE_TEST_STDOUT_HANDLE";
+    const HANDLE_PROBE_STDERR_HANDLE: &str = "GATE_UPDATE_TEST_STDERR_HANDLE";
+    const HANDLE_PROBE_HANDOFF_CHILD: &str = "GATE_UPDATE_TEST_HANDOFF_CHILD";
     const HANDLE_PROBE_LAUNCHER_EXIT: i32 = 86;
 
     fn inherited_pipe() -> (OwnedHandle, OwnedHandle) {
@@ -1615,7 +1620,9 @@ mod tests {
         // Left behind by an earlier build and no longer shipped: these are the
         // files that must disappear, or a broken sidecar keeps being loaded.
         fs::write(install.join("data/stale-plugin.dll"), b"stale").expect("write stale plugin");
-        fs::write(install.join("gate-engine.exe"), b"stale").expect("write stale engine");
+        // 1.0.7 renamed the engine; the old name is exactly what an in-place
+        // upgrade has to sweep away.
+        fs::write(install.join("usque-engine.exe"), b"stale").expect("write stale engine");
         // A helper the user added next to the app: Gate never installed it, so
         // it is not Gate's to remove.
         fs::write(install.join("user-helper.exe"), b"mine").expect("write user helper");
@@ -1635,7 +1642,7 @@ mod tests {
         assert_eq!(fs::read(install.join("data/app.so")).unwrap(), b"new-app");
         assert_eq!(fs::read(install.join("notes.txt")).unwrap(), b"mine");
         assert!(!install.join("data/stale-plugin.dll").exists());
-        assert!(!install.join("gate-engine.exe").exists());
+        assert!(!install.join("usque-engine.exe").exists());
         assert_eq!(fs::read(install.join("user-helper.exe")).unwrap(), b"mine");
         assert!(!install.join("data/old").exists());
         let manifest =

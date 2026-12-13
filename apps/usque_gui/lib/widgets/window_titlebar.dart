@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 
 import '../core/app_strings.dart';
 import '../core/connection_presentation.dart';
-import '../core/usque_motion.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_motion.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../state/window_frame.dart';
-import 'usque_logo.dart';
+import 'gate_logo.dart';
 
 /// Height of the Flutter-drawn desktop caption, in logical pixels.
 /// Keep in sync with the native Windows and macOS caption hit regions.
@@ -31,7 +31,7 @@ class WindowTitleBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final bool macOS = defaultTargetPlatform == TargetPlatform.macOS;
     final ThemeData theme = Theme.of(context);
-    final UsqueTokens tokens = UsqueTokens.of(context);
+    final GateTokens tokens = GateTokens.of(context);
     final WindowFrame frame = WindowFrame.instance;
 
     return Directionality(
@@ -41,7 +41,7 @@ class WindowTitleBar extends StatelessWidget {
         listenable: frame,
         builder: (context, _) {
           return AnimatedOpacity(
-            duration: UsqueMotion.of(context, UsqueMotion.base),
+            duration: GateMotion.of(context, GateMotion.base),
             opacity: frame.active ? 1 : 0.62,
             child: DecoratedBox(
               decoration: BoxDecoration(
@@ -64,7 +64,7 @@ class WindowTitleBar extends StatelessWidget {
                         ),
                         child: Row(
                           children: <Widget>[
-                            const UsqueLogo(size: 17),
+                            const GateLogo(size: 17),
                             const SizedBox(width: 9),
                             Text(
                               strings.get('app_name'),
@@ -126,9 +126,9 @@ class _ConnectionLamp extends StatelessWidget {
     final ThemeData theme = Theme.of(context);
     final Color color = ConnectionPresentation.of(
       phase,
-    ).indicatorColor(UsqueTokens.of(context), theme.colorScheme);
+    ).indicatorColor(GateTokens.of(context), theme.colorScheme);
     return AnimatedContainer(
-      duration: UsqueMotion.of(context, UsqueMotion.base),
+      duration: GateMotion.of(context, GateMotion.base),
       width: 6,
       height: 6,
       decoration: BoxDecoration(color: color, shape: BoxShape.circle),
@@ -168,7 +168,7 @@ class _WindowButton extends StatelessWidget {
       button: true,
       label: label,
       child: AnimatedContainer(
-        duration: UsqueMotion.of(context, UsqueMotion.fast),
+        duration: GateMotion.of(context, GateMotion.fast),
         width: kWindowCaptionButtonWidth,
         height: kWindowTitleBarHeight,
         color: hovered ? background : Colors.transparent,
@@ -244,7 +244,7 @@ class WindowFrameScaffold extends StatelessWidget {
       return child;
     }
     return ColoredBox(
-      color: UsqueTokens.of(context).canvas,
+      color: GateTokens.of(context).canvas,
       child: Column(
         children: <Widget>[
           IgnorePointer(

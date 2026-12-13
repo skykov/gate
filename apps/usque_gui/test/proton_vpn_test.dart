@@ -5,14 +5,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show StandardMethodCodec;
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/proton_strings.dart';
-import 'package:usque/models/app_models.dart';
-import 'package:usque/screens/chain_proxy_screen.dart';
-import 'package:usque/services/control_codec.dart';
-import 'package:usque/services/engine_client.dart';
-import 'package:usque/widgets/common.dart';
-import 'package:usque/widgets/country_flag.dart';
-import 'package:usque/widgets/proton_vpn_panel.dart';
+import 'package:gate/core/proton_strings.dart';
+import 'package:gate/models/app_models.dart';
+import 'package:gate/screens/chain_proxy_screen.dart';
+import 'package:gate/services/control_codec.dart';
+import 'package:gate/services/engine_client.dart';
+import 'package:gate/widgets/common.dart';
+import 'package:gate/widgets/country_flag.dart';
+import 'package:gate/widgets/proton_vpn_panel.dart';
 
 import 'chain_proxy_test.dart' show ChainEngine, hostChain;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -174,7 +174,7 @@ class FallbackEngine extends ProtonEngine {
     return Uint8List.fromList(
       utf8.encode(
         windows == 1
-            ? '{"type":"USQUE_VERIFICATION_NETWORK_FAILED","route_epoch":0}'
+            ? '{"type":"GATE_VERIFICATION_NETWORK_FAILED","route_epoch":0}'
             : ProtonEngine.success,
       ),
     );
@@ -906,7 +906,7 @@ void main() {
         expect(ChainExitSettings.fromMap(chain.toMap()), chain);
         expect(chain.copyWith(profileId: 'other').protonServerId, isNull);
         expect(chain.copyWith(clearSelection: true).protonServerId, isNull);
-        final profile = UsqueProfile.defaultProfile().copyWith(
+        final profile = GateProfile.defaultProfile().copyWith(
           chainExit: chain,
         );
         final catalog = ControlPayloadWriter()

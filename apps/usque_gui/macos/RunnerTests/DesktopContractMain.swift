@@ -263,7 +263,7 @@ enum DesktopContractMain {
 
     // The export panel starts with one of the two names the app suggests.
     try require(DesktopConfigurationFiles.warpSecretExportName("config.json") == "config.json", "upstream export name lost")
-    try require(DesktopConfigurationFiles.warpSecretExportName("usque-warp-secret.json") == "usque-warp-secret.json", "legacy export name lost")
+    try require(DesktopConfigurationFiles.warpSecretExportName("gate-warp-secret.json") == "gate-warp-secret.json", "legacy export name lost")
     let otherNames: [Any?] = [nil, "../config.json", "secret.txt", 7]
     for other in otherNames {
       try require(DesktopConfigurationFiles.warpSecretExportName(other) == "config.json", "unexpected export name accepted")

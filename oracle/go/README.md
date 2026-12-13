@@ -379,14 +379,14 @@ Both flags take a path to a single executable. The path is **exececuted directly
 
 Hooks run **fire-and-forget** in the background, so a hung hook cannot stall the tunnel. Their stdout and stderr are captured line-by-line and forwarded to the standard log with a `hook[connect]` / `hook[disconnect]` prefix.
 
-The hook subprocess inherits the parent environment (so `PATH`, `HOME`, etc. work normally) plus the following `USQUE_*` variables:
+The hook subprocess inherits the parent environment (so `PATH`, `HOME`, etc. work normally) plus the following `GATE_*` variables:
 
-- `USQUE_EVENT`: `connect` or `disconnect`.
-- `USQUE_MODE`: `nativetun`, `socks`, `http-proxy`, `l4-socks`, `l4-http-proxy`, or `portfw`.
-- `USQUE_IFACE`: tun interface name (only set in `nativetun` mode).
-- `USQUE_IPV4`: internal IPv4 from the config.
-- `USQUE_IPV6`: internal IPv6 from the config.
-- `USQUE_ENDPOINT`: MASQUE endpoint address the tunnel is using.
+- `GATE_EVENT`: `connect` or `disconnect`.
+- `GATE_MODE`: `nativetun`, `socks`, `http-proxy`, `l4-socks`, `l4-http-proxy`, or `portfw`.
+- `GATE_IFACE`: tun interface name (only set in `nativetun` mode).
+- `GATE_IPV4`: internal IPv4 from the config.
+- `GATE_IPV6`: internal IPv6 from the config.
+- `GATE_ENDPOINT`: MASQUE endpoint address the tunnel is using.
 
 #### Example on Linux
 
@@ -402,14 +402,14 @@ $ sudo ./usque nativetun \
 set -e
 ip route replace 162.159.198.1/32 via 192.168.1.1 dev eth0
 ip route del default || true
-ip route replace default dev "$USQUE_IFACE"
-ip -6 route replace default dev "$USQUE_IFACE"
+ip route replace default dev "$GATE_IFACE"
+ip -6 route replace default dev "$GATE_IFACE"
 echo "nameserver 1.1.1.1" > /etc/resolv.conf
 ```
 
 #### Example on Windows
 
-On Windows you can point `--on-connect` / `--on-disconnect` at a `.bat`, `.cmd`, or `.exe`. Env vars are accessed as `%USQUE_IFACE%`, `%USQUE_IPV4%`, etc. Run `usque` in an elevated Command Prompt so the hook inherits the privileges needed to modify routes.
+On Windows you can point `--on-connect` / `--on-disconnect` at a `.bat`, `.cmd`, or `.exe`. Env vars are accessed as `%GATE_IFACE%`, `%GATE_IPV4%`, etc. Run `usque` in an elevated Command Prompt so the hook inherits the privileges needed to modify routes.
 
 ```cmd
 > usque.exe nativetun ^
@@ -420,10 +420,10 @@ On Windows you can point `--on-connect` / `--on-disconnect` at a `.bat`, `.cmd`,
 ```bat
 @rem C:\usque\up.bat
 @echo off
-netsh interface ipv4 delete route 0.0.0.0/0 "%USQUE_IFACE%" >nul 2>&1
-netsh interface ipv4 add route    0.0.0.0/0 "%USQUE_IFACE%" 0.0.0.0
-netsh interface ipv6 delete route ::/0      "%USQUE_IFACE%" >nul 2>&1
-netsh interface ipv6 add route    ::/0      "%USQUE_IFACE%" ::
+netsh interface ipv4 delete route 0.0.0.0/0 "%GATE_IFACE%" >nul 2>&1
+netsh interface ipv4 add route    0.0.0.0/0 "%GATE_IFACE%" 0.0.0.0
+netsh interface ipv6 delete route ::/0      "%GATE_IFACE%" >nul 2>&1
+netsh interface ipv6 add route    ::/0      "%GATE_IFACE%" ::
 ```
 
 If you prefer PowerShell, keep the hook itself pointed at a small `.bat` stub that invokes `powershell.exe -NoProfile -ExecutionPolicy Bypass -File up.ps1`. the hook runner does not accept extra arguments, so AFAIK a wrapper is the simplest way to reach a `.ps1`.

@@ -5,8 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/chain_strings.dart';
-import '../core/usque_motion.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_motion.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 import '../models/network_settings.dart';
 import '../state/app_controller.dart';
@@ -127,7 +127,7 @@ class _HomeDesktopControlsState extends State<HomeDesktopControls> {
     );
   }
 
-  Future<void> _save(UsqueProfile profile, List<String> fields) async {
+  Future<void> _save(GateProfile profile, List<String> fields) async {
     final app = widget.controller;
     if (_saving || _locked(app)) return;
     final previousError = app.lastError;
@@ -319,8 +319,8 @@ class _HomeDesktopControlsState extends State<HomeDesktopControls> {
             Padding(
               padding: const EdgeInsetsDirectional.only(
                 start: _OutputControl.textIndent,
-                top: UsqueSpace.xs,
-                bottom: UsqueSpace.xs,
+                top: GateSpace.xs,
+                bottom: GateSpace.xs,
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -434,7 +434,7 @@ class _OutputControl extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final tokens = UsqueTokens.of(context);
+    final tokens = GateTokens.of(context);
     final muted = theme.colorScheme.onSurfaceVariant;
     final lit = value;
     final label = Row(
@@ -442,15 +442,15 @@ class _OutputControl extends StatelessWidget {
       children: [
         ExcludeSemantics(
           child: AnimatedContainer(
-            duration: UsqueMotion.of(context, UsqueMotion.base),
-            curve: UsqueMotion.standard,
+            duration: GateMotion.of(context, GateMotion.base),
+            curve: GateMotion.standard,
             width: 36,
             height: 36,
             decoration: BoxDecoration(
               color: lit
                   ? theme.colorScheme.primary.withValues(alpha: tokens.tint)
                   : theme.colorScheme.surfaceContainerHigh,
-              borderRadius: BorderRadius.circular(UsqueRadii.chip),
+              borderRadius: BorderRadius.circular(GateRadii.chip),
             ),
             child: Icon(
               icon,
@@ -510,13 +510,13 @@ class _OutputControl extends StatelessWidget {
                       alignment: AlignmentDirectional.centerStart,
                       foregroundColor: theme.colorScheme.onSurface,
                       shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(UsqueRadii.chip),
+                        borderRadius: BorderRadius.circular(GateRadii.chip),
                       ),
                     ),
                     child: label,
                   ),
           ),
-          const SizedBox(width: UsqueSpace.s),
+          const SizedBox(width: GateSpace.s),
           Semantics(
             label: title,
             child: Switch(key: switchKey, value: value, onChanged: onChanged),

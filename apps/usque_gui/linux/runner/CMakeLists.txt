@@ -27,15 +27,15 @@ target_compile_features(${BINARY_NAME} PRIVATE cxx_std_17)
 
 # Add preprocessor definitions for the application ID.
 add_definitions(-DAPPLICATION_ID="${APPLICATION_ID}")
-string(REGEX REPLACE "[+].*$" "" USQUE_VERSION "${FLUTTER_VERSION}")
-target_compile_definitions(${BINARY_NAME} PRIVATE USQUE_VERSION="${USQUE_VERSION}")
+string(REGEX REPLACE "[+].*$" "" GATE_VERSION "${FLUTTER_VERSION}")
+target_compile_definitions(${BINARY_NAME} PRIVATE GATE_VERSION="${GATE_VERSION}")
 # Keep the runner buildable with Ubuntu 22.04's GLib, even on newer hosts.
 target_compile_definitions(${BINARY_NAME} PRIVATE
   GLIB_VERSION_MIN_REQUIRED=GLIB_VERSION_2_72
   GLIB_VERSION_MAX_ALLOWED=GLIB_VERSION_2_72
 )
-if(USQUE_PREVIEW)
-  target_compile_definitions(${BINARY_NAME} PRIVATE USQUE_PREVIEW=1)
+if(GATE_PREVIEW)
+  target_compile_definitions(${BINARY_NAME} PRIVATE GATE_PREVIEW=1)
 endif()
 
 # Add dependency libraries. Add any application-specific dependencies here.

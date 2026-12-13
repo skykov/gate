@@ -36,11 +36,11 @@ import xml.etree.ElementTree as ElementTree
 from dataclasses import dataclass, field
 from pathlib import Path
 
-PACKAGE = "io.github.georgexie2333.usque"
+PACKAGE = "xyz.gate.vpn"
 ACTIVITY = f"{PACKAGE}/.MainActivity"
 PROBE_PACKAGES = (
-    "io.github.georgexie2333.usque.e2e.probea",
-    "io.github.georgexie2333.usque.e2e.probeb",
+    "xyz.gate.vpn.e2e.probea",
+    "xyz.gate.vpn.e2e.probeb",
 )
 TRACE_HOST = "www.cloudflare.com"
 # Serves the trace over plain HTTP like TRACE_HOST, but is its parent domain,
@@ -72,7 +72,7 @@ DELETE = "Delete"
 # Core limits: rules per kind and UTF-8 bytes of all targets together.
 RULES_PER_KIND = 4096
 TARGET_BUDGET = 384 * 1024
-CONFIG = "no_backup/usque_config/profiles-v2.json"
+CONFIG = "no_backup/gate_config/profiles-v2.json"
 HANDOFF_DIRECTORY = "no_backup/ipc-handoff"
 BACK = "Back"
 RETRY = "Retry"

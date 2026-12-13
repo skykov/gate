@@ -1,9 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/app_strings.dart';
-import 'package:usque/core/chain_strings.dart';
-import 'package:usque/core/l10n/catalogs.dart';
-import 'package:usque/core/l10n/ux_refinements.dart';
-import 'package:usque/models/app_models.dart';
+import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/chain_strings.dart';
+import 'package:gate/core/l10n/catalogs.dart';
+import 'package:gate/core/l10n/ux_refinements.dart';
+import 'package:gate/models/app_models.dart';
 
 void main() {
   // Keys the status, routing, quality and onboarding refinements read through

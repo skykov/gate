@@ -52,7 +52,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     private func request(_ data: Data, peer: String) -> Data {
         runtimeLock.lock(); defer { runtimeLock.unlock() }
         do {
-            guard [ProviderIdentity.control, ProviderIdentity.prefix, "io.github.georgexie2333.usque.engine"].contains(peer), let runtime else { throw NativeFailure.permissionDenied }
+            guard [ProviderIdentity.control, ProviderIdentity.prefix, "xyz.gate.vpn.engine"].contains(peer), let runtime else { throw NativeFailure.permissionDenied }
             if let object = try JSONSerialization.jsonObject(with:data) as? [String:Any], object["native_action"] as? String == "snapshot" {
                 return encodeJSON(["accepted":true,"snapshot":state.snapshot()])
             }

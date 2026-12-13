@@ -4,8 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/connection_presentation.dart';
-import '../core/usque_motion.dart';
-import '../core/usque_theme.dart';
+import '../core/gate_motion.dart';
+import '../core/gate_theme.dart';
 import '../models/app_models.dart';
 
 /// The connection instrument.
@@ -48,7 +48,7 @@ class _ConnectionRingState extends State<ConnectionRing>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: UsqueMotion.scan,
+    duration: GateMotion.scan,
     value: 1,
   );
 
@@ -61,7 +61,7 @@ class _ConnectionRingState extends State<ConnectionRing>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    final bool reduced = UsqueMotion.reduced(context);
+    final bool reduced = GateMotion.reduced(context);
     if (_applied == null || reduced != _reduced) {
       _syncMotion();
     }
@@ -79,7 +79,7 @@ class _ConnectionRingState extends State<ConnectionRing>
   void _syncMotion() {
     final RingMode mode = _presentation.mode;
     final RingMode? previous = _applied;
-    final bool reduced = UsqueMotion.reduced(context);
+    final bool reduced = GateMotion.reduced(context);
     _applied = mode;
     _reduced = reduced;
     if (reduced) {
@@ -91,13 +91,13 @@ class _ConnectionRingState extends State<ConnectionRing>
       // Resume a scan after reduced-motion lifts; never restart one that
       // is already travelling.
       if (mode == RingMode.scan && !reduced && !_controller.isAnimating) {
-        _controller.duration = UsqueMotion.scan;
+        _controller.duration = GateMotion.scan;
         _controller.repeat();
       }
       return;
     }
     if (mode == RingMode.scan && !reduced) {
-      _controller.duration = UsqueMotion.scan;
+      _controller.duration = GateMotion.scan;
       _controller.repeat();
       return;
     }
@@ -108,7 +108,7 @@ class _ConnectionRingState extends State<ConnectionRing>
         previous != null &&
         previous != RingMode.steady &&
         !reduced) {
-      _controller.duration = UsqueMotion.lock;
+      _controller.duration = GateMotion.lock;
       _controller.forward(from: 0);
     } else {
       _controller.value = 1;
@@ -123,14 +123,14 @@ class _ConnectionRingState extends State<ConnectionRing>
 
   Color _accent(BuildContext context) {
     return _presentation.indicatorColor(
-      UsqueTokens.of(context),
+      GateTokens.of(context),
       Theme.of(context).colorScheme,
     );
   }
 
   @override
   Widget build(BuildContext context) {
-    final UsqueTokens tokens = UsqueTokens.of(context);
+    final GateTokens tokens = GateTokens.of(context);
     final Color accent = _accent(context);
 
     return Semantics(
@@ -208,7 +208,7 @@ class _PowerButtonState extends State<_PowerButton> {
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final UsqueTokens tokens = UsqueTokens.of(context);
+    final GateTokens tokens = GateTokens.of(context);
     final bool enabled = widget.onPressed != null;
     final Color background = widget.engaged
         ? theme.colorScheme.surfaceContainerHigh
@@ -229,8 +229,8 @@ class _PowerButtonState extends State<_PowerButton> {
           : focused
           ? 1.04
           : 1,
-      duration: UsqueMotion.of(context, UsqueMotion.fast),
-      curve: UsqueMotion.standard,
+      duration: GateMotion.of(context, GateMotion.fast),
+      curve: GateMotion.standard,
       child: Stack(
         clipBehavior: Clip.none,
         children: <Widget>[
@@ -243,8 +243,8 @@ class _PowerButtonState extends State<_PowerButton> {
               child: AnimatedOpacity(
                 key: const ValueKey<String>('power-focus-ring'),
                 opacity: focused ? 1 : 0,
-                duration: UsqueMotion.of(context, UsqueMotion.fast),
-                curve: UsqueMotion.standard,
+                duration: GateMotion.of(context, GateMotion.fast),
+                curve: GateMotion.standard,
                 child: DecoratedBox(
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,

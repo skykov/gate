@@ -4,7 +4,7 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../core/app_strings.dart';
 import 'section_navigator.dart';
 import 'tv_input_scope.dart';
-import 'usque_dialog.dart';
+import 'gate_dialog.dart';
 
 /// Intercepts both the visible back link and platform back navigation.
 class UnsavedChangesGuard extends StatefulWidget {
@@ -90,7 +90,7 @@ class UnsavedChangesGuardState extends State<UnsavedChangesGuard> {
     final strings = widget.strings;
     final discard = await showDialog<bool>(
       context: context,
-      builder: (context) => UsqueDialog(
+      builder: (context) => GateDialog(
         icon: LucideIcons.filePen,
         title: widget.discardTitle ?? strings.get('discard_changes_title'),
         content: Text(

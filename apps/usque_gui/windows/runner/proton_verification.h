@@ -1,5 +1,5 @@
-#ifndef USQUE_WINDOWS_PROTON_VERIFICATION_H_
-#define USQUE_WINDOWS_PROTON_VERIFICATION_H_
+#ifndef GATE_WINDOWS_PROTON_VERIFICATION_H_
+#define GATE_WINDOWS_PROTON_VERIFICATION_H_
 #include <flutter/encodable_value.h>
 #include <flutter/method_result.h>
 #include <windows.h>

@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:usque/core/gui_log.dart';
+import 'package:gate/core/gui_log.dart';
 
 void main() {
   late Directory directory;
