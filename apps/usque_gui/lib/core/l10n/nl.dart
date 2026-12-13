@@ -567,10 +567,10 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Deze installatie kan zichzelf niet bijwerken',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate kon het updateprogramma niet starten',
   'diag_fail_ENGINE_UNAVAILABLE':
+      'Verbindingsdienst van Gate niet beschikbaar',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'De opgeslagen adressen konden niet worden vernieuwd',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Opnieuw proberen met de opgeslagen adressen is mislukt',
   'diag_fail_LINUX_PLATFORM_FAILED': 'Dit Linux-systeem kan de VPN-instellingen niet toepassen',
-      'Verbindingsdienst van Gate niet beschikbaar',
   'diag_fail_AGENT_UNREACHABLE':
       'De systeemnetwerkdienst van Gate is niet bereikbaar',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'VPN-dienst niet beschikbaar',
