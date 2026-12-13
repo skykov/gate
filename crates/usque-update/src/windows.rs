@@ -183,7 +183,7 @@ pub fn run() -> Result<i32, UpdateError> {
         if needs_approval {
             // The user is still looking at the running Gate: leave its window
             // alone and keep the package for the elevated attempt.
-            return result.map(|()| 0);
+            return result;
         }
         if let Some(gui_path) = arguments.gui_path.as_deref() {
             let _ = restart_gui(&helper, gui_path);
@@ -712,7 +712,7 @@ fn replace_staged(staged: &Path, destination: &Path) -> Result<(), UpdateError> 
             Ok(()) => return Ok(()),
             // A read-only destination refuses the replacement rather than a
             // sharing violation. Clear the attribute and retry once.
-            Err(error) if attempt == 0 && clear_read_only(destination) => {
+            Err(_error) if attempt == 0 && clear_read_only(destination) => {
                 attempt += 1;
             }
             Err(error) if attempt + 1 < COPY_ATTEMPTS && is_retryable_copy_error(&error) => {
