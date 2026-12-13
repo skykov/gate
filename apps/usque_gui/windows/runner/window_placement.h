@@ -10,10 +10,15 @@ namespace usque {
 // 1.0.7 moved the product key off the old name. Settings live under the new
 // key; the legacy key is read once so an upgrade keeps the tray preference and
 // the remembered window size.
-inline constexpr wchar_t kSettingsKey[] =
-    L"Software\\io.github.georgexie2333\\Gate";
-inline constexpr wchar_t kLegacySettingsKey[] =
-    L"Software\\io.github.georgexie2333\\Usque";
+// The company segment matches the one the rest of the app writes
+// (%APPDATA%\xyz.gate), so the uninstaller can find and remove it.
+inline constexpr wchar_t kSettingsKey[] = L"Software\\xyz.gate\\Gate";
+// Newest first: 1.0.7 through 1.0.14 wrote under the pre-rename vendor
+// segment, 1.0.6 and older under Usque. A user can skip either one.
+inline constexpr const wchar_t* kLegacySettingsKeys[] = {
+    L"Software\\io.github.georgexie2333\\Gate",
+    L"Software\\io.github.georgexie2333\\Usque",
+};
 
 /// Copies every value of the legacy key into the new one, once. A key that
 /// already holds values is left untouched, so a later edit never resurrects an

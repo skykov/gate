@@ -33,51 +33,60 @@ bool ValidExtent(LONG extent) {
 
 }  // namespace
 
-void AdoptLegacySettings(HKEY root) {
-  HKEY legacy = nullptr;
-  if (::RegOpenKeyExW(root, kLegacySettingsKey, 0, KEY_READ, &legacy) !=
-      ERROR_SUCCESS) {
-    return;
-  }
+namespace {
 
-  HKEY current = nullptr;
-  const LSTATUS created = ::RegCreateKeyExW(
-      root, kSettingsKey, 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_READ | KEY_WRITE,
-      nullptr, &current, nullptr);
-  if (created != ERROR_SUCCESS) {
-    ::RegCloseKey(legacy);
-    return;
-  }
-
-  // A key that already holds values belongs to 1.0.7 or later; copying over it
-  // would resurrect a preference the user already changed.
+bool SettingsHoldValues(HKEY key) {
   wchar_t name[256];
   DWORD name_length = 256;
-  if (::RegEnumValueW(current, 0, name, &name_length, nullptr, nullptr, nullptr,
-                      nullptr) == ERROR_SUCCESS) {
-    ::RegCloseKey(current);
-    ::RegCloseKey(legacy);
+  return ::RegEnumValueW(key, 0, name, &name_length, nullptr, nullptr, nullptr,
+                         nullptr) == ERROR_SUCCESS;
+}
+
+void CopySettingsValues(HKEY source, HKEY destination) {
+  for (DWORD index = 0;; ++index) {
+    wchar_t name[256];
+    DWORD name_length = 256;
+    DWORD type = 0;
+    DWORD bytes = 0;
+    LSTATUS status = ::RegEnumValueW(source, index, name, &name_length, nullptr,
+                                     &type, nullptr, &bytes);
+    if (status == ERROR_NO_MORE_ITEMS) break;
+    if (status != ERROR_SUCCESS || bytes == 0) continue;
+    std::vector<BYTE> buffer(bytes);
+    name_length = 256;
+    status = ::RegEnumValueW(source, index, name, &name_length, nullptr, &type,
+                             buffer.data(), &bytes);
+    if (status != ERROR_SUCCESS) continue;
+    ::RegSetValueExW(destination, name, 0, type, buffer.data(), bytes);
+  }
+}
+
+}  // namespace
+
+void AdoptLegacySettings(HKEY root) {
+  HKEY current = nullptr;
+  if (::RegCreateKeyExW(root, kSettingsKey, 0, nullptr, REG_OPTION_NON_VOLATILE,
+                        KEY_READ | KEY_WRITE, nullptr, &current,
+                        nullptr) != ERROR_SUCCESS) {
     return;
   }
 
-  for (DWORD index = 0;; ++index) {
-    name_length = 256;
-    DWORD type = 0;
-    DWORD bytes = 0;
-    LSTATUS status = ::RegEnumValueW(legacy, index, name, &name_length, nullptr,
-                                     &type, nullptr, &bytes);
-    if (status == ERROR_NO_MORE_ITEMS) break;
-    if (status != ERROR_SUCCESS) continue;
-    if (bytes == 0) continue;
-    std::vector<BYTE> buffer(bytes);
-    status = ::RegEnumValueW(legacy, index, name, &name_length, nullptr, &type,
-                             buffer.data(), &bytes);
-    if (status != ERROR_SUCCESS) continue;
-    ::RegSetValueExW(current, name, 0, type, buffer.data(), bytes);
+  // A key that already holds values belongs to the current naming; copying over
+  // it would resurrect a preference the user already changed.
+  if (!SettingsHoldValues(current)) {
+    for (const wchar_t* legacy_key : kLegacySettingsKeys) {
+      HKEY legacy = nullptr;
+      if (::RegOpenKeyExW(root, legacy_key, 0, KEY_READ, &legacy) !=
+          ERROR_SUCCESS) {
+        continue;
+      }
+      CopySettingsValues(legacy, current);
+      ::RegCloseKey(legacy);
+      if (SettingsHoldValues(current)) break;
+    }
   }
 
   ::RegCloseKey(current);
-  ::RegCloseKey(legacy);
 }
 
 std::optional<WindowPlacement> ReadWindowPlacement(HKEY root,
