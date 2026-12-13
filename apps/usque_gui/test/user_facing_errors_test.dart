@@ -538,9 +538,14 @@ void main() {
           '${strings.get(entry.value)}',
           reason: '$id/${entry.key}',
         );
+        // Some locales phrase the specific remedy as a superset of the generic
+        // retry sentence, so compare the whole message rather than a substring.
         expect(
           message,
-          isNot(contains(strings.get('diag_fix_default'))),
+          isNot(
+            '${strings.get('diag_fail_${entry.key}')}\n'
+            '${strings.get('diag_fix_default')}',
+          ),
           reason: '$id/${entry.key}',
         );
       }
