@@ -367,26 +367,26 @@ jobs:
           }
           if ($LASTEXITCODE -ne 0) { throw "Application does not contain the verified patched engine." }
           Copy-Item `
-            "target/${{ matrix.rust_target }}/release/usque-engine.exe" `
+            "target/${{ matrix.rust_target }}/release/gate-engine.exe" `
             $directory
           Copy-Item `
-            "target/${{ matrix.rust_target }}/release/usque-agent.exe" `
+            "target/${{ matrix.rust_target }}/release/gate-agent.exe" `
             $directory
           Copy-Item `
-            "target/${{ matrix.rust_target }}/release/usque-uninstall.exe" `
+            "target/${{ matrix.rust_target }}/release/gate-uninstall.exe" `
             $directory
           Copy-Item `
-            "target/${{ matrix.rust_target }}/release/usque-update.exe" `
+            "target/${{ matrix.rust_target }}/release/gate-update.exe" `
             $directory
           Copy-Item `
             "third_party/wintun-0.14.1/wintun/bin/${{ matrix.wintun_arch }}/wintun.dll" `
             $directory
           $required = @(
             "usque.exe"
-            "usque-engine.exe"
-            "usque-agent.exe"
-            "usque-uninstall.exe"
-            "usque-update.exe"
+            "gate-engine.exe"
+            "gate-agent.exe"
+            "gate-uninstall.exe"
+            "gate-update.exe"
             "wintun.dll"
             "flutter_windows.dll"
             "data"

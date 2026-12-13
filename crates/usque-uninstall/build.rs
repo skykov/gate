@@ -4,7 +4,7 @@ fn main() {
     let root = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").expect("manifest directory"));
     let strings = root.join("../../packaging/windows/setup/strings.json");
     println!("cargo:rerun-if-changed={}", strings.display());
-    println!("cargo:rerun-if-changed=usque-uninstall.manifest");
+    println!("cargo:rerun-if-changed=gate-uninstall.manifest");
     println!("cargo:rerun-if-changed=../../apps/usque_gui/windows/runner/resources/app_icon.ico");
     let source = fs::read_to_string(&strings).expect("read shared setup translations");
     let locales: serde_json::Value =
@@ -35,7 +35,7 @@ fn main() {
         .set("ProductName", "Gate")
         .set("FileDescription", "Gate uninstall")
         .set("OriginalFilename", "gate-uninstall.exe")
-        .set_manifest_file("usque-uninstall.manifest")
+        .set_manifest_file("gate-uninstall.manifest")
         .set_icon("../../apps/usque_gui/windows/runner/resources/app_icon.ico")
         .compile()
         .expect("compile uninstaller asInvoker resource");

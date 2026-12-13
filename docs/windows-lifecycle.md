@@ -29,7 +29,7 @@ the app.
 
 The interactive installer:
 
-- asks for administrator approval to install the Agent service (`usque-agent.exe`,
+- asks for administrator approval to install the Agent service (`gate-agent.exe`,
   service name `UsqueAgent`, display name "Usque Agent");
 - lets you choose the install directory;
 - installs the GUI, unprivileged engine, Agent, official Wintun DLL, and Start Menu shortcut;
@@ -375,7 +375,7 @@ registered `QuietUninstallString` uses a hidden system PowerShell host to stage
 and verify the helper, then runs its temporary copy with `--quiet`. It keeps
 user data and waits for both Windows Installer and hidden Burn cleanup before
 returning the final failure or reboot-required exit code. Use this registered
-command for automation, not `usque-uninstall.exe --quiet` in the install folder.
+command for automation, not `gate-uninstall.exe --quiet` in the install folder.
 Because Windows Installer and Burn retain separate per-machine trust
 boundaries, Windows may request administrator approval for each phase.
 Administrators of an MSI-only deployment may instead use

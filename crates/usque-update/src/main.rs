@@ -28,6 +28,6 @@ fn main() {
 
 #[cfg(not(any(windows, target_os = "linux")))]
 fn main() {
-    eprintln!("usque-update is available only on Windows");
+    eprintln!("gate-update is available only on Windows");
     std::process::exit(1);
 }

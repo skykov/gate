@@ -7,8 +7,18 @@
 
 namespace usque {
 
-inline constexpr wchar_t kUsqueSettingsKey[] =
+// 1.0.7 moved the product key off the old name. Settings live under the new
+// key; the legacy key is read once so an upgrade keeps the tray preference and
+// the remembered window size.
+inline constexpr wchar_t kSettingsKey[] =
+    L"Software\\io.github.georgexie2333\\Gate";
+inline constexpr wchar_t kLegacySettingsKey[] =
     L"Software\\io.github.georgexie2333\\Usque";
+
+/// Copies every value of the legacy key into the new one, once. A key that
+/// already holds values is left untouched, so a later edit never resurrects an
+/// old preference.
+void AdoptLegacySettings(HKEY root);
 
 // Last restored (not maximized) window rectangle, in physical pixels at |dpi|.
 struct WindowPlacement {

@@ -22,21 +22,21 @@ enum AgentMaintenanceBridge {
     guard ["getMacosServiceState", "maintainMacosService"].contains(call.method) else { return false }
     if call.method == "getMacosServiceState" {
       DispatchQueue.global(qos: .utility).async {
-        let helper = Bundle.main.bundleURL.appendingPathComponent("Contents/Helpers/usque-agent-maintenance")
+        let helper = Bundle.main.bundleURL.appendingPathComponent("Contents/Helpers/gate-agent-maintenance")
         // An older installation can be root-only due to its umask. Its
         // directory is visible even when its Engine cannot be traversed.
         var rootInfo = stat()
         let installed = lstat(root, &rootInfo) == 0 || errno != ENOENT
         var state: [String: Any] = ["installed": installed, "compatible": false, "canMaintain": FileManager.default.isExecutableFile(atPath: helper.path), "recoveryPending": installed, "tunAvailable": false]
-        if installed, FileManager.default.isExecutableFile(atPath: root + "/usque-engine"),
-          let data = try? run(root + "/usque-engine", ["--macos-agent-status"]),
+        if installed, FileManager.default.isExecutableFile(atPath: root + "/gate-engine"),
+          let data = try? run(root + "/gate-engine", ["--macos-agent-status"]),
           let observed = try? JSONSerialization.jsonObject(with: data) as? [String: Any] {
           state.merge(observed) { _, new in new }
           if !matchesBundledService() {
             state["compatible"] = false
             state["tunAvailable"] = false
           } else if state["compatible"] as? Bool == true && state["recoveryPending"] as? Bool == false {
-            state["cleanupConfirmed"] = (try? run(root + "/usque-engine", ["--macos-agent-check-clean"])) != nil
+            state["cleanupConfirmed"] = (try? run(root + "/gate-engine", ["--macos-agent-check-clean"])) != nil
           }
         }
         state["testTunBuild"] = Bundle.main.object(forInfoDictionaryKey: "UsqueTestTunEnabled") as? Bool ?? false
@@ -48,7 +48,7 @@ enum AgentMaintenanceBridge {
       guard let operation = values?["operation"] as? String, ["install", "repair", "recover", "uninstall"].contains(operation), values?.count == 1 else {
         result(FlutterError(code: "MACOS_AGENT_INVALID_OPERATION", message: localization.text("Unknown service action."), details: nil)); return true
       }
-      let helper = Bundle.main.bundleURL.appendingPathComponent("Contents/Helpers/usque-agent-maintenance")
+      let helper = Bundle.main.bundleURL.appendingPathComponent("Contents/Helpers/gate-agent-maintenance")
       guard FileManager.default.isExecutableFile(atPath: helper.path), helper.resolvingSymlinksInPath() == helper else {
         result(FlutterError(code: "MACOS_AGENT_INSTALL_REQUIRED", message: localization.text("Reinstall the application package."), details: nil)); return true
       }
@@ -57,7 +57,7 @@ enum AgentMaintenanceBridge {
           // Capture the user-approved snapshot before displaying authorization.
           // Only root-private, fully verified copies can subsequently execute.
           let contents = Bundle.main.bundleURL.appendingPathComponent("Contents")
-          let artifacts = ["Helpers/usque-agent-maintenance", "Helpers/usque-agent", "MacOS/usque-engine"]
+          let artifacts = ["Helpers/gate-agent-maintenance", "Helpers/gate-agent", "MacOS/gate-engine"]
           let snapshots = try artifacts.map { relative -> (String, String, String) in
             let source = contents.appendingPathComponent(relative)
             guard source.resolvingSymlinksInPath() == source else { throw NSError(domain: "UsqueAgent", code: 3) }
@@ -74,13 +74,13 @@ enum AgentMaintenanceBridge {
             let staged = "\"$task_stage/Contents/" + relative + "\""
             command += "/bin/cp -L -- " + shellQuote(source) + " " + staged + "; /bin/chmod 700 " + staged + "; task_hash=$(/usr/bin/shasum -a 256 " + staged + "); [ \"${task_hash%% *}\" = " + shellQuote(digest) + " ]; "
           }
-          command += "\"$task_stage/Contents/Helpers/usque-agent-maintenance\" " + shellQuote(operation)
+          command += "\"$task_stage/Contents/Helpers/gate-agent-maintenance\" " + shellQuote(operation)
           let script = "do shell script " + appleQuote(command) + " with administrator privileges"
           _ = try run("/usr/bin/osascript", ["-e", script], timeout: 180)
           if operation == "install" || operation == "repair" {
             // Root readiness cannot prove the GUI user can launch the pinned
             // Engine and authenticate. Check that exact path before success.
-            let data = try run(root + "/usque-engine", ["--macos-agent-status"])
+            let data = try run(root + "/gate-engine", ["--macos-agent-status"])
             guard matchesBundledService(), let status = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               status["compatible"] as? Bool == true, status["recoveryPending"] as? Bool == false
             else { throw NSError(domain: "UsqueAgent", code: 4) }

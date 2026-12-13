@@ -8,6 +8,10 @@ license.workspace = true
 repository.workspace = true
 build = "build.rs"
 
+[[bin]]
+name = "gate-agent"
+path = "src/main.rs"
+
 [features]
 macos-test-tun = []
 

@@ -905,7 +905,7 @@ mod tests {
 
     #[test]
     fn executable_private_copy_and_missing_accounting_fail_closed() {
-        let clean = "1000-2000 r-xp 0000 08:01 1 /usr/lib/usque/usque-engine\nAnonymous: 0 kB\nPrivate_Dirty: 0 kB\nShared_Dirty: 0 kB\nSwap: 0 kB\n";
+        let clean = "1000-2000 r-xp 0000 08:01 1 /usr/lib/usque/gate-engine\nAnonymous: 0 kB\nPrivate_Dirty: 0 kB\nShared_Dirty: 0 kB\nSwap: 0 kB\n";
         assert_eq!(executable_mappings(clean).unwrap().len(), 1);
         assert!(executable_mappings(&clean.replace("Anonymous: 0", "Anonymous: 4")).is_err());
         assert!(

@@ -241,16 +241,16 @@ jobs:
           $payload = Join-Path $env:RUNNER_TEMP "usque-payload-${{ matrix.variant }}"
           Copy-Item $releaseDirectory $payload -Recurse
           Copy-Item `
-            "target/${{ matrix.rust_target }}/release/usque-engine.exe" `
+            "target/${{ matrix.rust_target }}/release/gate-engine.exe" `
             $payload
           Copy-Item `
-            "target/${{ matrix.rust_target }}/release/usque-agent.exe" `
+            "target/${{ matrix.rust_target }}/release/gate-agent.exe" `
             $payload
           Copy-Item `
-            "target/${{ matrix.rust_target }}/release/usque-uninstall.exe" `
+            "target/${{ matrix.rust_target }}/release/gate-uninstall.exe" `
             $payload
           Copy-Item `
-            "target/${{ matrix.rust_target }}/release/usque-update.exe" `
+            "target/${{ matrix.rust_target }}/release/gate-update.exe" `
             $payload
           Copy-Item `
             "third_party/wintun-0.14.1/wintun/bin/${{ matrix.wintun_arch }}/wintun.dll" `

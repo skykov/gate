@@ -1,6 +1,7 @@
 #include "window_placement.h"
 
 #include <cstdint>
+#include <vector>
 
 #include "window_geometry.h"
 
@@ -31,6 +32,53 @@ bool ValidExtent(LONG extent) {
 }
 
 }  // namespace
+
+void AdoptLegacySettings(HKEY root) {
+  HKEY legacy = nullptr;
+  if (::RegOpenKeyExW(root, kLegacySettingsKey, 0, KEY_READ, &legacy) !=
+      ERROR_SUCCESS) {
+    return;
+  }
+
+  HKEY current = nullptr;
+  const LSTATUS created = ::RegCreateKeyExW(
+      root, kSettingsKey, 0, nullptr, REG_OPTION_NON_VOLATILE, KEY_READ | KEY_WRITE,
+      nullptr, &current, nullptr);
+  if (created != ERROR_SUCCESS) {
+    ::RegCloseKey(legacy);
+    return;
+  }
+
+  // A key that already holds values belongs to 1.0.7 or later; copying over it
+  // would resurrect a preference the user already changed.
+  wchar_t name[256];
+  DWORD name_length = 256;
+  if (::RegEnumValueW(current, 0, name, &name_length, nullptr, nullptr, nullptr,
+                      nullptr) == ERROR_SUCCESS) {
+    ::RegCloseKey(current);
+    ::RegCloseKey(legacy);
+    return;
+  }
+
+  for (DWORD index = 0;; ++index) {
+    name_length = 256;
+    DWORD type = 0;
+    DWORD bytes = 0;
+    LSTATUS status = ::RegEnumValueW(legacy, index, name, &name_length, nullptr,
+                                     &type, nullptr, &bytes);
+    if (status == ERROR_NO_MORE_ITEMS) break;
+    if (status != ERROR_SUCCESS) continue;
+    if (bytes == 0) continue;
+    std::vector<BYTE> buffer(bytes);
+    status = ::RegEnumValueW(legacy, index, name, &name_length, nullptr, &type,
+                             buffer.data(), &bytes);
+    if (status != ERROR_SUCCESS) continue;
+    ::RegSetValueExW(current, name, 0, type, buffer.data(), bytes);
+  }
+
+  ::RegCloseKey(current);
+  ::RegCloseKey(legacy);
+}
 
 std::optional<WindowPlacement> ReadWindowPlacement(HKEY root,
                                                    const wchar_t* key) {

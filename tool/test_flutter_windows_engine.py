@@ -76,7 +76,7 @@ class WindowsEngineIdentityTests(unittest.TestCase):
         self.assertNotEqual(first["path"], second["path"])
         self.assertEqual(Path(first["path"]).parent, roomy)
         marker = json.loads(
-            (Path(first["path"]) / "usque-engine-build-root.json").read_text(encoding="utf-8")
+            (Path(first["path"]) / "gate-engine-build-root.json").read_text(encoding="utf-8")
         )
         self.assertEqual(marker["Kind"], "usque-flutter-engine-v1")
         self.assertEqual(marker["RecipeSha256"], self.recipe_hash)

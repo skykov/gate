@@ -57,8 +57,8 @@ const PORTABLE_MANIFEST: &str = "gate-install.json";
 const GATE_ROOT_EXECUTABLES: [&str; 4] = [
     "Gate.exe",
     "gate-engine.exe",
-    "usque-engine.exe",
-    "usque-update.exe",
+    "gate-engine.exe",
+    "gate-update.exe",
 ];
 const COPY_RETRY_DELAY: Duration = Duration::from_millis(250);
 const COPY_ATTEMPTS: u32 = 120;
@@ -260,9 +260,9 @@ fn begin_install(
         .duration_since(UNIX_EPOCH)
         .unwrap_or_default()
         .as_millis();
-    let directory = std::env::temp_dir().join(format!("UsqueUpdate-{parent_pid}-{unique}"));
+    let directory = std::env::temp_dir().join(format!("GateUpdate-{parent_pid}-{unique}"));
     fs::create_dir(&directory)?;
-    let copied_helper = directory.join("usque-update.exe");
+    let copied_helper = directory.join("gate-update.exe");
     fs::copy(helper, &copied_helper)?;
     verify_signer_if_signed(helper, &copied_helper)?;
     let gui_path = helper
@@ -1289,7 +1289,7 @@ fn cleanup_stale_helpers() {
         let stale = entry
             .file_name()
             .to_string_lossy()
-            .starts_with("UsqueUpdate-")
+            .starts_with("GateUpdate-")
             && entry
                 .metadata()
                 .and_then(|metadata| metadata.modified())
@@ -1603,14 +1603,14 @@ mod tests {
             &staging,
             &[
                 ("gate.exe", b"new-gui"),
-                ("usque-engine.exe", b"new-engine"),
+                ("gate-engine.exe", b"new-engine"),
                 ("data/app.so", b"new-app"),
             ],
         );
         let install = root.join("install");
         fs::create_dir_all(install.join("data")).expect("create install data");
         fs::write(install.join("gate.exe"), b"old-gui").expect("write old gui");
-        fs::write(install.join("usque-engine.exe"), b"old-engine").expect("write old engine");
+        fs::write(install.join("gate-engine.exe"), b"old-engine").expect("write old engine");
         fs::write(install.join("data/app.so"), b"old-app").expect("write old app");
         // Left behind by an earlier build and no longer shipped: these are the
         // files that must disappear, or a broken sidecar keeps being loaded.
@@ -1629,7 +1629,7 @@ mod tests {
 
         assert_eq!(fs::read(install.join("gate.exe")).unwrap(), b"new-gui");
         assert_eq!(
-            fs::read(install.join("usque-engine.exe")).unwrap(),
+            fs::read(install.join("gate-engine.exe")).unwrap(),
             b"new-engine"
         );
         assert_eq!(fs::read(install.join("data/app.so")).unwrap(), b"new-app");
@@ -1677,7 +1677,7 @@ mod tests {
         fs::create_dir_all(install.join("data")).expect("create install data");
         fs::write(install.join("unins000.exe"), b"inno").expect("write uninstaller");
         fs::write(install.join("user-tool.dll"), b"mine").expect("write user dll");
-        fs::write(install.join("usque-engine.exe"), b"stale").expect("write stale engine");
+        fs::write(install.join("gate-engine.exe"), b"stale").expect("write stale engine");
         fs::write(install.join("data/stale.so"), b"stale").expect("write stale plugin");
         let staging = root.join("archive.zip");
         write_archive(
@@ -1689,7 +1689,7 @@ mod tests {
 
         assert_eq!(fs::read(install.join("unins000.exe")).unwrap(), b"inno");
         assert_eq!(fs::read(install.join("user-tool.dll")).unwrap(), b"mine");
-        assert!(!install.join("usque-engine.exe").exists());
+        assert!(!install.join("gate-engine.exe").exists());
         assert!(!install.join("data/stale.so").exists());
         let _ = fs::remove_dir_all(root);
     }
@@ -1738,12 +1738,12 @@ mod tests {
             &staging,
             &[
                 ("gate.exe", b"new-gui"),
-                ("usque-engine.exe", b"new-engine"),
+                ("gate-engine.exe", b"new-engine"),
             ],
         );
         let install = root.join("install");
         fs::create_dir_all(&install).expect("create install");
-        let engine = install.join("usque-engine.exe");
+        let engine = install.join("gate-engine.exe");
         fs::write(&engine, b"old-engine").expect("write old engine");
         let mut permissions = fs::metadata(&engine)
             .expect("read old permissions")
@@ -1811,7 +1811,7 @@ mod tests {
     fn portable_archive_without_launcher_is_rejected() {
         let root = scratch_directory("gate-portable-nolauncher");
         let archive = root.join("archive.zip");
-        write_archive(&archive, &[("usque-engine.exe", b"new-engine")]);
+        write_archive(&archive, &[("gate-engine.exe", b"new-engine")]);
         let install = root.join("install");
         fs::create_dir_all(&install).expect("create install");
 

@@ -68,7 +68,7 @@
     <Property Id="MSIDISABLERMRESTART" Value="1" />
     <!--
       Leave this public property unset so the MSI checkbox stays off by default.
-      Settings uninstall uses usque-uninstall.exe, which sets the value only
+      Settings uninstall uses gate-uninstall.exe, which sets the value only
       after the user confirms.
     -->
     <Property Id="USQUE_REMOVE_USER_DATA" Secure="yes" />
@@ -147,7 +147,7 @@
       Guid="C3D450E1-4C8F-4E47-A4FC-9AA38A838B5B">
       <File
         Id="GateUpdateExecutable"
-        Source="!(bindpath.app)\usque-update.exe"
+        Source="!(bindpath.app)\gate-update.exe"
         KeyPath="yes" />
     </Component>
 
@@ -189,7 +189,7 @@
       Guid="28D99AC5-277C-4654-BFD9-C2288FC02E1C">
       <File
         Id="GateEngineExecutable"
-        Source="!(bindpath.app)\usque-engine.exe"
+        Source="!(bindpath.app)\gate-engine.exe"
         KeyPath="yes" />
     </Component>
 
@@ -199,7 +199,7 @@
       Guid="E8A3C869-B571-4BD6-9CB6-98179A7CA9AF">
       <File
         Id="GateAgentExecutable"
-        Source="!(bindpath.app)\usque-agent.exe"
+        Source="!(bindpath.app)\gate-agent.exe"
         KeyPath="yes" />
       <ServiceInstall
         Id="GateAgentServiceInstall"
@@ -245,7 +245,7 @@
       Guid="B8E91F02-3C4A-45D7-9F6E-21A84C7B5D03">
       <File
         Id="GateUninstallExecutable"
-        Source="!(bindpath.app)\usque-uninstall.exe"
+        Source="!(bindpath.app)\gate-uninstall.exe"
         KeyPath="yes" />
       <RegistryValue
         Root="HKLM"
@@ -282,7 +282,7 @@
         Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\Gate"
         Name="UninstallString"
         Type="string"
-        Value="&quot;[INSTALLFOLDER]usque-uninstall.exe&quot;" />
+        Value="&quot;[INSTALLFOLDER]gate-uninstall.exe&quot;" />
       <RegistryValue
         Root="HKLM"
         Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\Gate"
@@ -430,10 +430,10 @@
       <!-- Flutter runtime, plug-ins, data, and assets not owned above. -->
       <Files Include="!(bindpath.app)\**" Directory="INSTALLFOLDER">
         <Exclude Files="!(bindpath.app)\usque.exe" />
-        <Exclude Files="!(bindpath.app)\usque-engine.exe" />
-        <Exclude Files="!(bindpath.app)\usque-agent.exe" />
-        <Exclude Files="!(bindpath.app)\usque-uninstall.exe" />
-        <Exclude Files="!(bindpath.app)\usque-update.exe" />
+        <Exclude Files="!(bindpath.app)\gate-engine.exe" />
+        <Exclude Files="!(bindpath.app)\gate-agent.exe" />
+        <Exclude Files="!(bindpath.app)\gate-uninstall.exe" />
+        <Exclude Files="!(bindpath.app)\gate-update.exe" />
         <Exclude Files="!(bindpath.app)\wintun.dll" />
         <Exclude Files="!(bindpath.app)\**\*.pdb" />
       </Files>

@@ -191,14 +191,14 @@ bool ReadCloseToTray() {
   DWORD value = 1;
   DWORD size = sizeof(value);
   const LSTATUS status = ::RegGetValueW(
-      HKEY_CURRENT_USER, usque::kUsqueSettingsKey, kCloseToTrayValue,
+    HKEY_CURRENT_USER, usque::kSettingsKey, kCloseToTrayValue,
       RRF_RT_REG_DWORD, nullptr, &value, &size);
   return status != ERROR_SUCCESS || value != 0;
 }
 
 bool WriteCloseToTray(bool enabled) {
   HKEY key = nullptr;
-  if (::RegCreateKeyExW(HKEY_CURRENT_USER, usque::kUsqueSettingsKey, 0,
+  if (::RegCreateKeyExW(HKEY_CURRENT_USER, usque::kSettingsKey, 0,
                         nullptr, 0, KEY_SET_VALUE, nullptr, &key, nullptr) !=
       ERROR_SUCCESS) {
     return false;
@@ -1068,7 +1068,7 @@ void FlutterWindow::SaveWindowPlacement() {
   }
   usque::WindowPlacement placement = *normal_placement_;
   placement.maximized = ::IsZoomed(window) != FALSE;
-  usque::WriteWindowPlacement(HKEY_CURRENT_USER, usque::kUsqueSettingsKey,
+    usque::WriteWindowPlacement(HKEY_CURRENT_USER, usque::kSettingsKey,
                               placement);
 }
 

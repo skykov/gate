@@ -1,6 +1,6 @@
 #[cfg(not(any(windows, target_os = "linux", target_os = "macos")))]
 fn main() {
-    eprintln!("usque-agent is available only on Windows, Linux and macOS");
+    eprintln!("gate-agent is available only on Windows, Linux and macOS");
 }
 
 #[cfg(target_os = "macos")]
@@ -12,7 +12,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
         atomic::{AtomicBool, Ordering},
     };
     #[derive(Parser)]
-    #[command(name="usque-agent",version,group(clap::ArgGroup::new("operation").required(true).args(["service","validate_only","recover_state","initialize_state","readiness"])))]
+    #[command(name = "gate-agent",version,group(clap::ArgGroup::new("operation").required(true).args(["service","validate_only","recover_state","initialize_state","readiness"])))]
     struct Arguments {
         #[arg(long)]
         service: bool,
@@ -66,7 +66,7 @@ async fn main() -> Result<(), Box<dyn std::error::Error>> {
     };
 
     #[derive(Parser)]
-    #[command(name = "usque-agent")]
+    #[command(name = "gate-agent")]
     struct Arguments {
         /// Serve the installed Linux Engine over the authenticated Unix socket.
         #[arg(long)]
@@ -187,7 +187,7 @@ mod windows_main {
     }
 
     #[derive(Debug, Clone, Parser)]
-    #[command(name = "usque-agent", hide = true)]
+    #[command(name = "gate-agent", hide = true)]
     struct Arguments {
         /// Run under the Windows Service Control Manager.
         #[arg(long)]
@@ -274,7 +274,7 @@ mod windows_main {
         } else {
             let runtime = tokio::runtime::Builder::new_multi_thread()
                 .enable_all()
-                .thread_name("usque-agent")
+                .thread_name("gate-agent")
                 .build()?;
             runtime.block_on(run_agent(
                 arguments,
@@ -297,7 +297,7 @@ mod windows_main {
         if arguments.engine_paths.is_empty() {
             arguments
                 .engine_paths
-                .push(directory.join("usque-engine.exe"));
+                .push(directory.join("gate-engine.exe"));
         }
         if arguments.wintun.is_none() {
             arguments.wintun = Some(directory.join("wintun.dll"));
@@ -659,7 +659,7 @@ mod windows_main {
             .clone();
         let runtime = tokio::runtime::Builder::new_multi_thread()
             .enable_all()
-            .thread_name("usque-agent")
+            .thread_name("gate-agent")
             .build()?;
         let result = runtime.block_on(async move {
             let heartbeat = tokio::spawn(async {

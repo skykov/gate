@@ -5,7 +5,7 @@ Before=network.target
 
 [Service]
 Type=simple
-ExecStart=/usr/lib/usque/usque-agent --service
+ExecStart=/usr/lib/usque/gate-agent --service
 Restart=on-failure
 RestartSec=2
 TimeoutStopSec=30

@@ -7053,11 +7053,11 @@
       "payload_bytes": 60205339,
       "files": [
         {
-          "name": "usque-agent.exe",
+          "name": "gate-agent.exe",
           "bytes": 2548520
         },
         {
-          "name": "usque-engine.exe",
+          "name": "gate-engine.exe",
           "bytes": 16625448
         },
         {
@@ -7065,7 +7065,7 @@
           "bytes": 263976
         },
         {
-          "name": "usque-update.exe",
+          "name": "gate-update.exe",
           "bytes": 621864
         },
         {
@@ -7073,7 +7073,7 @@
           "bytes": 427552
         },
         {
-          "name": "usque-uninstall.exe",
+          "name": "gate-uninstall.exe",
           "bytes": 298792
         },
         {
@@ -8246,11 +8246,11 @@
       "payload_bytes": 53246581,
       "files": [
         {
-          "name": "usque-agent.exe",
+          "name": "gate-agent.exe",
           "bytes": 2548520
         },
         {
-          "name": "usque-engine.exe",
+          "name": "gate-engine.exe",
           "bytes": 16625448
         },
         {
@@ -8258,7 +8258,7 @@
           "bytes": 263976
         },
         {
-          "name": "usque-update.exe",
+          "name": "gate-update.exe",
           "bytes": 621864
         },
         {
@@ -8266,7 +8266,7 @@
           "bytes": 427552
         },
         {
-          "name": "usque-uninstall.exe",
+          "name": "gate-uninstall.exe",
           "bytes": 298792
         },
         {

@@ -22,7 +22,7 @@ use usque_ipc::{
 use usque_platform::SecretRecord;
 use uuid::Uuid;
 
-const ENGINE: &str = "/Library/PrivilegedHelperTools/com.usque.agent/usque-engine";
+const ENGINE: &str = "/Library/PrivilegedHelperTools/com.usque.agent/gate-engine";
 const SERVICE: &str = "io.github.georgexie2333.usque.identity";
 
 fn control(socket: &Path, payload: Payload) -> v1::ControlResponse {

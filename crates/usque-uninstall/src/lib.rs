@@ -23,12 +23,12 @@ pub mod tokens;
 /// MSI `ERROR_INSTALL_USEREXIT`. Settings should keep the app listed.
 pub const ERROR_INSTALL_USEREXIT: i32 = 1602;
 
-const TEMP_COPY_PREFIX: &str = "UsqueUninstall-";
-const HELPER_FILE_NAME: &str = "usque-uninstall.exe";
+const TEMP_COPY_PREFIX: &str = "GateUninstall-";
+const HELPER_FILE_NAME: &str = "gate-uninstall.exe";
 
 #[derive(Debug, Error)]
 pub enum UninstallError {
-    #[error("usque-uninstall can only show the confirmation dialog on Windows")]
+    #[error("gate-uninstall can only show the confirmation dialog on Windows")]
     WindowsOnly,
     #[error("the Usque product code is missing; pass --product-code or install the MSI")]
     MissingProductCode,
@@ -303,7 +303,7 @@ pub fn temp_relaunch_path(temp_root: &std::path::Path, pid: u32) -> std::path::P
         .join(HELPER_FILE_NAME)
 }
 
-/// Directory name of a temporary helper copy (`UsqueUninstall-<pid>`). A
+/// Directory name of a temporary helper copy (`GateUninstall-<pid>`). A
 /// running helper cannot delete its own image, so later runs sweep these.
 pub fn is_temp_copy_directory_name(name: &str) -> bool {
     name.strip_prefix(TEMP_COPY_PREFIX)
@@ -613,11 +613,11 @@ mod tests {
 
     #[test]
     fn sweep_matches_only_numbered_helper_directories() {
-        assert!(is_temp_copy_directory_name("UsqueUninstall-1234"));
+        assert!(is_temp_copy_directory_name("GateUninstall-1234"));
         for name in [
-            "UsqueUninstall-",
-            "UsqueUninstall-12a",
-            "UsqueUninstall-1234-old",
+            "GateUninstall-",
+            "GateUninstall-12a",
+            "GateUninstall-1234-old",
             "usqueuninstall-1234",
             "Other-1234",
         ] {
@@ -788,14 +788,14 @@ mod tests {
     #[test]
     fn temp_copy_paths_are_detected() {
         let temp = Path::new(r"C:\Users\Public\AppData\Local\Temp");
-        let copy = temp.join("UsqueUninstall-4242").join("usque-uninstall.exe");
+        let copy = temp.join("GateUninstall-4242").join("gate-uninstall.exe");
         assert!(is_temp_relaunch_path(&copy, temp));
         assert!(!is_temp_relaunch_path(
-            Path::new(r"C:\Program Files\Usque\usque-uninstall.exe"),
+            Path::new(r"C:\Program Files\Usque\gate-uninstall.exe"),
             temp
         ));
         assert!(!is_temp_relaunch_path(
-            &temp.join("other").join("usque-uninstall.exe"),
+            &temp.join("other").join("gate-uninstall.exe"),
             temp
         ));
     }

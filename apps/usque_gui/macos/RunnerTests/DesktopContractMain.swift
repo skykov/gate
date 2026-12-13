@@ -27,14 +27,14 @@ enum DesktopContractMain {
     for directory in [root, contents.appendingPathComponent("MacOS"), contents.appendingPathComponent("Helpers")] {
       try fm.createDirectory(at: directory, withIntermediateDirectories: true)
     }
-    for (relative, name) in [("MacOS/usque-engine", "usque-engine"), ("Helpers/usque-agent", "usque-agent")] {
+    for (relative, name) in [("MacOS/gate-engine", "gate-engine"), ("Helpers/gate-agent", "gate-agent")] {
       let file = root.appendingPathComponent(name)
       try Data(name.utf8).write(to: file)
       try fm.setAttributes([.posixPermissions: 0o755], ofItemAtPath: file.path)
       try fm.copyItem(at: file, to: contents.appendingPathComponent(relative))
     }
     try require(matchesInstalledMacosService(root: root, contents: contents), "matching installed service rejected")
-    try Data("old agent".utf8).write(to: root.appendingPathComponent("usque-agent"))
+    try Data("old agent".utf8).write(to: root.appendingPathComponent("gate-agent"))
     try require(!matchesInstalledMacosService(root: root, contents: contents), "same Engine masked a stale installed Agent")
   }
 

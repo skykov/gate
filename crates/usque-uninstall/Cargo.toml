@@ -8,12 +8,12 @@ license.workspace = true
 repository.workspace = true
 
 [[bin]]
-name = "usque-uninstall"
+name = "gate-uninstall"
 path = "src/main.rs"
 
 [[bin]]
 name = "usque-uninstall-preview"
-path = "src/bin/usque-uninstall-preview.rs"
+path = "src/bin/gate-uninstall-preview.rs"
 required-features = ["preview"]
 
 [features]

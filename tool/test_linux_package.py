@@ -304,7 +304,7 @@ class LinuxPackageTests(unittest.TestCase):
             script = root / "hook"
             linux_package.write(
                 script,
-                linux_package.PREREMOVE.replace("/usr/lib/usque/usque-update", str(helper)),
+                linux_package.PREREMOVE.replace("/usr/lib/usque/gate-update", str(helper)),
                 0o755,
             )
             for action in ("remove", "0", "upgrade", "1", "deconfigure"):
@@ -385,7 +385,7 @@ class LinuxPackageTests(unittest.TestCase):
                 tempfile.TemporaryDirectory() as directory,
             ):
                 root = Path(directory) / "root"
-                linux_package.write(root / "usr/lib/usque/usque-engine", "inert engine\n", 0o755)
+                linux_package.write(root / "usr/lib/usque/gate-engine", "inert engine\n", 0o755)
                 archive = Path(directory) / "fixture.deb"
                 with patch.object(linux_package, "inspect_bundle"):
                     linux_package.build_deb(root, archive, "1.2.3", architecture)
@@ -398,7 +398,7 @@ class LinuxPackageTests(unittest.TestCase):
     def test_debian_round_trip_verifies_payload_and_maintainer_scripts(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "root"
-            linux_package.write(root / "usr/lib/usque/usque-engine", "inert engine\n", 0o755)
+            linux_package.write(root / "usr/lib/usque/gate-engine", "inert engine\n", 0o755)
             archive = Path(directory) / "fixture.deb"
             with patch.object(linux_package, "inspect_bundle"):
                 linux_package.build_deb(root, archive, "1.2.3-beta.1", "amd64")
@@ -410,7 +410,7 @@ class LinuxPackageTests(unittest.TestCase):
                     json.loads((root / "etc/usque/install.json").read_text())["version"],
                     "1.2.3-beta.1",
                 )
-                (root / "usr/lib/usque/usque-engine").write_text("changed engine\n")
+                (root / "usr/lib/usque/gate-engine").write_text("changed engine\n")
                 with self.assertRaisesRegex(ValueError, "content differs"):
                     linux_package.inspect_archive(root, archive, "amd64", "deb")
                 (root / "DEBIAN/prerm").write_text("changed hook\n")

@@ -22,7 +22,7 @@ pub mod utun;
 pub const INSTALL_DIRECTORY: &str = "/Library/PrivilegedHelperTools/com.usque.agent";
 pub const STATE_DIRECTORY: &str = "/Library/Application Support/Usque/Agent";
 pub const SOCKET_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/control.sock";
-pub const ENGINE_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/usque-engine";
+pub const ENGINE_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/gate-engine";
 pub const JOURNAL_PATH: &str = "/Library/Application Support/Usque/Agent/network.json";
 pub const INSTALL_RECORD_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/install.json";
 pub const RESOURCE_PATH: &str = "/Library/Application Support/Usque/Agent/resources.json";

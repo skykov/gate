@@ -20,8 +20,8 @@ Thanks for helping. This project changes DNS, routes, credentials, and leak prev
 
 On a normal development machine, do not:
 
-- install a generated MSI or use `usque-update.exe` to start an upgrade;
-- run `usque-uninstall.exe` against a live ProductCode;
+- install a generated MSI or use `gate-update.exe` to start an upgrade;
+- run `gate-uninstall.exe` against a live ProductCode;
 - start Windows VPN mode or create a TUN/Wintun session;
 - apply WFP filters, routes, interface DNS, or system-proxy changes;
 - run `usque-agent --recover-state`, `--emergency-remove-kill-switch`, or the engine `--purge-user-data` just to test a build;

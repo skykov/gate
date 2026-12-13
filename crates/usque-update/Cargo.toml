@@ -8,7 +8,7 @@ license.workspace = true
 repository.workspace = true
 
 [[bin]]
-name = "usque-update"
+name = "gate-update"
 path = "src/main.rs"
 
 [dependencies]

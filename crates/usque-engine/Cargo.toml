@@ -13,7 +13,7 @@ default = ["wireguard"]
 wireguard = ["usque-transport/wireguard"]
 
 [[bin]]
-name = "usque-engine"
+name = "gate-engine"
 path = "src/main.rs"
 
 [dependencies]

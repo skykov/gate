@@ -16,10 +16,10 @@ pub const MAX_PACKAGE_BYTES: u64 = 512 * 1024 * 1024;
 pub const PROTOCOL_VERSION: u32 = 3;
 pub const INSTALL_FORMATS: [&str; 3] = ["AppImage", "deb", "rpm"];
 pub const SERVICE_FILES: [&str; 5] = [
-    "usr/lib/usque/usque-agent",
-    "usr/lib/usque/usque-engine",
-    "usr/lib/usque/usque-update",
-    "usr/lib/systemd/system/usque-agent.service",
+    "usr/lib/usque/gate-agent",
+    "usr/lib/usque/gate-engine",
+    "usr/lib/usque/gate-update",
+    "usr/lib/systemd/system/gate-agent.service",
     "usr/share/polkit-1/actions/io.github.georgexie2333.usque.policy",
 ];
 

@@ -231,7 +231,7 @@ struct DesktopZeroTrustSession {
 
 func matchesInstalledMacosService(root: URL, contents: URL) -> Bool {
   // Same-version test packages can ship a new Agent with an identical Engine.
-  let files = [("usque-engine", "MacOS/usque-engine"), ("usque-agent", "Helpers/usque-agent")]
+  let files = [("gate-engine", "MacOS/gate-engine"), ("gate-agent", "Helpers/gate-agent")]
   return files.allSatisfy { name, relative in
     let installed = root.appendingPathComponent(name).path
     return FileManager.default.isExecutableFile(atPath: installed)

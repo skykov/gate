@@ -37,7 +37,7 @@ if ([string]::IsNullOrWhiteSpace($BuildDirectory)) {
     $BuildDirectory = Join-Path $repositoryRoot "target\flutter-engine"
 }
 $buildRoot = [IO.Path]::GetFullPath($BuildDirectory)
-$marker = Join-Path $buildRoot "usque-engine-build-root.json"
+$marker = Join-Path $buildRoot "gate-engine-build-root.json"
 if (Test-Path -LiteralPath $buildRoot) {
     if (-not (Test-Path -LiteralPath $marker -PathType Leaf)) {
         throw "Existing build directory has no Usque ownership marker; choose a fresh directory."

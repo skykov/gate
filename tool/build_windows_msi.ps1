@@ -163,10 +163,10 @@ $appRoot = Resolve-ExistingDirectory -Path $AppDirectory -Description "Applicati
 
 $requiredFiles = @(
     "usque.exe",
-    "usque-engine.exe",
-    "usque-agent.exe",
-    "usque-uninstall.exe",
-    "usque-update.exe",
+    "gate-engine.exe",
+    "gate-agent.exe",
+    "gate-uninstall.exe",
+    "gate-update.exe",
     "wintun.dll"
 )
 foreach ($requiredFile in $requiredFiles) {
@@ -228,7 +228,7 @@ $outputRoot = (Resolve-Path -LiteralPath $OutputDirectory).Path
 $displayVersion = $Version.TrimStart("v")
 $msiVersion = & (Join-Path $PSScriptRoot "convert_to_msi_version.ps1") `
     -SemVer $Version
-$agentPath = Join-Path $appRoot "usque-agent.exe"
+$agentPath = Join-Path $appRoot "gate-agent.exe"
 $agentVersionInfo = (Get-Item -LiteralPath $agentPath).VersionInfo
 $agentFileVersion = if ([string]::IsNullOrWhiteSpace($agentVersionInfo.FileVersion)) {
     $null

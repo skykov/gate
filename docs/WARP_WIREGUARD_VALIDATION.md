@@ -56,7 +56,7 @@ not compressed MSI/APK sizes; no numeric size threshold is imposed.
 
 | Artifact | Baseline bytes | Candidate bytes | Increment |
 | --- | ---: | ---: | ---: |
-| Windows x64-v2 `usque-engine.exe` | 15,646,720 | 16,544,768 | 898,048 bytes (5.74%) |
+| Windows x64-v2 `gate-engine.exe` | 15,646,720 | 16,544,768 | 898,048 bytes (5.74%) |
 | Windows GUI `usque.exe` | 262,144 | 262,144 | 0 |
 | Windows Flutter `data/app.so` | 10,503,056 | 10,584,976 | 81,920 bytes (0.78%) |
 

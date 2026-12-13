@@ -223,13 +223,13 @@ def required_files(app: Path) -> list[Path]:
         info = plistlib.load(handle)
     names = [
         "MacOS/Usque",
-        "MacOS/usque-engine",
-        "Resources/usque-engine",
+        "MacOS/gate-engine",
+        "Resources/gate-engine",
         "Frameworks/App.framework/App",
         "Frameworks/FlutterMacOS.framework/FlutterMacOS",
     ]
     if info.get("UsqueAgentServiceIncluded", False):
-        names += ["Helpers/usque-agent", "Helpers/usque-agent-maintenance"]
+        names += ["Helpers/gate-agent", "Helpers/gate-agent-maintenance"]
     if info.get("UsqueNetworkPrototypeIncluded", True):
         names += ["Helpers/usque-macos-control"]
         names += [
@@ -269,7 +269,7 @@ def inspect_bundle(app: Path, architecture: str) -> list[dict]:
         for path in required
         if path.parent.name == "MacOS"
         or path.name
-        in {"usque-maintenance", "usque-macos-control", "usque-agent", "usque-agent-maintenance"}
+        in {"usque-maintenance", "usque-macos-control", "gate-agent", "usque-agent-maintenance"}
     ]
     if any(path.stat().st_mode & 0o111 != 0o111 for path in executables):
         raise ValueError("Required macOS program does not have executable permissions")
@@ -293,8 +293,8 @@ def inspect_bundle(app: Path, architecture: str) -> list[dict]:
         {"path": str(path.relative_to(app)), **inspect_macho(path, architecture)} for path in machos
     ]
     by_path = {report["path"]: report for report in reports}
-    engine_enabled = by_path["Contents/MacOS/usque-engine"].get("test_tun_enabled", False)
-    agent_enabled = by_path.get("Contents/Helpers/usque-agent", {}).get("test_tun_enabled", False)
+    engine_enabled = by_path["Contents/MacOS/gate-engine"].get("test_tun_enabled", False)
+    agent_enabled = by_path.get("Contents/Helpers/gate-agent", {}).get("test_tun_enabled", False)
     if engine_enabled and info.get("UsqueAgentServiceIncluded") is not True:
         raise ValueError("A TUN test package requires the installable macOS Agent service")
     if (
@@ -358,7 +358,7 @@ def sign_app(app: Path, signer: str, keychain: Path | None) -> None:
             options += ["--identifier", IDENTIFIER + ".macos-control"]
         if path.name == "usque-maintenance":
             options += ["--identifier", IDENTIFIER + ".macos-maintenance"]
-        if path.name in {"usque-engine", "usque-agent", "usque-agent-maintenance"}:
+        if path.name in {"gate-engine", "gate-agent", "usque-agent-maintenance"}:
             options += ["--options", "runtime", "--identifier", IDENTIFIER + "." + path.name]
         run([*arguments, *options, path])
     for bundle in sorted(bundles, key=lambda path: len(path.parts), reverse=True):
@@ -390,14 +390,14 @@ def assemble_app(
     engine_info = inspect_macho(engine, architecture)
     shutil.copytree(source, destination, symlinks=True)
     contents = destination / "Contents"
-    engine_destination = contents / "MacOS/usque-engine"
+    engine_destination = contents / "MacOS/gate-engine"
     shutil.copy2(engine, engine_destination)
     engine_destination.chmod(0o755)
-    compatibility = contents / "Resources/usque-engine"
+    compatibility = contents / "Resources/gate-engine"
     compatibility.parent.mkdir(exist_ok=True)
     if compatibility.exists() or compatibility.is_symlink():
         compatibility.unlink()
-    compatibility.symlink_to("../MacOS/usque-engine")
+    compatibility.symlink_to("../MacOS/gate-engine")
     helpers = contents / "Helpers"
     helpers.mkdir(exist_ok=True)
     if (agent is None) != (agent_maintenance is None):
@@ -405,7 +405,7 @@ def assemble_app(
     if agent is None and prototype is None:
         raise ValueError("Package requires its native backend")
     for source_binary, name in [
-        (agent, "usque-agent"),
+        (agent, "gate-agent"),
         (agent_maintenance, "usque-agent-maintenance"),
     ]:
         if source_binary is not None:
@@ -450,7 +450,7 @@ def assemble_app(
 
 def development_manifest(app: Path, architecture: str, version: str, machos: list[dict]) -> dict:
     test_tun = any(
-        m.get("test_tun_enabled") for m in machos if m["path"] == "Contents/MacOS/usque-engine"
+        m.get("test_tun_enabled") for m in machos if m["path"] == "Contents/MacOS/gate-engine"
     )
     return {
         "schema_version": 1,
@@ -474,12 +474,12 @@ def development_manifest(app: Path, architecture: str, version: str, machos: lis
             if (app / "Contents/Helpers/usque-macos-control").is_file()
             else "separate_experiment",
             "system_proxy": "installed_agent_loopback_http_https"
-            if (app / "Contents/Helpers/usque-agent").is_file()
+            if (app / "Contents/Helpers/gate-agent").is_file()
             else "agent_required",
             "root_agent": "included_tun_test_enabled"
             if test_tun
             else "included_release_approved"
-            if (app / "Contents/Helpers/usque-agent").is_file()
+            if (app / "Contents/Helpers/gate-agent").is_file()
             else "not_included",
             "proton_guest_registration": "unavailable_on_macos",
             "atomic_update": (
@@ -594,7 +594,7 @@ def package(
             "After repairing or updating an existing service, reopen Usque manually.\n"
             "Only service maintenance needs administrator approval during normal use.\n"
             f"{tun_note}"
-            "Administrator recovery: /Library/PrivilegedHelperTools/com.usque.agent/usque-agent --recover-state\n"
+            "Administrator recovery: /Library/PrivilegedHelperTools/com.usque.agent/gate-agent --recover-state\n"
             "Stop its launchd job before running recovery. See docs/MACOS_TUN_AGENT.md.\n",
             encoding="utf-8",
         )
@@ -700,9 +700,9 @@ def build(
                 "--target",
                 target,
                 "-p",
-                "usque-engine",
+                "gate-engine",
                 "-p",
-                "usque-agent",
+                "gate-agent",
                 *(
                     ["--features", "usque-engine/macos-test-tun,usque-agent/macos-test-tun"]
                     if test_tun
@@ -712,7 +712,7 @@ def build(
             cwd=ROOT,
             env=env,
         )
-        for helper in ("usque-engine", "usque-agent"):
+        for helper in ("gate-engine", "gate-agent"):
             built = inspect_macho(ROOT / f"target/{target}/release/{helper}", architecture)
             if built.get("test_tun_enabled", False) != test_tun:
                 raise ValueError(f"Compiled TUN mode differs from requested mode in {helper}")
@@ -740,15 +740,15 @@ def build(
         )
         return package(
             gui / "build/macos/Build/Products/Release/Usque.app",
-            ROOT / f"target/{target}/release/usque-engine",
+            ROOT / f"target/{target}/release/gate-engine",
             None,
             output,
             architecture,
             version,
             build_number,
             create_dmg=create_dmg,
-            agent=ROOT / f"target/{target}/release/usque-agent",
-            agent_maintenance=ROOT / f"build/macos-agent/{architecture}/usque-agent-maintenance",
+            agent=ROOT / f"target/{target}/release/gate-agent",
+            agent_maintenance=ROOT / f"build/macos-agent/{architecture}/gate-agent-maintenance",
         )
 
 

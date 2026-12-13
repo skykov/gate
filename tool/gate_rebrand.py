@@ -29,8 +29,8 @@ PIPE_NEW = APP_ID
 BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
     "core": [
         # ---- version ----
-        ("Cargo.toml", [('version = "0.4.0"', 'version = "1.0.6"')]),
-        ("apps/usque_gui/pubspec.yaml", [("version: 0.4.0+33", "version: 1.0.6+6")]),
+        ("Cargo.toml", [('version = "0.4.0"', 'version = "1.0.7"')]),
+        ("apps/usque_gui/pubspec.yaml", [("version: 0.4.0+33", "version: 1.0.7+6")]),
         ("tool/release_contract.py", [("'app_version':\\s*'Usque ", "'app_version':\\s*'Gate ")]),
         # ---- identity constants ----
         ("crates/usque-core/src/lib.rs", [
@@ -89,17 +89,17 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
             ('"CompanyName", "Usque contributors"', '"CompanyName", "Gate"'),
             ('"FileDescription", "Usque privileged network state agent"',
              '"FileDescription", "Gate privileged network state agent"'),
-            ('"InternalName", "usque-agent"', '"InternalName", "gate-agent"'),
+            ('"InternalName", "gate-agent"', '"InternalName", "gate-agent"'),
             ('"LegalCopyright", "Copyright (C) 2026 Usque contributors"',
              '"LegalCopyright", "Copyright (C) 2026 Gate"'),
-            ('"OriginalFilename", "usque-agent.exe"', '"OriginalFilename", "gate-agent.exe"'),
+            ('"OriginalFilename", "gate-agent.exe"', '"OriginalFilename", "gate-agent.exe"'),
             ('"ProductName", "Usque"', '"ProductName", "Gate"'),
         ]),
         ("crates/usque-uninstall/build.rs", [
             ('_ => \\"Usque\\"', '_ => \\"Gate\\"'),
             ('"ProductName", "Usque"', '"ProductName", "Gate"'),
             ('"FileDescription", "Usque uninstall"', '"FileDescription", "Gate uninstall"'),
-            ('"OriginalFilename", "usque-uninstall.exe"', '"OriginalFilename", "gate-uninstall.exe"'),
+            ('"OriginalFilename", "gate-uninstall.exe"', '"OriginalFilename", "gate-uninstall.exe"'),
         ]),
         ("crates/usque-engine/src/maintenance.rs", [("GitHub update client", "update client")]),
         # ---- Dart transport ----
@@ -109,7 +109,7 @@ BATCHES: dict[str, list[tuple[str, list[tuple[str, str]]]]] = {
     ],
     "ui": [
         ("apps/usque_gui/lib/core/l10n/*.dart", [
-            ("Usque 0.4.0", "Gate 1.0.6"),
+            ("Usque 0.4.0", "Gate 1.0.7"),
             ("Usque", "Gate"),
         ]),
         ("apps/usque_gui/lib/core/l10n/features_*.dart", [("Usque", "Gate")]),

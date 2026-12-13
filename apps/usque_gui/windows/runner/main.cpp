@@ -242,8 +242,10 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
 
   project.set_dart_entrypoint_arguments(std::move(command_line_arguments));
 
+  // Bring the tray preference and window size across from the pre-1.0.7 key.
+  usque::AdoptLegacySettings(HKEY_CURRENT_USER);
   const std::optional<usque::WindowPlacement> placement =
-      usque::ReadWindowPlacement(HKEY_CURRENT_USER, usque::kUsqueSettingsKey);
+      usque::ReadWindowPlacement(HKEY_CURRENT_USER, usque::kSettingsKey);
   FlutterWindow window(project, start_hidden,
                        placement.has_value() && placement->maximized);
   if (!window.Create(L"Gate", placement)) {

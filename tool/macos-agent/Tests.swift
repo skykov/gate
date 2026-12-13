@@ -29,7 +29,7 @@ final class FakeMaintenance: AgentMaintenanceBackend {
     }
     precondition(madeDirectory)
     try expectMode(directory, 0o755)
-    for (name, mode): (String, mode_t) in [("usque-engine", 0o755), ("install.json", 0o644), ("journal", 0o600)] {
+    for (name, mode): (String, mode_t) in [("gate-engine", 0o755), ("install.json", 0o644), ("journal", 0o600)] {
       let path = directory.appendingPathComponent(name)
       try writeNewFile(Data("fixture".utf8), to: path, mode: mode)
       try expectMode(path, mode)

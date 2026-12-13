@@ -38,10 +38,10 @@ ANDROID_REQUIRED = [
 ]
 WINDOWS_REQUIRED = [
     "Gate.exe",
-    "usque-engine.exe",
-    "usque-agent.exe",
-    "usque-uninstall.exe",
-    "usque-update.exe",
+    "gate-engine.exe",
+    "gate-agent.exe",
+    "gate-uninstall.exe",
+    "gate-update.exe",
     "wintun.dll",
     "flutter_windows.dll",
     "data/app.so",

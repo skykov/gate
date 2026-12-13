@@ -199,7 +199,7 @@ is still open and prevents replacing the app, an administrator can uninstall
 the old service with the existing installed app's maintenance tool:
 
 ```sh
-sudo /Applications/Usque.app/Contents/Helpers/usque-agent-maintenance uninstall
+sudo /Applications/Usque.app/Contents/Helpers/gate-agent-maintenance uninstall
 ```
 
 Wait for a successful result, retry **Disconnect and Exit**, replace the app,
@@ -220,7 +220,7 @@ Root-owned locations:
 A GUI-independent recovery entry point is included in the installed app:
 
 ```sh
-sudo /Applications/Usque.app/Contents/Helpers/usque-agent-maintenance recover
+sudo /Applications/Usque.app/Contents/Helpers/gate-agent-maintenance recover
 ```
 
 The maintenance tool stops the daemon, runs the Agent's root-only

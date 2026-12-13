@@ -243,7 +243,7 @@ final class NativeAgentMaintenance: AgentMaintenanceBackend {
   deinit { if lockFD >= 0 { close(lockFD) } }
   private func identity(_ directory: URL) throws -> String {
     try checkRootPath(directory, directory: true)
-    return try ["usque-engine", "usque-agent", "install.json"].map { try hash(directory.appendingPathComponent($0)) }.joined(separator: ":")
+    return try ["gate-engine", "gate-agent", "install.json"].map { try hash(directory.appendingPathComponent($0)) }.joined(separator: ":")
   }
   func prepare() throws {
     guard !fm.fileExists(atPath: next.path), !fm.fileExists(atPath: previous.path) else { throw AgentMaintenanceError.recoveryIncomplete }
@@ -252,11 +252,11 @@ final class NativeAgentMaintenance: AgentMaintenanceBackend {
     try save(evidence)
     try ensureRootDirectory(next, mode: 0o755)
     do {
-      try copyPinned(contents.appendingPathComponent("MacOS/usque-engine"), to: next.appendingPathComponent("usque-engine"))
-      try copyPinned(contents.appendingPathComponent("Helpers/usque-agent"), to: next.appendingPathComponent("usque-agent"))
-      let engine = next.appendingPathComponent("usque-engine")
+      try copyPinned(contents.appendingPathComponent("MacOS/gate-engine"), to: next.appendingPathComponent("gate-engine"))
+      try copyPinned(contents.appendingPathComponent("Helpers/gate-agent"), to: next.appendingPathComponent("gate-agent"))
+      let engine = next.appendingPathComponent("gate-engine")
       let cdhash = try verifyCode(engine, hardened: true)
-      _ = try verifyCode(next.appendingPathComponent("usque-agent"), hardened: true)
+      _ = try verifyCode(next.appendingPathComponent("gate-agent"), hardened: true)
       let output = try agentCommand(engine.path, ["--macos-agent-build-info"])
       guard let data = output.data(using: .utf8), let build = try JSONSerialization.jsonObject(with: data) as? [String: Any],
         let version = build["version"] as? String, let architecture = build["architecture"] as? String,
@@ -276,14 +276,14 @@ final class NativeAgentMaintenance: AgentMaintenanceBackend {
     } else {
       guard !fm.fileExists(atPath: agentRoot.path) else { throw fail() }
     }
-    try stopAndRecover(initializingCandidate: false, preparedAgent: next.appendingPathComponent("usque-agent"))
+    try stopAndRecover(initializingCandidate: false, preparedAgent: next.appendingPathComponent("gate-agent"))
   }
   private func stopAndRecover(initializingCandidate: Bool, preparedAgent: URL? = nil) throws {
     if (try? agentCommand("/bin/launchctl", ["print", "system/com.usque.agent"])) != nil {
       try agentCommand("/bin/launchctl", ["bootout", "system/com.usque.agent"])
     }
     if fm.fileExists(atPath: agentRoot.path) {
-      let installed = agentRoot.appendingPathComponent("usque-agent")
+      let installed = agentRoot.appendingPathComponent("gate-agent")
       try checkRootPath(installed, directory: false)
       // Older installations may have their own journal schema. Give them
       // one attempt. A verified staged fix can then recover the same records
@@ -319,7 +319,7 @@ final class NativeAgentMaintenance: AgentMaintenanceBackend {
     if fm.fileExists(atPath: agentRoot.path) { try moveDurably(agentRoot, previous) }
     try moveDurably(next, agentRoot)
     evidence.phase = .initializing; try save(evidence)
-    let agent = agentRoot.appendingPathComponent("usque-agent").path
+    let agent = agentRoot.appendingPathComponent("gate-agent").path
     try agentCommand(agent, ["--initialize-state"])
     try agentCommand(agent, ["--validate-only"])
     let plist: [String: Any] = ["Label": "com.usque.agent", "ProgramArguments": [agent, "--service"], "RunAtLoad": true, "KeepAlive": true, "UserName": "root", "GroupName": "wheel", "Umask": 0o077, "ProcessType": "Interactive", "ThrottleInterval": 5]
@@ -341,7 +341,7 @@ final class NativeAgentMaintenance: AgentMaintenanceBackend {
     guard try startDaemonIfInstalled() else { return }
     let deadline = Date().addingTimeInterval(15)
     while true {
-      if (try? agentCommand(agentRoot.appendingPathComponent("usque-agent").path, ["--readiness"])) != nil { break }
+      if (try? agentCommand(agentRoot.appendingPathComponent("gate-agent").path, ["--readiness"])) != nil { break }
       guard Date() < deadline else { throw AgentMaintenanceError.recoveryIncomplete }
       Thread.sleep(forTimeInterval: 0.1)
     }

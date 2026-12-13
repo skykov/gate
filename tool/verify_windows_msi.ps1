@@ -338,7 +338,7 @@ try {
     Assert-Equal $arpUninstallString.Root "2" "custom ARP uninstall root"
     Assert-Equal `
         $arpUninstallString.Value `
-        '"[INSTALLFOLDER]usque-uninstall.exe"' `
+        '"[INSTALLFOLDER]gate-uninstall.exe"' `
         "custom ARP uninstall string"
     Assert-Equal `
         $arpUninstallString.Component `
@@ -848,10 +848,10 @@ try {
     )
     foreach ($requiredFile in @(
             "usque.exe",
-            "usque-engine.exe",
-            "usque-agent.exe",
-            "usque-uninstall.exe",
-            "usque-update.exe",
+            "gate-engine.exe",
+            "gate-agent.exe",
+            "gate-uninstall.exe",
+            "gate-update.exe",
             "wintun.dll"
         )) {
         if (@($longNames | Where-Object { $_ -ieq $requiredFile }).Count -ne 1) {

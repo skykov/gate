@@ -18,19 +18,19 @@
         "native_sections": false
       },
       "files": {
-        "native/usque-agent.exe": {
+        "native/gate-agent.exe": {
           "bytes": 2546688,
           "sha256": "3cd3dfa24afa28df63eb35044149915c5a667032d2eb8b8f925948334aa47ec9"
         },
-        "native/usque-engine.exe": {
+        "native/gate-engine.exe": {
           "bytes": 16623616,
           "sha256": "63f9fb4f5f97fff8ef4ca02c13e3a202ee6f51f9fca8617dc01453971c69a86d"
         },
-        "native/usque-uninstall.exe": {
+        "native/gate-uninstall.exe": {
           "bytes": 296960,
           "sha256": "dbfa8c15daccf10b3cef9ebff699e6e551ff18d7e08ef1e9ddb26f8cf5e8f84f"
         },
-        "native/usque-update.exe": {
+        "native/gate-update.exe": {
           "bytes": 620032,
           "sha256": "f5d8bd3b81ef2fc15e187e31b9a4ab60aed9d9986e70730fb2738727f6a4f5d9"
         },
@@ -54,19 +54,19 @@
         "native_sections": false
       },
       "files": {
-        "native/usque-agent.exe": {
+        "native/gate-agent.exe": {
           "bytes": 2454528,
           "sha256": "52b63cfde7eb5e85e17c3559b9a4c06f2227012094c605d28441771adc4c1c72"
         },
-        "native/usque-engine.exe": {
+        "native/gate-engine.exe": {
           "bytes": 15770624,
           "sha256": "3bb4a7ccb439a76fbf4df9600365e154b8e690903688af25d34fb24b5bf0584a"
         },
-        "native/usque-uninstall.exe": {
+        "native/gate-uninstall.exe": {
           "bytes": 285184,
           "sha256": "bedaec4a5bae680ce7c8e986aa240b562ae6ac1272147dbb1c2d2e7dd8ce7398"
         },
-        "native/usque-update.exe": {
+        "native/gate-update.exe": {
           "bytes": 586240,
           "sha256": "0ad20325c6d35fc6c07674aab94e70154fe7b01d4ddda04e622369348226bbbc"
         },
@@ -90,19 +90,19 @@
         "native_sections": false
       },
       "files": {
-        "native/usque-agent.exe": {
+        "native/gate-agent.exe": {
           "bytes": 1959936,
           "sha256": "56b9e04534ae1aa72a6cc23dbfd339454d13db126a911f4c6cb883ed4427fd78"
         },
-        "native/usque-engine.exe": {
+        "native/gate-engine.exe": {
           "bytes": 11225088,
           "sha256": "33d72dd17599e0d16f31d9e9534e20231ff3222199c6701a663f21452bd1472e"
         },
-        "native/usque-uninstall.exe": {
+        "native/gate-uninstall.exe": {
           "bytes": 280064,
           "sha256": "4e733866a6c72bfc46b10b778d408497d46d308f33254829751cbbd75b377772"
         },
-        "native/usque-update.exe": {
+        "native/gate-update.exe": {
           "bytes": 521216,
           "sha256": "8807266079cd0add64f982639cf34e9c30a4f6f49a0839b635676803bb6f047f"
         },
@@ -126,19 +126,19 @@
         "native_sections": true
       },
       "files": {
-        "native/usque-agent.exe": {
+        "native/gate-agent.exe": {
           "bytes": 2546688,
           "sha256": "3e864f7a7c640bcb2524b16bb4022fcd99efb0229014f4c46b8236d1fcf4f2b4"
         },
-        "native/usque-engine.exe": {
+        "native/gate-engine.exe": {
           "bytes": 16568320,
           "sha256": "199fab535109767cc8fdc6e5645ff810c46b799c3fab666fc15409815ac3f011"
         },
-        "native/usque-uninstall.exe": {
+        "native/gate-uninstall.exe": {
           "bytes": 296960,
           "sha256": "5a82366fce18192fb76eb69cb7aef899147e0d785998874b7fd1823ce3aeb1fa"
         },
-        "native/usque-update.exe": {
+        "native/gate-update.exe": {
           "bytes": 620032,
           "sha256": "94b9dd4f9dd8890bc8f2f13b82443194eb7a38c96c1dca89bb63a6f4fb751dc6"
         },

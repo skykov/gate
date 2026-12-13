@@ -201,7 +201,7 @@ bool compatible_record(FlValue* record) {
          fl_value_get_int(protocol) == 3 &&
          schema != nullptr && fl_value_get_type(schema) == FL_VALUE_TYPE_INT &&
          fl_value_get_int(schema) == 1 &&
-         trusted_file("/usr/lib/usque/usque-engine", true);
+         trusted_file("/usr/lib/usque/gate-engine", true);
 }
 
 void quit_finished(GObject* source, GAsyncResult* result, gpointer data) {
@@ -688,17 +688,17 @@ void method_call(FlMethodChannel*, FlMethodCall* call, gpointer data) {
     put(state, "compatible", fl_value_new_bool(compatible_record(record)));
     const bool installed_appimage = record != nullptr &&
         strcmp(string(record, "format"), "appimage") == 0 &&
-        trusted_file("/usr/lib/usque/usque-update", true);
+        trusted_file("/usr/lib/usque/gate-update", true);
     put(state, "can_install", fl_value_new_bool(appimage_bundle &&
         (record == nullptr || (installed_appimage && !compatible_record(record)))));
-    put(state, "can_repair", fl_value_new_bool(record != nullptr && trusted_file("/usr/lib/usque/usque-update", true)));
+    put(state, "can_repair", fl_value_new_bool(record != nullptr && trusted_file("/usr/lib/usque/gate-update", true)));
     return state;
     });
   } else if (strcmp(method, "linuxEngineExecutable") == 0) {
     read_async(call, [] {
     g_autoptr(FlValue) record = installation_record();
     return compatible_record(record)
-        ? fl_value_new_string("/usr/lib/usque/usque-engine") : fl_value_new_null();
+        ? fl_value_new_string("/usr/lib/usque/gate-engine") : fl_value_new_null();
     });
   } else if (strcmp(method, "platformPreferences") == 0) {
     after_files(self, call, [self, call] { read_async(call, [] {

@@ -78,7 +78,7 @@
   },
   "artifacts": [
     {
-      "path": "target/x86_64-pc-windows-msvc/release/usque-engine.exe",
+      "path": "target/x86_64-pc-windows-msvc/release/gate-engine.exe",
       "baseline_bytes": 15646720,
       "candidate_bytes": 16544768,
       "delta_bytes": 898048,

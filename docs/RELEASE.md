@@ -606,7 +606,7 @@ The release fails if any of these checks fail:
 
 | Area | Rejected package contents or metadata |
 | --- | --- |
-| Binaries | Unsigned project EXE/DLL files, a signer mismatch, an unversioned or version-mismatched Agent, a modified Wintun DLL, or a missing `usque-update.exe`. |
+| Binaries | Unsigned project EXE/DLL files, a signer mismatch, an unversioned or version-mismatched Agent, a modified Wintun DLL, or a missing `gate-update.exe`. |
 | Payload layout | PDBs, reparse points or a 32-bit component. |
 | Service and shortcuts | A wrong service command, start type or DACL; an advertised shortcut; or a missing maintenance guard. |
 | Upgrade and removal | Early related-product removal, a language-sensitive upgrade row, or a wrong uninstall action/condition sequence. |
@@ -629,7 +629,7 @@ The installer exposes `INSTALLFOLDER` and records the selected path in the
 Uninstall keeps the current user's profiles, preferences, logs, caches, and
 Credential Manager records by default. Settings does not host the MSI wizard,
 so the package hides the Windows Installer ARP entry (`ARPSYSTEMCOMPONENT`) and
-registers `usque-uninstall.exe` as the visible uninstall command. The bundle
+registers `gate-uninstall.exe` as the visible uninstall command. The bundle
 also sets `DisableModify=yes` and `DisableRemove=yes`, which keeps its Burn
 registration out of Programs and Features instead of creating a second
 uninstall route. The helper asks for confirmation in the Windows UI language,
@@ -691,7 +691,7 @@ It streams the package into a private `.part` file, checks the declared size and
 SHA-256, and atomically exposes the completed file. Cancellation and failure
 remove partial downloads; abandoned update packages expire after seven days.
 
-On Windows, **Restart and update** flushes local settings, disconnects the Engine normally, and starts the signed `usque-update.exe` helper. The helper checks the MSI digest, Authenticode signer, UpgradeCode, ProductVersion, architecture, and installed variant before waiting for the GUI to exit and running Windows Installer in passive, no-restart mode. It deletes the MSI at a terminal result and starts the installed application again unless Windows requires a reboot. Validate the real upgrade and failure-recovery paths only in a snapshot-enabled VM.
+On Windows, **Restart and update** flushes local settings, disconnects the Engine normally, and starts the signed `gate-update.exe` helper. The helper checks the MSI digest, Authenticode signer, UpgradeCode, ProductVersion, architecture, and installed variant before waiting for the GUI to exit and running Windows Installer in passive, no-restart mode. It deletes the MSI at a terminal result and starts the installed application again unless Windows requires a reboot. Validate the real upgrade and failure-recovery paths only in a snapshot-enabled VM.
 
 On Android, **Install update** verifies that the APK stays in Usque's private cache and has the same package name and signing identity, a higher version code, the advertised version, and native code for the running ABI. Android may first open the permission page for installing unknown apps; Usque then submits the APK with `PackageInstaller` and Android shows its normal confirmation UI. Success, failure, cancellation, package replacement, and the next startup all clean the cached APK. Validate this path only on a dedicated phone or TV.
 

@@ -8,7 +8,7 @@ use usque_core::{LogLevel, storage::ConfigStore};
 use usque_engine::ControlService;
 
 #[derive(Debug, Parser)]
-#[command(name = "usque-engine", hide = true)]
+#[command(name = "gate-engine", hide = true)]
 struct Arguments {
     /// Non-secret, versioned configuration supplied by the native host.
     #[arg(long)]

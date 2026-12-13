@@ -7,7 +7,7 @@
     The bundle is the user-facing Windows download. The native bootstrapper
     owns interaction while MSI retains installation and recovery transactions.
     Direct MSI deployments retain their custom MSI UI. The bundle registration is
-    hidden because Gate's MSI registers usque-uninstall.exe as the only
+    hidden because Gate's MSI registers gate-uninstall.exe as the only
     visible uninstall entry. That helper resolves this bundle through the
     stable ProviderKey, verifies the cached EXE has the same signer, and runs
     it after a direct MSI uninstall so Burn can remove its own registration.

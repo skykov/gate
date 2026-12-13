@@ -117,7 +117,7 @@
         "Contents/Helpers/UsqueProtonVerification.app/Contents/MacOS/UsqueProtonVerification",
         "Contents/Helpers/usque-maintenance",
         "Contents/MacOS/Usque",
-        "Contents/MacOS/usque-engine"
+        "Contents/MacOS/gate-engine"
       ],
       "network_linking": {
         "architecture": "arm64",
@@ -301,7 +301,7 @@
         "Contents/Helpers/UsqueProtonVerification.app/Contents/MacOS/UsqueProtonVerification",
         "Contents/Helpers/usque-maintenance",
         "Contents/MacOS/Usque",
-        "Contents/MacOS/usque-engine"
+        "Contents/MacOS/gate-engine"
       ],
       "network_linking": {
         "architecture": "x86_64",

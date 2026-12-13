@@ -164,7 +164,7 @@ jobs:
           USQUE_DISPOSABLE_MAC: '1'
           USQUE_TEST_PEER: ${{ runner.temp }}/connect-ip-peer
         run: |
-          python3 tool/macos_tun_deadline.py bash tool/macos_tun_engine.sh target/debug/usque-engine target/debug/usque-agent \
+          python3 tool/macos_tun_deadline.py bash tool/macos_tun_engine.sh target/debug/gate-engine target/debug/gate-agent \
             "$(cat "$RUNNER_TEMP/engine-test-path")"
       - name: Register a real WARP Consumer device and verify tunnel traffic and disconnect
         if: inputs.live_warp
@@ -173,7 +173,7 @@ jobs:
           USQUE_DISPOSABLE_MAC: '1'
           USQUE_TEST_LIVE_WARP: '1'
         run: |
-          python3 tool/macos_tun_deadline.py bash tool/macos_tun_engine.sh target/debug/usque-engine target/debug/usque-agent \
+          python3 tool/macos_tun_deadline.py bash tool/macos_tun_engine.sh target/debug/gate-engine target/debug/gate-agent \
             "$(cat "$RUNNER_TEMP/engine-test-path")"
       - name: Locate the independent receiver and pin the physical probe destination
         id: receiver

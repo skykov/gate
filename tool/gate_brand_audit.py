@@ -32,10 +32,10 @@ WORD = re.compile(r"\busque\b", re.IGNORECASE)
 # Internal plumbing the rebrand keeps on purpose: protocol, disk, channel and
 # executable names that existing installations already depend on.
 INTERNAL_TOKENS = (
-    "usque-engine",
-    "usque-agent",
-    "usque-update",
-    "usque-uninstall",
+    "gate-engine",
+    "gate-agent",
+    "gate-update",
+    "gate-uninstall",
     "usque.v1",
     "usque_config",
     "usque-warp",

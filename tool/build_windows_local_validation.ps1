@@ -56,16 +56,16 @@ $finalMsi = Join-Path $OutputDirectory "usque-v$displayVersion-windows-$Variant-
 try {
     Copy-Item -LiteralPath $FlutterReleaseDirectory -Destination $payload -Recurse
     Copy-Item -LiteralPath (
-        Join-Path $repositoryRoot "target/$($architecture.RustTarget)/release/usque-engine.exe"
+        Join-Path $repositoryRoot "target/$($architecture.RustTarget)/release/gate-engine.exe"
     ) -Destination $payload
     Copy-Item -LiteralPath (
-        Join-Path $repositoryRoot "target/$($architecture.RustTarget)/release/usque-agent.exe"
+        Join-Path $repositoryRoot "target/$($architecture.RustTarget)/release/gate-agent.exe"
     ) -Destination $payload
     Copy-Item -LiteralPath (
-        Join-Path $repositoryRoot "target/$($architecture.RustTarget)/release/usque-uninstall.exe"
+        Join-Path $repositoryRoot "target/$($architecture.RustTarget)/release/gate-uninstall.exe"
     ) -Destination $payload
     Copy-Item -LiteralPath (
-        Join-Path $repositoryRoot "target/$($architecture.RustTarget)/release/usque-update.exe"
+        Join-Path $repositoryRoot "target/$($architecture.RustTarget)/release/gate-update.exe"
     ) -Destination $payload
     Copy-Item -LiteralPath (
         Join-Path $repositoryRoot "third_party/wintun-0.14.1/wintun/bin/$($architecture.Wintun)/wintun.dll"

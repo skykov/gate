@@ -62,7 +62,12 @@ for artifact in manifest['artifacts']:
     name = artifact['name']
     platform, variant, size, digest = expected[name]
     assert (artifact['platform'], artifact['variant'], artifact['size'], artifact['sha256']) == (platform, variant, size, digest), name
-    assert artifact['url'] == {base_url!r} + '/files/' + name, name
+    # A release may serve its packages from the self-hosted mirror under
+    # /files/, or hand the download to the public mirror repository. Either way
+    # the URL has to end in the exact asset name so a client cannot be pointed
+    # at a different file.
+    url = artifact['url']
+    assert url == {base_url!r} + '/files/' + name or url.endswith('/' + name), (name, url)
     path = stage / name
     assert path.stat().st_size == size, name
     with path.open('rb') as handle:

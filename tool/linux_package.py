@@ -21,10 +21,10 @@ ROOT = Path(__file__).resolve().parents[1]
 FORMATS = ("AppImage", "deb", "rpm")
 ARCHITECTURES = {"amd64": (62, "x86_64", "x64"), "arm64": (183, "aarch64", "arm64")}
 SERVICE_FILES = (
-    "usr/lib/usque/usque-agent",
-    "usr/lib/usque/usque-engine",
-    "usr/lib/usque/usque-update",
-    "usr/lib/systemd/system/usque-agent.service",
+    "usr/lib/usque/gate-agent",
+    "usr/lib/usque/gate-engine",
+    "usr/lib/usque/gate-update",
+    "usr/lib/systemd/system/gate-agent.service",
     "usr/share/polkit-1/actions/io.github.georgexie2333.usque.policy",
 )
 VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-beta\.([1-9][0-9]*))?")
@@ -116,9 +116,9 @@ def inspect_bundle(directory: Path, architecture: str) -> list[dict[str, object]
         directory / name
         for name in (
             "usque",
-            "usque-engine",
-            "usque-agent",
-            "usque-update",
+            "gate-engine",
+            "gate-agent",
+            "gate-update",
             "lib/libflutter_linux_gtk.so",
             "lib/libapp.so",
             "data/icudtl.dat",
@@ -449,7 +449,7 @@ def record(root: Path, version: str, architecture: str, package_format: str) -> 
         "architecture": architecture,
         "protocol_version": 3,
         "format": package_format,
-        "engine_sha256": digest(root / "usr/lib/usque/usque-engine"),
+        "engine_sha256": digest(root / "usr/lib/usque/gate-engine"),
     }
     write(root / "etc/usque/install.json", json.dumps(value, sort_keys=True) + "\n")
 
@@ -492,8 +492,8 @@ installed_version = release_version(d["version"])
 if "{version}" != "0.0.0" and installed_version > release_version("{version}"):
     raise SystemExit("Usque version rollback is not supported")
 PY
-  /usr/lib/usque/usque-update --prepare-remove
-elif [ -e /usr/lib/usque/usque-agent ]; then
+  /usr/lib/usque/gate-update --prepare-remove
+elif [ -e /usr/lib/usque/gate-agent ]; then
   echo 'Unrecognized Usque installation; refusing to overwrite it.' >&2
   exit 1
 fi
@@ -515,10 +515,10 @@ systemctl daemon-reload
 """
 PREREMOVE = """#!/bin/sh
 set -eu
-if [ -x /usr/lib/usque/usque-update ]; then
+if [ -x /usr/lib/usque/gate-update ]; then
   case "${1:-}" in
-    remove|0) /usr/lib/usque/usque-update --prepare-remove --disable-service ;;
-    *) /usr/lib/usque/usque-update --prepare-remove ;;
+    remove|0) /usr/lib/usque/gate-update --prepare-remove --disable-service ;;
+    *) /usr/lib/usque/gate-update --prepare-remove ;;
   esac
 fi
 """
@@ -675,7 +675,7 @@ def build(args: argparse.Namespace) -> None:
         root = temporary / "root"
         payload = root / "usr/lib/usque"
         shutil.copytree(args.bundle, payload)
-        for name in ("usque-engine", "usque-agent", "usque-update"):
+        for name in ("gate-engine", "gate-agent", "gate-update"):
             install_file(args.rust / name, payload / name, 0o755)
         report = inspect_bundle(payload, args.architecture)
         write(

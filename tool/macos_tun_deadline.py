@@ -37,7 +37,7 @@ def main() -> int:
                     continue
             status = 124
     if status != 0:
-        agent = Path("/Library/PrivilegedHelperTools/com.usque.agent/usque-agent")
+        agent = Path("/Library/PrivilegedHelperTools/com.usque.agent/gate-agent")
         if agent.is_file():
             print("Test FAILED; attempting administrator recovery for the CI runner", flush=True)
             subprocess.run(  # noqa: S603

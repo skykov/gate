@@ -10,7 +10,7 @@ $ErrorActionPreference = "Stop"
 $waitForChild = ${function:Invoke-UsqueQuietChild}
 $fixtureRoot = Join-Path ([IO.Path]::GetTempPath()) "UsqueQuietTest-$([guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Path $fixtureRoot | Out-Null
-$script:FixtureCopy = Join-Path $fixtureRoot "usque-uninstall.exe"
+$script:FixtureCopy = Join-Path $fixtureRoot "gate-uninstall.exe"
 $script:Calls = [Collections.Generic.List[string]]::new()
 $script:StageCode = 0
 $script:VerifyCode = 0
@@ -24,7 +24,7 @@ function Assert-QuietTest {
 
 function Get-UsqueInstalledHelperPath {
     # Metacharacters must remain a filename, not be interpreted as shell code.
-    return 'C:\inert & % fixture\usque-uninstall.exe'
+    return 'C:\inert & % fixture\gate-uninstall.exe'
 }
 
 function Get-UsqueQuietCopyPath {

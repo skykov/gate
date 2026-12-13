@@ -97,8 +97,8 @@ class DesktopEngineClient
       );
     }
     final helper = install && !state.installed
-        ? '$bundle/usr/lib/usque/usque-update'
-        : '/usr/lib/usque/usque-update';
+        ? '$bundle/usr/lib/usque/gate-update'
+        : '/usr/lib/usque/gate-update';
     final result = await Process.run('/usr/bin/pkexec', [
       helper,
       if (install) ...[
@@ -1098,7 +1098,7 @@ class DesktopEngineClient
     }
     // The Windows helper refuses any package outside its own cache
     // (%LOCALAPPDATA%\Gate\updates), so this path is part of the contract and
-    // must stay in step with update_cache_directory() in crates/usque-update.
+// must stay in step with update_cache_directory() in crates/usque-update.
     return '$localAppData${Platform.pathSeparator}Gate'
         '${Platform.pathSeparator}updates';
   }
@@ -1183,7 +1183,7 @@ class DesktopEngineClient
       );
     }
     final helper = File(
-      '${File(Platform.resolvedExecutable).parent.path}/usque-update',
+      '${File(Platform.resolvedExecutable).parent.path}/gate-update',
     );
     if (!await helper.exists()) {
       throw const EngineException(
@@ -1249,7 +1249,7 @@ class DesktopEngineClient
     }
     final helper = File(
       '${File(Platform.resolvedExecutable).parent.path}'
-      '${Platform.pathSeparator}usque-update.exe',
+      '${Platform.pathSeparator}gate-update.exe',
     );
     if (!helper.isAbsolute || !await helper.exists()) {
       throw const EngineException(

@@ -23,7 +23,7 @@ function Get-UsqueInstalledHelperPath {
         if ($directory -isnot [string] -or -not [IO.Path]::IsPathRooted($directory)) {
             throw "Usque has no absolute installation directory."
         }
-        return [IO.Path]::GetFullPath([IO.Path]::Combine($directory, "usque-uninstall.exe"))
+        return [IO.Path]::GetFullPath([IO.Path]::Combine($directory, "gate-uninstall.exe"))
     }
     finally {
         if ($null -ne $product) { $product.Dispose() }
@@ -32,7 +32,7 @@ function Get-UsqueInstalledHelperPath {
 }
 
 function Get-UsqueQuietCopyPath {
-    return [IO.Path]::Combine([IO.Path]::GetTempPath(), "UsqueUninstall-$PID", "usque-uninstall.exe")
+    return [IO.Path]::Combine([IO.Path]::GetTempPath(), "GateUninstall-$PID", "gate-uninstall.exe")
 }
 
 function Invoke-UsqueQuietChild {

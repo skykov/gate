@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version stamped into the artefact names, e.g. 1.0.6"
+        description: "Version stamped into the artefact names, e.g. 1.0.7"
         required: true
-        default: "1.0.6"
+        default: "1.0.7"
       only:
         description: "Which job to run"
         required: false
@@ -161,22 +161,22 @@ jobs:
           # binaries are still usque-*.exe. The Dart side looks for exactly
           # those names next to the front-end executable (desktop_engine_client),
           # so renaming the files here would break startup.
-          Copy-Item "target/x86_64-pc-windows-msvc/release/usque-engine.exe" $directory
-          Copy-Item "target/x86_64-pc-windows-msvc/release/usque-agent.exe" $directory
-          Copy-Item "target/x86_64-pc-windows-msvc/release/usque-uninstall.exe" $directory
-          Copy-Item "target/x86_64-pc-windows-msvc/release/usque-update.exe" $directory
+          Copy-Item "target/x86_64-pc-windows-msvc/release/gate-engine.exe" $directory
+          Copy-Item "target/x86_64-pc-windows-msvc/release/gate-agent.exe" $directory
+          Copy-Item "target/x86_64-pc-windows-msvc/release/gate-uninstall.exe" $directory
+          Copy-Item "target/x86_64-pc-windows-msvc/release/gate-update.exe" $directory
           Copy-Item "third_party/wintun-0.14.1/wintun/bin/amd64/wintun.dll" $directory
           foreach ($name in @(
-            "Gate.exe", "usque-engine.exe", "usque-agent.exe", "usque-uninstall.exe",
-            "usque-update.exe", "wintun.dll", "flutter_windows.dll", "data"
+            "Gate.exe", "gate-engine.exe", "gate-agent.exe", "gate-uninstall.exe",
+            "gate-update.exe", "wintun.dll", "flutter_windows.dll", "data"
           )) {
             if (-not (Test-Path -LiteralPath (Join-Path $directory $name))) {
               throw "Windows output is missing $name."
             }
           }
           # Leading capital: Windows "Extract All" names the folder after the
-          # archive, and the shipped folder has to read "Gate-1.0.6-閳?, not
-          # "gate-1.0.6-閳?. Nothing downstream is case sensitive: the update
+          # archive, and the shipped folder has to read "Gate-1.0.7-閳?, not
+          # "gate-1.0.7-閳?. Nothing downstream is case sensitive: the update
           # helper compares candidate names with eq_ignore_ascii_case and the
           # publish script lowercases before classifying.
           $zip = "dist/Gate-$env:GATE_VERSION-windows-x64.zip"

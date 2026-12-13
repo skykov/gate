@@ -132,7 +132,7 @@ def create_build_directory(
         "MinimumFreeBytes": MINIMUM_BUILD_FREE_BYTES,
         "FreeBytesBeforeCreation": free,
     }
-    (directory / "usque-engine-build-root.json").write_text(
+    (directory / "gate-engine-build-root.json").write_text(
         json.dumps(marker, indent=2) + "\n", encoding="utf-8"
     )
     return {

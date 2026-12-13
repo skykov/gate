@@ -458,7 +458,7 @@ class DesktopEngineTransport {
         await _nativeTransport.invokeMethod<bool>('macosUseInstalledEngine') ==
             true) {
       executable =
-          '/Library/PrivilegedHelperTools/com.usque.agent/usque-engine';
+          '/Library/PrivilegedHelperTools/com.usque.agent/gate-engine';
     }
     if (Platform.isLinux && !kDebugMode) {
       executable =
@@ -503,11 +503,11 @@ class DesktopEngineTransport {
       arguments,
       mode: ProcessStartMode.normal,
       environment:
-          Platform.isLinux && executable == '/usr/lib/usque/usque-engine'
+          Platform.isLinux && executable == '/usr/lib/usque/gate-engine'
           ? linuxInstalledEngineEnvironment(Platform.environment)
           : null,
       includeParentEnvironment:
-          !(Platform.isLinux && executable == '/usr/lib/usque/usque-engine'),
+          !(Platform.isLinux && executable == '/usr/lib/usque/gate-engine'),
     );
     final stderrCapture = _BoundedStderrCapture();
     final stderrDone = Completer<void>();
@@ -720,14 +720,37 @@ String _engineExecutable() {
   final appExecutable = File(Platform.resolvedExecutable);
   if (Platform.isWindows) {
     return '${appExecutable.parent.path}${Platform.pathSeparator}'
-        'usque-engine.exe';
+        'gate-engine.exe';
   }
   if (Platform.isLinux) {
-    return '${appExecutable.parent.path}/usque-engine';
+    return '${appExecutable.parent.path}/gate-engine';
   }
   final contents = appExecutable.parent.parent;
   return '${contents.path}${Platform.pathSeparator}Resources'
-      '${Platform.pathSeparator}usque-engine';
+      '${Platform.pathSeparator}gate-engine';
+}
+
+/// Resolves the folder the engine keeps `config.json` and its profiles in.
+///
+/// 1.0.7 renamed the folder from `Usque` to `Gate`. The first launch after the
+/// rename moves the old tree across in one go, so profiles, the active profile
+/// and the engine log survive. A failed move keeps the legacy folder in use
+/// instead of starting the user at first-run.
+String _windowsDataDirectory(String localAppData) {
+  String join(String base, String name) =>
+      '$base${Platform.pathSeparator}$name';
+  final legacy = Directory(join(localAppData, 'Usque'));
+  final current = Directory(join(localAppData, 'Gate'));
+  if (!current.existsSync() && legacy.existsSync()) {
+    try {
+      legacy.renameSync(current.path);
+    } on Object catch (error) {
+      debugPrint('Gate: keeping the legacy data folder: $error');
+    }
+  }
+  if (current.existsSync()) return current.path;
+  if (legacy.existsSync()) return legacy.path;
+  return current.path;
 }
 
 String _configPath() {
@@ -740,9 +763,7 @@ String _configPath() {
         'LOCALAPPDATA is unavailable.',
       );
     }
-    // The engine owns this folder name. Renaming it would orphan the config of
-    // every existing installation, so it stays `Usque` behind the Gate brand.
-    return '$localAppData${Platform.pathSeparator}Usque'
+    return '${_windowsDataDirectory(localAppData)}'
         '${Platform.pathSeparator}config.json';
   }
   final home = Platform.environment['HOME'];

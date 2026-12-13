@@ -229,8 +229,8 @@
     "arm64_packaged_engine_smoke": {
       "status": "passed",
       "commands": [
-        "build/macos-development/arm64/Usque.app/Contents/MacOS/usque-engine --macos-agent-build-info",
-        "build/macos-development/arm64/Usque.app/Contents/MacOS/usque-engine --macos-agent-status"
+        "build/macos-development/arm64/Usque.app/Contents/MacOS/gate-engine --macos-agent-build-info",
+        "build/macos-development/arm64/Usque.app/Contents/MacOS/gate-engine --macos-agent-status"
       ],
       "build_info": {
         "architecture": "aarch64",
@@ -308,7 +308,7 @@
           "universal_container": false
         },
         {
-          "path": "Contents/Helpers/usque-agent",
+          "path": "Contents/Helpers/gate-agent",
           "architecture": "arm64",
           "minimum_macos": "13.0.0",
           "architectures": [
@@ -317,7 +317,7 @@
           "universal_container": false
         },
         {
-          "path": "Contents/Helpers/usque-agent-maintenance",
+          "path": "Contents/Helpers/gate-agent-maintenance",
           "architecture": "arm64",
           "minimum_macos": "13.0.0",
           "architectures": [
@@ -335,7 +335,7 @@
           "universal_container": false
         },
         {
-          "path": "Contents/MacOS/usque-engine",
+          "path": "Contents/MacOS/gate-engine",
           "architecture": "arm64",
           "minimum_macos": "13.0.0",
           "architectures": [
@@ -385,7 +385,7 @@
           "universal_container": false
         },
         {
-          "path": "Contents/Helpers/usque-agent",
+          "path": "Contents/Helpers/gate-agent",
           "architecture": "x86_64",
           "minimum_macos": "13.0.0",
           "architectures": [
@@ -394,7 +394,7 @@
           "universal_container": false
         },
         {
-          "path": "Contents/Helpers/usque-agent-maintenance",
+          "path": "Contents/Helpers/gate-agent-maintenance",
           "architecture": "x86_64",
           "minimum_macos": "13.0.0",
           "architectures": [
@@ -412,7 +412,7 @@
           "universal_container": false
         },
         {
-          "path": "Contents/MacOS/usque-engine",
+          "path": "Contents/MacOS/gate-engine",
           "architecture": "x86_64",
           "minimum_macos": "13.0.0",
           "architectures": [

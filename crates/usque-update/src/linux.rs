@@ -20,7 +20,7 @@ use usque_core::linux_release::{
     self, Entry, InstallRecord, MAX_MANIFEST_BYTES, Manifest, ReleaseError, SERVICE_FILES,
 };
 
-const HELPER: &str = "/usr/lib/usque/usque-update";
+const HELPER: &str = "/usr/lib/usque/gate-update";
 const RECORD: &str = "/etc/usque/install.json";
 const STAGING: &str = "/var/lib/usque/maintenance";
 
@@ -79,7 +79,7 @@ pub fn run() -> Result<(), Error> {
         require_root()?;
         let record = linux_release::read_install_record()?.ok_or(Error::Installation)?;
         record.validate()?;
-        root_command("/usr/lib/usque/usque-agent", &["--validate-only"])?;
+        root_command("/usr/lib/usque/gate-agent", &["--validate-only"])?;
         return maintain_existing(true, false, false);
     }
     if args.prepare_remove || args.remove_service {
@@ -288,7 +288,7 @@ fn root_command(executable: &str, arguments: &[&str]) -> Result<(), Error> {
 
 fn prepare_remove() -> Result<(), Error> {
     root_command("/usr/bin/systemctl", &["stop", "usque-agent.service"])?;
-    root_command("/usr/lib/usque/usque-agent", &["--recover-state"])
+    root_command("/usr/lib/usque/gate-agent", &["--recover-state"])
 }
 
 fn lock_maintenance() -> Result<File, Error> {
@@ -333,7 +333,7 @@ impl transaction::Lifecycle for NativeLifecycle {
     fn start_previous(&mut self) -> Result<(), Error> {
         // An unsuccessful pre-stop recovery must never be hidden by restarting
         // the service over an unresolved privileged networking journal.
-        root_command("/usr/lib/usque/usque-agent", &["--recover-state"])?;
+        root_command("/usr/lib/usque/gate-agent", &["--recover-state"])?;
         root_command("/usr/bin/systemctl", &["start", "usque-agent.service"])
     }
 }
@@ -546,7 +546,7 @@ fn publish_service(
         protocol_version: manifest.protocol_version,
         format: "appimage".into(),
         architecture: manifest.architecture.clone(),
-        engine_sha256: manifest.entry("usr/lib/usque/usque-engine")?.sha256.clone(),
+        engine_sha256: manifest.entry("usr/lib/usque/gate-engine")?.sha256.clone(),
     };
     let path = staging.join("candidate-record");
     let mut file = OpenOptions::new()
@@ -722,17 +722,17 @@ mod tests {
         let path = root.path().join("manifest");
         fs::write(&path, [0; 65]).unwrap();
         assert!(bounded_read(&path, 64).is_err());
-        assert!(Arguments::try_parse_from(["usque-update"]).is_err());
+        assert!(Arguments::try_parse_from(["gate-update"]).is_err());
         assert!(
-            Arguments::try_parse_from(["usque-update", "--repair-service", "--disable-service"])
+            Arguments::try_parse_from(["gate-update", "--repair-service", "--disable-service"])
                 .is_err()
         );
         assert!(
-            Arguments::try_parse_from(["usque-update", "--prepare-remove", "--disable-service"])
+            Arguments::try_parse_from(["gate-update", "--prepare-remove", "--disable-service"])
                 .is_ok()
         );
         assert!(
-            Arguments::try_parse_from(["usque-update", "--install", "--remove-service"]).is_err()
+            Arguments::try_parse_from(["gate-update", "--install", "--remove-service"]).is_err()
         );
     }
     #[test]

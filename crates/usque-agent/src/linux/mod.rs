@@ -14,5 +14,5 @@ pub mod transport;
 
 pub const SOCKET_PATH: &str = "/run/usque/agent.sock";
 pub const INSTALL_RECORD_PATH: &str = "/etc/usque/install.json";
-pub const ENGINE_PATH: &str = "/usr/lib/usque/usque-engine";
+pub const ENGINE_PATH: &str = "/usr/lib/usque/gate-engine";
 pub const JOURNAL_PATH: &str = "/var/lib/usque/agent-linux.json";

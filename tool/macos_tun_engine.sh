@@ -15,14 +15,14 @@ test ! -e "$journal"
 sudo -n true
 arch=$(uname -m)
 bash tool/build_macos_agent_maintenance.sh "$arch"
-fixture=$(mktemp -d /private/tmp/usque-engine-e2e.XXXXXX)
+fixture=$(mktemp -d /private/tmp/gate-engine-e2e.XXXXXX)
 contents="$fixture/Usque.app/Contents"
 mkdir -p "$contents/MacOS" "$contents/Helpers"
-cp "$engine" "$contents/MacOS/usque-engine"
-cp "$agent" "$contents/Helpers/usque-agent"
-maintenance="$contents/Helpers/usque-agent-maintenance"
-cp "build/macos-agent/$arch/usque-agent-maintenance" "$maintenance"
-for file in "$contents/MacOS/usque-engine" "$contents/Helpers/usque-agent" "$maintenance"; do
+cp "$engine" "$contents/MacOS/gate-engine"
+cp "$agent" "$contents/Helpers/gate-agent"
+maintenance="$contents/Helpers/gate-agent-maintenance"
+cp "build/macos-agent/$arch/gate-agent-maintenance" "$maintenance"
+for file in "$contents/MacOS/gate-engine" "$contents/Helpers/gate-agent" "$maintenance"; do
   codesign --force --options runtime --sign - "$file"
 done
 
@@ -39,7 +39,7 @@ cleanup() {
     # The deadline supervisor handles recovery after the daemon releases its lock.
   fi
   if (( result != 0 )) && [[ ${USQUE_TEST_LIVE_WARP:-} != 1 ]]; then
-    python3 tool/macos_tun_engine_failure.py "$fixture" "$installed/usque-engine"
+    python3 tool/macos_tun_engine_failure.py "$fixture" "$installed/gate-engine"
   fi
   if [[ -f "$keychain" ]]; then
     security default-keychain -d user -s "$original_default" || result=1

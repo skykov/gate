@@ -220,10 +220,10 @@ try {
                 "--locked",
                 "--release",
                 "--target", $platform.RustTarget,
-                "--package", "usque-agent",
-                "--package", "usque-engine",
-                "--package", "usque-update",
-                "--package", "usque-uninstall"
+                "--package", "gate-agent",
+                "--package", "gate-engine",
+                "--package", "gate-update",
+                "--package", "gate-uninstall"
             )
         }
         "test" {

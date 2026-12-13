@@ -1834,7 +1834,7 @@ fn save_details(hwnd: HWND, state: &State) -> Option<i32> {
         GetSaveFileNameW, OFN_NOCHANGEDIR, OFN_OVERWRITEPROMPT, OFN_PATHMUSTEXIST, OPENFILENAMEW,
     };
     let mut path = [0u16; 32_768];
-    let name = wide("Usque-uninstall-details.txt");
+    let name = wide("Gate-uninstall-details.txt");
     path[..name.len()].copy_from_slice(&name);
     let filter = wide("Text files (*.txt)\0*.txt\0\0");
     let extension = wide("txt");

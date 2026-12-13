@@ -1303,7 +1303,7 @@ class Application final : public CBootstrapperApplicationBase {
     const auto folder = RegistryString(HKEY_LOCAL_MACHINE, L"Software\\Usque", L"InstallLocation");
     if (!ValidInstallFolder(folder)) { Fail(E_INVALIDARG, "uninstall_helper_failed", true); return; }
     DWORD error = 0;
-    const auto helper = (std::filesystem::path(folder) / L"usque-uninstall.exe").wstring();
+    const auto helper = (std::filesystem::path(folder) / L"gate-uninstall.exe").wstring();
     // The uninstall window opens where this window is, so the hand-off does
     // not jump. The helper clamps the origin to that monitor's work area.
     RECT frame{}; GetWindowRect(window_.load(), &frame);
