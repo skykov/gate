@@ -39,17 +39,12 @@ class GuiLog {
     final String base;
     if (Platform.isWindows) {
       final local = windowsLocalAppData();
-      if (local == null) {
-        base = '';
-      } else {
-        // 1.0.7 renamed the data folder; log beside whatever the engine uses so
-        // a single diagnostic bundle carries both sides of a failure.
-        final gate = Directory('$local${Platform.pathSeparator}Gate');
-        final legacy = Directory('$local${Platform.pathSeparator}Usque');
-        final owner = gate.existsSync() || !legacy.existsSync() ? 'Gate' : 'Usque';
-        base = '$local${Platform.pathSeparator}$owner'
-            '${Platform.pathSeparator}logs';
-      }
+      // 1.0.7 renamed the data folder and dropped the pre-rename tree, so the
+      // log always sits beside the engine's own `logs/engine.jsonl`.
+      base = local == null
+          ? ''
+          : '$local${Platform.pathSeparator}Gate'
+                '${Platform.pathSeparator}logs';
     } else if (Platform.isMacOS) {
       final home = Platform.environment['HOME'] ?? '';
       base = home.isEmpty

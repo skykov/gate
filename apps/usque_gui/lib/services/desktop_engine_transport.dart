@@ -739,25 +739,12 @@ String _engineExecutable() {
 
 /// Resolves the folder the engine keeps `config.json` and its profiles in.
 ///
-/// 1.0.7 renamed the folder from `Usque` to `Gate`. The first launch after the
-/// rename moves the old tree across in one go, so profiles, the active profile
-/// and the engine log survive. A failed move keeps the legacy folder in use
-/// instead of starting the user at first-run.
+/// Gate is a new product with its own identity: it owns `%LOCALAPPDATA%\Gate`
+/// and ignores the pre-rename `Usque` tree instead of migrating a folder whose
+/// contents the updater already half-owns. A first launch therefore starts with
+/// empty profiles, which is the intended behaviour for a fresh application.
 String _windowsDataDirectory(String localAppData) {
-  String join(String base, String name) =>
-      '$base${Platform.pathSeparator}$name';
-  final legacy = Directory(join(localAppData, 'Usque'));
-  final current = Directory(join(localAppData, 'Gate'));
-  if (!current.existsSync() && legacy.existsSync()) {
-    try {
-      legacy.renameSync(current.path);
-    } on Object catch (error) {
-      debugPrint('Gate: keeping the legacy data folder: $error');
-    }
-  }
-  if (current.existsSync()) return current.path;
-  if (legacy.existsSync()) return legacy.path;
-  return current.path;
+  return '$localAppData${Platform.pathSeparator}Gate';
 }
 
 String _configPath() {
