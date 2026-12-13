@@ -19,10 +19,27 @@ Rust crate rewrites every `use` path and every CI cache key for no user-visible
 gain. Everything a user can see — window titles, executable names, data folder,
 installer, tray menu, notifications — says Gate.
 
+## The surface other tools key on
+
+Anything outside this repository that talks to Gate needs these names, and they
+changed in 1.0.7/1.0.8. Update such a tool when it starts reporting "engine not
+found" instead of assuming the app is broken.
+
+| Surface | Value |
+| --- | --- |
+| Windows engine pipe | `\\.\pipe\xyz.gate.vpn.engine.v1-ui-<pid>-<counter>` |
+| Windows data folder | `%LOCALAPPDATA%\Gate` (`config.json`, `logs\engine.jsonl`, `logs\gui.jsonl`) |
+| Windows launcher | `Gate.exe` next to `gate-engine.exe` |
+| Window class | `FLUTTER_RUNNER_WIN32_WINDOW`, title `Gate` |
+| Android application id | `xyz.gate.vpn`, engine channel `xyz.gate.vpn/engine` |
+
+The pre-rename `%LOCALAPPDATA%\Usque` tree is never read. That is intentional —
+Gate starts with a clean profile by design.
+
 ## Building
 
 ```powershell
-gh workflow run gate-build.yml -R skykov/gate --ref main -f version=1.0.8 -f only=all
+gh workflow run gate-build.yml -R skykov/gate --ref main -f version=1.0.9 -f only=all
 gh run list -R skykov/gate --limit 3
 gh run download <run-id> -R skykov/gate -D D:\DSH_Desktop_Work\_artifacts\gate-final-<run-id>
 ```
