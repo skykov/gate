@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:flutter_test/flutter_test.dart';
 import 'package:usque/core/windows_paths.dart';
 
@@ -17,8 +15,7 @@ void main() {
   test('falls back to USERPROFILE when LOCALAPPDATA is missing', () {
     expect(
       resolveWindowsLocalAppData(profile: r'C:\Users\gate'),
-      'C:${Platform.pathSeparator}Users${Platform.pathSeparator}gate'
-      '${Platform.pathSeparator}AppData${Platform.pathSeparator}Local',
+      r'C:\Users\gate\AppData\Local',
     );
   });
 

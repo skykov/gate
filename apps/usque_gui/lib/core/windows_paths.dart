@@ -16,8 +16,9 @@ String? windowsLocalAppData() => resolveWindowsLocalAppData(
 String? resolveWindowsLocalAppData({String? local, String? profile}) {
   if (local != null && local.isNotEmpty) return local;
   if (profile != null && profile.isNotEmpty) {
-    return '$profile${Platform.pathSeparator}AppData'
-        '${Platform.pathSeparator}Local';
+    // The separator is Windows' own; this path only ever leaves the helper on
+    // a Windows build, and the test asserts it on every host.
+    return '$profile\\AppData\\Local';
   }
   return null;
 }
