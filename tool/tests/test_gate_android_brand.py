@@ -48,39 +48,42 @@ class AndroidBrandTests(unittest.TestCase):
         # that lands on a dialog or notification. Identifiers keep the upstream
         # spelling on purpose, so the Kotlin scan is case-sensitive and the
         # resource scan is not.
-        resource_offenders = [
-            path.parent.name
-            for path in sorted((ANDROID / "res").glob("values*/strings.xml"))
-            if re.search(r"(?i)\busque\b", path.read_text(encoding="utf-8"))
-        ]
-        self.assertEqual([], resource_offenders)
+        offenders = []
+        for path in sorted((ANDROID / "res").glob("values*/strings.xml")):
+            if re.search(r"(?i)\busque\b", path.read_text(encoding="utf-8")):
+                offenders.append(f"res/{path.parent.name}/strings.xml")
 
         manifest = (ANDROID / "AndroidManifest.xml").read_text(encoding="utf-8")
-        labels = re.findall(r'android:label="([^"]*)"', manifest)
-        self.assertEqual([], [label for label in labels if re.search(r"(?i)\busque\b", label)])
+        offenders.extend(
+            f"AndroidManifest.xml: android:label={label!r}"
+            for label in re.findall(r'android:label="([^"]*)"', manifest)
+            if re.search(r"(?i)\busque\b", label)
+        )
 
         literal = re.compile(r'"[^"\n]*\bUsque\b[^"\n]*"')
-        kotlin_offenders = []
         for path in sorted(KOTLIN.glob("*.kt")):
             for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
                 code = line.split("//", 1)[0].strip()
                 if not code or code.startswith(("*", "/*")):
                     continue
                 if literal.search(code):
-                    kotlin_offenders.append(f"{path.name}:{number}: {line.strip()}")
-        self.assertEqual([], kotlin_offenders)
+                    offenders.append(f"{path.name}:{number}: {line.strip()}")
+        self.assertEqual([], offenders)
 
     def test_display_names_are_read_from_the_package_label(self):
         # A literal would drift again the next time the brand moves; the label
-        # the platform shows must come from ApplicationInfo.
+        # the platform shows must come from ApplicationInfo. Failures name the
+        # file and the rule instead of dumping the whole source.
         notification = (KOTLIN / "VpnNotificationController.kt").read_text(encoding="utf-8")
-        self.assertNotRegex(notification, r'setContentTitle\(\s*"')
-        self.assertRegex(
-            notification,
-            r"setContentTitle\(\s*context\.applicationInfo\.loadLabel\(",
-        )
         tile = (KOTLIN / "GateTileService.kt").read_text(encoding="utf-8")
-        self.assertNotRegex(tile, r"\blabel\s*=\s*\"")
+        offenders = []
+        if re.search(r'setContentTitle\(\s*"', notification):
+            offenders.append("VpnNotificationController.kt: setContentTitle passes a literal")
+        if not re.search(r"setContentTitle\(\s*context\.applicationInfo\.loadLabel\(", notification):
+            offenders.append("VpnNotificationController.kt: title is not the package label")
+        if re.search(r'\blabel\s*=\s*"', tile):
+            offenders.append("GateTileService.kt: tile label is a literal")
+        self.assertEqual([], offenders)
 
     def test_all_translated_status_strings_keep_keys_and_format_arguments(self):
         paths = sorted((ANDROID / "res").glob("values*/strings.xml"))

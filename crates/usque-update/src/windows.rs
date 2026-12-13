@@ -600,7 +600,10 @@ fn install_portable_staged(
     // the launcher then lands beside the install instead of in it, and the prune
     // that follows would delete the launcher the user starts. Refuse it while
     // nothing on disk has changed yet.
-    if !files.iter().any(|path| is_launcher(path)) {
+    if !files
+        .iter()
+        .any(|path| path.components().count() == 1 && is_launcher(path))
+    {
         return Err(UpdateError::UnsupportedArchiveEntry);
     }
     // Replace the launcher last: an interrupted copy then leaves the previous
