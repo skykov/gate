@@ -183,7 +183,7 @@ void EngineEventCancellation::Deliver(EngineIpcResult result,
 std::string WaitForEnginePipe(const std::string& pipe_name,
                               uint32_t timeout_ms) {
   if (!IsControlPipeName(pipe_name)) {
-    return "Named Pipe name is outside the Usque namespace";
+    return "Named Pipe name is outside the Gate namespace";
   }
   if (timeout_ms == 0 || timeout_ms > kMaximumReadyTimeoutMs) {
     return "Named Pipe readiness timeout is invalid";
@@ -199,7 +199,7 @@ std::string WaitForEnginePipe(const std::string& pipe_name,
   while (true) {
     const auto now = std::chrono::steady_clock::now();
     if (now >= deadline) {
-      return "Usque Engine Named Pipe did not become ready before timeout "
+      return "The Gate engine did not answer on its Named Pipe before the timeout "
              "(last Win32 error " +
              std::to_string(last_error) + ")";
     }
@@ -236,7 +236,7 @@ EngineIpcResult ExchangeEngineFrame(const std::string& pipe_name,
                                     const std::vector<uint8_t>& request) {
   EngineIpcResult result;
   if (!IsControlPipeName(pipe_name)) {
-    result.error = "Named Pipe name is outside the Usque namespace";
+    result.error = "Named Pipe name is outside the Gate namespace";
     return result;
   }
   if (request.size() < 4 || request.size() > kMaximumFrameBytes + 4 ||
