@@ -41,6 +41,47 @@ class AndroidBrandTests(unittest.TestCase):
         self.assertIn('CHANNEL_ID = "gate_vpn"', sources["VpnNotificationController.kt"])
         self.assertIn("package xyz.gate.vpn", sources["MainActivity.kt"])
 
+    def test_native_brand_text_says_gate_not_usque(self):
+        # Three places can leak the old brand to a user: the per-locale resource
+        # files behind the notification shade and tile subtitles, the manifest
+        # labels that seed both before any Kotlin runs, and quoted Kotlin text
+        # that lands on a dialog or notification. Identifiers keep the upstream
+        # spelling on purpose, so the Kotlin scan is case-sensitive and the
+        # resource scan is not.
+        resource_offenders = [
+            path.parent.name
+            for path in sorted((ANDROID / "res").glob("values*/strings.xml"))
+            if re.search(r"(?i)\busque\b", path.read_text(encoding="utf-8"))
+        ]
+        self.assertEqual([], resource_offenders)
+
+        manifest = (ANDROID / "AndroidManifest.xml").read_text(encoding="utf-8")
+        labels = re.findall(r'android:label="([^"]*)"', manifest)
+        self.assertEqual([], [label for label in labels if re.search(r"(?i)\busque\b", label)])
+
+        literal = re.compile(r'"[^"\n]*\bUsque\b[^"\n]*"')
+        kotlin_offenders = []
+        for path in sorted(KOTLIN.glob("*.kt")):
+            for number, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+                code = line.split("//", 1)[0].strip()
+                if not code or code.startswith(("*", "/*")):
+                    continue
+                if literal.search(code):
+                    kotlin_offenders.append(f"{path.name}:{number}: {line.strip()}")
+        self.assertEqual([], kotlin_offenders)
+
+    def test_display_names_are_read_from_the_package_label(self):
+        # A literal would drift again the next time the brand moves; the label
+        # the platform shows must come from ApplicationInfo.
+        notification = (KOTLIN / "VpnNotificationController.kt").read_text(encoding="utf-8")
+        self.assertNotRegex(notification, r'setContentTitle\(\s*"')
+        self.assertRegex(
+            notification,
+            r"setContentTitle\(\s*context\.applicationInfo\.loadLabel\(",
+        )
+        tile = (KOTLIN / "GateTileService.kt").read_text(encoding="utf-8")
+        self.assertNotRegex(tile, r"\blabel\s*=\s*\"")
+
     def test_all_translated_status_strings_keep_keys_and_format_arguments(self):
         paths = sorted((ANDROID / "res").glob("values*/strings.xml"))
         self.assertEqual(21, len(paths))

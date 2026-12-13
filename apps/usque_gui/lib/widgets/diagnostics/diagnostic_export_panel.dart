@@ -59,11 +59,22 @@ Future<void> exportDiagnosticsWithConsent(
   );
   if (confirmed != true) return;
   final destination = await controller.diagnostics.export();
-  if (context.mounted && destination != null) {
+  if (!context.mounted) return;
+  if (destination != null) {
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
         content: Text('${strings.get('diagnostics_saved')} $destination'),
       ),
+    );
+    return;
+  }
+  // The button sits at the bottom of the page, the error banner at the top, so
+  // a failed export used to change nothing on screen. Say it where the user is
+  // looking.
+  final failure = controller.diagnostics.lastError;
+  if (failure != null) {
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(content: Text(failure)),
     );
   }
 }

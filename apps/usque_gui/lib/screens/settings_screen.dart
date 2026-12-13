@@ -200,7 +200,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         UserGuideScreen(controller: controller),
                       ),
                     ),
-                    if (controller.engineCapabilities?.networkQuality ?? false)
+                    // Unknown is not missing: hiding the row while capabilities
+                    // are still loading made the entry vanish for the first
+                    // seconds of every visit.
+                    if (controller.engineCapabilities?.networkQuality ?? true)
                       LinkRow(
                         icon: LucideIcons.gauge,
                         title: strings.get('network_quality'),
@@ -214,10 +217,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       icon: LucideIcons.activity,
                       title: strings.get('diagnostics'),
                       subtitle: strings.get('diagnostics_subtitle'),
-                      onTap: () => _open(
-                        context,
-                        DiagnosticsScreen(controller: controller),
-                      ),
+                      // Same entry as the home and tray ones: it starts a
+                      // Standard run first, so the page is never an empty shell.
+                      onTap: () => openDiagnostics(context, controller),
                     ),
                   ],
                 ),
