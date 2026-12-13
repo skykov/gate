@@ -19,6 +19,7 @@ request, and writes nothing to any remote.
 | VPN Gate CSV feed | **VPN Gate** (OpenVPN) | 40 entry points | 39 | 41 ms | Primary supply; already integrated |
 | VPN Gate CSV feed (2026-12-13 re-run) | **VPN Gate** (OpenVPN) | 60 entry points | 56 | 38 ms | Still the primary supply after a week |
 | ProxyScrape free lists | **SOCKS5**, **HTTP** | 20 + 20 entries | 12 + 12 | — | Usable spare capacity, short-lived |
+| ProxyScrape free lists (2026-12-13 re-run) | **SOCKS5**, **HTTP** | 25 + 25 entries | 6 + 15 | 1438 / 1015 ms | Half the HTTP entries still forward; SOCKS5 is the weaker half |
 | TheSpeedX `PROXY-List` | **SOCKS5**, **HTTP** | 20 + 20 entries | 4 + 2 | — | Mostly dead; not worth wiring |
 | Own host via SSH `-D` | **SOCKS5** | 1 (verified twice) | 1 | — | Best private exit; nothing to guess |
 | WARP via WireGuard | **WARP via WireGuard** | — | — | — | Built in; free tier, own key |
