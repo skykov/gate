@@ -1,4 +1,4 @@
-﻿name: Gate build
+name: Gate build
 
 # Cloud-only build. Nothing needs to be installed on the operator's machine:
 # GitHub runs Windows and Linux runners, compiles the Rust engine, builds the
@@ -350,6 +350,7 @@ jobs:
             --dist dist \
             --version "${GATE_VERSION#v}" \
             --base-url "${GATE_BASE_URL:-https://dl.903333.xyz}" \
+            --mirror-base "${GATE_MIRROR_BASE:-https://github.com/skykov/gate-dist/releases/download/v${GATE_VERSION#v}}" \
             --require "windows:x64-v2,android:arm64-v8a"
           cat dist/latest.json
 

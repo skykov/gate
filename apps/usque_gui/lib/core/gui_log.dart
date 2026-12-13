@@ -48,6 +48,10 @@ class GuiLog {
       base = home.isEmpty
           ? ''
           : '$home/Library/Logs/Gate';
+    } else if (Platform.isAndroid || Platform.isIOS) {
+      // The mobile app has no HOME worth writing to; the app cache directory is
+      // the only writable place, and it travels with a diagnostics export.
+      base = '${Directory.systemTemp.path}${Platform.pathSeparator}gate-logs';
     } else {
       final home = Platform.environment['HOME'] ?? '';
       base = home.isEmpty ? '' : '$home/.local/state/gate/logs';

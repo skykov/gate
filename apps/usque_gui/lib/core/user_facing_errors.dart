@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../services/engine_client.dart';
+import '../services/update_downloader.dart';
 import 'app_strings.dart';
 import 'proton_strings.dart';
 
@@ -13,6 +14,10 @@ import 'proton_strings.dart';
 String userFacingError(AppStrings strings, Object error) {
   if (error is TimeoutException) return strings.get('operation_timeout');
   return switch (error) {
+    // The download message names a file, a host or a status code, so the user
+    // only sees the class of failure; the token is stable and carries no path.
+    UpdateDownloadException() =>
+      '${strings.get('operation_failed')} [${error.code}]',
     EngineException() => userFacingFailure(
       strings,
       code: error.code,

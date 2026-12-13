@@ -93,6 +93,15 @@ def main() -> int:
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="public base url for downloads")
     parser.add_argument("--files-path", default="files", help="path segment holding the packages")
     parser.add_argument(
+        "--mirror-base",
+        default="",
+        help=(
+            "download base url used instead of <base-url>/<files-path>; the origin "
+            "host tops out at a few kilobytes per second, so artifacts are served "
+            "from a release mirror while notes and the manifest stay here"
+        ),
+    )
+    parser.add_argument(
         "--notes-url",
         default="",
         help="release notes url; defaults to <base-url>/notes/<version>",
@@ -107,6 +116,7 @@ def main() -> int:
         return 2
 
     base = args.base_url.rstrip("/")
+    download_base = args.mirror_base.rstrip("/") or f"{base}/{args.files_path}"
     artifacts: list[dict] = []
     skipped: list[str] = []
     for path in sorted(dist.rglob("*")):
@@ -126,7 +136,7 @@ def main() -> int:
                 "platform": platform,
                 "variant": variant,
                 "name": name,
-                "url": f"{base}/{args.files_path}/{name}",
+                "url": f"{download_base}/{name}",
                 "size": size,
                 "sha256": sha256,
             }

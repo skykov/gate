@@ -43,9 +43,14 @@ class UpdateDownloadCancelled implements Exception {
 }
 
 class UpdateDownloadException implements Exception {
-  const UpdateDownloadException(this.message);
+  const UpdateDownloadException(this.message, {this.code = 'download_failed'});
 
   final String message;
+
+  /// Stable, non-sensitive token that names the failure class. The message
+  /// itself never reaches the user, so this is what the banner and the log
+  /// carry when a download fails on a device we cannot inspect.
+  final String code;
 
   @override
   String toString() => message;
@@ -119,6 +124,7 @@ class UpdateDownloader {
       if (contentLength >= 0 && contentLength != package.size) {
         throw const UpdateDownloadException(
           'The downloaded package size did not match the release metadata.',
+          code: 'size_mismatch',
         );
       }
       sink = _sinkFactory(partial);
@@ -130,6 +136,7 @@ class UpdateDownloader {
         if (downloaded > package.size) {
           throw const UpdateDownloadException(
             'The downloaded package exceeded its declared size.',
+            code: 'size_exceeded',
           );
         }
         sink.add(chunk);
@@ -142,6 +149,7 @@ class UpdateDownloader {
       if (downloaded != package.size) {
         throw const UpdateDownloadException(
           'The downloaded package ended before its declared size.',
+          code: 'size_truncated',
         );
       }
       retainPartial = true;
@@ -153,7 +161,10 @@ class UpdateDownloader {
       primaryFailure = error;
       if (cancellation.isCancelled) throw const UpdateDownloadCancelled();
       if (error is UpdateDownloadException) rethrow;
-      throw UpdateDownloadException('The update download failed: $error');
+      throw UpdateDownloadException(
+        'The update download failed: $error',
+        code: 'transport_${error.runtimeType}',
+      );
     } finally {
       Object? cleanupFailure;
       StackTrace? cleanupStack;
@@ -195,6 +206,7 @@ class UpdateDownloader {
     if (partial.path != expectedPartial.path || !await partial.exists()) {
       throw const UpdateDownloadException(
         'The verified update partial file was no longer available.',
+        code: 'partial_missing',
       );
     }
     final destination = File(
@@ -255,6 +267,7 @@ class UpdateDownloader {
         await response.timeout(responseTimeout).drain<void>();
         throw UpdateDownloadException(
           'The update server returned HTTP ${response.statusCode}.',
+          code: 'http_${response.statusCode}',
         );
       }
       return response;
@@ -343,9 +356,21 @@ class UpdateDownloader {
           package.name ==
               'usque-${segments[4]}-${package.platform}-${package.variant}'
                   '${package.name.substring(package.name.lastIndexOf('.'))}';
-      if (!selfHostedAsset && !exactRepositoryAsset) {
+      // A release asset mirrored onto any repository is accepted as long as the
+      // URL still ends in exactly the declared asset name; the download host
+      // itself is the slow part on a phone, so a fast mirror must be usable
+      // without weakening the name check.
+      final mirroredReleaseAsset =
+          uri != null &&
+          uri.host.toLowerCase() == 'github.com' &&
+          segments.length == 6 &&
+          segments[2] == 'releases' &&
+          segments[3] == 'download' &&
+          segments[5] == package.name;
+      if (!selfHostedAsset && !exactRepositoryAsset && !mirroredReleaseAsset) {
         throw const UpdateDownloadException(
           'The update package was not an exact release asset.',
+          code: 'asset_mismatch',
         );
       }
     }
