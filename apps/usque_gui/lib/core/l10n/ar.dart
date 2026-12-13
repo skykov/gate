@@ -352,7 +352,7 @@ const Map<String, String> kArCatalog = <String, String>{
       'تحقق من مشكلات الاتصال وصدّر السجلات وأدِر البيانات المحلية.',
   'engine_status': 'معلومات الاتصال',
   'version': 'الإصدار',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'السجلات المحلية',
   'export_diagnostics': 'تصدير حزمة التشخيص',
   'diagnostics_saved': 'تم حفظ حزمة التشخيص في',
@@ -550,6 +550,9 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'هذا التثبيت لا يستطيع تحديث نفسه',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'تعذّر على Gate تشغيل برنامج التحديث',
   'diag_fail_ENGINE_UNAVAILABLE': 'خدمة الاتصال غير متاحة',
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'تعذّر تحديث عناوين نقاط النهاية المحفوظة',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'فشلت إعادة المحاولة على العناوين المحفوظة',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'لا يستطيع نظام Linux هذا تطبيق إعدادات VPN',
   'diag_fail_AGENT_UNREACHABLE':
       'تعذّر الوصول إلى خدمة شبكة النظام الخاصة بـ Gate',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'خدمة VPN غير متاحة',

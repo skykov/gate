@@ -363,7 +363,7 @@ const Map<String, String> kNlCatalog = <String, String>{
       'Controleer verbindingsproblemen, exporteer logboeken en beheer lokale gegevens.',
   'engine_status': 'Verbindingsinformatie',
   'version': 'Versie',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'Lokale logboeken',
   'export_diagnostics': 'Diagnostisch pakket exporteren',
   'diagnostics_saved': 'Diagnostisch pakket opgeslagen in',
@@ -567,6 +567,9 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Deze installatie kan zichzelf niet bijwerken',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate kon het updateprogramma niet starten',
   'diag_fail_ENGINE_UNAVAILABLE':
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'De opgeslagen adressen konden niet worden vernieuwd',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Opnieuw proberen met de opgeslagen adressen is mislukt',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'Dit Linux-systeem kan de VPN-instellingen niet toepassen',
       'Verbindingsdienst van Gate niet beschikbaar',
   'diag_fail_AGENT_UNREACHABLE':
       'De systeemnetwerkdienst van Gate is niet bereikbaar',

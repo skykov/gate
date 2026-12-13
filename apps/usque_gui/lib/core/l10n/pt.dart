@@ -364,7 +364,7 @@ const Map<String, String> kPtCatalog = <String, String>{
       'Verifique problemas de conexão, exporte registros e gerencie os dados locais.',
   'engine_status': 'Informações da conexão',
   'version': 'Versão',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'Logs locais',
   'export_diagnostics': 'Exportar pacote de diagnóstico',
   'diagnostics_saved': 'Pacote de diagnóstico salvo em',
@@ -569,6 +569,9 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Esta instalação não consegue se atualizar sozinha',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'O Gate não conseguiu iniciar o atualizador',
   'diag_fail_ENGINE_UNAVAILABLE': 'Serviço de conexão do Gate indisponível',
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Não foi possível atualizar os endereços guardados',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Falhou a nova tentativa com os endereços guardados',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'Este sistema Linux não consegue aplicar as definições de VPN',
   'diag_fail_AGENT_UNREACHABLE':
       'Não foi possível contatar o serviço de rede do sistema do Gate',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'Serviço VPN indisponível',

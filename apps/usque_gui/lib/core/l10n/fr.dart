@@ -371,7 +371,7 @@ const Map<String, String> kFrCatalog = <String, String>{
       'Vérifiez les problèmes de connexion, exportez les journaux et gérez les données locales.',
   'engine_status': 'Informations de connexion',
   'version': 'Version',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'Journaux locaux',
   'export_diagnostics': 'Exporter l’archive de diagnostic',
   'diagnostics_saved': 'Archive de diagnostic enregistrée dans',
@@ -580,6 +580,9 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Cette installation ne peut pas se mettre à jour seule',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate n\'a pas pu lancer le programme de mise à jour',
   'diag_fail_ENGINE_UNAVAILABLE': 'Service de connexion Gate indisponible',
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Les adresses d’extrémité enregistrées n’ont pas pu être actualisées',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'La nouvelle tentative avec les adresses enregistrées a échoué',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'Ce système Linux ne peut pas appliquer les réglages VPN',
   'diag_fail_AGENT_UNREACHABLE':
       'Impossible de joindre le service réseau système d’Gate',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'Service VPN indisponible',

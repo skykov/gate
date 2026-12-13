@@ -368,7 +368,7 @@ const Map<String, String> kDeCatalog = <String, String>{
       'Verbindungsprobleme prüfen, Protokolle exportieren und lokale Daten verwalten.',
   'engine_status': 'Verbindungsinformationen',
   'version': 'Version',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'Lokale Protokolle',
   'export_diagnostics': 'Diagnosepaket exportieren',
   'diagnostics_saved': 'Diagnosepaket gespeichert unter',
@@ -574,6 +574,9 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Diese Installation kann sich nicht selbst aktualisieren',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate konnte das Update-Programm nicht starten',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate-Verbindungsdienst nicht verfügbar',
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Die gespeicherten Endpunkt-Adressen konnten nicht aktualisiert werden',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Der erneute Versuch mit den gespeicherten Endpunkt-Adressen ist fehlgeschlagen',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'Dieses Linux-System kann die VPN-Einstellungen nicht anwenden',
   'diag_fail_AGENT_UNREACHABLE':
       'Gates Systemnetzwerkdienst ist nicht erreichbar',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'VPN-Dienst nicht verfügbar',

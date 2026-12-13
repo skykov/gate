@@ -367,7 +367,7 @@ const Map<String, String> kEsCatalog = <String, String>{
       'Revisa problemas de conexión, exporta registros y administra los datos locales.',
   'engine_status': 'Información de conexión',
   'version': 'Versión',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'Registros locales',
   'export_diagnostics': 'Exportar paquete de diagnóstico',
   'diagnostics_saved': 'Paquete de diagnóstico guardado en',
@@ -574,6 +574,9 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Esta instalación no puede actualizarse por sí sola',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate no pudo iniciar el actualizador',
   'diag_fail_ENGINE_UNAVAILABLE': 'Servicio de conexión de Gate no disponible',
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'No se pudieron actualizar las direcciones guardadas',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Falló el reintento con las direcciones guardadas',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'Este sistema Linux no puede aplicar los ajustes de VPN',
   'diag_fail_AGENT_UNREACHABLE':
       'No se puede contactar con el servicio de red del sistema de Gate',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'Servicio VPN no disponible',

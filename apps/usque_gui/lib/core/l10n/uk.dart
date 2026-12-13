@@ -360,7 +360,7 @@ const Map<String, String> kUkCatalog = <String, String>{
       'Перевірте проблеми зі з’єднанням, експортуйте журнали та керуйте локальними даними.',
   'engine_status': 'Відомості про з’єднання',
   'version': 'Версія',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'Локальні журнали',
   'export_diagnostics': 'Експортувати діагностичний пакет',
   'diagnostics_saved': 'Діагностичний пакет збережено до',
@@ -564,6 +564,9 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Ця інсталяція не може оновлюватися сама',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate не вдалося запустити програму оновлення',
   'diag_fail_ENGINE_UNAVAILABLE': 'Служба з’єднання Gate недоступна',
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Не вдалося оновити збережені адреси',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Не вдалося повторити спробу зі збереженими адресами',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'Ця система Linux не може застосувати налаштування VPN',
   'diag_fail_AGENT_UNREACHABLE':
       'Не вдалося зв’язатися із системною мережевою службою Gate',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'Служба VPN недоступна',

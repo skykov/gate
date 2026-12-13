@@ -14,9 +14,9 @@ on:
   workflow_dispatch:
     inputs:
       version:
-        description: "Version stamped into the artefact names, e.g. 1.0.13"
+        description: "Version stamped into the artefact names, e.g. 1.0.14"
         required: true
-        default: "1.0.13"
+        default: "1.0.14"
       only:
         description: "Which job to run"
         required: false

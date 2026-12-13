@@ -358,7 +358,7 @@ const Map<String, String> kFaCatalog = <String, String>{
       'مشکلات اتصال را بررسی کنید، گزارش‌ها را خروجی بگیرید و داده‌های محلی را مدیریت کنید.',
   'engine_status': 'اطلاعات اتصال',
   'version': 'نسخه',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'گزارش‌های محلی',
   'export_diagnostics': 'صادر کردن بستهٔ عیب‌یابی',
   'diagnostics_saved': 'بستهٔ عیب‌یابی در این مسیر ذخیره شد:',
@@ -560,6 +560,9 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'این نصب نمی‌تواند خودش را به‌روزرسانی کند',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate نتوانست برنامه به‌روزرسانی را اجرا کند',
   'diag_fail_ENGINE_UNAVAILABLE': 'سرویس اتصال در دسترس نیست',
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'نشانیهای ذخیرهشده بهروزرسانی نشد',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'تلاش دوباره با نشانیهای ذخیرهشده ناموفق بود',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'این سیستم لینوکس نمیتواند تنظیمات VPN را اعمال کند',
   'diag_fail_AGENT_UNREACHABLE':
       'ارتباط با سرویس شبکهٔ سیستمی Gate برقرار نشد',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'سرویس VPN در دسترس نیست',

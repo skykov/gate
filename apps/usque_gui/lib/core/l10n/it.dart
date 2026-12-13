@@ -368,7 +368,7 @@ const Map<String, String> kItCatalog = <String, String>{
       'Controlla i problemi di connessione, esporta i registri e gestisci i dati locali.',
   'engine_status': 'Informazioni sulla connessione',
   'version': 'Versione',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'Log locali',
   'export_diagnostics': 'Esporta pacchetto diagnostico',
   'diagnostics_saved': 'Pacchetto diagnostico salvato in',
@@ -578,6 +578,9 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Questa installazione non può aggiornarsi da sola',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate non è riuscito ad avviare il programma di aggiornamento',
   'diag_fail_ENGINE_UNAVAILABLE':
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Impossibile aggiornare gli indirizzi salvati',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Nuovo tentativo con gli indirizzi salvati non riuscito',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'Questo sistema Linux non può applicare le impostazioni VPN',
       'Servizio di connessione Gate non disponibile',
   'diag_fail_AGENT_UNREACHABLE':
       'Impossibile contattare il servizio di rete di sistema di Gate',

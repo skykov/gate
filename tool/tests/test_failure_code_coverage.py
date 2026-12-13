@@ -14,6 +14,8 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 CATALOG = ROOT / "apps/usque_gui/lib/core/l10n/en.dart"
+CONTRACT = ROOT / "apps/usque_gui/lib/core/diagnostics_contract_generated.dart"
+PROTON = ROOT / "apps/usque_gui/lib/core/proton_strings.dart"
 
 # Not reachable from a user action: the tray sends it over IPC and the client
 # only echoes it back into the log.
@@ -42,6 +44,17 @@ def thrown_codes() -> set[str]:
     return found
 
 
+def contract_failure_codes() -> set[str]:
+    text = CONTRACT.read_text(encoding="utf-8")
+    block = re.search(r"failureCodes = <String>\{(.*?)\};", text, re.S)
+    assert block is not None, "the contract no longer declares failureCodes"
+    return set(re.findall(r"'([A-Z0-9_]+)'", block.group(1)))
+
+
+def proton_codes() -> set[str]:
+    return set(re.findall(r"'([A-Z0-9_]+)'", PROTON.read_text(encoding="utf-8")))
+
+
 class FailureCodeCoverageTest(unittest.TestCase):
     def test_every_thrown_code_has_a_name(self) -> None:
         unnamed = sorted(thrown_codes() - named_codes() - INTERNAL)
@@ -61,6 +74,18 @@ class FailureCodeCoverageTest(unittest.TestCase):
         self.assertIn("'diag_fix_default'", source)
         for code in ("CHAIN_FILE_TOO_LARGE", "UPDATE_PACKAGE_INVALID"):
             self.assertIn(f"'{code}'", source)
+
+    def test_every_diagnostic_failure_has_a_title(self) -> None:
+        # The diagnostics page is where the banner sends people; a code without
+        # a title there reads "operation failed" at the exact moment someone is
+        # trying to find out what failed.
+        unnamed = sorted(contract_failure_codes() - named_codes() - proton_codes())
+        self.assertEqual(
+            unnamed,
+            [],
+            "the diagnostics page cannot name these failures: "
+            + ", ".join(unnamed),
+        )
 
 
 if __name__ == "__main__":

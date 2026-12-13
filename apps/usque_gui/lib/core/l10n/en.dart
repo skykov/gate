@@ -356,7 +356,7 @@ const Map<String, String> kEnCatalog = <String, String>{
       'Check connection problems, export logs and manage local data.',
   'engine_status': 'Connection information',
   'version': 'Version',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'Local logs',
   'export_diagnostics': 'Export diagnostic bundle',
   'diagnostics_saved': 'Diagnostic bundle saved to',
@@ -559,6 +559,9 @@ const Map<String, String> kEnCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'This installation cannot update itself',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate could not start the updater',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate connection service unavailable',
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'The saved endpoint addresses could not be refreshed',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Retrying the saved endpoint addresses failed',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'This Linux system cannot apply the VPN settings',
   'diag_fail_AGENT_UNREACHABLE':
       'Cannot reach the Gate system network service',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'VPN service unavailable',

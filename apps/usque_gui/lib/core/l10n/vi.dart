@@ -356,7 +356,7 @@ const Map<String, String> kViCatalog = <String, String>{
       'Kiểm tra sự cố kết nối, xuất nhật ký và quản lý dữ liệu cục bộ.',
   'engine_status': 'Thông tin kết nối',
   'version': 'Phiên bản',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'Nhật ký cục bộ',
   'export_diagnostics': 'Xuất gói chẩn đoán',
   'diagnostics_saved': 'Đã lưu gói chẩn đoán vào',
@@ -559,6 +559,9 @@ const Map<String, String> kViCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Cách cài đặt này không thể tự cập nhật',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate không khởi chạy được trình cập nhật',
   'diag_fail_ENGINE_UNAVAILABLE': 'Dịch vụ kết nối không khả dụng',
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Không thể làm mới địa chỉ endpoint đã lưu',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Thử lại địa chỉ đã lưu không thành công',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'Hệ thống Linux này không thể áp dụng cài đặt VPN',
   'diag_fail_AGENT_UNREACHABLE':
       'Không thể liên lạc với dịch vụ mạng hệ thống của Gate',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'Dịch vụ VPN không khả dụng',

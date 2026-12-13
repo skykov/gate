@@ -359,7 +359,7 @@ const Map<String, String> kIdCatalog = <String, String>{
       'Periksa masalah koneksi, ekspor log, dan kelola data lokal.',
   'engine_status': 'Informasi koneksi',
   'version': 'Versi',
-  'app_version': 'Gate 1.0.13',
+  'app_version': 'Gate 1.0.14',
   'logs': 'Log lokal',
   'export_diagnostics': 'Ekspor bundel diagnostik',
   'diagnostics_saved': 'Bundel diagnostik disimpan ke',
@@ -560,6 +560,9 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Pemasangan ini tidak dapat memperbarui dirinya sendiri',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate tidak dapat menjalankan program pembaruan',
   'diag_fail_ENGINE_UNAVAILABLE': 'Layanan koneksi Gate tidak tersedia',
+  'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Alamat endpoint tersimpan tidak dapat diperbarui',
+  'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Percobaan ulang alamat tersimpan gagal',
+  'diag_fail_LINUX_PLATFORM_FAILED': 'Sistem Linux ini tidak dapat menerapkan pengaturan VPN',
   'diag_fail_AGENT_UNREACHABLE':
       'Layanan jaringan sistem Gate tidak dapat dihubungi',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'Layanan VPN tidak tersedia',
