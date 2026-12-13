@@ -159,6 +159,9 @@ String userFacingFailure(
       final remediation = switch (code) {
         'H3_DATAGRAM_UNAVAILABLE' => 'diag_fix_try_http2',
         'APP_DATA_UNAVAILABLE' => 'diag_fix_check_app_data',
+        'ENGINE_BINARY_MISSING' ||
+        'ENGINE_START_FAILED' ||
+        'ENGINE_START_TIMEOUT' => 'diag_fix_check_engine_files',
         _ => 'diag_fix_default',
       };
       return '$title\n${strings.get(remediation)}';

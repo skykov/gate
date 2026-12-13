@@ -363,7 +363,7 @@ const Map<String, String> kNlCatalog = <String, String>{
       'Controleer verbindingsproblemen, exporteer logboeken en beheer lokale gegevens.',
   'engine_status': 'Verbindingsinformatie',
   'version': 'Versie',
-  'app_version': 'Gate 1.0.10',
+  'app_version': 'Gate 1.0.11',
   'logs': 'Lokale logboeken',
   'export_diagnostics': 'Diagnostisch pakket exporteren',
   'diagnostics_saved': 'Diagnostisch pakket opgeslagen in',
@@ -552,6 +552,10 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_check_protection_dns_path': 'DNS-pad',
   'diag_check_protection_route_ownership': 'Netwerkroutes beheerd door Gate',
   'diag_check_protection_recovery_journal': 'Hersteljournaal',
+  'diag_fail_ENGINE_BINARY_MISSING': 'Het verbindingsprogramma ontbreekt',
+  'diag_fail_ENGINE_START_FAILED': 'Het verbindingsprogramma kon niet starten',
+  'diag_fail_ENGINE_START_TIMEOUT': 'Het starten van het verbindingsprogramma is verlopen',
+  'diag_fix_check_engine_files': 'Controleer of antivirus de programma\'s van Gate in quarantaine heeft gezet. Heb je net een archief uitgepakt, download dan het volledige pakket opnieuw en installeer het over de bestaande map.',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Verbindingsdienst van Gate niet beschikbaar',
   'diag_fail_AGENT_UNREACHABLE':

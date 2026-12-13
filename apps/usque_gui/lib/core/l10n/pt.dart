@@ -364,7 +364,7 @@ const Map<String, String> kPtCatalog = <String, String>{
       'Verifique problemas de conexão, exporte registros e gerencie os dados locais.',
   'engine_status': 'Informações da conexão',
   'version': 'Versão',
-  'app_version': 'Gate 1.0.10',
+  'app_version': 'Gate 1.0.11',
   'logs': 'Logs locais',
   'export_diagnostics': 'Exportar pacote de diagnóstico',
   'diagnostics_saved': 'Pacote de diagnóstico salvo em',
@@ -554,6 +554,10 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diag_check_protection_route_ownership':
       'Rotas de rede gerenciadas pelo Gate',
   'diag_check_protection_recovery_journal': 'Diário de recuperação',
+  'diag_fail_ENGINE_BINARY_MISSING': 'O serviço de conexão está ausente',
+  'diag_fail_ENGINE_START_FAILED': 'Não foi possível iniciar o serviço de conexão',
+  'diag_fail_ENGINE_START_TIMEOUT': 'O início do serviço de conexão expirou',
+  'diag_fix_check_engine_files': 'Verifique se o antivírus colocou os arquivos do Gate em quarentena. Se acabou de extrair um arquivo, baixe o pacote completo novamente e instale sobre a pasta existente.',
   'diag_fail_ENGINE_UNAVAILABLE': 'Serviço de conexão do Gate indisponível',
   'diag_fail_AGENT_UNREACHABLE':
       'Não foi possível contatar o serviço de rede do sistema do Gate',

@@ -450,4 +450,28 @@ void main() {
       expect(message, isNot(contains(strings.get('diag_fix_default'))));
     }
   });
+
+  test('a quarantined engine points at the program files, not a retry', () {
+    const codes = <String>[
+      'ENGINE_BINARY_MISSING',
+      'ENGINE_START_FAILED',
+      'ENGINE_START_TIMEOUT',
+    ];
+    for (final id in kCatalogs.keys) {
+      final parts = id.split('_');
+      final strings = AppStrings(
+        LocalePreference.system,
+        systemLocale: Locale(parts.first, parts.length > 1 ? parts[1] : null),
+      );
+      for (final code in codes) {
+        final message = userFacingFailure(strings, code: code);
+        expect(
+          message,
+          '${strings.get('diag_fail_$code')}\n'
+          '${strings.get('diag_fix_check_engine_files')}',
+          reason: '$id/$code',
+        );
+      }
+    }
+  });
 }

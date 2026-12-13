@@ -360,7 +360,7 @@ const Map<String, String> kUkCatalog = <String, String>{
       'Перевірте проблеми зі з’єднанням, експортуйте журнали та керуйте локальними даними.',
   'engine_status': 'Відомості про з’єднання',
   'version': 'Версія',
-  'app_version': 'Gate 1.0.10',
+  'app_version': 'Gate 1.0.11',
   'logs': 'Локальні журнали',
   'export_diagnostics': 'Експортувати діагностичний пакет',
   'diagnostics_saved': 'Діагностичний пакет збережено до',
@@ -549,6 +549,10 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_check_protection_route_ownership':
       'Мережеві маршрути під керуванням Gate',
   'diag_check_protection_recovery_journal': 'Журнал відновлення',
+  'diag_fail_ENGINE_BINARY_MISSING': 'Відсутня програма служби з’єднання',
+  'diag_fail_ENGINE_START_FAILED': 'Не вдалося запустити службу з’єднання',
+  'diag_fail_ENGINE_START_TIMEOUT': 'Час очікування запуску служби з’єднання вичерпано',
+  'diag_fix_check_engine_files': 'Перевірте, чи антивірус не помістив файли Gate у карантин. Якщо ви щойно розпакували архів, завантажте повний пакет ще раз і встановіть його поверх наявної теки.',
   'diag_fail_ENGINE_UNAVAILABLE': 'Служба з’єднання Gate недоступна',
   'diag_fail_AGENT_UNREACHABLE':
       'Не вдалося зв’язатися із системною мережевою службою Gate',

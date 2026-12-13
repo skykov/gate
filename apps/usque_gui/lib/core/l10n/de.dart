@@ -368,7 +368,7 @@ const Map<String, String> kDeCatalog = <String, String>{
       'Verbindungsprobleme prüfen, Protokolle exportieren und lokale Daten verwalten.',
   'engine_status': 'Verbindungsinformationen',
   'version': 'Version',
-  'app_version': 'Gate 1.0.10',
+  'app_version': 'Gate 1.0.11',
   'logs': 'Lokale Protokolle',
   'export_diagnostics': 'Diagnosepaket exportieren',
   'diagnostics_saved': 'Diagnosepaket gespeichert unter',
@@ -559,6 +559,10 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_check_protection_route_ownership':
       'Von Gate verwaltete Netzwerkrouten',
   'diag_check_protection_recovery_journal': 'Wiederherstellungsjournal',
+  'diag_fail_ENGINE_BINARY_MISSING': 'Das Verbindungsdienst-Programm fehlt',
+  'diag_fail_ENGINE_START_FAILED': 'Der Verbindungsdienst konnte nicht gestartet werden',
+  'diag_fail_ENGINE_START_TIMEOUT': 'Zeitüberschreitung beim Start des Verbindungsdienstes',
+  'diag_fix_check_engine_files': 'Prüfen Sie, ob Antivirus die Programmdateien von Gate in Quarantäne verschoben hat. Wenn Sie gerade ein Archiv entpackt haben, laden Sie das vollständige Paket erneut herunter und installieren Sie es über den vorhandenen Ordner.',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate-Verbindungsdienst nicht verfügbar',
   'diag_fail_AGENT_UNREACHABLE':
       'Gates Systemnetzwerkdienst ist nicht erreichbar',

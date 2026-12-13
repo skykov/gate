@@ -364,7 +364,7 @@ const Map<String, String> kPlCatalog = <String, String>{
       'Sprawdzaj problemy z połączeniem, eksportuj dzienniki i zarządzaj danymi lokalnymi.',
   'engine_status': 'Informacje o połączeniu',
   'version': 'Wersja',
-  'app_version': 'Gate 1.0.10',
+  'app_version': 'Gate 1.0.11',
   'logs': 'Dzienniki lokalne',
   'export_diagnostics': 'Eksportuj pakiet diagnostyczny',
   'diagnostics_saved': 'Pakiet diagnostyczny zapisano w',
@@ -552,6 +552,10 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diag_check_protection_route_ownership':
       'Trasy sieciowe zarządzane przez Gate',
   'diag_check_protection_recovery_journal': 'Dziennik odzyskiwania',
+  'diag_fail_ENGINE_BINARY_MISSING': 'Brak programu usługi połączenia',
+  'diag_fail_ENGINE_START_FAILED': 'Nie udało się uruchomić usługi połączenia',
+  'diag_fail_ENGINE_START_TIMEOUT': 'Przekroczono czas uruchamiania usługi połączenia',
+  'diag_fix_check_engine_files': 'Sprawdź, czy program antywirusowy nie przeniósł plików Gate do kwarantanny. Jeśli właśnie rozpakowano archiwum, pobierz ponownie pełny pakiet i zainstaluj go w istniejącym folderze.',
   'diag_fail_ENGINE_UNAVAILABLE': 'Usługa połączenia Gate jest niedostępna',
   'diag_fail_AGENT_UNREACHABLE':
       'Nie można połączyć się z systemową usługą sieciową Gate',

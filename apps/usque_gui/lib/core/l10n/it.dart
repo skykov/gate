@@ -368,7 +368,7 @@ const Map<String, String> kItCatalog = <String, String>{
       'Controlla i problemi di connessione, esporta i registri e gestisci i dati locali.',
   'engine_status': 'Informazioni sulla connessione',
   'version': 'Versione',
-  'app_version': 'Gate 1.0.10',
+  'app_version': 'Gate 1.0.11',
   'logs': 'Log locali',
   'export_diagnostics': 'Esporta pacchetto diagnostico',
   'diagnostics_saved': 'Pacchetto diagnostico salvato in',
@@ -563,6 +563,10 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_check_protection_dns_path': 'Percorso DNS',
   'diag_check_protection_route_ownership': 'Percorsi di rete gestiti da Gate',
   'diag_check_protection_recovery_journal': 'Registro di ripristino',
+  'diag_fail_ENGINE_BINARY_MISSING': 'Manca il programma del servizio di connessione',
+  'diag_fail_ENGINE_START_FAILED': 'Impossibile avviare il servizio di connessione',
+  'diag_fail_ENGINE_START_TIMEOUT': 'Timeout durante l\'avvio del servizio di connessione',
+  'diag_fix_check_engine_files': 'Verifica se l\'antivirus ha messo in quarantena i file di Gate. Se hai appena estratto un archivio, scarica di nuovo il pacchetto completo e installalo sopra la cartella esistente.',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Servizio di connessione Gate non disponibile',
   'diag_fail_AGENT_UNREACHABLE':

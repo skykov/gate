@@ -367,7 +367,7 @@ const Map<String, String> kEsCatalog = <String, String>{
       'Revisa problemas de conexión, exporta registros y administra los datos locales.',
   'engine_status': 'Información de conexión',
   'version': 'Versión',
-  'app_version': 'Gate 1.0.10',
+  'app_version': 'Gate 1.0.11',
   'logs': 'Registros locales',
   'export_diagnostics': 'Exportar paquete de diagnóstico',
   'diagnostics_saved': 'Paquete de diagnóstico guardado en',
@@ -559,6 +559,10 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_check_protection_route_ownership':
       'Rutas de red administradas por Gate',
   'diag_check_protection_recovery_journal': 'Diario de recuperación',
+  'diag_fail_ENGINE_BINARY_MISSING': 'Falta el servicio de conexión',
+  'diag_fail_ENGINE_START_FAILED': 'No se pudo iniciar el servicio de conexión',
+  'diag_fail_ENGINE_START_TIMEOUT': 'Se agotó el tiempo de inicio del servicio de conexión',
+  'diag_fix_check_engine_files': 'Comprueba si el antivirus puso en cuarentena los archivos de Gate. Si acabas de extraer un archivo, descarga de nuevo el paquete completo e instálalo sobre la carpeta existente.',
   'diag_fail_ENGINE_UNAVAILABLE': 'Servicio de conexión de Gate no disponible',
   'diag_fail_AGENT_UNREACHABLE':
       'No se puede contactar con el servicio de red del sistema de Gate',
