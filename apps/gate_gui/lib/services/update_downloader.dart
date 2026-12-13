@@ -362,29 +362,28 @@ class UpdateDownloader {
         segments[0] == 'files' &&
         segments[1] == package.name &&
         _approvedDownloadHosts.contains(uri.host.toLowerCase());
-    final exactRepositoryAsset =
-        uri != null &&
-        segments.length == 6 &&
-        segments[0] == 'GeorgeXie2333' &&
-        segments[1] == 'gate-app' &&
-        segments[2] == 'releases' &&
-        segments[3] == 'download' &&
-        segments[5] == package.name &&
-        package.name ==
-            'usque-${segments[4]}-${package.platform}-${package.variant}'
-                '${package.name.substring(package.name.lastIndexOf('.'))}';
     // A release asset mirrored onto any repository is accepted as long as the
     // URL still ends in exactly the declared asset name; the download host
     // itself is the slow part on a phone, so a fast mirror must be usable
     // without weakening the name check.
-    final mirroredReleaseAsset =
+    //
+    // Two shapes reach the same file: a pinned tag
+    // (`/<owner>/<repo>/releases/download/<tag>/<name>`) and the moving alias
+    // (`/<owner>/<repo>/releases/latest/download/<name>`). Both are a plain
+    // redirect to an object URL, so neither is more trustworthy than the other.
+    // Both shapes carry six segments: `[owner, repo, releases, download, tag,
+    // file]` and `[owner, repo, releases, latest, download, file]`.
+    final genericReleaseAsset =
         uri != null &&
         uri.host.toLowerCase() == 'github.com' &&
         segments.length == 6 &&
+        segments[0].isNotEmpty &&
+        segments[1].isNotEmpty &&
         segments[2] == 'releases' &&
-        segments[3] == 'download' &&
-        segments[5] == package.name;
-    return selfHostedAsset || exactRepositoryAsset || mirroredReleaseAsset;
+        segments[5] == package.name &&
+        ((segments[3] == 'download' && segments[4].isNotEmpty) ||
+            (segments[3] == 'latest' && segments[4] == 'download'));
+    return selfHostedAsset || genericReleaseAsset;
   }
 
   void _validateDownloadUri(Uri uri, {required bool initial}) {
