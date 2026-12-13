@@ -1,0 +1,85 @@
+# Gate — where everything lives
+
+Gate is a standalone product now: it no longer shares an identity with the
+project it grew out of. This page is the map for whoever picks it up next.
+
+## Source
+
+| What | Where |
+| --- | --- |
+| Repository | `https://github.com/skykov/gate` (branch `main`) |
+| Local checkout | `D:\DSH_Desktop_Work\usque-src` |
+| Windows engine crates | `crates/usque-*` (crate names are internal; the shipped binaries are `gate-*`) |
+| Flutter front end | `apps/usque_gui` (Dart package name `gate`) |
+| Android application id | `xyz.gate.vpn` |
+| iOS / macOS bundles | `xyz.gate.vpn` |
+
+The directory and crate names still say `usque`. That is deliberate: renaming a
+Rust crate rewrites every `use` path and every CI cache key for no user-visible
+gain. Everything a user can see — window titles, executable names, data folder,
+installer, tray menu, notifications — says Gate.
+
+## Building
+
+```powershell
+gh workflow run gate-build.yml -R skykov/gate --ref main -f version=1.0.8 -f only=all
+gh run list -R skykov/gate --limit 3
+gh run download <run-id> -R skykov/gate -D D:\DSH_Desktop_Work\_artifacts\gate-final-<run-id>
+```
+
+`only` accepts `all`, `windows`, `android`, `verify`. The Windows job also runs
+the update-helper regression tests, so a green run means the whole portable
+install path compiles and passes on a real MSVC toolchain.
+
+## Release artefacts
+
+| What | Where |
+| --- | --- |
+| Downloaded CI artefacts | `D:\DSH_Desktop_Work\_artifacts\gate-final-<run-id>` |
+| Curated release folder | `D:\DSH_Desktop_Work\_release\gate-<version>` |
+| Distribution mirror (GitHub Releases) | `https://github.com/skykov/gate-dist` |
+| Origin server | `ubuntu@168.107.49.56`, static root `/srv/gate-dist` |
+| Public base URL | `https://dl.903333.xyz` (Cloudflare in front, `no-store`) |
+| Installer script source | `packaging/windows/gate.iss` (Inno Setup 6) |
+
+The release folder holds the three packages plus the evidence that they are the
+ones CI produced: `latest.json`, `notes-<version>.html`,
+`package-verification.json` (signatures, CRCs, PE headers, content digests),
+`public-verification.txt` (sizes and hashes measured over the public URL) and
+`server-publication.json` (what the origin recorded when it swapped the files).
+
+## Publishing steps
+
+```powershell
+$py = 'C:\Users\wangx\AppData\Roaming\dsh-desktop\harness\dsh-runtimes\dsh-primary-runtime\dependencies\python\python.exe'
+& $py tool/gate_verify_release.py --release D:\DSH_Desktop_Work\_release\gate-<version>
+& $py tool/gate_release_notes.py --artifacts <artefact-dir> --version <version> --out <release-dir>\notes-<version>.html
+& $py tool/gate_deploy_stage.py --release <release-dir> --stage /tmp/gate-final-<run-id> --run <run-id>
+```
+
+1. `gate_verify_release.py` refuses to continue unless every package matches the
+   manifest it was published with.
+2. `gate_release_notes.py` writes the Chinese release page from the real file
+   sizes and hashes.
+3. `gate_deploy_stage.py` emits a bash script with hard size/hash assertions, an
+   atomic swap through temporary names, a rollback path and a backup under
+   `/srv/gate-backups/`. Copy the three packages to the server first (the origin
+   pulls them from the mirror at LAN speed), then run the script with `sudo -n`.
+4. Re-check the public URLs with `tool/gate_verify_release.py --url` or the
+   project's public-verification script; a green origin is not proof that
+   Cloudflare is serving the new bytes.
+
+## Keys and hosts
+
+| What | Where |
+| --- | --- |
+| SSH key for the origin | `D:\DSH_Desktop_Work\_tmp\gate_id` (copy of `gate_vps.key`, ACL-restricted) |
+| Android signing | CI secret `GATE_KEYSTORE_BASE64` + `GATE_KEYSTORE_PASSWORD`; without them CI generates a throwaway key, so the APK cannot upgrade an installed copy |
+| GitHub CLI | always pass `-R skykov/gate` (the checkout's `origin` still points at the upstream project) |
+
+## What changed in 1.0.8
+
+Gate owns `%LOCALAPPDATA%\Gate` outright. A pre-1.0.7 folder is ignored rather
+than migrated, so the first launch after this build starts with empty profiles —
+the intended behaviour for a new application. The update cache, the engine log
+and the GUI log all live under that one folder.
