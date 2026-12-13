@@ -634,9 +634,9 @@ const Map<String, String> kNlCatalog = <String, String>{
       'Exporteer een diagnostisch pakket en stuur het naar ondersteuning. Gevoelige gegevens worden verwijderd.',
   'diag_fix_retry': 'Probeer het binnenkort opnieuw.',
   'diag_fix_none': 'Geen actie vereist.',
-  'diag_fix_default':
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate kan de gegevensmap niet openen',
   'diag_fix_check_app_data': 'Controleer of antivirus of een beveiligingsbeleid verhindert dat Gate in je gebruikersmap schrijft en open Gate opnieuw.',
+  'diag_fix_default':
       'Probeer het opnieuw. Open bij aanhoudende problemen Diagnostiek en exporteer een diagnostisch pakket voor ondersteuning.',
   'diag_event_attempt_started': 'Verbindingspoging gestart',
   'diag_event_endpoint_resolved': 'Eindpuntadres opgelost',

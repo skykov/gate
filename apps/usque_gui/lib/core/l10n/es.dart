@@ -643,9 +643,9 @@ const Map<String, String> kEsCatalog = <String, String>{
       'Exporta un paquete de diagnóstico y envíalo al soporte. La información sensible se elimina.',
   'diag_fix_retry': 'Vuelve a intentarlo en breve.',
   'diag_fix_none': 'No se requiere ninguna acción.',
-  'diag_fix_default':
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate no puede abrir su carpeta de datos',
   'diag_fix_check_app_data': 'Comprueba si el antivirus o una política de seguridad impide que Gate escriba en tu carpeta de usuario y vuelve a abrir Gate.',
+  'diag_fix_default':
       'Inténtalo de nuevo. Si el problema persiste, abre Diagnóstico y exporta un paquete de diagnóstico para solicitar ayuda.',
   'diag_event_attempt_started': 'Intento de conexión iniciado',
   'diag_event_endpoint_resolved': 'Dirección del extremo resuelta',

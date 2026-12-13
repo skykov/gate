@@ -623,9 +623,9 @@ const Map<String, String> kIdCatalog = <String, String>{
       'Ekspor bundel diagnostik dan kirim ke dukungan. Informasi sensitif dihapus.',
   'diag_fix_retry': 'Coba lagi sebentar lagi.',
   'diag_fix_none': 'Tidak ada tindakan yang diperlukan.',
-  'diag_fix_default':
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate tidak dapat membuka folder datanya',
   'diag_fix_check_app_data': 'Periksa apakah antivirus atau kebijakan keamanan menghalangi Gate menulis ke folder pengguna Anda, lalu buka Gate lagi.',
+  'diag_fix_default':
       'Coba lagi. Jika masalah berlanjut, buka Diagnostik dan ekspor bundel diagnostik untuk meminta bantuan.',
   'diag_event_attempt_started': 'Percobaan koneksi dimulai',
   'diag_event_endpoint_resolved': 'Alamat endpoint berhasil diresolusi',

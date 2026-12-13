@@ -621,9 +621,9 @@ const Map<String, String> kEnCatalog = <String, String>{
       'Export a diagnostic bundle and send it to support. Sensitive information is removed.',
   'diag_fix_retry': 'Try again shortly.',
   'diag_fix_none': 'No action is required.',
-  'diag_fix_default':
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate cannot open its data folder',
   'diag_fix_check_app_data': 'Check whether antivirus or a security policy is blocking Gate from writing to your user folder, then open Gate again.',
+  'diag_fix_default':
       'Try again. If the problem persists, open Diagnostics and export a diagnostic bundle for support.',
   'diag_event_attempt_started': 'Connection attempt started',
   'diag_event_endpoint_resolved': 'Endpoint address resolved',

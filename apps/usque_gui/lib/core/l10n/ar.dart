@@ -611,9 +611,9 @@ const Map<String, String> kArCatalog = <String, String>{
       'صدّر حزمة تشخيص وأرسلها إلى الدعم. تُزال المعلومات الحساسة.',
   'diag_fix_retry': 'حاول مجددًا بعد قليل.',
   'diag_fix_none': 'لا يلزم أي إجراء.',
-  'diag_fix_default':
   'diag_fail_APP_DATA_UNAVAILABLE': 'لا يمكن لـ Gate فتح مجلد البيانات',
   'diag_fix_check_app_data': 'تحقق مما إذا كان برنامج مكافحة الفيروسات أو سياسة أمان يمنع Gate من الكتابة في مجلد المستخدم، ثم افتح Gate مرة أخرى.',
+  'diag_fix_default':
       'حاول مجددًا. إذا استمرت المشكلة، فافتح التشخيص وصدّر حزمة تشخيص لمشاركتها مع الدعم.',
   'diag_event_attempt_started': 'بدأت محاولة الاتصال',
   'diag_event_endpoint_resolved': 'حُلّ عنوان نقطة النهاية',

@@ -629,9 +629,9 @@ const Map<String, String> kTrCatalog = <String, String>{
       'Tanılama paketini dışa aktarıp desteğe gönderin. Hassas bilgiler kaldırılır.',
   'diag_fix_retry': 'Kısa süre sonra yeniden deneyin.',
   'diag_fix_none': 'İşlem gerekmez.',
-  'diag_fix_default':
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate veri klasörünü açamıyor',
   'diag_fix_check_app_data': 'Antivirüs veya bir güvenlik ilkesinin Gate\'in kullanıcı klasörüne yazmasını engelleyip engellemediğini denetleyin ve Gate\'i yeniden açın.',
+  'diag_fix_default':
       'Yeniden deneyin. Sorun sürerse Tanılama’yı açıp destek için bir tanılama paketi dışa aktarın.',
   'diag_event_attempt_started': 'Bağlantı denemesi başladı',
   'diag_event_endpoint_resolved': 'Uç nokta adresi çözümlendi',

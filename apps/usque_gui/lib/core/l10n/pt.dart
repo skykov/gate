@@ -634,9 +634,9 @@ const Map<String, String> kPtCatalog = <String, String>{
       'Exporte um pacote de diagnóstico e envie ao suporte. As informações sensíveis são removidas.',
   'diag_fix_retry': 'Tente novamente em breve.',
   'diag_fix_none': 'Nenhuma ação é necessária.',
-  'diag_fix_default':
   'diag_fail_APP_DATA_UNAVAILABLE': 'O Gate não consegue abrir a pasta de dados',
   'diag_fix_check_app_data': 'Verifique se o antivírus ou uma política de segurança impede o Gate de gravar na sua pasta de usuário e abra o Gate novamente.',
+  'diag_fix_default':
       'Tente novamente. Se o problema persistir, abra Diagnósticos e exporte um pacote de diagnóstico para pedir ajuda.',
   'diag_event_attempt_started': 'Tentativa de conexão iniciada',
   'diag_event_endpoint_resolved': 'Endereço do endpoint resolvido',

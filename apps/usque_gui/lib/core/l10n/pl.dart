@@ -636,9 +636,9 @@ const Map<String, String> kPlCatalog = <String, String>{
       'Wyeksportuj pakiet diagnostyczny i wyślij go do pomocy technicznej. Wrażliwe dane są usuwane.',
   'diag_fix_retry': 'Spróbuj ponownie za chwilę.',
   'diag_fix_none': 'Nie jest wymagane żadne działanie.',
-  'diag_fix_default':
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate nie może otworzyć folderu danych',
   'diag_fix_check_app_data': 'Sprawdź, czy program antywirusowy lub zasada zabezpieczeń nie blokuje zapisu Gate w Twoim folderze użytkownika, i otwórz Gate ponownie.',
+  'diag_fix_default':
       'Spróbuj ponownie. Jeśli problem pozostanie, otwórz Diagnostykę i wyeksportuj pakiet diagnostyczny, aby uzyskać pomoc.',
   'diag_event_attempt_started': 'Rozpoczęto próbę połączenia',
   'diag_event_endpoint_resolved': 'Rozwiązano adres punktu końcowego',

@@ -639,9 +639,9 @@ const Map<String, String> kDeCatalog = <String, String>{
       'Exportiere ein Diagnosepaket und sende es an den Support. Sensible Daten werden entfernt.',
   'diag_fix_retry': 'In Kürze erneut versuchen.',
   'diag_fix_none': 'Keine Aktion erforderlich.',
-  'diag_fix_default':
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate kann seinen Datenordner nicht öffnen',
   'diag_fix_check_app_data': 'Prüfen Sie, ob Antivirus oder eine Sicherheitsrichtlinie verhindert, dass Gate in Ihren Benutzerordner schreibt, und öffnen Sie Gate erneut.',
+  'diag_fix_default':
       'Versuche es erneut. Besteht das Problem weiter, öffne Diagnose und exportiere ein Diagnosepaket für den Support.',
   'diag_event_attempt_started': 'Verbindungsversuch gestartet',
   'diag_event_endpoint_resolved': 'Endpunktadresse aufgelöst',

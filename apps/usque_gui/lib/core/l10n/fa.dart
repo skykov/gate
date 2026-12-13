@@ -622,9 +622,9 @@ const Map<String, String> kFaCatalog = <String, String>{
       'بستهٔ عیب‌یابی را صادر کنید و برای پشتیبانی بفرستید. اطلاعات حساس حذف می‌شود.',
   'diag_fix_retry': 'کمی بعد دوباره تلاش کنید.',
   'diag_fix_none': 'اقدامی لازم نیست.',
-  'diag_fix_default':
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate نمی‌تواند پوشه داده خود را باز کند',
   'diag_fix_check_app_data': 'بررسی کنید آنتی‌ویروس یا خط‌مشی امنیتی مانع نوشتن Gate در پوشه کاربری شما می‌شود، سپس Gate را دوباره باز کنید.',
+  'diag_fix_default':
       'دوباره تلاش کنید. اگر مشکل ادامه داشت، عیب‌یابی را باز کنید و بستهٔ عیب‌یابی را برای پشتیبانی صادر کنید.',
   'diag_event_attempt_started': 'تلاش اتصال آغاز شد',
   'diag_event_endpoint_resolved': 'نشانی نقطهٔ پایانی یافت شد',

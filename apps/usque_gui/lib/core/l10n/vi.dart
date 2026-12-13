@@ -622,9 +622,9 @@ const Map<String, String> kViCatalog = <String, String>{
       'Xuất gói chẩn đoán và gửi cho bộ phận hỗ trợ. Thông tin nhạy cảm sẽ được loại bỏ.',
   'diag_fix_retry': 'Thử lại sau một lúc.',
   'diag_fix_none': 'Không cần thao tác.',
-  'diag_fix_default':
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate không thể mở thư mục dữ liệu',
   'diag_fix_check_app_data': 'Hãy kiểm tra xem phần mềm diệt vi-rút hoặc chính sách bảo mật có chặn Gate ghi vào thư mục người dùng không, rồi mở lại Gate.',
+  'diag_fix_default':
       'Thử lại. Nếu vẫn gặp lỗi, hãy mở Chẩn đoán và xuất gói chẩn đoán để gửi cho bộ phận hỗ trợ.',
   'diag_event_attempt_started': 'Đã bắt đầu thử kết nối',
   'diag_event_endpoint_resolved': 'Đã phân giải địa chỉ điểm cuối',
