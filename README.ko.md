@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/usque-readme-banner-dark.png">
-    <img src="assets/branding/usque-readme-banner.png" alt="Usque — Cloudflare® WARP® 서비스와 호환되는 비공식 클라이언트" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/gate-readme-banner-dark.png">
+    <img src="assets/branding/gate-readme-banner.png" alt="Gate — Cloudflare® WARP® 서비스와 호환되는 비공식 클라이언트" width="100%">
   </picture>
 </p>
 
@@ -51,15 +51,15 @@
     <td align="center" valign="top">
       <p><strong>Windows</strong></p>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-windows-home-dark.png">
-        <img src="assets/screenshots/usque-windows-home.png" alt="Windows용 Usque 홈 화면" width="720">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-windows-home-dark.png">
+        <img src="assets/screenshots/gate-windows-home.png" alt="Windows용 Gate 홈 화면" width="720">
       </picture>
     </td>
     <td align="center" valign="top">
       <p><strong>Android</strong></p>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-android-connect-dark.gif">
-        <img src="assets/screenshots/usque-android-connect.gif" alt="Android용 Usque 연결 과정" width="280">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-android-connect-dark.gif">
+        <img src="assets/screenshots/gate-android-connect.gif" alt="Android용 Gate 연결 과정" width="280">
       </picture>
     </td>
   </tr>
@@ -86,32 +86,32 @@
   <tr>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-scenes-dark.png">
-        <img src="assets/screenshots/usque-gallery-scenes.png" alt="프로필의 시나리오 목록" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-scenes-dark.png">
+        <img src="assets/screenshots/gate-gallery-scenes.png" alt="프로필의 시나리오 목록" width="200">
       </picture>
       <br><strong>시나리오</strong>
       <br><sub>저장한 네트워크 설정 전환</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-chain-dark.png">
-        <img src="assets/screenshots/usque-gallery-chain.png" alt="WireGuard 출구를 사용하는 체인 프록시" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-chain-dark.png">
+        <img src="assets/screenshots/gate-gallery-chain.png" alt="WireGuard 출구를 사용하는 체인 프록시" width="200">
       </picture>
       <br><strong>체인 프록시</strong>
       <br><sub>OpenVPN, WireGuard, 프록시 출구</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-routing-dark.png">
-        <img src="assets/screenshots/usque-gallery-routing.png" alt="라우팅 규칙이 있는 우회 설정" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-routing-dark.png">
+        <img src="assets/screenshots/gate-gallery-routing.png" alt="라우팅 규칙이 있는 우회 설정" width="200">
       </picture>
       <br><strong>우회 설정</strong>
       <br><sub>규칙별 직접 연결·차단·프록시</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-quality-dark.png">
-        <img src="assets/screenshots/usque-gallery-quality.png" alt="네트워크 품질 페이지" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-quality-dark.png">
+        <img src="assets/screenshots/gate-gallery-quality.png" alt="네트워크 품질 페이지" width="200">
       </picture>
       <br><strong>네트워크 품질</strong>
       <br><sub>지연 시간, 패킷 손실, 처리량</sub>
@@ -126,20 +126,20 @@
 ```mermaid
 flowchart LR
   apps["앱과 시스템 트래픽"]
-  usque(["Usque"])
+  gate(["Gate"])
   warp["WARP"]
   chain["선택적 체인 출구<br/>OpenVPN · WireGuard<br/>Proton VPN · VPN Gate<br/>HTTP · SOCKS5"]
   local["현재 네트워크"]
   net(("인터넷"))
 
-  apps -->|"VPN/TUN<br/>SOCKS5 · HTTP"| usque
-  usque -->|"MASQUE<br/>HTTP/3 · HTTP/2"| warp
+  apps -->|"VPN/TUN<br/>SOCKS5 · HTTP"| gate
+  gate -->|"MASQUE<br/>HTTP/3 · HTTP/2"| warp
   warp --> net
   warp -.-> chain -.-> net
   usque -.->|"직접 연결 규칙"| local -.-> net
 
   classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
-  class usque brand
+  class gate brand
 ```
 
 ## 다운로드
@@ -170,7 +170,7 @@ Windows x64에는 **x86-64-v2**를 지원하는 CPU가 필요하며, ARM64 Windo
 ## 빠른 시작
 
 1. [검증된 공식 패키지](docs/INSTALLATION.md#verify-before-installing)를 설치하고 Usque를 엽니다.
-2. 첫 실행의 권한 및 약관 단계를 완료한 뒤 개인용 WARP® 계정을 등록하거나(필요하면 WARP 라이선스 키 입력), usque 또는 다른 Usque 앱이 만든 `config.json`을 가져옵니다. 설정이 중단되었다면 다시 등록하거나 가져오기 전에 저장된 결과를 확인하세요.
+2. 첫 실행의 권한 및 약관 단계를 완료한 뒤 개인용 WARP® 계정을 등록하거나(필요하면 WARP 라이선스 키 입력), usque 또는 다른 Gate 앱이 만든 `config.json`을 가져옵니다. 설정이 중단되었다면 다시 등록하거나 가져오기 전에 저장된 결과를 확인하세요.
 3. **프록시**를 엽니다. 필요에 따라 **이 기기의 트래픽**에서 **가상 네트워크 어댑터**(Android는 **VPN**, macOS는 초기 설정이나 **설정**에서 백그라운드 서비스 설치 후)를 켜고, **SOCKS5 프록시**·**HTTP 프록시**는 각 섹션 맨 위의 스위치로 켠 다음 **홈**에서 연결합니다.
 
 Android 설정에서는 선택 사항인 알림 권한만 요청합니다. VPN 출력으로 연결할 때 VPN 권한을 요청하며 다른 VPN이 끊길 수 있습니다. 프록시 전용 연결은 요청하지 않습니다. 이 스위치들은 즉시 적용됩니다. 수신 대기 주소나 포트를 수정했다면 **변경 적용**이 필요합니다.

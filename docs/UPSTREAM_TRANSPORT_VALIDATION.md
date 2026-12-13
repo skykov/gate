@@ -53,7 +53,7 @@ confirmed minimum-MTU failure retain their prior behavior. Neither arbitrary
 ICMP nor sampled diagnostics can control the TCP budget.
 
 The frozen Go oracle and patched quiche sources are unchanged. The new
-[smoltcp source record](../third_party/smoltcp-0.14.0/USQUE-PATCH.md) identifies
+[smoltcp source record](../third_party/smoltcp-0.14.0/GATE-PATCH.md) identifies
 the exact archive and narrow patch. The dependency wrapper's standalone
 manifest also selects that patch. UDP/raw sizing, DIRECT, L4 and the chain's
 final inner stack do not inherit the outer H3 limit.

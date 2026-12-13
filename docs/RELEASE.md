@@ -231,7 +231,7 @@ authorize reusing its tag for the later packaging changes above.
 The [v0.3.2 readiness review](RELEASE_V0.3.2_READINESS.md) separates baseline
 checks from final-candidate evidence. Synchronize all 12 first-party Cargo
 packages and lock entries to `0.3.2`, Flutter to `0.3.2+26`, all 21 registered
-catalogs to `Usque 0.3.2`, and the workflow trigger/environment/CI contract
+catalogs to `Gate 0.3.2`, and the workflow trigger/environment/CI contract
 to `v0.3.2` and Android base versionCode `26`.
 
 ```shell
@@ -548,7 +548,7 @@ The real SemVer stays in
 ProductName and the filenames, and packaging
 rejects an unversioned or mismatched Agent. Equal-version major upgrades are
 enabled so a validation build can replace the same product instead of
-installing a second copy under `Program Files\Usque`. WiX validation suppresses
+installing a second copy under `Program Files\Gate`. WiX validation suppresses
 only ICE61, which assumes upgrades must raise the version; every other standard
 ICE check stays on.
 
@@ -667,7 +667,7 @@ data.
 ### Data retention and MSI-only deployments
 
 An administrator may request deletion explicitly; deletion covers
-only that user's Usque directories and credential namespace. A direct
+only that user's Gate directories and credential namespace. A direct
 `msiexec /x` command is reserved for MSI-only deployments because it cannot
 clean an EXE bundle registration. The shared Wintun driver package is not
 removed.
@@ -693,7 +693,7 @@ remove partial downloads; abandoned update packages expire after seven days.
 
 On Windows, **Restart and update** flushes local settings, disconnects the Engine normally, and starts the signed `gate-update.exe` helper. The helper checks the MSI digest, Authenticode signer, UpgradeCode, ProductVersion, architecture, and installed variant before waiting for the GUI to exit and running Windows Installer in passive, no-restart mode. It deletes the MSI at a terminal result and starts the installed application again unless Windows requires a reboot. Validate the real upgrade and failure-recovery paths only in a snapshot-enabled VM.
 
-On Android, **Install update** verifies that the APK stays in Usque's private cache and has the same package name and signing identity, a higher version code, the advertised version, and native code for the running ABI. Android may first open the permission page for installing unknown apps; Usque then submits the APK with `PackageInstaller` and Android shows its normal confirmation UI. Success, failure, cancellation, package replacement, and the next startup all clean the cached APK. Validate this path only on a dedicated phone or TV.
+On Android, **Install update** verifies that the APK stays in Gate's private cache and has the same package name and signing identity, a higher version code, the advertised version, and native code for the running ABI. Android may first open the permission page for installing unknown apps; Gate then submits the APK with `PackageInstaller` and Android shows its normal confirmation UI. Success, failure, cancellation, package replacement, and the next startup all clean the cached APK. Validate this path only on a dedicated phone or TV.
 
 These checks complement the user-facing [update steps](INSTALLATION.md#updates).
 They do not authorize a development workstation to install or exercise a package.

@@ -1,6 +1,6 @@
 # Network quality metrics
 
-Usque's transport layer maintains one process-local, non-persistent network
+Gate's transport layer maintains one process-local, non-persistent network
 quality source per managed tunnel. It is sampled at most once per second and is
 cancelled with the tunnel runtime. This internal model does not itself emit IPC,
 write a log, persist history, or upload data.

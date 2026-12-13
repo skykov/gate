@@ -1,6 +1,6 @@
 # Code signing policy
 
-This policy says which Usque packages are signed, who may sign them, and how to tell an official signature from a local or third-party one. How the release workflow loads keys and checks artifacts is in [RELEASE.md](RELEASE.md). For file-hash, signer and build-provenance commands, follow [Verify before installing](INSTALLATION.md#verify-before-installing).
+This policy says which Gate packages are signed, who may sign them, and how to tell an official signature from a local or third-party one. How the release workflow loads keys and checks artifacts is in [RELEASE.md](RELEASE.md). For file-hash, signer and build-provenance commands, follow [Verify before installing](INSTALLATION.md#verify-before-installing).
 
 ## Official signatures
 
@@ -23,7 +23,7 @@ Official Android releases require the package name
 `xyz.gate.vpn` and current official release certificate to be
 registered to a verified developer identity through
 [Android developer verification](https://developer.android.com/developer-verification).
-This is Usque's release policy; platform enforcement scope follows Android's
+This is Gate's release policy; platform enforcement scope follows Android's
 current documentation. Registration records package-name and signing-key ownership; it
 is not an app-content review or Google Play distribution. This document does
 not verify the live console registration state.
@@ -44,8 +44,8 @@ the final DMG with the project certificate.
 | --- | --- |
 | Official Windows installer bundle, its detached Burn engine and embedded native setup EXE | project Authenticode identity |
 | Official Windows MSI | project Authenticode identity |
-| Every EXE/DLL in the Windows application payload inside that MSI, including Usque binaries and the Flutter engine and plugin DLLs from the Flutter release build, except the official Wintun DLL | same identity |
-| Official Wintun DLL (`amd64` / `arm64`) | original vendor signature; Usque redistributes those files and does not re-sign them |
+| Every EXE/DLL in the Windows application payload inside that MSI, including Gate binaries and the Flutter engine and plugin DLLs from the Flutter release build, except the official Wintun DLL | same identity |
+| Official Wintun DLL (`amd64` / `arm64`) | original vendor signature; Gate redistributes those files and does not re-sign them |
 | macOS arm64 and x86_64 DMGs and bundled code | project self-signed certificate, pinned by [DER SHA-256](../packaging/macos/release-certificate.sha256) |
 | Linux amd64/arm64 AppImage, deb and rpm; AppImage service payload | Ed25519 manifests verified against the checked-in [public key](../packaging/linux/release-public-key.hex) |
 | Official per-ABI and universal APKs | project Android release certificate |

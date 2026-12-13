@@ -11,7 +11,7 @@ differences or scenarios that were not reachable in the current product.
 | --- | --- | --- |
 | PMTUD lost on runtime-created paths | Confirmed. New client/server paths had no PMTUD state; promotion followed by `revalidate_pmtu()` could not initialize it. A memory-only 1350-byte old path to 1360-byte new path admitted a 1455-byte ordinary packet after promotion. | Give each runtime path fresh PMTUD state, retaining the effective settings and bounded probe ceiling. Validation precedes PMTU probing; promotion no longer restores an unverified ordinary-send ceiling. |
 | Probe allowance used as a DATAGRAM admission bound | Confirmed. Before the first probe ACK, a 1282-byte queued DATAGRAM blocked a 64-byte DATAGRAM, although ordinary QUIC packets were capped at 1200 bytes. Revalidation could produce the same mismatch for already queued data. | Advertise the current ordinary-send PMTU. Reject new oversized input with `BufferTooShort` so CONNECT-IP returns the original inner packet for PTB handling. Existing queued entries that no longer fit are discarded through quiche's existing path, allowing smaller entries to progress. |
-| Wrong path selected for PMTU probe state | The dependency used active-path state while sending on a possibly different path. Prior evidence did not establish reachability through Usque's migration barrier. Adding PMTUD to candidates makes path isolation necessary. | Select `send_pid` and require validation. A regression verifies a candidate PATH_RESPONSE cannot consume the active path's pending probe. No claim of a previously demonstrated product leak is made. |
+| Wrong path selected for PMTU probe state | The dependency used active-path state while sending on a possibly different path. Prior evidence did not establish reachability through Gate's migration barrier. Adding PMTUD to candidates makes path isolation necessary. | Select `send_pid` and require validation. A regression verifies a candidate PATH_RESPONSE cannot consume the active path's pending probe. No claim of a previously demonstrated product leak is made. |
 | All initial ordinary packets use the larger ceiling | Not confirmed; the dependency already caps ordinary packetization at its current PMTU (initially 1200). The larger output allowance is needed for probes. | Keep that cap and a probe-sized output buffer. Repair DATAGRAM admission, not the probe buffer. |
 | Doctor differs from the production connection race | Documented behavior: a serial, single-socket, isolated handshake probe, not the production race. Timeout is a warning, not proof that production cannot connect. | No product behavior change. |
 | CUBIC quantum falls into the alleged narrow buffer gap | Not reachable with the current immutable CUBIC configuration; its quantum is ten times the configured UDP ceiling. | No scheduler change. Add IPv4/IPv6-ceiling invariants before discovery, after discovery and after revalidation. |
@@ -25,11 +25,11 @@ QUIC discovery floor is not a new product rollback setting.
 The dependency fix is a pinned local patch of the existing version, not a broad
 upgrade. Its behavioral changes are confined to the connection/path modules;
 one upstream test-comment trailing space is trimmed for the whitespace gate.
-Usque also defers transient IPv6 minimum-MTU decisions in the existing bounded
+Gate also defers transient IPv6 minimum-MTU decisions in the existing bounded
 H3 batch, with cancellation cleanup, test harness support and regressions.
 Provenance, license, exact
 archive hash and removal criteria for the maintained 0.30.1 rebase are in
-[`USQUE-PATCH.md`](../third_party/quiche-0.30.1/USQUE-PATCH.md).
+[`GATE-PATCH.md`](../third_party/quiche-0.30.1/GATE-PATCH.md).
 
 No new unsafe blocks, network APIs, privileged actions, packet logging,
 telemetry fields, background tasks or unbounded queues are introduced.

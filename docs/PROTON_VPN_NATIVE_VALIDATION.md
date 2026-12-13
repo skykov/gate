@@ -817,7 +817,7 @@ platform restoration remain **not_run**.
 Baseline: `48a73e17ee6d6f88c785ace58974ca80bb9b762e`. The user requested that
 Proton public APIs follow the current system network and applicable VPN instead
 of an explicitly owned WARP underlay. The user also explicitly chose strict
-system routing when Usque itself owns an unavailable VPN: API requests may fail
+system routing when Gate itself owns an unavailable VPN: API requests may fail
 in that situation; no self-VPN exception or physical-network bypass is added.
 This replaces the earlier control-plane routing design, not the WireGuard or
 local-agent data-plane contract.
@@ -854,7 +854,7 @@ still apply. The verification window continues using the normal platform path.
 The actual exit is still WARP → WireGuard → Proton; local-agent mTLS and business
 admission remain inside that tunnel. No routing, firewall, DNS, system proxy or
 platform protection policy is changed. If the OS routes an API call into an
-unavailable Usque VPN, it can time out. The UI now asks the user to check the
+unavailable Gate VPN, it can time out. The UI now asks the user to check the
 current network/VPN instead of a WARP account. This accepted limitation is
 recorded in the [product guide](PROTON_VPN.md).
 
@@ -930,7 +930,7 @@ before committing.
 
 Source inspection found that connection preparation constructed `SystemHttp`
 after the final traffic gate had closed. On Android, ordinary API sockets can
-then be captured by Usque's own unavailable VPN, including when WARP itself is
+then be captured by Gate's own unavailable VPN, including when WARP itself is
 already healthy. A generic transport error alone does not establish this as
 the user's only connection failure.
 

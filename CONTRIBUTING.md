@@ -1,4 +1,4 @@
-# Contributing to Usque
+# Contributing to Gate
 
 [![PR Check](https://github.com/GeorgeXie2333/gate-app/actions/workflows/pr-check.yml/badge.svg)](https://github.com/GeorgeXie2333/gate-app/actions/workflows/pr-check.yml)
 [![CI](https://github.com/GeorgeXie2333/gate-app/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/GeorgeXie2333/gate-app/actions/workflows/ci.yml)

@@ -778,7 +778,7 @@ void main() {
       final suffix = dark ? '-dark' : '';
       testWidgets('banner$suffix', (tester) async {
         _write(
-          'assets/branding/usque-readme-banner$suffix.png',
+          'assets/branding/gate-readme-banner$suffix.png',
           await _renderArt(
             tester,
             size: const Size(800, 250),
@@ -791,7 +791,7 @@ void main() {
 
       testWidgets('desktop and phone Home$suffix', (tester) async {
         _write(
-          'assets/screenshots/usque-windows-home$suffix.png',
+          'assets/screenshots/gate-windows-home$suffix.png',
           await _renderScreen(
             tester,
             screen: _Screen.home,
@@ -803,7 +803,7 @@ void main() {
           ),
         );
         _write(
-          'assets/screenshots/usque-android-home$suffix.png',
+          'assets/screenshots/gate-android-home$suffix.png',
           await _renderScreen(
             tester,
             screen: _Screen.home,
@@ -823,7 +823,7 @@ void main() {
           (_Screen.quality, 'quality'),
         ]) {
           _write(
-            'assets/screenshots/usque-gallery-$name$suffix.png',
+            'assets/screenshots/gate-gallery-$name$suffix.png',
             await _renderScreen(
               tester,
               screen: screen,
@@ -866,7 +866,7 @@ void main() {
       final desktopImage = MemoryImage(desktop);
       final phoneImage = MemoryImage(phone);
       _write(
-        'assets/branding/usque-social-preview.png',
+        'assets/branding/gate-social-preview.png',
         await _renderArt(
           tester,
           size: const Size(1280, 640),

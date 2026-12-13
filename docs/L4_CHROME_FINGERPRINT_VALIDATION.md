@@ -81,7 +81,7 @@ existing config and ingress:
 
 ```powershell
 $env:GATE_LIVE_L4_CHROME_PROBE = '1'
-$env:GATE_LIVE_CONFIG = '<authorized local Usque config.json path>'
+$env:GATE_LIVE_CONFIG = '<authorized local Gate config.json path>'
 $env:GATE_LIVE_ENDPOINT = '162.159.199.2:443'
 # For the masked process only:
 # $env:OPENSSL_ia32cap = '~0x200000000000000'

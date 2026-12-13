@@ -147,8 +147,8 @@ class LinuxDevTests(unittest.TestCase):
         self.assertEqual(
             outputs,
             [
-                str(linux_dev.ROOT / "assets/screenshots/usque-android-connect.gif"),
-                str(linux_dev.ROOT / "assets/screenshots/usque-android-connect-dark.gif"),
+                str(linux_dev.ROOT / "assets/screenshots/gate-android-connect.gif"),
+                str(linux_dev.ROOT / "assets/screenshots/gate-android-connect-dark.gif"),
             ],
         )
 

@@ -95,7 +95,7 @@ by the first command; do not guess using a nearby version's symbols. The helper
 never uploads the trace. Keep user logs and credentials out of symbol archives.
 
 The standalone [symbol probe](../tool/fixtures/flutter_symbol_probe.dart) throws
-a fixed exception without starting Usque. With the pinned Dart SDK, compile it
+a fixed exception without starting Gate. With the pinned Dart SDK, compile it
 using `dart compile aot-snapshot --save-debugging-info=<symbols> -o <snapshot>`
 and run the snapshot with `dartaotruntime`. Its nonzero exit is intentional.
 Save its output, run the two commands above, and confirm the restored

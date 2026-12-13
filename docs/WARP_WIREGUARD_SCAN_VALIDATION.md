@@ -18,7 +18,7 @@ defaults to ten ordinary tunnel workers and a two-second request deadline;
 normally stops at the first working port for an IP, using ports selected by
 its preliminary reachability phase. A worker reuses its WireGuard device.
 
-Usque previously enumerated every selected IP/port pair, including remaining
+Gate previously enumerated every selected IP/port pair, including remaining
 ports after success, with a new candidate tunnel and confirmed cleanup for each.
 Candidate tunnels are serial over the shared MASQUE underlay. Each validates
 HTTPS trace and metadata for both available address families, with a three-second

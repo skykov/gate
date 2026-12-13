@@ -187,7 +187,7 @@ def readme_assets(sdk: Path) -> None:
                     CONNECT_GIF_FILTER,
                     "-loop",
                     "0",
-                    str(ROOT / f"assets/screenshots/usque-android-connect{suffix}.gif"),
+                    str(ROOT / f"assets/screenshots/gate-android-connect{suffix}.gif"),
                 ]
             )
 

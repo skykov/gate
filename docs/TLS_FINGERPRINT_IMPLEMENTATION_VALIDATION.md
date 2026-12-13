@@ -151,7 +151,7 @@ run only this named ignored test. Do not run the whole ignored suite.
 
 ```powershell
 $env:GATE_LIVE_CHROME_PROBE = '1'
-$env:GATE_LIVE_CONFIG = '<authorized local Usque config.json path>'
+$env:GATE_LIVE_CONFIG = '<authorized local Gate config.json path>'
 $env:GATE_LIVE_ENDPOINT = '162.159.199.2:443'
 & .\target\debug\deps\gate_transport-bcbfd1bead1fc724.exe 'chrome_fingerprint_tests::live::cloudflare_accepts_chrome_h2_and_h3_without_tun' --exact --ignored --nocapture --test-threads=1
 ```
@@ -185,7 +185,7 @@ TLS versions. The pinned native C ABI adapter now sets the existing per-context
 AES preference for Chrome, preserving its fixed TLS 1.3 order and ECH GREASE AEAD
 selection. Default keeps the native hardware-dependent preferences. This does
 not change global CPU flags or cryptographic instruction dispatch. The
-[vendor patch notes](../third_party/boring-sys-4.22.0/USQUE-PATCH.md) describe the
+[vendor patch notes](../third_party/boring-sys-4.22.0/GATE-PATCH.md) describe the
 adapter and revision boundary. The native build script also watches its local
 source and patch inputs so a cached library or generated binding cannot hide
 this API change.
@@ -274,7 +274,7 @@ applies to x86/x86_64 and disables AES-NI only, not the machine's actual hardwar
 
 ```powershell
 $probeExecutable = (Resolve-Path '.\target\debug\deps\gate_transport-bcbfd1bead1fc724.exe').Path
-$probeConfig = '<authorized local Usque config.json path>'
+$probeConfig = '<authorized local Gate config.json path>'
 foreach ($maskAes in @($false, $true)) {
     $start = [System.Diagnostics.ProcessStartInfo]::new($probeExecutable)
     $start.UseShellExecute = $false

@@ -1,4 +1,4 @@
-# Usque brand migration validation / 品牌迁移验证
+# Gate brand migration validation / 品牌迁移验证
 
 Validation date: 2026-10-06. Baseline:
 `808fa67686043fed096bafc89d13ce17e2360556`, plus the uncommitted brand migration
@@ -10,7 +10,7 @@ candidate and is not installation, networking or publication evidence.
 ## Result / 结果
 
 The supplied transparent 1600×1600 PNG is the single
-[master](../assets/branding/usque-app-icon.png). Its SHA-256 is
+[master](../assets/branding/gate-app-icon.png). Its SHA-256 is
 `84ee439cc3b26cf21d980f8fa05c202b40bf414b9f7c06683eff5183faf9b432`.
 The source bytes match the supplied file. The
 [generator](../tool/generate_brand_assets.py) produced 34 resources; repeated
@@ -39,9 +39,9 @@ composited platform resource previews. It is not a screenshot of an installed
 product or a running VPN.
 
 The six root READMEs share freshly rendered English/light/disconnected Home
-previews: [Windows](../assets/screenshots/usque-windows-home.png), 1800×1260
+previews: [Windows](../assets/screenshots/gate-windows-home.png), 1800×1260
 pixels from a 1200×840 viewport at 1.5×; and
-[Android](../assets/screenshots/usque-android-home.png), 1290×2796 pixels from a
+[Android](../assets/screenshots/gate-android-home.png), 1290×2796 pixels from a
 430×932 viewport at 3×. Both were captured from the current Flutter widgets
 using the fake engine and bundled fonts, with the Windows caption enabled only
 for the desktop preview. The two rendering checks passed. Their capture script

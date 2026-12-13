@@ -1,6 +1,6 @@
 # Reliability test environments
 
-Usque separates deterministic pull-request evidence from destructive or
+Gate separates deterministic pull-request evidence from destructive or
 network-observer release evidence. Missing infrastructure is never converted
 to a pass, and protected-runner availability does not gate publication.
 
@@ -201,7 +201,7 @@ The Agent writes bounded, non-authoritative `recovery-events-v1.jsonl` beside
 its protected journal (at most 1 MiB). It records step results, durations,
 allowlisted API names, numeric errors and optional device/interface observations,
 not raw messages, receipts, addresses or identities. Logging failure never
-prevents cleanup. True uninstall removes the fixed `Usque\agent` directory,
+prevents cleanup. True uninstall removes the fixed `Gate\agent` directory,
 including both evidence files (`recovery-events-v1.jsonl` and
 `recovery-trace-v1.jsonl`), only after the authoritative journal is clean. An
 unfinished or unreadable journal is retained together with its evidence. Engine logs mirror allowlisted adapter

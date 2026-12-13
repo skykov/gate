@@ -1,6 +1,6 @@
 # Experimental Cloudflare® Zero Trust enrollment
 
-Usque can experimentally register a new account with a Cloudflare Zero Trust organization on Windows, Linux, macOS and Android. This feature is intentionally narrower than the Cloudflare One™ Client: it uses the organization account to create a persistent device identity, then carries Internet traffic through Usque's existing MASQUE tunnel.
+Gate can experimentally register a new account with a Cloudflare Zero Trust organization on Windows, Linux, macOS and Android. This feature is intentionally narrower than the Cloudflare One™ Client: it uses the organization account to create a persistent device identity, then carries Internet traffic through Gate's existing MASQUE tunnel.
 
 It does not implement organization policy synchronization, device posture, managed DNS, Split Tunnels, private-network routing, WARP-to-WARP, service-token enrollment, or automatic client-session reauthentication. The Android per-app proxy picker is a local filter on this device, not a Cloudflare One Split Tunnel. Gateway policy can still affect traffic on Cloudflare's side.
 
@@ -10,8 +10,8 @@ It does not implement organization policy synchronization, device posture, manag
 2. Enter the organization's single-label team name.
 3. Accept the existing Cloudflare terms and open `https://<team>.cloudflareaccess.com/warp` in the system browser.
 4. Complete the organization's Access/IdP login.
-5. After Access login, return to Usque. Android may show an app chooser if the official WARP® client is also installed. On Windows, starting login temporarily registers Usque as the current-user Access callback handler so Windows can forward the callback to the open window. The handler is released when a valid callback arrives. You can also paste the complete `com.cloudflare.warp://.../auth?token=...` callback or fill it from the clipboard. Manual paste remains available on all platforms.
-6. Wait for Usque to finish registration, then connect with the new account.
+5. After Access login, return to Gate. Android may show an app chooser if the official WARP® client is also installed. On Windows, starting login temporarily registers Gate as the current-user Access callback handler so Windows can forward the callback to the open window. The handler is released when a valid callback arrives. You can also paste the complete `com.cloudflare.warp://.../auth?token=...` callback or fill it from the clipboard. Manual paste remains available on all platforms.
+6. Wait for Gate to finish registration, then connect with the new account.
    Its initial IPv4 and IPv6 entry addresses come from registration.
    Port and SNI are shared network settings, initially `443` and
    `speed.cloudflare.com`.
@@ -54,7 +54,7 @@ save or interrupted sign-in preserves the previous settings.
 ## Account and registration rules
 
 Internally, a `Profile` combines an account's identity with a copy of shared
-network settings. Usque exchanges the one-time assertion for a device ID/token
+network settings. Gate exchanges the one-time assertion for a device ID/token
 and P-256 MASQUE registration, validates the returned endpoints, and saves the
 identity and profile together. The rules below also cover interrupted saves.
 
@@ -63,7 +63,7 @@ identity and profile together. The rules below also cover interrupted saves.
 - A Zero Trust profile can sign in again only to the same organization. This refreshes its device registration, credentials, and registration-owned IPv4/IPv6 endpoint addresses and clears any custom override without replacing the shared port or SNI. Credential replacement is journaled so an interrupted local commit restores the previous credentials, registered address pair and custom override on the next startup.
 - Provider and organization are mirrored in a versioned, non-secret profile binding. The vault metadata must match it; missing or conflicting metadata is invalid and may only be repaired by signing in to the bound organization. Unbound pre-feature profiles remain legacy Consumer identities.
 - Zero Trust IPv4/IPv6 endpoint addresses are account-specific and may use a local override. Registration-owned addresses remain separately stored for reset and sign-in. Port and SNI are device-wide settings shared by Consumer and Zero Trust profiles; editing or resetting either from any account updates every profile. Upgrading a legacy or schema-10 configuration keeps the historical registered address pair while moving port and SNI to the shared values. An experimental schema-11 build recovers the pair from its preserved migration backup when possible; without recoverable data the identity is marked invalid and must sign in again instead of silently using Consumer addresses.
-- Zero Trust profiles have no Usque WARP License operation. License copy and bind/unbind are hidden and rejected by the engine.
+- Zero Trust profiles have no Gate WARP License operation. License copy and bind/unbind are hidden and rejected by the engine.
 - A Zero Trust profile can be exported as an upstream-format `config.json` (with an extra `zero_trust_team` key) and imported from one. Import needs both endpoint addresses, applies them as the account's registered pair without any range check, never contacts Cloudflare, and treats the file as an organization account only when it carries `zero_trust_team`, the import editor's organization switch has a team name, or the repaired account is already bound to an organization. The export contains organization-issued device credentials in plain text, and removing the account does not revoke them. See [config.json import and export](CONFIG_IMPORT_EXPORT.md).
 - Deleting a profile removes only local credentials. It does not revoke the device registration in the organization dashboard; an administrator must remove residual or test registrations there.
 - Registration never falls back to a Consumer identity after a Zero Trust failure.
@@ -76,7 +76,7 @@ The complete previous HKCU registration is retained and restored after a valid c
 
 Startup retries recovery after an interrupted login and removes an old persistent association owned by this executable. Cleanup never overwrites a handler newly claimed by another app; an unresolved backup blocks another automatic takeover. If Windows refuses registration, the login launch fails and manual paste remains available.
 
-Only non-secret protocol-handler registration is saved; Access tokens remain in memory. The first Usque window remains the single UI instance: a later launch with a callback URI restores that window, forwards the URI, and exits.
+Only non-secret protocol-handler registration is saved; Access tokens remain in memory. The first Gate window remains the single UI instance: a later launch with a callback URI restores that window, forwards the URI, and exits.
 
 Android declares a restricted browsable intent for `com.cloudflare.warp://*.cloudflareaccess.com/auth`. An in-memory login session additionally requires the exact expected team. `onCreate` and `onNewIntent` feed the same one-shot gate; callbacks without an active login, for another team, after cancellation, after process restart, or after the first accepted callback are discarded. Co-installation with the official WARP app is allowed to produce Android's normal app chooser. Windows uses the same scheme, host, path, and single-token checks before any registration request is sent.
 

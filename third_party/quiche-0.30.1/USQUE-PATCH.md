@@ -1,7 +1,7 @@
-# Usque's pinned quiche 0.30.1 patch
+# Gate's pinned quiche 0.30.1 patch
 
 This directory starts from the complete published `quiche` 0.30.1 crate,
-with Usque's 0.29.3 transport patches rebased onto it. Original license and public example/test
+with Gate's 0.29.3 transport patches rebased onto it. Original license and public example/test
 fixtures are retained. See [COPYING](COPYING) (BSD-2-Clause) and
 [COPYING-BBR3](COPYING-BBR3) (Revised BSD for the added BBRv3 implementation).
 
@@ -28,7 +28,7 @@ fixtures are retained. See [COPYING](COPYING) (BSD-2-Clause) and
   preserve upstream source formatting.
 - The normalized manifest requires `libc >=0.2.191,<0.3`, retaining the existing
   workspace resolution and patched `rustix` 1.1.6. Upstream's temporary
-  `<0.2.190` cap works around an iOS `backtrace` dependency absent from Usque;
+  `<0.2.190` cap works around an iOS `backtrace` dependency absent from Gate;
   retaining that cap would downgrade the workspace's rustix security fix.
   See [the upstream cap](https://github.com/cloudflare/quiche/commit/472f96a979ac30f0d2231beade581c75a4e9c735)
   and [RUSTSEC-2026-0486](https://rustsec.org/advisories/RUSTSEC-2026-0486.html).
@@ -86,7 +86,7 @@ The closed `BbrSender` enum keeps upstream BBRv2 sender and pacer behavior
 while routing `bbr3` to the independent sender. Its Rust/C algorithm value is
 now 6: upstream 0.30.1 assigns 5 to the optional `CongestionWindowUnchecked`.
 Any external C consumer of the previous local value must rebuild with the new
-header. Usque stores algorithm names and explicitly maps its protobuf enum;
+header. Gate stores algorithm names and explicitly maps its protobuf enum;
 the persisted `bbr3` name and protobuf value 4 do not change. Removed upstream
 values 2 and 3 are not reused. `bbr` still names BBRv2. The upstream persistent
 RTT-jump counter is forwarded for BBRv2; BBRv3 has no such detector and reports
@@ -126,7 +126,7 @@ evidence of a TLS regression, and verification must never be disabled to pass.
 
 The ordinary in-memory tests live in
 [`crates/gate-transport/src/h3/pmtu_tests.rs`](../../crates/gate-transport/src/h3/pmtu_tests.rs).
-They use Usque's real QUIC buffer factory and ephemeral mutually pinned TLS
+They use Gate's real QUIC buffer factory and ephemeral mutually pinned TLS
 identities; no sockets, TUN, platform-network changes or external peers are
 involved. See the
 [issue/validation record](../../docs/pmtu-path-fixes.md).

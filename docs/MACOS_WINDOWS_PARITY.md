@@ -275,15 +275,15 @@ their original results and package identities.
 
 ## Keychain access
 
-The login Keychain holds one Usque item: a random 256-bit vault key labeled
-"Usque". Every account, the optional local proxy password and the chain-profile
+The login Keychain holds one Gate item: a random 256-bit vault key labeled
+"Gate". Every account, the optional local proxy password and the chain-profile
 encryption key are sealed with AES-256-GCM under that key in
-`~/Library/Application Support/Usque/secure-vault-v1.sealed` (mode 0600,
+`~/Library/Application Support/Gate/secure-vault-v1.sealed` (mode 0600,
 atomic replacement, no plaintext names or values). The Engine keeps the key
 and recently unlocked records in bounded, zeroizing memory until it exits.
 
 macOS identifies the Keychain user of ad-hoc and project self-signed code by
-the code hash of each build, so every Usque update needs a new approval. One
+the code hash of each build, so every Gate update needs a new approval. One
 item means one dialog per update, regardless of the number of accounts. A new
 user's setup shows no Keychain dialog. The service's pinned Engine is a
 byte-identical copy of the bundled Engine and shares its approval. The vault

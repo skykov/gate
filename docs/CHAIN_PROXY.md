@@ -59,8 +59,8 @@ based on its actual state. Proxy-only sessions cover only apps that use the
 local proxies, even after a failure; VPN sessions still honor explicit direct
 and per-app rules. If a VPN session fails while the Kill Switch is off, the
 section warns that apps may use the normal network. Saved changes and drafts
-appear only after they are applied, and anything Usque cannot confirm is shown
-as unknown. Android advice about system blocking is conditional, because Usque
+appear only after they are applied, and anything Gate cannot confirm is shown
+as unknown. Android advice about system blocking is conditional, because Gate
 cannot always tell whether Lockdown is on. A SOCKS5 server accepting a UDP
 association does not mean UDP works end to end. Home shows only the compact
 chain summary and WARP status row; without a separate WARP report it shows the
@@ -70,7 +70,7 @@ visible.
 链式代理编辑页的“当前连接”根据实际运行状态说明当前会话的覆盖范围：仅代理会话
 （包括失败后）只接管使用本地代理的应用；VPN 会话继续遵守显式直连与分应用规则。
 VPN 会话失败且 Kill Switch 未开启时，会提示应用可能改走普通网络。已保存的修改和
-草稿在应用后才会显示；无法确认的状态显示为未知。Usque 无法总是判断 Lockdown 是否
+草稿在应用后才会显示；无法确认的状态显示为未知。Gate 无法总是判断 Lockdown 是否
 开启，因此 Android 系统阻断建议使用条件式说明。SOCKS5 服务器接受 UDP 关联，不代表
 端到端 UDP 可用。首页只显示简短的链式摘要和 WARP 状态行；没有单独的 WARP 上报时
 显示已知的连接阶段，未知时显示横线，重连和失败仍会显示。
@@ -102,7 +102,7 @@ Choose a custom source, then **Import file** or **Paste configuration**. Use
 UTF-8 text up to 128 KiB. Windows opens its native multi-file picker; Android uses the
 system multi-document provider. Select up to 128 files from the current source
 at once; the library still holds at most 128 configurations. Android TV devices without a document provider can
-use pasted text. Usque reads the document once and does not retain a dependency
+use pasted text. Gate reads the document once and does not retain a dependency
 on its path or document-provider permissions. An imported file is checked as
 soon as the dialog opens; pasted text is checked automatically once typing
 pauses, and **Check configuration** remains available. Editing the text during a
@@ -224,7 +224,7 @@ HTTP and SOCKS5 exits automatically prefer TCP for web traffic by blocking
 application UDP/443 on the proxy path. The existing QUIC control shows that it
 is managed by the current connection; the saved manual preference is retained
 and takes effect again after leaving these exits. Direct traffic, DNS conversion,
-other UDP ports and Usque's own HTTP/3 transport keep their existing behavior.
+other UDP ports and Gate's own HTTP/3 transport keep their existing behavior.
 TUN clients receive rate-limited ICMP errors for rejected datagrams and definite
 relay failures. Local SOCKS5 clients retain DNS-only associations and use their
 own fallback behavior; SOCKS5 has no per-datagram error reply.
@@ -249,18 +249,18 @@ An ASSOCIATE timeout leaves UDP capability unknown, and a server that accepts
 the association can still silently drop datagrams. Neither case triggers a
 direct or WARP-only fallback. Explicit GEO, LAN/CIDR and Android app
 bypasses remain intentional exceptions. In proxy-only mode, only traffic sent
-to Usque's local listeners is covered; applications that bypass those listeners
+to Gate's local listeners is covered; applications that bypass those listeners
 are outside the proxy's protection.
 
 VPN protection covers captured traffic from the moment native blocking is
 installed, throughout the HTTP/SOCKS session and its protected handoffs.
-Explicit direct and app-exclusion rules remain outside that scope. Usque does
+Explicit direct and app-exclusion rules remain outside that scope. Gate does
 not change the local interface addresses that WebRTC and similar browser APIs
 can expose to websites, so a page may still see addresses other than the
 proxy's.
 
 HTTP/SOCKS5 exits resolve names through the final proxy. With **Automatic**,
-apps using Usque's local HTTP or SOCKS5 listener pass their hostnames straight
+apps using Gate's local HTTP or SOCKS5 listener pass their hostnames straight
 to the final proxy as the CONNECT authority or SOCKS5 domain address, and the
 proxy resolves them, as other proxy clients do. Some proxies accept only named
 targets, and this also avoids several nested round trips before each
@@ -318,7 +318,7 @@ URL 或嵌入凭据。展开 **DNS** 可选择传输方式；可选的 TCP DNS �
 
 HTTP 与 SOCKS5 出口会自动让网页优先使用 TCP，拦截代理路径上的应用 UDP/443。
 现有开关显示“由当前连接自动管理”，保留原手动设置，退出这两类出口后恢复原设置。
-直连流量、DNS 转换、其他 UDP 端口及 Usque 自身的 HTTP/3 传输保持原有行为。
+直连流量、DNS 转换、其他 UDP 端口及 Gate 自身的 HTTP/3 传输保持原有行为。
 TUN 会对拒绝的数据报和明确的转发失败返回限速的 ICMP 错误；本地 SOCKS5 仍保留
 仅供 DNS 的关联，由客户端自行决定回退方式，SOCKS5 无法逐数据报回复错误。
 
@@ -333,13 +333,13 @@ TUN 会对拒绝的数据报和明确的转发失败返回限速的 ICMP 错误�
 UDP 关联超时后，能力状态仍为未知；服务器接受关联后也可能静默丢包。这两种情况
 都不会触发直连或仅 WARP 回退。
 显式 GEO、LAN/CIDR 及 Android 应用旁路仍是用户指定的例外。仅代理模式只覆盖
-发送到 Usque 本地监听器的流量，未使用这些监听器的应用流量不在代理保护范围内。
+发送到 Gate 本地监听器的流量，未使用这些监听器的应用流量不在代理保护范围内。
 
 VPN 防护从原生阻断成功安装开始，覆盖 HTTP/SOCKS 会话及其受保护交接期间接管的
-流量。显式直连和应用排除不属于这一范围。Usque 不会修改浏览器通过 WebRTC 等接口
+流量。显式直连和应用排除不属于这一范围。Gate 不会修改浏览器通过 WebRTC 等接口
 暴露给网页的本机网卡地址，因此网页仍可能看到代理出口以外的地址。
 
-HTTP/SOCKS5 出口通过最终代理解析域名。选择**自动**时，使用 Usque 本地 HTTP 或
+HTTP/SOCKS5 出口通过最终代理解析域名。选择**自动**时，使用 Gate 本地 HTTP 或
 SOCKS5 监听器的应用会把域名直接交给最终代理（CONNECT 目标或 SOCKS5 域名地址），
 由代理解析，与其他代理客户端一致。部分代理只接受域名目标，这样也省去每次建连前的
 多次嵌套往返。存在按 IP 匹配的路由规则时仍先解析域名。TUN 流量、下述查询及明确
@@ -419,7 +419,7 @@ require a client certificate. `setenv CLIENT_CERT 0` explicitly selects that mod
 rejected. Other `setenv` options are unsupported. `mssfix 0` disables OpenVPN
 Core's MSS rewriting; positive values 576–65535 support an optional `mtu` or
 `fixed` modifier. Zero does not accept a modifier. H3 with a UDP chain exit
-also applies Usque's independent TCP MSS ceiling, including when `mssfix 0`
+also applies Gate's independent TCP MSS ceiling, including when `mssfix 0`
 is present, to account for the nested transport's encapsulation overhead.
 
 TUN, TLS 1.2 or newer and server-certificate verification are required. TAP,
@@ -450,7 +450,7 @@ remote 候选；保留各端点的地址族限制。默认按文件顺序尝试�
 
 纯用户名/密码配置可以不带客户端证书；支持精确的 `setenv CLIENT_CERT 0/1`，
 与证书矛盾时拒绝。`mssfix 0` 关闭 OpenVPN Core 自身的 MSS 修改；正数范围为
-576–65535，支持可选的 `mtu` 或 `fixed` 修饰符。H3 搭配 UDP 链式出口时，Usque
+576–65535，支持可选的 `mtu` 或 `fixed` 修饰符。H3 搭配 UDP 链式出口时，Gate
 另按嵌套封装开销限制 TCP MSS，此上限也适用于 `mssfix 0`。仍不支持 TAP、外部
 文件、脚本、插件或 MFA/SSO。
 WireGuard 首版支持标准单 Peer 和部分 AllowedIPs；范围之外的代理流量被拒绝，
@@ -547,7 +547,7 @@ negotiated MSS after a transport change. Authenticated TCP options and fragmente
 SYN packets are not rewritten. This TCP mitigation does not eliminate the need
 for UDP fragmentation or prove every external path's MTU.
 
-H3 搭配 OpenVPN UDP 或 WireGuard 时，Usque 会在两个方向上限制
+H3 搭配 OpenVPN UDP 或 WireGuard 时，Gate 会在两个方向上限制
 TCP SYN/SYN-ACK 的 MSS，为外层 IP/UDP、协议加密及 WireGuard 填充预留空间。
 较小的 MSS 保持不变；不降低接口 MTU，不改写保存的配置，也不影响直连规则、H2
 或 TCP 出口。外层传输切换后，现有 TCP 连接仍使用建连时的 MSS；新连接使用当前
@@ -648,7 +648,7 @@ The explicit clear-all-data workflow removes these objects after disconnecting.
 | Component | Pin / purpose | License |
 | --- | --- | --- |
 | [BoringTun](https://docs.rs/crate/boringtun/0.7.1) | `=0.7.1`, Rust protocol API, default features disabled | BSD-3-Clause |
-| [X25519 Dalek](../third_party/x25519-dalek-2.0.1/USQUE-PATCH.md) | `2.0.1` wrapper with a manifest-only override to resolve `curve25519-dalek =5.1.0` | BSD-3-Clause |
+| [X25519 Dalek](../third_party/x25519-dalek-2.0.1/GATE-PATCH.md) | `2.0.1` wrapper with a manifest-only override to resolve `curve25519-dalek =5.1.0` | BSD-3-Clause |
 | OpenVPN 3 Core + Mbed TLS | Existing embedded native bridge; TCP and UDP | OpenVPN 3 Core used under MPL-2.0 (offered as AGPL-3.0-only or MPL-2.0); Mbed TLS used under Apache-2.0; see [native source notices](VPN_GATE.md#sources-licenses-and-validation) |
 | [flutter_svg](https://pub.dev/packages/flutter_svg/versions/2.5.1) | `2.5.1`, local SVG assets | MIT |
 | smoltcp | `=0.14.0`, existing stack with 16 KiB fragmentation buffer | 0BSD |

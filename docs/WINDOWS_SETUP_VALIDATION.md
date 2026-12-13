@@ -116,7 +116,7 @@ was executed. Local logs and `authoring-results.json` remain in the ignored
 output directories.
 
 The ARM64 authoring run used an explicitly inert matching-architecture PE
-fixture, not a compiled Usque bootstrapper. That result proves the packaging
+fixture, not a compiled Gate bootstrapper. That result proves the packaging
 structure only. Initial authoring failures in progress-text attributes and
 fixture extraction-directory preparation were corrected before these full runs.
 
@@ -161,7 +161,7 @@ use approximately 680 by 480 logical pixels of client content, with native
 window framing and work-area constraints. Larger text and longer translations
 use scrolling while the footer remains visible.
 
-Ordinary themes use the existing canvas and system font, with the Usque orange
+Ordinary themes use the existing canvas and system font, with the Gate orange
 accent (`#F48120`). Secondary text is 13 logical pixels, compared with the
 15-pixel body text. Its light color `#626F81` has a calculated 4.93:1 contrast
 against the existing `#FAFBFD` canvas; the existing dark secondary color has
@@ -216,7 +216,7 @@ It is workstation validation, not evidence for an immutable release candidate.
 The earlier dated results remain historical; the results below cover this
 follow-up.
 
-The already-installed page now makes **Open Usque** the primary action and
+The already-installed page now makes **Open Gate** the primary action and
 **Uninstall** a secondary action. The completion page retains **Finish and
 open**. Action routing and native state tests cover the changed maintenance
 order. Ordinary themes use warm `#F5F4F1` and near-black `#0E0E10` canvases with

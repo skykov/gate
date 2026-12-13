@@ -41,7 +41,7 @@ MASQUE 隧道。保存配置不会自动选用或连接，私钥使用现有平�
 ## Connection retries / 连接重试
 
 After the MASQUE tunnel is established, **WARP via WireGuard** waits up to
-3 seconds for the first WireGuard connection attempt. If it fails, Usque retries
+3 seconds for the first WireGuard connection attempt. If it fails, Gate retries
 up to five times, with respective limits of 4, 5, 5, 5 and 5 seconds. Each failed
 session is cleaned up before the next attempt; success stops the retries.
 Reconnection after a disconnect starts the same sequence again. Custom

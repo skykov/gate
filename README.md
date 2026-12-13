@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/usque-readme-banner-dark.png">
-    <img src="assets/branding/usque-readme-banner.png" alt="Usque — Unofficial client compatible with Cloudflare® WARP® services" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/gate-readme-banner-dark.png">
+    <img src="assets/branding/gate-readme-banner.png" alt="Gate — Unofficial client compatible with Cloudflare® WARP® services" width="100%">
   </picture>
 </p>
 
@@ -51,15 +51,15 @@
     <td align="center" valign="top">
       <p><strong>Windows</strong></p>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-windows-home-dark.png">
-        <img src="assets/screenshots/usque-windows-home.png" alt="Usque Home on Windows" width="720">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-windows-home-dark.png">
+        <img src="assets/screenshots/gate-windows-home.png" alt="Gate Home on Windows" width="720">
       </picture>
     </td>
     <td align="center" valign="top">
       <p><strong>Android</strong></p>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-android-connect-dark.gif">
-        <img src="assets/screenshots/usque-android-connect.gif" alt="Usque connecting on Android" width="280">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-android-connect-dark.gif">
+        <img src="assets/screenshots/gate-android-connect.gif" alt="Gate connecting on Android" width="280">
       </picture>
     </td>
   </tr>
@@ -86,32 +86,32 @@
   <tr>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-scenes-dark.png">
-        <img src="assets/screenshots/usque-gallery-scenes.png" alt="Scenes in Profiles" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-scenes-dark.png">
+        <img src="assets/screenshots/gate-gallery-scenes.png" alt="Scenes in Profiles" width="200">
       </picture>
       <br><strong>Scenes</strong>
       <br><sub>Switch saved network setups</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-chain-dark.png">
-        <img src="assets/screenshots/usque-gallery-chain.png" alt="Chain proxy with a WireGuard exit" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-chain-dark.png">
+        <img src="assets/screenshots/gate-gallery-chain.png" alt="Chain proxy with a WireGuard exit" width="200">
       </picture>
       <br><strong>Chain proxy</strong>
       <br><sub>OpenVPN, WireGuard and proxy exits</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-routing-dark.png">
-        <img src="assets/screenshots/usque-gallery-routing.png" alt="Bypass settings with routing rules" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-routing-dark.png">
+        <img src="assets/screenshots/gate-gallery-routing.png" alt="Bypass settings with routing rules" width="200">
       </picture>
       <br><strong>Bypass settings</strong>
       <br><sub>Direct, block or proxy by rule</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-quality-dark.png">
-        <img src="assets/screenshots/usque-gallery-quality.png" alt="Network quality page" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-quality-dark.png">
+        <img src="assets/screenshots/gate-gallery-quality.png" alt="Network quality page" width="200">
       </picture>
       <br><strong>Network quality</strong>
       <br><sub>Latency, loss and throughput</sub>
@@ -121,25 +121,25 @@
 
 ## How it works
 
-Apps reach Usque through the VPN or proxies you turn on. Usque carries their traffic to WARP over MASQUE, where it leaves directly or through an optional chain exit. Explicit direct rules send matching traffic through your current network instead.
+Apps reach Gate through the VPN or proxies you turn on. Gate carries their traffic to WARP over MASQUE, where it leaves directly or through an optional chain exit. Explicit direct rules send matching traffic through your current network instead.
 
 ```mermaid
 flowchart LR
   apps["Apps and system traffic"]
-  usque(["Usque"])
+  gate(["Gate"])
   warp["WARP"]
   chain["Optional chain exit<br/>OpenVPN · WireGuard<br/>Proton VPN · VPN Gate<br/>HTTP · SOCKS5"]
   local["Current network"]
   net(("Internet"))
 
-  apps -->|"VPN/TUN<br/>SOCKS5 · HTTP"| usque
-  usque -->|"MASQUE<br/>HTTP/3 · HTTP/2"| warp
+  apps -->|"VPN/TUN<br/>SOCKS5 · HTTP"| gate
+  gate -->|"MASQUE<br/>HTTP/3 · HTTP/2"| warp
   warp --> net
   warp -.-> chain -.-> net
   usque -.->|"DIRECT rules"| local -.-> net
 
   classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
-  class usque brand
+  class gate brand
 ```
 
 ## Download
@@ -169,8 +169,8 @@ Windows x64 requires a CPU supporting **x86-64-v2**; ARM64 Windows uses the nati
 
 ## Quick start
 
-1. Install a [verified official package](docs/INSTALLATION.md#verify-before-installing) and open Usque.
-2. Complete the first-run permissions and terms steps, then register a Consumer WARP® account, optionally with a WARP License Key, or import a `config.json` made by usque or another Usque app. If setup was interrupted, check the saved result before registering or importing again.
+1. Install a [verified official package](docs/INSTALLATION.md#verify-before-installing) and open Gate.
+2. Complete the first-run permissions and terms steps, then register a Consumer WARP® account, optionally with a WARP License Key, or import a `config.json` made by usque or another Gate app. If setup was interrupted, check the saved result before registering or importing again.
 3. Open **Proxy**. Turn on **TUN** (or **VPN** on Android; on macOS, install the background service in setup or Settings first) under **Device traffic** as needed; turn on **SOCKS5 proxy** or **HTTP proxy** at the top of its section, then connect from **Home**.
 
 Android setup requests only optional notifications. VPN authorization is requested when connecting with VPN output and may disconnect another VPN; proxy-only connections do not request it. These switches take effect immediately; listener address and port edits require **Apply changes**.
@@ -180,7 +180,7 @@ Android setup requests only optional notifications. VPN authorization is request
 | VPN/TUN | Route system traffic through the tunnel on Windows, macOS (with background service), Linux and Android, with your bypass and Android per-app rules. |
 | SOCKS5 | Give compatible applications a local TCP/UDP proxy; remote DNS is the default. |
 | HTTP proxy | Give compatible applications a local HTTP proxy, including HTTPS through CONNECT. |
-| System proxy (Windows/Linux; macOS with background service) | Point Windows, GNOME/KDE/Cinnamon/DDE or macOS (when the background service is installed) proxy settings at Usque's HTTP proxy; HTTP output must be enabled. |
+| System proxy (Windows/Linux; macOS with background service) | Point Windows, GNOME/KDE/Cinnamon/DDE or macOS (when the background service is installed) proxy settings at Gate's HTTP proxy; HTTP output must be enabled. |
 
 VPN/TUN (on Windows, Linux, Android, and macOS once its background service is installed), SOCKS5 and HTTP are enabled by default; system proxy is off. Enabled outputs share one WARP connection and can run together. Turning off every output keeps the WARP connection open, but no app traffic uses it. Each account stores its own credentials; only one account connects at a time. Network settings are shared by all accounts.
 
@@ -208,7 +208,7 @@ VPN/TUN (on Windows, Linux, Android, and macOS once its background service is in
 - Full-tunnel VPN, tunneled DNS, Kill Switch, LAN access and [DIRECT/REJECT/PROXY routing rules with Ads](docs/ROUTING.md). Custom domains and CIDRs support more-specific exceptions; conflicts are checked before saving.
 - Custom routing-rule edits apply to new flows during a stable connection without reconnecting. Existing TCP/CONNECT streams and active UDP targets retain their paths; check the apply result for pending or failed changes.
 - Ads rules are prepared automatically when enabled and applied, checked every seven days while the app runs, and take effect on new requests without reconnecting. **Rule details** provides status, source and manual updates.
-- Optional country-based direct routing downloads the selected countries' GeoIP data and the global GeoSite catalog separately. Usque uses domain rules when the name is visible, otherwise IP rules; unknown destinations stay in the tunnel.
+- Optional country-based direct routing downloads the selected countries' GeoIP data and the global GeoSite catalog separately. Gate uses domain rules when the name is visible, otherwise IP rules; unknown destinations stay in the tunnel.
 - Custom [WARP exit DNS](docs/WARP_DNS.md): open **Settings → Advanced network settings → WARP DNS**, choose Plain DNS, DoH or DoT, and select **Apply changes**. Changing DNS reconnects an established session; the final chain exit keeps its own DNS policy.
 
 ### Diagnostics
@@ -219,12 +219,12 @@ VPN/TUN (on Windows, Linux, Android, and macOS once its background service is in
 
 - **Desktop (Windows, Linux, macOS):** Windows provides a tray with a status badge and TUN/system-proxy switches, background notifications (for reconnects lasting over 5 seconds, connection errors, and recovery after an announced interruption), single-instance activation, start on boot, close-to-tray, remembered window geometry, and shortcuts (**Ctrl+1–4** for pages, **Ctrl+S** to apply changes, **F5** to refresh VPN Gate or diagnostics; see [tray and keyboard controls](docs/INSTALLATION.md#tray-and-keyboard-controls)). Linux supports GNOME/KDE/Cinnamon/DDE integration and a systemd background service; macOS preserves window geometry and uses the native menu bar.
 - **Android:** Quick Settings tile, launcher shortcuts, boot recovery and TV navigation.
-- **Android per-app proxy** applies to the whole app, across accounts. Choose **All apps use the VPN**, **Proxy only selected apps** (newly installed apps must be selected) or **Bypass selected apps** (the selected apps connect directly without Usque's DNS, Ads or routing rules; all other apps, including new ones, use the VPN). Each mode keeps its own app list. With Android **Block connections without VPN**, apps outside the VPN are blocked instead of bypassing the tunnel.
+- **Android per-app proxy** applies to the whole app, across accounts. Choose **All apps use the VPN**, **Proxy only selected apps** (newly installed apps must be selected) or **Bypass selected apps** (the selected apps connect directly without Gate's DNS, Ads or routing rules; all other apps, including new ones, use the VPN). Each mode keeps its own app list. With Android **Block connections without VPN**, apps outside the VPN are blocked instead of bypassing the tunnel.
 - **Everywhere:** twenty-one languages, with light and dark themes.
 
 ## Privacy and security
 
-- **Verified server.** Usque requires the WARP server's public key to match the registered key. There is no option to skip this check.
+- **Verified server.** Gate requires the WARP server's public key to match the registered key. There is no option to skip this check.
 - **Protected credentials.** Credentials stay in Windows Credential Manager, macOS Keychain, the Linux Secret Service keyring or Android Keystore. Windows, Linux and macOS (when the optional background Agent is installed) use a separate Agent for privileged network operations; Android runs the VPN in a dedicated process.
 - **Local proxies.** Proxies listen on loopback by default. SOCKS5 and HTTP support optional username/password authentication; without configured credentials they require no authentication. Proxy-only mode does not provide a system-wide VPN Kill Switch.
 - **No analytics.** Diagnostics are generated locally and redacted. There is no usage analytics or automatic upload, and quality history stays in memory. Logs default to INFO and are limited to 7 days or 20 MiB. Do not post credentials or raw diagnostic bundles in public Issues; report vulnerabilities through [SECURITY.md](SECURITY.md).
@@ -232,13 +232,13 @@ VPN/TUN (on Windows, Linux, Android, and macOS once its background service is in
 ### Limits
 
 - Android's in-app Kill Switch cannot protect traffic after the VPN process dies. VPN Gate terminal failures also end the connection. To keep apps blocked after the VPN ends, enable both system **Always-on VPN** and **Block connections without VPN**. See [Android setup](docs/INSTALLATION.md#android-and-android-tv).
-- Usque does not combine several paths for extra bandwidth. Some quality readings, including HTTP/2 packet loss and PMTU, are unavailable. Local diagnostics cannot detect traffic leaks.
+- Gate does not combine several paths for extra bandwidth. Some quality readings, including HTTP/2 packet loss and PMTU, are unavailable. Local diagnostics cannot detect traffic leaks.
 
 ### DNS privacy
 
 - **Direct rules use your current network's DNS by default.** Country-based and custom-domain direct rules use **Current network DNS**: matching domain queries go to the DNS servers on your current network, outside the VPN. You can instead choose **DoH** with a full HTTPS URL or **DoT** with a server name and port. New drafts prefill Cloudflare; saved custom settings are preserved. That resolver receives the queries; connection failures do not switch them to plaintext DNS. See [configuration steps and examples](docs/encrypted-direct-dns.md).
 - **Other remote VPN queries** use the WARP tunnel or the selected final chain exit. HTTP/SOCKS5 chain DNS defaults to verified Cloudflare® DoH through that proxy; custom or non-default inherited DNS retains TCP DNS. With these exits, application-selected UDP/53 queries use TCP to that resolver, with no physical DNS fallback. See the [chain DNS choices](docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口).
-- **Apps that use their own encrypted DNS** hide domain names from Usque, so direct routing uses IP rules.
+- **Apps that use their own encrypted DNS** hide domain names from Gate, so direct routing uses IP rules.
 - Rule downloads also respect Android Lockdown and any remaining Windows Kill Switch while disconnected.
 
 ### Experimental and unsupported
@@ -331,4 +331,4 @@ The independent Proton SRP implementation references Proton go-srp (MIT); its [c
 
 ---
 
-<sub>Usque is an independent project. It is not affiliated with, sponsored by, or endorsed by Cloudflare, Inc. Use of consumer WARP services remains subject to Cloudflare's terms and privacy policy. Cloudflare, WARP and Cloudflare One are trademarks and/or registered trademarks of Cloudflare, Inc. in the United States and other jurisdictions.</sub>
+<sub>Gate is an independent project. It is not affiliated with, sponsored by, or endorsed by Cloudflare, Inc. Use of consumer WARP services remains subject to Cloudflare's terms and privacy policy. Cloudflare, WARP and Cloudflare One are trademarks and/or registered trademarks of Cloudflare, Inc. in the United States and other jurisdictions.</sub>

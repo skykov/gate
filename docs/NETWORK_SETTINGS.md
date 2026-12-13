@@ -36,7 +36,7 @@ transaction. Reset stages `1` in the draft. This is a shared advanced setting;
 changing accounts or applying a scene retains it. HTTP/2/HTTP/3 CONNECT-IP and
 L4 TCP CONNECT use the same count.
 Older native components without the capability leave the input read-only and
-ask the user to update Usque.
+ask the user to update Gate.
 
 Each HTTP/2 or HTTP/3 CONNECT-IP member has its own outer connection and
 congestion state. Auto selects the first member's transport and builds all
@@ -112,7 +112,7 @@ An Engine without settings-query support instead shows the restart/update
 instructions and is not polled repeatedly.
 
 If confirmation remains unavailable, the warning asks you to fully quit and
-reopen Usque, then check the network settings. This is recovery guidance, not
+reopen Gate, then check the network settings. This is recovery guidance, not
 proof that the earlier change was saved or applied. A successful read of an
 unrelated operation, including after an Engine restart, cannot acknowledge a
 lost save. Drafts and the warning remain until there is sufficient evidence.
@@ -127,7 +127,7 @@ Windows 隐藏窗口仍保留设置确认和托盘控制。重置或退出
 会取消待执行的补查。这些查询不会重复保存或重新连接 VPN。不支持状态查询的
 旧引擎会直接提示重启或更新，不会反复查询。
 
-若仍无法确认，界面会提示退出并重新打开 Usque 后核对设置。这不代表先前修改
+若仍无法确认，界面会提示退出并重新打开 Gate 后核对设置。这不代表先前修改
 已经保存或生效；引擎重启后的新状态、其他操作的成功结果，都不能充当旧保存
 操作的成功确认。缺少证据时继续保留草稿和警示。
 
@@ -782,16 +782,16 @@ HTTP/SOCKS5 链式出口会自动在最终出口启用此策略。启用这两�
 
 The rule uses the same UDP destination-port 443 match as
 [Bettbox](https://github.com/appshubcc/Bettbox/blob/deef948c7291aca75a5bc59bfc00badcb3907630/lib/state.dart#L972),
-with Usque's GEO direct routing taking precedence. Direct UDP/443 remains
+with Gate's GEO direct routing taking precedence. Direct UDP/443 remains
 available for every configured GEO country. If a direct attempt falls back to
 the tunnel, that fallback is filtered. Non-QUIC UDP on port 443 is also blocked;
-QUIC on other ports is outside this setting. TCP/443, other UDP, and Usque's
-own HTTP/3 transport are unaffected. Traffic excluded from Usque's capture is
+QUIC on other ports is outside this setting. TCP/443, other UDP, and Gate's
+own HTTP/3 transport are unaffected. Traffic excluded from Gate's capture is
 outside the setting's scope.
 
 此功能按 UDP 目标端口 443 匹配，并优先保留 GEO 直连。所有已配置地区的直连
 QUIC 均不受拦截；直连失败后回退到隧道的 UDP/443 会被拦截。同端口的其他 UDP
-协议也会受影响，其他端口的 QUIC 不在范围内。Usque 自身的 HTTP/3 传输不受影响。
+协议也会受影响，其他端口的 QUIC 不在范围内。Gate 自身的 HTTP/3 传输不受影响。
 
 Schema 16 adds `disable_quic`, defaulting to false when absent. The control
 protocol appends `Profile.disable_quic` at field 21 and

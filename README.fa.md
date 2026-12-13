@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/usque-readme-banner-dark.png">
-    <img src="assets/branding/usque-readme-banner.png" alt="Usque — کلاینت غیررسمی سازگار با خدمات Cloudflare® WARP®" width="100%">
+    <source media="(prefers-color-scheme: dark)" srcset="assets/branding/gate-readme-banner-dark.png">
+    <img src="assets/branding/gate-readme-banner.png" alt="Gate — کلاینت غیررسمی سازگار با خدمات Cloudflare® WARP®" width="100%">
   </picture>
 </p>
 
@@ -51,15 +51,15 @@
     <td align="center" valign="top">
       <p><strong>Windows</strong></p>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-windows-home-dark.png">
-        <img src="assets/screenshots/usque-windows-home.png" alt="خانهٔ Usque در Windows" width="720">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-windows-home-dark.png">
+        <img src="assets/screenshots/gate-windows-home.png" alt="خانهٔ Gate در Windows" width="720">
       </picture>
     </td>
     <td align="center" valign="top">
       <p><strong>Android</strong></p>
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-android-connect-dark.gif">
-        <img src="assets/screenshots/usque-android-connect.gif" alt="اتصال Usque در Android" width="280">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-android-connect-dark.gif">
+        <img src="assets/screenshots/gate-android-connect.gif" alt="اتصال Gate در Android" width="280">
       </picture>
     </td>
   </tr>
@@ -86,32 +86,32 @@
   <tr>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-scenes-dark.png">
-        <img src="assets/screenshots/usque-gallery-scenes.png" alt="سناریوها در نمایه‌ها" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-scenes-dark.png">
+        <img src="assets/screenshots/gate-gallery-scenes.png" alt="سناریوها در نمایه‌ها" width="200">
       </picture>
       <br><strong>سناریوها</strong>
       <br><sub>جابه‌جایی بین تنظیمات ذخیره‌شده</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-chain-dark.png">
-        <img src="assets/screenshots/usque-gallery-chain.png" alt="پروکسی زنجیره‌ای با خروجی WireGuard" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-chain-dark.png">
+        <img src="assets/screenshots/gate-gallery-chain.png" alt="پروکسی زنجیره‌ای با خروجی WireGuard" width="200">
       </picture>
       <br><strong>پروکسی زنجیره‌ای</strong>
       <br><sub>خروجی‌های OpenVPN، WireGuard و پروکسی</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-routing-dark.png">
-        <img src="assets/screenshots/usque-gallery-routing.png" alt="تنظیمات عبور مستقیم با قاعده‌های مسیریابی" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-routing-dark.png">
+        <img src="assets/screenshots/gate-gallery-routing.png" alt="تنظیمات عبور مستقیم با قاعده‌های مسیریابی" width="200">
       </picture>
       <br><strong>تنظیمات عبور مستقیم</strong>
       <br><sub>مستقیم، مسدود یا پروکسی با قاعده</sub>
     </td>
     <td align="center" valign="top" width="25%">
       <picture>
-        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/usque-gallery-quality-dark.png">
-        <img src="assets/screenshots/usque-gallery-quality.png" alt="صفحهٔ کیفیت شبکه" width="200">
+        <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-gallery-quality-dark.png">
+        <img src="assets/screenshots/gate-gallery-quality.png" alt="صفحهٔ کیفیت شبکه" width="200">
       </picture>
       <br><strong>کیفیت شبکه</strong>
       <br><sub>تأخیر، ازدست‌رفتن بسته و توان عبور</sub>
@@ -121,25 +121,25 @@
 
 ## سازوکار
 
-برنامه‌ها از راه VPN یا پروکسی‌هایی که روشن کرده‌اید به Usque می‌رسند. Usque ترافیک آن‌ها را با MASQUE به WARP می‌برد و از آنجا مستقیم یا از راه یک خروجی زنجیره‌ای اختیاری بیرون می‌رود. قاعده‌های مستقیمِ صریح، ترافیک منطبق را به‌جای آن از شبکهٔ فعلی عبور می‌دهند.
+برنامه‌ها از راه VPN یا پروکسی‌هایی که روشن کرده‌اید به Gate می‌رسند. Gate ترافیک آن‌ها را با MASQUE به WARP می‌برد و از آنجا مستقیم یا از راه یک خروجی زنجیره‌ای اختیاری بیرون می‌رود. قاعده‌های مستقیمِ صریح، ترافیک منطبق را به‌جای آن از شبکهٔ فعلی عبور می‌دهند.
 
 ```mermaid
 flowchart LR
   apps["برنامه‌ها و ترافیک سیستم"]
-  usque(["Usque"])
+  gate(["Gate"])
   warp["WARP"]
   chain["خروجی زنجیره‌ای اختیاری<br/>OpenVPN · WireGuard<br/>Proton VPN · VPN Gate<br/>HTTP · SOCKS5"]
   local["شبکهٔ فعلی"]
   net(("اینترنت"))
 
-  apps -->|"VPN/TUN<br/>SOCKS5 · HTTP"| usque
-  usque -->|"MASQUE<br/>HTTP/3 · HTTP/2"| warp
+  apps -->|"VPN/TUN<br/>SOCKS5 · HTTP"| gate
+  gate -->|"MASQUE<br/>HTTP/3 · HTTP/2"| warp
   warp --> net
   warp -.-> chain -.-> net
   usque -.->|"قاعده‌های مستقیم"| local -.-> net
 
   classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
-  class usque brand
+  class gate brand
 ```
 
 ## دانلود
@@ -169,8 +169,8 @@ Windows x64 به پردازنده‌ای با پشتیبانی از **x86-64-v2*
 
 ## شروع سریع
 
-1. یک [بستهٔ رسمی تأییدشده](docs/INSTALLATION.md#verify-before-installing) نصب کنید و Usque را باز کنید.
-2. گام‌های مجوزها و شرایط را در اولین اجرا کامل کنید، سپس یک حساب مصرف‌کنندهٔ WARP® ثبت کنید و در صورت تمایل کلید مجوز WARP را وارد کنید، یا فایل `config.json` ساخته‌شده با usque یا برنامهٔ دیگری از Usque را وارد کنید. اگر راه‌اندازی قطع شد، پیش از ثبت یا وارد کردن دوباره، نتیجهٔ ذخیره‌شده را بررسی کنید.
+1. یک [بستهٔ رسمی تأییدشده](docs/INSTALLATION.md#verify-before-installing) نصب کنید و Gate را باز کنید.
+2. گام‌های مجوزها و شرایط را در اولین اجرا کامل کنید، سپس یک حساب مصرف‌کنندهٔ WARP® ثبت کنید و در صورت تمایل کلید مجوز WARP را وارد کنید، یا فایل `config.json` ساخته‌شده با usque یا برنامهٔ دیگری از Gate را وارد کنید. اگر راه‌اندازی قطع شد، پیش از ثبت یا وارد کردن دوباره، نتیجهٔ ذخیره‌شده را بررسی کنید.
 3. **پروکسی** را باز کنید. در صورت نیاز **آداپتور شبکهٔ مجازی** (یا **VPN** در Android؛ در macOS ابتدا سرویس پس‌زمینه را در راه‌اندازی یا **تنظیمات** نصب کنید) را در بخش **ترافیک دستگاه** و **پروکسی SOCKS5** یا **پروکسی HTTP** را با کلید بالای بخش خودش روشن کنید و از **خانه** وصل شوید.
 
 راه‌اندازی Android فقط مجوز اختیاری اعلان را درخواست می‌کند. مجوز VPN هنگام اتصال با خروجی VPN درخواست می‌شود و ممکن است VPN دیگری را قطع کند؛ اتصال فقط با پروکسی محلی آن را درخواست نمی‌کند. این کلیدها فوراً اعمال می‌شوند؛ تغییر نشانی یا درگاه گوش‌دادن به **اعمال تغییرات** نیاز دارد.
@@ -180,7 +180,7 @@ Windows x64 به پردازنده‌ای با پشتیبانی از **x86-64-v2*
 | VPN/TUN | در Windows، macOS (با سرویس پس‌زمینه)، Linux و Android ترافیک سیستم را از تونل عبور دهید، همراه با قاعده‌های عبور و قاعده‌های Android برای هر برنامه. |
 | SOCKS5 | به برنامه‌های سازگار یک پروکسی محلی TCP/UDP بدهید؛ DNS دوردست پیش‌فرض است. |
 | پروکسی HTTP | به برنامه‌های سازگار یک پروکسی HTTP محلی بدهید، از جمله HTTPS از راه CONNECT. |
-| پروکسی سیستم (Windows/Linux؛ در macOS با سرویس پس‌زمینه) | تنظیمات پروکسی Windows، GNOME/KDE/Cinnamon/DDE یا macOS (در صورت نصب سرویس پس‌زمینه) را روی پروکسی HTTP در Usque تنظیم کنید؛ خروجی HTTP باید روشن باشد. |
+| پروکسی سیستم (Windows/Linux؛ در macOS با سرویس پس‌زمینه) | تنظیمات پروکسی Windows، GNOME/KDE/Cinnamon/DDE یا macOS (در صورت نصب سرویس پس‌زمینه) را روی پروکسی HTTP در Gate تنظیم کنید؛ خروجی HTTP باید روشن باشد. |
 
 VPN/TUN (در Windows، Linux، Android و macOS پس از نصب سرویس پس‌زمینه)، SOCKS5 و HTTP به‌طور پیش‌فرض روشن‌اند و پروکسی سیستم خاموش است. خروجی‌های روشن از یک اتصال WARP مشترک استفاده می‌کنند و می‌توانند با هم کار کنند. اگر همهٔ این گزینه‌ها خاموش شوند، اتصال WARP برقرار می‌ماند، اما ترافیک برنامه‌ها از آن عبور نمی‌کند. هر حساب اطلاعات ورود خودش را نگه می‌دارد؛ در هر لحظه فقط یک حساب وصل می‌شود. تنظیمات شبکه بین همهٔ حساب‌ها مشترک است.
 
@@ -208,7 +208,7 @@ VPN/TUN (در Windows، Linux، Android و macOS پس از نصب سرویس پ�
 - VPN با تونل کامل، DNS درون تونل، Kill Switch، دسترسی به شبکهٔ محلی و [قواعد DIRECT/REJECT/PROXY همراه با Ads](docs/ROUTING.md). دامنه‌ها و CIDR از استثناهای دقیق‌تر پشتیبانی می‌کنند و تعارض‌ها پیش از ذخیره بررسی می‌شوند.
 - در اتصال پایدار، تغییر قواعد سفارشی بدون اتصال مجدد روی جریان‌های جدید اعمال می‌شود. اتصال‌های TCP/CONNECT موجود و مقصدهای فعال UDP مسیر خود را حفظ می‌کنند. نتیجهٔ اعمال را برای تغییرات در انتظار یا ناموفق بررسی کنید.
 - با فعال‌کردن و اعمال مسدودسازی تبلیغات، قواعد خودکار آماده می‌شوند و هنگام اجرای برنامه هر هفت روز بررسی می‌شوند. درخواست‌های جدید بدون اتصال مجدد از آن‌ها استفاده می‌کنند؛ **جزئیات قواعد** شامل وضعیت، منبع و به‌روزرسانی دستی است.
-- مسیریابی مستقیم اختیاری بر اساس کشور. دادهٔ GeoIP کشورهای انتخاب‌شده و فهرست سراسری GeoSite جداگانه دانلود می‌شوند. وقتی نام دامنه دیده شود، Usque از قاعده‌های دامنه استفاده می‌کند وگرنه از قاعده‌های IP؛ مقصدهای ناشناخته در تونل می‌مانند.
+- مسیریابی مستقیم اختیاری بر اساس کشور. دادهٔ GeoIP کشورهای انتخاب‌شده و فهرست سراسری GeoSite جداگانه دانلود می‌شوند. وقتی نام دامنه دیده شود، Gate از قاعده‌های دامنه استفاده می‌کند وگرنه از قاعده‌های IP؛ مقصدهای ناشناخته در تونل می‌مانند.
 - [DNS خروجی WARP](docs/WARP_DNS.md) سفارشی: **تنظیمات → تنظیمات پیشرفتهٔ شبکه → DNS ‏WARP** را باز کنید، DNS معمولی، DoH یا DoT را انتخاب و **اعمال تغییرات** را بزنید. تغییر DNS اتصال نشست فعال را دوباره برقرار می‌کند؛ خروجی نهایی زنجیره سیاست DNS خودش را نگه می‌دارد.
 
 ### تشخیص
@@ -219,12 +219,12 @@ VPN/TUN (در Windows، Linux، Android و macOS پس از نصب سرویس پ�
 
 - **دسکتاپ (Windows، Linux، macOS):** Windows دارای سینی سیستم با نشانگر وضعیت و کلیدهای آداپتور شبکهٔ مجازی و پروکسی سیستم، اعلان‌های پس‌زمینه (اتصال مجدد بیش از 5 ثانیه، خطای اتصال و بازیابی پس از وقفهٔ اعلام‌شده)، فعال‌سازی تک‌نمونه، اجرا هنگام ورود، بستن پنجره به سینی، به‌خاطر سپردن جای پنجره و میانبرها (**Ctrl+1–4** برای صفحه‌ها، **Ctrl+S** برای اعمال تغییرات و **F5** برای تازه‌سازی VPN Gate یا تشخیص؛ [کنترل‌های سینی و صفحه‌کلید](docs/INSTALLATION.md#tray-and-keyboard-controls)) است. Linux از یکپارچگی GNOME/KDE/Cinnamon/DDE و سرویس پس‌زمینهٔ systemd پشتیبانی می‌کند؛ macOS جای و اندازهٔ پنجره را نگه می‌دارد و با نوار منوی سیستم هماهنگ است.
 - **Android:** کاشی تنظیمات سریع، میانبرهای راه‌انداز، بازیابی پس از راه‌اندازی مجدد و ناوبری تلویزیون.
-- **پروکسی به‌ازای برنامه** در Android برای کل برنامه و در همهٔ حساب‌ها اعمال می‌شود. می‌توانید **همهٔ برنامه‌ها از VPN استفاده می‌کنند**، **پروکسی فقط برای برنامه‌های انتخاب‌شده** (برنامه‌های تازه‌نصب را باید انتخاب کرد) یا **مستثنا کردن برنامه‌های انتخاب‌شده** (برنامه‌های انتخاب‌شده بدون DNS، مسدودسازی تبلیغات و قواعد مسیریابی Usque مستقیم وصل می‌شوند و همهٔ برنامه‌های دیگر، از جمله برنامه‌های تازه، از VPN استفاده می‌کنند) را انتخاب کنید. هر حالت فهرست برنامه‌های خودش را نگه می‌دارد. اگر **اتصالات مسدود‌شده بدون VPN** در Android روشن باشد، برنامه‌های بیرون از VPN به‌جای دور زدن تونل مسدود می‌شوند.
+- **پروکسی به‌ازای برنامه** در Android برای کل برنامه و در همهٔ حساب‌ها اعمال می‌شود. می‌توانید **همهٔ برنامه‌ها از VPN استفاده می‌کنند**، **پروکسی فقط برای برنامه‌های انتخاب‌شده** (برنامه‌های تازه‌نصب را باید انتخاب کرد) یا **مستثنا کردن برنامه‌های انتخاب‌شده** (برنامه‌های انتخاب‌شده بدون DNS، مسدودسازی تبلیغات و قواعد مسیریابی Gate مستقیم وصل می‌شوند و همهٔ برنامه‌های دیگر، از جمله برنامه‌های تازه، از VPN استفاده می‌کنند) را انتخاب کنید. هر حالت فهرست برنامه‌های خودش را نگه می‌دارد. اگر **اتصالات مسدود‌شده بدون VPN** در Android روشن باشد، برنامه‌های بیرون از VPN به‌جای دور زدن تونل مسدود می‌شوند.
 - **همه‌جا:** بیست‌ویک زبان، با حالت روشن و تیره.
 
 ## حریم خصوصی و امنیت
 
-- **بررسی کارساز.** Usque تطابق کلید عمومی کارساز WARP با کلید ثبت‌شده را لازم دارد. گزینه‌ای برای رد شدن از این بررسی نیست.
+- **بررسی کارساز.** Gate تطابق کلید عمومی کارساز WARP با کلید ثبت‌شده را لازم دارد. گزینه‌ای برای رد شدن از این بررسی نیست.
 - **حفاظت از اطلاعات ورود.** اطلاعات ورود در مدیر اعتبارنامهٔ Windows، Keychain در macOS، دسته‌کلید Secret Service در Linux یا Android Keystore می‌ماند. در Windows، Linux و macOS (در صورت نصب Agent اختیاری پس‌زمینه) عملیات شبکه‌ای ممتاز را یک Agent جدا انجام می‌دهد؛ در Android، VPN در فرایندی اختصاصی اجرا می‌شود.
 - **پروکسی‌های محلی.** پروکسی‌ها به‌طور پیش‌فرض فقط روی loopback گوش می‌دهند. SOCKS5 و HTTP احراز هویت اختیاری با نام کاربری و رمز عبور دارند؛ اگر اطلاعات ورود تنظیم نشده باشد، احراز هویت لازم نیست. حالت فقط پروکسی، Kill Switch سراسری VPN را فراهم نمی‌کند.
 - **بدون آمار.** تشخیص به‌صورت محلی ساخته می‌شود و اطلاعات حساس آن حذف می‌شود. آمار استفاده و آپلود خودکار وجود ندارد و سابقهٔ کیفیت فقط در حافظه می‌ماند. گزارش‌ها به‌طور پیش‌فرض در سطح INFO هستند و به 7 روز یا 20 MiB محدود می‌شوند. اطلاعات ورود یا بسته‌های خام تشخیص را در Issueهای عمومی نگذارید؛ آسیب‌پذیری‌ها را از راه [SECURITY.md](SECURITY.md) گزارش کنید.
@@ -232,13 +232,13 @@ VPN/TUN (در Windows، Linux، Android و macOS پس از نصب سرویس پ�
 ### محدودیت‌ها
 
 - Kill Switch درون‌برنامهٔ Android پس از پایان فرایند VPN نمی‌تواند از ترافیک محافظت کند. خرابی نهایی VPN Gate هم اتصال را قطع می‌کند. برای مسدود ماندن برنامه‌ها پس از پایان VPN، هر دو گزینهٔ سیستمی **VPN همیشه روشن** و **اتصالات مسدود‌شده بدون VPN** را روشن کنید. [راه‌اندازی Android](docs/INSTALLATION.md#android-and-android-tv) را ببینید.
-- Usque چند مسیر را برای پهنای باند بیشتر با هم ترکیب نمی‌کند. برخی مقادیر کیفیت، از جمله ازدست‌رفتن بستهٔ HTTP/2 و PMTU، در دسترس نیستند. تشخیص محلی نمی‌تواند نشت ترافیک را تشخیص دهد.
+- Gate چند مسیر را برای پهنای باند بیشتر با هم ترکیب نمی‌کند. برخی مقادیر کیفیت، از جمله ازدست‌رفتن بستهٔ HTTP/2 و PMTU، در دسترس نیستند. تشخیص محلی نمی‌تواند نشت ترافیک را تشخیص دهد.
 
 ### حریم خصوصی DNS
 
 - **قاعده‌های مستقیم به‌طور پیش‌فرض از DNS شبکهٔ فعلی استفاده می‌کنند.** قاعده‌های اتصال مستقیم بر اساس کشور و دامنهٔ سفارشی به‌طور پیش‌فرض از **DNS شبکهٔ فعلی** استفاده می‌کنند: پرس‌وجوی دامنه‌های منطبق به کارسازهای DNS شبکهٔ فعلی، بیرون از VPN، می‌رود. به‌جای آن می‌توان **DoH** را با نشانی کامل HTTPS یا **DoT** را با نام کارساز و پورت انتخاب کرد. پیش‌نویس‌های جدید با Cloudflare پر می‌شوند؛ تنظیمات سفارشی ذخیره‌شده حفظ می‌شوند. پرس‌وجوها به همان کارساز می‌رسند؛ اگر اتصال برقرار نشود، به DNS متن ساده برنمی‌گردند. [گام‌های پیکربندی و نمونه‌ها](docs/encrypted-direct-dns.md) را ببینید.
 - **سایر پرس‌وجوهای VPN دوردست** از تونل WARP یا خروجی نهایی انتخاب‌شده استفاده می‌کنند. DNS زنجیرهٔ HTTP/SOCKS5 به‌طور پیش‌فرض Cloudflare® DoH را با بررسی TLS از راه همان پروکسی به کار می‌برد؛ DNS سفارشی یا به‌ارث‌رسیدهٔ غیرپیش‌فرض همچنان از TCP استفاده می‌کند. با این دو خروجی، پرس‌وجوی UDP/53 به حل‌کنندهٔ انتخاب‌شدهٔ برنامه، از راه TCP به همان حل‌کننده می‌رود و به DNS شبکهٔ فیزیکی برنمی‌گردد. [انتخاب‌های DNS زنجیره](docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口) را ببینید.
-- **برنامه‌هایی که DNS رمزنگاری‌شدهٔ خودشان را به کار می‌برند** نام دامنه‌ها را از Usque پنهان می‌کنند، پس مسیریابی مستقیم از قاعده‌های IP استفاده می‌کند.
+- **برنامه‌هایی که DNS رمزنگاری‌شدهٔ خودشان را به کار می‌برند** نام دامنه‌ها را از Gate پنهان می‌کنند، پس مسیریابی مستقیم از قاعده‌های IP استفاده می‌کند.
 - دانلود قاعده‌ها در حالت قطع اتصال هم Android Lockdown و Kill Switch باقی‌ماندهٔ Windows را رعایت می‌کند.
 
 ### قابلیت‌های آزمایشی و خارج از پشتیبانی
@@ -330,4 +330,4 @@ Zero Trust ابتدا از نشانی‌های ثبت‌شده استفاده م
 
 ---
 
-<sub>Usque پروژه‌ای مستقل است. به Cloudflare, Inc. وابسته نیست، از آن حمایت مالی نمی‌گیرد و مورد تأیید آن نیست. استفاده از خدمات WARP مصرف‌کننده همچنان تابع شرایط و سیاست حریم خصوصی Cloudflare است. Cloudflare، WARP و Cloudflare One علائم تجاری و/یا علائم تجاری ثبت‌شدهٔ Cloudflare, Inc. در ایالات متحده و سایر حوزه‌های قضایی هستند.</sub>
+<sub>Gate پروژه‌ای مستقل است. به Cloudflare, Inc. وابسته نیست، از آن حمایت مالی نمی‌گیرد و مورد تأیید آن نیست. استفاده از خدمات WARP مصرف‌کننده همچنان تابع شرایط و سیاست حریم خصوصی Cloudflare است. Cloudflare، WARP و Cloudflare One علائم تجاری و/یا علائم تجاری ثبت‌شدهٔ Cloudflare, Inc. در ایالات متحده و سایر حوزه‌های قضایی هستند.</sub>

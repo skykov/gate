@@ -7,11 +7,11 @@ is no separate VPN Gate settings page. Refresh, filters and favorites remain
 available in that editor.
 
 VPN Gate lets you choose a volunteer server as the final Internet exit on
-Windows, Linux, macOS, Android and Android TV. Usque reaches that server through the WARP tunnel.
+Windows, Linux, macOS, Android and Android TV. Gate reaches that server through the WARP tunnel.
 
 On macOS, release DMGs support VPN Gate in both local proxy mode and (starting
 in v0.4.0, after installing the bundled background service) system-wide TUN
-mode. Use **Refresh list** directly: Usque reuses connected WARP or opens a
+mode. Use **Refresh list** directly: Gate reuses connected WARP or opens a
 temporary WARP connection with the active account. The temporary connection has
 no proxy listeners and keeps your saved chain settings. List and profile
 requests, including their DNS, stay inside WARP; failure never falls back to the
@@ -276,7 +276,7 @@ Mbed TLS authenticates the OpenVPN CA chain and configured OpenVPN certificate
 constraints, rather than assuming an HTTPS DNS SAN for a numeric VPN remote.
 Compatibility patches explicitly select CBC PKCS#7 padding and enforce TLS
 version limits. The complete patch rationale is in
-[the upstream patch record](../third_party/openvpn3-3.11.8/USQUE-PATCH.md).
+[the upstream patch record](../third_party/openvpn3-3.11.8/GATE-PATCH.md).
 
 ## Lifecycle, cleanup and privacy
 

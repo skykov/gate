@@ -80,7 +80,7 @@ by that build (its suffix may change):
 
 ```powershell
 $env:GATE_LIVE_CHROME155_PROBE = '1'
-$env:GATE_LIVE_CONFIG = '<authorized existing Usque config.json>'
+$env:GATE_LIVE_CONFIG = '<authorized existing Gate config.json>'
 $env:GATE_LIVE_ENDPOINT = '162.159.199.2:443'
 & '<transport test executable>' 'chrome_fingerprint_tests::live::cloudflare_observes_chrome155_h2_h3_without_tun' --exact --ignored --nocapture --test-threads=1
 & '<transport test executable>' 'chrome_fingerprint_tests::l4_live::cloudflare_observes_chrome155_l4_without_tun' --exact --ignored --nocapture --test-threads=1

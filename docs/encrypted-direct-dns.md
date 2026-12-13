@@ -47,7 +47,7 @@ In Simplified Chinese, the bypass page is **设置 → 分流设置**. Direct DN
 | DoH URL | Complete HTTPS URL with the provider's DNS name and path. An optional custom port belongs in the URL. No credentials, query string or fragment. | `https://cloudflare-dns.com/dns-query` |
 | DNS server name (DoT) | The provider's certificate name, without a scheme, port or path. Do not enter an IP here. | `one.one.one.one` |
 | Port (DoT; 0 uses the default) | `853`, or a custom port specified by the provider. | `853` |
-| DNS server IP addresses | One to eight distinct IP addresses for that resolver, preferably one per line. Usque connects to these addresses without first using system DNS to find the server. | `1.1.1.1` and `2606:4700:4700::1111` |
+| DNS server IP addresses | One to eight distinct IP addresses for that resolver, preferably one per line. Gate connects to these addresses without first using system DNS to find the server. | `1.1.1.1` and `2606:4700:4700::1111` |
 
 The Cloudflare endpoints above are working defaults; use the provider's actual
 IP addresses if you choose another resolver. Direct DNS still requires 1–8
@@ -65,12 +65,12 @@ All changes still require **Apply changes**.
 - A validation error usually identifies a malformed name, path, port or IP.
   Correct the field; failed validation does not save a different DNS mode.
 - If the encrypted resolver cannot be reached or authenticated, matching
-  queries fail. Usque does not switch them to System or plaintext DNS.
+  queries fail. Gate does not switch them to System or plaintext DNS.
   Check the provider's name, IP addresses, path, port and network reachability.
 - If the Engine does not support encrypted direct DNS, saved custom values stay
   visible but unavailable for use. Use a compatible Engine, or explicitly choose
   System if that is your intended privacy policy.
-- Apps using their own encrypted DNS hide names from Usque, so country routing
+- Apps using their own encrypted DNS hide names from Gate, so country routing
   uses IP rules. The direct-DNS selector does not control those apps' resolvers.
 
 Other remote VPN queries use the final exit's DNS: WARP® without a chain, or the

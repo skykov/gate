@@ -93,7 +93,7 @@ unsupported result. Python integer exponentiation is unsuitable as a production
 constant-time SRP implementation.
 
 The independent client identifies itself as `external-vpn@0.1.0` with the
-`Usque-Proton-PoC` user agent. Its device frame describes Linux and uses the
+`Gate-Proton-PoC` user agent. Its device frame describes Linux and uses the
 independent `usque-linux-v4-challenge-0` namespace. Acceptance of this third-party
 identity is unverified. Rejection is evidence of the precise failed stage;
 the CLI never switches to an invented official Android identity.

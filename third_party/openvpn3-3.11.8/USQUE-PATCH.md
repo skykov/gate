@@ -1,4 +1,4 @@
-# Usque protocol-only build patch
+# Gate protocol-only build patch
 
 The two Windows guards in `openvpn/transport/dco.hpp` and the DCO persistence
 guard in `openvpn/client/cliopt.hpp` additionally exclude

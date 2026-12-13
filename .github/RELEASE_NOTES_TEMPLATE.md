@@ -4,11 +4,11 @@ Keep it short: one line per item, English first, then Simplified Chinese.
 Rendering is not approval.
 -->
 
-## Usque {{release_tag}} official release / Usque {{release_tag}} 正式版发布
+## Gate {{release_tag}} official release / Gate {{release_tag}} 正式版发布
 
-Usque {{release_tag}} adds system-wide VPN on Mac, makes WARP accounts and endpoints easier to manage, and gives Android users more control over which apps use the VPN.
+Gate {{release_tag}} adds system-wide VPN on Mac, makes WARP accounts and endpoints easier to manage, and gives Android users more control over which apps use the VPN.
 
-Usque {{release_tag}} 为 Mac 带来系统级 VPN，让 WARP 账号和端点更容易管理，也让 Android 用户能更灵活地选择哪些应用使用 VPN。
+Gate {{release_tag}} 为 Mac 带来系统级 VPN，让 WARP 账号和端点更容易管理，也让 Android 用户能更灵活地选择哪些应用使用 VPN。
 
 ## Highlights / 更新亮点 ✨
 
@@ -18,8 +18,8 @@ Usque {{release_tag}} 为 Mac 带来系统级 VPN，让 WARP 账号和端点更�
 - **WARP endpoint subscriptions** — Import an endpoint list, save favorites, check latency, and switch endpoints from Home.
   <br>**WARP 端点订阅** — 导入端点列表、收藏常用端点、查看延迟，并在首页快速切换。
 
-- **Import and export WARP accounts** — Move personal WARP and experimental Zero Trust accounts between Usque and the `usque` command-line app using `config.json`.
-  <br>**导入和导出 WARP 账号** — 用 `config.json` 在 Usque 和 `usque` 命令行工具之间迁移个人版 WARP 和实验性 Zero Trust 账号。
+- **Import and export WARP accounts** — Move personal WARP and experimental Zero Trust accounts between Gate and the `usque` command-line app using `config.json`.
+  <br>**导入和导出 WARP 账号** — 用 `config.json` 在 Gate 和 `usque` 命令行工具之间迁移个人版 WARP 和实验性 Zero Trust 账号。
 
 - **Per-app VPN and more routing rules** — On Android, choose which apps use or bypass the VPN. Add and search up to 4,096 custom routing rules per type.
   <br>**按应用选择 VPN，分流规则更多** — 在 Android 上选择哪些应用使用 VPN、哪些应用直连。每类自定义分流规则可添加至 4,096 条，并支持搜索。

@@ -29,7 +29,7 @@ usage handling replaces the overlapping local workaround. The memory-only
 interop suite now also rejects invalid certificate-usage overrides without
 publishing connection or packet events. See the
 [source lock](../third_party/openvpn3-3.11.8/SOURCE.md) and
-[patch inventory](../third_party/openvpn3-3.11.8/USQUE-PATCH.md).
+[patch inventory](../third_party/openvpn3-3.11.8/GATE-PATCH.md).
 
 The Android preferences plugin now uses JNI for both legacy and async APIs.
 The custom plugin registry includes `JniPlugin`. Preferences work leases wrap

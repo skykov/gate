@@ -9,7 +9,7 @@ Pinned SHA-256:
 ```
 
 The archive was downloaded from the official Wintun site and verified before
-extraction. Usque redistributes only the official signed AMD64 and ARM64 DLLs
+extraction. Gate redistributes only the official signed AMD64 and ARM64 DLLs
 for its declared Windows targets. `wintun/LICENSE.txt`, `wintun/README.md`, and
 `wintun/include/wintun.h` are retained from that exact archive.
 

@@ -15,7 +15,7 @@ For setup and practical tutorials, start with the Wiki: [English](https://github
 
 设置步骤与实用教程见上述 Wiki 入口，中英文分别独立成页。
 
-## Use Usque / 使用指南
+## Use Gate / 使用指南
 
 Continuous connection behavior and control compatibility: [English technical reference](CONTINUOUS_CONNECTION.md).
 
@@ -174,12 +174,12 @@ The [sanitized fixtures](../oracle/fixtures/README.md) explain the interoperabil
 inputs. The [Go README](../oracle/go/README.md) and
 [research notes](../oracle/go/RESEARCH.md) belong to the frozen upstream client,
 not this GUI product; their CLI commands and platform claims do not define
-Usque app behavior.
+Gate app behavior.
 
 Third-party source and license notices remain with their components. Local
 changes are recorded separately for
-[quiche](../third_party/quiche-0.30.1/USQUE-PATCH.md),
-[boring-sys](../third_party/boring-sys-4.22.0/USQUE-PATCH.md),
+[quiche](../third_party/quiche-0.30.1/GATE-PATCH.md),
+[boring-sys](../third_party/boring-sys-4.22.0/GATE-PATCH.md),
 [smoltcp integration](../third_party/ts_netstack_smoltcp-0.7.1/PATCHES.md), and
 [Wintun provenance](../third_party/wintun-0.14.1/SOURCE.md).
 Do not rewrite frozen upstream documents as product instructions.

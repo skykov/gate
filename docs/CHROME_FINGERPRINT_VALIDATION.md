@@ -75,7 +75,7 @@ in its output. Run only that executable with the exact ignored test name:
 
 ```powershell
 $env:GATE_LIVE_CHROME_PROBE = '1'
-$env:GATE_LIVE_CONFIG = Join-Path $env:LOCALAPPDATA 'Usque\config.json'
+$env:GATE_LIVE_CONFIG = Join-Path $env:LOCALAPPDATA 'Gate\config.json'
 $env:GATE_LIVE_ENDPOINT = '162.159.199.2:443'
 & '<compiled transport test executable>' 'chrome_fingerprint_tests::live::cloudflare_accepts_chrome_h2_and_h3_without_tun' --exact --ignored --nocapture --test-threads=1
 ```

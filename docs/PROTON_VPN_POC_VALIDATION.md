@@ -41,7 +41,7 @@
 | 请求开始时间 | `2026-10-19T05:33:45.074170+00:00` |
 | 网络 | `direct_https`，普通宿主 HTTPS；未使用 WARP 或本地代理 |
 | API | `https://vpn-api.proton.me`，`POST /auth/v4/sessions` |
-| 客户端 | `external-vpn@0.1.0` / `Usque-Proton-PoC/0.1`；没有改头冒充官方客户端 |
+| 客户端 | `external-vpn@0.1.0` / `Gate-Proton-PoC/0.1`；没有改头冒充官方客户端 |
 | 阶段 | `anonymous_session` |
 | HTTP / API | `422` / `8004` |
 | 错误分类 | `api_rejected`；固定上游 ResponseCodes 未定义 8004，具体拒绝原因未确认 |

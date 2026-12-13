@@ -33,7 +33,7 @@ found" instead of assuming the app is broken.
 | Window class | `FLUTTER_RUNNER_WIN32_WINDOW`, title `Gate` |
 | Android application id | `xyz.gate.vpn`, engine channel `xyz.gate.vpn/engine` |
 
-The pre-rename `%LOCALAPPDATA%\Usque` tree is never read. That is intentional —
+The pre-rename `%LOCALAPPDATA%\Gate` tree is never read. That is intentional —
 Gate starts with a clean profile by design.
 
 ## Building

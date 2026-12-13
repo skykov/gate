@@ -1,4 +1,4 @@
-# Usque's pinned ts_netstack_smoltcp 0.7.1 patch
+# Gate's pinned ts_netstack_smoltcp 0.7.1 patch
 
 The complete published 0.7.1 crate is retained before applying the local patches.
 Archive SHA-256:
@@ -23,7 +23,7 @@ families before mutation, ignores old revisions and updates existing connected
 TCP sockets and future outbound connects. Default stacks retain no additional
 limit. IPv6 limits below 1280 are rejected. No UDP/raw or interface MTU changes
 are made. The command uses the narrow
-[smoltcp patch](../smoltcp-0.14.0/USQUE-PATCH.md); this manifest also patches the
+[smoltcp patch](../smoltcp-0.14.0/GATE-PATCH.md); this manifest also patches the
 dependency for standalone tests so they cannot silently use registry smoltcp.
 
 Source: `ts_netstack_smoltcp 0.7.1` from crates.io
@@ -35,7 +35,7 @@ Tailscale copyright notice and BSD-3-Clause terms from the previous core vendor.
 The runtime and test smoltcp dependencies remain pinned to `=0.14.0`, and
 the standalone manifest selects the same local smoltcp patch as the workspace.
 Its `std` feature forwards to `smoltcp/std`, and `socket-tcp-cubic` remains
-enabled. This preserves Usque's existing CUBIC behavior after upstream 0.7.1
+enabled. This preserves Gate's existing CUBIC behavior after upstream 0.7.1
 removed that feature from its defaults. No physical device or `tun` feature is
 enabled by the application or the standalone checks.
 
@@ -77,7 +77,7 @@ after releasing the unique listener owner. Reclamation no longer waits for an
 unrelated packet to make the stack report I/O progress; live or still-owned
 sockets retain the existing close/ownership checks.
 
-Usque's first-party packet device reserves every TX queue slot before giving smoltcp
+Gate's first-party packet device reserves every TX queue slot before giving smoltcp
 a token, avoiding that crate's blocking bounded-pipe send implementation.
 
 Socket creation cancellation also covers TCP connect and UDP bind, including
@@ -100,7 +100,7 @@ for final DNS or chained protocol transport.
 
 An additive `BindWithReceiveBuffer` UDP command allows a bounded receive-only
 override (at most 128 KiB and 512 metadata entries). Ordinary binds and all
-transmit buffers retain the configured sizes. Only Usque's private VPN-protocol
+transmit buffers retain the configured sizes. Only Gate's private VPN-protocol
 underlay selects this override; DNS and SOCKS UDP associations retain their
 existing allocation policy. A 64-packet burst of 1248-byte payloads previously
 delivered only 52 packets through the 64 KiB receive ring. The first-party memory

@@ -1,6 +1,6 @@
 # Security policy
 
-Usque handles network state and credentials. Report suspected vulnerabilities privately and give maintainers time to look at them.
+Gate handles network state and credentials. Report suspected vulnerabilities privately and give maintainers time to look at them.
 
 ## Supported versions
 
