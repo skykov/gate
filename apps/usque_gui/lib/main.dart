@@ -12,6 +12,15 @@ import 'state/window_frame.dart';
 
 void main() {
   WidgetsFlutterBinding.ensureInitialized();
+  try {
+    File(r'C:\gate-boot.txt').writeAsStringSync(
+      'localappdata=${Platform.environment['LOCALAPPDATA']}\n'
+      'env_keys=${Platform.environment.length}\n'
+      'sink=${GuiLog.instance.path}\n',
+    );
+  } on Object {
+    // Diagnostic probe only.
+  }
   GuiLog.instance.record('app', 'started', detail: GuiLog.instance.path);
   if (!kIsWeb && Platform.isLinux) {
     LinuxPreferencesStore.register();
