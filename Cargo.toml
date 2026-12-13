@@ -44,7 +44,7 @@ edition = "2024"
 rust-version = "1.97.1"
 license = "MIT"
 repository = "https://github.com/GeorgeXie2333/gate-app"
-authors = ["Usque contributors"]
+authors = ["Gate contributors"]
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"
