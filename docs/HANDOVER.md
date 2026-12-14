@@ -160,3 +160,34 @@ adding a `diag_fail_<CODE>` entry is the sanctioned way to name a new one.
 the banner. Known gap: the engine sometimes reports a connection failure
 through the snapshot with a message and no code; the banner then falls back to
 the generic text. Giving those errors a code is the next fix.
+
+- 1.0.18 — the generic banner stops hiding the reason. `connection_error_wire_code`
+  fell back to the Rust `Debug` spelling, so `PlatformSetupFailed` reached the
+  client as `PLATFORMSETUPFAILED` while every catalogue key was
+  `PLATFORM_SETUP_FAILED`; the lookup never matched and every unnamed failure
+  collapsed into "the operation could not be completed". The engine now derives
+  underscored codes from the variant name (`snake_case_code`), and
+  `lib/core/engine_code_aliases.dart` maps the spellings already in the field
+  (`PLATFORMSETUPFAILED`, `PIN_MISMATCH`, `TRANSPORT_UNAVAILABLE`, …) onto their
+  catalogue names. `PLATFORM_SETUP_FAILED`, `PLATFORM_PERMISSION_DENIED` and
+  `ENDPOINT_UNREACHABLE` gained titles and repairs in all twenty-one catalogues,
+  so the adapter failure now says the adapter is the problem instead of asking
+  for a retry that cannot work.
+
+  The GUI also records every distinct connection failure —
+  `AppController._logConnectionSnapshot` writes `code`, `retryable`,
+  `failure.code`, the sanitised detail and the warning into `gui.jsonl` once per
+  failure (and again after a reconnect) — because the engine reports this class
+  of failure through the snapshot stream without writing its own log line.
+
+  Uninstall stops leaving a configured-looking app behind: `gate.iss` asks
+  whether to delete the accounts, settings and logs, and `onboardingComplete`
+  only counts while `%LOCALAPPDATA%\Gate\config.json` still exists. The Windows
+  runner manifest keeps `asInvoker`: requesting administrator in the manifest
+  makes `mt.exe` fail (`LNK1327`) during the Flutter Windows link, and the
+  evidence so far points at a configuration the engine refuses rather than at a
+  missing token. Elevation waits until `gui.jsonl` names the failing code.
+
+Known gap after 1.0.18: the engine's own log stays silent for connection
+failures that never reach a transport, so the GUI log is the only evidence for
+them; the next step is to log the rejection reason where `connect` refuses.
