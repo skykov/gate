@@ -82,6 +82,41 @@ fn finish_runtime(runtime: tokio::runtime::Runtime, grace: std::time::Duration) 
     );
 }
 
+/// Builds the tracing filter for one configured level.
+///
+/// The transport dependencies log every HTTP/2 frame, every TLS record and
+/// every socket at `debug`; a minute of that fills megabytes and buries the
+/// engine's own lines. Only the Gate crates follow the configured level, so a
+/// debug session stays readable and a restart loop cannot write a huge file.
+fn log_filter(level: LogLevel) -> String {
+    const OWN_CRATES: [&str; 10] = [
+        "gate_engine",
+        "gate_transport",
+        "gate_agent",
+        "gate_openvpn",
+        "gate_core",
+        "gate_protocol",
+        "gate_platform",
+        "gate_update",
+        "gate_geo",
+        "gate_ipc",
+    ];
+    let own = match level {
+        LogLevel::Error => return "error".to_owned(),
+        LogLevel::Warn => return "warn".to_owned(),
+        LogLevel::Info => "info",
+        LogLevel::Debug => "debug",
+    };
+    let mut filter = String::from("warn");
+    for name in OWN_CRATES {
+        filter.push(',');
+        filter.push_str(name);
+        filter.push('=');
+        filter.push_str(own);
+    }
+    filter
+}
+
 async fn run(
     log_shutdown: &mut Option<LogShutdownGuard>,
 ) -> Result<(), Box<dyn std::error::Error>> {
@@ -166,12 +201,7 @@ async fn run(
         );
         return Err(error.into());
     }
-    let default_filter = match config.preferences.log_level {
-        LogLevel::Error => "error",
-        LogLevel::Warn => "warn",
-        LogLevel::Info => "info",
-        LogLevel::Debug => "debug",
-    };
+    let default_filter = log_filter(config.preferences.log_level);
     if filter_handle
         .reload(
             EnvFilter::try_from_default_env().unwrap_or_else(|_| EnvFilter::new(default_filter)),
@@ -458,6 +488,21 @@ async fn wait_for_parent_exit(parent_pid: Option<u32>) -> std::io::Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_debug_session_keeps_dependency_logs_quiet() {
+        // Without this, one minute of debug logging wrote megabytes of HTTP/2
+        // frames and TLS records from the transport dependencies.
+        let filter = log_filter(LogLevel::Debug);
+        assert!(filter.starts_with("warn,"), "{filter}");
+        assert!(filter.contains("gate_engine=debug"), "{filter}");
+        assert!(filter.contains("gate_transport=debug"), "{filter}");
+        assert!(!filter.contains("hyper"), "{filter}");
+        assert!(!filter.contains("rustls"), "{filter}");
+        assert_eq!(log_filter(LogLevel::Error), "error");
+        assert_eq!(log_filter(LogLevel::Warn), "warn");
+        assert!(log_filter(LogLevel::Info).contains("gate_engine=info"));
+    }
 
     #[cfg(target_os = "macos")]
     #[tokio::test]

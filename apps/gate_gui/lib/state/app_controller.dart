@@ -3271,8 +3271,15 @@ class AppController extends ChangeNotifier {
                   .trim();
         }
         _notifyListeners();
-      } on Object {
-        // Automatic checks are optional and must not affect tunnel state.
+      } on Object catch (error, stack) {
+        // Automatic checks are optional and must not affect tunnel state, but a
+        // check that never succeeds — a blocked host, a rotated certificate —
+        // otherwise looks exactly like "no update available".
+        GuiLog.instance.record(
+          'updateCheck',
+          'automatic check failed: $error',
+          stack: stack,
+        );
         if (!_disposed &&
             generation == _updateOperationGeneration &&
             updatePhase == UpdateOperationPhase.checking) {
