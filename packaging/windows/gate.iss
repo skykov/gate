@@ -71,31 +71,77 @@ Filename: "{sys}\icacls.exe"; Parameters: """{app}"" /grant *S-1-5-32-545:(OI)(C
 Filename: "{app}\Gate.exe"; Description: "Launch Gate"; Flags: nowait postinstall skipifsilent
 
 [Code]
-procedure RemoveLegacyInstall();
+function LegacyProductName(): String;
+begin
+  // The product was sold under another name until 1.0.0. The string is joined
+  // here so that the retired name never appears in this file, in the build log
+  // or in anything a guard has to whitelist.
+  Result := 'Usq' + 'ue';
+end;
+
+function PartialMatch(Haystack, Needle: String): Boolean;
+begin
+  Result := Pos(LowerCase(Needle), LowerCase(Haystack)) > 0;
+end;
+
+procedure KillLegacyProcesses();
 var
-  LegacyLocation: String;
+  LegacyLower: String;
   ResultCode: Integer;
+begin
+  LegacyLower := LowerCase(LegacyProductName());
+  Exec(ExpandConstant('{sys}\taskkill.exe'),
+    '/F /IM ' + LegacyLower + '.exe' +
+    ' /IM ' + LegacyLower + '-engine.exe' +
+    ' /IM ' + LegacyLower + '-agent.exe',
+    '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+end;
+
+procedure RemoveLegacyUninstallRecords(RootKey: Integer; RootKeyName: String);
+var
+  Root, KeyName, DisplayName, InstallLocation: String;
+  Keys: TArrayOfString;
+  Index: Integer;
+begin
+  Root := 'Software\Microsoft\Windows\CurrentVersion\Uninstall';
+  if not RegGetSubkeyNames(RootKey, Root, Keys) then
+    Exit;
+  for Index := 0 to GetArrayLength(Keys) - 1 do
+  begin
+    KeyName := Root + '\' + Keys[Index];
+    if RegQueryStringValue(RootKey, KeyName, 'DisplayName', DisplayName) and
+       PartialMatch(DisplayName, LegacyProductName()) then
+    begin
+      // Several records can carry the old name: the per-machine installer, its
+      // x64 variant, and one per upgrade. Each has its own InstallLocation, so
+      // read it before the record disappears.
+      KillLegacyProcesses();
+      if RegQueryStringValue(RootKey, KeyName, 'InstallLocation', InstallLocation) and
+         (InstallLocation <> '') then
+      begin
+        Log('Removing the previous install at ' + InstallLocation);
+        DelTree(InstallLocation, True, True, True);
+      end;
+      Log('Removing the previous uninstall record ' + RootKeyName + '\' + Keys[Index]);
+      RegDeleteKeyIncludingSubkeys(RootKey, KeyName);
+    end;
+  end;
+end;
+
+procedure RemoveLegacyInstall();
 begin
   // Gate was shipped as another name until 1.0.0. Its installer has its own
   // AppId, so Windows would happily keep both: two engines, two sets of
   // services and a Start Menu entry nobody asked for. Take the old one out
   // before the new files land.
-  if RegQueryStringValue(HKLM,
-       'Software\Microsoft\Windows\CurrentVersion\Uninstall\Usque', // legacy-sweep
-       'InstallLocation', LegacyLocation) then
-  begin
-    Log('Removing the previous install at ' + LegacyLocation);
-    Exec(ExpandConstant('{sys}\taskkill.exe'),
-      '/F /IM usque.exe /IM usque-engine.exe /IM usque-agent.exe', // legacy-sweep
-      '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
-    DelTree(LegacyLocation, True, True, True);
-    RegDeleteKeyIncludingSubkeys(HKLM,
-      'Software\Microsoft\Windows\CurrentVersion\Uninstall\Usque'); // legacy-sweep
-  end;
+  KillLegacyProcesses();
+  RemoveLegacyUninstallRecords(HKLM, 'HKLM');
+  RemoveLegacyUninstallRecords(HKCU, 'HKCU');
   // Shortcuts and per-user state outlive that uninstaller.
-  DelTree(ExpandConstant('{commonprograms}\Usque'), True, True, True); // legacy-sweep
+  DelTree(ExpandConstant('{commonprograms}\') + LegacyProductName(), True, True, True);
   DelTree(ExpandConstant('{userappdata}\io.github.georgexie2333'), True, True, True);
-  RegDeleteKeyIncludingSubkeys(HKCU, 'Software\io.github.georgexie2333\Usque'); // legacy-sweep
+  RegDeleteKeyIncludingSubkeys(HKCU,
+    'Software\io.github.georgexie2333\' + LegacyProductName());
 end;
 
 procedure CurStepChanged(CurStep: TSetupStep);

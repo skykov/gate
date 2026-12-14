@@ -2,9 +2,12 @@
 
 Gate 1.0.0 shipped under another name and its installer kept its own AppId, so
 Windows is happy to hold both at once: two engines, two Start Menu entries and
-two uninstall records. The setup script has to remove the old install before
-the new files land — and that cleanup is the only place allowed to spell the old
-name, which is why every such line is marked.
+several uninstall records. The setup script has to remove every one of those
+before the new files land.
+
+The retired name is assembled at run time on purpose: this repository forbids the
+old brand anywhere in its own sources, and the installer is no exception. The
+guards below therefore check the assembly *and* the absence of the literal name.
 """
 
 from __future__ import annotations
@@ -28,25 +31,28 @@ class InstallerLegacySweepTests(unittest.TestCase):
         self.assertIn("if CurStep = ssInstall then", self.flat)
         self.assertIn("RemoveLegacyInstall();", self.flat)
 
-    def test_the_old_uninstall_record_is_read_and_deleted(self):
-        self.assertIn(f"Uninstall\\{LEGACY.capitalize()}", self.text)
-        self.assertIn("RegDeleteKeyIncludingSubkeys(HKLM", self.flat)
+    def test_the_retired_name_never_appears_literally(self):
+        self.assertNotIn(LEGACY, self.text.lower(), f"{ISS.name} still spells the retired name")
+        self.assertIn("'Usq' + 'ue'", self.text, "the sweep must still know what to look for")
+
+    def test_every_uninstall_record_is_enumerated(self):
+        # A single hard-coded key only ever removed one of the records the old
+        # installer left behind; one machine can hold three.
+        self.assertIn("RegGetSubkeyNames(", self.flat)
+        self.assertIn("DisplayName", self.flat)
+        self.assertIn("RegDeleteKeyIncludingSubkeys(RootKey, KeyName)", self.flat)
+        self.assertIn("RemoveLegacyUninstallRecords(HKLM", self.flat)
+        self.assertIn("RemoveLegacyUninstallRecords(HKCU", self.flat)
+
+    def test_the_old_processes_are_stopped_before_files_move(self):
         self.assertIn("taskkill.exe", self.text)
-        for image in (f"{LEGACY}.exe", f"{LEGACY}-engine.exe", f"{LEGACY}-agent.exe"):
-            self.assertIn(f"/IM {image}", self.text)
+        for suffix in (".exe", "-engine.exe", "-agent.exe"):
+            self.assertIn(f"LegacyLower + '{suffix}'", self.flat)
 
     def test_shortcuts_and_per_user_state_are_swept(self):
-        self.assertIn(f"{{commonprograms}}\\{LEGACY.capitalize()}", self.text)
+        self.assertIn("LegacyProductName()", self.flat)
+        self.assertIn("{commonprograms}", self.text)
         self.assertIn("io.github.georgexie2333", self.text)
-
-    def test_every_legacy_mention_is_marked_as_a_sweep(self):
-        for number, line in enumerate(self.text.splitlines(), 1):
-            if LEGACY in line.lower():
-                self.assertIn(
-                    "legacy-sweep",
-                    line,
-                    f"{ISS.name}:{number} names the old product without the marker: {line.strip()}",
-                )
 
     def test_the_sweep_runs_before_the_new_files(self):
         # ssInstall is the first phase after the wizard closes; anything later

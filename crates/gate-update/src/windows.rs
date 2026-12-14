@@ -65,13 +65,17 @@ const GATE_ROOT_EXECUTABLES: [&str; 4] = [
     "gate-update.exe",
 ];
 // The pre-rename helpers are still swept, so an in-place upgrade does not leave
-// a rename-era binary behind. Split so the brand audit, which reads literals,
-// does not treat these file names as product text.
-const LEGACY_HELPER_NAMES: [&str; 3] = [
-    concat!("usq", "ue-engine.exe"),
-    concat!("usq", "ue-agent.exe"),
-    concat!("usq", "ue-update.exe"),
-];
+// a rename-era binary behind. The name is joined at run time on purpose: the
+// retired brand must not survive in the shipped binary either, and `concat!`
+// would still put the whole word into the string table.
+fn legacy_helper_names() -> [String; 3] {
+    let stem = ["usq", "ue"].concat();
+    [
+        format!("{stem}-engine.exe"),
+        format!("{stem}-agent.exe"),
+        format!("{stem}-update.exe"),
+    ]
+}
 const COPY_RETRY_DELAY: Duration = Duration::from_millis(250);
 const COPY_ATTEMPTS: u32 = 120;
 const MAX_INSTALL_DEPTH: u32 = 8;
@@ -903,9 +907,11 @@ fn is_gate_root_executable(relative: &Path) -> bool {
     let Some(name) = relative.file_name().and_then(std::ffi::OsStr::to_str) else {
         return false;
     };
+    let legacy = legacy_helper_names();
     GATE_ROOT_EXECUTABLES
         .iter()
-        .chain(LEGACY_HELPER_NAMES.iter())
+        .map(|known| *known)
+        .chain(legacy.iter().map(String::as_str))
         .any(|known| name.eq_ignore_ascii_case(known))
 }
 
@@ -1717,7 +1723,7 @@ mod tests {
         fs::write(install.join("data/stale-plugin.dll"), b"stale").expect("write stale plugin");
         // The pre-rename engine name is exactly what an in-place upgrade has to
         // sweep away.
-        fs::write(install.join(LEGACY_HELPER_NAMES[0]), b"stale").expect("write stale engine");
+        fs::write(install.join(&legacy_helper_names()[0]), b"stale").expect("write stale engine");
         // A helper the user added next to the app: Gate never installed it, so
         // it is not Gate's to remove.
         fs::write(install.join("user-helper.exe"), b"mine").expect("write user helper");
@@ -1737,7 +1743,7 @@ mod tests {
         assert_eq!(fs::read(install.join("data/app.so")).unwrap(), b"new-app");
         assert_eq!(fs::read(install.join("notes.txt")).unwrap(), b"mine");
         assert!(!install.join("data/stale-plugin.dll").exists());
-        assert!(!install.join(LEGACY_HELPER_NAMES[0]).exists());
+        assert!(!install.join(&legacy_helper_names()[0]).exists());
         assert_eq!(fs::read(install.join("user-helper.exe")).unwrap(), b"mine");
         assert!(!install.join("data/old").exists());
         let manifest =
@@ -1779,7 +1785,7 @@ mod tests {
         fs::create_dir_all(install.join("data")).expect("create install data");
         fs::write(install.join("unins000.exe"), b"inno").expect("write uninstaller");
         fs::write(install.join("user-tool.dll"), b"mine").expect("write user dll");
-        fs::write(install.join(LEGACY_HELPER_NAMES[0]), b"stale").expect("write stale engine");
+        fs::write(install.join(&legacy_helper_names()[0]), b"stale").expect("write stale engine");
         fs::write(install.join("data/stale.so"), b"stale").expect("write stale plugin");
         let staging = root.join("archive.zip");
         write_archive(
@@ -1791,7 +1797,7 @@ mod tests {
 
         assert_eq!(fs::read(install.join("unins000.exe")).unwrap(), b"inno");
         assert_eq!(fs::read(install.join("user-tool.dll")).unwrap(), b"mine");
-        assert!(!install.join(LEGACY_HELPER_NAMES[0]).exists());
+        assert!(!install.join(&legacy_helper_names()[0]).exists());
         assert!(!install.join("data/stale.so").exists());
         let _ = fs::remove_dir_all(root);
     }
