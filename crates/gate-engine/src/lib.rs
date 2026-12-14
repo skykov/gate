@@ -2655,10 +2655,7 @@ impl ControlService {
                     .read()
                     .await
                     .runtime_profile(profile_id)
-                    .is_some_and(|profile| {
-                        profile.frontends.tunnel
-                            || (profile.frontends.http && profile.proxy.system_proxy)
-                    });
+                    .is_some_and(|profile| profile.frontends.tunnel);
             #[cfg(not(windows))]
             let inspect_current_recovery = false;
             if !inspect_current_recovery {
@@ -2789,7 +2786,11 @@ impl ControlService {
         #[cfg(not(windows))]
         let _ = restart_exhausted_recovery;
         #[cfg(windows)]
-        if profile.frontends.tunnel || (profile.frontends.http && profile.proxy.system_proxy) {
+        // Only a protected tunnel needs the Agent's recovery journal. A proxy
+        // profile reaches the same end state through the current-user system
+        // proxy, so requiring the service here would block every unsigned
+        // installation for no reason.
+        if profile.frontends.tunnel {
             let recovery = tokio::select! {
                 biased;
                 () = startup_cancel.cancelled() => return Ok(self.state.lock().await.snapshot().clone()),
