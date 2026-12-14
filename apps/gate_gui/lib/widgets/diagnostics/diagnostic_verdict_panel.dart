@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
@@ -20,12 +21,12 @@ import '../common.dart';
 class DiagnosticVerdictPanel extends StatelessWidget {
   const DiagnosticVerdictPanel({
     required this.controller,
-    required this.rows,
+    required this.onReveal,
     super.key,
   });
 
   final AppController controller;
-  final DiagnosticRowKeys rows;
+  final ValueChanged<String> onReveal;
 
   @override
   Widget build(BuildContext context) {
@@ -69,7 +70,7 @@ class DiagnosticVerdictPanel extends StatelessWidget {
                 key: ValueKey<String>('diag-verdict-${verdict.ruleId}'),
                 verdict: verdict,
                 strings: strings,
-                onReveal: (checkId) => rows.reveal(context, checkId),
+                onReveal: onReveal,
               ),
           ],
         );

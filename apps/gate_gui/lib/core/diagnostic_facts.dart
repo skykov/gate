@@ -51,6 +51,7 @@ class DiagnosticFacts {
     if (session != null) {
       for (final finding in session.findings) {
         numbers['check:${finding.checkId}'] = switch (finding.status) {
+          DiagnosticCheckStatus.pending || DiagnosticCheckStatus.running => 1,
           DiagnosticCheckStatus.passed => 1,
           DiagnosticCheckStatus.warning => 2,
           DiagnosticCheckStatus.failed => 3,

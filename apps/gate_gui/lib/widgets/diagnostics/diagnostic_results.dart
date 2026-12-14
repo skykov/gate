@@ -306,7 +306,10 @@ class DiagnosticResultsPanel extends StatelessWidget {
       return PanelStack(
         spacing: 12,
         children: <Widget>[
-          DiagnosticVerdictPanel(controller: controller, rows: rows),
+          DiagnosticVerdictPanel(
+            controller: controller,
+            onReveal: (checkId) => rows.reveal(context, checkId),
+          ),
           for (final group in groupDiagnosticFindings(findings))
             if (group.settled)
               ExpansionTile(
