@@ -250,7 +250,7 @@ void main() {
       );
       expect(
         app.lastError,
-        '${app.strings.get('failure_unnamed')}\n[FUTURE_PRIVATE_ERROR]',
+        app.strings.get('operation_failed'),
       );
       expect(app.lastError, isNot(contains('192.0.2.1')));
       expect(app.lastError, isNot(contains('secret')));
@@ -634,17 +634,20 @@ void main() {
     // This is the failure behind "the connection never works": the adapter is
     // never created, so no amount of retrying helps and the banner has to say
     // so.
+    const named = {
+      'PLATFORMSETUPFAILED': 'diag_fail_PLATFORM_SETUP_FAILED',
+      'PLATFORM_SETUP_FAILED': 'diag_fail_PLATFORM_SETUP_FAILED',
+      'PLATFORMPERMISSIONDENIED': 'diag_fail_PLATFORM_PERMISSION_DENIED',
+      'PLATFORM_PERMISSION_DENIED': 'diag_fail_PLATFORM_PERMISSION_DENIED',
+      'ENDPOINTUNREACHABLE': 'diag_fail_ENDPOINT_UNREACHABLE',
+    };
     for (final entry in kCatalogs.entries) {
       final strings = _catalogStrings(entry.key);
-      for (final code in const [
-        'PLATFORMSETUPFAILED',
-        'PLATFORM_SETUP_FAILED',
-        'PLATFORMPERMISSIONDENIED',
-      ]) {
+      for (final code in named.keys) {
         final text = userFacingFailure(strings, code: code);
         expect(
           text,
-          contains(strings.get('diag_fail_PLATFORM_SETUP_FAILED')),
+          contains(strings.get(named[code]!)),
           reason: '${entry.key}/$code',
         );
         expect(
