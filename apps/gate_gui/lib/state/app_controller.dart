@@ -789,6 +789,10 @@ class AppController extends ChangeNotifier {
     if (banner != null) {
       _setConnectionError(banner);
       _logConnectionSnapshot(value);
+    } else if (value.phase != ConnectionPhase.error) {
+      // A later failure deserves its own line, even when it repeats one that
+      // was already logged before the connection came up.
+      _loggedConnectionSnapshotKey = null;
     }
     quality.updateConnection(value, observeQuality: observeQuality);
   }
