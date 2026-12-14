@@ -502,16 +502,17 @@ void main() {
     }
   });
 
-  test('a failure with no title still names its class', () {
+  test('an unnamed code still falls back to the neutral retry text', () {
     final strings = AppStrings(
       LocalePreference.system,
       systemLocale: const Locale('en'),
     );
-    // A code the catalogs do not know yet must reach the user as a token they
-    // can quote, never as bare "operation failed".
+    // The banner never prints a code it cannot translate: codes can come from
+    // platform plugins, and a plugin is free to put anything in that field.
+    // The diagnostics page names every code the contract knows about.
     expect(
       userFacingFailure(strings, code: 'SOMETHING_NEW_FAILED'),
-      '${strings.get('operation_failed')} [SOMETHING_NEW_FAILED]',
+      strings.get('operation_failed'),
     );
     expect(
       userFacingFailure(strings, code: ''),

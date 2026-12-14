@@ -190,7 +190,14 @@ void main() {
       await app.downloadUpdate();
       expect(app.updatePhase, UpdateOperationPhase.failed);
       expect(app.updateOperationActive, false);
-      expect(app.updateError, app.strings.get('operation_timeout'));
+      // A request the service never answered is retried, not reported as a
+      // generic timeout: the same code also arrives when the connection is
+      // still waiting for the engine, and that is worth another attempt.
+      expect(
+        app.updateError,
+        '${app.strings.get('diag_fail_ENGINE_REQUEST_TIMEOUT')}\n'
+        '${app.strings.get('diag_fix_retry')}',
+      );
     },
   );
 }

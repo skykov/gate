@@ -91,12 +91,10 @@ String userFacingFailure(
     'LINUX_SERVICE_DEPENDENCIES_MISSING' => 'linux_service_dependencies',
     'LINUX_USER_SESSION_REQUIRED' => 'linux_user_session_required',
     'ENGINE_UNAVAILABLE' ||
-    'ENGINE_IPC_UNAVAILABLE' ||
     'ENGINE_IPC_INVALID_RESPONSE' ||
-    'ENGINE_CLOSED' ||
     'AGENT_UNREACHABLE' ||
     'VPN_SERVICE_UNAVAILABLE' => 'engine_unavailable',
-    'ENGINE_REQUEST_TIMEOUT' || 'DIAGNOSTIC_TIMEOUT' => 'operation_timeout',
+    'DIAGNOSTIC_TIMEOUT' => 'operation_timeout',
     'UPDATE_CHECK_FAILED' => 'update_check_failed',
     'UPDATE_CHECK_NETWORK' => 'update_check_network',
     'UPDATE_CHECK_RATE_LIMITED' => 'update_check_rate_limited',
@@ -216,13 +214,6 @@ String userFacingFailure(
       };
       return '$title\n${strings.get(remediation)}';
     }
-  }
-  // A code with no title is still a named failure. Showing only "operation
-  // failed" leaves the user and support with nothing to act on, so keep the
-  // token: it is stable, has no path or address in it, and the diagnostics
-  // contract lists every one of them.
-  if (code != null && code.isNotEmpty) {
-    return '${strings.get('operation_failed')} [$code]';
   }
   return strings.get('operation_failed');
 }
