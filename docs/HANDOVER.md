@@ -191,3 +191,60 @@ the generic text. Giving those errors a code is the next fix.
 Known gap after 1.0.18: the engine's own log stays silent for connection
 failures that never reach a transport, so the GUI log is the only evidence for
 them; the next step is to log the rejection reason where `connect` refuses.
+
+## What changed in 1.0.19 - 1.0.20
+
+1.0.19 was published and then withdrawn from the mirror; 1.0.20 is the build
+that actually fixes the reported symptom.
+
+The reported symptom was "the connection never comes up, and it has been like
+this for several versions". The GUI log showed a banner with no code, and the
+engine log showed nothing at all, because the rejection happened before any
+transport was created.
+
+Root cause, in two layers:
+
+- The engine ran the Windows recovery preflight for any profile that wanted the
+  system proxy (`profile.frontends.tunnel || (profile.frontends.http &&
+  profile.proxy.system_proxy)`). That preflight reads the recovery journal
+  through the Gate Agent service, and no signed build ships that service, so
+  `system_proxy = true` failed with "the Gate Agent service is not installed"
+  before the tunnel was even attempted. A proxy profile does not need the
+  service: it reaches the same end state through the current user's Internet
+  Settings. 1.0.20 asks for the journal only when `frontends.tunnel` is set.
+- The user-level system proxy itself did not exist. `WindowsSystemProxyGuard`
+  only ever talked to the Agent. `crates/gate-engine/src/system_proxy_user.rs`
+  now writes `ProxyEnable` / `ProxyServer` / `ProxyOverride`, drops
+  `AutoConfigURL`, notifies WinINET, and restores the captured values on drop,
+  so a proxy profile connects with no service and no elevation.
+
+Side effects that made the symptom hard to read, fixed in the same range:
+
+- `connection_error_wire_code` derived unlisted codes with
+  `format!("{code:?}").to_ascii_uppercase()`, so `PlatformSetupFailed` became
+  `PLATFORMSETUPFAILED`, which no catalogue names. The fallback now snake-cases
+  the Debug spelling, and Dart accepts both spellings through
+  `core/engine_code_aliases.dart`.
+- `userFacingFailure` silently dropped the code; the banner now names platform
+  setup failures, permission denials and unreachable endpoints, and
+  `gui.jsonl` records `scope = connectionError` with `code`, `retryable`,
+  `failure` and the engine's own words.
+- Disconnecting restores the Windows proxy settings (verified: `ProxyEnable`
+  goes back to 0 and the previous server string returns).
+
+Verified on 1.0.20 with `system_proxy = true`, `tunnel = false`,
+`auto_connect = true`: the app reaches "已连接 / h2 / ipv6", the registry shows
+`ProxyEnable = 1, ProxyServer = 127.0.0.1:8080` while connected, `curl` through
+`http://127.0.0.1:8080` returns 200, and clicking disconnect puts the registry
+back to `ProxyEnable = 0, ProxyServer = 127.0.0.1:7890`.
+
+Known gaps after 1.0.20:
+
+- A crash while connected leaves the Windows proxy pointing at a dead local
+  port. The next start captures that value as if it were the user's own, so the
+  machine stays offline until the settings are cleared by hand.
+- The engine still logs nothing for rejections that happen before a transport
+  exists; the GUI log remains the only evidence for them.
+- The Windows runner manifest keeps `asInvoker`. Elevation is not needed for the
+  proxy path, and requesting administrator in the manifest still breaks the
+  Flutter Windows link (`LNK1327` from `mt.exe`).
