@@ -43,7 +43,7 @@ impl LinuxPaths {
                         "absolute HOME or XDG directory is required",
                     )
                 })?;
-            Ok(base.join("usque"))
+            Ok(base.join("gate"))
         };
         let config = directory("XDG_CONFIG_HOME", ".config")?;
         let data = directory("XDG_DATA_HOME", ".local/share")?;
@@ -53,7 +53,7 @@ impl LinuxPaths {
             .map(PathBuf::from)
             .filter(|path| path.is_absolute())
             .unwrap_or_else(|| PathBuf::from(format!("/run/user/{uid}")))
-            .join("usque");
+            .join("gate");
         Ok(Self {
             config,
             data,
@@ -190,13 +190,13 @@ mod tests {
         .unwrap();
         assert_eq!(
             paths.config_file(),
-            Path::new("/custom/config/usque/config.json")
+            Path::new("/custom/config/gate/config.json")
         );
-        assert_eq!(paths.cache, Path::new("/home/example/.cache/usque"));
-        assert_eq!(paths.state, Path::new("/home/example/.local/state/usque"));
+        assert_eq!(paths.cache, Path::new("/home/example/.cache/gate"));
+        assert_eq!(paths.state, Path::new("/home/example/.local/state/gate"));
         assert_eq!(
             paths.control_socket(),
-            Path::new("/run/user/42/usque/engine-v1.sock")
+            Path::new("/run/user/42/gate/engine-v1.sock")
         );
     }
 

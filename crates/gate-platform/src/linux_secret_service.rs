@@ -61,7 +61,7 @@ impl SecretVault for LinuxSecretServiceVault {
                     ptr::null(),
                     attributes.pointer,
                     ptr::null(),
-                    c"Usque account credential".as_ptr(),
+                    c"Gate account credential".as_ptr(),
                     secret.pointer,
                     cancel,
                     &mut error,

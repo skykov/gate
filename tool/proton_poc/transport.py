@@ -117,7 +117,7 @@ class Transport:
             "Accept-Encoding": "identity",
             "Content-Type": "application/json",
             "x-pm-appversion": app_version,
-            "User-Agent": "Usque-Proton-PoC/0.1 (independent control-plane experiment)",
+            "User-Agent": "Gate-Proton-PoC/0.1 (independent control-plane experiment)",
         }
         try:
             self.client = client or httpx.Client(

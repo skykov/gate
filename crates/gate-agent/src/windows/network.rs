@@ -1882,7 +1882,7 @@ mod tests {
     #[test]
     fn adapter_probe_distinguishes_absence_from_reused_identity_without_os_calls() {
         let guid = Uuid::new_v4();
-        let name = "Usque-0123456789ab";
+        let name = "Gate-0123456789ab";
         let receipt = MutationReceipt::WintunAdapter {
             adapter_name: name.to_owned(),
             adapter_guid: guid,

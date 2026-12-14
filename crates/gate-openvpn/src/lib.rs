@@ -79,7 +79,7 @@ struct RawEvent {
 }
 
 unsafe extern "C" {
-    fn usque_ovpn_create(
+    fn gate_ovpn_create(
         config: *const u8,
         length: usize,
         remote: *const c_char,
@@ -91,17 +91,17 @@ unsafe extern "C" {
         notify: extern "C" fn(*mut c_void),
         context: *mut c_void,
     ) -> *mut c_void;
-    fn usque_ovpn_run(session: *mut c_void) -> i32;
-    fn usque_ovpn_stop(session: *mut c_void);
-    fn usque_ovpn_destroy(session: *mut c_void);
-    fn usque_ovpn_push(
+    fn gate_ovpn_run(session: *mut c_void) -> i32;
+    fn gate_ovpn_stop(session: *mut c_void);
+    fn gate_ovpn_destroy(session: *mut c_void);
+    fn gate_ovpn_push(
         session: *mut c_void,
         kind: u32,
         generation: u64,
         data: *const u8,
         length: usize,
     ) -> i32;
-    fn usque_ovpn_pop_filtered(
+    fn gate_ovpn_pop_filtered(
         session: *mut c_void,
         event: *mut RawEvent,
         data: *mut u8,
@@ -109,7 +109,7 @@ unsafe extern "C" {
         mask: u32,
     ) -> i32;
     #[cfg(test)]
-    fn usque_ovpn_event_size() -> usize;
+    fn gate_ovpn_event_size() -> usize;
 }
 
 struct Native {
@@ -133,7 +133,7 @@ impl Native {
         // progress. Register-before-check in push() prevents a lost wakeup.
         self.notify.notify_waiters();
         // SAFETY: Arc retains the allocation. stop is safe during/before run.
-        unsafe { usque_ovpn_stop(self.pointer.as_ptr()) };
+        unsafe { gate_ovpn_stop(self.pointer.as_ptr()) };
     }
     async fn push(&self, kind: u32, generation: u64, data: &[u8]) -> Result<(), Error> {
         loop {
@@ -146,7 +146,7 @@ impl Native {
             // SAFETY: The live native session copies this bounded slice before
             // return. The generation is checked before publishing any input.
             let result = unsafe {
-                usque_ovpn_push(
+                gate_ovpn_push(
                     self.pointer.as_ptr(),
                     kind,
                     generation,
@@ -167,7 +167,7 @@ impl Drop for Native {
         // SAFETY: The worker holds its own Arc through run(), so the last Arc
         // can disappear only after run and all concurrent callers have ended.
         // The callback's Notify allocation is destroyed after this Drop body.
-        unsafe { usque_ovpn_destroy(self.pointer.as_ptr()) };
+        unsafe { gate_ovpn_destroy(self.pointer.as_ptr()) };
     }
 }
 
@@ -262,7 +262,7 @@ impl Session {
         // SAFETY: create copies the configuration and remote before returning.
         // The callback points at a stable allocation retained by Native.
         let pointer = unsafe {
-            usque_ovpn_create(
+            gate_ovpn_create(
                 config.as_ptr(),
                 config.len(),
                 address.as_ptr(),
@@ -285,7 +285,7 @@ impl Session {
         let worker = tokio::task::spawn_blocking(move || {
             // SAFETY: Exactly this worker invokes run. Its Arc retains the
             // native session and notification context for the full call.
-            let result = unsafe { usque_ovpn_run(worker_native.pointer.as_ptr()) };
+            let result = unsafe { gate_ovpn_run(worker_native.pointer.as_ptr()) };
             if result == 0 {
                 Ok(())
             } else {
@@ -347,7 +347,7 @@ impl Output {
         // SAFETY: Arc retains the native allocation; output capacities match
         // the provided buffers. A successful filtered pop initializes RawEvent.
         let result = unsafe {
-            usque_ovpn_pop_filtered(
+            gate_ovpn_pop_filtered(
                 self.native.pointer.as_ptr(),
                 event.as_mut_ptr(),
                 self.buffer.as_mut_ptr(),
@@ -543,7 +543,7 @@ mod tests {
     fn native_event_layout_matches() {
         assert_eq!(
             // SAFETY: This function returns a constant and accesses no pointers.
-            unsafe { usque_ovpn_event_size() },
+            unsafe { gate_ovpn_event_size() },
             std::mem::size_of::<RawEvent>()
         );
     }

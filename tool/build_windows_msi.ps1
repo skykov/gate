@@ -153,11 +153,11 @@ function Assert-OfficialWintun {
 }
 
 $repositoryRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
-$sourcePath = Join-Path $repositoryRoot "packaging\windows\Usque.wxs"
-$uiSourcePath = Join-Path $repositoryRoot "packaging\windows\UsqueUI.wxs"
+$sourcePath = Join-Path $repositoryRoot "packaging\windows\Gate.wxs"
+$uiSourcePath = Join-Path $repositoryRoot "packaging\windows\GateUI.wxs"
 $locDirectory = Join-Path $repositoryRoot "packaging\windows\loc"
 $licensePath = Join-Path $repositoryRoot "packaging\windows\LICENSE.rtf"
-$iconPath = Join-Path $repositoryRoot "assets\branding\usque-app-icon.ico"
+$iconPath = Join-Path $repositoryRoot "assets\branding\gate-icon.ico"
 $uiExtension = "WixToolset.UI.wixext/5.0.2"
 $appRoot = Resolve-ExistingDirectory -Path $AppDirectory -Description "Application payload"
 
@@ -186,7 +186,7 @@ $testExecutable = Get-ChildItem `
     -LiteralPath $appRoot `
     -File `
     -Recurse `
-    -Filter "usque_zero_trust_test.exe" |
+    -Filter "gate_zero_trust_test.exe" |
     Select-Object -First 1
 if ($null -ne $testExecutable) {
     throw "Release payload must not contain the native test executable: $($testExecutable.FullName)"
@@ -254,14 +254,14 @@ if (
     throw "Agent PE FileVersion must match the mapped MSI version. Expected $expectedAgentFileVersion, got $actualAgentFileVersion."
 }
 $cultureSuffix = if ($Culture -eq "en-US") { "" } else { "-$Culture" }
-$outputPath = Join-Path $outputRoot "usque-v$displayVersion-windows-$Variant$cultureSuffix.msi"
+$outputPath = Join-Path $outputRoot "gate-v$displayVersion-windows-$Variant$cultureSuffix.msi"
 $intermediatePath = Join-Path $outputRoot "wix-$Variant-$Culture"
 $cultureInfo = [Globalization.CultureInfo]::GetCultureInfo($Culture)
 $msiLanguage = $cultureInfo.LCID
 $msiCodepage = 65001
 $wixCultures = if ($Culture -eq "en-US") { @("en-US") } else { @($Culture, "en-US") }
 New-Item -ItemType Directory -Path $intermediatePath -Force | Out-Null
-$localizationIncludePath = Join-Path $intermediatePath "UsqueLocalization.wxi"
+$localizationIncludePath = Join-Path $intermediatePath "GateLocalization.wxi"
 & (Join-Path $PSScriptRoot "render_windows_wix_localization.ps1") `
     -LocalizationPath $selectedLocPath `
     -OutputPath $localizationIncludePath `
@@ -307,8 +307,8 @@ try {
             "-define", "SignerSha256=$normalizedSigner",
             "-define", "IconPath=$iconPath",
             "-define", "LicensePath=$licensePath",
-            "-define", "UsqueLocalizationPath=$localizationIncludePath",
-            "-define", "UsqueQuietUninstallScript=$quietUninstallScript",
+            "-define", "GateLocalizationPath=$localizationIncludePath",
+            "-define", "GateQuietUninstallScript=$quietUninstallScript",
             "-defaultcompressionlevel", "high",
             "-intermediateFolder", $intermediatePath,
             "-pdbtype", "none",

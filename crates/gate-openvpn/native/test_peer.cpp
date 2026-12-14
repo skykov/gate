@@ -138,21 +138,21 @@ public:
 thread_local std::string peer_error;
 }
 extern "C" {
-void* usque_test_peer_create(const char* ca, const char* cert, const char* key, int reject_auth, uint32_t pushed_mtu, int udp, int password_only, const char* tls_key) {
+void* gate_test_peer_create(const char* ca, const char* cert, const char* key, int reject_auth, uint32_t pushed_mtu, int udp, int password_only, const char* tls_key) {
     try { return new Peer(ca, cert, key, reject_auth != 0, pushed_mtu, udp != 0, password_only != 0, tls_key); }
     catch (const std::exception& e) { peer_error = e.what(); return nullptr; }
 }
-void usque_test_peer_destroy(void* peer) { delete static_cast<Peer*>(peer); }
-int usque_test_peer_receive(void* peer, const uint8_t* packet, size_t length) {
+void gate_test_peer_destroy(void* peer) { delete static_cast<Peer*>(peer); }
+int gate_test_peer_receive(void* peer, const uint8_t* packet, size_t length) {
     try { static_cast<Peer*>(peer)->receive(packet, length); return 0; }
     catch (const std::exception& e) { peer_error = e.what(); return -1; }
 }
-int usque_test_peer_pop(void* peer, uint8_t* packet, size_t capacity) {
+int gate_test_peer_pop(void* peer, uint8_t* packet, size_t capacity) {
     try { return static_cast<Peer*>(peer)->pop(packet, capacity); }
     catch (const std::exception& e) { peer_error = e.what(); return -1; }
 }
-uint32_t usque_test_peer_data_count(void* peer) { return static_cast<Peer*>(peer)->data_count(); }
-uint32_t usque_test_peer_handshakes(void* peer) { return static_cast<Peer*>(peer)->handshakes(); }
-uint32_t usque_test_peer_data_keys(void* peer) { return static_cast<Peer*>(peer)->data_keys(); }
-const char* usque_test_peer_error() { return peer_error.c_str(); }
+uint32_t gate_test_peer_data_count(void* peer) { return static_cast<Peer*>(peer)->data_count(); }
+uint32_t gate_test_peer_handshakes(void* peer) { return static_cast<Peer*>(peer)->handshakes(); }
+uint32_t gate_test_peer_data_keys(void* peer) { return static_cast<Peer*>(peer)->data_keys(); }
+const char* gate_test_peer_error() { return peer_error.c_str(); }
 }

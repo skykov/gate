@@ -427,7 +427,7 @@ where
 
     /// Elevated uninstall/upgrade maintenance pass. Every step is attempted
     /// even after an earlier one failed, and no failure is returned: the
-    /// caller has already removed Usque's WFP objects, so remaining receipts
+    /// caller has already removed Gate's WFP objects, so remaining receipts
     /// cannot block the network. Adapter-bound settings disappear with the
     /// adapter, and an unfinished journal is retained for the next Agent.
     pub async fn recover_for_maintenance(&self) -> MaintenanceRecovery {
@@ -2471,7 +2471,7 @@ mod tests {
                     *self.adapter_guid.lock().await = Some(adapter_guid);
                     MutationReceipt::WintunAdapter {
                         adapter_name: format!(
-                            "Usque-{}",
+                            "Gate-{}",
                             &plan.profile_id.simple().to_string()[..12]
                         ),
                         adapter_guid,
@@ -2806,9 +2806,9 @@ mod tests {
 
     fn caller() -> AuthenticatedCaller {
         #[cfg(windows)]
-        let executable_path = PathBuf::from(r"C:\Program Files\Usque\gate-engine.exe");
+        let executable_path = PathBuf::from(r"C:\Program Files\Gate\gate-engine.exe");
         #[cfg(not(windows))]
-        let executable_path = PathBuf::from("/opt/usque/gate-engine");
+        let executable_path = PathBuf::from("/opt/gate/gate-engine");
 
         AuthenticatedCaller {
             process_id: 42,

@@ -39,7 +39,7 @@ class LinuxPackageTests(unittest.TestCase):
         self.assertEqual(len(names), 6)
         self.assertEqual(linux_package.ARCHITECTURES["amd64"][1], "x86_64")
         self.assertEqual(linux_package.ARCHITECTURES["arm64"][1], "aarch64")
-        self.assertIn("usque-v1.2.3-linux-amd64.AppImage", names)
+        self.assertIn("gate-v1.2.3-linux-amd64.AppImage", names)
         for version in ("../1.2.3", "01.2.3", "1.2.3\n", "1.2.3-beta.0"):
             with self.assertRaises(ValueError):
                 linux_package.artifact_name(version, "amd64", "deb")
@@ -86,7 +86,7 @@ class LinuxPackageTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
             payload = root / "bundle"
-            linux_package.write(payload / "usque", "\x7fELFinert")
+            linux_package.write(payload / "gate", "\x7fELFinert")
             secret = root / "libsecret-1.so.0"
             secret.write_bytes(b"\x7fELFsecret")
             gtk = root / "libgtk-3.so.0"
@@ -153,13 +153,13 @@ class LinuxPackageTests(unittest.TestCase):
 
     @unittest.skipUnless(shutil.which("sh"), "POSIX shell required for inert launcher fixture")
     def test_apprun_limits_schema_path_and_keeps_host_desktop_data_search(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="usque appdir ") as directory:
+        with tempfile.TemporaryDirectory(prefix="gate appdir ") as directory:
             appdir = Path(directory)
             linux_package.install_file(
                 linux_package.ROOT / "packaging/linux/AppRun", appdir / "AppRun", 0o755
             )
             linux_package.write(
-                appdir / "usr/lib/usque/usque",
+                appdir / "usr/lib/gate/gate",
                 '#!/bin/sh\nprintf "%s\\n" "$GSETTINGS_SCHEMA_DIR" "$GTK_DATA_PREFIX" '
                 '"$XDG_DATA_DIRS" "$@"\n',
                 0o755,
@@ -182,8 +182,8 @@ class LinuxPackageTests(unittest.TestCase):
     def test_distribution_ownership_accepts_usr_merge_and_rejects_missing_or_ambiguous_files(
         self,
     ) -> None:
-        source = Path("/usr/lib/usque-inert-fixture.so.1")
-        output = "libfixture1:amd64: /lib/usque-inert-fixture.so.1\n"
+        source = Path("/usr/lib/gate-inert-fixture.so.1")
+        output = "libfixture1:amd64: /lib/gate-inert-fixture.so.1\n"
         with patch.object(
             linux_package,
             "run",
@@ -193,7 +193,7 @@ class LinuxPackageTests(unittest.TestCase):
                 linux_package.distribution_owners({source}), {source: "libfixture1:amd64"}
             )
             self.assertEqual(query.call_args.args[0][:2], ["dpkg-query", "--search"])
-        for response in ("", output + "libother1:amd64: /usr/lib/usque-inert-fixture.so.1\n"):
+        for response in ("", output + "libother1:amd64: /usr/lib/gate-inert-fixture.so.1\n"):
             with (
                 patch.object(linux_package, "run", return_value=response),
                 self.assertRaises(ValueError),
@@ -209,7 +209,7 @@ class LinuxPackageTests(unittest.TestCase):
             doc = root / "doc"
             common = root / "common-licenses"
             original = Path("/usr/lib/libfixture.so.1")
-            copied = {appdir / "usr/lib/usque/lib/libfixture.so.1": original}
+            copied = {appdir / "usr/lib/gate/lib/libfixture.so.1": original}
             license_text = "Fixture copyright. See /usr/share/common-licenses/LGPL-2.1.\n"
             linux_package.write(doc / "libfixture1/copyright", license_text)
             linux_package.write(common / "LGPL-2.1", "Fixture full license\n")
@@ -232,11 +232,11 @@ class LinuxPackageTests(unittest.TestCase):
                     "Fixture full license\n",
                 )
                 notices = json.loads(
-                    (appdir / "usr/share/doc/usque/bundled-distribution-files.json").read_text()
+                    (appdir / "usr/share/doc/gate/bundled-distribution-files.json").read_text()
                 )
                 self.assertEqual(notices[0]["package"], "libfixture1:amd64")
                 self.assertEqual(notices[0]["version"], "1.2.3-1ubuntu1")
-                self.assertEqual(notices[0]["files"], ["usr/lib/usque/lib/libfixture.so.1"])
+                self.assertEqual(notices[0]["files"], ["usr/lib/gate/lib/libfixture.so.1"])
                 (common / "LGPL-2.1").unlink()
                 with self.assertRaisesRegex(ValueError, "referenced distribution license"):
                     linux_package.bundle_distribution_licenses(appdir, copied, doc, common)
@@ -252,7 +252,7 @@ class LinuxPackageTests(unittest.TestCase):
                 doc = root / "doc"
                 common = root / "common-licenses"
                 original = Path("/usr/lib/libfixture.so.1")
-                copied = {appdir / "usr/lib/usque/lib/libfixture.so.1": original}
+                copied = {appdir / "usr/lib/gate/lib/libfixture.so.1": original}
                 notice = f"Full license: /usr/share/common-licenses/{reference}.\n"
                 linux_package.write(doc / "libfixture1/copyright", notice)
                 linux_package.write(common / canonical, "Canonical full license\n")
@@ -304,7 +304,7 @@ class LinuxPackageTests(unittest.TestCase):
             script = root / "hook"
             linux_package.write(
                 script,
-                linux_package.PREREMOVE.replace("/usr/lib/usque/gate-update", str(helper)),
+                linux_package.PREREMOVE.replace("/usr/lib/gate/gate-update", str(helper)),
                 0o755,
             )
             for action in ("remove", "0", "upgrade", "1", "deconfigure"):
@@ -341,7 +341,7 @@ class LinuxPackageTests(unittest.TestCase):
     ) -> None:
         for architecture in linux_package.ARCHITECTURES:
             fields = {
-                "%{NAME}": "usque",
+                "%{NAME}": "gate",
                 "%{VERSION}": "1.2.3",
                 "%{RELEASE}": "1",
                 "%{ARCH}": linux_package.ARCHITECTURES[architecture][1],
@@ -385,7 +385,7 @@ class LinuxPackageTests(unittest.TestCase):
                 tempfile.TemporaryDirectory() as directory,
             ):
                 root = Path(directory) / "root"
-                linux_package.write(root / "usr/lib/usque/gate-engine", "inert engine\n", 0o755)
+                linux_package.write(root / "usr/lib/gate/gate-engine", "inert engine\n", 0o755)
                 archive = Path(directory) / "fixture.deb"
                 with patch.object(linux_package, "inspect_bundle"):
                     linux_package.build_deb(root, archive, "1.2.3", architecture)
@@ -398,7 +398,7 @@ class LinuxPackageTests(unittest.TestCase):
     def test_debian_round_trip_verifies_payload_and_maintainer_scripts(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory) / "root"
-            linux_package.write(root / "usr/lib/usque/gate-engine", "inert engine\n", 0o755)
+            linux_package.write(root / "usr/lib/gate/gate-engine", "inert engine\n", 0o755)
             archive = Path(directory) / "fixture.deb"
             with patch.object(linux_package, "inspect_bundle"):
                 linux_package.build_deb(root, archive, "1.2.3-beta.1", "amd64")
@@ -407,10 +407,10 @@ class LinuxPackageTests(unittest.TestCase):
                     "1.2.3~beta.1",
                 )
                 self.assertEqual(
-                    json.loads((root / "etc/usque/install.json").read_text())["version"],
+                    json.loads((root / "etc/gate/install.json").read_text())["version"],
                     "1.2.3-beta.1",
                 )
-                (root / "usr/lib/usque/gate-engine").write_text("changed engine\n")
+                (root / "usr/lib/gate/gate-engine").write_text("changed engine\n")
                 with self.assertRaisesRegex(ValueError, "content differs"):
                     linux_package.inspect_archive(root, archive, "amd64", "deb")
                 (root / "DEBIAN/prerm").write_text("changed hook\n")

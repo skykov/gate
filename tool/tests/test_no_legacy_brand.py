@@ -1,0 +1,49 @@
+"""Nothing first-party may still carry the pre-rename product name.
+
+The legacy spelling is assembled from two halves on purpose. Written as one
+literal, this file would be the single place that trips its own scan — and the
+same trick keeps accidental reintroduction obvious in review.
+"""
+
+from __future__ import annotations
+
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+LEGACY = "us" + "que"
+
+SKIP_DIRS = {".git", "target", "build", ".dart_tool", "node_modules",
+             "__pycache__", "oracle", "third_party"}
+BINARY = {".png", ".jpg", ".jpeg", ".ico", ".icns", ".so", ".dll", ".exe", ".zip",
+          ".apk", ".aab", ".jar", ".bin", ".pdf", ".woff", ".woff2", ".ttf", ".otf",
+          ".ttc", ".mp4", ".webp", ".gif"}
+
+
+class NoLegacyBrandTests(unittest.TestCase):
+    maxDiff = 400
+
+    def test_first_party_files_never_mention_the_old_name(self):
+        # Vendored trees keep upstream identifiers on purpose: renaming a copy of
+        # somebody else's module path would make it unverifiable. Everything this
+        # repository authors has to be clean.
+        offenders: list[str] = []
+        for path in ROOT.rglob("*"):
+            if not path.is_file():
+                continue
+            if any(part in SKIP_DIRS for part in path.relative_to(ROOT).parts):
+                continue
+            if path.suffix.lower() in BINARY or path.stat().st_size > 2_000_000:
+                continue
+            try:
+                text = path.read_text(encoding="utf-8")
+            except (UnicodeDecodeError, OSError):
+                continue
+            for number, line in enumerate(text.splitlines(), 1):
+                if LEGACY in line.lower():
+                    offenders.append(f"{path.relative_to(ROOT).as_posix()}:{number}: {line.strip()[:120]}")
+        self.assertEqual([], offenders, "files still name the previous product")
+
+
+if __name__ == "__main__":
+    unittest.main()

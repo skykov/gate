@@ -103,7 +103,7 @@ def render(model: dict[str, object]) -> dict[str, str]:
         "",
         "#include <windows.h>",
         "",
-        "namespace usque::setup {",
+        "namespace gate::setup {",
         "// Win32 COLORREF values (0x00BBGGRR) matching the Flutter theme.",
         "struct Tokens {",
     ]
@@ -144,7 +144,7 @@ def render(model: dict[str, object]) -> dict[str, str]:
         else:
             cpp.append(f"inline constexpr int k{camel} = {value};")
             rust.append(f"pub const {name.upper()}: i32 = {value};")
-    cpp += ["}  // namespace usque::setup", ""]
+    cpp += ["}  // namespace gate::setup", ""]
     return {"cpp": "\n".join(cpp), "rust": "\n".join(rust) + "\n"}
 
 

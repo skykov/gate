@@ -53,7 +53,7 @@ def render_cpp(catalog: dict[str, dict[str, str]]) -> str:
         "// Generated from the shared setup catalog. Do not edit.",
         "#pragma once",
         "#include <string_view>",
-        "namespace usque::setup {",
+        "namespace gate::setup {",
         "struct Language { std::wstring_view code; std::wstring_view name; };",
         "inline constexpr Language kLanguages[] = {",
     ]
@@ -83,7 +83,7 @@ def render_cpp(catalog: dict[str, dict[str, str]]) -> str:
             "  }",
             "  return fallback;",
             "}",
-            "}  // namespace usque::setup",
+            "}  // namespace gate::setup",
             "",
         ]
     )

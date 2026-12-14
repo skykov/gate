@@ -409,7 +409,7 @@ internal class AndroidUpdateInstaller(
         // instead of lingering in the cache.
         internal fun isManaged(file: File): Boolean {
             val name = file.name
-            val prefixed = name.startsWith("gate-") || name.startsWith("usque-v")
+            val prefixed = name.startsWith("gate-") || name.startsWith("gate-v")
             return prefixed && (name.endsWith(".apk") || name.endsWith(".apk.part"))
         }
 

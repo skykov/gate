@@ -33,7 +33,7 @@
 游客仅执行一次受控请求：
 
 ```shell
-/tmp/usque-proton-poc-venv/bin/python -m tool.proton_poc guest --direct
+/tmp/gate-proton-poc-venv/bin/python -m tool.proton_poc guest --direct
 ```
 
 | 字段 | 实际观测 |
@@ -72,7 +72,7 @@
 ## 离线检查与环境
 
 环境为原生 WSL/Linux x86-64 checkout、CPython 3.14.4。唯一新增 venv 位于
-`/tmp/usque-proton-poc-venv`，下载的 wheel 位于 `/tmp/usque-proton-poc-wheels`；
+`/tmp/gate-proton-poc-venv`，下载的 wheel 位于 `/tmp/gate-proton-poc-wheels`；
 初始占用分别约 65 MiB 和 18 MiB，此外固定源码参考和索引约数 MiB。
 没有复制现有构建目录、安装完整官方 App SDK、浏览器自动化或 Android 模拟器。
 依赖的精确版本、所有已发布 wheel 哈希和许可见
@@ -82,7 +82,7 @@
 强制重装命令，退出码为 0：
 
 ```shell
-/tmp/usque-proton-poc-venv/bin/python -m pip install --force-reinstall --require-hashes --only-binary=:all: --no-index --find-links /tmp/usque-proton-poc-wheels -r tool/proton_poc/requirements.lock
+/tmp/gate-proton-poc-venv/bin/python -m pip install --force-reinstall --require-hashes --only-binary=:all: --no-index --find-links /tmp/gate-proton-poc-wheels -r tool/proton_poc/requirements.lock
 ```
 
 认证与授权测试使用官方 MIT SRP 向量、合成 session、合成证书和 HTTP mock，

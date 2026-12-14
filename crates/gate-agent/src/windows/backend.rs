@@ -822,12 +822,12 @@ fn wintun_backend_error(error: wintun::WintunError) -> BackendError {
 
 fn adapter_name(plan: &ValidatedTunnelPlan) -> String {
     let compact = plan.profile_id.simple().to_string();
-    format!("Usque-{}", &compact[..12])
+    format!("Gate-{}", &compact[..12])
 }
 
 fn valid_recovery_adapter_name(value: &str) -> bool {
     value.len() == 18
-        && value.starts_with("Usque-")
+        && value.starts_with("Gate-")
         && value[6..].bytes().all(|byte| byte.is_ascii_hexdigit())
 }
 
@@ -929,7 +929,7 @@ mod tests {
     fn adapter_settings_never_write_through_a_retired_luid_or_unverified_device() {
         let guid = Uuid::new_v4();
         let adapter = MutationReceipt::WintunAdapter {
-            adapter_name: "Usque-0123456789ab".to_owned(),
+            adapter_name: "Gate-0123456789ab".to_owned(),
             adapter_guid: guid,
             interface_luid: 7,
         };

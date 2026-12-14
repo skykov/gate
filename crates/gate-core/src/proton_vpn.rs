@@ -37,7 +37,7 @@ impl Default for ApiIdentity {
         Self {
             app_version: APP_VERSION.into(),
             user_agent: format!(
-                "Usque/{} (independent Proton control-plane client)",
+                "Gate/{} (independent Proton control-plane client)",
                 env!("CARGO_PKG_VERSION")
             ),
             locale: String::new(),

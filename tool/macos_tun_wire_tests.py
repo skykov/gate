@@ -20,7 +20,7 @@ def ethernet_frame(f: int, k: int, phase: str) -> bytes:
         segment = struct.pack("!HHIIBBHHH", sp, dp, 1, 0, 5 << 4, 2, 1024, 0, 0)
     else:
         network_protocol = 17
-        payload = wire.dns_query(phase, sp, f) if k == 2 else b"usque/offline"
+        payload = wire.dns_query(phase, sp, f) if k == 2 else b"gate/offline"
         segment = struct.pack("!HHHH", sp, dp, len(payload) + 8, 0) + payload
     addresses = socket.inet_pton(family, source) + socket.inet_pton(family, destination)
     if f == 0:

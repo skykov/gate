@@ -26,7 +26,7 @@ subprojects {
         pluginManager.withPlugin("com.android.library") {
             extensions.configure<LibraryAndroidComponentsExtension> {
                 // The preferences JNI plugin inherits Flutter's older NDK by
-                // default. Keep its native build on Usque's pinned toolchain.
+                // default. Keep its native build on Gate's pinned toolchain.
                 finalizeDsl {
                     it.ndkVersion = "29.0.14206865"
                     it.externalNativeBuild.cmake.version = "3.22.1"

@@ -1,6 +1,6 @@
 #include "maintenance_shutdown.h"
 
-namespace usque {
+namespace gate {
 
 MaintenanceShutdownAction ClassifyMaintenanceShutdownMessage(
     UINT message,
@@ -15,4 +15,4 @@ MaintenanceShutdownAction ClassifyMaintenanceShutdownMessage(
   return MaintenanceShutdownAction::kNone;
 }
 
-}  // namespace usque
+}  // namespace gate

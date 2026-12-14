@@ -75,18 +75,18 @@ $cases = @(
     },
     @{
         Name = "payload preserved by NeverOverwrite"
-        Sql = 'UPDATE `Component` SET `Attributes`=384 WHERE `Component`=''UsqueEngineComponent'''
+        Sql = 'UPDATE `Component` SET `Attributes`=384 WHERE `Component`=''GateEngineComponent'''
         Error = "must not use NeverOverwrite"
     },
     @{
         Name = "payload outside the private installation directory"
-        Sql = 'UPDATE `Component` SET `Directory_`=''ProgramFiles64Folder'' WHERE `Component`=''UsqueEngineComponent'''
+        Sql = 'UPDATE `Component` SET `Directory_`=''ProgramFiles64Folder'' WHERE `Component`=''GateEngineComponent'''
         Error = "must remain below INSTALLFOLDER"
     }
 )
 
 $temporaryParent = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\', '/')
-$testRoot = Join-Path $temporaryParent ("usque-msi-replacement-" + [Guid]::NewGuid().ToString("N"))
+$testRoot = Join-Path $temporaryParent ("gate-msi-replacement-" + [Guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $testRoot -ErrorAction Stop | Out-Null
 $installer = $null
 try {
@@ -150,7 +150,7 @@ finally {
     $resolvedTestRoot = (Resolve-Path -LiteralPath $testRoot -ErrorAction Stop).Path
     if (
         (Split-Path -Parent $resolvedTestRoot) -ne $temporaryParent -or
-        (Split-Path -Leaf $resolvedTestRoot) -notmatch '^usque-msi-replacement-[0-9a-f]{32}$' -or
+        (Split-Path -Leaf $resolvedTestRoot) -notmatch '^gate-msi-replacement-[0-9a-f]{32}$' -or
         ((Get-Item -LiteralPath $resolvedTestRoot).Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0
     ) {
         throw "Unexpected MSI test cleanup target."

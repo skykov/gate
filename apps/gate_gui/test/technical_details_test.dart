@@ -166,18 +166,18 @@ void main() {
         workflowHost(app, home: AboutScreen(controller: app)),
       );
       await tester.pumpAndSettle();
-      expect(find.text('IPC API: usque.v1'), findsNothing);
+      expect(find.text('IPC API: gate.v1'), findsNothing);
       final details = find.text(app.strings.get('technical_details'));
       await tester.ensureVisible(details);
       await tester.tap(details);
       await tester.pumpAndSettle();
       expect(
-        find.widgetWithText(SelectableText, 'IPC API: usque.v1'),
+        find.widgetWithText(SelectableText, 'IPC API: gate.v1'),
         findsOneWidget,
       );
       await tester.tap(details);
       await tester.pumpAndSettle();
-      expect(find.text('IPC API: usque.v1'), findsNothing);
+      expect(find.text('IPC API: gate.v1'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

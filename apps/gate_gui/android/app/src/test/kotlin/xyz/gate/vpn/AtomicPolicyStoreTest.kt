@@ -11,7 +11,7 @@ import java.util.concurrent.Executors
 class AtomicPolicyStoreTest {
     @Test
     fun corruptKnownTypesDoNotSilentlyDisablePolicy() {
-        val root = Files.createTempDirectory("usque-policy-type-test").toFile()
+        val root = Files.createTempDirectory("gate-policy-type-test").toFile()
         try {
             val store = AtomicPolicyStore(File(root, "policy.json"))
             store.edit { putString("enabled", "true") }
@@ -25,7 +25,7 @@ class AtomicPolicyStoreTest {
 
     @Test
     fun independentReadersAndWritersNeverReuseCachedPolicy() {
-        val root = Files.createTempDirectory("usque-policy-test").toFile()
+        val root = Files.createTempDirectory("gate-policy-test").toFile()
         try {
             val first = AtomicPolicyStore(File(root, "policy.json"))
             val second = AtomicPolicyStore(File(root, "policy.json"))
@@ -46,7 +46,7 @@ class AtomicPolicyStoreTest {
 
     @Test
     fun concurrentFieldPatchesPreserveAllWritersAndClearDoesNotRemigrate() {
-        val root = Files.createTempDirectory("usque-policy-test").toFile()
+        val root = Files.createTempDirectory("gate-policy-test").toFile()
         val pool = Executors.newFixedThreadPool(4)
         try {
             val file = File(root, "policy.json")

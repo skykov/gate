@@ -175,9 +175,9 @@ impl super::journal::Evidence for Initialization {
         Ok(())
     }
 }
-const INITIALIZATION_PATH: &str = "/Library/Application Support/Usque/Agent/initialization.json";
+const INITIALIZATION_PATH: &str = "/Library/Application Support/Gate/Agent/initialization.json";
 const PROXY_INITIALIZATION_PATH: &str =
-    "/Library/Application Support/Usque/Agent/system-proxy-initialization.json";
+    "/Library/Application Support/Gate/Agent/system-proxy-initialization.json";
 pub fn initialize_state() -> io::Result<()> {
     require_root()?;
     let _single = super::journal::service_lock()?;

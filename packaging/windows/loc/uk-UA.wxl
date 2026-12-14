@@ -3,24 +3,24 @@
   xmlns="http://wixtoolset.org/schemas/v4/wxl"
   Culture="uk-UA">
   <String
-    Id="UsqueRemoveDataTitle"
+    Id="GateRemoveDataTitle"
     Value="Параметри вилучення" />
   <String
-    Id="UsqueRemoveDataDescription"
+    Id="GateRemoveDataDescription"
     Value="Виберіть, чи зберігати дані для подальшого повторного встановлення." />
   <String
-    Id="UsqueRemoveDataCheckbox"
+    Id="GateRemoveDataCheckbox"
     Value="Видалити профілі, параметри, журнали, кеш і ідентичності WARP цього користувача Windows." />
   <String
-    Id="UsqueRemoveDataWarning"
+    Id="GateRemoveDataWarning"
     Value="Це неможливо скасувати. Залиште параметр знятим, щоб зберегти локальні дані. Інших користувачів Windows це не стосується." />
   <String
-    Id="UsqueRepairTitle"
+    Id="GateRepairTitle"
     Value="Відновлення не підтримується" />
   <String
-    Id="UsqueRepairDescription"
-    Value="Відновлення може перервати привілейований стан відновлення мережі. Виберіть «Вилучити», щоб вилучити Usque, потім встановіть знову; дані користувача зберігаються, якщо явно не вибрати видалення. Встановлення новішого випуску також підтримується." />
+    Id="GateRepairDescription"
+    Value="Відновлення може перервати привілейований стан відновлення мережі. Виберіть «Вилучити», щоб вилучити Gate, потім встановіть знову; дані користувача зберігаються, якщо явно не вибрати видалення. Встановлення новішого випуску також підтримується." />
   <String
-    Id="UsqueRepairOk"
+    Id="GateRepairOk"
     Value="OK" />
 </WixLocalization>

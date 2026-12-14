@@ -7,20 +7,20 @@ enum Route: Int32 { case proxy = 0, direct = 1, reject = 2 }
 final class RoutingPolicy {
     private let lock = NSLock()
     private var handle: UnsafeMutableRawPointer?
-    deinit { if let handle { usque_macos_policy_free(handle) } }
+    deinit { if let handle { gate_macos_policy_free(handle) } }
     func replace(_ configuration: [String: Any]) throws {
         let data = encodeJSON(configuration)
-        let next = data.withUnsafeBytes { usque_macos_policy_new_json($0.bindMemory(to: UInt8.self).baseAddress, data.count) }
+        let next = data.withUnsafeBytes { gate_macos_policy_new_json($0.bindMemory(to: UInt8.self).baseAddress, data.count) }
         guard let next else { throw NativeFailure.invalidEnvelope }
         lock.lock(); let old = handle; handle = next; lock.unlock()
-        if let old { usque_macos_policy_free(old) }
+        if let old { gate_macos_policy_free(old) }
     }
     func route(host: String?, ip: String?) -> Route {
         lock.lock(); defer { lock.unlock() }
         guard let handle else { return .reject }
         let name = Data((host ?? "").utf8), address = Data((ip ?? "").utf8)
         let result = name.withUnsafeBytes { nameBytes in address.withUnsafeBytes { addressBytes in
-            usque_macos_policy_route_flow(handle,nameBytes.bindMemory(to:UInt8.self).baseAddress,name.count,
+            gate_macos_policy_route_flow(handle,nameBytes.bindMemory(to:UInt8.self).baseAddress,name.count,
                                          addressBytes.bindMemory(to:UInt8.self).baseAddress,address.count)
         } }
         return Route(rawValue: result) ?? .reject

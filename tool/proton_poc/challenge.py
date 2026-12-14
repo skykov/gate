@@ -14,7 +14,7 @@ import platform
 from pathlib import Path
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
-FRAME_NAME = "usque-linux-v4-challenge-0"
+FRAME_NAME = "gate-linux-v4-challenge-0"
 CHALLENGE_VERSION = "2.0.7"
 
 
@@ -59,7 +59,7 @@ def build_payload() -> dict[str, dict[str, dict[str, object]]]:
     language, _, region = locale_name.partition("_")
     filesystem = os.statvfs("/")
     capacity_gb = filesystem.f_blocks * filesystem.f_frsize // 1_000_000_000
-    description = f"{platform.system()}/usque {platform.machine()}"
+    description = f"{platform.system()}/gate {platform.machine()}"
     return {
         "Payload": {
             FRAME_NAME: {

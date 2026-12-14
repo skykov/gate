@@ -7,11 +7,11 @@
 
 // Main-context API. Connect/authentication runs on a worker. A successful
 // callback owns the FD; cancellation or destruction closes an obsolete result.
-class UsqueAsyncEngineConnection {
+class GateAsyncEngineConnection {
  public:
   using Connector = std::function<int(const std::string&, pid_t)>;
-  explicit UsqueAsyncEngineConnection(Connector connector = {});
-  ~UsqueAsyncEngineConnection();
+  explicit GateAsyncEngineConnection(Connector connector = {});
+  ~GateAsyncEngineConnection();
   void Start(std::string path, pid_t pid, std::function<void(int)> completed);
   void Cancel();
  private:

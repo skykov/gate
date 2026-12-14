@@ -43,7 +43,7 @@ bool parse_peer(FlValue* args, std::string* path, pid_t* pid) {
   *pid = static_cast<pid_t>(fl_value_get_int(process));
   const char* runtime = g_getenv("XDG_RUNTIME_DIR");
   if (runtime == nullptr || runtime[0] != '/') return false;
-  const std::string base = std::string(runtime) + "/usque/engine-v1.sock";
+  const std::string base = std::string(runtime) + "/gate/engine-v1.sock";
   return (*path == base || *path == base + ".events") &&
          path->size() < sizeof(sockaddr_un::sun_path);
 }
@@ -52,13 +52,13 @@ bool parse_peer(FlValue* args, std::string* path, pid_t* pid) {
 void perform_request(GTask* task, gpointer, gpointer data, GCancellable*) {
   auto* request = static_cast<Request*>(data);
   int fd = -1;
-  const int64_t deadline = usque_socket_deadline(request->timeout_ms);
+  const int64_t deadline = gate_socket_deadline(request->timeout_ms);
   do {
-    fd = usque_connect_engine_socket(request->path, request->pid,
-        static_cast<int>(std::max<int64_t>(1, std::min<int64_t>(1000, deadline - usque_socket_deadline(0)))));
+    fd = gate_connect_engine_socket(request->path, request->pid,
+        static_cast<int>(std::max<int64_t>(1, std::min<int64_t>(1000, deadline - gate_socket_deadline(0)))));
     if (fd >= 0 || !request->wait) break;
     g_usleep(20000);
-  } while (usque_socket_deadline(0) < deadline);
+  } while (gate_socket_deadline(0) < deadline);
   if (fd < 0) {
     g_task_return_new_error(task, G_IO_ERROR, G_IO_ERROR_FAILED,
                            "The authenticated local Engine socket is unavailable.");
@@ -72,15 +72,15 @@ void perform_request(GTask* task, gpointer, gpointer data, GCancellable*) {
   }
   uint8_t header[4];
   errno = 0;
-  bool ok = usque_transfer_engine_bytes(fd, request->frame.data(), request->frame.size(), true, deadline) &&
-            usque_transfer_engine_bytes(fd, header, sizeof(header), false, deadline);
-  const size_t length = ok ? usque_frame_length(header) : 0;
+  bool ok = gate_transfer_engine_bytes(fd, request->frame.data(), request->frame.size(), true, deadline) &&
+            gate_transfer_engine_bytes(fd, header, sizeof(header), false, deadline);
+  const size_t length = ok ? gate_frame_length(header) : 0;
   ok = ok && length > 0 && length <= kMaximumFrame;
   std::vector<uint8_t> response;
   if (ok) {
     response.assign(header, header + sizeof(header));
     response.resize(length + sizeof(header));
-    ok = usque_transfer_engine_bytes(fd, response.data() + sizeof(header), length, false, deadline);
+    ok = gate_transfer_engine_bytes(fd, response.data() + sizeof(header), length, false, deadline);
   }
   const bool timed_out = !ok && errno == ETIMEDOUT;
   close(fd);
@@ -126,7 +126,7 @@ void request_finished(GObject*, GAsyncResult* result, gpointer data) {
 }
 
 struct EventBridge {
-  UsqueAsyncEngineConnection connection;
+  GateAsyncEngineConnection connection;
   FlEventChannel* channel = nullptr;
   GSocket* socket = nullptr;
   GSource* source = nullptr;
@@ -163,7 +163,7 @@ gboolean event_ready(GSocket* socket, GIOCondition condition, gpointer data) {
   }
   bridge->pending.insert(bridge->pending.end(), bytes, bytes + count);
   while (bridge->pending.size() >= 4) {
-    const size_t size = usque_frame_length(bridge->pending.data());
+    const size_t size = gate_frame_length(bridge->pending.data());
     if (size == 0 || size > kMaximumFrame) {
       fl_event_channel_send_error(bridge->channel, "ENGINE_IPC_FRAME_TOO_LARGE",
                                    "The local Engine event frame is invalid.",
@@ -218,7 +218,7 @@ FlMethodErrorResponse* cancel_events(FlEventChannel*, FlValue*, gpointer data) {
 }
 }  // namespace
 
-bool usque_engine_method(FlMethodCall* call) {
+bool gate_engine_method(FlMethodCall* call) {
   const char* method = fl_method_call_get_name(call);
   const bool wait = strcmp(method, "waitForEnginePipe") == 0;
   if (!wait && strcmp(method, "exchangeFrame") != 0) return false;
@@ -240,7 +240,7 @@ bool usque_engine_method(FlMethodCall* call) {
             fl_value_get_length(frame) <= kMaximumFrame + 4;
     if (valid) {
       const uint8_t* bytes = fl_value_get_uint8_list(frame);
-      valid = usque_frame_length(bytes) == fl_value_get_length(frame) - 4;
+      valid = gate_frame_length(bytes) == fl_value_get_length(frame) - 4;
       if (valid) request->frame.assign(bytes, bytes + fl_value_get_length(frame));
     }
   }
@@ -256,7 +256,7 @@ bool usque_engine_method(FlMethodCall* call) {
   return true;
 }
 
-void usque_register_engine_events(FlBinaryMessenger* messenger) {
+void gate_register_engine_events(FlBinaryMessenger* messenger) {
   g_autoptr(FlStandardMethodCodec) codec = fl_standard_method_codec_new();
   g_autoptr(FlEventChannel) channel = fl_event_channel_new(
       messenger, "xyz.gate.vpn/engine_events", FL_METHOD_CODEC(codec));

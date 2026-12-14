@@ -38,42 +38,42 @@
     "all_eight_asset_sizes_and_sha256_match_local": true,
     "assets": [
       {
-        "name": "usque-v0.3.3-macos-arm64.dmg",
+        "name": "gate-v0.3.3-macos-arm64.dmg",
         "size": 125767519,
         "digest": "sha256:7ed984597567d538431320879503269ff7d763633aefc50950fe0d02ae692f86"
       },
       {
-        "name": "usque-v0.3.3-macos-arm64.dmg.sha256",
+        "name": "gate-v0.3.3-macos-arm64.dmg.sha256",
         "size": 95,
         "digest": "sha256:76c87658867cca33883d86a955aec5f9343fce71e3d27ce6f1a99924a13ffd64"
       },
       {
-        "name": "usque-v0.3.3-macos-arm64.dmg.spdx.json",
+        "name": "gate-v0.3.3-macos-arm64.dmg.spdx.json",
         "size": 206646,
         "digest": "sha256:46d07fcc77032251e3ec57aaae064684a1b6350f741ef8dde762f3e73ceb807c"
       },
       {
-        "name": "usque-v0.3.3-macos-arm64.manifest.json",
+        "name": "gate-v0.3.3-macos-arm64.manifest.json",
         "size": 90880,
         "digest": "sha256:8bb59694816484a1ca2c6f5289a86c418d1a87ade60e0d8a398d02bf224158db"
       },
       {
-        "name": "usque-v0.3.3-macos-x86_64.dmg",
+        "name": "gate-v0.3.3-macos-x86_64.dmg",
         "size": 147135475,
         "digest": "sha256:65abfe884a47727a956b9fab64087764d317f27ed89e64e842210cffe1e612ac"
       },
       {
-        "name": "usque-v0.3.3-macos-x86_64.dmg.sha256",
+        "name": "gate-v0.3.3-macos-x86_64.dmg.sha256",
         "size": 96,
         "digest": "sha256:aa14d337e54b7b19ac400e0bde2b16ff490688dc3a5c2dd4b2ee7506579bae23"
       },
       {
-        "name": "usque-v0.3.3-macos-x86_64.dmg.spdx.json",
+        "name": "gate-v0.3.3-macos-x86_64.dmg.spdx.json",
         "size": 206648,
         "digest": "sha256:36afda6569fd0a6d2fcdb49cf41efab02fe20e04432943f2069b2ce4d509f481"
       },
       {
-        "name": "usque-v0.3.3-macos-x86_64.manifest.json",
+        "name": "gate-v0.3.3-macos-x86_64.manifest.json",
         "size": 90923,
         "digest": "sha256:c4976de2732102b23190328a5cdbdcd39f6d208aec108b71d4ae2c7a405e1647"
       }
@@ -93,7 +93,7 @@
       },
       "dmg_reduction_percent": 46.63,
       "artifact": {
-        "name": "usque-v0.3.3-macos-arm64.dmg",
+        "name": "gate-v0.3.3-macos-arm64.dmg",
         "size": 125767519,
         "sha256": "7ed984597567d538431320879503269ff7d763633aefc50950fe0d02ae692f86"
       },
@@ -115,15 +115,15 @@
         "Contents/Helpers/gateprotonverification.app/Contents/Frameworks/gateprotonverification Helper (Renderer).app/Contents/MacOS/gateprotonverification Helper (Renderer)",
         "Contents/Helpers/gateprotonverification.app/Contents/Frameworks/gateprotonverification Helper.app/Contents/MacOS/gateprotonverification Helper",
         "Contents/Helpers/gateprotonverification.app/Contents/MacOS/gateprotonverification",
-        "Contents/Helpers/usque-maintenance",
-        "Contents/MacOS/Usque",
+        "Contents/Helpers/gate-maintenance",
+        "Contents/MacOS/Gate",
         "Contents/MacOS/gate-engine"
       ],
       "network_linking": {
         "architecture": "arm64",
         "programs": [
           {
-            "program": "usque-macos-control",
+            "program": "gate-macos-control",
             "baseline_bytes": 23011648,
             "dead_strip_bytes": 463424,
             "removed_bytes": 22548224,
@@ -131,18 +131,18 @@
             "provider_metadata_retained": true,
             "required_rust_ffi_retained": [],
             "architecture": "arm64",
-            "usque_ffi_exports": [
-              "_usque_macos_policy_free",
-              "_usque_native_free",
-              "_usque_native_self_identity",
-              "_usque_native_xpc_close",
-              "_usque_native_xpc_open",
-              "_usque_native_xpc_request",
-              "_usque_native_xpc_set_callback"
+            "gate_ffi_exports": [
+              "_gate_macos_policy_free",
+              "_gate_native_free",
+              "_gate_native_self_identity",
+              "_gate_native_xpc_close",
+              "_gate_native_xpc_open",
+              "_gate_native_xpc_request",
+              "_gate_native_xpc_set_callback"
             ]
           },
           {
-            "program": "UsqueContentFilter",
+            "program": "GateContentFilter",
             "baseline_bytes": 22986224,
             "dead_strip_bytes": 456976,
             "removed_bytes": 22529248,
@@ -153,19 +153,19 @@
             "provider_metadata_retained": true,
             "required_rust_ffi_retained": [],
             "architecture": "arm64",
-            "usque_ffi_exports": [
-              "_usque_macos_policy_free",
-              "_usque_native_audit_identity",
-              "_usque_native_free",
-              "_usque_native_self_identity",
-              "_usque_native_xpc_close",
-              "_usque_native_xpc_listen",
-              "_usque_native_xpc_open",
-              "_usque_native_xpc_request"
+            "gate_ffi_exports": [
+              "_gate_macos_policy_free",
+              "_gate_native_audit_identity",
+              "_gate_native_free",
+              "_gate_native_self_identity",
+              "_gate_native_xpc_close",
+              "_gate_native_xpc_listen",
+              "_gate_native_xpc_open",
+              "_gate_native_xpc_request"
             ]
           },
           {
-            "program": "UsqueDNSProxy",
+            "program": "GateDNSProxy",
             "baseline_bytes": 23002592,
             "dead_strip_bytes": 2839072,
             "removed_bytes": 20163520,
@@ -174,26 +174,26 @@
             ],
             "provider_metadata_retained": true,
             "required_rust_ffi_retained": [
-              "_usque_macos_policy_free",
-              "_usque_macos_policy_new_json",
-              "_usque_macos_policy_route_flow"
+              "_gate_macos_policy_free",
+              "_gate_macos_policy_new_json",
+              "_gate_macos_policy_route_flow"
             ],
             "architecture": "arm64",
-            "usque_ffi_exports": [
-              "_usque_macos_policy_free",
-              "_usque_macos_policy_new_json",
-              "_usque_macos_policy_route_flow",
-              "_usque_native_bind_probe_socket",
-              "_usque_native_free",
-              "_usque_native_self_identity",
-              "_usque_native_xpc_close",
-              "_usque_native_xpc_listen",
-              "_usque_native_xpc_open",
-              "_usque_native_xpc_request"
+            "gate_ffi_exports": [
+              "_gate_macos_policy_free",
+              "_gate_macos_policy_new_json",
+              "_gate_macos_policy_route_flow",
+              "_gate_native_bind_probe_socket",
+              "_gate_native_free",
+              "_gate_native_self_identity",
+              "_gate_native_xpc_close",
+              "_gate_native_xpc_listen",
+              "_gate_native_xpc_open",
+              "_gate_native_xpc_request"
             ]
           },
           {
-            "program": "UsquePacketTunnel",
+            "program": "GatePacketTunnel",
             "baseline_bytes": 22968576,
             "dead_strip_bytes": 14548064,
             "removed_bytes": 8420512,
@@ -202,36 +202,36 @@
             ],
             "provider_metadata_retained": true,
             "required_rust_ffi_retained": [
-              "_usque_macos_buffer_free",
-              "_usque_macos_runtime_command",
-              "_usque_macos_runtime_create_with_broker",
-              "_usque_macos_runtime_destroy",
-              "_usque_macos_runtime_receive_packet",
-              "_usque_macos_runtime_send_packet",
-              "_usque_macos_runtime_snapshot"
+              "_gate_macos_buffer_free",
+              "_gate_macos_runtime_command",
+              "_gate_macos_runtime_create_with_broker",
+              "_gate_macos_runtime_destroy",
+              "_gate_macos_runtime_receive_packet",
+              "_gate_macos_runtime_send_packet",
+              "_gate_macos_runtime_snapshot"
             ],
             "architecture": "arm64",
-            "usque_ffi_exports": [
-              "_usque_macos_buffer_free",
-              "_usque_macos_policy_free",
-              "_usque_macos_runtime_command",
-              "_usque_macos_runtime_create_with_broker",
-              "_usque_macos_runtime_destroy",
-              "_usque_macos_runtime_receive_packet",
-              "_usque_macos_runtime_send_packet",
-              "_usque_macos_runtime_snapshot",
-              "_usque_native_bind_probe_socket",
-              "_usque_native_free",
-              "_usque_native_self_identity",
-              "_usque_native_xpc_callback",
-              "_usque_native_xpc_close",
-              "_usque_native_xpc_listen",
-              "_usque_native_xpc_open",
-              "_usque_native_xpc_request"
+            "gate_ffi_exports": [
+              "_gate_macos_buffer_free",
+              "_gate_macos_policy_free",
+              "_gate_macos_runtime_command",
+              "_gate_macos_runtime_create_with_broker",
+              "_gate_macos_runtime_destroy",
+              "_gate_macos_runtime_receive_packet",
+              "_gate_macos_runtime_send_packet",
+              "_gate_macos_runtime_snapshot",
+              "_gate_native_bind_probe_socket",
+              "_gate_native_free",
+              "_gate_native_self_identity",
+              "_gate_native_xpc_callback",
+              "_gate_native_xpc_close",
+              "_gate_native_xpc_listen",
+              "_gate_native_xpc_open",
+              "_gate_native_xpc_request"
             ]
           },
           {
-            "program": "UsqueTransparentProxy",
+            "program": "GateTransparentProxy",
             "baseline_bytes": 22979488,
             "dead_strip_bytes": 2814976,
             "removed_bytes": 20164512,
@@ -240,22 +240,22 @@
             ],
             "provider_metadata_retained": true,
             "required_rust_ffi_retained": [
-              "_usque_macos_policy_free",
-              "_usque_macos_policy_new_json",
-              "_usque_macos_policy_route_flow"
+              "_gate_macos_policy_free",
+              "_gate_macos_policy_new_json",
+              "_gate_macos_policy_route_flow"
             ],
             "architecture": "arm64",
-            "usque_ffi_exports": [
-              "_usque_macos_policy_free",
-              "_usque_macos_policy_new_json",
-              "_usque_macos_policy_route_flow",
-              "_usque_native_bind_probe_socket",
-              "_usque_native_free",
-              "_usque_native_self_identity",
-              "_usque_native_xpc_close",
-              "_usque_native_xpc_listen",
-              "_usque_native_xpc_open",
-              "_usque_native_xpc_request"
+            "gate_ffi_exports": [
+              "_gate_macos_policy_free",
+              "_gate_macos_policy_new_json",
+              "_gate_macos_policy_route_flow",
+              "_gate_native_bind_probe_socket",
+              "_gate_native_free",
+              "_gate_native_self_identity",
+              "_gate_native_xpc_close",
+              "_gate_native_xpc_listen",
+              "_gate_native_xpc_open",
+              "_gate_native_xpc_request"
             ]
           }
         ],
@@ -277,7 +277,7 @@
       },
       "dmg_reduction_percent": 43.17,
       "artifact": {
-        "name": "usque-v0.3.3-macos-x86_64.dmg",
+        "name": "gate-v0.3.3-macos-x86_64.dmg",
         "size": 147135475,
         "sha256": "65abfe884a47727a956b9fab64087764d317f27ed89e64e842210cffe1e612ac"
       },
@@ -299,15 +299,15 @@
         "Contents/Helpers/gateprotonverification.app/Contents/Frameworks/gateprotonverification Helper (Renderer).app/Contents/MacOS/gateprotonverification Helper (Renderer)",
         "Contents/Helpers/gateprotonverification.app/Contents/Frameworks/gateprotonverification Helper.app/Contents/MacOS/gateprotonverification Helper",
         "Contents/Helpers/gateprotonverification.app/Contents/MacOS/gateprotonverification",
-        "Contents/Helpers/usque-maintenance",
-        "Contents/MacOS/Usque",
+        "Contents/Helpers/gate-maintenance",
+        "Contents/MacOS/Gate",
         "Contents/MacOS/gate-engine"
       ],
       "network_linking": {
         "architecture": "x86_64",
         "programs": [
           {
-            "program": "usque-macos-control",
+            "program": "gate-macos-control",
             "baseline_bytes": 25833280,
             "dead_strip_bytes": 639024,
             "removed_bytes": 25194256,
@@ -315,18 +315,18 @@
             "provider_metadata_retained": true,
             "required_rust_ffi_retained": [],
             "architecture": "x86_64",
-            "usque_ffi_exports": [
-              "_usque_macos_policy_free",
-              "_usque_native_free",
-              "_usque_native_self_identity",
-              "_usque_native_xpc_close",
-              "_usque_native_xpc_open",
-              "_usque_native_xpc_request",
-              "_usque_native_xpc_set_callback"
+            "gate_ffi_exports": [
+              "_gate_macos_policy_free",
+              "_gate_native_free",
+              "_gate_native_self_identity",
+              "_gate_native_xpc_close",
+              "_gate_native_xpc_open",
+              "_gate_native_xpc_request",
+              "_gate_native_xpc_set_callback"
             ]
           },
           {
-            "program": "UsqueContentFilter",
+            "program": "GateContentFilter",
             "baseline_bytes": 25810112,
             "dead_strip_bytes": 630560,
             "removed_bytes": 25179552,
@@ -337,19 +337,19 @@
             "provider_metadata_retained": true,
             "required_rust_ffi_retained": [],
             "architecture": "x86_64",
-            "usque_ffi_exports": [
-              "_usque_macos_policy_free",
-              "_usque_native_audit_identity",
-              "_usque_native_free",
-              "_usque_native_self_identity",
-              "_usque_native_xpc_close",
-              "_usque_native_xpc_listen",
-              "_usque_native_xpc_open",
-              "_usque_native_xpc_request"
+            "gate_ffi_exports": [
+              "_gate_macos_policy_free",
+              "_gate_native_audit_identity",
+              "_gate_native_free",
+              "_gate_native_self_identity",
+              "_gate_native_xpc_close",
+              "_gate_native_xpc_listen",
+              "_gate_native_xpc_open",
+              "_gate_native_xpc_request"
             ]
           },
           {
-            "program": "UsqueDNSProxy",
+            "program": "GateDNSProxy",
             "baseline_bytes": 25830720,
             "dead_strip_bytes": 3312400,
             "removed_bytes": 22518320,
@@ -358,26 +358,26 @@
             ],
             "provider_metadata_retained": true,
             "required_rust_ffi_retained": [
-              "_usque_macos_policy_free",
-              "_usque_macos_policy_new_json",
-              "_usque_macos_policy_route_flow"
+              "_gate_macos_policy_free",
+              "_gate_macos_policy_new_json",
+              "_gate_macos_policy_route_flow"
             ],
             "architecture": "x86_64",
-            "usque_ffi_exports": [
-              "_usque_macos_policy_free",
-              "_usque_macos_policy_new_json",
-              "_usque_macos_policy_route_flow",
-              "_usque_native_bind_probe_socket",
-              "_usque_native_free",
-              "_usque_native_self_identity",
-              "_usque_native_xpc_close",
-              "_usque_native_xpc_listen",
-              "_usque_native_xpc_open",
-              "_usque_native_xpc_request"
+            "gate_ffi_exports": [
+              "_gate_macos_policy_free",
+              "_gate_macos_policy_new_json",
+              "_gate_macos_policy_route_flow",
+              "_gate_native_bind_probe_socket",
+              "_gate_native_free",
+              "_gate_native_self_identity",
+              "_gate_native_xpc_close",
+              "_gate_native_xpc_listen",
+              "_gate_native_xpc_open",
+              "_gate_native_xpc_request"
             ]
           },
           {
-            "program": "UsquePacketTunnel",
+            "program": "GatePacketTunnel",
             "baseline_bytes": 25787632,
             "dead_strip_bytes": 16412064,
             "removed_bytes": 9375568,
@@ -386,36 +386,36 @@
             ],
             "provider_metadata_retained": true,
             "required_rust_ffi_retained": [
-              "_usque_macos_buffer_free",
-              "_usque_macos_runtime_command",
-              "_usque_macos_runtime_create_with_broker",
-              "_usque_macos_runtime_destroy",
-              "_usque_macos_runtime_receive_packet",
-              "_usque_macos_runtime_send_packet",
-              "_usque_macos_runtime_snapshot"
+              "_gate_macos_buffer_free",
+              "_gate_macos_runtime_command",
+              "_gate_macos_runtime_create_with_broker",
+              "_gate_macos_runtime_destroy",
+              "_gate_macos_runtime_receive_packet",
+              "_gate_macos_runtime_send_packet",
+              "_gate_macos_runtime_snapshot"
             ],
             "architecture": "x86_64",
-            "usque_ffi_exports": [
-              "_usque_macos_buffer_free",
-              "_usque_macos_policy_free",
-              "_usque_macos_runtime_command",
-              "_usque_macos_runtime_create_with_broker",
-              "_usque_macos_runtime_destroy",
-              "_usque_macos_runtime_receive_packet",
-              "_usque_macos_runtime_send_packet",
-              "_usque_macos_runtime_snapshot",
-              "_usque_native_bind_probe_socket",
-              "_usque_native_free",
-              "_usque_native_self_identity",
-              "_usque_native_xpc_callback",
-              "_usque_native_xpc_close",
-              "_usque_native_xpc_listen",
-              "_usque_native_xpc_open",
-              "_usque_native_xpc_request"
+            "gate_ffi_exports": [
+              "_gate_macos_buffer_free",
+              "_gate_macos_policy_free",
+              "_gate_macos_runtime_command",
+              "_gate_macos_runtime_create_with_broker",
+              "_gate_macos_runtime_destroy",
+              "_gate_macos_runtime_receive_packet",
+              "_gate_macos_runtime_send_packet",
+              "_gate_macos_runtime_snapshot",
+              "_gate_native_bind_probe_socket",
+              "_gate_native_free",
+              "_gate_native_self_identity",
+              "_gate_native_xpc_callback",
+              "_gate_native_xpc_close",
+              "_gate_native_xpc_listen",
+              "_gate_native_xpc_open",
+              "_gate_native_xpc_request"
             ]
           },
           {
-            "program": "UsqueTransparentProxy",
+            "program": "GateTransparentProxy",
             "baseline_bytes": 25806800,
             "dead_strip_bytes": 3287456,
             "removed_bytes": 22519344,
@@ -424,22 +424,22 @@
             ],
             "provider_metadata_retained": true,
             "required_rust_ffi_retained": [
-              "_usque_macos_policy_free",
-              "_usque_macos_policy_new_json",
-              "_usque_macos_policy_route_flow"
+              "_gate_macos_policy_free",
+              "_gate_macos_policy_new_json",
+              "_gate_macos_policy_route_flow"
             ],
             "architecture": "x86_64",
-            "usque_ffi_exports": [
-              "_usque_macos_policy_free",
-              "_usque_macos_policy_new_json",
-              "_usque_macos_policy_route_flow",
-              "_usque_native_bind_probe_socket",
-              "_usque_native_free",
-              "_usque_native_self_identity",
-              "_usque_native_xpc_close",
-              "_usque_native_xpc_listen",
-              "_usque_native_xpc_open",
-              "_usque_native_xpc_request"
+            "gate_ffi_exports": [
+              "_gate_macos_policy_free",
+              "_gate_macos_policy_new_json",
+              "_gate_macos_policy_route_flow",
+              "_gate_native_bind_probe_socket",
+              "_gate_native_free",
+              "_gate_native_self_identity",
+              "_gate_native_xpc_close",
+              "_gate_native_xpc_listen",
+              "_gate_native_xpc_open",
+              "_gate_native_xpc_request"
             ]
           }
         ],

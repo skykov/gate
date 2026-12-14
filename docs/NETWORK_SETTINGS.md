@@ -415,7 +415,7 @@ environments and are reported separately from workstation tests.
 - Desktop and Android hosts own execution, session identity, cancellation,
   runtime confirmation, and platform cleanup.
 
-The [control protocol](../proto/usque/v1/control.proto) appends request fields
+The [control protocol](../proto/gate/v1/control.proto) appends request fields
 41 (save) and 42 (state), response field 22, event field 24, and capability
 field 25. Old fields retain their wire numbers and shapes. An engine without
 the new capability cannot accept saves from the new GUI.
@@ -749,10 +749,10 @@ and `python tool/verify_oracle_archive.py` from the root (verified Python
 
 | Protected environment | Result |
 | --- | --- |
-| usque-snapshot-vm | not_run: no isolated snapshot/management channel supplied |
-| usque-android-device | not_run: no dedicated device or isolated emulator supplied |
-| usque-network-observer | not_run: no isolated observer supplied |
-| usque-performance-lab | not_run: no controlled performance runner supplied |
+| gate-snapshot-vm | not_run: no isolated snapshot/management channel supplied |
+| gate-android-device | not_run: no dedicated device or isolated emulator supplied |
+| gate-network-observer | not_run: no isolated observer supplied |
+| gate-performance-lab | not_run: no controlled performance runner supplied |
 
 These missing environments provide no lifecycle, cleanup, leak, or performance
 pass. They do not block the compile-only workstation checks or change the

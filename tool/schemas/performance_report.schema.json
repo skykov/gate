@@ -1,7 +1,7 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://usque.example/schemas/performance-report-v2.json",
-  "title": "Usque protected performance sample report",
+  "$id": "https://gate.example/schemas/performance-report-v2.json",
+  "title": "Gate protected performance sample report",
   "type": "object",
   "additionalProperties": false,
   "required": [

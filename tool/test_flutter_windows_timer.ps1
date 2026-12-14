@@ -7,7 +7,7 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 # Inert standard-library fixture only. This never reads or modifies an SDK,
-# launches Usque, or integrates the candidate patch into a shipping DLL.
+# launches Gate, or integrates the candidate patch into a shipping DLL.
 $repositoryRoot = (Resolve-Path (Join-Path $PSScriptRoot "..")).Path
 $helper = Join-Path $PSScriptRoot "flutter_windows_timer.py"
 $pythonCommand = Get-Command $Python -CommandType Application -ErrorAction Stop

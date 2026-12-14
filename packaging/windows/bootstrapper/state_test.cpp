@@ -6,7 +6,7 @@
 #include <cstdio>
 
 int main(int argc, char** argv) {
-  using namespace usque::setup;
+  using namespace gate::setup;
   constexpr char expected_output[] = R"({"schema":1,"status":"partial","desktopShortcut":{"status":"created","enabled":true},"startOnLogin":{"status":"conflict","enabled":null}})";
   if (argc == 2 && std::string_view(argv[1]) == "--emit-result") {
     Sleep(10);  // Exercise the write-during-parent-wait boundary.
@@ -190,25 +190,25 @@ int main(int argc, char** argv) {
   const auto sanitized = SanitizedDetails(L"C:\\Users\\Alice\\secret", L"token\r\nvalue", 0x80070643U);
   check(sanitized.find("Alice") == std::string::npos && sanitized.find("token") == std::string::npos &&
         sanitized.find("result=0x80070643") != std::string::npos, "saved details reject paths and untrusted text");
-  check(ValidInstallFolder(L"C:\\Program Files\\Usque"), "valid folder");
-  check(ValidInstallFolder(L"C:\\Usque\\"), "existing trailing separator behavior is retained");
-  for (auto path : {L"C:\\", L"relative", L"\\\\server\\share", L"C:\\Usque:stream",
-                    L"C:\\Usque\\..\\Windows", L"C:\\Usque. ", L"C:\\Usque\""}) {
+  check(ValidInstallFolder(L"C:\\Program Files\\Gate"), "valid folder");
+  check(ValidInstallFolder(L"C:\\Gate\\"), "existing trailing separator behavior is retained");
+  for (auto path : {L"C:\\", L"relative", L"\\\\server\\share", L"C:\\Gate:stream",
+                    L"C:\\Gate\\..\\Windows", L"C:\\Gate. ", L"C:\\Gate\""}) {
     check(!ValidInstallFolder(path), "invalid folder");
   }
   check(InstallFolderProblem(L"C:\\") == FolderProblem::absolute_path &&
         InstallFolderProblem(L"\\\\server\\share") == FolderProblem::absolute_path,
         "drive roots and UNC paths receive local absolute-folder guidance");
-  check(InstallFolderProblem(L"C:\\Usque:stream") == FolderProblem::invalid_characters,
+  check(InstallFolderProblem(L"C:\\Gate:stream") == FolderProblem::invalid_characters,
         "ADS remains rejected with character guidance");
-  check(InstallFolderProblem(L"C:\\Usque\\..\\Windows") == FolderProblem::invalid_segment &&
-        InstallFolderProblem(L"C:\\Usque. ") == FolderProblem::invalid_segment,
+  check(InstallFolderProblem(L"C:\\Gate\\..\\Windows") == FolderProblem::invalid_segment &&
+        InstallFolderProblem(L"C:\\Gate. ") == FolderProblem::invalid_segment,
         "traversal and trailing segment punctuation receive segment guidance");
   const std::wstring maximum_folder = L"C:\\" + std::wstring(237, L'a');
   check(ValidInstallFolder(maximum_folder) &&
         InstallFolderProblem(maximum_folder + L"a") == FolderProblem::too_long,
         "strict 240-character boundary receives length guidance");
-  check(FolderProblemKey(InstallFolderProblem(L"C:\\Usque*")) == "folder_invalid_characters",
+  check(FolderProblemKey(InstallFolderProblem(L"C:\\Gate*")) == "folder_invalid_characters",
         "path reason maps to a localized, controlled message");
   check(SetupStepKey(L"InstallFiles", StepContext::install) == "step_files", "fresh install names file work");
   check(SetupStepKey(L"RemoveFiles", StepContext::install).empty() &&

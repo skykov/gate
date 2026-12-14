@@ -67,7 +67,7 @@ class IdentityConfigurationFile {
   }
 }
 
-/// Optional capability: importing an upstream usque `config.json` as an
+/// Optional capability: importing an upstream gate `config.json` as an
 /// account's identity. Kept apart from [EngineClient] so an engine without it
 /// needs no placeholder methods.
 abstract interface class IdentityConfigurationClient {

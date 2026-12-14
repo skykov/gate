@@ -23,7 +23,7 @@ pub(super) const FIELDS: [SecretRecord; 9] = [
     SecretRecord::AssignedIpv6,
     SecretRecord::IdentityMetadata,
 ];
-const HEADER: &[u8] = b"UsqueIdentity\x01";
+const HEADER: &[u8] = b"GateIdentity\x01";
 type Bytes = Zeroizing<Vec<u8>>;
 
 #[derive(Default)]

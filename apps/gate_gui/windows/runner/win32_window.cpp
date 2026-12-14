@@ -116,7 +116,7 @@ Win32Window::~Win32Window() {
 }
 
 bool Win32Window::Create(const std::wstring& title,
-                         const std::optional<usque::WindowPlacement>& saved) {
+                         const std::optional<gate::WindowPlacement>& saved) {
   Destroy();
 
   const wchar_t* window_class =
@@ -133,13 +133,13 @@ bool Win32Window::Create(const std::wstring& title,
     if (!::GetMonitorInfoW(monitor, &monitor_info)) monitor_info.rcWork = {};
   }
   const UINT dpi = FlutterDesktopGetDpiForMonitor(monitor);
-  const SIZE preferred = usque::DefaultWindowSize(dpi, monitor_info.rcWork);
+  const SIZE preferred = gate::DefaultWindowSize(dpi, monitor_info.rcWork);
   default_size_ = preferred;
   if (restore && !saved->default_size) default_size_.reset();
   const RECT bounds = restore
-      ? usque::RestoreWindowBounds(saved->bounds, saved->dpi, dpi,
+      ? gate::RestoreWindowBounds(saved->bounds, saved->dpi, dpi,
                                    monitor_info.rcWork, default_size_)
-      : usque::CenterWindowBounds(preferred.cx, preferred.cy,
+      : gate::CenterWindowBounds(preferred.cx, preferred.cy,
                                   monitor_info.rcWork);
 
   HWND window = CreateWindow(
@@ -162,7 +162,7 @@ bool Win32Window::Show() {
 }
 
 bool Win32Window::HasDefaultSize(const RECT& bounds) const {
-  return default_size_ && usque::HasWindowSize(bounds, *default_size_);
+  return default_size_ && gate::HasWindowSize(bounds, *default_size_);
 }
 
 // static
@@ -205,11 +205,11 @@ Win32Window::MessageHandler(HWND hwnd,
       HMONITOR monitor = MonitorFromRect(&bounds, MONITOR_DEFAULTTONEAREST);
       if (default_size_ && ::GetMonitorInfoW(monitor, &info)) {
         const SIZE next_default =
-            usque::DefaultWindowSize(HIWORD(wparam), info.rcWork);
+            gate::DefaultWindowSize(HIWORD(wparam), info.rcWork);
         RECT previous{};
         if (!::IsZoomed(hwnd) && !::IsIconic(hwnd) &&
             ::GetWindowRect(hwnd, &previous)) {
-          bounds = usque::DpiChangedWindowBounds(previous, *default_size_, bounds,
+          bounds = gate::DpiChangedWindowBounds(previous, *default_size_, bounds,
                                                  next_default);
         }
         default_size_ = next_default;

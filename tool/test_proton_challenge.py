@@ -38,7 +38,7 @@ class ChallengeTests(unittest.TestCase):
         self.assertEqual(frame["v"], "2.0.7")
         self.assertEqual(frame["appLang"], "ja")
         self.assertEqual(frame["regionCode"], "JP")
-        self.assertEqual(frame["deviceName"], rolling_hash("Linux/usque x86_64"))
+        self.assertEqual(frame["deviceName"], rolling_hash("Linux/gate x86_64"))
         self.assertEqual(frame["timezone"], "Asia/Tokyo")
         self.assertFalse(frame["isJailbreak"])
         self.assertEqual(frame["preferredContentSize"], "")

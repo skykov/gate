@@ -32,7 +32,7 @@ void Until(Predicate done) {
 
 void BurstAndDuplicateEvents() {
   std::vector<std::string> writes;
-  UsquePreferencesWriter writer("unused", [&](const std::string& bytes) {
+  GatePreferencesWriter writer("unused", [&](const std::string& bytes) {
     writes.push_back(bytes);
     return true;
   });
@@ -53,7 +53,7 @@ void SlowDiskAndExit() {
   bool release = false;
   std::vector<std::string> writes;
   GThread* owner = g_thread_self();
-  UsquePreferencesWriter writer("unused", [&](const std::string& bytes) {
+  GatePreferencesWriter writer("unused", [&](const std::string& bytes) {
     Check(g_thread_self() != owner, "disk I/O stays off the GTK thread");
     if (bytes == "first") {
       entered.store(true);
@@ -93,7 +93,7 @@ void SlowDiskAndExit() {
 
 void FailureAndOwnerLifetime() {
   int attempts = 0;
-  UsquePreferencesWriter writer("unused", [&](const std::string&) { return ++attempts > 1; });
+  GatePreferencesWriter writer("unused", [&](const std::string&) { return ++attempts > 1; });
   bool replied = false;
   writer.Save("same", [&](bool ok) { Check(!ok, "save failure reaches caller"); replied = true; });
   Until([&] { return replied; });
@@ -103,7 +103,7 @@ void FailureAndOwnerLifetime() {
   Check(attempts == 2, "one failed write and one retry");
   std::atomic<bool> saved{false};
   {
-    UsquePreferencesWriter temporary("unused", [&](const std::string& bytes) {
+    GatePreferencesWriter temporary("unused", [&](const std::string& bytes) {
       Check(bytes == "last", "owned immutable snapshot survives destruction");
       saved.store(true);
       return true;
@@ -116,11 +116,11 @@ void FailureAndOwnerLifetime() {
 }
 
 void RealPrivateFile() {
-  g_autofree gchar* directory = g_dir_make_tmp("usque-preferences-test-XXXXXX", nullptr);
+  g_autofree gchar* directory = g_dir_make_tmp("gate-preferences-test-XXXXXX", nullptr);
   Check(directory != nullptr, "create private temporary directory");
   const std::string path = std::string(directory) + "/nested/desktop.ini";
   {
-    UsquePreferencesWriter writer(path);
+    GatePreferencesWriter writer(path);
     bool done = false;
     writer.Save("[Window]\nwidth=1280\n", [&](bool ok) { Check(ok, "real durable save"); done = true; });
     Until([&] { return done; });

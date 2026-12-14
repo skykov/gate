@@ -16,9 +16,9 @@ pub const MAX_PACKAGE_BYTES: u64 = 512 * 1024 * 1024;
 pub const PROTOCOL_VERSION: u32 = 3;
 pub const INSTALL_FORMATS: [&str; 3] = ["AppImage", "deb", "rpm"];
 pub const SERVICE_FILES: [&str; 5] = [
-    "usr/lib/usque/gate-agent",
-    "usr/lib/usque/gate-engine",
-    "usr/lib/usque/gate-update",
+    "usr/lib/gate/gate-agent",
+    "usr/lib/gate/gate-engine",
+    "usr/lib/gate/gate-update",
     "usr/lib/systemd/system/gate-agent.service",
     "usr/share/polkit-1/actions/xyz.gate.vpn.policy",
 ];
@@ -95,7 +95,7 @@ pub fn read_install_record() -> Result<Option<InstallRecord>, ReleaseError> {
         fs::OpenOptions,
         os::unix::fs::{MetadataExt, OpenOptionsExt},
     };
-    let parent = match std::fs::symlink_metadata("/etc/usque") {
+    let parent = match std::fs::symlink_metadata("/etc/gate") {
         Ok(parent) => parent,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
         Err(error) => return Err(error.into()),
@@ -106,7 +106,7 @@ pub fn read_install_record() -> Result<Option<InstallRecord>, ReleaseError> {
     let file = match OpenOptions::new()
         .read(true)
         .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
-        .open("/etc/usque/install.json")
+        .open("/etc/gate/install.json")
     {
         Ok(file) => file,
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => return Ok(None),
@@ -254,7 +254,7 @@ pub fn package_name(
         return Err(ReleaseError::Metadata);
     }
     Ok(format!(
-        "usque-v{version_text}-linux-{architecture}.{format}"
+        "gate-v{version_text}-linux-{architecture}.{format}"
     ))
 }
 
@@ -477,7 +477,7 @@ mod tests {
             )
             .is_err()
         );
-        for name in ["../usque.deb", "usque-v1.2.3-linux-amd64.rpm"] {
+        for name in ["../gate.deb", "gate-v1.2.3-linux-amd64.rpm"] {
             let mut bad = manifest.clone();
             bad.entries[0].name = name.into();
             assert!(verify(&bad, &key, "amd64", "1.0.0").is_err());

@@ -157,9 +157,9 @@ impl ClientConfig {
             return json!({"Payload": {ANDROID_FRAME_KEY: device}});
         }
         let platform = std::env::consts::OS;
-        let description = format!("{platform}/usque {}", std::env::consts::ARCH);
+        let description = format!("{platform}/gate {}", std::env::consts::ARCH);
         let device = device_hash(&description);
-        json!({"Payload": {format!("usque-{platform}-v4-challenge-0"): {"v":"2.0.7","deviceName":device}}})
+        json!({"Payload": {format!("gate-{platform}-v4-challenge-0"): {"v":"2.0.7","deviceName":device}}})
     }
 }
 

@@ -29,7 +29,7 @@ class Tun;
 class Client;
 
 struct Message {
-    usque_ovpn_event event{};
+    gate_ovpn_event event{};
     std::vector<uint8_t> bytes;
 };
 struct Input {
@@ -60,10 +60,10 @@ struct Shared {
     std::atomic<bool> finished{false};
     std::string remote;
     uint16_t port;
-    usque_ovpn_notify notify;
+    gate_ovpn_notify notify;
     void *context;
 
-    Shared(std::string remote_arg, uint16_t port_arg, usque_ovpn_notify notify_arg, void *context_arg)
+    Shared(std::string remote_arg, uint16_t port_arg, gate_ovpn_notify notify_arg, void *context_arg)
         : remote(std::move(remote_arg)), port(port_arg), notify(notify_arg), context(context_arg) {}
 
     bool emit(Message message) {
@@ -305,7 +305,7 @@ class Tun final : public TunClient {
             parent.tun_error(Error::TUN_READ_ERROR, "invalid IP packet");
         }
     }
-    std::string tun_name() const override { return "Usque memory TUN"; }
+    std::string tun_name() const override { return "Gate memory TUN"; }
     std::string vpn_ip4() const override {
         return properties.vpn_ip4_addr.defined() ? properties.vpn_ip4_addr.to_string() : "";
     }
@@ -454,21 +454,21 @@ class Client final : public ClientAPI::OpenVPNClient {
 };
 } // namespace
 
-struct usque_ovpn_session {
+struct gate_ovpn_session {
     Shared shared;
     Client client;
-    usque_ovpn_session(std::string remote, uint16_t port, usque_ovpn_notify notify, void *context)
+    gate_ovpn_session(std::string remote, uint16_t port, gate_ovpn_notify notify, void *context)
         : shared(std::move(remote), port, notify, context), client(shared) {}
 };
 
-extern "C" usque_ovpn_session *usque_ovpn_create(const uint8_t *config, size_t length,
+extern "C" gate_ovpn_session *gate_ovpn_create(const uint8_t *config, size_t length,
                                                  const char *remote, uint16_t port,
                                                  const char *username, const char *password, const char *key_password, uint32_t disable_client_cert,
-                                                 usque_ovpn_notify notify, void *context) {
+                                                 gate_ovpn_notify notify, void *context) {
     try {
         if (!config || !length || length > 128 * 1024 || !remote || !port || !notify)
             return nullptr;
-        auto session = std::make_unique<usque_ovpn_session>(remote, port, notify, context);
+        auto session = std::make_unique<gate_ovpn_session>(remote, port, notify, context);
         ClientAPI::Config settings;
         settings.content.assign(reinterpret_cast<const char *>(config), length);
         settings.serverOverride = remote;
@@ -502,7 +502,7 @@ extern "C" usque_ovpn_session *usque_ovpn_create(const uint8_t *config, size_t l
     } catch (...) { return nullptr; }
 }
 
-extern "C" int usque_ovpn_run(usque_ovpn_session *session) {
+extern "C" int gate_ovpn_run(gate_ovpn_session *session) {
     if (!session) return -1;
     int result = 0;
     try {
@@ -521,14 +521,14 @@ extern "C" int usque_ovpn_run(usque_ovpn_session *session) {
     return result;
 }
 
-extern "C" void usque_ovpn_stop(usque_ovpn_session *session) {
+extern "C" void gate_ovpn_stop(gate_ovpn_session *session) {
     if (!session) return;
     session->shared.stopping.store(true);
     try { session->client.stop(); } catch (...) {}
 }
-extern "C" void usque_ovpn_destroy(usque_ovpn_session *session) { delete session; }
+extern "C" void gate_ovpn_destroy(gate_ovpn_session *session) { delete session; }
 
-extern "C" int usque_ovpn_push(usque_ovpn_session *session, uint32_t kind, uint64_t generation,
+extern "C" int gate_ovpn_push(gate_ovpn_session *session, uint32_t kind, uint64_t generation,
                                const uint8_t *data, size_t length) {
     try {
         if (!session || kind < RECEIVE_TRANSPORT || kind > TRANSPORT_FAILED || length > MAX_PACKET
@@ -553,11 +553,11 @@ extern "C" int usque_ovpn_push(usque_ovpn_session *session, uint32_t kind, uint6
     } catch (...) { return -1; }
 }
 
-extern "C" int usque_ovpn_pop(usque_ovpn_session *session, usque_ovpn_event *event,
+extern "C" int gate_ovpn_pop(gate_ovpn_session *session, gate_ovpn_event *event,
                               uint8_t *data, size_t capacity) {
-    return usque_ovpn_pop_filtered(session, event, data, capacity, UINT32_MAX);
+    return gate_ovpn_pop_filtered(session, event, data, capacity, UINT32_MAX);
 }
-extern "C" int usque_ovpn_pop_filtered(usque_ovpn_session *session, usque_ovpn_event *event,
+extern "C" int gate_ovpn_pop_filtered(gate_ovpn_session *session, gate_ovpn_event *event,
                                        uint8_t *data, size_t capacity, uint32_t mask) {
     try {
         if (!session || !event || !data) return -1;
@@ -583,15 +583,15 @@ extern "C" int usque_ovpn_pop_filtered(usque_ovpn_session *session, usque_ovpn_e
         return 1;
     } catch (...) { return -1; }
 }
-extern "C" size_t usque_ovpn_event_size(void) { return sizeof(usque_ovpn_event); }
+extern "C" size_t gate_ovpn_event_size(void) { return sizeof(gate_ovpn_event); }
 
 #ifdef GATE_INTEROP_TEST
 // Finished, worker-free output fixture: packet readers can close while the
 // lifecycle reader still has the terminal authentication result to consume.
-extern "C" usque_ovpn_session *usque_test_finished_outputs(usque_ovpn_notify notify,
+extern "C" gate_ovpn_session *gate_test_finished_outputs(gate_ovpn_notify notify,
                                                            void *context, int auth_failure) {
     try {
-        auto session = std::make_unique<usque_ovpn_session>("192.0.2.1", 1194, notify, context);
+        auto session = std::make_unique<gate_ovpn_session>("192.0.2.1", 1194, notify, context);
         if (auth_failure) {
             Message message;
             message.event.kind = STATE;
@@ -606,7 +606,7 @@ extern "C" usque_ovpn_session *usque_test_finished_outputs(usque_ovpn_notify not
 }
 
 // Exercise capacity wakeups without timing the protocol worker or opening I/O.
-extern "C" int usque_test_input_capacity_wakeup(void) {
+extern "C" int gate_test_input_capacity_wakeup(void) {
     size_t notifications = 0;
     Shared shared("192.0.2.1", 1194, [](void *context) {
         ++*static_cast<size_t *>(context);

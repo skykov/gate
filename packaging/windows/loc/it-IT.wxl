@@ -3,24 +3,24 @@
   xmlns="http://wixtoolset.org/schemas/v4/wxl"
   Culture="it-IT">
   <String
-    Id="UsqueRemoveDataTitle"
+    Id="GateRemoveDataTitle"
     Value="Opzioni di disinstallazione" />
   <String
-    Id="UsqueRemoveDataDescription"
+    Id="GateRemoveDataDescription"
     Value="Scegliere se conservare i dati per una reinstallazione futura." />
   <String
-    Id="UsqueRemoveDataCheckbox"
+    Id="GateRemoveDataCheckbox"
     Value="Elimina profili, impostazioni, registri, cache e identità WARP di questo utente Windows." />
   <String
-    Id="UsqueRemoveDataWarning"
+    Id="GateRemoveDataWarning"
     Value="L’operazione non può essere annullata. Lascia deselezionata l’opzione per conservare i dati locali. Gli altri utenti Windows non sono interessati." />
   <String
-    Id="UsqueRepairTitle"
+    Id="GateRepairTitle"
     Value="La riparazione non è supportata" />
   <String
-    Id="UsqueRepairDescription"
-    Value="La riparazione potrebbe interrompere lo stato di ripristino di rete privilegiato. Scegli Rimuovi per disinstallare Usque, quindi reinstallalo; i dati utente vengono conservati salvo selezione esplicita dell’eliminazione. È supportata anche l’installazione di una versione più recente." />
+    Id="GateRepairDescription"
+    Value="La riparazione potrebbe interrompere lo stato di ripristino di rete privilegiato. Scegli Rimuovi per disinstallare Gate, quindi reinstallalo; i dati utente vengono conservati salvo selezione esplicita dell’eliminazione. È supportata anche l’installazione di una versione più recente." />
   <String
-    Id="UsqueRepairOk"
+    Id="GateRepairOk"
     Value="OK" />
 </WixLocalization>

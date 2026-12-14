@@ -1,4 +1,4 @@
-//! One login Keychain item per user: a random vault key. Every Usque record is
+//! One login Keychain item per user: a random vault key. Every Gate record is
 //! sealed with AES-256-GCM under that key in one local file.
 //!
 //! Ad-hoc and project self-signed builds have no Team ID, so macOS assigns each
@@ -32,7 +32,7 @@ use zeroize::Zeroizing;
 pub(super) const KEY_ACCOUNT: &str = "vault-key-v1";
 pub(super) const FILE_NAME: &str = "secure-vault-v1.sealed";
 const LOCK_NAME: &str = "secure-vault-v1.lock";
-const MAGIC: &[u8] = b"UsqueSealedVault\x01";
+const MAGIC: &[u8] = b"GateSealedVault\x01";
 const KEY_BYTES: usize = 32;
 const NONCE_BYTES: usize = 12;
 const MAX_FILE_BYTES: u64 = 4 * 1024 * 1024;

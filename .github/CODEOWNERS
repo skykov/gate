@@ -12,8 +12,8 @@
 /crates/gate-agent/ @GeorgeXie2333
 /crates/gate-platform/ @GeorgeXie2333
 /crates/gate-android/ @GeorgeXie2333
-/proto/usque/agent/ @GeorgeXie2333
+/proto/gate/agent/ @GeorgeXie2333
 /apps/gate_gui/windows/runner/ @GeorgeXie2333
 /apps/gate_gui/android/app/build.gradle.kts @GeorgeXie2333
 /apps/gate_gui/android/app/src/main/AndroidManifest.xml @GeorgeXie2333
-/apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/ @GeorgeXie2333
+/apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/ @GeorgeXie2333

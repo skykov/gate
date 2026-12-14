@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a reproducible, non-security defect in Usque.
+description: Report a reproducible, non-security defect in Gate.
 title: "bug: "
 labels:
   - bug

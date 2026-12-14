@@ -55,8 +55,8 @@ final class GuardStore {
                     var flow = object; flow["expires"] = Date().addingTimeInterval(30)
                     if let encoded = object["source_audit"] as? String, let audit = Data(base64Encoded:encoded),
                        let requirement = try? ProviderIdentity.requirement(["xyz.gate.vpn.engine"]) {
-                        let result = audit.withUnsafeBytes { bytes in requirement.withCString { usque_native_audit_identity(bytes.bindMemory(to: UInt8.self).baseAddress, audit.count, $0) } }
-                        if let result { flow["engine_authenticated"] = true; usque_native_free(result) }
+                        let result = audit.withUnsafeBytes { bytes in requirement.withCString { gate_native_audit_identity(bytes.bindMemory(to: UInt8.self).baseAddress, audit.count, $0) } }
+                        if let result { flow["engine_authenticated"] = true; gate_native_free(result) }
                     }
                     flows[id] = flow; return encodeJSON(["accepted":true])
                 case "lease":

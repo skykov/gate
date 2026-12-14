@@ -136,7 +136,7 @@ flowchart LR
   gate -->|"MASQUE<br/>HTTP/3 · HTTP/2"| warp
   warp --> net
   warp -.-> chain -.-> net
-  usque -.->|"DIRECT rules"| local -.-> net
+  gate -.->|"DIRECT rules"| local -.-> net
 
   classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
   class gate brand
@@ -170,7 +170,7 @@ Windows x64 requires a CPU supporting **x86-64-v2**; ARM64 Windows uses the nati
 ## Quick start
 
 1. Install a [verified official package](docs/INSTALLATION.md#verify-before-installing) and open Gate.
-2. Complete the first-run permissions and terms steps, then register a Consumer WARP® account, optionally with a WARP License Key, or import a `config.json` made by usque or another Gate app. If setup was interrupted, check the saved result before registering or importing again.
+2. Complete the first-run permissions and terms steps, then register a Consumer WARP® account, optionally with a WARP License Key, or import a `config.json` made by gate or another Gate app. If setup was interrupted, check the saved result before registering or importing again.
 3. Open **Proxy**. Turn on **TUN** (or **VPN** on Android; on macOS, install the background service in setup or Settings first) under **Device traffic** as needed; turn on **SOCKS5 proxy** or **HTTP proxy** at the top of its section, then connect from **Home**.
 
 Android setup requests only optional notifications. VPN authorization is requested when connecting with VPN output and may disconnect another VPN; proxy-only connections do not request it. These switches take effect immediately; listener address and port edits require **Apply changes**.
@@ -195,7 +195,7 @@ VPN/TUN (on Windows, Linux, Android, and macOS once its background service is in
 ### Scenes and accounts
 
 - **[Local connection scenes](docs/SCENARIOS.md)** in **Profiles** save account binding, chain proxy, endpoints, endpoint IP preference and transport. Review changes before use and restore the latest switch; the TUN/VPN and proxy switches, routing and DNS stay global. Saving a scene does not change the running connection, and saved and applied states remain distinct. Accounts are under **Manage accounts → Accounts**.
-- **config.json import and export:** move Consumer WARP® and experimental Zero Trust accounts to and from the same `config.json` that the upstream [usque](https://github.com/Diniboy1123/usque) command line reads and writes. Import adds an account or repairs a missing or invalid one without replacing working login information: Consumer imports save non-default file endpoints as an unselected scene bound to that account instead of overwriting shared endpoints, while Zero Trust imports apply the account's registered endpoints. Export asks for confirmation first and writes credentials as plain text. See [config.json import and export](docs/CONFIG_IMPORT_EXPORT.md).
+- **config.json import and export:** move Consumer WARP® and experimental Zero Trust accounts to and from the same `config.json` that the upstream [the archived Go client](oracle/go) command line reads and writes. Import adds an account or repairs a missing or invalid one without replacing working login information: Consumer imports save non-default file endpoints as an unselected scene bound to that account instead of overwriting shared endpoints, while Zero Trust imports apply the account's registered endpoints. Export asks for confirmation first and writes credentials as plain text. See [config.json import and export](docs/CONFIG_IMPORT_EXPORT.md).
 
 ### Chain proxy
 
@@ -311,7 +311,7 @@ Use the pinned toolchains and change-scoped checks in the contribution guide. Co
 
 ## Upstream and license
 
-Protocol behavior follows [Diniboy1123/usque](https://github.com/Diniboy1123/usque). This repository keeps a snapshot of that client in `oracle/go` for interoperability tests. The Flutter UI and Rust engine are new code. Upstream copyright stays in the license.
+Protocol behavior follows [the archived Go client](oracle/go). This repository keeps a snapshot of that client in `oracle/go` for interoperability tests. The Flutter UI and Rust engine are new code. Upstream copyright stays in the license.
 
 First-party source is [MIT](LICENSE.md). Third-party components keep their own licenses. The optional [chain proxy](docs/CHAIN_PROXY.md) embeds OpenVPN 3 Core under MPL-2.0 and Mbed TLS under Apache-2.0. Corresponding source, reviewed patches and license texts are included in `third_party`; the application exposes the notices from its VPN Gate page. WireGuard uses BoringTun 0.7.1 (BSD-3-Clause), and local SVG icons use flutter_svg 2.5.1 (MIT); their notices are in the app's license registry.
 

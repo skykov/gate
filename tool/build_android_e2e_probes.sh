@@ -29,7 +29,7 @@ PROBE_KEY_PASSWORD=$(od -An -N16 -tx1 /dev/urandom | tr -d ' \n')
 export PROBE_KEY_PASSWORD
 keytool -genkeypair -noprompt -keystore "$work/probe.p12" -storetype PKCS12 \
   -storepass:env PROBE_KEY_PASSWORD -alias probe -keyalg RSA -keysize 2048 -validity 2 \
-  -dname "CN=usque-e2e-probe" > /dev/null 2>&1
+  -dname "CN=gate-e2e-probe" > /dev/null 2>&1
 
 for probe in a b; do
   mkdir -p "$work/$probe"
@@ -39,7 +39,7 @@ for probe in a b; do
     package="xyz.gate.vpn.e2e.probe$probe"
     android:versionCode="1" android:versionName="1">
     <uses-permission android:name="android.permission.INTERNET" />
-    <application android:label="Usque probe ${probe^^}" android:hasCode="false" />
+    <application android:label="Gate probe ${probe^^}" android:hasCode="false" />
 </manifest>
 EOF
   "$build_tools/aapt2" link --manifest "$work/$probe/AndroidManifest.xml" \

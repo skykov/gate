@@ -8,7 +8,7 @@ mode=${3:?expected release or fixture}
 test "${RUNNER_ENVIRONMENT:-}" = github-hosted
 test "$(uname -s)" = Darwin
 test "$(uname -m)" = "$arch"
-work=$(mktemp -d "$RUNNER_TEMP/usque-sign.XXXXXXXX")
+work=$(mktemp -d "$RUNNER_TEMP/gate-sign.XXXXXXXX")
 keychain="$work/signing.keychain-db"
 original=()
 while IFS= read -r path; do original+=("$path"); done < <(security list-keychains -d user | sed -E 's/^[[:space:]]*"//; s/"[[:space:]]*$//')
@@ -40,7 +40,7 @@ case "$mode" in
       'basicConstraints=critical,CA:FALSE' 'keyUsage=critical,digitalSignature' \
       'extendedKeyUsage=critical,codeSigning' > "$work/openssl.cnf"
     /usr/bin/openssl req -x509 -newkey rsa:2048 -nodes -days 1 -sha256 \
-      -subj '/CN=Usque disposable CI signer' -config "$work/openssl.cnf" -extensions signer \
+      -subj '/CN=Gate disposable CI signer' -config "$work/openssl.cnf" -extensions signer \
       -keyout "$work/fixture.key" -out "$work/fixture.pem"
     /usr/bin/openssl pkcs12 -export -inkey "$work/fixture.key" -in "$work/fixture.pem" \
       -keypbe PBE-SHA1-3DES -certpbe PBE-SHA1-3DES -macalg sha1 \

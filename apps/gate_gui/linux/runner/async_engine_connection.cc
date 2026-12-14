@@ -4,19 +4,19 @@
 #include <unistd.h>
 #include <utility>
 
-struct UsqueAsyncEngineConnection::State {
+struct GateAsyncEngineConnection::State {
   Connector connector;
   uint64_t generation = 0;
 };
-UsqueAsyncEngineConnection::UsqueAsyncEngineConnection(Connector connector)
+GateAsyncEngineConnection::GateAsyncEngineConnection(Connector connector)
     : state_(std::make_shared<State>()) {
   state_->connector = connector ? std::move(connector) : [](const std::string& path, pid_t pid) {
-    return usque_connect_engine_socket(path, pid);
+    return gate_connect_engine_socket(path, pid);
   };
 }
-UsqueAsyncEngineConnection::~UsqueAsyncEngineConnection() { Cancel(); }
-void UsqueAsyncEngineConnection::Cancel() { ++state_->generation; }
-void UsqueAsyncEngineConnection::Start(std::string path, pid_t pid,
+GateAsyncEngineConnection::~GateAsyncEngineConnection() { Cancel(); }
+void GateAsyncEngineConnection::Cancel() { ++state_->generation; }
+void GateAsyncEngineConnection::Start(std::string path, pid_t pid,
                                       std::function<void(int)> completed) {
   struct Job {
     std::shared_ptr<State> state;

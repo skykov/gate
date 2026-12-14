@@ -296,13 +296,13 @@ pass. Publication does not wait for these supplemental jobs:
 
 | Runner label | Required isolation | Scope |
 | --- | --- | --- |
-| `usque-snapshot-vm` | Windows snapshot VM with an independent management channel | Clean install, upgrade, connected uninstall, Engine/Agent termination, sleep/network change, route/DNS/WFP/proxy restoration, Wintun residual checks |
-| `usque-linux-snapshot-vm` | Linux snapshot VM with an independent management channel | Six-format installation/upgrade/removal, TUN, nftables/DNS/proxy restoration, Engine/Agent crash, reboot/sleep/network changes, cross-user ownership |
-| `usque-android-device` | Dedicated physical Android device controlled by ADB | Wi-Fi/cellular changes, airplane mode, Doze, lock/unlock, UI/VPN process reclamation, Always-on, Lockdown, reboot, upgrade, TV background/foreground |
-| `usque-network-observer` | Controlled gateway outside the Engine process | H3/H2 endpoint behavior, separate IPv4/IPv6 assertions, DNS/Kill Switch/route/direct-rule packet observation |
-| `usque-performance-lab` | Stable host, endpoint, topology, load and thermal policy | Seven raw baseline and candidate samples for H2 high-BDP, H3 batch I/O and allocations, queue pressure, PMTU convergence, QUIC migration and encrypted DNS |
+| `gate-snapshot-vm` | Windows snapshot VM with an independent management channel | Clean install, upgrade, connected uninstall, Engine/Agent termination, sleep/network change, route/DNS/WFP/proxy restoration, Wintun residual checks |
+| `gate-linux-snapshot-vm` | Linux snapshot VM with an independent management channel | Six-format installation/upgrade/removal, TUN, nftables/DNS/proxy restoration, Engine/Agent crash, reboot/sleep/network changes, cross-user ownership |
+| `gate-android-device` | Dedicated physical Android device controlled by ADB | Wi-Fi/cellular changes, airplane mode, Doze, lock/unlock, UI/VPN process reclamation, Always-on, Lockdown, reboot, upgrade, TV background/foreground |
+| `gate-network-observer` | Controlled gateway outside the Engine process | H3/H2 endpoint behavior, separate IPv4/IPv6 assertions, DNS/Kill Switch/route/direct-rule packet observation |
+| `gate-performance-lab` | Stable host, endpoint, topology, load and thermal policy | Seven raw baseline and candidate samples for H2 high-BDP, H3 batch I/O and allocations, queue pressure, PMTU convergence, QUIC migration and encrypted DNS |
 
-Each runner supplies a protected `usque-reliability-runner` executable. The
+Each runner supplies a protected `gate-reliability-runner` executable. The
 repository workflow passes it the exact candidate directory, commit and output
 directory. The workflow always sets `GATE_ISOLATED_SNAPSHOT_VM=1` for the
 Windows command as the protected runner's own interlock. That variable is not

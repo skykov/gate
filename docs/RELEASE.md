@@ -38,7 +38,7 @@ The candidate uses thirteen Cargo packages at `0.4.0`, Flutter `0.4.0+33`, and
 33000/33001/33002/33004. The MSI ProductVersion is `0.4.99` (`patch 0 * 100 + 99`),
 Agent PE is `0.4.99.0`, and Windows bundle and Linux deb/rpm/AppImage package
 versions are `0.4.0`. macOS uses `0.4.0` for `CFBundleShortVersionString`, `33`
-for `CFBundleVersion`, and `0.4.0` for `UsqueReleaseVersion`. Configuration is
+for `CFBundleVersion`, and `0.4.0` for `GateReleaseVersion`. Configuration is
 schema 30 (migrated from v0.3.5's schema 28 through schema 29; shared with
 v0.3.6-beta.1), Agent protocol is 3, Windows/Linux recovery journals are 7/1,
 and recovery export is 2. Both macOS Engine and Agent set
@@ -68,7 +68,7 @@ This historical prerelease used thirteen Cargo packages at `0.3.6-beta.1`, Flutt
 `0.3.601.0`, and Windows BundleVersion was `0.3.6-beta.1`. Debian and RPM
 package metadata used `0.3.6~beta.1`; filenames and signed metadata kept the
 SemVer. macOS used `0.3.6` for CFBundleShortVersionString, `32` for
-CFBundleVersion and the exact Beta for UsqueReleaseVersion.
+CFBundleVersion and the exact Beta for GateReleaseVersion.
 
 It used the exact push CI and CodeQL of `release/v0.3.6-beta.1` and a successful
 Build of the same commit, publishing a non-draft pre-release with 16 packages and
@@ -480,22 +480,22 @@ Keep the four required bilingual section names; decorative emoji may follow them
 The current workflow's primary files, shown with a `vX.Y.Z` placeholder for the
 next reviewed version (official only after approved publication):
 
-- `usque-vX.Y.Z-windows-x64-v2.exe`
-- `usque-vX.Y.Z-windows-arm64.exe`
-- `usque-vX.Y.Z-windows-x64-v2.msi`
-- `usque-vX.Y.Z-windows-arm64.msi`
-- `usque-vX.Y.Z-macos-arm64.dmg`
-- `usque-vX.Y.Z-macos-x86_64.dmg`
-- `usque-vX.Y.Z-linux-amd64.AppImage`
-- `usque-vX.Y.Z-linux-amd64.deb`
-- `usque-vX.Y.Z-linux-amd64.rpm`
-- `usque-vX.Y.Z-linux-arm64.AppImage`
-- `usque-vX.Y.Z-linux-arm64.deb`
-- `usque-vX.Y.Z-linux-arm64.rpm`
-- `usque-vX.Y.Z-android-arm64-v8a.apk`
-- `usque-vX.Y.Z-android-x86_64.apk`
-- `usque-vX.Y.Z-android-armeabi-v7a.apk`
-- `usque-vX.Y.Z-android-universal.apk`
+- `gate-vX.Y.Z-windows-x64-v2.exe`
+- `gate-vX.Y.Z-windows-arm64.exe`
+- `gate-vX.Y.Z-windows-x64-v2.msi`
+- `gate-vX.Y.Z-windows-arm64.msi`
+- `gate-vX.Y.Z-macos-arm64.dmg`
+- `gate-vX.Y.Z-macos-x86_64.dmg`
+- `gate-vX.Y.Z-linux-amd64.AppImage`
+- `gate-vX.Y.Z-linux-amd64.deb`
+- `gate-vX.Y.Z-linux-amd64.rpm`
+- `gate-vX.Y.Z-linux-arm64.AppImage`
+- `gate-vX.Y.Z-linux-arm64.deb`
+- `gate-vX.Y.Z-linux-arm64.rpm`
+- `gate-vX.Y.Z-android-arm64-v8a.apk`
+- `gate-vX.Y.Z-android-x86_64.apk`
+- `gate-vX.Y.Z-android-armeabi-v7a.apk`
+- `gate-vX.Y.Z-android-universal.apk`
 
 The two EXEs, two Mac DMGs, six Linux files and four APKs are user-facing packages; the two MSIs are
 update payloads consumed by the signed Windows updater. In addition to these
@@ -509,8 +509,8 @@ non-blocking; its environments, evidence contract, and privacy boundary are
 documented in [RELIABILITY_TESTING.md](RELIABILITY_TESTING.md).
 
 The published v0.3.2 release predates Linux packaging. It contains only the
-eight Windows/Android primary files (`usque-v0.3.2-windows-*` and
-`usque-v0.3.2-android-*`), their SPDX SBOMs, `release-manifest.json` and
+eight Windows/Android primary files (`gate-v0.3.2-windows-*` and
+`gate-v0.3.2-android-*`), their SPDX SBOMs, `release-manifest.json` and
 `SHA256SUMS`: 18 public assets and no Linux files.
 
 ## Linux package rules

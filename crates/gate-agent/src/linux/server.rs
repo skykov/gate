@@ -1120,7 +1120,7 @@ fn require_root() -> io::Result<()> {
 }
 
 fn service_lock() -> io::Result<File> {
-    let path = Path::new("/run/usque/agent.lock");
+    let path = Path::new("/run/gate/agent.lock");
     super::auth::verify_trusted_parents(path)?;
     let file = OpenOptions::new()
         .read(true)

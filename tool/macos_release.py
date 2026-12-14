@@ -39,13 +39,13 @@ def check_source(app: Path, arch: str, tag: str, build_number: str) -> str:
     name = artifact_name(version, arch)
     if (
         tag != f"v{version}"
-        or info.get("UsqueReleaseVersion") != version
+        or info.get("GateReleaseVersion") != version
         or info.get("CFBundleShortVersionString") != version.partition("-")[0]
         or not (build_number.isascii() and build_number.isdecimal() and build_number[0] != "0")
         or info.get("CFBundleVersion") != build_number
-        or info.get("UsqueTestTunEnabled") is not False
-        or info.get("UsqueAgentServiceIncluded") is not True
-        or info.get("UsqueNetworkPrototypeIncluded") is not False
+        or info.get("GateTestTunEnabled") is not False
+        or info.get("GateAgentServiceIncluded") is not True
+        or info.get("GateNetworkPrototypeIncluded") is not False
     ):
         raise ValueError("The release requires the exact tagged ordinary Agent build")
     return name
@@ -75,7 +75,7 @@ def create_image(
             verify_signature(path, fingerprint)
         (volume / "Applications").symlink_to("/Applications")
         (volume / "READ ME.txt").write_text(
-            "Usque for macOS. This package is project-signed and has no Apple "
+            "Gate for macOS. This package is project-signed and has no Apple "
             "notarization ticket. Verify the DMG fingerprint and GitHub build provenance "
             "using the release notes. System-wide TUN and system proxy are available "
             "after installing the macOS background service in setup or Settings.\n",
@@ -89,7 +89,7 @@ def create_image(
                 "-srcfolder",
                 volume,
                 "-volname",
-                "Usque",
+                "Gate",
                 "-format",
                 DMG_FORMAT,
                 "-fs",

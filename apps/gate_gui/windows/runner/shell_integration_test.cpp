@@ -11,7 +11,7 @@
 
 namespace {
 
-using namespace usque::shell;
+using namespace gate::shell;
 int failures = 0;
 
 void Expect(bool condition, const char* name) {
@@ -32,7 +32,7 @@ class FakePlatform final : public Platform {
   bool create_fails = false;
   bool remove_fails = false;
   bool startup_fails = false;
-  std::wstring executable = L"C:\\Program Files\\Usque\\Gate.exe";
+  std::wstring executable = L"C:\\Program Files\\Gate\\Gate.exe";
   EntryState desktop = EntryState::kAbsent;
   EntryState startup = EntryState::kAbsent;
   std::vector<std::wstring> targets;
@@ -110,23 +110,23 @@ void ParsesOnlyFixedInternalCommands() {
 }
 
 void PathsAndOwnershipAreStrict() {
-  const std::wstring exe = L"C:\\Program Files\\Usque\\Gate.exe";
-  Expect(SameExecutable(exe, L"c:/program files/usque/Gate.exe"),
+  const std::wstring exe = L"C:\\Program Files\\Gate\\Gate.exe";
+  Expect(SameExecutable(exe, L"c:/program files/gate/Gate.exe"),
          "caseAndSeparatorNormalization");
-  Expect(SameExecutable(exe, L"C:\\Program Files\\Usque\\temp\\..\\Gate.exe"),
+  Expect(SameExecutable(exe, L"C:\\Program Files\\Gate\\temp\\..\\Gate.exe"),
          "parentSegmentNormalization");
   Expect(!SameExecutable(exe, L"C:\\Program Files\\Other\\Gate.exe"),
          "differentInstallNotOwned");
   Expect(!SameExecutable(exe, L"Gate.exe"), "relativePathNotOwned");
   Expect(!NormalizeAbsolutePath(L"C:Gate.exe"), "driveRelativeRejected");
   Expect(!NormalizeAbsolutePath(L"C:\\..\\Gate.exe"), "rootEscapeRejected");
-  Expect(!NormalizeAbsolutePath(L"C:\\Usque\\Gate.exe:stream"), "adsRejected");
-  Expect(!NormalizeAbsolutePath(L"\\\\?\\C:\\Usque\\Gate.exe"), "devicePathRejected");
-  Expect(!NormalizeAbsolutePath(L"C:\\Usque\\Gate.exe "), "ambiguousSuffixRejected");
-  Expect(!NormalizeAbsolutePath(std::wstring(L"C:\\Usque\0\\Gate.exe", 19)),
+  Expect(!NormalizeAbsolutePath(L"C:\\Gate\\Gate.exe:stream"), "adsRejected");
+  Expect(!NormalizeAbsolutePath(L"\\\\?\\C:\\Gate\\Gate.exe"), "devicePathRejected");
+  Expect(!NormalizeAbsolutePath(L"C:\\Gate\\Gate.exe "), "ambiguousSuffixRejected");
+  Expect(!NormalizeAbsolutePath(std::wstring(L"C:\\Gate\0\\Gate.exe", 19)),
          "embeddedNullRejected");
-  Expect(SameExecutable(L"\\\\server\\share\\Usque\\Gate.exe",
-                        L"\\\\SERVER\\share\\usque\\Gate.exe"), "uncPath");
+  Expect(SameExecutable(L"\\\\server\\share\\Gate\\Gate.exe",
+                        L"\\\\SERVER\\share\\gate\\Gate.exe"), "uncPath");
   Expect(StartupCommandOwned(L"\"" + exe + L"\" --background", exe),
          "exactStartupOwned");
   Expect(!StartupCommandOwned(L"\"" + exe + L"\" --background --connect", exe),
@@ -269,9 +269,9 @@ void InstallerOptionsRestrictModeIdentityAndTarget() {
            "installerCannotRemoveOrUseOtherModes");
   }
   for (const auto* path : {L"", L"Gate.exe", L"C:Gate.exe",
-                          L"C:\\Usque\\usque-setup.exe", L"C:\\Usque\\Gate.exe.old",
-                          L"C:\\Usque\\Gate.exe:stream", L"C:\\..\\Gate.exe",
-                          L"\\\\?\\C:\\Usque\\Gate.exe"}) {
+                          L"C:\\Gate\\gate-setup.exe", L"C:\\Gate\\Gate.exe.old",
+                          L"C:\\Gate\\Gate.exe:stream", L"C:\\..\\Gate.exe",
+                          L"\\\\?\\C:\\Gate\\Gate.exe"}) {
     FakePlatform platform;
     platform.executable = path;
     const auto result = ExecuteInstallerOptions(
@@ -287,9 +287,9 @@ void InstallerOptionsRestrictModeIdentityAndTarget() {
          "installerRejectsAdministratorProxyBeforeSettingsAccess");
 
   FakePlatform query;
-  query.executable = L"C:/Program Files/Usque/./Gate.exe";
+  query.executable = L"C:/Program Files/Gate/./Gate.exe";
   query.desktop = query.startup = EntryState::kOwned;
-  const std::wstring normalized = L"C:\\Program Files\\Usque\\Gate.exe";
+  const std::wstring normalized = L"C:\\Program Files\\Gate\\Gate.exe";
   const auto current = ExecuteInstallerOptions(
       {CommandMode::kQuery, DesktopChoice::kCreate, StartupChoice::kDisable}, query);
   Expect(current.exit_code == 0 && current.startup.enabled == true &&
@@ -318,7 +318,7 @@ void InstallerOptionsBalanceCallingThreadCom() {
   // token, Desktop, or registry access; these are not real setup operations.
   std::thread fresh([&] {
     const auto result = ExecuteInstallerOptions(
-        {CommandMode::kRemove}, std::wstring(L"C:\\Usque\\Gate.exe"));
+        {CommandMode::kRemove}, std::wstring(L"C:\\Gate\\Gate.exe"));
     const HRESULT probe = ::CoInitializeEx(nullptr, COINIT_MULTITHREADED);
     rejected_and_balanced = result.exit_code == 2 && SUCCEEDED(probe);
     if (SUCCEEDED(probe)) ::CoUninitialize();
@@ -327,7 +327,7 @@ void InstallerOptionsBalanceCallingThreadCom() {
   std::thread existing([&] {
     const HRESULT initial = ::CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     const auto result = ExecuteInstallerOptions(
-        {CommandMode::kRemove}, std::wstring(L"C:\\Usque\\Gate.exe"));
+        {CommandMode::kRemove}, std::wstring(L"C:\\Gate\\Gate.exe"));
     const HRESULT probe = ::CoInitializeEx(nullptr, COINIT_MULTITHREADED);
     existing_apartment_kept = SUCCEEDED(initial) && result.exit_code == 2 &&
                               probe == RPC_E_CHANGED_MODE;
@@ -338,7 +338,7 @@ void InstallerOptionsBalanceCallingThreadCom() {
   std::thread incompatible([&] {
     const HRESULT initial = ::CoInitializeEx(nullptr, COINIT_MULTITHREADED);
     const auto result = ExecuteInstallerOptions(
-        {CommandMode::kQuery}, std::wstring(L"C:\\Usque\\Gate.exe"));
+        {CommandMode::kQuery}, std::wstring(L"C:\\Gate\\Gate.exe"));
     const HRESULT probe = ::CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
     incompatible_apartment_kept = SUCCEEDED(initial) && result.exit_code == 1 &&
                                   probe == RPC_E_CHANGED_MODE;
@@ -400,11 +400,11 @@ void NativeLinksStayInsideTemporaryDirectory() {
     Expect(false, "temporaryDirectoryCreated");
     return;
   }
-  const std::wstring installation = directory + L"\\Usque long installation path";
+  const std::wstring installation = directory + L"\\Gate long installation path";
   Expect(::CreateDirectoryW(installation.c_str(), nullptr) != FALSE,
          "longInstallationFixture");
   const std::wstring executable = installation + L"\\Gate.exe";
-  const std::wstring owned = directory + L"\\Usque.lnk";
+  const std::wstring owned = directory + L"\\Gate.lnk";
   const std::wstring unmarked = directory + L"\\Unmarked.lnk";
   const std::wstring foreign = directory + L"\\Foreign.lnk";
   const std::wstring corrupt = directory + L"\\Corrupt.lnk";
@@ -465,7 +465,7 @@ void NativeLinksStayInsideTemporaryDirectory() {
   Expect(CreateShortcut(directory_link, executable).status == ItemStatus::kError &&
          RemoveShortcut(directory_link, executable).status == ItemStatus::kError,
          "directoryNeverChanged");
-  Expect(CreateShortcut(directory + L"\\missing\\Usque.lnk", executable).status ==
+  Expect(CreateShortcut(directory + L"\\missing\\Gate.lnk", executable).status ==
          ItemStatus::kError, "missingDesktopDoesNotCreateDirectories");
   for (const auto& path : {owned, unmarked, foreign, corrupt, executable}) {
     if (::GetFileAttributesW(path.c_str()) != INVALID_FILE_ATTRIBUTES) {

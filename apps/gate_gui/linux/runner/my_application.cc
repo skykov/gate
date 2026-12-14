@@ -24,7 +24,7 @@ G_DEFINE_TYPE(MyApplication, my_application, GTK_TYPE_APPLICATION)
 
 // Called when first Flutter frame received.
 static void first_frame_cb(MyApplication* self, FlView* view) {
-  usque_startup_mark(2);
+  gate_startup_mark(2);
   gtk_widget_show(gtk_widget_get_toplevel(GTK_WIDGET(view)));
 }
 
@@ -67,8 +67,8 @@ static void my_application_activate(GApplication* application) {
     gtk_window_set_title(window, kWindowTitle);
   }
 
-  gtk_window_set_default_size(window, kUsqueDefaultWindowWidth,
-                              kUsqueDefaultWindowHeight);
+  gtk_window_set_default_size(window, kGateDefaultWindowWidth,
+                              kGateDefaultWindowHeight);
 
   g_autoptr(FlDartProject) project = fl_dart_project_new();
   fl_dart_project_set_dart_entrypoint_arguments(
@@ -91,7 +91,7 @@ static void my_application_activate(GApplication* application) {
 
   fl_register_plugins(FL_PLUGIN_REGISTRY(view));
 #ifndef GATE_PREVIEW
-  usque_register_desktop_shell(GTK_APPLICATION(application), window,
+  gate_register_desktop_shell(GTK_APPLICATION(application), window,
       fl_engine_get_binary_messenger(fl_view_get_engine(view)));
 #endif
 
@@ -130,7 +130,7 @@ static void my_application_open(GApplication* application, GFile** files, gint c
 #ifndef GATE_PREVIEW
   for (gint i = 0; i < count; ++i) {
     g_autofree gchar* uri = g_file_get_uri(files[i]);
-    usque_desktop_open_uri(uri);
+    gate_desktop_open_uri(uri);
   }
 #endif
 }

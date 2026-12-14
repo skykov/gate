@@ -107,7 +107,7 @@ class BetaReleaseTests(unittest.TestCase):
     def test_beta_rpm_metadata_keeps_signed_semver_and_rejects_unmapped_header(self):
         for architecture in linux_package.ARCHITECTURES:
             fields = {
-                "%{NAME}": "usque",
+                "%{NAME}": "gate",
                 "%{VERSION}": "0.3.3~beta.1",
                 "%{RELEASE}": "1",
                 "%{ARCH}": linux_package.ARCHITECTURES[architecture][1],
@@ -148,7 +148,7 @@ class BetaReleaseTests(unittest.TestCase):
         self.assertEqual(linux_package.distribution_version("0.3.3"), "0.3.3")
         self.assertEqual(
             linux_package.artifact_name(versions[1], "arm64", "rpm"),
-            "usque-v0.3.3-beta.1-linux-arm64.rpm",
+            "gate-v0.3.3-beta.1-linux-arm64.rpm",
         )
         # Execute only the generated pure comparator, never a package hook.
         hook = linux_package.preinstall("deb", versions[1])

@@ -136,7 +136,7 @@ flowchart LR
   gate -->|"MASQUE<br/>HTTP/3 · HTTP/2"| warp
   warp --> net
   warp -.-> chain -.-> net
-  usque -.->|"直连规则"| local -.-> net
+  gate -.->|"直连规则"| local -.-> net
 
   classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
   class gate brand
@@ -170,7 +170,7 @@ Windows x64 需要支持 **x86-64-v2** 的 CPU；ARM64 Windows 使用原生 ARM6
 ## 快速上手
 
 1. 按[安装指南](docs/INSTALLATION.md#verify-before-installing)核验正式安装包，安装后打开 Gate。
-2. 完成首次启动的权限与条款步骤，然后注册个人版 WARP® 账号（也可以填写 WARP 许可证密钥），或导入 usque 及其他 Gate 应用生成的 `config.json`。若设置中断，先检查已保存结果再重新注册或导入。
+2. 完成首次启动的权限与条款步骤，然后注册个人版 WARP® 账号（也可以填写 WARP 许可证密钥），或导入 gate 及其他 Gate 应用生成的 `config.json`。若设置中断，先检查已保存结果再重新注册或导入。
 3. 打开 **代理**。按需在 **本机流量** 中开启 **虚拟网卡**（Android 为 **VPN**；macOS 需先在引导页或设置中安装后台服务），并在各自分组顶部开启 **SOCKS5 代理** 或 **HTTP 代理**，然后在 **首页** 连接。
 
 Android 引导只申请可选通知权限，连接需要 VPN 输出时才申请系统授权，授权可能断开其他 VPN；仅本地代理连接不申请。这些开关立即生效，监听地址和端口的修改需要点击 **应用修改**。
@@ -195,7 +195,7 @@ Windows、Linux、Android（以及安装后台服务后的 macOS）默认开启 
 ### 场景与账号
 
 - **[本机网络场景](docs/SCENARIOS.md)**在 **配置** 页保存账号绑定、链式代理、端点、端点 IP 偏好与传输协议。可预览后使用，并恢复最近一次切换；虚拟网卡与代理开关、分流与 DNS 保持全局。保存场景不改变当前连接，页面明确区分已保存和已应用。账号在 **账号管理 → 账号** 中管理。
-- **导入与导出 config.json：** 个人版 WARP® 与实验性 Zero Trust 账号都可以导入、导出为与上游 [usque](https://github.com/Diniboy1123/usque) 命令行相同格式的 `config.json`。导入用于新增账号或修复缺失、无效的登录信息，不会覆盖仍可用的登录信息：个人版导入会将文件中的非默认端点另存为绑定该账号的未选中场景（不直接覆盖共享端点），Zero Trust 导入则写入该账号登记的端点。导出需先确认，凭据以明文写入文件。详见[导入与导出 config.json](docs/CONFIG_IMPORT_EXPORT.md)。
+- **导入与导出 config.json：** 个人版 WARP® 与实验性 Zero Trust 账号都可以导入、导出为与上游 [the archived Go client](oracle/go) 命令行相同格式的 `config.json`。导入用于新增账号或修复缺失、无效的登录信息，不会覆盖仍可用的登录信息：个人版导入会将文件中的非默认端点另存为绑定该账号的未选中场景（不直接覆盖共享端点），Zero Trust 导入则写入该账号登记的端点。导出需先确认，凭据以明文写入文件。详见[导入与导出 config.json](docs/CONFIG_IMPORT_EXPORT.md)。
 
 ### 链式代理
 
@@ -310,7 +310,7 @@ Zero Trust 端点初始使用注册地址。在高级网络设置中选择 **编
 
 ## 上游与许可
 
-协议与行为参考 [Diniboy1123/usque](https://github.com/Diniboy1123/usque)。本仓库在 `oracle/go` 中保存一份快照，供互操作测试使用。Flutter 界面与 Rust 引擎为本项目新实现。上游版权声明见许可证。
+协议与行为参考 [the archived Go client](oracle/go)。本仓库在 `oracle/go` 中保存一份快照，供互操作测试使用。Flutter 界面与 Rust 引擎为本项目新实现。上游版权声明见许可证。
 
 第一方源码采用 [MIT License](LICENSE.md)，第三方组件保留各自许可证。可选的[链式代理](docs/CHAIN_PROXY.md)内嵌 OpenVPN 3 Core（MPL-2.0）和 Mbed TLS（Apache-2.0）。对应源码、补丁和许可文本保存在 `third_party`；应用中的 VPN Gate 页面可查看原生依赖许可声明。WireGuard 使用 BoringTun 0.7.1（BSD-3-Clause），本地 SVG 图标使用 flutter_svg 2.5.1（MIT）；相应声明已纳入应用许可证列表。
 

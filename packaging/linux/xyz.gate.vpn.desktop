@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=Application
+Name=Gate
+Comment=Desktop client compatible with Cloudflare WARP
+Exec=gate %u
+Icon=io.github.georgexie2333.gate
+Terminal=false
+Categories=Network;
+MimeType=x-scheme-handler/com.cloudflare.warp;
+StartupNotify=true

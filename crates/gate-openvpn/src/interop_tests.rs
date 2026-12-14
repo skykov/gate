@@ -12,13 +12,13 @@ const CLIENT_KEY: &str = include_str!("../tests/fixtures/client.key");
 pub(super) static SERIAL: tokio::sync::Mutex<()> = tokio::sync::Mutex::const_new(());
 
 unsafe extern "C" {
-    fn usque_test_finished_outputs(
+    fn gate_test_finished_outputs(
         notify: extern "C" fn(*mut c_void),
         context: *mut c_void,
         auth_failure: i32,
     ) -> *mut c_void;
-    fn usque_test_input_capacity_wakeup() -> i32;
-    fn usque_test_peer_create(
+    fn gate_test_input_capacity_wakeup() -> i32;
+    fn gate_test_peer_create(
         ca: *const c_char,
         cert: *const c_char,
         key: *const c_char,
@@ -28,20 +28,20 @@ unsafe extern "C" {
         password_only: i32,
         tls_key: *const c_char,
     ) -> *mut c_void;
-    fn usque_test_peer_destroy(peer: *mut c_void);
-    fn usque_test_peer_receive(peer: *mut c_void, data: *const u8, length: usize) -> i32;
-    fn usque_test_peer_pop(peer: *mut c_void, data: *mut u8, capacity: usize) -> i32;
-    fn usque_test_peer_data_count(peer: *mut c_void) -> u32;
-    fn usque_test_peer_handshakes(peer: *mut c_void) -> u32;
-    fn usque_test_peer_data_keys(peer: *mut c_void) -> u32;
-    fn usque_test_peer_error() -> *const c_char;
+    fn gate_test_peer_destroy(peer: *mut c_void);
+    fn gate_test_peer_receive(peer: *mut c_void, data: *const u8, length: usize) -> i32;
+    fn gate_test_peer_pop(peer: *mut c_void, data: *mut u8, capacity: usize) -> i32;
+    fn gate_test_peer_data_count(peer: *mut c_void) -> u32;
+    fn gate_test_peer_handshakes(peer: *mut c_void) -> u32;
+    fn gate_test_peer_data_keys(peer: *mut c_void) -> u32;
+    fn gate_test_peer_error() -> *const c_char;
 }
 
 #[test]
 fn native_input_capacity_wakes_after_a_full_batch_and_blocked_direction() {
     // SAFETY: This isolated helper owns all of its queue state and invokes no
     // protocol runtime or external I/O; the return value is a boolean result.
-    assert_eq!(unsafe { usque_test_input_capacity_wakeup() }, 1);
+    assert_eq!(unsafe { gate_test_input_capacity_wakeup() }, 1);
 }
 struct Peer(NonNull<c_void>);
 impl Peer {
@@ -77,7 +77,7 @@ impl Peer {
         );
         // SAFETY: Valid NUL-terminated fixture strings are copied during create.
         let raw = unsafe {
-            usque_test_peer_create(
+            gate_test_peer_create(
                 ca.as_ptr(),
                 cert.as_ptr(),
                 key.as_ptr(),
@@ -92,31 +92,31 @@ impl Peer {
     }
     fn receive(&self, data: &[u8]) -> bool {
         // SAFETY: This test owns the peer and passes a readable slice for this call.
-        let result = unsafe { usque_test_peer_receive(self.0.as_ptr(), data.as_ptr(), data.len()) };
+        let result = unsafe { gate_test_peer_receive(self.0.as_ptr(), data.as_ptr(), data.len()) };
         result == 0
     }
     fn pop(&self, bytes: &mut [u8]) -> usize {
         // SAFETY: The exclusive writable slice has the capacity passed to the peer.
         let result =
-            unsafe { usque_test_peer_pop(self.0.as_ptr(), bytes.as_mut_ptr(), bytes.len()) };
+            unsafe { gate_test_peer_pop(self.0.as_ptr(), bytes.as_mut_ptr(), bytes.len()) };
         assert!(result >= 0, "{}", peer_error());
         result as usize
     }
     fn count(&self) -> u32 {
         // SAFETY: The peer is live and used only on this test thread.
-        unsafe { usque_test_peer_data_count(self.0.as_ptr()) }
+        unsafe { gate_test_peer_data_count(self.0.as_ptr()) }
     }
 }
 impl Drop for Peer {
     fn drop(&mut self) {
         // SAFETY: Unique ownership; all calls have returned and destroy runs once.
-        unsafe { usque_test_peer_destroy(self.0.as_ptr()) };
+        unsafe { gate_test_peer_destroy(self.0.as_ptr()) };
     }
 }
 fn peer_error() -> String {
     // SAFETY: The peer returns a NUL-terminated thread-local string that remains
     // live until the next peer call. Copy it immediately on this same thread.
-    unsafe { CStr::from_ptr(usque_test_peer_error()) }
+    unsafe { CStr::from_ptr(gate_test_peer_error()) }
         .to_string_lossy()
         .into_owned()
 }
@@ -360,10 +360,10 @@ async fn memory_transport_roundtrip(udp: bool) {
     assert_eq!(max_data_frame, if udp { 1557 } else { 1559 });
     assert_eq!(peer.count(), 72);
     // SAFETY: The live peer is uniquely owned on this test thread.
-    let handshakes = unsafe { usque_test_peer_handshakes(peer.0.as_ptr()) };
+    let handshakes = unsafe { gate_test_peer_handshakes(peer.0.as_ptr()) };
     assert!(handshakes >= 2, "completed handshakes: {handshakes}");
     // SAFETY: The live peer is uniquely owned on this test thread.
-    let data_keys = unsafe { usque_test_peer_data_keys(peer.0.as_ptr()) };
+    let data_keys = unsafe { gate_test_peer_data_keys(peer.0.as_ptr()) };
     assert!(data_keys.count_ones() >= 2, "data key mask: {data_keys}");
     assert!(connected_at.unwrap().elapsed() >= Duration::from_secs(7));
     timeout(Duration::from_secs(2), session.shutdown())
@@ -646,7 +646,7 @@ async fn split_output_completion_preserves_terminal_authentication_result() {
         // SAFETY: The fixture creates an exclusively owned, finished session
         // without a worker or I/O. Native retains the callback through destroy.
         let pointer =
-            unsafe { usque_test_finished_outputs(wake, context, i32::from(auth_failure)) };
+            unsafe { gate_test_finished_outputs(wake, context, i32::from(auth_failure)) };
         let native = Arc::new(Native {
             pointer: NonNull::new(pointer).expect("finished native fixture"),
             notify,

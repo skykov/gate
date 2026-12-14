@@ -3,24 +3,24 @@
   xmlns="http://wixtoolset.org/schemas/v4/wxl"
   Culture="tr-TR">
   <String
-    Id="UsqueRemoveDataTitle"
+    Id="GateRemoveDataTitle"
     Value="Kaldırma seçenekleri" />
   <String
-    Id="UsqueRemoveDataDescription"
+    Id="GateRemoveDataDescription"
     Value="İleride yeniden kurulum için verilerin tutulup tutulmayacağını seçin." />
   <String
-    Id="UsqueRemoveDataCheckbox"
+    Id="GateRemoveDataCheckbox"
     Value="Bu Windows kullanıcısının profillerini, ayarlarını, günlüklerini, önbelleklerini ve WARP kimliklerini sil." />
   <String
-    Id="UsqueRemoveDataWarning"
+    Id="GateRemoveDataWarning"
     Value="Bu işlem geri alınamaz. Yerel verileri tutmak için seçeneği işaretlemeyin. Diğer Windows kullanıcıları etkilenmez." />
   <String
-    Id="UsqueRepairTitle"
+    Id="GateRepairTitle"
     Value="Onarım desteklenmiyor" />
   <String
-    Id="UsqueRepairDescription"
-    Value="Onarım, ayrıcalıklı ağ kurtarma durumunu kesintiye uğratabilir. Usque’yu kaldırmak için Kaldır’ı seçin, ardından yeniden kurun; silmeyi açıkça seçmezseniz kullanıcı verileri tutulur. Daha yeni bir sürümün kurulumu da desteklenir." />
+    Id="GateRepairDescription"
+    Value="Onarım, ayrıcalıklı ağ kurtarma durumunu kesintiye uğratabilir. Gate’yu kaldırmak için Kaldır’ı seçin, ardından yeniden kurun; silmeyi açıkça seçmezseniz kullanıcı verileri tutulur. Daha yeni bir sürümün kurulumu da desteklenir." />
   <String
-    Id="UsqueRepairOk"
+    Id="GateRepairOk"
     Value="Tamam" />
 </WixLocalization>

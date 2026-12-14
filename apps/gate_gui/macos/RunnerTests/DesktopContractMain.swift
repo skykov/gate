@@ -73,14 +73,14 @@ enum DesktopContractMain {
     let english = NativeLocalization(catalogID: "en")
     for source in ["Import configurations", "Export diagnostics", "Export WARP credentials", "Save",
       "A file picker is already open.", "Select at most 128 configuration files.",
-      "Cloudflare login did not complete. Retry the login.", "Approve Usque in Login Items, then retry."] {
+      "Cloudflare login did not complete. Retry the login.", "Approve Gate in Login Items, then retry."] {
       try require(traditional.text(source) != source && taiwan.text(source) == traditional.text(source), "native Traditional copy is missing")
       try require(simplified.text(source) != source, "native Simplified copy regressed")
       try require(english.text(source) == source, "English native fallback regressed")
     }
     let source = "About APP_NAME"
-    try require(traditional.menuTitle(source) == "關於 Usque", "native About menu did not translate")
-    try require(english.menuTitle(source) == "About Usque", "native menu cannot restore English from original title")
+    try require(traditional.menuTitle(source) == "關於 Gate", "native About menu did not translate")
+    try require(english.menuTitle(source) == "About Gate", "native menu cannot restore English from original title")
     try require(traditional.text("Unknown external menu item") == "Unknown external menu item", "external menu items must remain intact")
     let record = NativeMenuTitleRecord("Enter Full Screen")
     let translated = record.title(current: "Enter Full Screen", localization: traditional)
@@ -98,7 +98,7 @@ enum DesktopContractMain {
     let traditional = NativeLocalization(catalogID: "zh_TW")
     for attribute in titles {
       guard let title = attribute.stringValue, !["APP_NAME", "Main Menu"].contains(title) else { continue }
-      try require(traditional.menuTitle(title) != title.replacingOccurrences(of: "APP_NAME", with: "Usque"), "native menu lacks Traditional translation: \(title)")
+      try require(traditional.menuTitle(title) != title.replacingOccurrences(of: "APP_NAME", with: "Gate"), "native menu lacks Traditional translation: \(title)")
     }
     let info = try Data(contentsOf: xib.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("Info.plist"))
     let plist = try PropertyListSerialization.propertyList(from: info, format: nil) as? [String: Any]
@@ -143,7 +143,7 @@ enum DesktopContractMain {
     guard let mark = NSImage(named: "MenuBarMark") else {
       throw NSError(domain: "DesktopContract", code: 3, userInfo: [NSLocalizedDescriptionKey: "missing menu bar asset"])
     }
-    try require(mark.isTemplate, "asset catalog must declare the Usque mark as a template")
+    try require(mark.isTemplate, "asset catalog must declare the Gate mark as a template")
     let size = NSSize(width: 20, height: 20)
     for scale in [1, 2] {
       let pixels = Int(size.width) * scale
@@ -166,7 +166,7 @@ enum DesktopContractMain {
           throw NSError(domain: "DesktopContract", code: 3, userInfo: [NSLocalizedDescriptionKey: "missing menu bar image"])
         }
         let artwork = render(image)
-        if badge == "idle" { try require(artwork == render(mark), "idle icon differs from the Usque mark") }
+        if badge == "idle" { try require(artwork == render(mark), "idle icon differs from the Gate mark") }
         try require(image.isTemplate, "menu bar artwork must use AppKit template tinting")
         try require(image.size == size, "menu bar artwork lost its intended point size")
         var alpha = Data()
@@ -180,16 +180,16 @@ enum DesktopContractMain {
       let idle = masks["idle"]!
       let ink = idle.filter { $0 > 64 }.count
       try require(ink > pixels * pixels / 8 && ink < pixels * pixels / 2,
-                  "Usque outline disappeared or acquired a solid background")
+                  "Gate outline disappeared or acquired a solid background")
       try require(idle.first == 0 && idle[pixels - 1] == 0 && idle.last == 0 &&
                   idle[pixels * (pixels - 1)] == 0 && idle[pixels * (pixels / 2) + pixels / 2] <= 4,
                   "idle icon must have clear corners and an open U")
-      try require(masks["unknown"] == idle, "unknown status should show the plain Usque mark")
+      try require(masks["unknown"] == idle, "unknown status should show the plain Gate mark")
       try require(Set(masks.values).count == 5, "the five menu bar states must differ in shape")
       for (badge, mask) in masks {
         for i in idle.indices where idle[i] > 4 {
           try require(mask[i] == idle[i],
-                      "\(badge) changed the Usque outline at \(scale)x (\(i % pixels), \(i / pixels)): \(idle[i]) → \(mask[i])")
+                      "\(badge) changed the Gate outline at \(scale)x (\(i % pixels), \(i / pixels)): \(idle[i]) → \(mask[i])")
         }
       }
     }
@@ -233,7 +233,7 @@ enum DesktopContractMain {
   }
 
   private static func boundedConfigurationFiles() throws {
-    let folder = FileManager.default.temporaryDirectory.appendingPathComponent("usque-desktop-contract-\(UUID())")
+    let folder = FileManager.default.temporaryDirectory.appendingPathComponent("gate-desktop-contract-\(UUID())")
     try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
     defer { try? FileManager.default.removeItem(at: folder) }
     let valid = folder.appendingPathComponent("wireguard.conf")

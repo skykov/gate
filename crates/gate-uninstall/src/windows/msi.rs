@@ -510,7 +510,7 @@ mod tests {
                 CreateWindowExW(
                     0,
                     wide("STATIC").as_ptr(),
-                    wide("Usque inert MSI owner fixture").as_ptr(),
+                    wide("Gate inert MSI owner fixture").as_ptr(),
                     0,
                     0,
                     0,

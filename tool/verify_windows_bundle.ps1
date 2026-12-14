@@ -164,7 +164,7 @@ if ($VerifyAuthenticode) {
         -AllowPinnedUntrustedRoot:$AllowPinnedUntrustedRoot | Out-Null
 }
 
-$temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) "usque-bundle-verification-$([guid]::NewGuid().ToString('N'))"
+$temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) "gate-bundle-verification-$([guid]::NewGuid().ToString('N'))"
 $temporaryRoot = [IO.Path]::GetFullPath($temporaryRoot)
 $safeTempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\') + '\'
 if (-not $temporaryRoot.StartsWith($safeTempRoot, [StringComparison]::OrdinalIgnoreCase)) {
@@ -218,14 +218,14 @@ try {
         $manifestNs
     )
     Assert-Equal $registration.PerMachine "yes" "bundle registration scope"
-    Assert-Equal $registration.ProviderKey "Usque.Windows.$Variant" "bundle provider key"
+    Assert-Equal $registration.ProviderKey "Gate.Windows.$Variant" "bundle provider key"
     Assert-Equal $registration.Version ($Version.TrimStart("v")) "bundle version"
     $arp = $registration.SelectSingleNode("burn:Arp", $manifestNs)
     Assert-Equal $arp.DisableModify "yes" "hidden bundle modify entry"
     Assert-Equal $arp.DisableRemove "yes" "hidden bundle remove entry"
 
     $variable = $manifest.SelectSingleNode(
-        "/burn:BurnManifest/burn:Variable[@Id='UsqueMsiTransform']",
+        "/burn:BurnManifest/burn:Variable[@Id='GateMsiTransform']",
         $manifestNs
     )
     Assert-Equal $variable.Type "string" "transform selector variable type"
@@ -237,7 +237,7 @@ try {
     }
     $selectedTransformPaths = @(
         $selectors | ForEach-Object {
-            Assert-Equal $_.Variable "UsqueMsiTransform" "language selector variable"
+            Assert-Equal $_.Variable "GateMsiTransform" "language selector variable"
             if (
                 [string]::IsNullOrWhiteSpace([string]$_.Condition) -or
                 -not ([string]$_.Condition).Contains("UserUILanguageID") -or
@@ -260,7 +260,7 @@ try {
         throw "Bundle must contain exactly one MSI package."
     }
     $package = $packages[0]
-    Assert-Equal $package.Id "UsqueMsi" "bundle MSI package id"
+    Assert-Equal $package.Id "GateMsi" "bundle MSI package id"
     Assert-Equal $package.Language "1033" "bundle base MSI language"
     Assert-Equal $package.UpgradeCode "{076CF387-E447-4666-9153-2DA16049A390}" "bundle MSI upgrade code"
     $msiVersion = & (Join-Path $PSScriptRoot "convert_to_msi_version.ps1") -SemVer $Version
@@ -279,9 +279,9 @@ try {
     }
     Assert-Equal `
         $transformProperty[0].Value `
-        "[WixBundleExecutePackageCacheFolder][UsqueMsiTransform]" `
+        "[WixBundleExecutePackageCacheFolder][GateMsiTransform]" `
         "bundle TRANSFORMS value"
-    Assert-Equal $transformProperty[0].Condition "UsqueMsiTransform" "bundle TRANSFORMS condition"
+    Assert-Equal $transformProperty[0].Condition "GateMsiTransform" "bundle TRANSFORMS condition"
     $secureTransformProperty = @($msiProperties | Where-Object Id -eq "TRANSFORMSSECURE")
     if ($secureTransformProperty.Count -ne 1) {
         throw "Bundle must secure-cache its selected MSI transform."
@@ -289,17 +289,17 @@ try {
     Assert-Equal $secureTransformProperty[0].Value "1" "bundle TRANSFORMSSECURE value"
     Assert-Equal `
         $secureTransformProperty[0].Condition `
-        "UsqueMsiTransform" `
+        "GateMsiTransform" `
         "bundle TRANSFORMSSECURE condition"
 
     $installFolderProperty = @($msiProperties | Where-Object Id -eq "INSTALLFOLDER")
     if ($installFolderProperty.Count -ne 1) {
         throw "Bundle must pass exactly one conditional installation folder property."
     }
-    Assert-Equal $installFolderProperty[0].Value "[UsqueInstallFolder]" "installation folder value"
-    Assert-Equal $installFolderProperty[0].Condition "UsqueInstallFolder" "installation folder condition"
+    Assert-Equal $installFolderProperty[0].Value "[GateInstallFolder]" "installation folder value"
+    Assert-Equal $installFolderProperty[0].Condition "GateInstallFolder" "installation folder condition"
 
-    $bootstrapperPath = Join-Path $baRoot "usque-setup.exe"
+    $bootstrapperPath = Join-Path $baRoot "gate-setup.exe"
     $licensePath = Join-Path $baRoot "license.rtf"
     if (-not (Test-Path -LiteralPath $bootstrapperPath -PathType Leaf) -or
         -not (Test-Path -LiteralPath $licensePath -PathType Leaf)) {
@@ -322,7 +322,7 @@ try {
     }
 
     $displayVersion = $Version.TrimStart("v")
-    $expectedMsiName = "usque-v$displayVersion-windows-$Variant.msi"
+    $expectedMsiName = "gate-v$displayVersion-windows-$Variant.msi"
     $containerEntries = @(Get-ChildItem -LiteralPath $payloadRoot -Force)
     if (
         $containerEntries.Count -ne 1 -or
@@ -389,16 +389,16 @@ try {
 
                 $title = Invoke-MsiScalarQuery `
                     -Database $database `
-                    -Query "SELECT ``Text`` FROM ``Control`` WHERE ``Dialog_``='UsqueRemoveDataDlg' AND ``Control``='Title'"
+                    -Query "SELECT ``Text`` FROM ``Control`` WHERE ``Dialog_``='GateRemoveDataDlg' AND ``Control``='Title'"
                 [xml]$loc = Get-Content `
                     -LiteralPath (Join-Path $PSScriptRoot "..\packaging\windows\loc\$culture.wxl") `
                     -Raw
                 $expectedTitle = [string](@(
                         $loc.WixLocalization.String |
-                            Where-Object Id -eq "UsqueRemoveDataTitle"
+                            Where-Object Id -eq "GateRemoveDataTitle"
                     )[0].Value)
                 if (-not ([string]$title).Contains($expectedTitle)) {
-                    throw "$culture transform does not contain its localized Usque uninstall title."
+                    throw "$culture transform does not contain its localized Gate uninstall title."
                 }
             }
             finally {

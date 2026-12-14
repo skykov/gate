@@ -6,22 +6,22 @@ param()
 Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
-function Get-UsqueInstalledHelperPath {
+function Get-GateInstalledHelperPath {
     $machine = [Microsoft.Win32.RegistryKey]::OpenBaseKey(
         [Microsoft.Win32.RegistryHive]::LocalMachine,
         [Microsoft.Win32.RegistryView]::Registry64
     )
     $product = $null
     try {
-        $product = $machine.OpenSubKey('Software\Usque')
-        if ($null -eq $product) { throw "Usque is not registered." }
+        $product = $machine.OpenSubKey('Software\Gate')
+        if ($null -eq $product) { throw "Gate is not registered." }
         $directory = $product.GetValue(
             "InstallLocation",
             $null,
             [Microsoft.Win32.RegistryValueOptions]::DoNotExpandEnvironmentNames
         )
         if ($directory -isnot [string] -or -not [IO.Path]::IsPathRooted($directory)) {
-            throw "Usque has no absolute installation directory."
+            throw "Gate has no absolute installation directory."
         }
         return [IO.Path]::GetFullPath([IO.Path]::Combine($directory, "gate-uninstall.exe"))
     }
@@ -31,11 +31,11 @@ function Get-UsqueInstalledHelperPath {
     }
 }
 
-function Get-UsqueQuietCopyPath {
+function Get-GateQuietCopyPath {
     return [IO.Path]::Combine([IO.Path]::GetTempPath(), "GateUninstall-$PID", "gate-uninstall.exe")
 }
 
-function Invoke-UsqueQuietChild {
+function Invoke-GateQuietChild {
     param(
         [Parameter(Mandatory = $true)][string]$FilePath,
         [Parameter(Mandatory = $true)][string]$Arguments
@@ -58,10 +58,10 @@ function Invoke-UsqueQuietChild {
     }
 }
 
-function Invoke-UsqueQuietUninstall {
-    $installed = Get-UsqueInstalledHelperPath
-    $copy = Get-UsqueQuietCopyPath
-    $stageCode = Invoke-UsqueQuietChild -FilePath $installed -Arguments "--stage-quiet=$PID"
+function Invoke-GateQuietUninstall {
+    $installed = Get-GateInstalledHelperPath
+    $copy = Get-GateQuietCopyPath
+    $stageCode = Invoke-GateQuietChild -FilePath $installed -Arguments "--stage-quiet=$PID"
     if ($stageCode -ne 0) { return $stageCode }
 
     $copyLock = $null
@@ -70,11 +70,11 @@ function Invoke-UsqueQuietUninstall {
         # The staged signed file cannot be changed or deleted between the
         # installed verifier exiting and the temporary worker being loaded.
         $copyLock = [IO.File]::Open($copy, [IO.FileMode]::Open, [IO.FileAccess]::Read, [IO.FileShare]::Read)
-        $verifyCode = Invoke-UsqueQuietChild -FilePath $installed -Arguments "--verify-quiet=$PID"
+        $verifyCode = Invoke-GateQuietChild -FilePath $installed -Arguments "--verify-quiet=$PID"
         if ($verifyCode -ne 0) { return $verifyCode }
         # Both installed-image processes have exited before MSI can remove
         # their files. No --wait-for-pid cycle or asynchronous success exists.
-        return Invoke-UsqueQuietChild -FilePath $copy -Arguments "--quiet"
+        return Invoke-GateQuietChild -FilePath $copy -Arguments "--quiet"
     }
     finally {
         if ($null -ne $copyLock) { $copyLock.Dispose() }
@@ -93,7 +93,7 @@ function Invoke-UsqueQuietUninstall {
 # Dot-sourcing is for deterministic tests with process/registry doubles only.
 if ($MyInvocation.InvocationName -ne '.') {
     try {
-        exit (Invoke-UsqueQuietUninstall)
+        exit (Invoke-GateQuietUninstall)
     }
     catch {
         Write-Error "Quiet uninstall failed: $_" -ErrorAction Continue

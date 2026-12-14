@@ -19,7 +19,7 @@ use gate_ipc::{
 };
 use uuid::Uuid;
 
-const SOCKET_PATH: &str = "/run/usque/agent.sock";
+const SOCKET_PATH: &str = "/run/gate/agent.sock";
 const PROTOCOL_VERSION: u32 = 3;
 
 #[derive(Debug)]
@@ -129,7 +129,7 @@ struct Connection {
 }
 impl Connection {
     fn connect() -> io::Result<Self> {
-        for path in [Path::new("/run"), Path::new("/run/usque")] {
+        for path in [Path::new("/run"), Path::new("/run/gate")] {
             let metadata = fs::symlink_metadata(path)?;
             if !metadata.is_dir() || metadata.uid() != 0 || metadata.mode() & 0o022 != 0 {
                 return Err(denied("Agent runtime directory is not trusted"));

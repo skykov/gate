@@ -14,7 +14,7 @@ pub struct Permit {
     pub interface: String,
 }
 pub fn anchor(session: Uuid) -> String {
-    format!("com.apple/zzzz.usque.{}", session.simple())
+    format!("com.apple/zzzz.gate.{}", session.simple())
 }
 fn incompatible() -> io::Error {
     io::Error::new(

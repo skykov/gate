@@ -84,9 +84,9 @@ void main() {
   test('update cleanup cannot inspect or delete files', () async {
     final engine = PreviewEngine();
     final directory = await Directory.systemTemp.createTemp(
-      'usque-preview-test-',
+      'gate-preview-test-',
     );
-    final existing = File('${directory.path}/usque-v1.msi');
+    final existing = File('${directory.path}/gate-v1.msi');
     try {
       await existing.writeAsString('sentinel');
       final downloader = PreviewUpdateDownloader(engine);

@@ -22,7 +22,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
   private var lastVisibility: Bool?
   private var deferredWindowPlacementRecovery = false
   private var observers: [NSObjectProtocol] = []
-  private let closePreference = "usque.closeToTray"
+  private let closePreference = "gate.closeToTray"
 
   init(window: NSWindow, messenger: FlutterBinaryMessenger, defaults: UserDefaults = .standard) {
     self.window = window
@@ -40,8 +40,8 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
     defaults.register(defaults: [closePreference: true])
     window.isReleasedWhenClosed = false
     window.delegate = self
-    _ = window.setFrameAutosaveName("UsqueMainWindow")
-    let restored = window.setFrameUsingName("UsqueMainWindow")
+    _ = window.setFrameAutosaveName("GateMainWindow")
+    let restored = window.setFrameUsingName("GateMainWindow")
     let content = window.contentRect(forFrameRect: window.frame)
     let decoration = CGSize(
       width: max(0, window.frame.width - content.width),
@@ -186,7 +186,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
         result(nil)
         NSApp.terminate(nil)
       } catch {
-        result(FlutterError(code: "MACOS_SERVICE_RELAUNCH_FAILED", message: text("Could not reopen Usque."), details: nil))
+        result(FlutterError(code: "MACOS_SERVICE_RELAUNCH_FAILED", message: text("Could not reopen Gate."), details: nil))
       }
     case "getWindowVisibility": result(visible)
     case "platformPreferences":
@@ -206,7 +206,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
         let bundle = Bundle.main.bundleURL.resolvingSymlinksInPath()
         let volume = try? bundle.resourceValues(forKeys: [.volumeIsReadOnlyKey])
         if bundle.path.hasPrefix("/Volumes/") || volume?.volumeIsReadOnly != false {
-          result(FlutterError(code:"MACOS_INSTALL_REQUIRED",message:text("Drag Usque to Applications and open that copy before enabling login startup."),details:nil))
+          result(FlutterError(code:"MACOS_INSTALL_REQUIRED",message:text("Drag Gate to Applications and open that copy before enabling login startup."),details:nil))
           return
         }
       }
@@ -214,7 +214,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
         if enabled && SMAppService.mainApp.status != .enabled { try SMAppService.mainApp.register() }
         else if !enabled && SMAppService.mainApp.status != .notRegistered { try SMAppService.mainApp.unregister() }
         if enabled && SMAppService.mainApp.status == .requiresApproval {
-          result(FlutterError(code: "MACOS_LOGIN_APPROVAL_REQUIRED", message: text("Approve Usque in Login Items, then retry."), details: nil))
+          result(FlutterError(code: "MACOS_LOGIN_APPROVAL_REQUIRED", message: text("Approve Gate in Login Items, then retry."), details: nil))
         } else { result(nil) }
       } catch {
         result(FlutterError(code: "MACOS_LOGIN_ITEM_FAILED", message: text("macOS could not change the login item. Retry in System Settings."), details: nil))
@@ -332,14 +332,14 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
 
   private func installStatusItem() {
     statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-    statusItem?.button?.setAccessibilityLabel("Usque")
+    statusItem?.button?.setAccessibilityLabel("Gate")
     updateStatusItem()
   }
 
   private func updateStatusItem() {
     guard let statusItem else { return }
     statusItem.button?.image = tray.menuBarImage
-    statusItem.button?.toolTip = "Usque — \(tray.status)"
+    statusItem.button?.toolTip = "Gate — \(tray.status)"
     statusItem.button?.setAccessibilityValue(tray.status)
     let menu = NSMenu()
     menu.autoenablesItems = false
@@ -410,7 +410,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
       let content = UNMutableNotificationContent()
       content.title = title
       content.body = body
-      content.threadIdentifier = "usque.connection"
+      content.threadIdentifier = "gate.connection"
       let request = UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil)
       center.add(request) { error in DispatchQueue.main.async { result(error == nil) } }
     }
@@ -462,7 +462,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
 
   /// Chooses the one config.json to import. Only the file name and its bytes
   /// reach Dart; the directory stays here. A cancelled panel replies nil. Any
-  /// file type is selectable because upstream usque lets users name the file.
+  /// file type is selectable because upstream gate lets users name the file.
   private func readWarpConfiguration(_ result: @escaping FlutterResult) {
     guard !dialogOpen, let window else {
       result(FlutterError(code: "IMPORT_FILE_BUSY", message: text("A file picker is already open."), details: nil)); return

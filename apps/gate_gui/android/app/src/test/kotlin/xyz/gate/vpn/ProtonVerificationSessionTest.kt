@@ -34,7 +34,7 @@ class ProtonVerificationSessionTest {
         val domains = policy.getElementsByTagName("domain")
         assertEquals(1, domains.length)
         val domain = domains.item(0) as Element
-        assertEquals("usque-proton-proxy.invalid", domain.textContent)
+        assertEquals("gate-proton-proxy.invalid", domain.textContent)
         assertEquals("true", domain.getAttribute("includeSubdomains"))
         val probe = ProtonVerificationSession.Proxy(12345, "a".repeat(32), "b".repeat(64), "c".repeat(32))
         for (url in listOf(probe.probe(), probe.probe("ready"))) {

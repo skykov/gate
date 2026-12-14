@@ -10,7 +10,7 @@
 use rustls::crypto::CryptoProvider;
 use rustls::crypto::ring::kx_group;
 
-/// Builds the *ring* provider with Usque's fixed key exchange preference.
+/// Builds the *ring* provider with Gate's fixed key exchange preference.
 pub(crate) fn ring_provider() -> CryptoProvider {
     #[expect(
         deprecated,

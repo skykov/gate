@@ -16,9 +16,9 @@ use uuid::Uuid;
 use zeroize::Zeroizing;
 
 #[cfg(target_os = "linux")]
-const MAGIC: &[u8] = b"USQUE-LINUX-CHAIN\0\x01";
+const MAGIC: &[u8] = b"GATE-LINUX-CHAIN\0\x01";
 #[cfg(target_os = "macos")]
-const MAGIC: &[u8] = b"USQUE-MACOS-CHAIN\0\x01";
+const MAGIC: &[u8] = b"GATE-MACOS-CHAIN\0\x01";
 #[cfg(target_os = "linux")]
 pub(crate) const KEY_ID: Uuid = Uuid::from_bytes([
     0x2a, 0x31, 0x17, 0x93, 0x15, 0x52, 0x48, 0x51, 0x90, 0x42, 0xa0, 0x2b, 0x3e, 0x1c, 0x6f, 0x8d,

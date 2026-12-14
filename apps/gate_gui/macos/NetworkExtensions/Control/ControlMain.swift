@@ -3,12 +3,12 @@ import Foundation
 @main struct ControlMain {
     static func main() {
         guard CommandLine.arguments.dropFirst().elementsEqual(["--stdio"]) else {
-            FileHandle.standardError.write(Data("Usage: usque-macos-control --stdio (4-byte BE framed JSON; no credentials in arguments)\n".utf8)); exit(2)
+            FileHandle.standardError.write(Data("Usage: gate-macos-control --stdio (4-byte BE framed JSON; no credentials in arguments)\n".utf8)); exit(2)
         }
         _ = PhysicalNetwork.shared
         let manager = ExtensionManager()
         let relay = BrokerRelay(); relay.install()
-        let operations = DispatchQueue(label:"usque.control.operations")
+        let operations = DispatchQueue(label:"gate.control.operations")
         DispatchQueue.global(qos:.userInitiated).async {
             do {
                 while let data = try FrameIO.read(.standardInput) {

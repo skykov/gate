@@ -26,11 +26,11 @@ def main() -> None:
     builder.setupHorizontalHeader(ascent=800, descent=-200)
     builder.setupNameTable(
         {
-            "familyName": "Usque Golden Missing Family",
+            "familyName": "Gate Golden Missing Family",
             "styleName": "Regular",
-            "uniqueFontIdentifier": "UsqueGoldenMissingFamily-1.0",
-            "fullName": "Usque Golden Missing Family Regular",
-            "psName": "UsqueGoldenMissingFamily-Regular",
+            "uniqueFontIdentifier": "GateGoldenMissingFamily-1.0",
+            "fullName": "Gate Golden Missing Family Regular",
+            "psName": "GateGoldenMissingFamily-Regular",
             "version": "Version 1.0",
             "description": "Glyph-free placeholder used only in Linux golden tests.",
         }

@@ -48,7 +48,7 @@
   },
   "packages": {
     "arm64": {
-      "file": "build/macos-proxy-fix/arm64/usque-v0.3.4-macos-arm64.dmg",
+      "file": "build/macos-proxy-fix/arm64/gate-v0.3.4-macos-arm64.dmg",
       "sha256": "a7d3e11df23a65a72c6c1bd4d0bd2bb37914304bb2a74a56bcbc983cf95f8e09",
       "mach_o_architecture": "passed",
       "ad_hoc_signature_integrity": "passed",
@@ -56,7 +56,7 @@
       "packaged_engine_build_info": "passed"
     },
     "x86_64": {
-      "file": "build/macos-proxy-fix/x86_64/usque-v0.3.4-macos-x86_64.dmg",
+      "file": "build/macos-proxy-fix/x86_64/gate-v0.3.4-macos-x86_64.dmg",
       "sha256": "c5cdd3bb7a0e2588544732525d07879fb7608e94591e2c1a7cb95d38b2faac2f",
       "mach_o_architecture": "passed",
       "ad_hoc_signature_integrity": "passed",

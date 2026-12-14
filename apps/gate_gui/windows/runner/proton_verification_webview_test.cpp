@@ -17,12 +17,12 @@ class ProtonVerificationTest {
         LR"({"type":"Fetch","errorText":"net::ERR_FAILED","corsErrorStatus":{}})",
         LR"({"type":"Script","errorText":"net::ERR_FAILED","blockedReason":"csp"})",
         LR"({"type":"Other","errorText":"net::ERR_CONNECTION_RESET"})"}) {
-      if (usque::proton::ResourceNetworkFailure(ignored)) return 1;
+      if (gate::proton::ResourceNetworkFailure(ignored)) return 1;
     }
     for (const auto* failed:{LR"({"type":"Image","errorText":"net::ERR_CERT_DATE_INVALID"})",
         LR"({"type":"XHR","errorText":"net::ERR_NAME_NOT_RESOLVED","canceled":false})",
         LR"({"type":"Fetch","errorText":"net::ERR_CONTENT_LENGTH_MISMATCH"})"}) {
-      if (!usque::proton::ResourceNetworkFailure(failed)) return 1;
+      if (!gate::proton::ResourceNetworkFailure(failed)) return 1;
     }
     std::cout<<"resource policy excludes cancellation, CORS/CSP and unrelated resources: passed\n";
     return 0;
@@ -34,7 +34,7 @@ class ProtonVerificationTest {
     session->handoff.url="https://verify.proton.me/?token=synthetic-proxy-challenge&embed=true&methods=captcha";
     session->handoff.digest=Sha("synthetic-proxy-challenge");
     session->handoff.methods={"captcha"};session->handoff.version=2;session->handoff.route_epoch=1;
-    session->handoff.expires=usque::proton::Now()+20000;
+    session->handoff.expires=gate::proton::Now()+20000;
     session->handoff.proxy_port=proxy.port;session->handoff.proxy_nonce=proxy.nonce;
     session->handoff.proxy_username=std::string(32,'a');session->handoff.proxy_password=std::string(64,'b');
     int replies=0,outcome=0;
@@ -62,7 +62,7 @@ class ProtonVerificationTest {
     session->handoff.digest=Sha("synthetic-frame-challenge");
     session->handoff.methods={"captcha"};
     if (resource_failure) session->handoff.version=2;
-    session->handoff.expires=usque::proton::Now()+20000;
+    session->handoff.expires=gate::proton::Now()+20000;
     session->deadline=GetTickCount64()+20000;
     session->nonce="0123456789abcdef0123456789abcdef";
     session->directory=PrivateDirectory();
@@ -81,7 +81,7 @@ class ProtonVerificationTest {
     WNDCLASSW type{};
     type.lpfnWndProc=ProtonVerification::Session::Proc;
     type.hInstance=GetModuleHandleW(nullptr);
-    type.lpszClassName=L"UsqueProtonOfflineVerificationTest";
+    type.lpszClassName=L"GateProtonOfflineVerificationTest";
     if (!RegisterClassW(&type) && GetLastError()!=ERROR_CLASS_ALREADY_EXISTS) return 1;
     // Keep the host hidden; successful production Finish() must destroy it.
     session->window=CreateWindowW(type.lpszClassName,L"Offline verification test",

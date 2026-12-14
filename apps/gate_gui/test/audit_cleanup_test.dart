@@ -11,9 +11,9 @@ import 'package:gate/state/app_controller.dart';
 import 'app_test.dart' show FakeEngineClient;
 
 const package = UpdatePackage(
-  name: 'usque-v0.4.1-windows-x64-v2.msi',
+  name: 'gate-v0.4.1-windows-x64-v2.msi',
   downloadUrl:
-      'https://github.com/GeorgeXie2333/gate-app/releases/download/v0.4.1/usque-v0.4.1-windows-x64-v2.msi',
+      'https://github.com/GeorgeXie2333/gate-app/releases/download/v0.4.1/gate-v0.4.1-windows-x64-v2.msi',
   size: 1,
   sha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
   platform: 'windows',

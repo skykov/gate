@@ -309,7 +309,7 @@ class PerAppProxyTest {
     fun catalogExcludesSelfPackage() {
         val apps =
             listOf(
-                InstalledAppInfo(self, "Usque", isSystem = false, hasInternet = true),
+                InstalledAppInfo(self, "Gate", isSystem = false, hasInternet = true),
                 InstalledAppInfo("com.keep.app", "Keep", isSystem = false, hasInternet = true),
             )
         assertEquals(

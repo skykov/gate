@@ -17,7 +17,7 @@ use super::{
 };
 
 const CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
-const USER_AGENT_VALUE: &str = concat!("Usque/", env!("CARGO_PKG_VERSION"));
+const USER_AGENT_VALUE: &str = concat!("Gate/", env!("CARGO_PKG_VERSION"));
 
 /// Non-sensitive errors for bounded subscription downloads.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]

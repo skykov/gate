@@ -213,9 +213,9 @@ state enables both system-wide TUN and system proxy.
 
 Root-owned locations:
 
-- `/Library/PrivilegedHelperTools/com.usque.agent/`: Agent, pinned Engine, install manifest and control socket.
+- `/Library/PrivilegedHelperTools/com.gate.agent/`: Agent, pinned Engine, install manifest and control socket.
 - `/Library/Application Support/Gate/Agent/`: recovery and maintenance records, locks.
-- `/Library/LaunchDaemons/com.usque.agent.plist`: LaunchDaemon definition.
+- `/Library/LaunchDaemons/com.gate.agent.plist`: LaunchDaemon definition.
 
 A GUI-independent recovery entry point is included in the installed app:
 

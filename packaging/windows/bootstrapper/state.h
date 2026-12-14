@@ -3,7 +3,7 @@
 #include <string>
 #include <string_view>
 
-namespace usque::setup {
+namespace gate::setup {
 
 enum class Mode { install, upgrade, maintenance, residual, blocked };
 enum class Page { detecting, ready, license, working, files_in_use, complete, failed, options_failed, cancelled };
@@ -127,7 +127,7 @@ inline std::string SanitizedDetails(std::wstring_view version, std::wstring_view
   constexpr char digits[] = "0123456789ABCDEF";
   std::string hex(8, '0');
   for (int index = 7; index >= 0; --index) { hex[static_cast<size_t>(index)] = digits[result & 15]; result >>= 4; }
-  return "product=Usque\r\nversion=" + DiagnosticToken(version) + "\r\nstage=" + DiagnosticToken(stage) +
+  return "product=Gate\r\nversion=" + DiagnosticToken(version) + "\r\nstage=" + DiagnosticToken(stage) +
     "\r\nresult=0x" + hex + "\r\n";
 }
 
@@ -263,4 +263,4 @@ struct FinishState {
   bool OptionsPending() const { return NeedDesktop() || NeedStartup(); }
 };
 
-}  // namespace usque::setup
+}  // namespace gate::setup

@@ -170,7 +170,7 @@ class AndroidEngineMethodHandlerTest {
     fun initialIdentityStateQueryDoesNotQueueBehindRegistration() {
         val directory =
             java.nio.file.Files
-                .createTempDirectory("usque-initial-identity-test")
+                .createTempDirectory("gate-initial-identity-test")
         try {
             var pending: Runnable? = null
             val independent =

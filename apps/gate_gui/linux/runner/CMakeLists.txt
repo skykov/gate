@@ -45,33 +45,33 @@ target_link_libraries(${BINARY_NAME} PRIVATE PkgConfig::GTK ${CMAKE_DL_LIBS})
 target_include_directories(${BINARY_NAME} PRIVATE "${CMAKE_SOURCE_DIR}")
 
 # Workstation-safe native IPC tests: sockets live only in a temporary directory.
-add_executable(usque_linux_socket_test EXCLUDE_FROM_ALL
+add_executable(gate_linux_socket_test EXCLUDE_FROM_ALL
   "unix_engine_socket_test.cc" "unix_engine_socket.cc")
-apply_standard_settings(usque_linux_socket_test)
+apply_standard_settings(gate_linux_socket_test)
 
-add_executable(usque_proton_verification_test EXCLUDE_FROM_ALL
+add_executable(gate_proton_verification_test EXCLUDE_FROM_ALL
   "../../native/proton_verification_test.cc")
-apply_standard_settings(usque_proton_verification_test)
-target_compile_features(usque_proton_verification_test PRIVATE cxx_std_17)
+apply_standard_settings(gate_proton_verification_test)
+target_compile_features(gate_proton_verification_test PRIVATE cxx_std_17)
 
-add_executable(usque_proton_resource_test EXCLUDE_FROM_ALL "proton_resource_test.cc")
-apply_standard_settings(usque_proton_resource_test)
-target_compile_features(usque_proton_resource_test PRIVATE cxx_std_17)
-target_link_libraries(usque_proton_resource_test PRIVATE flutter PkgConfig::GTK ${CMAKE_DL_LIBS})
+add_executable(gate_proton_resource_test EXCLUDE_FROM_ALL "proton_resource_test.cc")
+apply_standard_settings(gate_proton_resource_test)
+target_compile_features(gate_proton_resource_test PRIVATE cxx_std_17)
+target_link_libraries(gate_proton_resource_test PRIVATE flutter PkgConfig::GTK ${CMAKE_DL_LIBS})
 
-add_executable(usque_linux_preferences_test EXCLUDE_FROM_ALL
+add_executable(gate_linux_preferences_test EXCLUDE_FROM_ALL
   "preferences_writer_test.cc" "preferences_writer.cc")
-apply_standard_settings(usque_linux_preferences_test)
-target_compile_features(usque_linux_preferences_test PRIVATE cxx_std_17)
-target_link_libraries(usque_linux_preferences_test PRIVATE PkgConfig::GTK)
+apply_standard_settings(gate_linux_preferences_test)
+target_compile_features(gate_linux_preferences_test PRIVATE cxx_std_17)
+target_link_libraries(gate_linux_preferences_test PRIVATE PkgConfig::GTK)
 
-add_executable(usque_linux_startup_io_test EXCLUDE_FROM_ALL
+add_executable(gate_linux_startup_io_test EXCLUDE_FROM_ALL
   "startup_io_test.cc" "async_engine_connection.cc" "unix_engine_socket.cc"
   "linux_preferences_store.cc" "preferences_writer.cc")
-apply_standard_settings(usque_linux_startup_io_test)
-target_compile_features(usque_linux_startup_io_test PRIVATE cxx_std_17)
-target_link_libraries(usque_linux_startup_io_test PRIVATE PkgConfig::GTK)
+apply_standard_settings(gate_linux_startup_io_test)
+target_compile_features(gate_linux_startup_io_test PRIVATE cxx_std_17)
+target_link_libraries(gate_linux_startup_io_test PRIVATE PkgConfig::GTK)
 
-add_executable(usque_nm_dns_fixture EXCLUDE_FROM_ALL "nm_dns_fixture.cc")
-apply_standard_settings(usque_nm_dns_fixture)
-target_link_libraries(usque_nm_dns_fixture PRIVATE PkgConfig::GTK)
+add_executable(gate_nm_dns_fixture EXCLUDE_FROM_ALL "nm_dns_fixture.cc")
+apply_standard_settings(gate_nm_dns_fixture)
+target_link_libraries(gate_nm_dns_fixture PRIVATE PkgConfig::GTK)

@@ -13,7 +13,7 @@ import java.util.concurrent.Executor
 class AndroidLogStoreTest {
     @Test
     fun activeTailWinsTheBudgetEvenWhenAnArchiveHasALaterFileTime() {
-        val directory = Files.createTempDirectory("usque-log-clock-test").toFile()
+        val directory = Files.createTempDirectory("gate-log-clock-test").toFile()
         try {
             val store = AndroidLogStore(directory, Executor(Runnable::run))
             store.record(AndroidLogStore.Event.CONNECTION_REQUESTED)
@@ -35,7 +35,7 @@ class AndroidLogStoreTest {
 
     @Test
     fun failedPartialAppendDoesNotCorruptTheFollowingRecord() {
-        val directory = Files.createTempDirectory("usque-log-partial-test").toFile()
+        val directory = Files.createTempDirectory("gate-log-partial-test").toFile()
         try {
             var writes = 0
             val store =
@@ -72,7 +72,7 @@ class AndroidLogStoreTest {
 
     @Test
     fun producersNeverTouchDiskAndQueueDropsAreObservable() {
-        val parent = Files.createTempDirectory("usque-log-queue-test").toFile()
+        val parent = Files.createTempDirectory("gate-log-queue-test").toFile()
         try {
             val directory = parent.resolve("logs")
             val executor = QueuedExecutor()
@@ -100,7 +100,7 @@ class AndroidLogStoreTest {
 
     @Test
     fun diskFailureCannotEscapeProducerAndSnapshotReportsFailure() {
-        val directory = Files.createTempDirectory("usque-log-failure-test").toFile()
+        val directory = Files.createTempDirectory("gate-log-failure-test").toFile()
         try {
             val executor = QueuedExecutor()
             val store =
@@ -123,7 +123,7 @@ class AndroidLogStoreTest {
 
     @Test
     fun clearBarrierRemovesQueuedHistoryAndPreventsLateProducerWrites() {
-        val directory = Files.createTempDirectory("usque-log-clear-test").toFile()
+        val directory = Files.createTempDirectory("gate-log-clear-test").toFile()
         try {
             val executor = QueuedExecutor()
             val store = AndroidLogStore(directory, executor)
@@ -147,7 +147,7 @@ class AndroidLogStoreTest {
 
     @Test
     fun rotatedExportSelectsNewestWholeRecordsInChronologicalOrder() {
-        val directory = Files.createTempDirectory("usque-log-tail-test").toFile()
+        val directory = Files.createTempDirectory("gate-log-tail-test").toFile()
         try {
             val store = AndroidLogStore(directory, Executor(Runnable::run), rotateBytes = 1)
             repeat(
@@ -181,7 +181,7 @@ class AndroidLogStoreTest {
 
     @Test
     fun correlationAcceptsOnlyRuntimeUuidFixedCodesAndNonnegativeNumbers() {
-        val directory = Files.createTempDirectory("usque-log-context-test").toFile()
+        val directory = Files.createTempDirectory("gate-log-context-test").toFile()
         try {
             val store = AndroidLogStore(directory, Executor(Runnable::run))
             store.record(
@@ -227,7 +227,7 @@ class AndroidLogStoreTest {
 
     @Test
     fun nativeStopCompletionAndUnconfirmedEventsSurviveRedaction() {
-        val directory = Files.createTempDirectory("usque-stop-log-test").toFile()
+        val directory = Files.createTempDirectory("gate-stop-log-test").toFile()
         try {
             val store = AndroidLogStore(directory)
             store.record(AndroidLogStore.Event.NATIVE_STOP_REQUESTED)
@@ -245,7 +245,7 @@ class AndroidLogStoreTest {
 
     @Test
     fun diagnosticLogContainsOnlyWhitelistedStateTokens() {
-        val directory = Files.createTempDirectory("usque-log-test").toFile()
+        val directory = Files.createTempDirectory("gate-log-test").toFile()
         try {
             val store = AndroidLogStore(directory)
             store.record(
@@ -267,7 +267,7 @@ class AndroidLogStoreTest {
 
     @Test
     fun malformedOrUnknownLinesAreExcludedFromDiagnostics() {
-        val directory = Files.createTempDirectory("usque-log-test").toFile()
+        val directory = Files.createTempDirectory("gate-log-test").toFile()
         try {
             val store = AndroidLogStore(directory)
             store.record(AndroidLogStore.Event.CONNECTION_STOPPED, phase = "disconnecting")

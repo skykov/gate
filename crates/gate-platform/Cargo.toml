@@ -1,6 +1,6 @@
 [package]
 name = "gate-platform"
-description = "Least-privilege platform agent contract for Usque"
+description = "Least-privilege platform agent contract for Gate"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

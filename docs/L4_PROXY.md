@@ -79,7 +79,7 @@ again outside L4. A 403 never rotates SNI or enrolls a new identity. Pin refresh
 uses the existing authenticated source once; a further mismatch fails closed.
 
 The Zero Trust mapping comes from
-[upstream issue 126](https://github.com/Diniboy1123/usque/issues/126), not an
+[upstream issue 126](`oracle/go`), not an
 official long-term protocol guarantee. Source-derived vectors and attribution
 are in the [L4 interoperability fixture](../crates/gate-transport/tests/fixtures/l4/README.md);
 the fixture is offline and does not contact Cloudflare®.

@@ -12,7 +12,7 @@ $ErrorActionPreference = "Stop"
 $repositoryRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
 $sourceMsi = (Resolve-Path -LiteralPath $MsiPath -ErrorAction Stop).Path
 $temporaryBase = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\', '/') + [IO.Path]::DirectorySeparatorChar
-$testRoot = Join-Path $temporaryBase ("usque-msi-localization-" + [guid]::NewGuid().ToString("N"))
+$testRoot = Join-Path $temporaryBase ("gate-msi-localization-" + [guid]::NewGuid().ToString("N"))
 New-Item -ItemType Directory -Path $testRoot -ErrorAction Stop | Out-Null
 $installer = $null
 $database = $null
@@ -37,7 +37,7 @@ try {
         # Construct the Japanese Remove label without non-ASCII source bytes,
         # keeping the fixture independent of the PowerShell host's encoding.
         $invalidText = '[' + [char]0x524A + [char]0x9664 + ']'
-        $sql = 'UPDATE `Control` SET `Text`=''{0}'' WHERE `Dialog_`=''UsqueRepairUnsupportedDlg'' AND `Control`=''Description''' -f $invalidText
+        $sql = 'UPDATE `Control` SET `Text`=''{0}'' WHERE `Dialog_`=''GateRepairUnsupportedDlg'' AND `Control`=''Description''' -f $invalidText
         $view = $database.GetType().InvokeMember(
             "OpenView", [Reflection.BindingFlags]::InvokeMethod,
             $null, $database, @($sql)
@@ -68,7 +68,7 @@ try {
     if (
         $validationExit -ne 204 -or
         $diagnosticText -notmatch 'ICE03: Invalid format string' -or
-        $diagnosticText -notmatch 'UsqueRepairUnsupportedDlg\.Description'
+        $diagnosticText -notmatch 'GateRepairUnsupportedDlg\.Description'
     ) {
         throw "Expected ICE03 for the malformed localized string, got exit $validationExit`: $diagnosticText"
     }
@@ -78,7 +78,7 @@ try {
     if ($LASTEXITCODE -ne 0) {
         throw "The input MSI no longer passes validation after the negative test."
     }
-    Write-Output "MSI_LOCALIZATION_REJECTED=ICE03/UsqueRepairUnsupportedDlg.Description"
+    Write-Output "MSI_LOCALIZATION_REJECTED=ICE03/GateRepairUnsupportedDlg.Description"
 }
 finally {
     if ($null -ne $installer) {

@@ -1219,7 +1219,7 @@ mod tests {
     #[test]
     fn removal_waits_for_both_pnp_and_ip_helper_without_reopening_wintun() {
         let receipt = MutationReceipt::WintunAdapter {
-            adapter_name: "Usque-0123456789ab".to_owned(),
+            adapter_name: "Gate-0123456789ab".to_owned(),
             adapter_guid: Uuid::new_v4(),
             interface_luid: 7,
         };
@@ -1227,7 +1227,7 @@ mod tests {
         // pending removal, not a permanent identity conflict or early success.
         let mut observations = [(true, true), (true, false), (false, false)].into_iter();
         wait_for_device_instance_removal(
-            "Usque-0123456789ab",
+            "Gate-0123456789ab",
             Duration::from_secs(1),
             Duration::ZERO,
             || {
@@ -1323,7 +1323,7 @@ mod tests {
     fn adapter_removal_confirmation_accepts_eventual_exact_device_absence() {
         let mut observations = [true, true, false].into_iter();
         wait_for_device_instance_removal(
-            "Usque-0123456789ab",
+            "Gate-0123456789ab",
             Duration::from_secs(1),
             Duration::ZERO,
             || Ok(observations.next().expect("bounded observations")),
@@ -1336,13 +1336,13 @@ mod tests {
     fn adapter_removal_confirmation_fails_closed_while_device_remains() {
         assert!(matches!(
             wait_for_device_instance_removal(
-                "Usque-0123456789ab",
+                "Gate-0123456789ab",
                 Duration::ZERO,
                 Duration::ZERO,
                 || Ok(true),
             ),
             Err(WintunError::AdapterRemovalIncomplete(name))
-                if name == "Usque-0123456789ab"
+                if name == "Gate-0123456789ab"
         ));
     }
 
@@ -1350,7 +1350,7 @@ mod tests {
     fn adapter_removal_confirmation_preserves_probe_failures() {
         assert!(matches!(
             wait_for_device_instance_removal(
-                "Usque-0123456789ab",
+                "Gate-0123456789ab",
                 Duration::from_secs(1),
                 Duration::ZERO,
                 || Err(WintunError::InvalidRecoveryIdentity),
@@ -1359,7 +1359,7 @@ mod tests {
         ));
         for code in [5, 13, 170] {
             let result = wait_for_device_instance_removal(
-                "Usque-0123456789ab",
+                "Gate-0123456789ab",
                 Duration::ZERO,
                 Duration::ZERO,
                 || {

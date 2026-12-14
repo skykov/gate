@@ -269,7 +269,7 @@ impl LogWriterFactory {
         });
         let worker_health = Arc::clone(&health);
         if std::thread::Builder::new()
-            .name("usque-log-writer".into())
+            .name("gate-log-writer".into())
             .spawn(move || run_writer(directory, receiver, worker_health))
             .is_err()
         {

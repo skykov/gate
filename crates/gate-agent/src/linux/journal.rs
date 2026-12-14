@@ -100,9 +100,9 @@ impl Resources {
         let suffix = u32::from_le_bytes(id.as_bytes()[..4].try_into().expect("UUID prefix"));
         Self {
             interface_name: format!("usq{}", &hex[..12]),
-            interface_alias: format!("usque:{id}"),
+            interface_alias: format!("gate:{id}"),
             interface_index: None,
-            nft_table: format!("usque_{hex}"),
+            nft_table: format!("gate_{hex}"),
             route_table: 0x7500_0000 | (suffix & 0x00ff_ffff),
             rule_priority: 11000,
             socket_mark: 0x7500_0000 | ((suffix & 0xff) << 16),

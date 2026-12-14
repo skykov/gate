@@ -11,7 +11,7 @@ final class PhysicalNetwork {
     var didChange: (() -> Void)?
     init() {
         monitor.pathUpdateHandler = { [weak self] path in self?.update(path) }
-        monitor.start(queue: DispatchQueue(label: "usque.physical-path"))
+        monitor.start(queue: DispatchQueue(label: "gate.physical-path"))
     }
     private func update(_ path: NWPath) {
         // A candidate interface is an observation, never proof that sockets bypass

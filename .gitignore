@@ -26,11 +26,11 @@ go.work.sum
 .env.*
 !.env.example
 
-# Usque specific
+# Gate specific
 /AGENTS.md
 /.claude/
 config*.json*
-/usque
+/gate
 Gate.exe
 dist/.vscode/
 .vscode/

@@ -70,7 +70,7 @@ private final class DNSFlowRelay {
     private let profile:[String:Any]
     private let policy:RoutingPolicy
     private let completion:()->Void
-    private let queue = DispatchQueue(label:"usque.dns.flow")
+    private let queue = DispatchQueue(label:"gate.dns.flow")
     private var buffer = Data()
     private var ended = false
     private var active:DNSExchange?
@@ -121,7 +121,7 @@ private final class DNSFlowRelay {
             }
         }
     }
-    private func consumeUDP(_ udp:NEAppProxyUDPFlow,packets:[Data],endpoints:[UsqueLegacyEndpoint],index:Int) {
+    private func consumeUDP(_ udp:NEAppProxyUDPFlow,packets:[Data],endpoints:[GateLegacyEndpoint],index:Int) {
         guard index < packets.count else { readUDP(udp); return }
         exchange(packets[index]) { [weak self] response in
             guard let self,let response else { self?.close(); return }
@@ -188,8 +188,8 @@ private final class DNSExchange {
                 let socket = Darwin.socket(ipv6 ? AF_INET6 : AF_INET,SOCK_STREAM,IPPROTO_TCP)
                 guard socket >= 0 else { throw NativeFailure.providerUnavailable }; defer { Darwin.close(socket) }
                 var pointer:UnsafeMutablePointer<CChar>?
-                guard usque_native_bind_probe_socket(socket,UInt32(interface.index),&pointer) == 0,let pointer else { throw NativeFailure.providerUnavailable }
-                defer { usque_native_free(pointer) }
+                guard gate_native_bind_probe_socket(socket,UInt32(interface.index),&pointer) == 0,let pointer else { throw NativeFailure.providerUnavailable }
+                defer { gate_native_free(pointer) }
                 guard let object = try JSONSerialization.jsonObject(with:Data(String(cString:pointer).utf8)) as? [String:Any],let local = object["local_port"] as? Int,
                       let localPort = Network.NWEndpoint.Port(rawValue:UInt16(local)) else { throw NativeFailure.invalidEnvelope }
                 parameters.requiredInterface = interface

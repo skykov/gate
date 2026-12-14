@@ -46,7 +46,7 @@ that Developer ID signing, notarization, real application upgrades, actual power
 loss recovery, or extension replacement has passed on hardware.
 
 Build with `bash tool/build_macos_maintenance.sh arm64` or `x86_64`. Output is
-`build/macos-maintenance/<architecture>/usque-maintenance`. The normal GUI update
+`build/macos-maintenance/<architecture>/gate-maintenance`. The normal GUI update
 entry remains disabled for these unsigned development bundles. System extension
 upgrades, approval/restart handling, authenticated health acknowledgement,
 privileged authorization, and real upgrade acceptance are separate pending work.

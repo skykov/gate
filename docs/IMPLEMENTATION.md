@@ -28,7 +28,7 @@ evidence requirements; [Release process](RELEASE.md) defines publication.
   MASQUE endpoint lists per WARP tier, probe real handshake latency, switch
   endpoints in Profiles and Home, and bind subscriptions to scenes (schema 30).
 - [Import and export config.json](CONFIG_IMPORT_EXPORT.md): full upstream
-  `usque` `config.json` interoperability for Consumer WARP and experimental Zero
+  `gate` `config.json` interoperability for Consumer WARP and experimental Zero
   Trust across Windows, macOS, Linux and Android; Consumer custom endpoints save
   as an unselected bound scene without overwriting shared endpoints.
 - [Routing and Ads](ROUTING.md): raise custom routing limits to 4,096 rules per
@@ -177,7 +177,7 @@ the official Proton human-verification page. Desktop UI and engine remain unpriv
 - [x] Create the Rust workspace and Flutter platform hosts.
 - [x] Pin Rust and Flutter versions, Cargo/Flutter/Gradle dependency lockfiles,
   the Gradle distribution checksum, and Gradle artifact verification metadata.
-- [x] Define `usque.v1` protobuf requests, responses, events, and structured errors.
+- [x] Define `gate.v1` protobuf requests, responses, events, and structured errors.
 - [x] Add bounded incremental protobuf framing and checked-in v1 wire snapshots.
 - [x] Implement versioned profile defaults, validation, forward migration backup, and atomic JSON replacement.
 - [x] Implement the fixed connection-state transition guard.
@@ -195,7 +195,7 @@ the official Proton human-verification page. Desktop UI and engine remain unpriv
 - [x] Model strict endpoint-pin requirements and structured failures.
 - [x] Implement IP.SB dual-stack and geo-location probing interfaces.
 - [x] Add log redaction for secret fields and values.
-- [x] Implement Consumer WARP® and WARP License Key registration; retain Secret parsing for stored identities with zeroized temporary buffers. Import and export use the upstream usque `config.json` format; see [config.json import and export](CONFIG_IMPORT_EXPORT.md).
+- [x] Implement Consumer WARP® and WARP License Key registration; retain Secret parsing for stored identities with zeroized temporary buffers. Import and export use the upstream gate `config.json` format; see [config.json import and export](CONFIG_IMPORT_EXPORT.md).
 - [x] Add experimental Zero Trust Access callback exchange, secure provider metadata plus a non-secret profile binding, registered endpoint discovery, and rollback-safe profile commits.
 - [x] Port the Abobo7 P-256 Endpoint Pin semantics and authenticated one-shot refresh.
 - [x] Implement bounded RFC 9484 ADDRESS_ASSIGN, ADDRESS_REQUEST, and ROUTE_ADVERTISEMENT codecs.
@@ -251,7 +251,7 @@ the official Proton human-verification page. Desktop UI and engine remain unpriv
 - [x] Signed x64-v2 and ARM64 update MSIs plus localized installer bundles,
   with signer-pinned cleanup of hidden Burn registration after direct MSI
   uninstall.
-- [x] Clean-install, upgrade, and uninstall validation (maintainer live-tested prior to release; automated `usque-snapshot-vm` runs remain optional supplemental validation).
+- [x] Clean-install, upgrade, and uninstall validation (maintainer live-tested prior to release; automated `gate-snapshot-vm` runs remain optional supplemental validation).
 
 ### macOS desktop
 
@@ -276,7 +276,7 @@ the official Proton human-verification page. Desktop UI and engine remain unpriv
 - [x] Secret Service storage for credentials and the chain-profile key, without plaintext fallback.
 - [x] GNOME/KDE/Cinnamon/DDE system proxy, StatusNotifierItem tray and current-user login entry.
 - [x] Ed25519 signed amd64/arm64 AppImage, deb and rpm packages with format-matched updates and removal.
-- [x] Install, upgrade, removal, TUN, DNS, and recovery validation (maintainer live-tested prior to release; automated `usque-linux-snapshot-vm` runs remain optional supplemental validation).
+- [x] Install, upgrade, removal, TUN, DNS, and recovery validation (maintainer live-tested prior to release; automated `gate-linux-snapshot-vm` runs remain optional supplemental validation).
 
 ### Android and Android TV
 

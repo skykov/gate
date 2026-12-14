@@ -5,7 +5,7 @@
 
 #include "window_geometry.h"
 
-namespace usque {
+namespace gate {
 namespace {
 
 constexpr wchar_t kWindowPlacementValue[] = L"WindowPlacement";
@@ -140,4 +140,4 @@ bool WriteWindowPlacement(HKEY root, const wchar_t* key,
   return status == ERROR_SUCCESS;
 }
 
-}  // namespace usque
+}  // namespace gate

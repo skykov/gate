@@ -31,7 +31,7 @@ function Set-TestSignature {
 
 $sourceBundle = (Resolve-Path -LiteralPath $BundlePath).Path
 $sourceHash = (Get-FileHash -LiteralPath $sourceBundle -Algorithm SHA256).Hash
-$temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) "usque-burn-test-$([guid]::NewGuid().ToString('N'))"
+$temporaryRoot = Join-Path ([IO.Path]::GetTempPath()) "gate-burn-test-$([guid]::NewGuid().ToString('N'))"
 $safeTempRoot = [IO.Path]::GetFullPath([IO.Path]::GetTempPath()).TrimEnd('\') + '\'
 $temporaryRoot = [IO.Path]::GetFullPath($temporaryRoot)
 if (-not $temporaryRoot.StartsWith($safeTempRoot, [StringComparison]::OrdinalIgnoreCase)) {
@@ -46,7 +46,7 @@ try {
     # into a trust store, sign Wintun, execute the bundle, or install its MSI.
     $certificate = New-SelfSignedCertificate `
         -Type CodeSigningCert `
-        -Subject "CN=Usque inert Burn test $([guid]::NewGuid().ToString('N'))" `
+        -Subject "CN=Gate inert Burn test $([guid]::NewGuid().ToString('N'))" `
         -CertStoreLocation "Cert:\CurrentUser\My" `
         -KeyAlgorithm RSA `
         -KeyLength 2048 `

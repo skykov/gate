@@ -43,7 +43,7 @@ internal fun largestRoutingProfileJson(): String {
 
 class LargeIpcPayloadTest {
     private fun <T> withDirectory(action: (File) -> T): T {
-        val root = Files.createTempDirectory("usque-ipc-handoff").toFile()
+        val root = Files.createTempDirectory("gate-ipc-handoff").toFile()
         try {
             return action(File(root, "ipc-handoff"))
         } finally {
@@ -159,7 +159,7 @@ class LargeIpcPayloadTest {
 
     @Test
     fun recoveryPolicyHoldsTwoLargestProfiles() {
-        val root = Files.createTempDirectory("usque-policy-limit").toFile()
+        val root = Files.createTempDirectory("gate-policy-limit").toFile()
         try {
             val file = File(root, "recovery.json")
             val profile = largestRoutingProfileJson()

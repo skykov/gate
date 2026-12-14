@@ -30,7 +30,7 @@ const HELPER_FILE_NAME: &str = "gate-uninstall.exe";
 pub enum UninstallError {
     #[error("gate-uninstall can only show the confirmation dialog on Windows")]
     WindowsOnly,
-    #[error("the Usque product code is missing; pass --product-code or install the MSI")]
+    #[error("the Gate product code is missing; pass --product-code or install the MSI")]
     MissingProductCode,
     #[error("invalid product code {0:?}")]
     InvalidProductCode(String),
@@ -618,7 +618,7 @@ mod tests {
             "GateUninstall-",
             "GateUninstall-12a",
             "GateUninstall-1234-old",
-            "usqueuninstall-1234",
+            "gateuninstall-1234",
             "Other-1234",
         ] {
             assert!(!is_temp_copy_directory_name(name), "{name}");
@@ -791,7 +791,7 @@ mod tests {
         let copy = temp.join("GateUninstall-4242").join("gate-uninstall.exe");
         assert!(is_temp_relaunch_path(&copy, temp));
         assert!(!is_temp_relaunch_path(
-            Path::new(r"C:\Program Files\Usque\gate-uninstall.exe"),
+            Path::new(r"C:\Program Files\Gate\gate-uninstall.exe"),
             temp
         ));
         assert!(!is_temp_relaunch_path(

@@ -303,7 +303,7 @@ impl LeasePersistence for RpcProtonPersistence {
             // Returning a socket-backed File preserves the existing drop-based
             // lock lifetime without creating a file or duplicating the vault.
             std::thread::Builder::new()
-                .name("usque-proton-lock".into())
+                .name("gate-proton-lock".into())
                 .spawn(move || {
                     let mut byte = [0u8; 1];
                     loop {

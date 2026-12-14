@@ -3,24 +3,24 @@
   xmlns="http://wixtoolset.org/schemas/v4/wxl"
   Culture="ja-JP">
   <String
-    Id="UsqueRemoveDataTitle"
+    Id="GateRemoveDataTitle"
     Value="アンインストールのオプション" />
   <String
-    Id="UsqueRemoveDataDescription"
+    Id="GateRemoveDataDescription"
     Value="再インストールに備えてデータを残すかどうかを選びます。" />
   <String
-    Id="UsqueRemoveDataCheckbox"
+    Id="GateRemoveDataCheckbox"
     Value="この Windows ユーザーのプロファイル、設定、ログ、キャッシュ、WARP 識別情報を削除します。" />
   <String
-    Id="UsqueRemoveDataWarning"
+    Id="GateRemoveDataWarning"
     Value="この操作は元に戻せません。オフのままにするとローカルデータは残ります。他の Windows ユーザーには影響しません。" />
   <String
-    Id="UsqueRepairTitle"
+    Id="GateRepairTitle"
     Value="修復はサポートされていません" />
   <String
-    Id="UsqueRepairDescription"
-    Value="修復は特権付きのネットワーク復旧状態を中断する可能性があります。「削除」を選んで Usque をアンインストールしてから再インストールしてください。削除を明示しない限りユーザーデータは残ります。新しいリリースのインストールもサポートされます。" />
+    Id="GateRepairDescription"
+    Value="修復は特権付きのネットワーク復旧状態を中断する可能性があります。「削除」を選んで Gate をアンインストールしてから再インストールしてください。削除を明示しない限りユーザーデータは残ります。新しいリリースのインストールもサポートされます。" />
   <String
-    Id="UsqueRepairOk"
+    Id="GateRepairOk"
     Value="OK" />
 </WixLocalization>

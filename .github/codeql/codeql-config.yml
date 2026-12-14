@@ -1,4 +1,4 @@
-name: Usque CodeQL
+name: Gate CodeQL
 
 # Vendored BoringSSL/netstack and the frozen Go oracle are not first-party
 # product code. Alerts in those trees are library/test noise.

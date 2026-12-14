@@ -29,67 +29,67 @@ void Expect(bool condition, const char* name) {
 }
 
 void initialWindowStaysWithinMonitorWorkArea() {
-  const RECT desired{10, 10, 10 + usque::kDefaultWindowWidth,
-                     10 + usque::kDefaultWindowHeight};
-  const RECT large = usque::FitWindowBounds(desired, {0, 0, 1920, 1032});
+  const RECT desired{10, 10, 10 + gate::kDefaultWindowWidth,
+                     10 + gate::kDefaultWindowHeight};
+  const RECT large = gate::FitWindowBounds(desired, {0, 0, 1920, 1032});
   Expect(::EqualRect(&desired, &large), "windowBounds.largeMonitorUnchanged");
 
   const RECT high_dpi =
-      usque::FitWindowBounds({12, 12, 1512, 1062}, {0, 0, 1920, 1032});
+      gate::FitWindowBounds({12, 12, 1512, 1062}, {0, 0, 1920, 1032});
   Expect(high_dpi.left == 12 && high_dpi.top == 0 &&
              high_dpi.right == 1512 && high_dpi.bottom == 1032,
          "windowBounds.scaledHeightFitsAboveTaskbar");
 
-  const RECT small_monitor = usque::FitWindowBounds(desired, {0, 0, 800, 600});
+  const RECT small_monitor = gate::FitWindowBounds(desired, {0, 0, 800, 600});
   Expect(small_monitor.left == 0 && small_monitor.top == 0 &&
              small_monitor.right == 800 && small_monitor.bottom == 600,
          "windowBounds.smallMonitorClampsBothDimensions");
 
   const RECT secondary =
-      usque::FitWindowBounds({-100, 500, 1100, 1340}, {-1920, 40, 0, 1040});
+      gate::FitWindowBounds({-100, 500, 1100, 1340}, {-1920, 40, 0, 1040});
   Expect(secondary.left == -1200 && secondary.top == 200 &&
              secondary.right == 0 && secondary.bottom == 1040,
          "windowBounds.negativeMonitorOrigin");
 
   const RECT minimum =
-      usque::FitWindowBounds({0, 0, 1040, 1200}, {0, 0, 1920, 1032});
+      gate::FitWindowBounds({0, 0, 1040, 1200}, {0, 0, 1920, 1032});
   Expect(minimum.right - minimum.left == 1040 &&
              minimum.bottom - minimum.top == 1032,
          "windowBounds.minimumTrackingSizeFitsHighDpiWorkArea");
 
-  const RECT unavailable = usque::FitWindowBounds(desired, {0, 0, 0, 0});
+  const RECT unavailable = gate::FitWindowBounds(desired, {0, 0, 0, 0});
   Expect(::EqualRect(&desired, &unavailable), "windowBounds.invalidWorkAreaFallback");
 }
 
 void firstLaunchCentresAndRestoreRescales() {
-  const RECT centred = usque::CenterWindowBounds(
-      usque::kDefaultWindowWidth, usque::kDefaultWindowHeight,
+  const RECT centred = gate::CenterWindowBounds(
+      gate::kDefaultWindowWidth, gate::kDefaultWindowHeight,
       {0, 0, 1920, 1032});
   Expect(centred.left == 440 && centred.top == 136 && centred.right == 1480 &&
              centred.bottom == 896,
          "windowBounds.centredOnWorkArea");
   const RECT secondary =
-      usque::CenterWindowBounds(usque::kDefaultWindowWidth,
-                                usque::kDefaultWindowHeight,
+      gate::CenterWindowBounds(gate::kDefaultWindowWidth,
+                                gate::kDefaultWindowHeight,
                                 {-1920, 40, 0, 1040});
   Expect(secondary.left == -1480 && secondary.top == 160,
          "windowBounds.centredOnNegativeMonitor");
-  const RECT oversized = usque::CenterWindowBounds(2000, 1200, {0, 0, 1024, 728});
+  const RECT oversized = gate::CenterWindowBounds(2000, 1200, {0, 0, 1024, 728});
   Expect(oversized.left == 0 && oversized.top == 0 && oversized.right == 1024 &&
              oversized.bottom == 728,
          "windowBounds.centredClampsToWorkArea");
 
   const RECT same =
-      usque::RestoreWindowBounds({100, 80, 1300, 920}, 96, 96, {0, 0, 1920, 1032});
+      gate::RestoreWindowBounds({100, 80, 1300, 920}, 96, 96, {0, 0, 1920, 1032});
   Expect(same.left == 100 && same.top == 80 && same.right == 1300 &&
              same.bottom == 920,
          "windowBounds.restoreKeepsSavedFrame");
-  const RECT scaled = usque::RestoreWindowBounds({100, 80, 1300, 920}, 96, 144,
+  const RECT scaled = gate::RestoreWindowBounds({100, 80, 1300, 920}, 96, 144,
                                                  {0, 0, 2560, 1400});
   Expect(scaled.left == 100 && scaled.top == 80 && scaled.right == 1900 &&
              scaled.bottom == 1340,
          "windowBounds.restoreKeepsLogicalSizeAcrossDpi");
-  const RECT moved = usque::RestoreWindowBounds({1500, 900, 2700, 1740}, 96, 96,
+  const RECT moved = gate::RestoreWindowBounds({1500, 900, 2700, 1740}, 96, 96,
                                                 {0, 0, 1920, 1032});
   Expect(moved.left == 720 && moved.top == 192 && moved.right == 1920 &&
              moved.bottom == 1032,
@@ -100,71 +100,71 @@ void defaultWindowOnMixedDpiMonitors() {
   // 2560x1440 at 125% and a 2736x1824 Surface at 200%, with taskbars.
   const RECT external{0, 0, 2560, 1380};
   const RECT surface{-2736, 0, 0, 1728};
-  const SIZE external_default = usque::DefaultWindowSize(120, external);
-  const SIZE surface_default = usque::DefaultWindowSize(192, surface);
+  const SIZE external_default = gate::DefaultWindowSize(120, external);
+  const SIZE surface_default = gate::DefaultWindowSize(192, surface);
   Expect(external_default.cx == 1300 && external_default.cy == 950,
          "windowBounds.defaultFitsExternal");
   const RECT first_launch =
-      usque::CenterWindowBounds(surface_default.cx, surface_default.cy, surface);
+      gate::CenterWindowBounds(surface_default.cx, surface_default.cy, surface);
   Expect(first_launch.left == -2394 && first_launch.top == 216 &&
-             usque::HasWindowSize(first_launch, {2052, 1296}),
+             gate::HasWindowSize(first_launch, {2052, 1296}),
          "windowBounds.defaultCentredOnSurface");
 
   const RECT initial{100, 80, 1400, 1030};
   const RECT suggested{-2500, 60, -420, 1580};  // 1040x760 at 192 DPI.
-  const RECT moved = usque::DpiChangedWindowBounds(
+  const RECT moved = gate::DpiChangedWindowBounds(
       initial, external_default, suggested, surface_default);
   Expect(moved.left == suggested.left && moved.top == suggested.top &&
-             usque::HasWindowSize(moved, surface_default),
+             gate::HasWindowSize(moved, surface_default),
          "windowBounds.dpiChangeKeepsDragOrigin");
-  const RECT returned = usque::DpiChangedWindowBounds(
+  const RECT returned = gate::DpiChangedWindowBounds(
       moved, surface_default, {100, 80, 1383, 890}, external_default);
   Expect(::EqualRect(&initial, &returned), "windowBounds.mixedDpiRoundTrip");
 
-  const RECT restored = usque::RestoreWindowBounds(suggested, 192, 192, surface,
+  const RECT restored = gate::RestoreWindowBounds(suggested, 192, 192, surface,
                                                    surface_default);
   Expect(::EqualRect(&moved, &restored), "windowBounds.defaultLeavesRoomOnSurface");
 
   // Changing just one dimension makes the window user-sized.
   const RECT resized{100, 80, 1400, 1080};
   const RECT custom_suggestion{-2500, 60, -420, 1660};
-  const RECT custom_move = usque::DpiChangedWindowBounds(
+  const RECT custom_move = gate::DpiChangedWindowBounds(
       resized, external_default, custom_suggestion, surface_default);
   Expect(::EqualRect(&custom_move, &custom_suggestion),
          "windowBounds.customSizeFollowsWindows");
-  const RECT custom = usque::RestoreWindowBounds(
+  const RECT custom = gate::RestoreWindowBounds(
       {-2500, 60, -1200, 1060}, 120, 192, surface);
   Expect(::EqualRect(&custom, &custom_suggestion),
          "windowBounds.customSizeSurvivesMixedDpiRestore");
 
-  const SIZE short_screen = usque::DefaultWindowSize(192, {0, 0, 1600, 1400});
-  const SIZE tiny_screen = usque::DefaultWindowSize(192, {0, 0, 900, 900});
+  const SIZE short_screen = gate::DefaultWindowSize(192, {0, 0, 1600, 1400});
+  const SIZE tiny_screen = gate::DefaultWindowSize(192, {0, 0, 900, 900});
   Expect(short_screen.cy == 1200 && tiny_screen.cx == 900 && tiny_screen.cy == 900,
          "windowBounds.minimumSizeFitsTheWorkArea");
 }
 
 void windowPlacementRoundTripsAndRejectsForeignValues() {
   const std::wstring key =
-      L"Software\\io.github.georgexie2333\\Usque\\placement-test-" +
+      L"Software\\io.github.georgexie2333\\Gate\\placement-test-" +
       std::to_wstring(::GetCurrentProcessId());
-  Expect(!usque::ReadWindowPlacement(HKEY_CURRENT_USER, key.c_str()),
+  Expect(!gate::ReadWindowPlacement(HKEY_CURRENT_USER, key.c_str()),
          "windowPlacement.missing");
 
-  usque::WindowPlacement saved;
+  gate::WindowPlacement saved;
   saved.bounds = {-1800, 60, -400, 1000};
   saved.dpi = 144;
   saved.maximized = true;
   saved.default_size = true;
-  Expect(usque::WriteWindowPlacement(HKEY_CURRENT_USER, key.c_str(), saved),
+  Expect(gate::WriteWindowPlacement(HKEY_CURRENT_USER, key.c_str(), saved),
          "windowPlacement.write");
-  const auto restored = usque::ReadWindowPlacement(HKEY_CURRENT_USER, key.c_str());
+  const auto restored = gate::ReadWindowPlacement(HKEY_CURRENT_USER, key.c_str());
   Expect(restored.has_value() && ::EqualRect(&restored->bounds, &saved.bounds) &&
              restored->dpi == 144 && restored->maximized && restored->default_size,
          "windowPlacement.roundTrip");
 
-  usque::WindowPlacement degenerate;
+  gate::WindowPlacement degenerate;
   degenerate.bounds = {0, 0, 10, 10};
-  Expect(!usque::WriteWindowPlacement(HKEY_CURRENT_USER, key.c_str(), degenerate),
+  Expect(!gate::WriteWindowPlacement(HKEY_CURRENT_USER, key.c_str(), degenerate),
          "windowPlacement.rejectsDegenerateWrite");
 
   HKEY handle = nullptr;
@@ -178,7 +178,7 @@ void windowPlacementRoundTripsAndRejectsForeignValues() {
                               reinterpret_cast<const BYTE*>(legacy),
                               sizeof(legacy)) == ERROR_SUCCESS,
              "windowPlacement.writeLegacy");
-      return usque::ReadWindowPlacement(HKEY_CURRENT_USER, key.c_str());
+      return gate::ReadWindowPlacement(HKEY_CURRENT_USER, key.c_str());
     };
     const auto old_default = read_legacy();
     Expect(old_default && old_default->default_size && old_default->maximized,
@@ -186,9 +186,9 @@ void windowPlacementRoundTripsAndRejectsForeignValues() {
     if (old_default) {
       auto explicit_size = *old_default;
       explicit_size.default_size = false;
-      Expect(usque::WriteWindowPlacement(HKEY_CURRENT_USER, key.c_str(), explicit_size),
+      Expect(gate::WriteWindowPlacement(HKEY_CURRENT_USER, key.c_str(), explicit_size),
              "windowPlacement.writeCustomSize");
-      const auto custom = usque::ReadWindowPlacement(HKEY_CURRENT_USER, key.c_str());
+      const auto custom = gate::ReadWindowPlacement(HKEY_CURRENT_USER, key.c_str());
       Expect(custom && !custom->default_size, "windowPlacement.keepsExplicitSize");
     }
     ++legacy[3];  // One physical pixel wider than the old default.
@@ -200,7 +200,7 @@ void windowPlacementRoundTripsAndRejectsForeignValues() {
                      reinterpret_cast<const BYTE*>(&foreign), sizeof(foreign));
     ::RegCloseKey(handle);
   }
-  Expect(!usque::ReadWindowPlacement(HKEY_CURRENT_USER, key.c_str()),
+  Expect(!gate::ReadWindowPlacement(HKEY_CURRENT_USER, key.c_str()),
          "windowPlacement.rejectsForeignValue");
   ::RegDeleteTreeW(HKEY_CURRENT_USER, key.c_str());
 }
@@ -288,9 +288,9 @@ void malformedCallbacksAndTeamsAreRejected() {
 
 void unregisterDeletesOnlyAssociationPointingAtThisExe() {
   wchar_t key[160]{};
-  swprintf_s(key, L"Software\\io.github.georgexie2333\\Usque\\zt-test-%lu",
+  swprintf_s(key, L"Software\\io.github.georgexie2333\\Gate\\zt-test-%lu",
              ::GetCurrentProcessId());
-  const wchar_t* ours = L"C:\\Usque\\Gate.exe";
+  const wchar_t* ours = L"C:\\Gate\\Gate.exe";
   const wchar_t* other = L"C:\\Program Files\\Cloudflare\\Cloudflare WARP\\"
                          L"Cloudflare WARP.exe";
   Expect(SetWarpProtocolAssociation(HKEY_CURRENT_USER, key, other, true),
@@ -320,12 +320,12 @@ void unregisterDeletesOnlyAssociationPointingAtThisExe() {
 
 void temporaryAssociationRestoresPreviousHandler() {
   const std::wstring fixture =
-      L"Software\\io.github.georgexie2333\\Usque\\zt-temporary-test-" +
+      L"Software\\io.github.georgexie2333\\Gate\\zt-temporary-test-" +
       std::to_wstring(::GetCurrentProcessId());
   const std::wstring key = fixture + L"\\protocol";
-  const std::wstring backup = key + L".UsqueBackup";
-  const std::wstring pending = key + L".UsquePending";
-  const wchar_t* ours = L"C:\\Usque\\Gate.exe";
+  const std::wstring backup = key + L".GateBackup";
+  const std::wstring pending = key + L".GatePending";
+  const wchar_t* ours = L"C:\\Gate\\Gate.exe";
   const wchar_t* other = L"C:\\WARP\\warp.exe";
   const wchar_t* replacement = L"C:\\Other\\handler.exe";
   const auto temporary = [&](bool enabled) {
@@ -608,7 +608,7 @@ void engineEventPipeReportsFatalValidationErrors() {
   reader.join();
   Expect(callback_called,
          "engineEventPipeReportsFatalValidationErrors.callback");
-  Expect(received.error.find("outside the Usque namespace") !=
+  Expect(received.error.find("outside the Gate namespace") !=
              std::string::npos,
          "engineEventPipeReportsFatalValidationErrors.error");
 }
@@ -730,8 +730,8 @@ void engineEventPipeCancellationAndFrameBounds() {
 }
 
 void maintenanceShutdownMessagesAreClassified() {
-  using usque::ClassifyMaintenanceShutdownMessage;
-  using usque::MaintenanceShutdownAction;
+  using gate::ClassifyMaintenanceShutdownMessage;
+  using gate::MaintenanceShutdownAction;
 
   Expect(ClassifyMaintenanceShutdownMessage(WM_QUERYENDSESSION, 0,
                                              ENDSESSION_CLOSEAPP) ==

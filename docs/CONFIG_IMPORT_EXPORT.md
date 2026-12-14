@@ -1,12 +1,12 @@
 # Import and export config.json / 导入与导出 config.json
 
 Gate exports an account as, and imports an account from, the same `config.json`
-that the upstream [usque](https://github.com/Diniboy1123/usque) command line
+that the upstream [the archived Go client](oracle/go) command line
 reads and writes. It works for Consumer WARP® and for experimental
 [Zero Trust](ZERO_TRUST_EXPERIMENTAL.md) accounts, on Windows, Linux, macOS and
 Android.
 
-Gate 导出和导入的账号文件，与上游 usque 命令行读写的 `config.json` 格式一致，
+Gate 导出和导入的账号文件，与上游 gate 命令行读写的 `config.json` 格式一致，
 个人版 WARP® 与实验性 Zero Trust 账号在 Windows、Linux、macOS 和 Android 上均支持。
 以下章节详细说明入口、字段格式、端点导入规则与错误码（正文以英文为主）。
 
@@ -23,7 +23,7 @@ from a source you trust.
 - **Export:** open **Manage accounts → Accounts**, open the account, and choose
   **Export config.json**. Confirm the warning, then choose where to save. The
   suggested name is `config.json`, so the file can be passed directly to
-  `usque -c`. An older Engine that cannot import config.json still writes the
+  `gate -c`. An older Engine that cannot import config.json still writes the
   earlier "WARP login information" format; for it the GUI exports without the
   new confirmation and suggests `gate-warp-secret.json`.
 
@@ -47,7 +47,7 @@ snapshot (`oracle/fixtures/upstream-config.json`).
 | `private_key`, `endpoint_pub_key`, `id`, `access_token`, `ipv4`, `ipv6` | the account's identity | the account's identity |
 | `endpoint_v4`, `endpoint_v6` | the shared endpoint when it is a single custom address pair, otherwise the upstream defaults `162.159.198.1` and `2606:4700:103::` | the account's effective pair: its custom override, else the pair registered with the organization |
 | `endpoint_h2_v4`, `endpoint_h2_v6` | the upstream defaults `162.159.198.2` and `""` | the same pair as `endpoint_v4` and `endpoint_v6` |
-| `zero_trust_team` | not written | the organization's team name. Upstream usque ignores unknown keys; Gate uses this one to recognize the file as an organization account |
+| `zero_trust_team` | not written | the organization's team name. Upstream gate ignores unknown keys; Gate uses this one to recognize the file as an organization account |
 
 Export does not write `license`. The upstream structure has no such key, and
 Gate never stores a License Key in an export. This is a change from the

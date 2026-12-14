@@ -37,11 +37,11 @@ def main() -> int:
                     continue
             status = 124
     if status != 0:
-        agent = Path("/Library/PrivilegedHelperTools/com.usque.agent/gate-agent")
+        agent = Path("/Library/PrivilegedHelperTools/com.gate.agent/gate-agent")
         if agent.is_file():
             print("Test FAILED; attempting administrator recovery for the CI runner", flush=True)
             subprocess.run(  # noqa: S603
-                ["/usr/bin/sudo", "-n", "/bin/launchctl", "bootout", "system/com.usque.agent"],
+                ["/usr/bin/sudo", "-n", "/bin/launchctl", "bootout", "system/com.gate.agent"],
                 check=False,
                 timeout=45,
             )

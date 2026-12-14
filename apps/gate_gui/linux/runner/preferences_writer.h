@@ -7,13 +7,13 @@
 
 // All entry points and completions run on the owning GLib main context. Only
 // immutable serialized preferences cross to the single background writer.
-class UsquePreferencesWriter {
+class GatePreferencesWriter {
  public:
   using Completion = std::function<void(bool)>;
   using Write = std::function<bool(const std::string&)>;
-  explicit UsquePreferencesWriter(std::string path, Write write = {},
+  explicit GatePreferencesWriter(std::string path, Write write = {},
                                   unsigned debounce_ms = 150);
-  ~UsquePreferencesWriter();
+  ~GatePreferencesWriter();
   void Save(std::string contents, Completion completion = {});
   // Drain the latest snapshot without blocking the main loop, including when
   // a prior write is still running. Call before terminating the application.

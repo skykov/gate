@@ -155,8 +155,8 @@ jobs:
           export ANDROID_AVD_HOME="$RUNNER_TEMP/avd"
           mkdir -p "$ANDROID_AVD_HOME"
           echo no | "$android_sdk/cmdline-tools/latest/bin/avdmanager" create avd \
-            --name usque-e2e --package "$IMAGE" --device "$PROFILE" --force
-          config="$ANDROID_AVD_HOME/usque-e2e.avd/config.ini"
+            --name gate-e2e --package "$IMAGE" --device "$PROFILE" --force
+          config="$ANDROID_AVD_HOME/gate-e2e.avd/config.ini"
           test -f "$config"
           {
             echo "hw.keyboard=yes"
@@ -170,7 +170,7 @@ jobs:
           test -s "$HOME/.android/adbkey" || "$adb" keygen "$HOME/.android/adbkey"
           test -s "$HOME/.android/adbkey.pub"
           "$adb" start-server
-          nohup "$android_sdk/emulator/emulator" -avd usque-e2e -no-window -no-audio \
+          nohup "$android_sdk/emulator/emulator" -avd gate-e2e -no-window -no-audio \
             -no-boot-anim -no-snapshot -no-metrics -gpu swiftshader_indirect -accel on \
             -camera-back none -camera-front none > "$RUNNER_TEMP/emulator.log" 2>&1 &
           emulator_pid=$!

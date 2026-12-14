@@ -123,7 +123,7 @@
   },
   "artifacts": [
     {
-      "name": "usque-v0.3.3-macos-arm64.dmg",
+      "name": "gate-v0.3.3-macos-arm64.dmg",
       "size": 235598843,
       "sha256": "e5cb1b8ac951bdc4f906cee5b4938855b1f8e102caab5082ea0e83c41485cf96",
       "architecture": "arm64",
@@ -140,7 +140,7 @@
       "cef_component_sha256": "ee7aa8b990b064758dadcc3b60d66eaa294265f213e0d64b5d67998ca8a6d693"
     },
     {
-      "name": "usque-v0.3.3-macos-x86_64.dmg",
+      "name": "gate-v0.3.3-macos-x86_64.dmg",
       "size": 258911418,
       "sha256": "796301fd22089865b369253f166d5ea99bd079a78f0638e6a2b2ff160af14c04",
       "architecture": "x86_64",

@@ -30,7 +30,7 @@ the app.
 The interactive installer:
 
 - asks for administrator approval to install the Agent service (`gate-agent.exe`,
-  service name `UsqueAgent`, display name "Gate Agent");
+  service name `GateAgent`, display name "Gate Agent");
 - lets you choose the install directory;
 - installs the GUI, unprivileged engine, Agent, official Wintun DLL, and Start Menu shortcut;
 - keeps that directory on a major upgrade;

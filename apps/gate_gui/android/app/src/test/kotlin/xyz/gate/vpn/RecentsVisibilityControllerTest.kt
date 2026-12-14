@@ -27,8 +27,8 @@ class RecentsVisibilityControllerTest {
 
     private class Task(
         override val id: Int,
-        override val rootPackage: String? = "usque",
-        override val rootClassName: String? = "usque.MainActivity",
+        override val rootPackage: String? = "gate",
+        override val rootClassName: String? = "gate.MainActivity",
         excluded: Boolean = false,
     ) : RecentsVisibilityController.Task {
         private var hidden = excluded
@@ -46,8 +46,8 @@ class RecentsVisibilityControllerTest {
     private class Host(
         val entries: MutableList<Task> = mutableListOf(Task(1)),
     ) : RecentsVisibilityController.Host {
-        override val packageName = "usque"
-        override val activityClassName = "usque.MainActivity"
+        override val packageName = "gate"
+        override val activityClassName = "gate.MainActivity"
         override val currentTaskId = 1
 
         override fun tasks(): List<RecentsVisibilityController.Task> = entries
@@ -59,7 +59,7 @@ class RecentsVisibilityControllerTest {
         val host = Host()
         val second = Task(2)
         val foreign = Task(3, rootPackage = "browser")
-        val otherActivity = Task(4, rootClassName = "usque.OtherActivity")
+        val otherActivity = Task(4, rootClassName = "gate.OtherActivity")
         host.entries += listOf(second, foreign, otherActivity)
         val controller = RecentsVisibilityController(preferences, host)
         assertFalse(controller.restore())
@@ -136,7 +136,7 @@ class RecentsVisibilityControllerTest {
 
     @Test
     fun atomicPreferenceSurvivesReopenAndClearRestoresVisibleTask() {
-        val root = Files.createTempDirectory("usque-recents-test").toFile()
+        val root = Files.createTempDirectory("gate-recents-test").toFile()
         try {
             val file = java.io.File(root, "ui.json")
 

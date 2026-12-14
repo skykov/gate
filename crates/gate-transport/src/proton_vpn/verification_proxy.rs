@@ -218,7 +218,7 @@ async fn serve(
     if network.control_generation() != Some(generation) {
         return reply(&mut stream, "502 Underlay Changed", "", "").await;
     }
-    let probe_host = format!("{}.usque-proton-proxy.invalid", config.nonce);
+    let probe_host = format!("{}.gate-proton-proxy.invalid", config.nonce);
     if request.method == "CONNECT" && request.target == format!("{probe_host}:443") {
         seen.store(true, Ordering::Release);
         return reply(&mut stream, "502 Probe Complete", "", "").await;
@@ -241,7 +241,7 @@ async fn serve(
             "200 OK",
             "",
             &format!(
-                "<!doctype html><script>location.replace('usque-proxy-ready://{}/{}')</script>",
+                "<!doctype html><script>location.replace('gate-proxy-ready://{}/{}')</script>",
                 config.nonce,
                 Sha256::digest(config.password.as_bytes())
                     .iter()

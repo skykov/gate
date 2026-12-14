@@ -1,4 +1,4 @@
-//! Import and export of the upstream usque `config.json` for the Android
+//! Import and export of the upstream gate `config.json` for the Android
 //! bridge.
 //!
 //! Kotlin owns the encrypted identity records and the commit journal. This

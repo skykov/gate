@@ -31,7 +31,7 @@ class DesktopPluginTests(unittest.TestCase):
             'set(CMAKE_MODULE_PATH "${CMAKE_CURRENT_SOURCE_DIR}/modules" ${CMAKE_MODULE_PATH})\n'
             f'include("{POLICY.as_posix()}")\n'
             "if(USE_DESKTOP_POLICY)\n"
-            '  usque_add_desktop_plugins("${CMAKE_CURRENT_SOURCE_DIR}/generated_plugins.cmake")\n'
+            '  gate_add_desktop_plugins("${CMAKE_CURRENT_SOURCE_DIR}/generated_plugins.cmake")\n'
             "else()\n"
             '  include("${CMAKE_CURRENT_SOURCE_DIR}/generated_plugins.cmake")\n'
             "endif()\n"
@@ -105,10 +105,10 @@ class DesktopPluginTests(unittest.TestCase):
     def test_other_missing_required_dependencies_still_fail(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            self.fixture(root, "find_package(UsqueMissingRequiredPlugin REQUIRED)\n")
+            self.fixture(root, "find_package(GateMissingRequiredPlugin REQUIRED)\n")
             result = self.configure(root, policy=True)
             self.assertNotEqual(result.returncode, 0)
-            self.assertIn("UsqueMissingRequiredPlugin", result.stderr)
+            self.assertIn("GateMissingRequiredPlugin", result.stderr)
 
     def test_windows_install_removes_only_the_obsolete_jni_dll(self) -> None:
         with tempfile.TemporaryDirectory() as directory:
@@ -116,7 +116,7 @@ class DesktopPluginTests(unittest.TestCase):
             self.fixture(root, "")
             with (root / "CMakeLists.txt").open("a", encoding="utf-8") as source:
                 source.write(
-                    'usque_remove_stale_windows_jni("${CMAKE_CURRENT_BINARY_DIR}/bundle")\n'
+                    'gate_remove_stale_windows_jni("${CMAKE_CURRENT_BINARY_DIR}/bundle")\n'
                 )
             result = self.configure(root, policy=True)
             self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
@@ -148,13 +148,13 @@ class DesktopPluginIntegrationTests(unittest.TestCase):
                 )
                 self.assertIn('include("../native/desktop_plugins.cmake")', source)
                 self.assertIn(
-                    'usque_add_desktop_plugins("${CMAKE_CURRENT_SOURCE_DIR}/flutter/generated_plugins.cmake")',
+                    'gate_add_desktop_plugins("${CMAKE_CURRENT_SOURCE_DIR}/flutter/generated_plugins.cmake")',
                     source,
                 )
                 self.assertNotIn("include(flutter/generated_plugins.cmake)", source)
                 if platform == "windows":
                     self.assertIn(
-                        'usque_remove_stale_windows_jni("${INSTALL_BUNDLE_LIB_DIR}")', source
+                        'gate_remove_stale_windows_jni("${INSTALL_BUNDLE_LIB_DIR}")', source
                     )
 
 

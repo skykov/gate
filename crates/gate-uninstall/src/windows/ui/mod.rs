@@ -54,7 +54,7 @@ mod layout;
 use draw::*;
 use layout::*;
 
-const CLASS: &str = "Usque.UninstallWizard";
+const CLASS: &str = "Gate.UninstallWizard";
 const TITLE: i32 = 101;
 const BODY: i32 = 102;
 const CHECK: i32 = 103;
@@ -76,8 +76,8 @@ const TIMER: usize = 1;
 /// Repaints only the custom-drawn progress bar while it animates.
 const ANIMATION: usize = 2;
 const WM_RESTART_ABORTED: u32 = WM_APP + 36;
-const PAINT_PROPERTY: &str = "Usque.UninstallPaint";
-const THEME_REQUEST_PROPERTY: &str = "Usque.UninstallThemeRequest";
+const PAINT_PROPERTY: &str = "Gate.UninstallPaint";
+const THEME_REQUEST_PROPERTY: &str = "Gate.UninstallThemeRequest";
 // Winuser.h SS_TYPEMASK/SS_RIGHT/SS_OWNERDRAW. windows-sys groups these immutable
 // control-style constants under the unrelated SystemServices feature.
 const STATIC_TYPE_MASK: u32 = 0x1f;

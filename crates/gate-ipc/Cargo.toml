@@ -1,6 +1,6 @@
 [package]
 name = "gate-ipc"
-description = "Versioned protobuf control protocol for Usque processes"
+description = "Versioned protobuf control protocol for Gate processes"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

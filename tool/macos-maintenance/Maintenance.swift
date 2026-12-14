@@ -53,7 +53,7 @@ struct MacExpectedPackage: Codable {
   func validate(installedVersion: String) throws {
     guard try MacReleaseVersion(version) > MacReleaseVersion(installedVersion),
       ["arm64", "x86_64"].contains(variant),
-      name == "usque-v\(version)-macos-\(variant).dmg",
+      name == "gate-v\(version)-macos-\(variant).dmg",
       size > 0, size <= 512 * 1024 * 1024,
       sha256.count == 64, sha256.utf8.allSatisfy({ (48...57).contains($0) || (97...102).contains($0) })
     else { throw MacMaintenanceError.invalidMetadata }
@@ -182,7 +182,7 @@ struct MacBundleIdentity {
       let identifier = info["CFBundleIdentifier"] as? String,
       let version = info["CFBundleShortVersionString"] as? String
     else { throw MacMaintenanceError.invalidInstallation }
-    if let releaseVersion = info["UsqueReleaseVersion"] {
+    if let releaseVersion = info["GateReleaseVersion"] {
       guard let exactVersion = releaseVersion as? String, exactVersion == version
       else { throw MacMaintenanceError.invalidInstallation }
     }

@@ -28,7 +28,7 @@ def macho(
             "<II16sQQQQIIII", 0x19, 152, b"__TEXT", 0, pos + 1, 0, pos + 1, 5, 5, 1, 0
         )
         command += struct.pack(
-            "<16s16sQQ8I", b"__usque_tun", b"__TEXT", pos, 1, pos, 0, 0, 0, 0, 0, 0, 0
+            "<16s16sQQ8I", b"__gate_tun", b"__TEXT", pos, 1, pos, 0, 0, 0, 0, 0, 0, 0
         )
         commands += 1
         payload = b"\x01"
@@ -71,7 +71,7 @@ def symlink_fixture(link: Path, target: str | Path, *, directory: bool = False) 
 
 def flutter_fixture(app: Path, architecture="arm64") -> None:
     for relative in (
-        "MacOS/Usque",
+        "MacOS/Gate",
         "Frameworks/App.framework/Versions/A/App",
         "Frameworks/FlutterMacOS.framework/Versions/A/FlutterMacOS",
     ):
@@ -87,7 +87,7 @@ def flutter_fixture(app: Path, architecture="arm64") -> None:
 
 
 def prototype_fixture(app: Path, architecture="arm64") -> None:
-    write(app / "Contents/MacOS/usque-macos-control", macho(architecture))
+    write(app / "Contents/MacOS/gate-macos-control", macho(architecture))
     for suffix, name in macos_package.PROVIDERS.items():
         path = app / (
             f"Contents/Library/SystemExtensions/{macos_package.IDENTIFIER}."
@@ -141,10 +141,10 @@ class MacOSPackageTests(unittest.TestCase):
             info = plistlib.loads((packaged / "Contents/Info.plist").read_bytes())
             self.assertEqual(info["CFBundleShortVersionString"], "0.3.6")
             self.assertEqual(info["CFBundleVersion"], "32")
-            self.assertEqual(info["UsqueReleaseVersion"], "0.3.6-beta.1")
+            self.assertEqual(info["GateReleaseVersion"], "0.3.6-beta.1")
             self.assertEqual(
                 macos_release.check_source(packaged, "arm64", "v0.3.6-beta.1", "32"),
-                "usque-v0.3.6-beta.1-macos-arm64.dmg",
+                "gate-v0.3.6-beta.1-macos-arm64.dmg",
             )
             for tag, build in [("v0.3.6", "32"), ("v0.3.6-beta.2", "32"), ("v0.3.6-beta.1", "31")]:
                 with (
@@ -191,16 +191,16 @@ class MacOSPackageTests(unittest.TestCase):
             self.assertFalse(manifest["production_capable"])
             self.assertEqual(manifest["validation"]["system_utun_network_acceptance"], "not_run")
             self.assertTrue(
-                (root / "out/usque-v0.3.5-macos-arm64-tun-test.manifest.json").is_file()
+                (root / "out/gate-v0.3.5-macos-arm64-tun-test.manifest.json").is_file()
             )
 
     def test_names_are_architecture_specific_and_reject_path_injection(self) -> None:
         self.assertEqual(
-            macos_package.artifact_name("0.3.3", "arm64"), "usque-v0.3.3-macos-arm64.dmg"
+            macos_package.artifact_name("0.3.3", "arm64"), "gate-v0.3.3-macos-arm64.dmg"
         )
         self.assertEqual(
             macos_package.artifact_name("0.3.4-beta.1", "x86_64"),
-            "usque-v0.3.4-beta.1-macos-x86_64.dmg",
+            "gate-v0.3.4-beta.1-macos-x86_64.dmg",
         )
         for version, architecture in (
             ("../0.3.3", "arm64"),
@@ -286,8 +286,8 @@ class MacOSPackageTests(unittest.TestCase):
             self.assertTrue(compatibility.is_symlink())
             self.assertEqual(compatibility.resolve().parent.name, "MacOS")
             self.assertEqual(compatibility.read_bytes(), engine.read_bytes())
-            self.assertTrue((destination / "Contents/Helpers/usque-macos-control").is_file())
-            write(destination / "Contents/Helpers/usque-macos-control", macho("x86_64"))
+            self.assertTrue((destination / "Contents/Helpers/gate-macos-control").is_file())
+            write(destination / "Contents/Helpers/gate-macos-control", macho("x86_64"))
             with self.assertRaises(ValueError):
                 macos_package.inspect_bundle(destination, "arm64")
 
@@ -323,9 +323,9 @@ class MacOSPackageTests(unittest.TestCase):
             info_path = output / "Gate.app/Contents/Info.plist"
             info = plistlib.loads(info_path.read_bytes())
             for key in (
-                "UsqueProductionCapable",
-                "UsqueAutomaticInstallationEnabled",
-                "UsqueSignedPrototype",
+                "GateProductionCapable",
+                "GateAutomaticInstallationEnabled",
+                "GateSignedPrototype",
             ):
                 for value in (True, 0, None):
                     with self.subTest(key=key, value=value):
@@ -381,7 +381,7 @@ class MacOSPackageTests(unittest.TestCase):
                 self.assertFalse(manifest["automatic_installation_enabled"])
                 packaged = root / "output/Gate.app"
                 self.assertEqual(
-                    (packaged / "Contents/Helpers/usque-maintenance").read_bytes(),
+                    (packaged / "Contents/Helpers/gate-maintenance").read_bytes(),
                     maintenance.read_bytes(),
                 )
                 other = "arm64" if architecture == "x86_64" else "x86_64"
@@ -454,7 +454,7 @@ class MacOSPackageTests(unittest.TestCase):
                 macos_package.inspect_bundle(destination, "arm64")
             stale.rmdir()
             for path in macos_package.required_files(destination):
-                if path.parent.name == "MacOS" or path.name == "usque-macos-control":
+                if path.parent.name == "MacOS" or path.name == "gate-macos-control":
                     for mode in (0o644, 0o744, 0o645):
                         path.chmod(mode)
                         with self.subTest(non_executable=path.name, mode=mode):
@@ -488,7 +488,7 @@ class MacOSPackageTests(unittest.TestCase):
             with patch.object(macos_package, "run", side_effect=tool):
                 macos_package._thin_and_sign(app, "x86_64")
             signed = [args[-1] for args in operations if "--sign" in args]
-            self.assertNotIn(app / "Contents/MacOS/Usque", signed)
+            self.assertNotIn(app / "Contents/MacOS/Gate", signed)
             self.assertNotIn(principal, signed)
             self.assertLess(signed.index(app / "Contents/MacOS/gate-engine"), signed.index(app))
             self.assertLess(signed.index(nested / "Contents/MacOS/sidecar"), signed.index(nested))

@@ -91,7 +91,7 @@ impl Backend for NativeBackend {
         if let Some(auth) = authorization.as_ref() {
             auth.require_network_right(interactive)?;
         }
-        let name = CFString::new("Usque system proxy");
+        let name = CFString::new("Gate system proxy");
         // SAFETY: the CFString and optional authorization reference remain live
         // while the owned preferences session is created. A fresh Engine's
         // background recovery has no authorization reference or prompt.
@@ -310,7 +310,7 @@ fn read_services(prefs: Ref) -> Result<Vec<NativeService>> {
 /// in their native dictionary; transient UTF-8 hashing buffers are zeroized.
 fn pac_fingerprint(dictionary: &CFDictionary<CFString, CFType>) -> Result<String> {
     let mut hash = Sha256::new();
-    hash.update(b"usque-macos-proxy-pac-v1\0");
+    hash.update(b"gate-macos-proxy-pac-v1\0");
     for key in ["ProxyAutoConfigURLString", "ProxyAutoConfigJavaScript"] {
         hash.update(key.as_bytes());
         match dictionary.find(CFString::new(key)) {
@@ -439,7 +439,7 @@ mod host_observation {
     #[test]
     #[ignore = "requires readable macOS network services; read-only host observation"]
     fn reads_current_services_and_constructs_a_loopback_proxy_plan_without_writing() {
-        let name = CFString::new("Usque read-only acceptance");
+        let name = CFString::new("Gate read-only acceptance");
         // SAFETY: this Create-rule object stays live while inspecting services.
         let prefs = Owned::new(unsafe {
             SCPreferencesCreate(ptr::null(), name.as_concrete_TypeRef(), ptr::null())

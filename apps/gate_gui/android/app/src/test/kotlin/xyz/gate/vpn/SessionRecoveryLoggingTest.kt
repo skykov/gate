@@ -104,7 +104,7 @@ class SessionRecoveryLoggingTest {
     fun bothRecoveryTriggersKeepTheRetiringScopeThroughDelayedCleanup() {
         for (physicalChange in listOf(false, true)) {
             for (confirmed in listOf(false, true)) {
-                val directory = Files.createTempDirectory("usque-recovery-log-test").toFile()
+                val directory = Files.createTempDirectory("gate-recovery-log-test").toFile()
                 try {
                     val h = Harness(directory)
                     val admitted =
@@ -142,7 +142,7 @@ class SessionRecoveryLoggingTest {
 
     @Test
     fun anotherRecoveryCannotReplaceAnOlderStopScopeOrCleanupResult() {
-        val directory = Files.createTempDirectory("usque-recovery-log-overlap-test").toFile()
+        val directory = Files.createTempDirectory("gate-recovery-log-overlap-test").toFile()
         try {
             val h = Harness(directory)
             h.recovery.failed(true, 8, true)

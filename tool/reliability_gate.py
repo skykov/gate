@@ -76,18 +76,18 @@ ENVIRONMENT_BY_GATE_PREFIX = {
     "performance.": "performance_lab",
 }
 REPORT_ARTIFACT_ENVIRONMENTS = {
-    "usque-reliability-report-linux": "linux_snapshot_vm",
-    "usque-reliability-report-windows": "windows_snapshot_vm",
-    "usque-reliability-report-android": "android_physical_device",
-    "usque-reliability-report-network": "independent_network_observer",
-    "usque-reliability-report-performance": "performance_lab",
+    "gate-reliability-report-linux": "linux_snapshot_vm",
+    "gate-reliability-report-windows": "windows_snapshot_vm",
+    "gate-reliability-report-android": "android_physical_device",
+    "gate-reliability-report-network": "independent_network_observer",
+    "gate-reliability-report-performance": "performance_lab",
 }
 RUNNER_CLASS_BY_ENVIRONMENT = {
-    "linux_snapshot_vm": "usque-linux-snapshot-vm",
-    "windows_snapshot_vm": "usque-snapshot-vm",
-    "android_physical_device": "usque-android-device",
-    "independent_network_observer": "usque-network-observer",
-    "performance_lab": "usque-performance-lab",
+    "linux_snapshot_vm": "gate-linux-snapshot-vm",
+    "windows_snapshot_vm": "gate-snapshot-vm",
+    "android_physical_device": "gate-android-device",
+    "independent_network_observer": "gate-network-observer",
+    "performance_lab": "gate-performance-lab",
 }
 MAX_STRUCTURED_EVIDENCE_BYTES = 64 * 1024 * 1024
 MAX_RESTRICTED_PCAP_BYTES = 2 * 1024 * 1024 * 1024

@@ -290,7 +290,7 @@ mod windows_probe {
         } else {
             let options = RegistrationOptions {
                 terms_accepted: true,
-                device_name: Some("Usque temporary speed test".into()),
+                device_name: Some("Gate temporary speed test".into()),
                 ..RegistrationOptions::default()
             };
             let identity = ConsumerRegistrationClient::new()?

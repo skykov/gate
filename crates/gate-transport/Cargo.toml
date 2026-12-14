@@ -1,6 +1,6 @@
 [package]
 name = "gate-transport"
-description = "MASQUE transports and user-space proxy data plane for Usque"
+description = "MASQUE transports and user-space proxy data plane for Gate"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

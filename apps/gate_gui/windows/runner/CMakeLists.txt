@@ -52,7 +52,7 @@ include("${CMAKE_CURRENT_SOURCE_DIR}/webview2_sdk.cmake")
 
 add_dependencies(${BINARY_NAME} flutter_assemble)
 
-add_executable(usque_zero_trust_test
+add_executable(gate_zero_trust_test
   "engine_ipc.cpp"
   "maintenance_shutdown.cpp"
   "shell_integration.cpp"
@@ -62,33 +62,33 @@ add_executable(usque_zero_trust_test
   "zero_trust_protocol.cpp"
   "zero_trust_windows_test.cpp"
 )
-set_target_properties(usque_zero_trust_test PROPERTIES
+set_target_properties(gate_zero_trust_test PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tests"
 )
-apply_standard_settings(usque_zero_trust_test)
-target_compile_definitions(usque_zero_trust_test PRIVATE "NOMINMAX")
-target_link_libraries(usque_zero_trust_test PRIVATE "advapi32.lib" "user32.lib")
-target_link_libraries(usque_zero_trust_test PRIVATE "shell32.lib" "ole32.lib" "propsys.lib" "shlwapi.lib")
-target_include_directories(usque_zero_trust_test PRIVATE "${CMAKE_SOURCE_DIR}")
+apply_standard_settings(gate_zero_trust_test)
+target_compile_definitions(gate_zero_trust_test PRIVATE "NOMINMAX")
+target_link_libraries(gate_zero_trust_test PRIVATE "advapi32.lib" "user32.lib")
+target_link_libraries(gate_zero_trust_test PRIVATE "shell32.lib" "ole32.lib" "propsys.lib" "shlwapi.lib")
+target_include_directories(gate_zero_trust_test PRIVATE "${CMAKE_SOURCE_DIR}")
 
-add_executable(usque_proton_verification_test
+add_executable(gate_proton_verification_test
   "../../native/proton_verification_test.cc")
-set_target_properties(usque_proton_verification_test PROPERTIES
+set_target_properties(gate_proton_verification_test PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tests")
-apply_standard_settings(usque_proton_verification_test)
-target_compile_features(usque_proton_verification_test PRIVATE cxx_std_17)
+apply_standard_settings(gate_proton_verification_test)
+target_compile_features(gate_proton_verification_test PRIVATE cxx_std_17)
 
 # Actual cross-origin WebView2 regression. Synthetic HTTPS responses only;
 # explicitly built/run, never installed into the application bundle.
-add_executable(usque_proton_webview_test EXCLUDE_FROM_ALL
+add_executable(gate_proton_webview_test EXCLUDE_FROM_ALL
   "proton_verification_webview_test.cpp")
-set_target_properties(usque_proton_webview_test PROPERTIES
+set_target_properties(gate_proton_webview_test PROPERTIES
   RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/tests")
-apply_standard_settings(usque_proton_webview_test)
-target_compile_definitions(usque_proton_webview_test PRIVATE "NOMINMAX")
-target_include_directories(usque_proton_webview_test SYSTEM PRIVATE
+apply_standard_settings(gate_proton_webview_test)
+target_compile_definitions(gate_proton_webview_test PRIVATE "NOMINMAX")
+target_include_directories(gate_proton_webview_test SYSTEM PRIVATE
   "${GATE_WEBVIEW2_ROOT}/build/native/include"
   "${FLUTTER_MANAGED_DIR}/ephemeral/cpp_client_wrapper/include")
-target_link_libraries(usque_proton_webview_test PRIVATE
+target_link_libraries(gate_proton_webview_test PRIVATE
   "${GATE_WEBVIEW2_ROOT}/build/native/${GATE_WEBVIEW2_ARCH}/WebView2LoaderStatic.lib"
   "bcrypt.lib" "advapi32.lib" "ole32.lib" "oleaut32.lib" "user32.lib" "shlwapi.lib" "version.lib" "ws2_32.lib" "windowsapp.lib")

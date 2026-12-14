@@ -13,7 +13,7 @@ class ServiceLogContextTest {
         val oldId = "123e4567-e89b-42d3-a456-426614174000"
         val previous = ServiceLogContext(oldId, 4, 8)
         val requested = previous.replacementRequest(5, 9)
-        val directory = Files.createTempDirectory("usque-replacement-log-test").toFile()
+        val directory = Files.createTempDirectory("gate-replacement-log-test").toFile()
         try {
             val store = AndroidLogStore(directory, Executor(Runnable::run))
 

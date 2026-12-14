@@ -3,24 +3,24 @@
   xmlns="http://wixtoolset.org/schemas/v4/wxl"
   Culture="id-ID">
   <String
-    Id="UsqueRemoveDataTitle"
+    Id="GateRemoveDataTitle"
     Value="Opsi pencopotan" />
   <String
-    Id="UsqueRemoveDataDescription"
+    Id="GateRemoveDataDescription"
     Value="Pilih apakah data disimpan untuk instalasi ulang nanti." />
   <String
-    Id="UsqueRemoveDataCheckbox"
+    Id="GateRemoveDataCheckbox"
     Value="Hapus profil, pengaturan, log, cache, dan identitas WARP pengguna Windows ini." />
   <String
-    Id="UsqueRemoveDataWarning"
+    Id="GateRemoveDataWarning"
     Value="Ini tidak dapat dibatalkan. Biarkan opsi tidak dicentang untuk menyimpan data lokal. Pengguna Windows lain tidak terpengaruh." />
   <String
-    Id="UsqueRepairTitle"
+    Id="GateRepairTitle"
     Value="Perbaikan tidak didukung" />
   <String
-    Id="UsqueRepairDescription"
-    Value="Perbaikan dapat mengganggu status pemulihan jaringan istimewa. Pilih Hapus untuk mencopot Usque, lalu pasang lagi; data pengguna disimpan kecuali Anda secara eksplisit memilih penghapusan. Pemasangan rilis yang lebih baru juga didukung." />
+    Id="GateRepairDescription"
+    Value="Perbaikan dapat mengganggu status pemulihan jaringan istimewa. Pilih Hapus untuk mencopot Gate, lalu pasang lagi; data pengguna disimpan kecuali Anda secara eksplisit memilih penghapusan. Pemasangan rilis yang lebih baru juga didukung." />
   <String
-    Id="UsqueRepairOk"
+    Id="GateRepairOk"
     Value="OK" />
 </WixLocalization>

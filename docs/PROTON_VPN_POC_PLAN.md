@@ -210,7 +210,7 @@ PoC 可显式选择普通 HTTPS 直连来验证控制协议，也可通过已有
 | 后台任务 | [warp_wireguard.rs](../crates/gate-transport/src/warp_wireguard.rs) | 参考其临时/已有 underlay、取消、清理机制，新增独立 Proton manager |
 | 加密配置库 | [chain_exit/store.rs](../crates/gate-core/src/chain_exit/store.rs) | 复用配置加密与导入；另建账号 session/刷新/到期模型 |
 | Desktop / Android | [Engine 接线](../crates/gate-engine/src/warp_wireguard.rs)、[Android 接线](../crates/gate-android/src/warp_wireguard.rs) | 参考异步任务结构接入共享 Rust 控制面 |
-| IPC | [control.proto](../proto/usque/v1/control.proto) | 追加字段和状态；保持既有字段编号，敏感值不进入状态/诊断 |
+| IPC | [control.proto](../proto/gate/v1/control.proto) | 追加字段和状态；保持既有字段编号，敏感值不进入状态/诊断 |
 | Flutter | [来源模型](../apps/gate_gui/lib/models/chain_exit_models.dart)、[链式代理页面](../apps/gate_gui/lib/screens/chain_proxy_screen.dart)、[现有生成面板](../apps/gate_gui/lib/widgets/warp_wireguard_panel.dart) | 使用既有主题/组件增加身份、验证等待、节点与授权状态 |
 
 一个已确认的接口缺口：`InternalNetwork::request_https` 当前返回成功正文，

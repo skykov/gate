@@ -1,4 +1,4 @@
-# PSScriptAnalyzer settings for Usque tool scripts.
+# PSScriptAnalyzer settings for Gate tool scripts.
 # Warning and Error severities block. PSUseCorrectCasing emits Information, so
 # check_source.ps1 and CI run that selected rule separately and block its findings.
 # Fixed module version: PSScriptAnalyzer 1.25.0

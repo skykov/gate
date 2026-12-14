@@ -138,7 +138,7 @@ runtime categories prevent treating this selection as a complete AOT sum.
 | Dart attribution | Windows x64 bytes | Android arm64 bytes |
 | --- | ---: | ---: |
 | `package:flutter` | 3,830,186 | 3,399,033 |
-| `package:usque` | 1,134,928 | 934,922 |
+| `package:gate` | 1,134,928 | 934,922 |
 | `dart:mixin_deduplication` | 382,108 | 349,841 |
 | `package:flutter_localizations` | 291,257 | 235,162 |
 | `package:vector_graphics_compiler` | 189,390 | 166,383 |

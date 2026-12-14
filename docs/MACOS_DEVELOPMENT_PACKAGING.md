@@ -26,8 +26,8 @@ changes do not change those binaries.
 
 | Architecture | Development DMG | SHA-256 |
 | --- | --- | --- |
-| Apple Silicon | [arm64](https://github.com/JustinL330/gate-app/releases/download/macos-dev-v0.3.3-compact-12636756/usque-v0.3.3-macos-arm64.dmg) | `7ed984597567d538431320879503269ff7d763633aefc50950fe0d02ae692f86` |
-| Intel | [x86_64](https://github.com/JustinL330/gate-app/releases/download/macos-dev-v0.3.3-compact-12636756/usque-v0.3.3-macos-x86_64.dmg) | `65abfe884a47727a956b9fab64087764d317f27ed89e64e842210cffe1e612ac` |
+| Apple Silicon | [arm64](https://github.com/JustinL330/gate-app/releases/download/macos-dev-v0.3.3-compact-12636756/gate-v0.3.3-macos-arm64.dmg) | `7ed984597567d538431320879503269ff7d763633aefc50950fe0d02ae692f86` |
+| Intel | [x86_64](https://github.com/JustinL330/gate-app/releases/download/macos-dev-v0.3.3-compact-12636756/gate-v0.3.3-macos-x86_64.dmg) | `65abfe884a47727a956b9fab64087764d317f27ed89e64e842210cffe1e612ac` |
 
 These packages predate removal of macOS Proton guest registration and the embedded
 browser. They still contain CEF and do not represent the current source. No new
@@ -72,8 +72,8 @@ hardware. Builds serialize access to Flutter's shared build directory.
 The output directory is `build/macos-development/<architecture>/`:
 
 - `Gate.app`
-- `usque-v<version>-macos-arm64.dmg` or
-  `usque-v<version>-macos-x86_64.dmg`
+- `gate-v<version>-macos-arm64.dmg` or
+  `gate-v<version>-macos-x86_64.dmg`
 - A SHA-256 file, development manifest, and SPDX 2.3 file inventory.
 
 The disk image contains the app, an Applications folder link and a development
@@ -119,7 +119,7 @@ signatures without account-related entitlements. Every included Mach-O slice is
 inspected before/after stripping and signing, and the final bundle passes strict
 code-signature validation. Passing integrity checks does not demonstrate TUN safety.
 
-`UsqueAgentServiceIncluded` and `UsqueNetworkPrototypeIncluded` identify the
+`GateAgentServiceIncluded` and `GateNetworkPrototypeIncluded` identify the
 selected route in bundle metadata and the generated manifest. The historical
 `tool/macos-maintenance` updater is separate from the new
 `tool/macos-agent` administrator service maintenance tool. See the Agent document

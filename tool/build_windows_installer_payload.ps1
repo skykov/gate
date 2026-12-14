@@ -85,7 +85,7 @@ New-Item `
     -Force | Out-Null
 
 $displayVersion = $Version.TrimStart("v")
-$baseMsiPath = Join-Path $outputRoot "usque-v$displayVersion-windows-$Variant.msi"
+$baseMsiPath = Join-Path $outputRoot "gate-v$displayVersion-windows-$Variant.msi"
 $productCode = ([guid]::NewGuid()).ToString("D").ToUpperInvariant()
 $buildMsi = Join-Path $PSScriptRoot "build_windows_msi.ps1"
 $commonArguments = @{
@@ -115,7 +115,7 @@ foreach ($culture in $localizedCultures) {
 
     $localizedMsiPath = Join-Path `
         $localizedOutput `
-        "usque-v$displayVersion-windows-$Variant-$culture.msi"
+        "gate-v$displayVersion-windows-$Variant-$culture.msi"
     if (-not (Test-Path -LiteralPath $localizedMsiPath -PathType Leaf)) {
         throw "Localized MSI was not produced for $culture`: $localizedMsiPath"
     }

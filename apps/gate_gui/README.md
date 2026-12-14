@@ -183,7 +183,7 @@ Android 被动绑定已受理但始终未提供控制端点时，尚未发送的
 
 ## Linux desktop
 
-The production entry point is `lib/main.dart`; the Linux runner builds `usque`
+The production entry point is `lib/main.dart`; the Linux runner builds `gate`
 with the application ID `xyz.gate.vpn`. It launches the real
 Engine through a private Unix socket and verifies the connected process UID and
 PID. Engine configuration, cache and state use XDG directories; credentials
@@ -209,7 +209,7 @@ that metadata independently before installation. Cancellation remains retryable.
 
 `lib/main_preview.dart` remains a separate debug-only simulated application with
 its own ID and in-memory state. It cannot register production native shell or
-Engine channels. Never package its `usque_ui_preview` binary. Required safe
+Engine channels. Never package its `gate_ui_preview` binary. Required safe
 checks and unavailable Windows/isolated checks are recorded separately in
 [CONTRIBUTING.md](../../CONTRIBUTING.md).
 

@@ -517,7 +517,7 @@ class _Banner extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    'Usque',
+                    'Gate',
                     style: TextStyle(
                       fontFamily: GateFonts.display,
                       fontWeight: FontWeight.w700,
@@ -620,7 +620,7 @@ class _SocialPreview extends StatelessWidget {
                       const GateLogo(size: 96),
                       const SizedBox(width: 24),
                       Text(
-                        'Usque',
+                        'Gate',
                         style: TextStyle(
                           fontFamily: GateFonts.display,
                           fontWeight: FontWeight.w700,

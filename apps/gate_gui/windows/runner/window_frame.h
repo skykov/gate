@@ -14,7 +14,7 @@ class BinaryMessenger;
 // The caption is painted by Flutter. Hit-testing stays native so Windows
 // keeps move, snap, resize, and the Win11 maximize flyout. Close still goes
 // through WM_CLOSE so the tray "close to tray" path is unchanged.
-namespace usque {
+namespace gate {
 
 // Painted caption geometry, in logical pixels. Dart uses the same numbers.
 inline constexpr int kCaptionHeightLogical = 40;
@@ -52,6 +52,6 @@ void PublishWindowFrameState(HWND window, bool force);
 void AttachFlutterView(HWND top_level, HWND flutter_view);
 void DetachFlutterView();
 
-}  // namespace usque
+}  // namespace gate
 
 #endif  // RUNNER_WINDOW_FRAME_H_

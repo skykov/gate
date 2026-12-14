@@ -268,7 +268,7 @@ fn missing_store_value(status: std::ffi::c_int) -> io::Result<Option<Dictionary>
 struct DynamicStore(CFType);
 impl DynamicStore {
     fn open() -> io::Result<Self> {
-        let name = CFString::new("Usque physical network");
+        let name = CFString::new("Gate physical network");
         // SAFETY: no callback is registered, name is live during Create.
         let raw = unsafe {
             SCDynamicStoreCreate(

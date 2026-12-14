@@ -422,11 +422,11 @@ class UpdateDownloader {
   }
 
   /// Names this downloader publishes into the cache: the self-hosted `Gate-…`
-  /// assets and the earlier `usque-v…` releases, complete or still `.part`.
+  /// assets and the earlier `gate-v…` releases, complete or still `.part`.
   /// Anything else in the directory belongs to the user and stays untouched.
   bool _isManagedFile(File file) {
     final name = file.uri.pathSegments.last.toLowerCase();
-    if (!name.startsWith('gate-') && !name.startsWith('usque-v')) return false;
+    if (!name.startsWith('gate-') && !name.startsWith('gate-v')) return false;
     return name.endsWith('.msi') ||
         name.endsWith('.apk') ||
         name.endsWith('.zip') ||

@@ -87,7 +87,7 @@ class KeyMaterial:
         return cls(pem, bytes(signing_key.verify_key), bytes(public_key), bytes(private_key))
 
 
-def certificate_request(keys: KeyMaterial, device_name: str = "Usque PoC") -> dict:
+def certificate_request(keys: KeyMaterial, device_name: str = "Gate PoC") -> dict:
     if (
         not isinstance(device_name, str)
         or not 1 <= len(device_name) <= 64

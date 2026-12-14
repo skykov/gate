@@ -90,7 +90,7 @@ impl Authorization {
         let flags = EXTEND_RIGHTS | if interactive { INTERACTION_ALLOWED } else { 0 };
         // SAFETY: this object owns the reference; the bounded right set remains
         // live through the call. Only explicit user actions permit interaction.
-        // No password, credential environment or external form enters Usque.
+        // No password, credential environment or external form enters Gate.
         status(unsafe {
             (self.api.copy_rights)(self.handle, &rights, ptr::null(), flags, ptr::null_mut())
         })

@@ -191,14 +191,14 @@ bool ReadCloseToTray() {
   DWORD value = 1;
   DWORD size = sizeof(value);
   const LSTATUS status = ::RegGetValueW(
-    HKEY_CURRENT_USER, usque::kSettingsKey, kCloseToTrayValue,
+    HKEY_CURRENT_USER, gate::kSettingsKey, kCloseToTrayValue,
       RRF_RT_REG_DWORD, nullptr, &value, &size);
   return status != ERROR_SUCCESS || value != 0;
 }
 
 bool WriteCloseToTray(bool enabled) {
   HKEY key = nullptr;
-  if (::RegCreateKeyExW(HKEY_CURRENT_USER, usque::kSettingsKey, 0,
+  if (::RegCreateKeyExW(HKEY_CURRENT_USER, gate::kSettingsKey, 0,
                         nullptr, 0, KEY_SET_VALUE, nullptr, &key, nullptr) !=
       ERROR_SUCCESS) {
     return false;
@@ -414,7 +414,7 @@ bool FlutterWindow::OnCreate() {
 
   // Before the client area is measured: the view is created at that size, and
   // the caption inset would otherwise stay until the first user resize.
-  usque::ApplyCustomFrame(GetHandle());
+  gate::ApplyCustomFrame(GetHandle());
 
   RECT frame = GetClientArea();
 
@@ -427,7 +427,7 @@ bool FlutterWindow::OnCreate() {
     return false;
   }
   RegisterPlugins(flutter_controller_->engine());
-  usque::BindWindowFrameChannel(flutter_controller_->engine()->messenger(),
+  gate::BindWindowFrameChannel(flutter_controller_->engine()->messenger(),
                                 GetHandle());
   // Recover a previous interrupted login or migrate the old persistent toggle.
   ReleaseZeroTrustProtocol();
@@ -650,7 +650,7 @@ bool FlutterWindow::OnCreate() {
         if (call.method_name() == "platformPreferences") {
           flutter::EncodableMap preferences;
           preferences[flutter::EncodableValue("start_on_boot")] =
-              flutter::EncodableValue(usque::shell::IsStartOnLoginEnabled());
+              flutter::EncodableValue(gate::shell::IsStartOnLoginEnabled());
           preferences[flutter::EncodableValue("close_to_tray")] =
               flutter::EncodableValue(close_to_tray_);
           result->Success(flutter::EncodableValue(preferences));
@@ -728,7 +728,7 @@ bool FlutterWindow::OnCreate() {
           }
           const bool enabled = std::get<bool>(iterator->second);
           const bool saved = call.method_name() == "setStartOnBoot"
-                                 ? usque::shell::SetStartOnLogin(enabled)
+                                 ? gate::shell::SetStartOnLogin(enabled)
                                  : WriteCloseToTray(enabled);
           if (!saved) {
             result->Error("WINDOWS_SHELL_SETTING_FAILED",
@@ -907,7 +907,7 @@ bool FlutterWindow::OnCreate() {
           }));
   HWND flutter_view = flutter_controller_->view()->GetNativeWindow();
   SetChildContent(flutter_view);
-  usque::AttachFlutterView(GetHandle(), flutter_view);
+  gate::AttachFlutterView(GetHandle(), flutter_view);
 
   RememberNormalBounds();
   flutter_controller_->engine()->SetNextFrameCallback([&]() {
@@ -933,8 +933,8 @@ void FlutterWindow::OnDestroy() {
   zero_trust_session_.Cancel();
   ReleaseZeroTrustProtocol();
   ::KillTimer(GetHandle(), kZeroTrustLoginTimer);
-  usque::UnbindWindowFrameChannel();
-  usque::DetachFlutterView();
+  gate::UnbindWindowFrameChannel();
+  gate::DetachFlutterView();
   StopEngineEventStream();
   RemoveTrayIcon();
   if (flutter_controller_) {
@@ -1052,7 +1052,7 @@ void FlutterWindow::ShowAndActivate() {
 void FlutterWindow::RememberNormalBounds() {
   const HWND window = GetHandle();
   if (window == nullptr || ::IsIconic(window) || ::IsZoomed(window)) return;
-  usque::WindowPlacement placement;
+  gate::WindowPlacement placement;
   if (::GetWindowRect(window, &placement.bounds)) {
     placement.dpi = FlutterDesktopGetDpiForHWND(window);
     placement.default_size = HasDefaultSize(placement.bounds);
@@ -1066,9 +1066,9 @@ void FlutterWindow::SaveWindowPlacement() {
       !::IsWindowVisible(window) || ::IsIconic(window)) {
     return;
   }
-  usque::WindowPlacement placement = *normal_placement_;
+  gate::WindowPlacement placement = *normal_placement_;
   placement.maximized = ::IsZoomed(window) != FALSE;
-    usque::WriteWindowPlacement(HKEY_CURRENT_USER, usque::kSettingsKey,
+    gate::WriteWindowPlacement(HKEY_CURRENT_USER, gate::kSettingsKey,
                               placement);
 }
 
@@ -1234,15 +1234,15 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
                : FALSE;
   }
 
-  switch (usque::ClassifyMaintenanceShutdownMessage(message, wparam, lparam)) {
-    case usque::MaintenanceShutdownAction::kAllow:
+  switch (gate::ClassifyMaintenanceShutdownMessage(message, wparam, lparam)) {
+    case gate::MaintenanceShutdownAction::kAllow:
       // Both Windows shutdown and Restart Manager confirm with WM_ENDSESSION.
       // Do not start cleanup during the cancellable query.
       return TRUE;
-    case usque::MaintenanceShutdownAction::kCommit:
+    case gate::MaintenanceShutdownAction::kCommit:
       RequestDisconnectAndExit();
       return 0;
-    case usque::MaintenanceShutdownAction::kNone:
+    case gate::MaintenanceShutdownAction::kNone:
       break;
   }
 
@@ -1250,7 +1250,7 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
   // anything else; WM_NCCALCSIZE in particular arrives while the window is
   // still being created and no engine exists yet.
   if (const std::optional<LRESULT> framed =
-          usque::HandleCustomFrameMessage(hwnd, message, wparam, lparam)) {
+          gate::HandleCustomFrameMessage(hwnd, message, wparam, lparam)) {
     return *framed;
   }
 
@@ -1323,13 +1323,13 @@ FlutterWindow::MessageHandler(HWND hwnd, UINT const message,
     }
     case WM_SIZE:
       RememberNormalBounds();
-      usque::PublishWindowFrameState(hwnd, false);
+      gate::PublishWindowFrameState(hwnd, false);
       break;
     case WM_MOVE:
       RememberNormalBounds();
       break;
     case WM_ACTIVATE:
-      usque::PublishWindowFrameState(hwnd, false);
+      gate::PublishWindowFrameState(hwnd, false);
       break;
     case WM_EXITSIZEMOVE:
       SaveWindowPlacement();

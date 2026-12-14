@@ -111,7 +111,7 @@ class InitialIdentityCoordinatorTest {
     fun operatingSystemLeaseRejectsOverlappingOwnerAndCanBeReacquired() {
         val directory =
             java.nio.file.Files
-                .createTempDirectory("usque-initial-lease-test")
+                .createTempDirectory("gate-initial-lease-test")
         val config = directory.resolve("profiles-v2.json").toString()
         try {
             InitialIdentityCoordinator.acquire(config)!!.use {

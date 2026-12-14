@@ -9,7 +9,7 @@
 #include <utility>
 #include <vector>
 
-struct UsquePreferencesWriter::State : std::enable_shared_from_this<State> {
+struct GatePreferencesWriter::State : std::enable_shared_from_this<State> {
   Write write;
   unsigned debounce_ms;
   guint timer = 0;
@@ -86,7 +86,7 @@ struct UsquePreferencesWriter::State : std::enable_shared_from_this<State> {
   }
 };
 
-UsquePreferencesWriter::UsquePreferencesWriter(std::string path, Write write,
+GatePreferencesWriter::GatePreferencesWriter(std::string path, Write write,
                                                unsigned debounce_ms)
     : state_(std::make_shared<State>()) {
   state_->debounce_ms = debounce_ms;
@@ -113,12 +113,12 @@ UsquePreferencesWriter::UsquePreferencesWriter(std::string path, Write write,
   };
 }
 
-UsquePreferencesWriter::~UsquePreferencesWriter() {
+GatePreferencesWriter::~GatePreferencesWriter() {
   // Jobs and timers retain their own state, never a Shell/GTK pointer.
   Flush([](bool) {});
 }
 
-void UsquePreferencesWriter::Save(std::string contents, Completion completion) {
+void GatePreferencesWriter::Save(std::string contents, Completion completion) {
   auto state = state_;
   if (state->requested == contents) {
     if (state->pending) {
@@ -144,7 +144,7 @@ void UsquePreferencesWriter::Save(std::string contents, Completion completion) {
   state->Schedule();
 }
 
-void UsquePreferencesWriter::Flush(Completion completion) {
+void GatePreferencesWriter::Flush(Completion completion) {
   auto state = state_;
   state->CancelTimer();
   if (!state->active && !state->pending) {

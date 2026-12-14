@@ -100,7 +100,7 @@ if ($LASTEXITCODE -ne 0) { throw "Setup localization generation failed: $LASTEXI
 $architecture = if ($Variant -eq "arm64") { "ARM64" } else { "x64" }
 $apiRoot = Join-Path $sdkRoot "api\build\native"
 $dutilRoot = Join-Path $sdkRoot "dutil\build\native"
-$executable = Join-Path $outputRoot "usque-setup.exe"
+$executable = Join-Path $outputRoot "gate-setup.exe"
 $resource = Join-Path $outputRoot "bootstrapper.res"
 $arguments = @(
     "/nologo", "/std:c++20", "/EHsc", "/O2", "/MT", "/W4", "/WX", "/utf-8",
@@ -123,7 +123,7 @@ try {
     & cl.exe @arguments
     if ($LASTEXITCODE -ne 0) { throw "Bootstrapper compilation failed: $LASTEXITCODE." }
     if ($Preview) {
-        $previewExecutable = Join-Path $outputRoot "usque-setup-preview.exe"
+        $previewExecutable = Join-Path $outputRoot "gate-setup-preview.exe"
         $previewArguments = foreach ($argument in $arguments) {
             if ($argument -eq "/Fe$executable") { "/Fe$previewExecutable" } else { $argument }
         }

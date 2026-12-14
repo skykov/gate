@@ -640,7 +640,7 @@ fn maybe_spawn_auto_refresh(dir: PathBuf, warp: Option<InternalNetwork>, generat
         return;
     }
     let spawned = std::thread::Builder::new()
-        .name("usque-sub-autorefresh".to_owned())
+        .name("gate-sub-autorefresh".to_owned())
         .spawn(move || {
             struct ResetFlag;
             impl Drop for ResetFlag {
@@ -1273,7 +1273,7 @@ pub(crate) fn command(
             let default_port = profile.endpoint.port;
 
             let spawned = std::thread::Builder::new()
-                .name("usque-android-sub-probe".to_owned())
+                .name("gate-android-sub-probe".to_owned())
                 .spawn(move || {
                     let Ok(runtime) = tokio::runtime::Builder::new_multi_thread()
                         .worker_threads(2)

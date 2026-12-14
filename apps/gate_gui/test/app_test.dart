@@ -961,14 +961,14 @@ void main() {
     final downloader = RecordingUpdateDownloader(engine);
     final controller = AppController(engine, updateDownloader: downloader);
     await controller.initialize();
-    const path = 'test-update-cache/usque-v0.4.1-android-arm64-v8a.apk';
+    const path = 'test-update-cache/gate-v0.4.1-android-arm64-v8a.apk';
     controller.updateResult = const UpdateCheckResult(
       available: true,
       version: 'v0.4.1',
       package: UpdatePackage(
-        name: 'usque-v0.4.1-android-arm64-v8a.apk',
+        name: 'gate-v0.4.1-android-arm64-v8a.apk',
         downloadUrl:
-            'https://github.com/GeorgeXie2333/gate-app/releases/download/v0.4.1/usque-v0.4.1-android-arm64-v8a.apk',
+            'https://github.com/GeorgeXie2333/gate-app/releases/download/v0.4.1/gate-v0.4.1-android-arm64-v8a.apk',
         size: 1024,
         sha256:
             'a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5',
@@ -3113,7 +3113,7 @@ void main() {
     await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome to Usque'), findsOneWidget);
+    expect(find.text('Welcome to Gate'), findsOneWidget);
 
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
@@ -3592,7 +3592,7 @@ void main() {
     expect(find.text('Connect'), findsOneWidget);
   });
 
-  testWidgets('narrow home uses safe areas and the compact Usque brand', (
+  testWidgets('narrow home uses safe areas and the compact Gate brand', (
     tester,
   ) async {
     tester.view.devicePixelRatio = 1;
@@ -3607,7 +3607,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(SafeArea), findsAtLeastNWidgets(2));
-    expect(find.text('Usque'), findsOneWidget);
+    expect(find.text('Gate'), findsOneWidget);
     expect(
       find.byWidgetPredicate(
         (widget) =>
@@ -3867,7 +3867,7 @@ void main() {
     expect(railWidget.extended, isTrue);
     final Finder brand = find.descendant(
       of: rail,
-      matching: find.text('Usque'),
+      matching: find.text('Gate'),
     );
     final Finder brandIcon = find.byWidgetPredicate(
       (widget) =>
@@ -3925,7 +3925,7 @@ void main() {
           widget.width == 30,
     );
     expect(
-      find.descendant(of: rail, matching: find.text('Usque')),
+      find.descendant(of: rail, matching: find.text('Gate')),
       findsNothing,
     );
     expect(brandIcon, findsNothing);
@@ -3981,7 +3981,7 @@ void main() {
       // Application rows sit directly under the group label.
       expect(find.text('System integration'), findsNothing);
       expect(find.text('Updates'), findsNothing);
-      expect(find.text('Start Usque when you sign in'), findsOneWidget);
+      expect(find.text('Start Gate when you sign in'), findsOneWidget);
       expect(find.text('Check for updates'), findsOneWidget);
       for (final row in [
         'Add Quick Settings Tile',
@@ -4054,9 +4054,9 @@ void main() {
           releaseUrl:
               'https://github.com/GeorgeXie2333/gate-app/releases/tag/v0.4.1',
           package: UpdatePackage(
-            name: 'usque-v0.4.1-windows-x64-v2.msi',
+            name: 'gate-v0.4.1-windows-x64-v2.msi',
             downloadUrl:
-                'https://github.com/GeorgeXie2333/gate-app/releases/download/v0.4.1/usque-v0.4.1-windows-x64-v2.msi',
+                'https://github.com/GeorgeXie2333/gate-app/releases/download/v0.4.1/gate-v0.4.1-windows-x64-v2.msi',
             size: 20 * 1024 * 1024,
             sha256:
                 'a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5',
@@ -4087,7 +4087,7 @@ void main() {
 
         controller.updatePhase = UpdateOperationPhase.ready;
         controller.updateError = null;
-        controller.downloadedUpdatePath = r'C:\update\usque.msi';
+        controller.downloadedUpdatePath = r'C:\update\gate.msi';
         await tester.pumpWidget(app());
         final install = find.text('Restart and update');
         expect(install, findsOneWidget);

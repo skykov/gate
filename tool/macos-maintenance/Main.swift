@@ -48,7 +48,7 @@ enum MacMaintenanceMain {
         try expected.validate(installedVersion: current.version)
         let image = URL(fileURLWithPath: package).standardizedFileURL
         try verifyPackage(image, expected: expected)
-        let mount = FileManager.default.temporaryDirectory.appendingPathComponent("usque-update-\(UUID())", isDirectory: true)
+        let mount = FileManager.default.temporaryDirectory.appendingPathComponent("gate-update-\(UUID())", isDirectory: true)
         try FileManager.default.createDirectory(at: mount, withIntermediateDirectories: false, attributes: [.posixPermissions: 0o700])
         defer { try? FileManager.default.removeItem(at: mount) }
         _ = try nativeOutput("/usr/bin/hdiutil", ["attach", "-readonly", "-nobrowse", "-noautoopen", "-mountpoint", mount.path, "-plist", image.path], maximum: 1024 * 1024)

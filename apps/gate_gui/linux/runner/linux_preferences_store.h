@@ -4,14 +4,14 @@
 #include <memory>
 #include <string>
 
-class UsqueLinuxPreferencesStore {
+class GateLinuxPreferencesStore {
  public:
   using ReadCompletion = std::function<void(bool, const std::string&)>;
-  explicit UsqueLinuxPreferencesStore(std::string data_directory,
+  explicit GateLinuxPreferencesStore(std::string data_directory,
                                       std::string application_id,
                                       std::string executable_name,
                                       std::function<void()> before_read = {});
-  ~UsqueLinuxPreferencesStore();
+  ~GateLinuxPreferencesStore();
   void Read(ReadCompletion completion);
   void Write(std::string contents, std::function<void(bool)> completion);
   void Flush(std::function<void(bool)> completion);

@@ -7,7 +7,7 @@ struct DesktopTrayState {
   var connected = false
   var connectionEnabled = false
   var badge = "idle"
-  var open = "Open Usque"
+  var open = "Open Gate"
   var connect = "Connect"
   var disconnect = "Disconnect"
   var disconnectExit = "Disconnect and Quit"
@@ -143,7 +143,7 @@ enum DesktopRelaunch {
         /bin/sleep 0.1
       done
       exec /usr/bin/open "$2"
-      """, "usque-relaunch", String(pid), bundle.path]
+      """, "gate-relaunch", String(pid), bundle.path]
     opener.standardInput = FileHandle.nullDevice
     opener.standardOutput = FileHandle.nullDevice
     opener.standardError = FileHandle.nullDevice

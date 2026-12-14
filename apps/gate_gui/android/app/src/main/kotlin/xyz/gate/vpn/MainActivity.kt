@@ -1025,7 +1025,7 @@ class MainActivity : FlutterFragmentActivity() {
         pendingWarpSecretResult = result
         pendingWarpSecretProfileId = profileId
         try {
-            // The name upstream usque reads by default.
+            // The name upstream gate reads by default.
             warpSecretDestinationLauncher.launch("config.json")
         } catch (error: Exception) {
             pendingWarpSecretResult = null
@@ -1055,7 +1055,7 @@ class MainActivity : FlutterFragmentActivity() {
         identityExecutor.execute {
             var document: ByteArray? = null
             try {
-                // The upstream usque config.json of the account: converted from its
+                // The upstream gate config.json of the account: converted from its
                 // decrypted identity only now, so no secret waits in memory while
                 // the destination picker is open.
                 document = methodHandler.exportUpstreamDocument(profileId)

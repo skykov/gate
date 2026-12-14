@@ -5,7 +5,7 @@
 #include <string>
 #include <vector>
 
-namespace usque::shell {
+namespace gate::shell {
 
 enum class CommandMode { kNone, kInvalid, kQuery, kApply, kRemove };
 enum class DesktopChoice { kKeep, kCreate };
@@ -61,7 +61,7 @@ std::string ResultJson(const CommandResult& result);
 // removes shell entries, initializes Flutter, or starts an engine. COM is
 // initialized and balanced on the calling thread, including on failure.
 CommandResult ExecuteInstallerOptions(const Command& command,
-                                     const std::wstring& installed_usque_path);
+                                     const std::wstring& installed_gate_path);
 
 // Deterministic platform seam for the same installer policy. ExecutablePath()
 // supplies the proposed installed target; this overload does not initialize
@@ -97,6 +97,6 @@ bool SetStartOnLogin(bool enabled);
 // before any Flutter construction, single-instance forwarding, or IPC.
 std::optional<int> HandleCommandLine(const std::vector<std::string>& arguments);
 
-}  // namespace usque::shell
+}  // namespace gate::shell
 
 #endif  // RUNNER_SHELL_INTEGRATION_H_

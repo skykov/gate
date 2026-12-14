@@ -84,7 +84,7 @@ std::string Sha(const std::string& value) {
   return digest ? digest : "";
 }
 struct Session {
-  usque::proton::Handoff handoff;
+  gate::proton::Handoff handoff;
   GtkWidget* window=nullptr;
   GtkWidget* view=nullptr;
   GObject* context=nullptr;
@@ -98,7 +98,7 @@ struct Session {
   int64_t load_deadline=0;
   bool loaded=false;
   std::set<GObject*> resources;
-  bool Active() const { return !finishing && usque::proton::Now()<handoff.expires && g_get_monotonic_time()<monotonic_deadline; }
+  bool Active() const { return !finishing && gate::proton::Now()<handoff.expires && g_get_monotonic_time()<monotonic_deadline; }
 };
 std::unique_ptr<Session> current;
 void Finish(bool unavailable=false,const std::string* message=nullptr) {
@@ -235,15 +235,15 @@ void Message(void*,void* result,gpointer data) {
   volatile char* wipe=text;
   for (size_t i=0;i<size;++i) wipe[i]=0;
   g_free(text);
-  usque::proton::Json wrapper;
-  if (size<=32768 && usque::proton::Parser(message).Parse(wrapper) && wrapper.kind==usque::proton::Json::kObject && wrapper.object.size()==2) {
-    const auto nonce=usque::proton::Field(wrapper,"nonce",usque::proton::Json::kString);
-    const auto body=usque::proton::Field(wrapper,"message",usque::proton::Json::kString);
+  gate::proton::Json wrapper;
+  if (size<=32768 && gate::proton::Parser(message).Parse(wrapper) && wrapper.kind==gate::proton::Json::kObject && wrapper.object.size()==2) {
+    const auto nonce=gate::proton::Field(wrapper,"nonce",gate::proton::Json::kString);
+    const auto body=gate::proton::Field(wrapper,"message",gate::proton::Json::kString);
     unsigned difference=nonce && nonce->text.size()==session->nonce.size() ? 0 : 1;
     if (nonce) for (size_t i=0;i<session->nonce.size();++i) difference |= static_cast<unsigned char>(session->nonce[i]) ^ static_cast<unsigned char>(i<nonce->text.size()?nonce->text[i]:0);
     if (!difference && body && session->handoff.Accept(body->text)) Finish(false,&body->text);
   }
-  usque::proton::Wipe(message);
+  gate::proton::Wipe(message);
 }
 gboolean Policy(void*,void* decision,int type,gpointer data) {
   auto* session=static_cast<Session*>(data);
@@ -291,11 +291,11 @@ void SetBoolean(void* settings,const char* name,gboolean value) {
   FlValue* value=args && fl_value_get_type(args)==FL_VALUE_TYPE_MAP ? fl_value_lookup_string(args,"handoff") : nullptr;
   if (!value || fl_value_get_type(value)!=FL_VALUE_TYPE_UINT8_LIST || fl_value_get_length(value)>65536) { Finish(true); return; }
   std::string bytes(reinterpret_cast<const char*>(fl_value_get_uint8_list(value)),fl_value_get_length(value));
-  bool valid=usque::proton::Parse(bytes,current->handoff,Sha);
-  usque::proton::Wipe(bytes);
+  bool valid=gate::proton::Parse(bytes,current->handoff,Sha);
+  gate::proton::Wipe(bytes);
   if (!valid || !api.Load()) { Finish(true); return; }
   auto* session=current.get();
-  const int64_t remaining=session->handoff.expires-usque::proton::Now();
+  const int64_t remaining=session->handoff.expires-gate::proton::Now();
   if (remaining<=0) { Finish(); return; }
   session->monotonic_deadline=g_get_monotonic_time()+remaining*1000;
   session->context=G_OBJECT(api.context_new());
@@ -313,7 +313,7 @@ void SetBoolean(void* settings,const char* name,gboolean value) {
   if (getrandom(random,sizeof(random),0)!=sizeof(random)) { Finish(true); return; }
   constexpr char hex[]="0123456789abcdef";
   for (unsigned char c:random) { session->nonce+=hex[c>>4]; session->nonce+=hex[c&15]; }
-  const auto script=usque::proton::Script(session->handoff,"window.webkit.messageHandlers.proton.postMessage(JSON.stringify({nonce:'"+session->nonce+"',message}));");
+  const auto script=gate::proton::Script(session->handoff,"window.webkit.messageHandlers.proton.postMessage(JSON.stringify({nonce:'"+session->nonce+"',message}));");
   void* user_script=api.script_new(script.c_str(),1,0,nullptr,nullptr); // top frame, document start
   if (!user_script) { Finish(true); return; }
   api.add_script(session->manager,user_script); api.script_unref(user_script);
@@ -346,7 +346,7 @@ void SetBoolean(void* settings,const char* name,gboolean value) {
   api.load(session->view,(session->probe_stage ? session->handoff.Probe() : session->handoff.url).c_str());
 }
 }  // namespace
-bool usque_proton_verification_method(GtkWindow* parent,FlMethodCall* call) {
+bool gate_proton_verification_method(GtkWindow* parent,FlMethodCall* call) {
   const char* name=fl_method_call_get_name(call);
   if (strcmp(name,"cancelProtonHumanVerification")==0) { Finish(); fl_method_call_respond_success(call,nullptr,nullptr); return true; }
   if (strcmp(name,"completeProtonHumanVerification")!=0) return false;
@@ -358,4 +358,4 @@ bool usque_proton_verification_method(GtkWindow* parent,FlMethodCall* call) {
 #endif
   return true;
 }
-void usque_proton_verification_cancel() { Finish(); }
+void gate_proton_verification_cancel() { Finish(); }

@@ -27,7 +27,7 @@ class _CacheEngine implements EngineClient {
 }
 
 UpdatePackage _package(Uri uri, int size) => UpdatePackage(
-  name: 'usque-v0.4.1-android-arm64-v8a.apk',
+  name: 'gate-v0.4.1-android-arm64-v8a.apk',
   downloadUrl: uri.toString(),
   size: size,
   sha256: List<String>.filled(32, 'a5').join(),
@@ -69,7 +69,7 @@ void main() {
   late UpdateDownloader downloader;
 
   setUp(() async {
-    root = await Directory.systemTemp.createTemp('usque-update-test-');
+    root = await Directory.systemTemp.createTemp('gate-update-test-');
     server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     downloader = UpdateDownloader(
       _CacheEngine(root.path),
@@ -253,8 +253,8 @@ void main() {
   });
 
   test('stale managed packages are deleted after seven days', () async {
-    final stale = File('${root.path}/usque-v0.2.1-android-arm64-v8a.apk');
-    final recent = File('${root.path}/usque-v0.2.2-android-arm64-v8a.apk');
+    final stale = File('${root.path}/gate-v0.2.1-android-arm64-v8a.apk');
+    final recent = File('${root.path}/gate-v0.2.2-android-arm64-v8a.apk');
     await stale.writeAsBytes(<int>[1]);
     await recent.writeAsBytes(<int>[2]);
     await stale.setLastModified(
@@ -303,9 +303,9 @@ void main() {
     () async {
       final productionDownloader = UpdateDownloader(_CacheEngine(root.path));
       final package = UpdatePackage(
-        name: 'usque-v0.4.1-android-arm64-v8a.apk',
+        name: 'gate-v0.4.1-android-arm64-v8a.apk',
         downloadUrl:
-            'https://attacker.invalid/releases/download/v0.4.1/usque-v0.4.1-android-arm64-v8a.apk',
+            'https://attacker.invalid/releases/download/v0.4.1/gate-v0.4.1-android-arm64-v8a.apk',
         size: 1,
         sha256: List<String>.filled(32, 'a5').join(),
         platform: 'android',

@@ -11,49 +11,49 @@
   ],
   "files": [
     {
-      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/AndroidVpnConfiguration.kt",
+      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/AndroidVpnConfiguration.kt",
       "encoding": "utf8_lf",
       "sha256": "5ee9a25272b8f5151ac48af4674056759f8e865b3cb891aded3133a7ff64e974",
       "bytes": 10000
     },
     {
-      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/ChainProfileFields.kt",
+      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/ChainProfileFields.kt",
       "encoding": "utf8_lf",
       "sha256": "956e5f5aa75c21f8bdc753633713a59144a275c00f39b651a79153cf9cb28c8d",
       "bytes": 4078
     },
     {
-      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/MainActivity.kt",
+      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/MainActivity.kt",
       "encoding": "utf8_lf",
       "sha256": "ed1578959ffeed1c25bbef521c2719dd57aa28ae5f4b71ad4a4f72d5ea9a5e23",
       "bytes": 41110
     },
     {
-      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/NetworkQualityFields.kt",
+      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/NetworkQualityFields.kt",
       "encoding": "utf8_lf",
       "sha256": "964962f47d3a012aed2d9f73c10b60e4b493bce3dbf2599ce3e63588f79bfe53",
       "bytes": 12805
     },
     {
-      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/VpnControlClient.kt",
+      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/VpnControlClient.kt",
       "encoding": "utf8_lf",
       "sha256": "138f6fff1f4b00903fc672440d4f9b26ec2370c13ae1d65e0ce12ba7474e974f",
       "bytes": 53253
     },
     {
-      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/VpnGateFields.kt",
+      "path": "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/VpnGateFields.kt",
       "encoding": "utf8_lf",
       "sha256": "bdc79dd5eb8f9ee01e98c4899a8c94a7ad7a843d57c4c973a4467f0eb4d365e1",
       "bytes": 5248
     },
     {
-      "path": "apps/gate_gui/android/app/src/test/kotlin/io/github/georgexie2333/usque/AndroidVpnConfigurationTest.kt",
+      "path": "apps/gate_gui/android/app/src/test/kotlin/io/github/georgexie2333/gate/AndroidVpnConfigurationTest.kt",
       "encoding": "utf8_lf",
       "sha256": "6261c13c7e2a0d94946d3d71d0afbeb767cf23e9a9b462b3a71dde287f118c20",
       "bytes": 3618
     },
     {
-      "path": "apps/gate_gui/android/app/src/test/kotlin/io/github/georgexie2333/usque/ChainProfileFieldsTest.kt",
+      "path": "apps/gate_gui/android/app/src/test/kotlin/io/github/georgexie2333/gate/ChainProfileFieldsTest.kt",
       "encoding": "utf8_lf",
       "sha256": "5da89965b8a2dbbc7c708c4b325412b44df073576a0c851ea1afe4155ae81f8e",
       "bytes": 4106
@@ -455,13 +455,13 @@
       "bytes": 9191
     },
     {
-      "path": "proto/usque/v1/control.proto",
+      "path": "proto/gate/v1/control.proto",
       "encoding": "utf8_lf",
       "sha256": "4c3ee68afccea19d606842501919a8c2f58d8af17ffd82df137e00e07da11fbf",
       "bytes": 34207
     },
     {
-      "path": "third_party/openvpn3-3.11.7/USQUE-PATCH.md",
+      "path": "third_party/openvpn3-3.11.7/GATE-PATCH.md",
       "encoding": "utf8_lf",
       "sha256": "870aed1727a43a1f3c5645b3b8b4841c6bbf6ea755b2cd74c8009a408cfd8466",
       "bytes": 2990

@@ -8,7 +8,7 @@
 
 #include <string>
 
-constexpr wchar_t kUsqueWarpProtocolKey[] =
+constexpr wchar_t kGateWarpProtocolKey[] =
     L"Software\\Classes\\com.cloudflare.warp";
 
 std::wstring CurrentExecutablePath();

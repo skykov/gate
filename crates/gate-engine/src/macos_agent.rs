@@ -22,9 +22,9 @@ use gate_ipc::{
 };
 use uuid::Uuid;
 
-pub const SOCKET_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/control.sock";
-pub const ENGINE_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/gate-engine";
-pub(super) const INSTALL_DIRECTORY: &str = "/Library/PrivilegedHelperTools/com.usque.agent";
+pub const SOCKET_PATH: &str = "/Library/PrivilegedHelperTools/com.gate.agent/control.sock";
+pub const ENGINE_PATH: &str = "/Library/PrivilegedHelperTools/com.gate.agent/gate-engine";
+pub(super) const INSTALL_DIRECTORY: &str = "/Library/PrivilegedHelperTools/com.gate.agent";
 pub const PROTOCOL_VERSION: u32 = 1;
 pub const RELEASE_APPROVED: bool = true;
 
@@ -32,7 +32,7 @@ pub const RELEASE_APPROVED: bool = true;
 /// both helpers without executing them or relying on a mutable bundle plist.
 #[used]
 // SAFETY: this dedicated read-only Mach-O section contains one boolean byte.
-#[unsafe(link_section = "__TEXT,__usque_tun")]
+#[unsafe(link_section = "__TEXT,__gate_tun")]
 pub static TEST_TUN_ENABLED: bool = cfg!(feature = "macos-test-tun");
 
 #[derive(Debug, thiserror::Error)]
@@ -491,7 +491,7 @@ pub(super) async fn confirm_proxy_cleanup(install: &Path) -> io::Result<()> {
             let marker = trusted_file(&install.with_added_extension("clean-uninstall"))?;
             let mut contents = Vec::new();
             marker.take(64).read_to_end(&mut contents)?;
-            if contents == b"usque-clean-uninstall-v1\n" {
+            if contents == b"gate-clean-uninstall-v1\n" {
                 Ok(())
             } else {
                 Err(invalid())
@@ -815,11 +815,11 @@ mod tests {
     #[tokio::test]
     async fn a_known_proxy_lease_cannot_accept_an_absent_socket_or_user_written_uninstall_proof() {
         let dir = tempfile::tempdir().unwrap();
-        let install = dir.path().join("com.usque.agent");
+        let install = dir.path().join("com.gate.agent");
         assert!(confirm_proxy_cleanup(&install).await.is_err());
         fs::write(
             install.with_added_extension("clean-uninstall"),
-            b"usque-clean-uninstall-v1\n",
+            b"gate-clean-uninstall-v1\n",
         )
         .unwrap();
         assert!(confirm_proxy_cleanup(&install).await.is_err());

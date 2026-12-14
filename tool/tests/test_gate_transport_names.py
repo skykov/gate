@@ -12,6 +12,8 @@ import pathlib
 import re
 import unittest
 
+from tool.tests.legacy import LEGACY_LOWER
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 RUST_IPC = ROOT / "crates/gate-engine/src/windows_ipc.rs"
 DART_TRANSPORT = ROOT / "apps/gate_gui/lib/services/desktop_engine_transport.dart"
@@ -37,7 +39,7 @@ class PipeNamespaceTest(unittest.TestCase):
         engine = re.search(r'PIPE_PREFIX:\s*&str\s*=\s*r"([^"]+)"', _read(RUST_IPC))
         assert engine is not None
         self.assertIn("xyz.gate.vpn", engine.group(1))
-        self.assertNotIn("usque", engine.group(1).lower())
+        self.assertNotIn(LEGACY_LOWER, engine.group(1).lower())
 
 
 class AndroidChannelTest(unittest.TestCase):

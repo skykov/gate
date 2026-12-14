@@ -12,8 +12,8 @@ Start-Transcript -LiteralPath $LogPath -Force
 try {
     $archiveUrl = "https://dl.google.com/android/repository/commandlinetools-win-15859902_latest.zip"
     $expectedHash = "90ae805d20434428bffcb699c290860f19bb5f66a67e6b330067e3de801fb04a"
-    $archive = Join-Path $env:TEMP "usque-commandlinetools-win-15859902.zip"
-    $extractRoot = Join-Path $env:TEMP "usque-commandlinetools-15859902"
+    $archive = Join-Path $env:TEMP "gate-commandlinetools-win-15859902.zip"
+    $extractRoot = Join-Path $env:TEMP "gate-commandlinetools-15859902"
     $latestRoot = Join-Path $SdkRoot "cmdline-tools\latest"
 
     Write-Output "Downloading Android command-line tools."

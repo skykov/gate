@@ -14,7 +14,7 @@
 #include "setup_tokens.h"
 #include "state.h"
 
-namespace usque::setup::paint {
+namespace gate::setup::paint {
 
 struct Rgb {
   std::uint8_t r = 0, g = 0, b = 0;
@@ -335,4 +335,4 @@ class BarMotion {
   unsigned held_ms_ = 0, clock_ms_ = 0;
 };
 
-}  // namespace usque::setup::paint
+}  // namespace gate::setup::paint

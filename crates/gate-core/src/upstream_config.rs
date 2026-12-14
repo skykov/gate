@@ -1,7 +1,7 @@
-//! Import and export of the upstream usque `config.json`.
+//! Import and export of the upstream gate `config.json`.
 //!
 //! The file format is the Go oracle's `config.Config` (`oracle/go/config`): ten
-//! string keys saved with a two-space indent and a trailing newline. Usque
+//! string keys saved with a two-space indent and a trailing newline. Gate
 //! never scans the disk for such files; only bytes the user explicitly picked
 //! reach this parser. The upstream file carries no account-type marker, so the
 //! caller decides between Consumer and Zero Trust from the file's optional
@@ -35,7 +35,7 @@ use crate::registration::validate_device_id;
 /// real file is about 1.5 KiB.
 pub const MAX_UPSTREAM_CONFIG_BYTES: usize = 32 * 1024;
 
-/// What `usque register` writes for the HTTP/3 pair when the account's own
+/// What `gate register` writes for the HTTP/3 pair when the account's own
 /// endpoint is not a single address (Automatic, preset or subscription).
 pub const UPSTREAM_DEFAULT_ENDPOINT_V4: Ipv4Addr = Ipv4Addr::new(162, 159, 198, 1);
 pub const UPSTREAM_DEFAULT_ENDPOINT_V6: Ipv6Addr =
@@ -453,7 +453,7 @@ impl UpstreamEndpoints {
         }
     }
 
-    /// A custom shared pair for HTTP/3. Usque has no separate HTTP/2 endpoint,
+    /// A custom shared pair for HTTP/3. Gate has no separate HTTP/2 endpoint,
     /// so the HTTP/2 keys keep the upstream defaults.
     pub const fn consumer_custom(v4: Ipv4Addr, v6: Ipv6Addr) -> Self {
         Self {
@@ -495,7 +495,7 @@ struct UpstreamConfigFile<'a> {
 }
 
 impl WarpIdentity {
-    /// Serializes the identity as the upstream usque `config.json`: the Go
+    /// Serializes the identity as the upstream gate `config.json`: the Go
     /// encoder's two-space indent and trailing newline, no `license`.
     ///
     /// The result holds secrets. The caller writes it without logging and the

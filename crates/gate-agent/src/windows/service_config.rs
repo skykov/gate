@@ -263,11 +263,11 @@ fn wide(value: &str) -> Vec<u16> {
 pub enum ServiceConfigError {
     #[error("could not open the Service Control Manager: {0}")]
     OpenManager(#[source] io::Error),
-    #[error("could not open the Usque Agent service configuration: {0}")]
+    #[error("could not open the Gate Agent service configuration: {0}")]
     OpenService(#[source] io::Error),
-    #[error("could not query the Usque Agent start type: {0}")]
+    #[error("could not query the Gate Agent start type: {0}")]
     Query(#[source] io::Error),
-    #[error("could not change the Usque Agent start type: {0}")]
+    #[error("could not change the Gate Agent start type: {0}")]
     Change(#[source] io::Error),
     #[error("service configuration task failed: {0}")]
     Task(String),

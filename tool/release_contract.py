@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Fail-closed signed-artifact manifest contract for Usque releases."""
+"""Fail-closed signed-artifact manifest contract for Gate releases."""
 
 from __future__ import annotations
 
@@ -96,17 +96,17 @@ def expected_artifact_names(
         raise ContractError(f"unsupported release tag: {tag}")
     expected: dict[str, tuple[str, str]] = {}
     for variant in WINDOWS_VARIANTS:
-        expected[f"usque-{tag}-windows-{variant}.exe"] = ("windows", variant)
-        expected[f"usque-{tag}-windows-{variant}.msi"] = ("windows", variant)
+        expected[f"gate-{tag}-windows-{variant}.exe"] = ("windows", variant)
+        expected[f"gate-{tag}-windows-{variant}.msi"] = ("windows", variant)
     for variant in ANDROID_VARIANTS:
-        expected[f"usque-{tag}-android-{variant}.apk"] = ("android", variant)
+        expected[f"gate-{tag}-android-{variant}.apk"] = ("android", variant)
     if include_linux:
         for architecture in ("amd64", "arm64"):
             for extension in ("AppImage", "deb", "rpm"):
-                expected[f"usque-{tag}-linux-{architecture}.{extension}"] = ("linux", architecture)
+                expected[f"gate-{tag}-linux-{architecture}.{extension}"] = ("linux", architecture)
     if include_macos:
         for architecture in ("arm64", "x86_64"):
-            expected[f"usque-{tag}-macos-{architecture}.dmg"] = ("macos", architecture)
+            expected[f"gate-{tag}-macos-{architecture}.dmg"] = ("macos", architecture)
     return expected
 
 

@@ -53,22 +53,22 @@ Loaded Load(const std::string& directory, const std::string& id,
 }
 }  // namespace
 
-struct UsqueLinuxPreferencesStore::State {
+struct GateLinuxPreferencesStore::State {
   std::string directory, id, executable, path;
-  std::unique_ptr<UsquePreferencesWriter> writer;
+  std::unique_ptr<GatePreferencesWriter> writer;
   std::vector<ReadCompletion> readers;
   bool loading = false;
   std::function<void()> before_read;
 };
-UsqueLinuxPreferencesStore::UsqueLinuxPreferencesStore(std::string directory,
+GateLinuxPreferencesStore::GateLinuxPreferencesStore(std::string directory,
     std::string id, std::string executable, std::function<void()> before_read) : state_(std::make_shared<State>()) {
   state_->directory = std::move(directory);
   state_->id = std::move(id);
   state_->executable = std::move(executable);
   state_->before_read = std::move(before_read);
 }
-UsqueLinuxPreferencesStore::~UsqueLinuxPreferencesStore() = default;
-void UsqueLinuxPreferencesStore::Read(ReadCompletion completion) {
+GateLinuxPreferencesStore::~GateLinuxPreferencesStore() = default;
+void GateLinuxPreferencesStore::Read(ReadCompletion completion) {
   auto state = state_;
   state->readers.push_back(std::move(completion));
   if (state->loading) return;
@@ -81,7 +81,7 @@ void UsqueLinuxPreferencesStore::Read(ReadCompletion completion) {
         state->loading = false;
         if (loaded->ok && !state->writer) {
           state->path = loaded->path;
-          state->writer = std::make_unique<UsquePreferencesWriter>(state->path);
+          state->writer = std::make_unique<GatePreferencesWriter>(state->path);
         }
         const bool ok = loaded->ok && loaded->path == state->path;
         auto callbacks = std::move(state->readers);
@@ -95,14 +95,14 @@ void UsqueLinuxPreferencesStore::Read(ReadCompletion completion) {
     g_task_return_pointer(task, result, [](gpointer p) { delete static_cast<Loaded*>(p); });
   });
 }
-void UsqueLinuxPreferencesStore::Write(std::string contents, std::function<void(bool)> completion) {
+void GateLinuxPreferencesStore::Write(std::string contents, std::function<void(bool)> completion) {
   if (!state_->writer || contents.size() > kMaximumPreferences ||
       !g_utf8_validate(contents.data(), contents.size(), nullptr)) {
     completion(false); return;
   }
   state_->writer->Save(std::move(contents), std::move(completion));
 }
-void UsqueLinuxPreferencesStore::Flush(std::function<void(bool)> completion) {
+void GateLinuxPreferencesStore::Flush(std::function<void(bool)> completion) {
   if (state_->writer) state_->writer->Flush(std::move(completion));
   else completion(true);
 }

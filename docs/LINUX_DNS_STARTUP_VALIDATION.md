@@ -120,15 +120,15 @@ ignored `android/local.properties`; both hosts completed locked pub resolution.
 All native fixture commands below completed successfully:
 
 ```sh
-cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_socket_test
-apps/gate_gui/build/linux/x64/release/runner/usque_linux_socket_test
-cmake --build apps/gate_gui/build/linux/x64/release --target usque_proton_verification_test
-apps/gate_gui/build/linux/x64/release/runner/usque_proton_verification_test
-cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_preferences_test
-apps/gate_gui/build/linux/x64/release/runner/usque_linux_preferences_test
-cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_startup_io_test usque_nm_dns_fixture
-apps/gate_gui/build/linux/x64/release/runner/usque_linux_startup_io_test
-GATE_NM_DNS_FIXTURE="$PWD/apps/gate_gui/build/linux/x64/release/runner/usque_nm_dns_fixture" \
+cmake --build apps/gate_gui/build/linux/x64/release --target gate_linux_socket_test
+apps/gate_gui/build/linux/x64/release/runner/gate_linux_socket_test
+cmake --build apps/gate_gui/build/linux/x64/release --target gate_proton_verification_test
+apps/gate_gui/build/linux/x64/release/runner/gate_proton_verification_test
+cmake --build apps/gate_gui/build/linux/x64/release --target gate_linux_preferences_test
+apps/gate_gui/build/linux/x64/release/runner/gate_linux_preferences_test
+cmake --build apps/gate_gui/build/linux/x64/release --target gate_linux_startup_io_test gate_nm_dns_fixture
+apps/gate_gui/build/linux/x64/release/runner/gate_linux_startup_io_test
+GATE_NM_DNS_FIXTURE="$PWD/apps/gate_gui/build/linux/x64/release/runner/gate_nm_dns_fixture" \
   cargo test --locked -p gate-agent --lib private_network_manager_bus -- --ignored
 ```
 

@@ -6,7 +6,7 @@
 #include <algorithm>
 #include <optional>
 
-namespace usque {
+namespace gate {
 
 // Logical client size, including the Flutter-drawn caption.
 inline constexpr int kDefaultWindowWidth = 1040;
@@ -93,6 +93,6 @@ inline RECT RestoreWindowBounds(const RECT& saved, UINT saved_dpi, UINT dpi,
       work_area);
 }
 
-}  // namespace usque
+}  // namespace gate
 
 #endif  // RUNNER_WINDOW_GEOMETRY_H_

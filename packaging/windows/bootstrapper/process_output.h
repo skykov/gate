@@ -5,7 +5,7 @@
 #include <array>
 #include <string>
 
-namespace usque::setup {
+namespace gate::setup {
 struct ChildResult { DWORD code = ERROR_GEN_FAILURE; std::string output; };
 
 // An exit signal does not consume the child's final pipe write. Drain after
@@ -36,4 +36,4 @@ inline ChildResult ReadChildOutput(HANDLE child, HANDLE read_pipe) {
   }
   return result;
 }
-}  // namespace usque::setup
+}  // namespace gate::setup

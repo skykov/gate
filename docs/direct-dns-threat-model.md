@@ -38,7 +38,7 @@ symbols rather than line numbers. See `SharedNetworkSettings` in
 and `DirectDnsSettings::validate` in `crates/gate-core/src/config/mod.rs`;
 `migrate_app_config` in `crates/gate-core/src/storage.rs`; and
 `message DirectDnsSettings` plus `Profile.direct_dns = 17` in
-`proto/usque/v1/control.proto`.
+`proto/gate/v1/control.proto`.
 
 | Component | Responsibility / source |
 | --- | --- |

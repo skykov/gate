@@ -94,15 +94,15 @@ jobs:
           flutter test --no-pub --exclude-tags golden
           flutter build linux --debug --no-pub -t lib/main_preview.dart
           flutter build linux --release --no-pub -t lib/main.dart
-          cmake --build "build/linux/${{ matrix.flutter_arch }}/release" --target usque_linux_socket_test
-          "build/linux/${{ matrix.flutter_arch }}/release/runner/usque_linux_socket_test"
-          cmake --build "build/linux/${{ matrix.flutter_arch }}/release" --target usque_proton_verification_test
-          "build/linux/${{ matrix.flutter_arch }}/release/runner/usque_proton_verification_test"
-          cmake --build "build/linux/${{ matrix.flutter_arch }}/release" --target usque_linux_preferences_test
-          "build/linux/${{ matrix.flutter_arch }}/release/runner/usque_linux_preferences_test"
-          cmake --build "build/linux/${{ matrix.flutter_arch }}/release" --target usque_linux_startup_io_test usque_nm_dns_fixture
-          "build/linux/${{ matrix.flutter_arch }}/release/runner/usque_linux_startup_io_test"
-          GATE_NM_DNS_FIXTURE="$PWD/build/linux/${{ matrix.flutter_arch }}/release/runner/usque_nm_dns_fixture" \
+          cmake --build "build/linux/${{ matrix.flutter_arch }}/release" --target gate_linux_socket_test
+          "build/linux/${{ matrix.flutter_arch }}/release/runner/gate_linux_socket_test"
+          cmake --build "build/linux/${{ matrix.flutter_arch }}/release" --target gate_proton_verification_test
+          "build/linux/${{ matrix.flutter_arch }}/release/runner/gate_proton_verification_test"
+          cmake --build "build/linux/${{ matrix.flutter_arch }}/release" --target gate_linux_preferences_test
+          "build/linux/${{ matrix.flutter_arch }}/release/runner/gate_linux_preferences_test"
+          cmake --build "build/linux/${{ matrix.flutter_arch }}/release" --target gate_linux_startup_io_test gate_nm_dns_fixture
+          "build/linux/${{ matrix.flutter_arch }}/release/runner/gate_linux_startup_io_test"
+          GATE_NM_DNS_FIXTURE="$PWD/build/linux/${{ matrix.flutter_arch }}/release/runner/gate_nm_dns_fixture" \
             cargo test --locked -p gate-agent --lib private_network_manager_bus -- --ignored
 
       - name: Generate ephemeral compile-only signing identity
@@ -143,7 +143,7 @@ jobs:
       - name: Retain package validation and exact signed artifacts
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: ${{ inputs.release && 'usque-release' || 'usque-build' }}-linux-${{ matrix.architecture }}
+          name: ${{ inputs.release && 'gate-release' || 'gate-build' }}-linux-${{ matrix.architecture }}
           if-no-files-found: error
           path: |
             ${{ runner.temp }}/linux-packages/*.AppImage

@@ -97,8 +97,8 @@ class DesktopEngineClient
       );
     }
     final helper = install && !state.installed
-        ? '$bundle/usr/lib/usque/gate-update'
-        : '/usr/lib/usque/gate-update';
+        ? '$bundle/usr/lib/gate/gate-update'
+        : '/usr/lib/gate/gate-update';
     final result = await Process.run('/usr/bin/pkexec', [
       helper,
       if (install) ...[
@@ -1072,11 +1072,11 @@ class DesktopEngineClient
     if (Platform.isLinux) {
       final configured = Platform.environment['XDG_CACHE_HOME'];
       if (configured != null && configured.startsWith('/')) {
-        return '$configured/usque/updates';
+        return '$configured/gate/updates';
       }
       final home = Platform.environment['HOME'];
       if (home != null && home.startsWith('/')) {
-        return '$home/.cache/usque/updates';
+        return '$home/.cache/gate/updates';
       }
       throw const EngineException(
         'UPDATE_STORAGE_UNAVAILABLE',

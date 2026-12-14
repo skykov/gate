@@ -188,8 +188,8 @@ attestation。官方 VPN 的 map key 为 `vpn-android-v4-challenge-0`，`v` 为
 [frame 版本和前缀](https://github.com/ProtonMail/protoncore_android/blob/1b87f94ebfdfaf5e67145e8668efc52dbb931e0b/challenge/domain/src/main/kotlin/me/proton/core/challenge/domain/ChallengeUtils.kt)、
 [设备字段编码](https://github.com/ProtonMail/protoncore_android/blob/1b87f94ebfdfaf5e67145e8668efc52dbb931e0b/util/android/device/src/main/kotlin/me/proton/core/util/android/device/DeviceUtils.kt)。
 
-本实验运行于 Linux，明确采用 `usque-linux-v4-challenge-0`，不冒充官方 Android
-frame。`deviceName` 仅从真实系统类型和架构的 `Linux/usque <machine>` 描述生成，
+本实验运行于 Linux，明确采用 `gate-linux-v4-challenge-0`，不冒充官方 Android
+frame。`deviceName` 仅从真实系统类型和架构的 `Linux/gate <machine>` 描述生成，
 不读取 hostname、序列号或硬件 ID。语言、时区、时区 offset、根文件系统容量及
 当前有效 UID 是否为 root 来自本机；CLI 没有 Android 的字体、输入法和主题，
 对应发送空字体值、空输入法数组及 false 主题默认值。这些属于明确的 Linux
@@ -372,7 +372,7 @@ loopback 端口、用户名、密码、nonce。`verification_failed` 绑定 job/
 WARP 优先借用现有健康 underlay，否则使用已选账户身份临时启动 headless 数据面。
 API 不 protect／绑定物理网卡，不改系统 VPN、代理、路由或 DNS。保留的网络保护仍约束
 临时连接。验证码代理仅 CONNECT 三个固定 Proton 验证域名的 443 端口，DNS 使用同一
-WARP；HTTP + CONNECT 随机 `<nonce>.usque-proton-proxy.invalid` 预检先于含令牌页面，完成标记包含随机代理
+WARP；HTTP + CONNECT 随机 `<nonce>.gate-proton-proxy.invalid` 预检先于含令牌页面，完成标记包含随机代理
 密码的 SHA-256，不能仅凭公开 nonce 伪造通过。无 MITM 或证书绕过。
 Android 网络安全配置默认禁止明文，仅为该保留域及子域开放预检；Proton 请求仍须 HTTPS。
 桌面资源级失败检测覆盖脚本、图片、fetch/XHR；Windows 也订阅跨域 iframe 和 worker 的

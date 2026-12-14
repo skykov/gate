@@ -72,9 +72,9 @@ class SetupLocalizationTests(unittest.TestCase):
                 load_catalog(path)
 
     def test_header_escapes_quotes_newlines_and_keeps_unicode(self) -> None:
-        value = 'Read "Usque"\n日本語\\Path'
+        value = 'Read "Gate"\n日本語\\Path'
         header = render_cpp({"en-US": {"language_name": "English", "details": value}})
-        self.assertIn('L"Read \\"Usque\\"\\n日本語\\\\Path"', header)
+        self.assertIn('L"Read \\"Gate\\"\\n日本語\\\\Path"', header)
         self.assertIn('text.culture == L"en-US"', header)
 
 

@@ -39,7 +39,7 @@ class SigningReviewTests(unittest.TestCase):
             "sha": "b" * 40,
             "tag": self.candidate.tag,
             "object": {"type": "commit", "sha": "a" * 40},
-            "message": "Usque " + self.candidate.tag + "\n",
+            "message": "Gate " + self.candidate.tag + "\n",
         }
         self.branch = {
             "ref": "refs/heads/release/" + self.candidate.tag,
@@ -85,7 +85,7 @@ class SigningReviewTests(unittest.TestCase):
         candidate = replace(self.candidate, tag="v0.3.3")
         self.run["head_branch"] = candidate.tag
         self.tag_ref["ref"] = "refs/tags/" + candidate.tag
-        self.tag.update(tag=candidate.tag, message="Usque " + candidate.tag)
+        self.tag.update(tag=candidate.tag, message="Gate " + candidate.tag)
         self.branch["ref"] = "refs/heads/main"
         review.verify_identity(candidate, self.run, self.tag_ref, self.tag, self.branch)
 

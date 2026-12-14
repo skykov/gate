@@ -129,7 +129,7 @@ unsafe extern "C" {
 struct Preferences(CFType);
 impl Preferences {
     fn open() -> io::Result<Self> {
-        let name = CFString::new("Usque Agent DNS");
+        let name = CFString::new("Gate Agent DNS");
         // SAFETY: live name; null default allocator and preferences identifier.
         let raw = unsafe {
             SCPreferencesCreate(

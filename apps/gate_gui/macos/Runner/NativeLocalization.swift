@@ -52,6 +52,6 @@ struct NativeLocalization {
   }
 
   func menuTitle(_ original: String) -> String {
-    text(original.replacingOccurrences(of: "APP_NAME", with: "Usque"))
+    text(original.replacingOccurrences(of: "APP_NAME", with: "Gate"))
   }
 }

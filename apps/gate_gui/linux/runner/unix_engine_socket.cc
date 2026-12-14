@@ -9,7 +9,7 @@
 #include <cerrno>
 #include <cstring>
 
-int usque_connect_engine_socket(const std::string& path, pid_t expected_pid, int timeout_ms) {
+int gate_connect_engine_socket(const std::string& path, pid_t expected_pid, int timeout_ms) {
   if (path.empty() || path[0] != '/' || path.size() >= sizeof(sockaddr_un::sun_path) || expected_pid <= 0 || timeout_ms <= 0 || timeout_ms > 1000) {
     errno = EINVAL;
     return -1;
@@ -47,15 +47,15 @@ int usque_connect_engine_socket(const std::string& path, pid_t expected_pid, int
   return fd;
 }
 
-int64_t usque_socket_deadline(int timeout_ms) {
+int64_t gate_socket_deadline(int timeout_ms) {
   return std::chrono::duration_cast<std::chrono::milliseconds>(
       std::chrono::steady_clock::now().time_since_epoch()).count() + timeout_ms;
 }
 
-bool usque_transfer_engine_bytes(int fd, uint8_t* bytes, size_t length,
+bool gate_transfer_engine_bytes(int fd, uint8_t* bytes, size_t length,
                                 bool writing, int64_t deadline_ms) {
   while (length != 0) {
-    const int64_t remaining = deadline_ms - usque_socket_deadline(0);
+    const int64_t remaining = deadline_ms - gate_socket_deadline(0);
     if (remaining <= 0) { errno = ETIMEDOUT; return false; }
     pollfd socket {fd, static_cast<short>(writing ? POLLOUT : POLLIN), 0};
     const int ready = poll(&socket, 1, static_cast<int>(std::min<int64_t>(remaining, 1800000)));
@@ -73,7 +73,7 @@ bool usque_transfer_engine_bytes(int fd, uint8_t* bytes, size_t length,
 }
 
 
-uint32_t usque_frame_length(const uint8_t* bytes) {
+uint32_t gate_frame_length(const uint8_t* bytes) {
   return (static_cast<uint32_t>(bytes[0]) << 24) |
          (static_cast<uint32_t>(bytes[1]) << 16) |
          (static_cast<uint32_t>(bytes[2]) << 8) | bytes[3];

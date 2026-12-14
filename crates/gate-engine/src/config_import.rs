@@ -1,4 +1,4 @@
-//! Import of an upstream usque `config.json` and the endpoint pair an export
+//! Import of an upstream gate `config.json` and the endpoint pair an export
 //! writes.
 //!
 //! The file format and the account-type rules live in
@@ -436,8 +436,8 @@ mod tests {
         let _ = identity;
         let (_, defaults) = consumer_file(UpstreamEndpoints::consumer_default());
 
-        // A file from an older Usque export carries no endpoint keys at all, and
-        // one written by `usque register` carries only the upstream defaults.
+        // A file from an older Gate export carries no endpoint keys at all, and
+        // one written by `gate register` carries only the upstream defaults.
         let bare = edited(&full, |document| {
             document.remove("endpoint_v4");
             document.remove("endpoint_v6");
@@ -620,7 +620,7 @@ mod tests {
 
     #[tokio::test]
     async fn the_request_or_the_bound_account_makes_a_plain_upstream_file_zero_trust() {
-        // `usque register --jwt` writes a file without any Zero Trust marker.
+        // `gate register --jwt` writes a file without any Zero Trust marker.
         let (identity, plain) = consumer_file(UpstreamEndpoints::consumer_default());
 
         // Requested team on an unclaimed profile.

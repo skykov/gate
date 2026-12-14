@@ -86,7 +86,7 @@ class GuestApi:
             {"ClientPublicKey", "ClientPublicKeyMode", "DeviceName", "Mode", "Features"},
         )
         self.test_case.assertEqual(payload["ClientPublicKeyMode"], "EC")
-        self.test_case.assertEqual(payload["DeviceName"], "Usque PoC")
+        self.test_case.assertEqual(payload["DeviceName"], "Gate PoC")
         self.test_case.assertEqual(payload["Mode"], "session")
         self.test_case.assertEqual(payload["Features"], [])
         public_key = serialization.load_pem_public_key(payload["ClientPublicKey"].encode("ascii"))
@@ -153,7 +153,7 @@ class GuestApi:
         response = {}
         if index in {0, 1}:
             self.test_case.assertEqual(set(payload), {"Payload"})
-            frame = payload["Payload"]["usque-linux-v4-challenge-0"]
+            frame = payload["Payload"]["gate-linux-v4-challenge-0"]
             self.test_case.assertEqual(frame["v"], "2.0.7")
             self.test_case.assertIsInstance(frame["deviceName"], int)
             self.test_case.assertNotIn("Password", payload)

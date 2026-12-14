@@ -242,7 +242,7 @@ impl ExpectedPackage {
         let portable_variant_name =
             format!("gate-{version}-windows-{}.zip", arguments.variant.as_str());
         let msi_name = format!(
-            "usque-v{version}-windows-{}.msi",
+            "gate-v{version}-windows-{}.msi",
             arguments.variant.as_str()
         );
         let format = if arguments.expected_name.eq_ignore_ascii_case(&portable_name)
@@ -2004,7 +2004,7 @@ mod tests {
                 .expect("internal variant portable name");
         assert_eq!(variant_name.format, PackageFormat::PortableZip);
         let legacy =
-            ExpectedPackage::from_arguments(&arguments("usque-v99.0.0-windows-x64-v2.msi"))
+            ExpectedPackage::from_arguments(&arguments("gate-v99.0.0-windows-x64-v2.msi"))
                 .expect("legacy MSI name");
         assert_eq!(legacy.format, PackageFormat::Msi);
         assert!(

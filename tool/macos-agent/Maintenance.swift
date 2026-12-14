@@ -39,9 +39,9 @@ func maintainAgent(_ operation: AgentOperation, backend: AgentMaintenanceBackend
   }
 }
 
-let agentRoot = URL(fileURLWithPath: "/Library/PrivilegedHelperTools/com.usque.agent", isDirectory: true)
-let agentState = URL(fileURLWithPath: "/Library/Application Support/Usque/Agent", isDirectory: true)
-let daemonPlist = URL(fileURLWithPath: "/Library/LaunchDaemons/com.usque.agent.plist")
+let agentRoot = URL(fileURLWithPath: "/Library/PrivilegedHelperTools/com.gate.agent", isDirectory: true)
+let agentState = URL(fileURLWithPath: "/Library/Application Support/Gate/Agent", isDirectory: true)
+let daemonPlist = URL(fileURLWithPath: "/Library/LaunchDaemons/com.gate.agent.plist")
 private let fm = FileManager.default
 private func fail() -> AgentMaintenanceError { .invalidInstallation }
 
@@ -279,8 +279,8 @@ final class NativeAgentMaintenance: AgentMaintenanceBackend {
     try stopAndRecover(initializingCandidate: false, preparedAgent: next.appendingPathComponent("gate-agent"))
   }
   private func stopAndRecover(initializingCandidate: Bool, preparedAgent: URL? = nil) throws {
-    if (try? agentCommand("/bin/launchctl", ["print", "system/com.usque.agent"])) != nil {
-      try agentCommand("/bin/launchctl", ["bootout", "system/com.usque.agent"])
+    if (try? agentCommand("/bin/launchctl", ["print", "system/com.gate.agent"])) != nil {
+      try agentCommand("/bin/launchctl", ["bootout", "system/com.gate.agent"])
     }
     if fm.fileExists(atPath: agentRoot.path) {
       let installed = agentRoot.appendingPathComponent("gate-agent")
@@ -322,7 +322,7 @@ final class NativeAgentMaintenance: AgentMaintenanceBackend {
     let agent = agentRoot.appendingPathComponent("gate-agent").path
     try agentCommand(agent, ["--initialize-state"])
     try agentCommand(agent, ["--validate-only"])
-    let plist: [String: Any] = ["Label": "com.usque.agent", "ProgramArguments": [agent, "--service"], "RunAtLoad": true, "KeepAlive": true, "UserName": "root", "GroupName": "wheel", "Umask": 0o077, "ProcessType": "Interactive", "ThrottleInterval": 5]
+    let plist: [String: Any] = ["Label": "com.gate.agent", "ProgramArguments": [agent, "--service"], "RunAtLoad": true, "KeepAlive": true, "UserName": "root", "GroupName": "wheel", "Umask": 0o077, "ProcessType": "Interactive", "ThrottleInterval": 5]
     evidence.appliedPlist = try PropertyListSerialization.data(fromPropertyList: plist, format: .xml, options: 0)
     try save(evidence)
     try durable(evidence.appliedPlist!, at: daemonPlist, mode: 0o644)
@@ -332,7 +332,7 @@ final class NativeAgentMaintenance: AgentMaintenanceBackend {
   private func startDaemonIfInstalled() throws -> Bool {
     guard fm.fileExists(atPath: daemonPlist.path), fm.fileExists(atPath: agentRoot.path) else { return false }
     try checkRootPath(daemonPlist, directory: false)
-    if (try? agentCommand("/bin/launchctl", ["print", "system/com.usque.agent"])) == nil {
+    if (try? agentCommand("/bin/launchctl", ["print", "system/com.gate.agent"])) == nil {
       try agentCommand("/bin/launchctl", ["bootstrap", "system", daemonPlist.path])
     }
     return true
@@ -396,7 +396,7 @@ final class NativeAgentMaintenance: AgentMaintenanceBackend {
       _ = try identity(agentRoot)
       // stopAndRecover has acknowledged restoration. Publish proof before
       // deleting the only executable a stale Engine could otherwise query.
-      try durable(Data("usque-clean-uninstall-v1\n".utf8), at: agentRoot.appendingPathExtension("clean-uninstall"), mode: 0o644)
+      try durable(Data("gate-clean-uninstall-v1\n".utf8), at: agentRoot.appendingPathExtension("clean-uninstall"), mode: 0o644)
       try removeDurably(agentRoot)
     }
     if fm.fileExists(atPath: daemonPlist.path) { try checkRootPath(daemonPlist, directory: false); try removeDurably(daemonPlist) }

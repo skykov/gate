@@ -11,7 +11,7 @@
 #include <cstdint>
 #include <utility>
 
-namespace usque::shell {
+namespace gate::shell {
 namespace {
 
 using Microsoft::WRL::ComPtr;
@@ -516,7 +516,7 @@ CommandResult ExecuteInstallerOptions(const Command& command, Platform& platform
 }
 
 CommandResult ExecuteInstallerOptions(const Command& command,
-                                     const std::wstring& installed_usque_path) {
+                                     const std::wstring& installed_gate_path) {
   const HRESULT com = ::CoInitializeEx(nullptr, COINIT_APARTMENTTHREADED);
   if (FAILED(com)) {
     CommandResult result;
@@ -525,7 +525,7 @@ CommandResult ExecuteInstallerOptions(const Command& command,
     result.desktop = result.startup = {ItemStatus::kError, std::nullopt};
     return result;
   }
-  WindowsPlatform platform(installed_usque_path);
+  WindowsPlatform platform(installed_gate_path);
   const auto result = ExecuteInstallerOptions(command, platform);
   ::CoUninitialize();
   return result;
@@ -670,4 +670,4 @@ std::optional<int> HandleCommandLine(const std::vector<std::string>& arguments) 
   return result.exit_code;
 }
 
-}  // namespace usque::shell
+}  // namespace gate::shell

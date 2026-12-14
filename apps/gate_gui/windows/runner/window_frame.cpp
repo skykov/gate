@@ -13,7 +13,7 @@
 #include <memory>
 #include <string>
 
-namespace usque {
+namespace gate {
 
 namespace {
 
@@ -437,4 +437,4 @@ void DetachFlutterView() {
   g_top_level = nullptr;
 }
 
-}  // namespace usque
+}  // namespace gate

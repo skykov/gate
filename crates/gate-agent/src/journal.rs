@@ -203,7 +203,7 @@ pub struct ManagedDevice {
 
 impl ManagedDevice {
     pub fn name(device_id: Uuid) -> String {
-        format!("Usque-{}", &device_id.simple().to_string()[..12])
+        format!("Gate-{}", &device_id.simple().to_string()[..12])
     }
 
     pub fn binding(&self) -> DeviceBinding {
@@ -726,7 +726,7 @@ fn host_network(address: IpAddr) -> IpNet {
 
 fn valid_adapter_name(value: &str) -> bool {
     value.len() == 18
-        && value.starts_with("Usque-")
+        && value.starts_with("Gate-")
         && value[6..].bytes().all(|byte| byte.is_ascii_hexdigit())
 }
 
@@ -1152,7 +1152,7 @@ mod tests {
                 kind: MutationKind::WintunAdapter,
                 state: MutationState::Intended,
                 receipt: MutationReceipt::WintunAdapter {
-                    adapter_name: "Usque-0123456789ab".to_owned(),
+                    adapter_name: "Gate-0123456789ab".to_owned(),
                     adapter_guid: Uuid::new_v4(),
                     interface_luid: 7,
                 },
@@ -1340,7 +1340,7 @@ mod tests {
                 kind: MutationKind::WintunAdapter,
                 state: MutationState::Intended,
                 receipt: MutationReceipt::WintunAdapter {
-                    adapter_name: "Usque-0123456789ab".to_owned(),
+                    adapter_name: "Gate-0123456789ab".to_owned(),
                     adapter_guid: Uuid::new_v4(),
                     interface_luid: 0,
                 },
@@ -1422,7 +1422,7 @@ mod tests {
                     kind: MutationKind::WintunAdapter,
                     state: MutationState::Applied,
                     receipt: MutationReceipt::WintunAdapter {
-                        adapter_name: "Usque-0123456789ab".to_owned(),
+                        adapter_name: "Gate-0123456789ab".to_owned(),
                         adapter_guid: Uuid::new_v4(),
                         interface_luid: 7,
                     },
@@ -1501,7 +1501,7 @@ mod tests {
                     kind: MutationKind::WintunAdapter,
                     state: MutationState::Applied,
                     receipt: MutationReceipt::WintunAdapter {
-                        adapter_name: "Usque-0123456789ab".to_owned(),
+                        adapter_name: "Gate-0123456789ab".to_owned(),
                         adapter_guid: Uuid::new_v4(),
                         interface_luid: 7,
                     },
@@ -1551,7 +1551,7 @@ mod tests {
                     kind: MutationKind::WintunAdapter,
                     state: MutationState::Applied,
                     receipt: MutationReceipt::WintunAdapter {
-                        adapter_name: "Usque-0123456789ab".to_owned(),
+                        adapter_name: "Gate-0123456789ab".to_owned(),
                         adapter_guid: Uuid::new_v4(),
                         interface_luid: 7,
                     },

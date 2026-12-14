@@ -84,7 +84,7 @@ fixture, sandbox/SDK-path tool failures and missing Windows plugin symlinks; the
 | Linux goldens | `flutter test --no-pub --tags linux-golden` | passed: 19 tests |
 | Linux preview | `flutter build linux --debug --no-pub -t lib/main_preview.dart` | passed |
 | Linux production | `flutter build linux --release --no-pub -t lib/main.dart` | passed |
-| Linux native fixtures | CMake targets `usque_linux_socket_test`, `usque_proton_verification_test`, then their runner executables | passed |
+| Linux native fixtures | CMake targets `gate_linux_socket_test`, `gate_proton_verification_test`, then their runner executables | passed |
 | Windows Flutter | pinned `pub get --enforce-lockfile`, format, analyze, `flutter test --no-pub`, plugin-junction helper and release build from CONTRIBUTING | passed: 1276 tests, 19 skips; release compile passed |
 | Android Rust | `& ./tool/build_android_rust.ps1 -AbiFilter arm64-v8a -CargoAction clippy` | passed |
 | Android Kotlin | debug config-only, `./gradlew --no-daemon :app:ktlintCheck`, `./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug` | passed; debug JNI prerequisites compiled for all three ABIs |

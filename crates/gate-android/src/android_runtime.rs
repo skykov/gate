@@ -126,7 +126,7 @@ pub(super) fn start(
     protector: Arc<AndroidSocketProtector>,
 ) -> i32 {
     spawn_runtime(
-        "usque-vpn",
+        "gate-vpn",
         Some(tun_file_descriptor),
         continuous,
         profile,
@@ -144,7 +144,7 @@ pub(super) fn start_proxy(
     protector: Arc<AndroidSocketProtector>,
 ) -> i32 {
     spawn_runtime(
-        "usque-proxy",
+        "gate-proxy",
         None,
         continuous,
         profile,

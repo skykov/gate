@@ -3373,7 +3373,7 @@ struct ScmAgentServiceController {
 impl ScmAgentServiceController {
     fn production() -> Self {
         Self {
-            service_name: Arc::from("UsqueAgent"),
+            service_name: Arc::from("GateAgent"),
         }
     }
 }
@@ -3450,7 +3450,7 @@ fn ensure_service_started_sync(
                 {
                     return Ok(());
                 }
-                return Err(classify_service_error("start UsqueAgent", error));
+                return Err(classify_service_error("start GateAgent", error));
             }
             SERVICE_STOP_PENDING => {
                 if std::time::Instant::now() >= deadline {
@@ -3486,7 +3486,7 @@ fn open_agent_service(
     let name = wide(service_name);
     // SAFETY: name is null-terminated and manager is a live SCM handle.
     let service = OwnedScHandle::new(unsafe { OpenServiceW(manager.0, name.as_ptr(), access) })
-        .map_err(|error| classify_service_error("open UsqueAgent", error))?;
+        .map_err(|error| classify_service_error("open GateAgent", error))?;
     Ok((manager, service))
 }
 
@@ -3507,7 +3507,7 @@ fn query_service_status(
     } == 0
     {
         return Err(classify_service_error(
-            "query UsqueAgent status",
+            "query GateAgent status",
             io::Error::last_os_error(),
         ));
     }
@@ -3560,22 +3560,22 @@ fn wide(value: &str) -> Vec<u16> {
 
 #[derive(Debug, thiserror::Error)]
 pub(crate) enum AgentServiceControlError {
-    #[error("Windows denied permission to start the Usque Agent service")]
+    #[error("Windows denied permission to start the Gate Agent service")]
     AccessDenied,
-    #[error("the Usque Agent service is disabled")]
+    #[error("the Gate Agent service is disabled")]
     Disabled,
-    #[error("the Usque Agent service is not installed")]
+    #[error("the Gate Agent service is not installed")]
     Missing,
-    #[error("the Usque Agent service is marked for deletion")]
+    #[error("the Gate Agent service is marked for deletion")]
     MarkedForDelete,
-    #[error("the Service Control Manager timed out while starting Usque Agent")]
+    #[error("the Service Control Manager timed out while starting Gate Agent")]
     RequestTimeout,
-    #[error("the Usque Agent service entered unsupported state {0}")]
+    #[error("the Gate Agent service entered unsupported state {0}")]
     UnexpectedState(u32),
-    #[error("the Usque Agent service did not become ready before timeout (state {state})")]
+    #[error("the Gate Agent service did not become ready before timeout (state {state})")]
     Timeout { state: u32 },
     #[error(
-        "the Usque Agent service stopped before its pipe became ready (Win32 {win32_exit_code}, service {service_exit_code})"
+        "the Gate Agent service stopped before its pipe became ready (Win32 {win32_exit_code}, service {service_exit_code})"
     )]
     Stopped {
         win32_exit_code: u32,
@@ -6944,7 +6944,7 @@ mod tests {
         // The test controller never starts a service; an absent pipe must be
         // answered immediately instead of waiting for a start.
         let client = WindowsAgentClient::for_test(format!(
-            r"\\.\pipe\usque-absent-agent-{}",
+            r"\\.\pipe\gate-absent-agent-{}",
             Uuid::new_v4()
         ));
         let started = std::time::Instant::now();

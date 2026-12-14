@@ -70,13 +70,13 @@ the stripped binary.
 ## Workflow retention
 
 The Build and Release workflows generate and validate the same separate
-symbols. Each successful job uploads a `usque-flutter-symbols-*` artifact,
+symbols. Each successful job uploads a `gate-flutter-symbols-*` artifact,
 retained for 90 days. Maintainers must download and retain the matching archive
 for the supported lifetime of a released version; the workflow copy is not a
 permanent backup. Artifacts follow the repository's existing access rules.
 
 Symbol artifacts deliberately do not match the release candidate's
-`usque-release-*` download pattern. They are not copied into the candidate,
+`gate-release-*` download pattern. They are not copied into the candidate,
 installed application, or public Release asset list. This adds no size report,
 comparison job, or package-size threshold to CI.
 

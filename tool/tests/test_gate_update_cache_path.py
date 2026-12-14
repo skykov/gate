@@ -16,6 +16,8 @@ import pathlib
 import re
 import unittest
 
+from tool.tests.legacy import LEGACY_LOWER
+
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 DART = ROOT / "apps/gate_gui/lib/services/desktop_engine_client.dart"
 RUST = ROOT / "crates/gate-update/src/windows.rs"
@@ -59,12 +61,17 @@ class UpdateCacheContractTest(unittest.TestCase):
             "update the app downloads would be rejected by the helper",
         )
 
-    def test_the_cache_is_scoped_to_the_product_not_the_old_brand(self) -> None:
+    def test_the_cache_is_scoped_to_the_product(self) -> None:
         segments = [segment.lower() for segment in rust_cache_segments()]
+        self.assertEqual(
+            "gate",
+            segments[0],
+            "the helper's private cache left the product directory",
+        )
         self.assertNotIn(
-            "usque",
+            LEGACY_LOWER,
             segments,
-            "the helper's private cache still uses the pre-rebrand directory",
+            "the helper keeps a pre-rename cache directory",
         )
 
 

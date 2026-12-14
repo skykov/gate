@@ -1,6 +1,6 @@
 [package]
 name = "gate-agent"
-description = "Least-privilege desktop service for Usque network state"
+description = "Least-privilege desktop service for Gate network state"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

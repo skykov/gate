@@ -8,9 +8,9 @@ $ErrorActionPreference = "Stop"
 
 $workflowPath = Join-Path $PSScriptRoot "../.github/workflows/release.yml"
 $workflow = [IO.File]::ReadAllText($workflowPath)
-$fixtureRoot = Join-Path ([IO.Path]::GetTempPath()) "UsqueSigningTest-$([guid]::NewGuid().ToString('N'))"
+$fixtureRoot = Join-Path ([IO.Path]::GetTempPath()) "GateSigningTest-$([guid]::NewGuid().ToString('N'))"
 [IO.Directory]::CreateDirectory($fixtureRoot) | Out-Null
-$script:FixturePfx = Join-Path $fixtureRoot "usque-signing.pfx"
+$script:FixturePfx = Join-Path $fixtureRoot "gate-signing.pfx"
 $env:RUNNER_TEMP = $fixtureRoot
 $env:GITHUB_ENV = Join-Path $fixtureRoot "github-env.txt"
 $env:WINDOWS_SIGNING_PFX_BASE64 = [Convert]::ToBase64String([byte[]](1, 2, 3))

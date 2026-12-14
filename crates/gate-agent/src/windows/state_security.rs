@@ -64,7 +64,7 @@ pub enum UninstallStateOutcome {
 /// Removes clean, machine-owned recovery state during a true uninstall.
 /// Unfinished or unreadable recovery state is retained instead of failing:
 /// a reinstalled Agent can still finish it, and it remains as evidence. The
-/// expected `Usque\agent` directory is removed as a whole once clean; any
+/// expected `Gate\agent` directory is removed as a whole once clean; any
 /// other journal location keeps the allowlisted file-by-file cleanup.
 pub fn finalize_uninstall_state(
     journal_path: &Path,
@@ -89,7 +89,7 @@ pub fn finalize_uninstall_state(
     Ok(UninstallStateOutcome::Removed)
 }
 
-/// Returns the `Usque` product directory only for the fixed `Usque\agent`
+/// Returns the `Gate` product directory only for the fixed `Gate\agent`
 /// layout, so a development `--journal` override is never pruned as a tree.
 fn expected_product_directory(agent_directory: &Path) -> Option<&Path> {
     let product_directory = agent_directory.parent()?;
@@ -98,7 +98,7 @@ fn expected_product_directory(agent_directory: &Path) -> Option<&Path> {
     .then_some(product_directory)
 }
 
-/// The protected directory belongs to Usque and admits only SYSTEM and
+/// The protected directory belongs to Gate and admits only SYSTEM and
 /// Administrators. `remove_dir_all` deletes reparse points without following
 /// them, so interrupted temporary writes or administrator backups go with it.
 fn remove_agent_state_directory(agent_directory: &Path) -> Result<(), StateSecurityError> {

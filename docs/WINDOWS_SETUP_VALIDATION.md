@@ -42,7 +42,7 @@ PowerShell commands ran from the repository root unless noted.
 | `pwsh -NoProfile -File tool/check_source.ps1` | Passed after initializing the Windows helper environment; Rust, Dart, Flutter analysis, Kotlin style, Python, PowerShell and protobuf checks |
 | `python -m unittest discover -s tool -p "test_*.py" -v` | 113 tests, passed; 5 Linux-only cases skipped on Windows |
 | `ruff check tool` and `ruff format --check tool` | Passed |
-| `& ./apps/gate_gui/build/windows/x64/tests/Release/usque_zero_trust_test.exe` | Passed, `windows_runner_test: ok`; inert registry, pipe and shortcut fixtures |
+| `& ./apps/gate_gui/build/windows/x64/tests/Release/gate_zero_trust_test.exe` | Passed, `windows_runner_test: ok`; inert registry, pipe and shortcut fixtures |
 | `python tool/check_repository_policy.py` | Passed |
 | `actionlint -no-color` and `git diff --check` | Passed |
 
@@ -102,8 +102,8 @@ confirmation buttons. They did not execute installation, deletion or restart.
 Both complete inert installer matrices passed:
 
 ```powershell
-& ./tool/test_windows_installer_authoring.ps1 -Variant x64-v2 -BootstrapperPath target/bootstrapper-final/usque-setup.exe -OutputDirectory target/installer-authoring-x64-20261004-r4
-& ./tool/test_windows_installer_authoring.ps1 -Variant arm64 -BootstrapperPath target/installer-authoring-ba-fixture-arm64/usque-setup.exe -OutputDirectory target/installer-authoring-arm64-20261004
+& ./tool/test_windows_installer_authoring.ps1 -Variant x64-v2 -BootstrapperPath target/bootstrapper-final/gate-setup.exe -OutputDirectory target/installer-authoring-x64-20261004-r4
+& ./tool/test_windows_installer_authoring.ps1 -Variant arm64 -BootstrapperPath target/installer-authoring-ba-fixture-arm64/gate-setup.exe -OutputDirectory target/installer-authoring-arm64-20261004
 ```
 
 Each run validated all 21 MSI languages separately with ICE, all 20 language
@@ -182,7 +182,7 @@ cargo fmt --all --check
 & ./tool/build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction clippy
 & ./tool/build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test
 & ./tool/build_windows_rust_release.ps1 -Variant x64-v2
-cargo build --locked --release --target x86_64-pc-windows-msvc -p gate-uninstall --features preview --bin usque-uninstall-preview
+cargo build --locked --release --target x86_64-pc-windows-msvc -p gate-uninstall --features preview --bin gate-uninstall-preview
 & ./tool/build_windows_bootstrapper.ps1 -Variant x64-v2 -OutputDirectory target/bootstrapper-visual-refinement -Test -Preview -PythonPath 'C:\Users\George\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe'
 pwsh -NoProfile -File tool/check_source.ps1
 python -m unittest discover -s tool -p "test_windows_setup_*.py" -v
@@ -257,7 +257,7 @@ cargo fmt --all --check
 & .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction clippy
 & .\tool\build_windows_rust_release.ps1 -Variant x64-v2 -CargoAction test
 & .\tool\build_windows_rust_release.ps1 -Variant x64-v2
-cargo build --locked --release --target x86_64-pc-windows-msvc -p gate-uninstall --features preview --bin usque-uninstall-preview
+cargo build --locked --release --target x86_64-pc-windows-msvc -p gate-uninstall --features preview --bin gate-uninstall-preview
 & ./tool/build_windows_bootstrapper.ps1 -Variant x64-v2 -OutputDirectory target/bootstrapper-ux-final -PythonPath 'C:\Users\George\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' -Test -Preview
 flutter --version --machine
 Push-Location apps/gate_gui
@@ -290,8 +290,8 @@ exclusions. Its restored SHA-256 was
 Both complete inert authoring matrices passed:
 
 ```powershell
-& ./tool/test_windows_installer_authoring.ps1 -Variant x64-v2 -BootstrapperPath target/bootstrapper-ux-final/usque-setup.exe -OutputDirectory target/installer-authoring-ux-x64-final-20261006
-& ./tool/test_windows_installer_authoring.ps1 -Variant arm64 -BootstrapperPath target/installer-authoring-ba-fixture-arm64/usque-setup.exe -OutputDirectory target/installer-authoring-ux-arm64-20261006
+& ./tool/test_windows_installer_authoring.ps1 -Variant x64-v2 -BootstrapperPath target/bootstrapper-ux-final/gate-setup.exe -OutputDirectory target/installer-authoring-ux-x64-final-20261006
+& ./tool/test_windows_installer_authoring.ps1 -Variant arm64 -BootstrapperPath target/installer-authoring-ba-fixture-arm64/gate-setup.exe -OutputDirectory target/installer-authoring-ux-arm64-20261006
 ```
 
 Each matrix completed all 13 checks, including 21 ICE cultures, 20 transforms,

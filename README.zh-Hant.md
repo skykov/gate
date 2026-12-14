@@ -136,7 +136,7 @@ flowchart LR
   gate -->|"MASQUE<br/>HTTP/3 · HTTP/2"| warp
   warp --> net
   warp -.-> chain -.-> net
-  usque -.->|"直連規則"| local -.-> net
+  gate -.->|"直連規則"| local -.-> net
 
   classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
   class gate brand
@@ -170,7 +170,7 @@ Windows x64 需要支援 **x86-64-v2** 的 CPU；ARM64 Windows 使用原生 ARM6
 ## 快速上手
 
 1. 按[安裝指南](docs/INSTALLATION.md#verify-before-installing)驗證正式安裝套件，安裝後開啟 Gate。
-2. 完成首次啟動的權限與條款步驟，然後註冊個人版 WARP® 帳戶（也可以填寫 WARP 授權金鑰），或匯入 usque 及其他 Gate 應用程式產生的 `config.json`。若設定中斷，先檢查已儲存結果再重新註冊或匯入。
+2. 完成首次啟動的權限與條款步驟，然後註冊個人版 WARP® 帳戶（也可以填寫 WARP 授權金鑰），或匯入 gate 及其他 Gate 應用程式產生的 `config.json`。若設定中斷，先檢查已儲存結果再重新註冊或匯入。
 3. 開啟 **代理**。依需要在 **本機流量** 中開啟 **虛擬網卡**（Android 為 **VPN**；macOS 需先在引導頁或設定中安裝背景服務），並在各自區段頂部開啟 **SOCKS5 代理** 或 **HTTP 代理**，然後在 **首頁** 連線。
 
 Android 引導只申請可選通知權限，連線需要 VPN 輸出時才申請系統授權，授權可能中斷其他 VPN；僅本機代理連線不申請。這些開關立即生效，監聽位址和連接埠的修改需要按 **套用變更**。
@@ -195,7 +195,7 @@ Windows、Linux、Android（以及安裝背景服務後的 macOS）預設開啟 
 ### 情境與帳戶
 
 - **[本機網路情境](docs/SCENARIOS.md)**在 **設定檔** 頁儲存帳戶綁定、鏈式代理、端點、端點 IP 偏好與傳輸協定。可預覽後使用，並還原切換前的設定；虛擬網卡與代理開關、分流與 DNS 沿用全域設定。儲存情境不改變目前連線，頁面明確區分已儲存和已套用。帳戶在 **帳戶管理 → 帳戶** 中管理。
-- **匯入與匯出 config.json：** 個人版 WARP® 與實驗性 Zero Trust 帳戶都可以匯入、匯出為與上游 [usque](https://github.com/Diniboy1123/usque) 命令列相同格式的 `config.json`。匯入用於新增帳戶或修復缺失、無效的登入資訊，不會取代仍可使用的登入資訊：個人版匯入會將檔案中的非預設端點另存為繫結該帳戶的未選取情境（不直接覆蓋共用端點），Zero Trust 匯入則寫入該帳戶登記的端點。匯出需先確認，認證資料以明文寫入檔案。詳見[匯入與匯出 config.json](docs/CONFIG_IMPORT_EXPORT.md)。
+- **匯入與匯出 config.json：** 個人版 WARP® 與實驗性 Zero Trust 帳戶都可以匯入、匯出為與上游 [the archived Go client](oracle/go) 命令列相同格式的 `config.json`。匯入用於新增帳戶或修復缺失、無效的登入資訊，不會取代仍可使用的登入資訊：個人版匯入會將檔案中的非預設端點另存為繫結該帳戶的未選取情境（不直接覆蓋共用端點），Zero Trust 匯入則寫入該帳戶登記的端點。匯出需先確認，認證資料以明文寫入檔案。詳見[匯入與匯出 config.json](docs/CONFIG_IMPORT_EXPORT.md)。
 
 ### 鏈式代理
 
@@ -310,7 +310,7 @@ Zero Trust 端點初始使用註冊位址。在進階網路設定中選擇 **編
 
 ## 上游與授權
 
-協定與行為參考 [Diniboy1123/usque](https://github.com/Diniboy1123/usque)。本倉庫在 `oracle/go` 中儲存一份快照，供互通測試使用。Flutter 介面與 Rust 引擎為本專案自行實作。上游版權聲明見授權條款。
+協定與行為參考 [the archived Go client](oracle/go)。本倉庫在 `oracle/go` 中儲存一份快照，供互通測試使用。Flutter 介面與 Rust 引擎為本專案自行實作。上游版權聲明見授權條款。
 
 第一方原始碼採用 [MIT License](LICENSE.md)，第三方元件保留各自授權條款。可選的[鏈式代理](docs/CHAIN_PROXY.md)內嵌 OpenVPN 3 Core（MPL-2.0）和 Mbed TLS（Apache-2.0）。對應原始碼、修補程式和授權文字儲存在 `third_party`；應用程式中的 VPN Gate 頁面可查看原生相依元件的授權聲明。WireGuard 使用 BoringTun 0.7.1（BSD-3-Clause），本機 SVG 圖示使用 flutter_svg 2.5.1（MIT）；相應聲明已納入應用程式授權條款清單。
 

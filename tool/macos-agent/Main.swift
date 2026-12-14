@@ -5,7 +5,7 @@ import Darwin
     do {
       guard CommandLine.arguments.count == 2, let operation = AgentOperation(rawValue: CommandLine.arguments[1]) else { throw AgentMaintenanceError.invalidInstallation }
       let executable = URL(fileURLWithPath: CommandLine.arguments[0]).standardizedFileURL
-      guard executable.resolvingSymlinksInPath() == executable, executable.lastPathComponent == "usque-agent-maintenance" else { throw AgentMaintenanceError.invalidInstallation }
+      guard executable.resolvingSymlinksInPath() == executable, executable.lastPathComponent == "gate-agent-maintenance" else { throw AgentMaintenanceError.invalidInstallation }
       let contents = executable.deletingLastPathComponent().deletingLastPathComponent()
       guard contents.lastPathComponent == "Contents" else { throw AgentMaintenanceError.invalidInstallation }
       try maintainAgent(operation, backend: NativeAgentMaintenance(contents: contents))

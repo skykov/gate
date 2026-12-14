@@ -57,15 +57,15 @@ pub use replacement::{
     replacement_guard_present, restore_replacement_guard,
 };
 
-const PROVIDER_NAME: &str = "Usque Kill Switch";
+const PROVIDER_NAME: &str = "Gate Kill Switch";
 const PROVIDER_DESCRIPTION: &str =
-    "Persistent fail-closed policy for the active Usque VPN operation";
+    "Persistent fail-closed policy for the active Gate VPN operation";
 const SUBLAYER_WEIGHT: u16 = 0x7ffe;
 const ALLOW_WEIGHT: u8 = 15;
 const BLOCK_WEIGHT: u8 = 0;
 const MAX_FILTERS: usize = 256;
 // Stable identities make it possible for an elevated recovery executable to
-// remove Usque's persistent WFP policy even when the recovery journal is
+// remove Gate's persistent WFP policy even when the recovery journal is
 // missing or corrupt. Legacy random-key receipts remain recoverable through
 // `restore_kill_switch`.
 const PROVIDER_KEY: Uuid = crate::journal::WFP_PROVIDER_KEY;
@@ -239,7 +239,7 @@ pub fn emergency_remove_all_protection() -> Result<(), WfpError> {
 }
 
 /// Persistent filters are loaded only by the Base Filtering Engine. When an
-/// administrator has disabled BFE, none of Usque's persistent objects can be
+/// administrator has disabled BFE, none of Gate's persistent objects can be
 /// enforced, so an unopenable engine must not block uninstall or upgrade. A
 /// stopped but still enabled BFE remains a failure: it would load any leftover
 /// block filter at the next boot.
@@ -254,7 +254,7 @@ fn tolerate_disabled_filtering_engine(
         }) if engine_disabled() => {
             tracing::warn!(
                 code,
-                "Base Filtering Engine is disabled; no persistent Usque WFP object can be enforced"
+                "Base Filtering Engine is disabled; no persistent Gate WFP object can be enforced"
             );
             Ok(())
         }
@@ -612,7 +612,7 @@ fn add_filter(
         compiled.push(condition)?;
     }
     let mut provider_guid = guid_from_uuid(provider_key);
-    let mut name = wide(&format!("Usque {:03}: {}", index + 1, rule.name));
+    let mut name = wide(&format!("Gate {:03}: {}", index + 1, rule.name));
     let mut description = wide(PROVIDER_DESCRIPTION);
     let filter = FWPM_FILTER0 {
         filterKey: guid_from_uuid(filter_key),

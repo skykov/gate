@@ -42,7 +42,7 @@ function Assert-Rejected {
     Assert-AuthenticodeTest $rejected "expected rejection: $MessagePattern"
 }
 
-$fixtureRoot = Join-Path ([IO.Path]::GetTempPath()) "UsqueAuthenticodeTest-$([guid]::NewGuid().ToString('N'))"
+$fixtureRoot = Join-Path ([IO.Path]::GetTempPath()) "GateAuthenticodeTest-$([guid]::NewGuid().ToString('N'))"
 [IO.Directory]::CreateDirectory($fixtureRoot) | Out-Null
 $script:FixturePath = Join-Path $fixtureRoot "inert.exe"
 [IO.File]::WriteAllText($script:FixturePath, "inert fixture, not executable")

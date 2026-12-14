@@ -9,7 +9,7 @@ use gate_ipc::agent_v1::{MacosFailure as Failure, MacosProxyListener};
 use gate_platform::macos_proxy::{Backend, Error, Journal, NativeBackend};
 use uuid::Uuid;
 
-pub(super) const PATH: &str = "/Library/Application Support/Usque/Agent/system-proxy.json";
+pub(super) const PATH: &str = "/Library/Application Support/Gate/Agent/system-proxy.json";
 #[derive(Clone, serde::Serialize, serde::Deserialize)]
 #[serde(deny_unknown_fields)]
 pub(super) struct Receipt {

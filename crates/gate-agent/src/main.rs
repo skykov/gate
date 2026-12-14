@@ -155,7 +155,7 @@ mod windows_main {
         },
     };
 
-    const SERVICE_NAME: &str = "UsqueAgent";
+    const SERVICE_NAME: &str = "GateAgent";
     // Leave time to publish STOPPED before SCM's 30-second preshutdown limit.
     const SHUTDOWN_RECOVERY_TIMEOUT: std::time::Duration = std::time::Duration::from_secs(25);
 
@@ -195,7 +195,7 @@ mod windows_main {
         /// Validate paths, Wintun, policy, and recovery journal, then exit.
         #[arg(long)]
         validate_only: bool,
-        /// Remove Usque WFP objects, then attempt to restore every journaled
+        /// Remove Gate WFP objects, then attempt to restore every journaled
         /// OS mutation and exit. Reserved for the elevated MSI uninstall and
         /// upgrade sequence after the service stops. Only WFP removal is
         /// fatal; an unfinished journal is retained for the next Agent.
@@ -214,7 +214,7 @@ mod windows_main {
             ]
         )]
         finalize_uninstall: bool,
-        /// Remove every persistent WFP object owned by current Usque builds
+        /// Remove every persistent WFP object owned by current Gate builds
         /// without consulting the recovery journal. Reserved for MSI recovery.
         #[arg(
             long,
@@ -330,7 +330,7 @@ mod windows_main {
             .expect("normalized journal path");
         if arguments.emergency_remove_kill_switch {
             wfp::emergency_remove_all_protection()?;
-            info!("removed all stable Usque WFP Kill Switch resources");
+            info!("removed all stable Gate WFP Kill Switch resources");
             return Ok(());
         }
         if arguments.finalize_uninstall {
@@ -616,7 +616,7 @@ mod windows_main {
 
     unsafe extern "system" fn service_main(_count: u32, _arguments: *mut *mut u16) {
         if let Err(error) = run_service_main() {
-            error!(%error, "Usque Agent service failed");
+            error!(%error, "Gate Agent service failed");
             let _ = report_service_status(SERVICE_STOPPED, ERROR_GEN_FAILURE, 0, 0);
         }
     }

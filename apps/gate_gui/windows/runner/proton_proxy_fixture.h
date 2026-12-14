@@ -40,14 +40,14 @@ class ProtonProxyFixture {
       const auto header=lower.find("\r\nproxy-authorization: basic ");
       const bool auth=header!=std::string::npos && request.substr(header+29,134)=="YWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWFhYWE6YmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYmJiYg==\r\n";
       std::string status="403 Forbidden",extra,body;
-      const auto host=nonce+".usque-proton-proxy.invalid";
+      const auto host=nonce+".gate-proton-proxy.invalid";
       if (resource_failure) { status="502 Synthetic Network Failure"; }
       else if (!auth) { status="407 Proxy Authentication Required";extra="Proxy-Authenticate: Basic realm=\""+(wrong_realm ? "wrong" : nonce)+"\"\r\n"; }
       else {
         ++authenticated;
         if(request.rfind("CONNECT "+host+":443 ",0)==0) { ++connects;status="502 Probe Complete"; }
         else if(request.rfind("GET http://"+host+"/probe ",0)==0) { status="302 Found";extra="Location: https://"+host+"/\r\n"; }
-        else if(request.rfind("GET http://"+host+"/ready ",0)==0 && connects) { status="200 OK";body="<script>location.replace('usque-proxy-ready://"+nonce+"/"+(forged_proof ? std::string(64,'0') : "a0fab1377f49a759b57f63318262ebe89fabfc990e8e93ceac2984561482b9d4")+"')</script>"; }
+        else if(request.rfind("GET http://"+host+"/ready ",0)==0 && connects) { status="200 OK";body="<script>location.replace('gate-proxy-ready://"+nonce+"/"+(forged_proof ? std::string(64,'0') : "a0fab1377f49a759b57f63318262ebe89fabfc990e8e93ceac2984561482b9d4")+"')</script>"; }
         else if(request.rfind("CONNECT verify.proton.me:443 ",0)==0) { ++targets;status="502 Synthetic Upstream Unavailable"; }
       }
       const auto answer="HTTP/1.1 "+status+"\r\nConnection: close\r\nCache-Control: no-store\r\nContent-Type: text/html\r\nContent-Length: "+std::to_string(body.size())+"\r\n"+extra+"\r\n"+body;

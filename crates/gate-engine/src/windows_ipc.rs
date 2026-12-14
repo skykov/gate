@@ -37,7 +37,7 @@ pub fn event_pipe_name(control_pipe_name: &str) -> io::Result<String> {
     {
         return Err(io::Error::new(
             io::ErrorKind::InvalidInput,
-            "control pipe name is outside the Usque namespace",
+            "control pipe name is outside the Gate namespace",
         ));
     }
     Ok(format!("{control_pipe_name}.events"))

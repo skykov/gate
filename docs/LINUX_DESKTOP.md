@@ -19,13 +19,13 @@ GitHub Releases for published versions. Filenames use the release version in pla
 
 | Host | AppImage | Debian package | RPM package |
 | --- | --- | --- | --- |
-| Generic x86-64 | `usque-vX.Y.Z-linux-amd64.AppImage` | `usque-vX.Y.Z-linux-amd64.deb` (`amd64`) | `usque-vX.Y.Z-linux-amd64.rpm` (`x86_64`) |
-| ARM64 | `usque-vX.Y.Z-linux-arm64.AppImage` | `usque-vX.Y.Z-linux-arm64.deb` (`arm64`) | `usque-vX.Y.Z-linux-arm64.rpm` (`aarch64`) |
+| Generic x86-64 | `gate-vX.Y.Z-linux-amd64.AppImage` | `gate-vX.Y.Z-linux-amd64.deb` (`amd64`) | `gate-vX.Y.Z-linux-amd64.rpm` (`x86_64`) |
+| ARM64 | `gate-vX.Y.Z-linux-arm64.AppImage` | `gate-vX.Y.Z-linux-arm64.deb` (`arm64`) | `gate-vX.Y.Z-linux-arm64.rpm` (`aarch64`) |
 
 Use only files attached to the matching official GitHub Release. Compare the
 package hash with `SHA256SUMS` and GitHub's asset digest. Linux also has a signed
 manifest for each architecture, for example
-`usque-vX.Y.Z-linux-amd64.manifest.json` and its raw 64-byte `.sig` file.
+`gate-vX.Y.Z-linux-amd64.manifest.json` and its raw 64-byte `.sig` file.
 The stable Ed25519 public key is checked in at
 [release-public-key.hex](../packaging/linux/release-public-key.hex). Obtain
 that public key through the trusted source repository; never accept a different
@@ -36,9 +36,9 @@ these commands verify the signature using system tools without running the
 AppImage or installing anything:
 
 ```shell
-python3 -c 'from pathlib import Path; key=Path("release-public-key.hex").read_text().strip(); assert len(key)==64; Path("usque-public.der").write_bytes(bytes.fromhex("302a300506032b6570032100"+key))'
-openssl pkeyutl -verify -pubin -keyform DER -inkey usque-public.der -rawin -in usque-vX.Y.Z-linux-amd64.manifest.json -sigfile usque-vX.Y.Z-linux-amd64.manifest.json.sig
-sha256sum usque-vX.Y.Z-linux-amd64.AppImage
+python3 -c 'from pathlib import Path; key=Path("release-public-key.hex").read_text().strip(); assert len(key)==64; Path("gate-public.der").write_bytes(bytes.fromhex("302a300506032b6570032100"+key))'
+openssl pkeyutl -verify -pubin -keyform DER -inkey gate-public.der -rawin -in gate-vX.Y.Z-linux-amd64.manifest.json -sigfile gate-vX.Y.Z-linux-amd64.manifest.json.sig
+sha256sum gate-vX.Y.Z-linux-amd64.AppImage
 ```
 
 Require `Signature Verified Successfully`, then compare the complete package
@@ -66,7 +66,7 @@ can perform account and local-proxy work without copying a service into the
 system. Use **Background service → Install service** in setup or
 Settings to authorize the privileged service installation. Cancelled
 authorization leaves the action available to retry. The installed service runs
-from `/usr/lib/usque`, never the temporary AppImage mount. Restart Gate after
+from `/usr/lib/gate`, never the temporary AppImage mount. Restart Gate after
 installing or repairing the service so the desktop selects the matching,
 trusted Engine from that fixed directory.
 
@@ -91,7 +91,7 @@ directory and use the service repair/install flow when a version mismatch is
 reported.
 
 Do not mix AppImage service installations, deb and rpm. The protected
-`/etc/usque/install.json` record identifies the format, architecture, protocol,
+`/etc/gate/install.json` record identifies the format, architecture, protocol,
 version and installed Engine digest. Change formats only after removing the
 existing system installation; personal data is kept separately.
 
@@ -205,7 +205,7 @@ a `Linux Agent connection rejected` warning. It contains the stage, a fixed
 `engine_executable`, and an OS error number when one applies. It never contains
 paths, process identifiers, environment values or mapping names.
 
-Linux network recovery has its own protected journal under `/var/lib/usque`.
+Linux network recovery has its own protected journal under `/var/lib/gate`.
 It records only Linux resources and ownership, independent of Windows
 HANDLE/SID/WFP state. Recovery attempts only owned changes. A failed restore
 retains the journal and necessary protection; do not delete the journal,
@@ -251,7 +251,7 @@ AppImage includes GTK's own schema database, static resources and fallback
 icons, while retaining the desktop's MIME and theme search paths. Copied
 distribution libraries and resources retain their copyright texts and referenced
 licenses. Their source package versions and file mapping are recorded inside
-the image at `usr/share/doc/usque/bundled-distribution-files.json`.
+the image at `usr/share/doc/gate/bundled-distribution-files.json`.
 
 On a matching baseline build node, after the exact Rust and Flutter release
 builds, the compile-only packaging command is:
@@ -270,7 +270,7 @@ with the official key.
 | Recovery ordering, corrupt journals, DNS/proxy external changes | Deterministic failure injection; native restoration still needs an isolated VM |
 | Keyring cancellation, tray loss, service repair UX and signed updates | Unit/widget/native socket fixtures; desktop-session integration is separate |
 | amd64 and arm64 × AppImage/deb/rpm | Native baseline builds and package inspections for both architectures |
-| Real installation, upgrade, uninstall, crash, reboot, sleep and network changes | `usque-linux-snapshot-vm`, with snapshot and independent management channel |
+| Real installation, upgrade, uninstall, crash, reboot, sleep and network changes | `gate-linux-snapshot-vm`, with snapshot and independent management channel |
 | IPv4/IPv6/DNS/Kill Switch/DIRECT leak claims | Independent network observer and the exact candidate |
 | Windows and Android regressions | Existing platform gates; Linux results cannot replace them |
 
@@ -282,7 +282,7 @@ workflows skip the private lab jobs and never publish raw captures.
 The following map shows how each Windows feature is implemented on Linux.
 Maintainer real-machine testing has been completed prior to release across
 these features and package formats; the right column lists the native scenarios
-covered during manual acceptance and targeted by optional `usque-linux-snapshot-vm`
+covered during manual acceptance and targeted by optional `gate-linux-snapshot-vm`
 runs.
 
 | Windows user feature | Linux implementation | Native acceptance scope |

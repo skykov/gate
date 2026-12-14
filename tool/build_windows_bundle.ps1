@@ -54,8 +54,8 @@ $localizedCultures = @(
 )
 
 $repositoryRoot = [IO.Path]::GetFullPath((Join-Path $PSScriptRoot ".."))
-$sourcePath = Join-Path $repositoryRoot "packaging\windows\UsqueBundle.wxs"
-$iconPath = Join-Path $repositoryRoot "assets\branding\usque-app-icon.ico"
+$sourcePath = Join-Path $repositoryRoot "packaging\windows\GateBundle.wxs"
+$iconPath = Join-Path $repositoryRoot "assets\branding\gate-icon.ico"
 $licensePath = Join-Path $repositoryRoot "packaging\windows\LICENSE.rtf"
 $bootstrapperExtension = "WixToolset.BootstrapperApplications.wixext/5.0.2"
 
@@ -70,7 +70,7 @@ if (-not (Test-Path -LiteralPath $resolvedTransforms -PathType Container)) {
 }
 
 $displayVersion = $Version.TrimStart("v")
-$expectedMsiName = "usque-v$displayVersion-windows-$Variant.msi"
+$expectedMsiName = "gate-v$displayVersion-windows-$Variant.msi"
 if (-not [StringComparer]::OrdinalIgnoreCase.Equals(
         [IO.Path]::GetFileName($resolvedMsi),
         $expectedMsiName

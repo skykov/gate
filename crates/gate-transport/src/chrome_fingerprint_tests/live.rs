@@ -1,4 +1,4 @@
-//! Reads only four records belonging to the explicitly selected Usque identity.
+//! Reads only four records belonging to the explicitly selected Gate identity.
 //! No enrollment, refresh, vault writes, OS networking changes or key logging.
 use std::net::SocketAddr;
 use std::time::Duration;
@@ -26,7 +26,7 @@ pub(super) async fn identity_from_vault(config: &AppConfig) -> MasqueTlsIdentity
         vault
             .get(id, record)
             .await
-            .expect("Usque vault read")
+            .expect("Gate vault read")
             .expect("enrolled identity record required")
     }
     let private = read(&vault, id, SecretRecord::MasquePrivateKey).await;

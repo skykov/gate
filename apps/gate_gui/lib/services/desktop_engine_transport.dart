@@ -458,7 +458,7 @@ class DesktopEngineTransport {
         await _nativeTransport.invokeMethod<bool>('macosUseInstalledEngine') ==
             true) {
       executable =
-          '/Library/PrivilegedHelperTools/com.usque.agent/gate-engine';
+          '/Library/PrivilegedHelperTools/com.gate.agent/gate-engine';
     }
     if (Platform.isLinux && !kDebugMode) {
       executable =
@@ -503,11 +503,11 @@ class DesktopEngineTransport {
       arguments,
       mode: ProcessStartMode.normal,
       environment:
-          Platform.isLinux && executable == '/usr/lib/usque/gate-engine'
+          Platform.isLinux && executable == '/usr/lib/gate/gate-engine'
           ? linuxInstalledEngineEnvironment(Platform.environment)
           : null,
       includeParentEnvironment:
-          !(Platform.isLinux && executable == '/usr/lib/usque/gate-engine'),
+          !(Platform.isLinux && executable == '/usr/lib/gate/gate-engine'),
     );
     final stderrCapture = _BoundedStderrCapture();
     final stderrDone = Completer<void>();
@@ -740,7 +740,7 @@ String _engineExecutable() {
 /// Resolves the folder the engine keeps `config.json` and its profiles in.
 ///
 /// Gate is a new product with its own identity: it owns `%LOCALAPPDATA%\Gate`
-/// and ignores the pre-rename `Usque` tree instead of migrating a folder whose
+/// and ignores the pre-rename `Gate` tree instead of migrating a folder whose
 /// contents the updater already half-owns. A first launch therefore starts with
 /// empty profiles, which is the intended behaviour for a fresh application.
 String _windowsDataDirectory(String localAppData) {
@@ -764,7 +764,7 @@ String _configPath() {
   if (home == null || home.isEmpty) {
     throw const EngineException('APP_DATA_UNAVAILABLE', 'HOME is unavailable.');
   }
-  return '$home/Library/Application Support/Usque/config.json';
+  return '$home/Library/Application Support/Gate/config.json';
 }
 
 String _macSocketPath() {
@@ -772,7 +772,7 @@ String _macSocketPath() {
   if (home == null || home.isEmpty) {
     throw const EngineException('APP_DATA_UNAVAILABLE', 'HOME is unavailable.');
   }
-  return '$home/Library/Caches/Usque/engine-$pid.sock';
+  return '$home/Library/Caches/Gate/engine-$pid.sock';
 }
 
 /// XDG paths are absolute; relative environment values are ignored by spec.
@@ -780,13 +780,13 @@ String _macSocketPath() {
 String linuxConfigPath(Map<String, String> environment) {
   final configured = environment['XDG_CONFIG_HOME'];
   if (configured != null && configured.startsWith('/')) {
-    return '$configured/usque/config.json';
+    return '$configured/gate/config.json';
   }
   final home = environment['HOME'];
   if (home == null || !home.startsWith('/')) {
     throw const EngineException('APP_DATA_UNAVAILABLE', 'HOME is unavailable.');
   }
-  return '$home/.config/usque/config.json';
+  return '$home/.config/gate/config.json';
 }
 
 /// The Engine creates and verifies its private 0700 runtime directory. The
@@ -806,7 +806,7 @@ String linuxSocketPath(Map<String, String> environment, {int? effectiveUid}) {
       'The user session has no absolute XDG_RUNTIME_DIR.',
     );
   }
-  final path = '$runtime/usque/engine-v1.sock';
+  final path = '$runtime/gate/engine-v1.sock';
   if (utf8.encode('$path.events').length >= 108) {
     throw const EngineException(
       'APP_DATA_UNAVAILABLE',

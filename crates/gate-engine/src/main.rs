@@ -234,7 +234,7 @@ async fn run(
     info!(
         profiles = config.profiles.len(),
         active_profile = ?config.active_profile_id,
-        "Usque control service initialized"
+        "Gate control service initialized"
     );
 
     #[cfg(windows)]
@@ -359,7 +359,7 @@ fn install_panic_logging(log_writer: gate_engine::logging::LogWriterFactory) {
             panic_column = location.map(|location| location.column()),
             "unhandled Engine panic"
         );
-        if std::thread::current().name() != Some("usque-log-writer") {
+        if std::thread::current().name() != Some("gate-log-writer") {
             let _ = log_writer.flush(Duration::from_millis(250));
         }
         default_hook(info);

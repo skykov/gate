@@ -120,7 +120,7 @@ final class ExtensionManager {
         configuration.filterDataProviderBundleIdentifier = ProviderRole.filter.identifier
         configuration.filterPacketProviderBundleIdentifier = ProviderRole.filter.identifier
         configuration.vendorConfiguration = ["protocol_version":1]
-        filter.providerConfiguration = configuration; filter.localizedDescription = "Usque Network Prototype Protection"
+        filter.providerConfiguration = configuration; filter.localizedDescription = "Gate Network Prototype Protection"
         filter.grade = .firewall; filter.isEnabled = true
         try wait { filter.saveToPreferences(completionHandler:$0) }; try ready(.filter)
         let protect = try ControlEnvelope(encodeJSON(["version":1,"operation_id":UUID().uuidString,
@@ -150,23 +150,23 @@ final class ExtensionManager {
         let dnsProtocol = NEDNSProxyProviderProtocol()
         dnsProtocol.providerBundleIdentifier = ProviderRole.dns.identifier
         dnsProtocol.providerConfiguration = ["protocol_version":1]
-        dns.providerProtocol = dnsProtocol; dns.localizedDescription = "Usque Network Prototype DNS"; dns.isEnabled = true
+        dns.providerProtocol = dnsProtocol; dns.localizedDescription = "Gate Network Prototype DNS"; dns.isEnabled = true
         try wait { dns.saveToPreferences(completionHandler:$0) }; try ready(.dns)
         try accepted(ProviderServices.shared.dns.request(envelope.redacted()))
         let proxy = transparent ?? NETransparentProxyManager(); transparent = proxy
         let proxyProtocol = NETunnelProviderProtocol()
         proxyProtocol.providerBundleIdentifier = ProviderRole.transparent.identifier
-        proxyProtocol.serverAddress = "Usque flow policy"; proxyProtocol.providerConfiguration = ["protocol_version":1]
-        proxy.protocolConfiguration = proxyProtocol; proxy.localizedDescription = "Usque Network Prototype Flows"; proxy.isEnabled = true
+        proxyProtocol.serverAddress = "Gate flow policy"; proxyProtocol.providerConfiguration = ["protocol_version":1]
+        proxy.protocolConfiguration = proxyProtocol; proxy.localizedDescription = "Gate Network Prototype Flows"; proxy.isEnabled = true
         try wait { proxy.saveToPreferences(completionHandler:$0) }; try wait { proxy.loadFromPreferences(completionHandler:$0) }
         if proxy.connection.status != .connected && proxy.connection.status != .connecting { try proxy.connection.startVPNTunnel() }
         try ready(.transparent); try accepted(ProviderServices.shared.transparent.request(envelope.redacted()))
         let manager = packet ?? NETunnelProviderManager(); packet = manager
         let tunnel = NETunnelProviderProtocol()
-        tunnel.providerBundleIdentifier = ProviderRole.packet.identifier; tunnel.serverAddress = "Usque Packet Tunnel"
+        tunnel.providerBundleIdentifier = ProviderRole.packet.identifier; tunnel.serverAddress = "Gate Packet Tunnel"
         tunnel.providerConfiguration = ["protocol_version":1]
         tunnel.enforceRoutes = true; tunnel.includeAllNetworks = false; tunnel.excludeLocalNetworks = false
-        manager.protocolConfiguration = tunnel; manager.localizedDescription = "Usque Network Prototype VPN"; manager.isEnabled = true
+        manager.protocolConfiguration = tunnel; manager.localizedDescription = "Gate Network Prototype VPN"; manager.isEnabled = true
         try wait { manager.saveToPreferences(completionHandler:$0) }; try wait { manager.loadFromPreferences(completionHandler:$0) }
         if manager.connection.status != .connected && manager.connection.status != .connecting { try manager.connection.startVPNTunnel() }
         try ready(.packet)

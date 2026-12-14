@@ -119,7 +119,7 @@ void main() {
     'Windows process forwarding preserves spaces, output and failure code',
     () async {
       final root = Directory.systemTemp.createTempSync(
-        'usque backend with spaces ',
+        'gate backend with spaces ',
       );
       addTearDown(() => root.deleteSync(recursive: true));
       // flutter_tester is under cache/artifacts/engine/windows-x64. Resolve the

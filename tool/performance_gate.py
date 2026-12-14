@@ -1104,7 +1104,7 @@ def evaluate_directory(
         "environment": {
             "kind": "performance_lab",
             "version": "performance-evidence-v3",
-            "runner_class": "usque-performance-lab",
+            "runner_class": "gate-performance-lab",
         },
         "results": result_entries,
     }

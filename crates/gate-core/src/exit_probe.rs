@@ -162,7 +162,7 @@ impl IpSbProbe {
         let client = builder
             .connect_timeout(Duration::from_secs(4))
             .timeout(Duration::from_secs(8))
-            .user_agent("Usque/0.1 (+https://github.com/GeorgeXie2333/gate-app)")
+            .user_agent("Gate/0.1 (+https://github.com/GeorgeXie2333/gate-app)")
             .build()?;
         Ok(Self { client })
     }

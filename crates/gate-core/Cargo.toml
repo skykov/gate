@@ -1,6 +1,6 @@
 [package]
 name = "gate-core"
-description = "Platform-independent state, configuration, probing, and orchestration for Usque"
+description = "Platform-independent state, configuration, probing, and orchestration for Gate"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

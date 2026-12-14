@@ -24,9 +24,9 @@ template<typename Predicate> void Until(Predicate done) {
   }
 }
 void Preferences() {
-  g_autofree gchar* directory = g_dir_make_tmp("usque-startup-io-XXXXXX", nullptr);
+  g_autofree gchar* directory = g_dir_make_tmp("gate-startup-io-XXXXXX", nullptr);
   Check(directory != nullptr, "private test directory");
-  std::string legacy = std::string(directory) + "/usque";
+  std::string legacy = std::string(directory) + "/gate";
   Check(g_mkdir(legacy.c_str(), 0700) == 0, "legacy directory");
   const auto path = legacy + "/shared_preferences.json";
   Check(g_file_set_contents(path.c_str(), "{\"flutter.theme\":\"dark\"}", -1, nullptr), "legacy preferences");
@@ -36,7 +36,7 @@ void Preferences() {
   const guint timer = g_timeout_add(10, [](gpointer p) -> gboolean {
     ++*static_cast<int*>(p); return G_SOURCE_CONTINUE;
   }, &ticks);
-  UsqueLinuxPreferencesStore store(directory, "application.id", "usque", [main] {
+  GateLinuxPreferencesStore store(directory, "application.id", "gate", [main] {
     Check(g_thread_self() != main, "preference read executes off main thread");
     g_usleep(2 * G_TIME_SPAN_SECOND);
   });
@@ -68,7 +68,7 @@ void Connections() {
   const guint timer = g_timeout_add(10, [](gpointer p) -> gboolean {
     ++*static_cast<int*>(p); return G_SOURCE_CONTINUE;
   }, &ticks);
-  auto connector = std::make_unique<UsqueAsyncEngineConnection>([&](const std::string&, pid_t) {
+  auto connector = std::make_unique<GateAsyncEngineConnection>([&](const std::string&, pid_t) {
     Check(g_thread_self() != main, "socket connect executes off main thread");
     g_usleep(2 * G_TIME_SPAN_SECOND);
     int fd = open("/dev/null", O_RDONLY | O_CLOEXEC); issued.store(fd); return fd;
@@ -84,7 +84,7 @@ void Connections() {
   Until([&] { return issued.load() >= 0 && fcntl(issued.load(), F_GETFD) < 0; });
   Check(!completed, "destroyed owner cannot publish a late connection");
   std::atomic<int> old_fd{-1};
-  UsqueAsyncEngineConnection overlap([&](const std::string& path, pid_t) {
+  GateAsyncEngineConnection overlap([&](const std::string& path, pid_t) {
     if (path == "old") g_usleep(50000);
     int fd = open("/dev/null", O_RDONLY | O_CLOEXEC);
     if (path == "old") old_fd.store(fd);

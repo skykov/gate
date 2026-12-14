@@ -32,7 +32,7 @@ def append_spdx(document: dict, packages: list[dict]) -> dict:
         raise ValueError("Expected a Syft SPDX 2.3 document")
     existing = {p["SPDXID"] for p in document.get("packages", [])}
     for package in packages:
-        reference = "SPDXRef-usque-setup-" + package["name"].replace(".", "-")
+        reference = "SPDXRef-gate-setup-" + package["name"].replace(".", "-")
         if reference in existing:
             raise ValueError("Duplicate native setup dependency")
         existing.add(reference)

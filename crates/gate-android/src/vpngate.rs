@@ -283,7 +283,7 @@ pub(crate) fn command(
                 let finished = done.clone();
                 let cancel = cancellation.clone();
                 let downloader = controller.downloader.clone();
-                let thread = std::thread::Builder::new().name("usque-catalogue".into()).spawn(move || {
+                let thread = std::thread::Builder::new().name("gate-catalogue".into()).spawn(move || {
                     // Even an unexpected panic must release the lifecycle waiter.
                     struct Complete(Arc<(Mutex<bool>, Condvar)>);
                     impl Drop for Complete {

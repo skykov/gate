@@ -144,10 +144,10 @@ existing CI continues to require them. Buf was run separately and passed.
 
 | Environment / scope | Status | Remaining evidence |
 | --- | --- | --- |
-| `usque-snapshot-vm` | `not_run` | Real Wintun/WFP, routes, DNS, connected crashes, Engine/Agent restart, cleanup and interface handoff |
-| `usque-android-device` | `not_run` | Device/emulator TUN handoff, process death, Always-on, Lockdown, network switch, reboot and Android TV lifecycle |
-| `usque-network-observer` | `not_run` | Same selected exit for proxied TUN/SOCKS5/HTTP, IPv4/IPv6 and DNS observation, explicit direct exceptions, Gate/WARP loss, failed switching and address changes |
-| `usque-performance-lab` | `not_run` | Sustained throughput, resource limits and latency under TCP loss |
+| `gate-snapshot-vm` | `not_run` | Real Wintun/WFP, routes, DNS, connected crashes, Engine/Agent restart, cleanup and interface handoff |
+| `gate-android-device` | `not_run` | Device/emulator TUN handoff, process death, Always-on, Lockdown, network switch, reboot and Android TV lifecycle |
+| `gate-network-observer` | `not_run` | Same selected exit for proxied TUN/SOCKS5/HTTP, IPv4/IPv6 and DNS observation, explicit direct exceptions, Gate/WARP loss, failed switching and address changes |
+| `gate-performance-lab` | `not_run` | Sustained throughput, resource limits and latency under TCP loss |
 | Public VPN Gate and controlled OpenVPN 2 server connections | `not_run` | Live server compatibility, availability and long-running renegotiation |
 | Hosted CI, Windows ARM64 and release packaging | `not_run` locally | Hosted target builds and package-specific verification |
 

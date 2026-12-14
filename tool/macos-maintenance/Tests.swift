@@ -5,7 +5,7 @@ private struct FixtureVerifier: MacBundleVerifier {
   var rejectVersion: String?
   func architecture(_ app: URL) throws -> String {
     let fields = try PropertyListSerialization.propertyList(from: Data(contentsOf: app.appendingPathComponent("Contents/Info.plist")), format: nil) as? [String: String]
-    guard let value = fields?["UsqueTestArchitecture"] else { throw MacMaintenanceError.invalidPackage }
+    guard let value = fields?["GateTestArchitecture"] else { throw MacMaintenanceError.invalidPackage }
     return value
   }
   func verify(_ app: URL, version: String, architecture: String) throws {
@@ -42,20 +42,20 @@ enum MaintenanceTests {
     if !value() { throw NSError(domain: "MaintenanceTest", code: 1) }
   }
   private static func folder() throws -> URL {
-    let url = FileManager.default.temporaryDirectory.appendingPathComponent("usque-maintenance-contract-\(UUID())")
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent("gate-maintenance-contract-\(UUID())")
     try FileManager.default.createDirectory(at: url, withIntermediateDirectories: false)
     return url
   }
   private static func app(_ url: URL, version: String, architecture: String = "arm64") throws {
     try FileManager.default.createDirectory(at: url.appendingPathComponent("Contents"), withIntermediateDirectories: true)
-    let plist = try PropertyListSerialization.data(fromPropertyList: ["CFBundleIdentifier": MacReleaseTrust.identifier, "CFBundleShortVersionString": version, "UsqueTestArchitecture": architecture], format: .xml, options: 0)
+    let plist = try PropertyListSerialization.data(fromPropertyList: ["CFBundleIdentifier": MacReleaseTrust.identifier, "CFBundleShortVersionString": version, "GateTestArchitecture": architecture], format: .xml, options: 0)
     try plist.write(to: url.appendingPathComponent("Contents/Info.plist"))
     try Data(version.utf8).write(to: url.appendingPathComponent("Contents/test-only-payload"))
   }
   private static func trustAndMetadata() throws {
     do { try MacReleaseTrust.requireConfigured(); try require(false) }
     catch MacMaintenanceError.trustNotConfigured {}
-    let valid = MacExpectedPackage(version: "1.2.3", variant: "arm64", name: "usque-v1.2.3-macos-arm64.dmg", size: 100, sha256: String(repeating: "a", count: 64))
+    let valid = MacExpectedPackage(version: "1.2.3", variant: "arm64", name: "gate-v1.2.3-macos-arm64.dmg", size: 100, sha256: String(repeating: "a", count: 64))
     try valid.validate(installedVersion: "1.2.2")
     do { try valid.validate(installedVersion: "1.2.3"); try require(false) }
     catch MacMaintenanceError.invalidMetadata {}
@@ -70,7 +70,7 @@ enum MaintenanceTests {
     let plist = try PropertyListSerialization.data(fromPropertyList: [
       "CFBundleIdentifier": MacReleaseTrust.identifier,
       "CFBundleShortVersionString": "0.3.6",
-      "UsqueReleaseVersion": "0.3.6-beta.1"
+      "GateReleaseVersion": "0.3.6-beta.1"
     ], format: .xml, options: 0)
     try plist.write(to: beta.appendingPathComponent("Contents/Info.plist"))
     do { _ = try MacBundleIdentity.read(beta); try require(false) }

@@ -129,7 +129,7 @@ impl Drop for RuntimeHandle {
 }
 
 #[unsafe(no_mangle)]
-pub extern "C" fn usque_macos_protocol_version() -> u32 {
+pub extern "C" fn gate_macos_protocol_version() -> u32 {
     PROTOCOL_VERSION
 }
 
@@ -141,7 +141,7 @@ pub extern "C" fn usque_macos_protocol_version() -> u32 {
 /// nonzero for unavailable/unverified protection. It must not call destroy or
 /// await another operation on this same handle from inside a callback.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_runtime_create(
+pub unsafe extern "C" fn gate_macos_runtime_create(
     callback: Option<PlatformCallback>,
     context: *mut c_void,
 ) -> *mut RuntimeHandle {
@@ -154,7 +154,7 @@ pub unsafe extern "C" fn usque_macos_runtime_create(
 /// at most response_capacity bytes and sets response_len, enforces a deadline,
 /// and never retains input or output pointers after returning.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_runtime_create_with_broker(
+pub unsafe extern "C" fn gate_macos_runtime_create_with_broker(
     callback: Option<PlatformCallback>,
     credential: Option<CredentialCallback>,
     context: *mut c_void,
@@ -246,7 +246,7 @@ unsafe fn json_output(out: *mut Buffer, value: &impl Serialize) -> i32 {
 /// `out` is writable and does not alias the input or handle. No concurrent
 /// destroy is permitted. Release every returned Buffer with buffer_free.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_runtime_command(
+pub unsafe extern "C" fn gate_macos_runtime_command(
     handle: *mut RuntimeHandle,
     data: *const u8,
     len: usize,
@@ -277,7 +277,7 @@ pub unsafe extern "C" fn usque_macos_runtime_command(
 /// # Safety
 /// Same live handle and writable Buffer contract as runtime_command.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_runtime_snapshot(
+pub unsafe extern "C" fn gate_macos_runtime_snapshot(
     handle: *mut RuntimeHandle,
     out: *mut Buffer,
 ) -> i32 {
@@ -294,7 +294,7 @@ pub unsafe extern "C" fn usque_macos_runtime_snapshot(
 /// # Safety
 /// Handle/input lifetime rules match runtime_command.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_runtime_send_packet(
+pub unsafe extern "C" fn gate_macos_runtime_send_packet(
     handle: *mut RuntimeHandle,
     data: *const u8,
     len: usize,
@@ -318,7 +318,7 @@ pub unsafe extern "C" fn usque_macos_runtime_send_packet(
 /// # Safety
 /// Handle/input lifetime rules match runtime_command. Session is bounded JSON.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_runtime_send_session_packet(
+pub unsafe extern "C" fn gate_macos_runtime_send_session_packet(
     handle: *mut RuntimeHandle,
     data: *const u8,
     len: usize,
@@ -385,7 +385,7 @@ fn enqueue_packet(
 /// # Safety
 /// Same live handle and writable Buffer contract as runtime_command.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_runtime_receive_packet(
+pub unsafe extern "C" fn gate_macos_runtime_receive_packet(
     handle: *mut RuntimeHandle,
     out: *mut Buffer,
 ) -> i32 {
@@ -418,7 +418,7 @@ pub unsafe extern "C" fn usque_macos_runtime_receive_packet(
 /// # Safety
 /// Pass an unmodified Buffer from this library exactly once. Empty/null is OK.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_buffer_free(buffer: Buffer) {
+pub unsafe extern "C" fn gate_macos_buffer_free(buffer: Buffer) {
     if buffer.data.is_null() {
         return;
     }
@@ -434,7 +434,7 @@ pub unsafe extern "C" fn usque_macos_buffer_free(buffer: Buffer) {
 /// # Safety
 /// Live handle from create, passed once; no concurrent operations/callbacks.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_runtime_destroy(handle: *mut RuntimeHandle) {
+pub unsafe extern "C" fn gate_macos_runtime_destroy(handle: *mut RuntimeHandle) {
     if !handle.is_null() {
         // SAFETY: Ownership of create's Box is returned exactly once.
         drop(unsafe { Box::from_raw(handle) });
@@ -445,7 +445,7 @@ pub unsafe extern "C" fn usque_macos_runtime_destroy(handle: *mut RuntimeHandle)
 /// # Safety
 /// Input spans len readable bytes and remains valid through this call.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_policy_new_json(
+pub unsafe extern "C" fn gate_macos_policy_new_json(
     data: *const u8,
     len: usize,
 ) -> *mut PolicyEvaluator {
@@ -473,7 +473,7 @@ fn route_code(route: GeoRoute) -> i32 {
 /// # Safety
 /// Live policy pointer; host spans len readable UTF-8 bytes. No concurrent free.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_policy_route_host(
+pub unsafe extern "C" fn gate_macos_policy_route_host(
     policy: *const PolicyEvaluator,
     host: *const u8,
     len: usize,
@@ -499,7 +499,7 @@ pub unsafe extern "C" fn usque_macos_policy_route_host(
 /// # Safety
 /// Same pointer/input lifetime rules as policy_route_host.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_policy_route_ip(
+pub unsafe extern "C" fn gate_macos_policy_route_ip(
     policy: *const PolicyEvaluator,
     address: *const u8,
     len: usize,
@@ -525,7 +525,7 @@ pub unsafe extern "C" fn usque_macos_policy_route_ip(
 /// # Safety
 /// Live policy, nullable host/IP with zero length or bounded readable UTF-8.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_policy_route_flow(
+pub unsafe extern "C" fn gate_macos_policy_route_flow(
     policy: *const PolicyEvaluator,
     host: *const u8,
     host_len: usize,
@@ -573,7 +573,7 @@ pub unsafe extern "C" fn usque_macos_policy_route_flow(
 /// # Safety
 /// Pointer was returned by policy_new_json and is passed at most once.
 #[unsafe(no_mangle)]
-pub unsafe extern "C" fn usque_macos_policy_free(policy: *mut PolicyEvaluator) {
+pub unsafe extern "C" fn gate_macos_policy_free(policy: *mut PolicyEvaluator) {
     if !policy.is_null() {
         // SAFETY: Return ownership of policy_new_json's Box exactly once.
         drop(unsafe { Box::from_raw(policy) });

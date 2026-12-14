@@ -171,7 +171,7 @@ fn valid_zero_trust_organization(value: &str) -> bool {
 /// A validated P-256 SubjectPublicKeyInfo pin returned by the WARP enrollment API.
 ///
 /// The Go oracle compares the endpoint certificate's ECDSA public key with this
-/// value. Usque normalizes both values to DER SPKI and compares SHA-256 digests
+/// value. Gate normalizes both values to DER SPKI and compares SHA-256 digests
 /// in constant time. This intentionally does not perform hostname verification:
 /// the user-selected SNI can differ from the endpoint certificate name.
 #[derive(Clone, PartialEq, Eq)]
@@ -489,7 +489,7 @@ impl fmt::Debug for WarpIdentity {
 /// Parses an explicitly pasted oracle-compatible identity JSON.
 ///
 /// For ergonomic transfer from another device, standard Base64-wrapped JSON is
-/// accepted as well. Usque never scans for legacy `config.json` files; the
+/// accepted as well. Gate never scans for legacy `config.json` files; the
 /// upstream file format is read only from bytes the user explicitly selected,
 /// by [`crate::upstream_config`]. Unknown fields are ignored so H2 endpoint
 /// additions from newer oracle versions do not make an otherwise valid

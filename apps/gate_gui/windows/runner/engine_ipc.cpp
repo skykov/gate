@@ -305,7 +305,7 @@ void StreamEngineEvents(const std::string& pipe_name,
       pipe_name.compare(0, kPipePrefix.size(), kPipePrefix) != 0 ||
       pipe_name.compare(pipe_name.size() - 7, 7, ".events") != 0) {
     deliver(EngineIpcResult{
-        {}, "Named Pipe event name is outside the Usque namespace"});
+        {}, "Named Pipe event name is outside the Gate namespace"});
     return;
   }
   const std::wstring pipe_name_wide = Utf16FromUtf8(pipe_name);

@@ -12,16 +12,16 @@ std::string Sha(const std::string& token) { return std::string(64,token=="challe
 std::string Handoff(const std::string& url,int64_t expires) {
   return "{\"job_id\":\"job-one\",\"challenge_id\":\"challenge-one\",\"url\":\""+url+"\",\"expires_at\":"+std::to_string(expires)+",\"methods\":[\"captcha\"],\"challenge_sha256\":\""+digest+"\"}";
 }
-bool Parse(const std::string& input,int64_t now) { usque::proton::Handoff result;return usque::proton::Parse(input,result,Sha,now); }
+bool Parse(const std::string& input,int64_t now) { gate::proton::Handoff result;return gate::proton::Parse(input,result,Sha,now); }
 }
 int main() {
-  const auto now=usque::proton::Now();
+  const auto now=gate::proton::Now();
   const std::string url="https://verify.proton.me/?token=challenge%7Ekey&methods=captcha";
-  usque::proton::Handoff handoff;
-  assert(usque::proton::Parse(Handoff(url,now+60000),handoff,Sha,now));
+  gate::proton::Handoff handoff;
+  assert(gate::proton::Parse(Handoff(url,now+60000),handoff,Sha,now));
   assert(handoff.Matches(url,Sha,now));
-  assert(usque::proton::Official("https://verify.proton.me/core/v4/captcha?Token=frame"));
-  for (const auto candidate : {"https://verify.proton.me.evil/", "https://verify.proton.me@evil/", "https://verify.proton.me:443/", "http://verify.proton.me/", "https://verify.proton.me/\nheader"}) assert(!usque::proton::Official(candidate));
+  assert(gate::proton::Official("https://verify.proton.me/core/v4/captcha?Token=frame"));
+  for (const auto candidate : {"https://verify.proton.me.evil/", "https://verify.proton.me@evil/", "https://verify.proton.me:443/", "http://verify.proton.me/", "https://verify.proton.me/\nheader"}) assert(!gate::proton::Official(candidate));
   assert(!handoff.Matches(url,Sha,now+60000));
   const std::string captcha="https://verify-api.proton.me/core/v4/captcha?Token=challenge%7Ekey&ForceWebMessaging=1";
   assert(handoff.CaptchaFrameMatches(captcha,Sha,now));
@@ -47,7 +47,7 @@ int main() {
       "https://verify-api.proton.me.evil/core/v4/captcha?Token=challenge~key&ForceWebMessaging=1",
       "http://verify-api.proton.me/core/v4/captcha?Token=challenge~key&ForceWebMessaging=1"}) {
     assert(!handoff.CaptchaFrameMatches(candidate,Sha,now));
-    if (!usque::proton::Official(candidate)) assert(!handoff.NavigationAllowed(candidate,Sha,now));
+    if (!gate::proton::Official(candidate)) assert(!handoff.NavigationAllowed(candidate,Sha,now));
   }
   auto email_only=handoff;
   email_only.methods={"email"};
@@ -70,13 +70,13 @@ int main() {
   auto windows=handoff;
   windows.url += "&methods=email&embed=false";
   windows.methods.insert("email");
-  assert(usque::proton::CaptchaOnly(windows));
+  assert(gate::proton::CaptchaOnly(windows));
   assert(windows.Matches(windows.url,Sha,now));
   assert(windows.methods==std::set<std::string>{"captcha"});
   assert(windows.url.find("methods=captcha&embed=true")!=std::string::npos);
   assert(windows.url.find("methods=email")==std::string::npos);
   windows.methods={"sms"};
-  assert(!usque::proton::CaptchaOnly(windows));
+  assert(!gate::proton::CaptchaOnly(windows));
   const std::string message=R"({"type":"HUMAN_VERIFICATION_SUCCESS","payload":{"type":"captcha","token":"manual-only"}})";
   assert(handoff.Accept(message));
   for (const char* malformed : {
@@ -100,8 +100,8 @@ int main() {
   }
   auto modern=Handoff(url,now+60000);modern.pop_back();
   modern+=",\"version\":2,\"route_epoch\":1,\"proxy\":{\"port\":12345,\"username\":\""+std::string(32,'a')+"\",\"password\":\""+std::string(64,'b')+"\",\"nonce\":\""+std::string(32,'c')+"\"}}";
-  usque::proton::Handoff proxied;
-  assert(usque::proton::Parse(modern,proxied,Sha,now));
+  gate::proton::Handoff proxied;
+  assert(gate::proton::Parse(modern,proxied,Sha,now));
   assert(proxied.proxy_port==12345 && proxied.route_epoch==1);
   assert(proxied.ProbeUrl(proxied.Probe()) && !proxied.ProbeUrl(url));
   auto invalid=modern;invalid.replace(invalid.find("12345"),5,"65536");assert(!Parse(invalid,now));

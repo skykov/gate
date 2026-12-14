@@ -5,7 +5,7 @@ param(
     [ValidateSet("build", "test", "clippy")]
     [string]$CargoAction = "build",
     # Optional scoped iteration; omission retains the complete documented gates.
-    [ValidatePattern('^usque-[a-z0-9-]+$')]
+    [ValidatePattern('^gate-[a-z0-9-]+$')]
     [string]$Package,
     # Matched release A/B measurement; shipped builds retain the default feature.
     [switch]$DisableWireGuard

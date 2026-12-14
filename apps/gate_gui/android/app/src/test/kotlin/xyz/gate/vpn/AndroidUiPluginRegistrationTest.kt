@@ -11,7 +11,7 @@ class AndroidUiPluginRegistrationTest {
         val root =
             generateSequence(File(requireNotNull(System.getProperty("user.dir"))).absoluteFile) { it.parentFile }
                 .firstOrNull { File(it, "apps/gate_gui/pubspec.yaml").isFile }
-                ?: error("Run this source contract test from the Usque checkout")
+                ?: error("Run this source contract test from the Gate checkout")
         val generated =
             File(
                 root,

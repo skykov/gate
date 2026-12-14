@@ -24,9 +24,9 @@ internal class ProtonVerificationSession private constructor(
     ) {
         val origin get() = "http://127.0.0.1:$port"
 
-        fun probe(path: String = "probe") = "http://$nonce.usque-proton-proxy.invalid/$path"
+        fun probe(path: String = "probe") = "http://$nonce.gate-proton-proxy.invalid/$path"
 
-        val https get() = "https://$nonce.usque-proton-proxy.invalid/"
+        val https get() = "https://$nonce.gate-proton-proxy.invalid/"
         val ready: String
             get() {
                 val proof =
@@ -34,7 +34,7 @@ internal class ProtonVerificationSession private constructor(
                         .getInstance("SHA-256")
                         .digest(password.toByteArray(Charsets.US_ASCII))
                         .joinToString("") { "%02x".format(it.toInt() and 255) }
-                return "usque-proxy-ready://$nonce/$proof"
+                return "gate-proxy-ready://$nonce/$proof"
             }
 
         fun matches(url: String?) = url == probe() || url == probe("ready") || url == https

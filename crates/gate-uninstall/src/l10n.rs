@@ -60,7 +60,7 @@ mod tests {
                 "uninstall_permission_denied",
                 "uninstall_preview",
             ] {
-                assert_ne!(setup_text(locale, key), "Usque", "{locale}: {key}");
+                assert_ne!(setup_text(locale, key), "Gate", "{locale}: {key}");
             }
         }
     }

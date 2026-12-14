@@ -5,7 +5,7 @@ Validation date: 2026-10-06. Baseline:
 in this working tree. This record does not identify a committed release
 candidate and is not installation, networking or publication evidence.
 
-![Brand comparison](images/usque-brand-migration.png)
+![Brand comparison](images/gate-brand-migration.png)
 
 ## Result / 结果
 
@@ -75,7 +75,7 @@ also received that Python executable through `-PythonPath`.
 | `.\gradlew.bat --no-daemon :app:ktlintCheck` | passed |
 | `.\gradlew.bat --no-daemon :app:testDebugUnitTest :app:lintDebug` | passed after completing TV densities; 410 JUnit tests, zero failures/errors/skips |
 | `& ./tool/build_windows_bootstrapper.ps1 -Variant x64-v2 -OutputDirectory target/bootstrapper-x64-v2 -Test -Preview` | passed; state/child-process tests and separate inert preview compiled |
-| `& ./tool/test_windows_installer_authoring.ps1 -Variant x64-v2 -BootstrapperPath target/bootstrapper-x64-v2/usque-setup.exe -OutputDirectory target/branding-installer-authoring-x64-v2` | passed; all 21 cultures/ICE, transforms, bundles, quiet launcher, replacement and temporary signing checks |
+| `& ./tool/test_windows_installer_authoring.ps1 -Variant x64-v2 -BootstrapperPath target/bootstrapper-x64-v2/gate-setup.exe -OutputDirectory target/branding-installer-authoring-x64-v2` | passed; all 21 cultures/ICE, transforms, bundles, quiet launcher, replacement and temporary signing checks |
 | `python -m unittest discover -s tool -p "test_*.py" -v` | passed; 113 tests, including 5 existing Linux-only skips on Windows |
 | `ruff check tool` | passed with Ruff 0.16.0 |
 | `ruff format --check tool` | passed |

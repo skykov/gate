@@ -233,7 +233,7 @@ pub enum ScenarioCommand {
         preview_token: String,
         operation_id: Uuid,
     },
-    /// Return to Custom: clear the selection and apply Usque's default
+    /// Return to Custom: clear the selection and apply Gate's default
     /// scene-managed settings to the selected account.
     PreviewReset,
     Reset {
@@ -619,7 +619,7 @@ fn target_snapshot(
     })
 }
 
-/// Custom: no selected scene, with Usque's default scene-managed settings for
+/// Custom: no selected scene, with Gate's default scene-managed settings for
 /// the selected account. The account choice and device settings are kept.
 fn reset_snapshot(config: &AppConfig) -> Result<ScenarioSnapshot, ScenarioError> {
     Ok(ScenarioSnapshot {
@@ -1308,7 +1308,7 @@ const IMPORTED_SCENE_SUFFIX: &str = " · config.json";
 /// address.
 ///
 /// Nothing is saved, and `None` is returned, when the file has no pair, when
-/// every family it has is the upstream default (upstream `usque register`
+/// every family it has is the upstream default (upstream `gate register`
 /// writes those, so they are no choice of the user), when the account is
 /// missing or bound to an organization, or when the library is full. The
 /// import itself still succeeds in each of these cases.

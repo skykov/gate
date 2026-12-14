@@ -23,8 +23,8 @@ enum ProviderIdentity {
     #endif
     static let control = prefix + ".macos-control"
     static var identity: [String: String]? {
-        guard let pointer = usque_native_self_identity() else { return nil }
-        defer { usque_native_free(pointer) }
+        guard let pointer = gate_native_self_identity() else { return nil }
+        defer { gate_native_free(pointer) }
         return (try? JSONSerialization.jsonObject(with: Data(String(cString: pointer).utf8))) as? [String: String]
     }
     static func team() throws -> String {

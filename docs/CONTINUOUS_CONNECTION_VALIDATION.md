@@ -46,8 +46,8 @@ to the pinned SDK, and every Cargo operation uses locked dependencies.
 | `flutter test --no-pub test/linux_desktop_golden_test.dart` on Linux | passed: 19 exact goldens |
 | `flutter build linux --debug --no-pub -t lib/main_preview.dart` | passed |
 | `flutter build linux --release --no-pub -t lib/main.dart` | passed |
-| `cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_socket_test`, then `apps/gate_gui/build/linux/x64/release/runner/usque_linux_socket_test` | passed |
-| `cmake --build apps/gate_gui/build/linux/x64/release --target usque_proton_verification_test`, then `apps/gate_gui/build/linux/x64/release/runner/usque_proton_verification_test` | passed |
+| `cmake --build apps/gate_gui/build/linux/x64/release --target gate_linux_socket_test`, then `apps/gate_gui/build/linux/x64/release/runner/gate_linux_socket_test` | passed |
+| `cmake --build apps/gate_gui/build/linux/x64/release --target gate_proton_verification_test`, then `apps/gate_gui/build/linux/x64/release/runner/gate_proton_verification_test` | passed |
 | `cargo test --manifest-path third_party/smoltcp-0.14.0/Cargo.toml --locked --lib` | passed on Windows: 676 tests |
 | `cargo test --manifest-path third_party/ts_netstack_smoltcp_core/Cargo.toml --locked --all-targets` | passed on Windows: 15 tests |
 | `python tool/check_openvpn_sources.py` | passed: 5 native source locks and license notices |

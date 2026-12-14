@@ -30,7 +30,7 @@ class Win32Window {
   // area. The window is invisible until |Show| is called. Returns
   // true if the window was created successfully.
   bool Create(const std::wstring& title,
-              const std::optional<usque::WindowPlacement>& saved);
+              const std::optional<gate::WindowPlacement>& saved);
 
   // Show the current window. Returns true if the window was successfully shown.
   bool Show();

@@ -299,7 +299,7 @@ async fn proxy_authentication_preflight_allowlist_and_generation_are_enforced() 
         .await
         .unwrap();
     let descriptor = proxy.descriptor();
-    let host = format!("{}.usque-proton-proxy.invalid", descriptor.nonce);
+    let host = format!("{}.gate-proton-proxy.invalid", descriptor.nonce);
     let auth = base64::engine::general_purpose::STANDARD
         .encode(format!("{}:{}", descriptor.username, descriptor.password));
     let connect = |target: &str| {
@@ -343,7 +343,7 @@ async fn proxy_authentication_preflight_allowlist_and_generation_are_enforced() 
     use sha2::Digest;
     let ready = local_request(descriptor.port, &get("ready")).await;
     assert!(ready.contains(&format!(
-            "usque-proxy-ready://{}/{}",
+            "gate-proxy-ready://{}/{}",
             descriptor.nonce,
             sha2::Sha256::digest(descriptor.password.as_bytes())
                 .iter()

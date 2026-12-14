@@ -1,4 +1,4 @@
-# Check-only multi-language quality gates for Usque.
+# Check-only multi-language quality gates for Gate.
 # Never rewrites files. Fails clearly when tools are missing or wrong version.
 [CmdletBinding()]
 param()

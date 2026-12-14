@@ -9,14 +9,14 @@
   "changed_files_sha256": {
     "Cargo.lock": "9a59ef8f5750fefd691204314bcca36120143859fba2a071566ae7539703b641",
     "apps/gate_gui/README.md": "bb10b00b9ba8a9666974bc20ecea768d3571b964e8b79c1b8133e5e7a42a2edb",
-    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/AndroidEngineMethodHandler.kt": "5d3edefe8b2d5e0184da1fabd18e62aebafa3e2109f78a5ccede65ccc4d532a8",
-    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/ChainProfileFields.kt": "d5272de8024b93db8a8adf2c84aebc82777c2a96762e9711518a1e78d05cdc05",
-    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/NetworkQualityFields.kt": "38594085f5060674a79a28b2dbaf2e9fe0dc8f16df3e4f04eb98426b4ab79dd6",
-    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/UsqueVpnService.kt": "9f0b03b5e6bd5d13470273cb42086f1967c51a146d8ca9142809a891e7cfc57b",
-    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/VpnControlClient.kt": "b9012554fdf203409ea681b0a0fb622fc4dd3190b979996e7304aa75793af26b",
-    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/VpnGateFields.kt": "74f079db9c01f26ab7cd2f0dd3b759c8341e320a96fbd3eeb000bfde7e0aa26c",
-    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/usque/WarpWireguardFields.kt": "2fe804ec823e937b4860fe80da51d7bbc3c25bdc58b201761a0e1b72770ad630",
-    "apps/gate_gui/android/app/src/test/kotlin/io/github/georgexie2333/usque/WarpWireguardFieldsTest.kt": "cca741451d64b9dfac29d26092310aa2caa2412a753b0eee1c0182d63fa2fd95",
+    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/AndroidEngineMethodHandler.kt": "5d3edefe8b2d5e0184da1fabd18e62aebafa3e2109f78a5ccede65ccc4d532a8",
+    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/ChainProfileFields.kt": "d5272de8024b93db8a8adf2c84aebc82777c2a96762e9711518a1e78d05cdc05",
+    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/NetworkQualityFields.kt": "38594085f5060674a79a28b2dbaf2e9fe0dc8f16df3e4f04eb98426b4ab79dd6",
+    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/GateVpnService.kt": "9f0b03b5e6bd5d13470273cb42086f1967c51a146d8ca9142809a891e7cfc57b",
+    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/VpnControlClient.kt": "b9012554fdf203409ea681b0a0fb622fc4dd3190b979996e7304aa75793af26b",
+    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/VpnGateFields.kt": "74f079db9c01f26ab7cd2f0dd3b759c8341e320a96fbd3eeb000bfde7e0aa26c",
+    "apps/gate_gui/android/app/src/main/kotlin/io/github/georgexie2333/gate/WarpWireguardFields.kt": "2fe804ec823e937b4860fe80da51d7bbc3c25bdc58b201761a0e1b72770ad630",
+    "apps/gate_gui/android/app/src/test/kotlin/io/github/georgexie2333/gate/WarpWireguardFieldsTest.kt": "cca741451d64b9dfac29d26092310aa2caa2412a753b0eee1c0182d63fa2fd95",
     "apps/gate_gui/assets/licenses/warpscout.txt": "1e70c1bbe6f03af36b7afffe75037c32b1b11a07ad91e0226b05cde8f8a73edc",
     "apps/gate_gui/lib/core/warp_strings.dart": "4d5f6f0c0448c1724c1a3d9a343b361b5711991713f729dfdb31af262be67596",
     "apps/gate_gui/lib/main.dart": "5b016927e2b16ac8fce1dc11749f07a62dfb34508ac64abbc7a2ec2bda1fa59e",
@@ -74,7 +74,7 @@
     "crates/gate-transport/src/warp_wireguard.rs": "efc02522b4b46c7c2762a71078f429a4f0371302f5d2f7e6dd2a53be545f3df7",
     "crates/gate-transport/src/warp_wireguard/probe.rs": "d2c8aadd7044208a8855da5292deea763ed9282ffbae1953aeddf1ed1bdedc3e",
     "crates/gate-transport/src/warp_wireguard/tests.rs": "3fca27524abc20952c4601b1abe72aa53e5774f8c66ddeab3c45ba1c50ba9220",
-    "proto/usque/v1/control.proto": "555a9d6f17fa973b9b4087b7439374761790d765f7c7c93e41bbbc8b7f4951b2"
+    "proto/gate/v1/control.proto": "555a9d6f17fa973b9b4087b7439374761790d765f7c7c93e41bbbc8b7f4951b2"
   },
   "artifacts": [
     {

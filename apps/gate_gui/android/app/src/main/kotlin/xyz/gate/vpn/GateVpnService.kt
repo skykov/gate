@@ -97,11 +97,11 @@ class GateVpnService : VpnService() {
         }
     private val stopExecutor =
         Executors.newSingleThreadExecutor { task ->
-            Thread(task, "usque-android-stop").apply { isDaemon = true }
+            Thread(task, "gate-android-stop").apply { isDaemon = true }
         }
     private val statusExecutor =
         Executors.newSingleThreadScheduledExecutor { task ->
-            Thread(task, "usque-android-status").apply { isDaemon = true }
+            Thread(task, "gate-android-status").apply { isDaemon = true }
         }
     private val connectionGeneration = AtomicLong()
     private val generationOwner =
@@ -153,7 +153,7 @@ class GateVpnService : VpnService() {
     private val settingsExecutor = Executors.newSingleThreadExecutor()
     private val subscriptionExecutor =
         Executors.newCachedThreadPool { task ->
-            Thread(task, "usque-android-sub").apply { isDaemon = true }
+            Thread(task, "gate-android-sub").apply { isDaemon = true }
         }
     private val handoffDirectory: File by lazy { LargeIpcPayload.directory(this) }
     private val settingsApplication = NetworkSettingsApplicationTracker()

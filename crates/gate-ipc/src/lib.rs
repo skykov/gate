@@ -3,11 +3,11 @@ use prost::Message;
 use thiserror::Error;
 
 pub mod v1 {
-    include!(concat!(env!("OUT_DIR"), "/usque.v1.rs"));
+    include!(concat!(env!("OUT_DIR"), "/gate.v1.rs"));
 }
 
 pub mod agent_v1 {
-    include!(concat!(env!("OUT_DIR"), "/usque.agent.v1.rs"));
+    include!(concat!(env!("OUT_DIR"), "/gate.agent.v1.rs"));
 }
 
 pub mod linux_failure;

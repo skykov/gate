@@ -22,7 +22,7 @@ use gate_ipc::{
 use gate_platform::SecretRecord;
 use uuid::Uuid;
 
-const ENGINE: &str = "/Library/PrivilegedHelperTools/com.usque.agent/gate-engine";
+const ENGINE: &str = "/Library/PrivilegedHelperTools/com.gate.agent/gate-engine";
 const SERVICE: &str = "xyz.gate.vpn.identity";
 
 fn control(socket: &Path, payload: Payload) -> v1::ControlResponse {
@@ -94,7 +94,7 @@ fn preparing_fence() -> serde_json::Value {
         .args([
             "-n",
             "/bin/cat",
-            "/Library/Application Support/Usque/Agent/network.json",
+            "/Library/Application Support/Gate/Agent/network.json",
         ])
         .output()
         .unwrap();
@@ -897,7 +897,7 @@ fn live_warp_connect_disconnect_and_exit() {
                 method: v1::IdentityProvisioningMethod::Register as i32,
                 terms_accepted: true,
                 locale: "en_US".into(),
-                device_name: format!("Usque CI {}", std::env::consts::ARCH),
+                device_name: format!("Gate CI {}", std::env::consts::ARCH),
                 ..Default::default()
             }),
             resume_only: false,

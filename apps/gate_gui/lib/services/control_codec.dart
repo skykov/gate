@@ -14,7 +14,7 @@ const int kMaximumFrameBytes = 4 * 1024 * 1024;
 /// Protobuf encode/decode and domain mapping for desktop engine control IPC.
 ///
 /// Wire formats (field numbers, framing, enums) must stay byte-compatible with
-/// the Rust `usque.v1` control service.
+/// the Rust `gate.v1` control service.
 class ControlCodec {
   const ControlCodec();
 

@@ -5,7 +5,7 @@
 
 #include <optional>
 
-namespace usque {
+namespace gate {
 
 // 1.0.7 moved the product key off the old name. Settings live under the new
 // key; the legacy key is read once so an upgrade keeps the tray preference and
@@ -14,10 +14,10 @@ namespace usque {
 // (%APPDATA%\xyz.gate), so the uninstaller can find and remove it.
 inline constexpr wchar_t kSettingsKey[] = L"Software\\xyz.gate\\Gate";
 // Newest first: 1.0.7 through 1.0.14 wrote under the pre-rename vendor
-// segment, 1.0.6 and older under Usque. A user can skip either one.
+// segment, 1.0.6 and older under Gate. A user can skip either one.
 inline constexpr const wchar_t* kLegacySettingsKeys[] = {
     L"Software\\io.github.georgexie2333\\Gate",
-    L"Software\\io.github.georgexie2333\\Usque",
+    L"Software\\io.github.georgexie2333\\Gate",
 };
 
 /// Copies every value of the legacy key into the new one, once. A key that
@@ -41,6 +41,6 @@ std::optional<WindowPlacement> ReadWindowPlacement(HKEY root,
 bool WriteWindowPlacement(HKEY root, const wchar_t* key,
                           const WindowPlacement& placement);
 
-}  // namespace usque
+}  // namespace gate
 
 #endif  // RUNNER_WINDOW_PLACEMENT_H_

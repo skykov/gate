@@ -12,7 +12,7 @@ name = "gate-uninstall"
 path = "src/main.rs"
 
 [[bin]]
-name = "usque-uninstall-preview"
+name = "gate-uninstall-preview"
 path = "src/bin/gate-uninstall-preview.rs"
 required-features = ["preview"]
 

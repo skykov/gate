@@ -5,7 +5,7 @@
 #include <string>
 #include <string_view>
 
-namespace usque::setup {
+namespace gate::setup {
 struct OptionItem {
   std::string status;
   std::optional<bool> enabled;
@@ -99,4 +99,4 @@ class ResultParser {
   size_t position_ = 0;
   std::map<std::string, std::string> values_;
 };
-}  // namespace usque::setup
+}  // namespace gate::setup

@@ -200,5 +200,5 @@ bool SetCurrentUserWarpProtocolAssociation(bool enabled) {
   const std::wstring exe = CurrentExecutablePath();
   if (exe.empty()) return false;
   return SetTemporaryWarpProtocolAssociation(
-      HKEY_CURRENT_USER, kUsqueWarpProtocolKey, exe.c_str(), enabled);
+      HKEY_CURRENT_USER, kGateWarpProtocolKey, exe.c_str(), enabled);
 }

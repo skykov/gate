@@ -5,11 +5,11 @@
 #include <gtk/gtk.h>
 
 // First-launch size; a window still at this size has not been resized.
-inline constexpr int kUsqueDefaultWindowWidth = 1280;
-inline constexpr int kUsqueDefaultWindowHeight = 800;
+inline constexpr int kGateDefaultWindowWidth = 1280;
+inline constexpr int kGateDefaultWindowHeight = 800;
 
-void usque_register_desktop_shell(GtkApplication* application, GtkWindow* window,
+void gate_register_desktop_shell(GtkApplication* application, GtkWindow* window,
                                    FlBinaryMessenger* messenger);
-void usque_desktop_open_uri(const char* uri);
+void gate_desktop_open_uri(const char* uri);
 
 #endif

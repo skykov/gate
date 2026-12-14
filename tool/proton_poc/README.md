@@ -13,9 +13,9 @@ permitted; a platform without a compatible wheel must stop. This environment
 is independent of Cargo, Flutter and Android SDKs:
 
 ```shell
-python3 -m venv /tmp/usque-proton-poc-venv
-/tmp/usque-proton-poc-venv/bin/python -m pip install --require-hashes --only-binary=:all: -r tool/proton_poc/requirements.lock
-/tmp/usque-proton-poc-venv/bin/python -m tool.proton_poc guest --direct
+python3 -m venv /tmp/gate-proton-poc-venv
+/tmp/gate-proton-poc-venv/bin/python -m pip install --require-hashes --only-binary=:all: -r tool/proton_poc/requirements.lock
+/tmp/gate-proton-poc-venv/bin/python -m tool.proton_poc guest --direct
 ```
 
 Each invocation attempts one identity. There is no automatic loop creating
@@ -23,7 +23,7 @@ identities or retrying rejected authentication. `--direct` explicitly uses the
 host's ordinary HTTPS network. Alternatively, choose an existing proxy:
 
 ```shell
-/tmp/usque-proton-poc-venv/bin/python -m tool.proton_poc guest --proxy socks5h://127.0.0.1:1080
+/tmp/gate-proton-poc-venv/bin/python -m tool.proton_poc guest --proxy socks5h://127.0.0.1:1080
 ```
 
 HTTP CONNECT (`http://127.0.0.1:8080`) and HTTPS CONNECT proxies are also supported.
@@ -37,7 +37,7 @@ Guest mode can require a human challenge without an account password. Run this
 in your own local terminal to permit the interactive handoff:
 
 ```shell
-/tmp/usque-proton-poc-venv/bin/python -m tool.proton_poc guest --direct --interactive
+/tmp/gate-proton-poc-venv/bin/python -m tool.proton_poc guest --direct --interactive
 ```
 
 On API `9001`, the CLI keeps the pending request and current session in memory,
@@ -64,7 +64,7 @@ For a later explicitly started experiment, a fallback mode accepts a legitimate
 terminal prompt. It does not open a loopback listener:
 
 ```shell
-/tmp/usque-proton-poc-venv/bin/python -m tool.proton_poc guest --direct --interactive --verification-handoff paste
+/tmp/gate-proton-poc-venv/bin/python -m tool.proton_poc guest --direct --interactive --verification-handoff paste
 ```
 
 The ordinary browser page has no general copy-token button. Only use this mode
@@ -82,7 +82,7 @@ human-verification handoff, so the CLI cannot turn it into a captcha session.
 For a user-provided account, run this yourself in a local interactive terminal:
 
 ```shell
-/tmp/usque-proton-poc-venv/bin/python -m tool.proton_poc login --direct --interactive
+/tmp/gate-proton-poc-venv/bin/python -m tool.proton_poc login --direct --interactive
 ```
 
 Enter the username, password and TOTP only at the hidden local prompts. Never
@@ -94,7 +94,7 @@ constant-time SRP implementation.
 
 The independent client identifies itself as `external-vpn@0.1.0` with the
 `Gate-Proton-PoC` user agent. Its device frame describes Linux and uses the
-independent `usque-linux-v4-challenge-0` namespace. Acceptance of this third-party
+independent `gate-linux-v4-challenge-0` namespace. Acceptance of this third-party
 identity is unverified. Rejection is evidence of the precise failed stage;
 the CLI never switches to an invented official Android identity.
 
@@ -132,8 +132,8 @@ To explicitly export a configuration for structural inspection, first create
 an existing private directory outside the checkout:
 
 ```shell
-mkdir -m 700 /tmp/usque-proton-private
-/tmp/usque-proton-poc-venv/bin/python -m tool.proton_poc guest --direct --export-config /tmp/usque-proton-private/guest.conf
+mkdir -m 700 /tmp/gate-proton-private
+/tmp/gate-proton-poc-venv/bin/python -m tool.proton_poc guest --direct --export-config /tmp/gate-proton-private/guest.conf
 ```
 
 The exporter rejects existing files, symlinks, repository destinations and
@@ -149,7 +149,7 @@ Activate the dedicated environment so the exact repository checks resolve its
 Python, pip and Ruff. These checks do not contact Proton or use a real account:
 
 ```shell
-. /tmp/usque-proton-poc-venv/bin/activate
+. /tmp/gate-proton-poc-venv/bin/activate
 pip install ruff==0.16.0
 ruff check tool
 ruff format --check tool

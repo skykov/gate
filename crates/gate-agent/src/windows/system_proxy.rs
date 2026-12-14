@@ -21,7 +21,7 @@ use crate::{
 };
 
 const INTERNET_SETTINGS_PATH: &str = r"Software\Microsoft\Windows\CurrentVersion\Internet Settings";
-const OWNER_VALUE: &str = "UsqueProxyOwnerV1";
+const OWNER_VALUE: &str = "GateProxyOwnerV1";
 const PROXY_ENABLE_VALUE: &str = "ProxyEnable";
 const PROXY_SERVER_VALUE: &str = "ProxyServer";
 const PROXY_OVERRIDE_VALUE: &str = "ProxyOverride";
@@ -697,7 +697,7 @@ pub enum SystemProxyError {
     InvalidBypassHost(String),
     #[error("system-proxy bypass list exceeds the safety limit")]
     BypassListTooLong,
-    #[error("another Usque operation already owns this user's system proxy")]
+    #[error("another Gate operation already owns this user's system proxy")]
     AlreadyOwned,
     #[error("system-proxy settings changed before the write-ahead operation could apply")]
     SnapshotChanged,

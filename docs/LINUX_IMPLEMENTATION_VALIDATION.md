@@ -76,8 +76,8 @@ The native fake-socket fixture runs from the repository root:
 
 | Exact command | Result |
 | --- | --- |
-| `cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_socket_test` | Passed |
-| `apps/gate_gui/build/linux/x64/release/runner/usque_linux_socket_test` | Passed |
+| `cmake --build apps/gate_gui/build/linux/x64/release --target gate_linux_socket_test` | Passed |
+| `apps/gate_gui/build/linux/x64/release/runner/gate_linux_socket_test` | Passed |
 
 Android checks retained from the cross-platform matrix:
 
@@ -212,8 +212,8 @@ The final command results for this fix pass are:
 | `apps/gate_gui` | `flutter test --no-pub --exclude-tags golden` | Passed: 1078 tests, 1 skipped |
 | `apps/gate_gui` | `flutter build linux --debug --no-pub -t lib/main_preview.dart` | Passed |
 | `apps/gate_gui` | `flutter build linux --release --no-pub -t lib/main.dart` | Passed |
-| Repository root | `cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_socket_test` | Passed |
-| Repository root | `apps/gate_gui/build/linux/x64/release/runner/usque_linux_socket_test` | Passed |
+| Repository root | `cmake --build apps/gate_gui/build/linux/x64/release --target gate_linux_socket_test` | Passed |
+| Repository root | `apps/gate_gui/build/linux/x64/release/runner/gate_linux_socket_test` | Passed |
 | Repository root, PowerShell | `& ./tool/build_android_rust.ps1 -AbiFilter arm64-v8a -CargoAction clippy` | Passed |
 | `apps/gate_gui` | `flutter build apk --debug --config-only --no-pub` | Passed; configuration only |
 | `apps/gate_gui/android` | `./gradlew --no-daemon :app:ktlintCheck` | Passed |
@@ -360,8 +360,8 @@ commit with `bash tool/dev.sh doctor`.
 | `apps/gate_gui` | `flutter test --no-pub --tags linux-golden` | Passed: 16 exact comparisons; no baselines regenerated |
 | `apps/gate_gui` | `flutter build linux --debug --no-pub -t lib/main_preview.dart` | Passed |
 | `apps/gate_gui` | `flutter build linux --release --no-pub -t lib/main.dart` | Passed |
-| Repository root | `cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_socket_test` | Passed |
-| Repository root | `apps/gate_gui/build/linux/x64/release/runner/usque_linux_socket_test` | Passed |
+| Repository root | `cmake --build apps/gate_gui/build/linux/x64/release --target gate_linux_socket_test` | Passed |
+| Repository root | `apps/gate_gui/build/linux/x64/release/runner/gate_linux_socket_test` | Passed |
 | Repository root, PowerShell | `& ./tool/build_android_rust.ps1 -AbiFilter arm64-v8a -CargoAction clippy` | Passed |
 | `apps/gate_gui` | `flutter build apk --debug --config-only --no-pub` | Passed; configuration only |
 | `apps/gate_gui/android` | `./gradlew --no-daemon :app:ktlintCheck` | Passed |
@@ -473,7 +473,7 @@ The cross-check environment used:
 ```shell
 export CC_aarch64_unknown_linux_gnu=/usr/bin/clang
 export AR_aarch64_unknown_linux_gnu="$ANDROID_HOME/ndk/29.0.14206865/toolchains/llvm/prebuilt/linux-x86_64/bin/llvm-ar"
-export CFLAGS_aarch64_unknown_linux_gnu='--sysroot=/tmp/usque-ci/arm64-sysroot/usr/aarch64-linux-gnu -isystem /tmp/usque-ci/arm64-sysroot/usr/aarch64-linux-gnu/include'
+export CFLAGS_aarch64_unknown_linux_gnu='--sysroot=/tmp/gate-ci/arm64-sysroot/usr/aarch64-linux-gnu -isystem /tmp/gate-ci/arm64-sysroot/usr/aarch64-linux-gnu/include'
 ```
 
 | Working directory | Exact command | Result |
@@ -491,8 +491,8 @@ export CFLAGS_aarch64_unknown_linux_gnu='--sysroot=/tmp/usque-ci/arm64-sysroot/u
 | `apps/gate_gui` | `flutter test --no-pub --tags linux-golden` | Passed: 16 exact comparisons |
 | `apps/gate_gui` | `flutter build linux --debug --no-pub -t lib/main_preview.dart` | Passed with the GLib 2.72 guard |
 | `apps/gate_gui` | `flutter build linux --release --no-pub -t lib/main.dart` | Passed with the GLib 2.72 guard |
-| Repository root | `cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_socket_test` | Passed |
-| Repository root | `apps/gate_gui/build/linux/x64/release/runner/usque_linux_socket_test` | Passed |
+| Repository root | `cmake --build apps/gate_gui/build/linux/x64/release --target gate_linux_socket_test` | Passed |
+| Repository root | `apps/gate_gui/build/linux/x64/release/runner/gate_linux_socket_test` | Passed |
 | Repository root | `pwsh -NoProfile -File tool/check_source.ps1` | Passed |
 | Repository root | `python tool/check_repository_policy.py` | Passed |
 | Repository root | `git diff --check` | Passed |

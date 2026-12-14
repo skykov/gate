@@ -1,4 +1,4 @@
-// Copyright 2026. Usque standalone test support; no product or platform APIs.
+// Copyright 2026. Gate standalone test support; no product or platform APIs.
 // Extracted Flutter code retains its copyright and LICENSE.flutter.
 #ifndef GATE_FLUTTER_TIMER_FIXTURE_SUPPORT_H_
 #define GATE_FLUTTER_TIMER_FIXTURE_SUPPORT_H_

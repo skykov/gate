@@ -1,6 +1,6 @@
 [package]
 name = "gate-geo"
-description = "GeoIP/GeoSite classifiers and jsDelivr-backed rule cache for Usque"
+description = "GeoIP/GeoSite classifiers and jsDelivr-backed rule cache for Gate"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

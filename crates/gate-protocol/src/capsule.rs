@@ -18,7 +18,7 @@ pub const ADDRESS_REQUEST_CAPSULE_TYPE: u64 = 0x02;
 pub const ROUTE_ADVERTISEMENT_CAPSULE_TYPE: u64 = 0x03;
 
 /// Defensive limit for one control capsule. The RFC has no application-level
-/// upper bound, so Usque rejects unreasonably large peer-controlled payloads.
+/// upper bound, so Gate rejects unreasonably large peer-controlled payloads.
 pub const MAX_CAPSULE_PAYLOAD: usize = 64 * 1024;
 /// Defensive limit for decoded entries in one peer-controlled capsule.
 pub const MAX_CAPSULE_ENTRIES: usize = 4_096;

@@ -29,7 +29,7 @@ use crate::{SecretRecord, SecretVault, VaultError};
 const MAX_SECRET_BYTES: usize = 5 * 512;
 const KEYCHAIN_SERVICE: &str = "xyz.gate.vpn.identity";
 #[cfg(target_os = "macos")]
-const KEYCHAIN_LABEL: &str = "Usque";
+const KEYCHAIN_LABEL: &str = "Gate";
 const ERR_SEC_ITEM_NOT_FOUND: i32 = -25_300;
 const MAX_CACHED_RECORDS: usize = 256;
 
@@ -55,7 +55,7 @@ pub struct MacOsKeychainVault {
 impl Default for MacOsKeychainVault {
     fn default() -> Self {
         let directory =
-            std::env::home_dir().map(|home| home.join("Library/Application Support/Usque"));
+            std::env::home_dir().map(|home| home.join("Library/Application Support/Gate"));
         Self::with_store(Box::new(account::AccountKeychain::new(
             Box::new(sealed::SealedKeychain::new(
                 Box::new(SystemKeychain),

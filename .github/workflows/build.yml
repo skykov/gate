@@ -311,13 +311,13 @@ jobs:
           $symbolDirectory = Join-Path $env:RUNNER_TEMP "flutter-symbols-windows-${{ matrix.variant }}"
           flutter --suppress-analytics @engineArguments build windows --release --no-pub --split-debug-info="$symbolDirectory"
           if ($LASTEXITCODE -ne 0) { throw "Flutter Windows build failed." }
-          cmake --build "build/windows/${{ matrix.flutter_arch }}" --config Release --target usque_proton_verification_test
+          cmake --build "build/windows/${{ matrix.flutter_arch }}" --config Release --target gate_proton_verification_test
           if ($LASTEXITCODE -ne 0) { throw "Proton policy fixture build failed." }
-          & "./build/windows/${{ matrix.flutter_arch }}/tests/Release/usque_proton_verification_test.exe"
+          & "./build/windows/${{ matrix.flutter_arch }}/tests/Release/gate_proton_verification_test.exe"
           if ($LASTEXITCODE -ne 0) { throw "Proton policy fixture failed." }
-          cmake --build "build/windows/${{ matrix.flutter_arch }}" --config Release --target usque_proton_webview_test
+          cmake --build "build/windows/${{ matrix.flutter_arch }}" --config Release --target gate_proton_webview_test
           if ($LASTEXITCODE -ne 0) { throw "Proton cross-origin WebView fixture build failed." }
-          & "./build/windows/${{ matrix.flutter_arch }}/tests/Release/usque_proton_webview_test.exe"
+          & "./build/windows/${{ matrix.flutter_arch }}/tests/Release/gate_proton_webview_test.exe"
           if ($LASTEXITCODE -ne 0) { throw "Proton cross-origin WebView fixture failed." }
           $version = ((Get-Content pubspec.yaml | Where-Object { $_ -match '^version: ' }) -replace '^version:\s*', '').Trim()
           $sourceCommit = (git rev-parse HEAD).Trim()
@@ -340,7 +340,7 @@ jobs:
       - name: Run Windows runner and shell integration tests
         shell: pwsh
         run: |
-          $testExecutable = "apps/gate_gui/build/windows/${{ matrix.flutter_arch }}/tests/Release/usque_zero_trust_test.exe"
+          $testExecutable = "apps/gate_gui/build/windows/${{ matrix.flutter_arch }}/tests/Release/gate_zero_trust_test.exe"
           if (-not (Test-Path -LiteralPath $testExecutable -PathType Leaf)) {
             throw "Windows runner test executable was not built: $testExecutable"
           }
@@ -405,7 +405,7 @@ jobs:
       - name: Preserve matching Windows Flutter symbols separately
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: usque-flutter-symbols-windows-${{ matrix.variant }}
+          name: gate-flutter-symbols-windows-${{ matrix.variant }}
           path: ${{ runner.temp }}/flutter-symbol-archives
           if-no-files-found: error
           retention-days: 90
@@ -476,27 +476,27 @@ jobs:
 
       - name: Create ephemeral build-only signing identity
         env:
-          STORE_PASSWORD: usque-build-only-password
+          STORE_PASSWORD: gate-build-only-password
         run: |
           set -euo pipefail
           keytool -genkeypair \
-            -keystore "$RUNNER_TEMP/usque-build-only.jks" \
+            -keystore "$RUNNER_TEMP/gate-build-only.jks" \
             -storepass "$STORE_PASSWORD" \
             -keypass "$STORE_PASSWORD" \
-            -alias usque-build-only \
+            -alias gate-build-only \
             -keyalg RSA \
             -keysize 3072 \
             -validity 1 \
-            -dname "CN=Untrusted Usque CI Build, O=Usque Development, C=XX"
+            -dname "CN=Untrusted Gate CI Build, O=Gate Development, C=XX"
 
       - name: Build split and universal Release APKs without release secrets
         working-directory: apps/gate_gui
         env:
           GATE_ANDROID_ABI: all
-          GATE_ANDROID_KEYSTORE: ${{ runner.temp }}/usque-build-only.jks
-          GATE_ANDROID_STORE_PASSWORD: usque-build-only-password
-          GATE_ANDROID_KEY_ALIAS: usque-build-only
-          GATE_ANDROID_KEY_PASSWORD: usque-build-only-password
+          GATE_ANDROID_KEYSTORE: ${{ runner.temp }}/gate-build-only.jks
+          GATE_ANDROID_STORE_PASSWORD: gate-build-only-password
+          GATE_ANDROID_KEY_ALIAS: gate-build-only
+          GATE_ANDROID_KEY_PASSWORD: gate-build-only-password
         run: |
           set -euo pipefail
           symbol_root="$RUNNER_TEMP/flutter-symbols-android"
@@ -608,7 +608,7 @@ jobs:
       - name: Preserve matching Android Flutter symbols separately
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: usque-flutter-symbols-android
+          name: gate-flutter-symbols-android
           path: ${{ runner.temp }}/flutter-symbol-archives
           if-no-files-found: error
           retention-days: 90
@@ -616,7 +616,7 @@ jobs:
       - name: Remove ephemeral identity and compile output
         if: ${{ always() }}
         run: |
-          rm -f "$RUNNER_TEMP/usque-build-only.jks"
+          rm -f "$RUNNER_TEMP/gate-build-only.jks"
           rm -rf apps/gate_gui/build apps/gate_gui/android/app/src/main/jniLibs
 
   gate:

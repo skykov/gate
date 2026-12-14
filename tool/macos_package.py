@@ -26,10 +26,10 @@ IDENTIFIER = "xyz.gate.vpn"
 ARCHITECTURES = {"arm64": (0x0100000C, 0), "x86_64": (0x01000007, 3)}
 RUST_TARGETS = {"arm64": "aarch64-apple-darwin", "x86_64": "x86_64-apple-darwin"}
 PROVIDERS = {
-    "packet-tunnel": "UsquePacketTunnel",
-    "transparent-proxy": "UsqueTransparentProxy",
-    "dns-proxy": "UsqueDNSProxy",
-    "content-filter": "UsqueContentFilter",
+    "packet-tunnel": "GatePacketTunnel",
+    "transparent-proxy": "GateTransparentProxy",
+    "dns-proxy": "GateDNSProxy",
+    "content-filter": "GateContentFilter",
 }
 DMG_FORMAT = "ULMO"
 VERSION = re.compile(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)(?:-beta\.[1-9][0-9]*)?")
@@ -56,7 +56,7 @@ def artifact_name(version: str, architecture: str, *, test_tun: bool = False) ->
     if VERSION.fullmatch(version) is None or architecture not in ARCHITECTURES:
         raise ValueError("Invalid macOS package identity")
     suffix = "-tun-test" if test_tun else ""
-    return f"usque-v{version}-macos-{architecture}{suffix}.dmg"
+    return f"gate-v{version}-macos-{architecture}{suffix}.dmg"
 
 
 def digest(path: Path) -> str:
@@ -145,7 +145,7 @@ def inspect_macho(path: Path, architecture: str, *, universal: bool = False) -> 
                             endian + "16s16sQQI", commands, section
                         )
                         if (name.rstrip(b"\0"), segment.rstrip(b"\0")) == (
-                            b"__usque_tun",
+                            b"__gate_tun",
                             b"__TEXT",
                         ):
                             if (
@@ -222,22 +222,22 @@ def required_files(app: Path) -> list[Path]:
     with (app / "Contents/Info.plist").open("rb") as handle:
         info = plistlib.load(handle)
     names = [
-        "MacOS/Usque",
+        "MacOS/Gate",
         "MacOS/gate-engine",
         "Resources/gate-engine",
         "Frameworks/App.framework/App",
         "Frameworks/FlutterMacOS.framework/FlutterMacOS",
     ]
-    if info.get("UsqueAgentServiceIncluded", False):
+    if info.get("GateAgentServiceIncluded", False):
         names += ["Helpers/gate-agent", "Helpers/gate-agent-maintenance"]
-    if info.get("UsqueNetworkPrototypeIncluded", True):
-        names += ["Helpers/usque-macos-control"]
+    if info.get("GateNetworkPrototypeIncluded", True):
+        names += ["Helpers/gate-macos-control"]
         names += [
             f"Library/SystemExtensions/{IDENTIFIER}.{suffix}.systemextension/Contents/MacOS/{executable}"
             for suffix, executable in PROVIDERS.items()
         ]
     files = [app / "Contents" / name for name in names]
-    maintenance = app / "Contents/Helpers/usque-maintenance"
+    maintenance = app / "Contents/Helpers/gate-maintenance"
     if maintenance.exists():
         files.append(maintenance)
     return files
@@ -269,7 +269,7 @@ def inspect_bundle(app: Path, architecture: str) -> list[dict]:
         for path in required
         if path.parent.name == "MacOS"
         or path.name
-        in {"usque-maintenance", "usque-macos-control", "gate-agent", "usque-agent-maintenance"}
+        in {"gate-maintenance", "gate-macos-control", "gate-agent", "gate-agent-maintenance"}
     ]
     if any(path.stat().st_mode & 0o111 != 0o111 for path in executables):
         raise ValueError("Required macOS program does not have executable permissions")
@@ -278,13 +278,13 @@ def inspect_bundle(app: Path, architecture: str) -> list[dict]:
     if info.get("CFBundleIdentifier") != IDENTIFIER or info.get("LSMinimumSystemVersion") != "13.0":
         raise ValueError("Unexpected application identity or minimum macOS version")
     if (
-        info.get("UsqueProductionCapable") is not False
-        or info.get("UsqueDevelopmentBuild") is not True
-        or info.get("UsqueAutomaticInstallationEnabled") is not False
-        or info.get("UsqueSignedPrototype") is not False
+        info.get("GateProductionCapable") is not False
+        or info.get("GateDevelopmentBuild") is not True
+        or info.get("GateAutomaticInstallationEnabled") is not False
+        or info.get("GateSignedPrototype") is not False
     ):
         raise ValueError("Development package must not advertise production installation")
-    if any(path.name in {"kernel_blob.bin", "usque_ui_preview"} for path in files):
+    if any(path.name in {"kernel_blob.bin", "gate_ui_preview"} for path in files):
         raise ValueError("Debug/preview content must not enter the development release bundle")
     machos = macho_files(app)
     if not {path.resolve() for path in required}.issubset({path.resolve() for path in machos}):
@@ -295,11 +295,11 @@ def inspect_bundle(app: Path, architecture: str) -> list[dict]:
     by_path = {report["path"]: report for report in reports}
     engine_enabled = by_path["Contents/MacOS/gate-engine"].get("test_tun_enabled", False)
     agent_enabled = by_path.get("Contents/Helpers/gate-agent", {}).get("test_tun_enabled", False)
-    if engine_enabled and info.get("UsqueAgentServiceIncluded") is not True:
+    if engine_enabled and info.get("GateAgentServiceIncluded") is not True:
         raise ValueError("A TUN test package requires the installable macOS Agent service")
     if (
         engine_enabled != agent_enabled
-        or info.get("UsqueTestTunEnabled", False) is not engine_enabled
+        or info.get("GateTestTunEnabled", False) is not engine_enabled
     ):
         raise ValueError("TUN build flags disagree in the Engine, Agent or application")
     return reports
@@ -311,7 +311,7 @@ def _thin_and_sign(app: Path, architecture: str) -> None:
         report = inspect_macho(path, architecture, universal=True)
         if report["universal_container"]:
             mode = stat.S_IMODE(path.stat().st_mode)
-            temporary = path.with_name(path.name + ".usque-thin")
+            temporary = path.with_name(path.name + ".gate-thin")
             run(["xcrun", "lipo", path, "-thin", architecture, "-output", temporary])
             temporary.chmod(mode)
             temporary.replace(path)
@@ -354,11 +354,11 @@ def sign_app(app: Path, signer: str, keychain: Path | None) -> None:
         if path.resolve(strict=True) in principals:
             continue
         options = []
-        if path.name == "usque-macos-control":
+        if path.name == "gate-macos-control":
             options += ["--identifier", IDENTIFIER + ".macos-control"]
-        if path.name == "usque-maintenance":
+        if path.name == "gate-maintenance":
             options += ["--identifier", IDENTIFIER + ".macos-maintenance"]
-        if path.name in {"gate-engine", "gate-agent", "usque-agent-maintenance"}:
+        if path.name in {"gate-engine", "gate-agent", "gate-agent-maintenance"}:
             options += ["--options", "runtime", "--identifier", IDENTIFIER + "." + path.name]
         run([*arguments, *options, path])
     for bundle in sorted(bundles, key=lambda path: len(path.parts), reverse=True):
@@ -406,7 +406,7 @@ def assemble_app(
         raise ValueError("Package requires its native backend")
     for source_binary, name in [
         (agent, "gate-agent"),
-        (agent_maintenance, "usque-agent-maintenance"),
+        (agent_maintenance, "gate-agent-maintenance"),
     ]:
         if source_binary is not None:
             inspect_macho(source_binary, architecture)
@@ -414,13 +414,13 @@ def assemble_app(
             (helpers / name).chmod(0o755)
     if prototype is not None:
         shutil.copy2(
-            prototype / "Contents/MacOS/usque-macos-control", helpers / "usque-macos-control"
+            prototype / "Contents/MacOS/gate-macos-control", helpers / "gate-macos-control"
         )
-    elif (helpers / "usque-macos-control").exists():
-        (helpers / "usque-macos-control").unlink()
+    elif (helpers / "gate-macos-control").exists():
+        (helpers / "gate-macos-control").unlink()
     if maintenance is not None:
         inspect_macho(maintenance, architecture)
-        shutil.copy2(maintenance, helpers / "usque-maintenance")
+        shutil.copy2(maintenance, helpers / "gate-maintenance")
     extensions = contents / "Library/SystemExtensions"
     if extensions.exists():
         shutil.rmtree(extensions)
@@ -432,15 +432,15 @@ def assemble_app(
     info.update(
         CFBundleShortVersionString=version.partition("-")[0],
         CFBundleVersion=build_number,
-        UsqueReleaseVersion=version,
+        GateReleaseVersion=version,
         LSMinimumSystemVersion="13.0",
-        UsqueDevelopmentBuild=True,
-        UsqueTestTunEnabled=engine_info.get("test_tun_enabled", False),
-        UsqueProductionCapable=False,
-        UsqueSignedPrototype=False,
-        UsqueAutomaticInstallationEnabled=False,
-        UsqueAgentServiceIncluded=agent is not None,
-        UsqueNetworkPrototypeIncluded=prototype is not None,
+        GateDevelopmentBuild=True,
+        GateTestTunEnabled=engine_info.get("test_tun_enabled", False),
+        GateProductionCapable=False,
+        GateSignedPrototype=False,
+        GateAutomaticInstallationEnabled=False,
+        GateAgentServiceIncluded=agent is not None,
+        GateNetworkPrototypeIncluded=prototype is not None,
     )
     with info_path.open("wb") as handle:
         plistlib.dump(info, handle)
@@ -471,7 +471,7 @@ def development_manifest(app: Path, architecture: str, version: str, machos: lis
             "flutter": "included",
             "engine": "included",
             "network_extension_prototype": "included_activation_disabled"
-            if (app / "Contents/Helpers/usque-macos-control").is_file()
+            if (app / "Contents/Helpers/gate-macos-control").is_file()
             else "separate_experiment",
             "system_proxy": "installed_agent_loopback_http_https"
             if (app / "Contents/Helpers/gate-agent").is_file()
@@ -484,7 +484,7 @@ def development_manifest(app: Path, architecture: str, version: str, machos: lis
             "proton_guest_registration": "unavailable_on_macos",
             "atomic_update": (
                 "helper_included_installation_disabled"
-                if (app / "Contents/Helpers/usque-maintenance").is_file()
+                if (app / "Contents/Helpers/gate-maintenance").is_file()
                 else "not_included"
             ),
             "uninstall": "settings_authorized_agent_cleanup_then_app_removal_user_data_retained",
@@ -516,10 +516,10 @@ def spdx_inventory(manifest: dict) -> dict:
         "spdxVersion": "SPDX-2.3",
         "dataLicense": "CC0-1.0",
         "SPDXID": "SPDXRef-DOCUMENT",
-        "name": f"Usque macOS {manifest['architecture']} development bundle inventory",
-        "documentNamespace": f"https://spdx.org/spdxdocs/usque-development-{seed}",
+        "name": f"Gate macOS {manifest['architecture']} development bundle inventory",
+        "documentNamespace": f"https://spdx.org/spdxdocs/gate-development-{seed}",
         "creationInfo": {
-            "creators": ["Tool: usque-macos-package"],
+            "creators": ["Tool: gate-macos-package"],
             "created": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         },
         "documentComment": "Development file inventory. Dependency/license review is incomplete.",
@@ -559,7 +559,7 @@ def package(
     agent_maintenance: Path | None = None,
 ) -> dict:
     output.mkdir(parents=True, exist_ok=True)
-    with tempfile.TemporaryDirectory(prefix=".usque-package-", dir=output) as directory:
+    with tempfile.TemporaryDirectory(prefix=".gate-package-", dir=output) as directory:
         work = Path(directory)
         volume = work / "volume"
         volume.mkdir()
@@ -588,19 +588,19 @@ def package(
         )
         (volume / "Applications").symlink_to("/Applications")
         (volume / "DEVELOPMENT - READ ME.txt").write_text(
-            "Usque macOS development build\n\nDrag Gate.app to Applications to install.\n"
+            "Gate macOS development build\n\nDrag Gate.app to Applications to install.\n"
             "This ad-hoc build is not notarized. Production automatic installation is disabled.\n"
-            "For system-wide TUN and the system proxy, authorize the macOS background service on the setup permissions page or install it later in Settings. Usque reopens automatically after the first installation.\n"
-            "After repairing or updating an existing service, reopen Usque manually.\n"
+            "For system-wide TUN and the system proxy, authorize the macOS background service on the setup permissions page or install it later in Settings. Gate reopens automatically after the first installation.\n"
+            "After repairing or updating an existing service, reopen Gate manually.\n"
             "Only service maintenance needs administrator approval during normal use.\n"
             f"{tun_note}"
-            "Administrator recovery: /Library/PrivilegedHelperTools/com.usque.agent/gate-agent --recover-state\n"
+            "Administrator recovery: /Library/PrivilegedHelperTools/com.gate.agent/gate-agent --recover-state\n"
             "Stop its launchd job before running recovery. See docs/MACOS_TUN_AGENT.md.\n",
             encoding="utf-8",
         )
         if create_dmg:
             image = work / name
-            volume_name = f"Usque Development {version} {architecture}"
+            volume_name = f"Gate Development {version} {architecture}"
             try:
                 image_help = run(["diskutil", "image", "create", "from", "--help"])
             except subprocess.CalledProcessError:

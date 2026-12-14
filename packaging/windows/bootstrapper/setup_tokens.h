@@ -3,7 +3,7 @@
 
 #include <windows.h>
 
-namespace usque::setup {
+namespace gate::setup {
 // Win32 COLORREF values (0x00BBGGRR) matching the Flutter theme.
 struct Tokens {
   COLORREF canvas;
@@ -101,4 +101,4 @@ inline constexpr int kMotionScanMs = 1600;
 inline constexpr int kProgressHeight = 6;
 inline constexpr int kFocusRing = 2;
 inline constexpr int kStallMs = 1200;
-}  // namespace usque::setup
+}  // namespace gate::setup

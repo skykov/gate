@@ -77,7 +77,7 @@ in [Diagnostics and observability](diagnostics-observability.md).
 The table below highlights key quality, transport and encrypted-DNS checks. The
 full set of 39 stable check IDs (including `engine.*`, `frontend.*`,
 `physical.*`, `transport.*`, `tunnel.*` and `protection.*`) is defined in
-[diagnostics-contract.json](../proto/usque/diagnostics-contract.json).
+[diagnostics-contract.json](../proto/gate/diagnostics-contract.json).
 
 | Stable check ID | Mode | Observation |
 | --- | --- | --- |
@@ -94,7 +94,7 @@ full set of 39 stable check IDs (including `engine.*`, `frontend.*`,
 Unknown, unsupported, disconnected or stale measurements cannot pass as zero.
 Findings use existing pass/warning/failure/skipped/cancelled statuses, fixed
 summary/remediation codes and typed allowlisted facts/unsigned numeric evidence.
-The shared [diagnostic contract](../proto/usque/diagnostics-contract.json)
+The shared [diagnostic contract](../proto/gate/diagnostics-contract.json)
 generates Rust, Kotlin and Dart allowlists. Optional provenance metadata and
 legacy string evidence remain compatible with older peers. Exports omit
 resolver names, bootstrap/endpoint addresses, QNAMEs, SSIDs, CIDs and raw errors.

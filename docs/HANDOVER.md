@@ -8,13 +8,13 @@ project it grew out of. This page is the map for whoever picks it up next.
 | What | Where |
 | --- | --- |
 | Repository | `https://github.com/skykov/gate` (branch `main`) |
-| Local checkout | `D:\DSH_Desktop_Work\usque-src` |
-| Windows engine crates | `crates/usque-*` (crate names are internal; the shipped binaries are `gate-*`) |
+| Local checkout | `D:\DSH_Desktop_Work\gate-src` |
+| Windows engine crates | `crates/gate-*` (crate names are internal; the shipped binaries are `gate-*`) |
 | Flutter front end | `apps/gate_gui` (Dart package name `gate`) |
 | Android application id | `xyz.gate.vpn` |
 | iOS / macOS bundles | `xyz.gate.vpn` |
 
-The directory and crate names still say `usque`. That is deliberate: renaming a
+The directory and crate names still say `gate`. That is deliberate: renaming a
 Rust crate rewrites every `use` path and every CI cache key for no user-visible
 gain. Everything a user can see — window titles, executable names, data folder,
 installer, tray menu, notifications — says Gate.

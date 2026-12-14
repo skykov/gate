@@ -6,7 +6,7 @@ import Foundation
 /// Only fixed service actions cross this channel. No shell, path, PF text,
 /// account credential or arbitrary launchd label is accepted from Dart.
 enum AgentMaintenanceBridge {
-  private static let root = "/Library/PrivilegedHelperTools/com.usque.agent"
+  private static let root = "/Library/PrivilegedHelperTools/com.gate.agent"
   private static func matchesBundledService() -> Bool {
     matchesInstalledMacosService(root: URL(fileURLWithPath: root),
       contents: Bundle.main.bundleURL.appendingPathComponent("Contents"))
@@ -39,7 +39,7 @@ enum AgentMaintenanceBridge {
             state["cleanupConfirmed"] = (try? run(root + "/gate-engine", ["--macos-agent-check-clean"])) != nil
           }
         }
-        state["testTunBuild"] = Bundle.main.object(forInfoDictionaryKey: "UsqueTestTunEnabled") as? Bool ?? false
+        state["testTunBuild"] = Bundle.main.object(forInfoDictionaryKey: "GateTestTunEnabled") as? Bool ?? false
         let response = state
         DispatchQueue.main.async { result(response) }
       }
@@ -60,16 +60,16 @@ enum AgentMaintenanceBridge {
           let artifacts = ["Helpers/gate-agent-maintenance", "Helpers/gate-agent", "MacOS/gate-engine"]
           let snapshots = try artifacts.map { relative -> (String, String, String) in
             let source = contents.appendingPathComponent(relative)
-            guard source.resolvingSymlinksInPath() == source else { throw NSError(domain: "UsqueAgent", code: 3) }
+            guard source.resolvingSymlinksInPath() == source else { throw NSError(domain: "GateAgent", code: 3) }
             let file = try FileHandle(forReadingFrom: source); defer { try? file.close() }
             var digest = SHA256(); var size = 0
             while let data = try file.read(upToCount: 65536), !data.isEmpty {
-              size += data.count; guard size <= 512 * 1024 * 1024 else { throw NSError(domain: "UsqueAgent", code: 3) }; digest.update(data: data)
+              size += data.count; guard size <= 512 * 1024 * 1024 else { throw NSError(domain: "GateAgent", code: 3) }; digest.update(data: data)
             }
-            guard size > 0 else { throw NSError(domain: "UsqueAgent", code: 3) }
+            guard size > 0 else { throw NSError(domain: "GateAgent", code: 3) }
             return (source.path, relative, digest.finalize().map { String(format: "%02x", $0) }.joined())
           }
-          var command = "set -eu; umask 077; task_stage=$(/usr/bin/mktemp -d /private/tmp/usque-maint.XXXXXXXX); trap '/bin/rm -rf -- \"$task_stage\"' EXIT; /bin/mkdir -p \"$task_stage/Contents/Helpers\" \"$task_stage/Contents/MacOS\"; "
+          var command = "set -eu; umask 077; task_stage=$(/usr/bin/mktemp -d /private/tmp/gate-maint.XXXXXXXX); trap '/bin/rm -rf -- \"$task_stage\"' EXIT; /bin/mkdir -p \"$task_stage/Contents/Helpers\" \"$task_stage/Contents/MacOS\"; "
           for (source, relative, digest) in snapshots {
             let staged = "\"$task_stage/Contents/" + relative + "\""
             command += "/bin/cp -L -- " + shellQuote(source) + " " + staged + "; /bin/chmod 700 " + staged + "; task_hash=$(/usr/bin/shasum -a 256 " + staged + "); [ \"${task_hash%% *}\" = " + shellQuote(digest) + " ]; "
@@ -83,7 +83,7 @@ enum AgentMaintenanceBridge {
             let data = try run(root + "/gate-engine", ["--macos-agent-status"])
             guard matchesBundledService(), let status = try JSONSerialization.jsonObject(with: data) as? [String: Any],
               status["compatible"] as? Bool == true, status["recoveryPending"] as? Bool == false
-            else { throw NSError(domain: "UsqueAgent", code: 4) }
+            else { throw NSError(domain: "GateAgent", code: 4) }
           }
           DispatchQueue.main.async { result(nil) }
         } catch {
@@ -104,11 +104,11 @@ enum AgentMaintenanceBridge {
     let deadline = Date().addingTimeInterval(timeout)
     while task.isRunning && Date() < deadline { Thread.sleep(forTimeInterval: 0.02) }
     if task.isRunning { task.terminate() }
-    guard !task.isRunning || Date() < deadline else { throw NSError(domain: "UsqueAgent", code: 1) }
+    guard !task.isRunning || Date() < deadline else { throw NSError(domain: "GateAgent", code: 1) }
     task.waitUntilExit()
-    guard task.terminationStatus == 0 else { throw NSError(domain: "UsqueAgent", code: 2) }
+    guard task.terminationStatus == 0 else { throw NSError(domain: "GateAgent", code: 2) }
     let data = try pipe.fileHandleForReading.read(upToCount: 65537) ?? Data()
-    guard data.count <= 65536 else { throw NSError(domain: "UsqueAgent", code: 2) }
+    guard data.count <= 65536 else { throw NSError(domain: "GateAgent", code: 2) }
     return data
   }
 }

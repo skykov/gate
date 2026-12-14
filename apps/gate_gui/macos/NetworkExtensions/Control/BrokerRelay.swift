@@ -12,7 +12,7 @@ final class BrokerRelay {
     private var pending:[String:Pending] = [:]
     private var closed = false
     func install() {
-        usque_native_xpc_set_callback({ context,_,_,bytes,count in
+        gate_native_xpc_set_callback({ context,_,_,bytes,count in
             guard let context,let bytes else { return nil }
             let bridge = Unmanaged<BrokerRelay>.fromOpaque(context).takeUnretainedValue()
             let response = bridge.request(Data(bytes:bytes,count:count))

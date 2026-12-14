@@ -1,7 +1,7 @@
 [CmdletBinding()]
 param(
     [string]$ShortcutPath = (
-        Join-Path $env:ProgramData "Microsoft\Windows\Start Menu\Programs\Usque\Usque.lnk"
+        Join-Path $env:ProgramData "Microsoft\Windows\Start Menu\Programs\Gate\Gate.lnk"
     )
 )
 
@@ -14,12 +14,12 @@ if (-not (Test-Path -LiteralPath $resolvedShortcut -PathType Leaf)) {
 }
 
 Add-Type -AssemblyName System.Drawing
-if (-not ("UsqueShortcutIcon" -as [type])) {
+if (-not ("GateShortcutIcon" -as [type])) {
     Add-Type -TypeDefinition @'
 using System;
 using System.Runtime.InteropServices;
 
-public static class UsqueShortcutIcon {
+public static class GateShortcutIcon {
     [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Unicode)]
     public struct SHFILEINFO {
         public IntPtr hIcon;
@@ -47,8 +47,8 @@ public static class UsqueShortcutIcon {
 '@
 }
 
-$info = New-Object UsqueShortcutIcon+SHFILEINFO
-$result = [UsqueShortcutIcon]::SHGetFileInfo(
+$info = New-Object GateShortcutIcon+SHFILEINFO
+$result = [GateShortcutIcon]::SHGetFileInfo(
     $resolvedShortcut,
     0,
     [ref]$info,
@@ -56,7 +56,7 @@ $result = [UsqueShortcutIcon]::SHGetFileInfo(
     0x00000100
 )
 if ($result -eq [IntPtr]::Zero -or $info.hIcon -eq [IntPtr]::Zero) {
-    throw "Windows Shell could not extract the installed Usque shortcut icon."
+    throw "Windows Shell could not extract the installed Gate shortcut icon."
 }
 
 $icon = $null
@@ -98,7 +98,7 @@ finally {
     if ($null -ne $icon) {
         $icon.Dispose()
     }
-    [void][UsqueShortcutIcon]::DestroyIcon($info.hIcon)
+    [void][GateShortcutIcon]::DestroyIcon($info.hIcon)
 }
 
 Write-Output "Installed Start Menu shortcut icon verified: $resolvedShortcut"

@@ -20,9 +20,9 @@ use gate_core::linux_release::{
     self, Entry, InstallRecord, MAX_MANIFEST_BYTES, Manifest, ReleaseError, SERVICE_FILES,
 };
 
-const HELPER: &str = "/usr/lib/usque/gate-update";
-const RECORD: &str = "/etc/usque/install.json";
-const STAGING: &str = "/var/lib/usque/maintenance";
+const HELPER: &str = "/usr/lib/gate/gate-update";
+const RECORD: &str = "/etc/gate/install.json";
+const STAGING: &str = "/var/lib/gate/maintenance";
 
 mod transaction;
 
@@ -79,7 +79,7 @@ pub fn run() -> Result<(), Error> {
         require_root()?;
         let record = linux_release::read_install_record()?.ok_or(Error::Installation)?;
         record.validate()?;
-        root_command("/usr/lib/usque/gate-agent", &["--validate-only"])?;
+        root_command("/usr/lib/gate/gate-agent", &["--validate-only"])?;
         return maintain_existing(true, false, false);
     }
     if args.prepare_remove || args.remove_service {
@@ -272,7 +272,7 @@ fn private_root_directory(path: &Path) -> Result<(), Error> {
 }
 
 fn private_state_directory(path: &Path) -> bool {
-    path == Path::new("/var/lib/usque") || path == Path::new(STAGING)
+    path == Path::new("/var/lib/gate") || path == Path::new(STAGING)
 }
 
 fn root_command(executable: &str, arguments: &[&str]) -> Result<(), Error> {
@@ -288,7 +288,7 @@ fn root_command(executable: &str, arguments: &[&str]) -> Result<(), Error> {
 
 fn prepare_remove() -> Result<(), Error> {
     root_command("/usr/bin/systemctl", &["stop", "gate-agent.service"])?;
-    root_command("/usr/lib/usque/gate-agent", &["--recover-state"])
+    root_command("/usr/lib/gate/gate-agent", &["--recover-state"])
 }
 
 fn lock_maintenance() -> Result<File, Error> {
@@ -333,7 +333,7 @@ impl transaction::Lifecycle for NativeLifecycle {
     fn start_previous(&mut self) -> Result<(), Error> {
         // An unsuccessful pre-stop recovery must never be hidden by restarting
         // the service over an unresolved privileged networking journal.
-        root_command("/usr/lib/usque/gate-agent", &["--recover-state"])?;
+        root_command("/usr/lib/gate/gate-agent", &["--recover-state"])?;
         root_command("/usr/bin/systemctl", &["start", "gate-agent.service"])
     }
 }
@@ -531,7 +531,7 @@ fn publish_service(
 ) -> Result<(), Error> {
     let staging = transaction.stage_path();
     for (index, entry) in manifest.entries.iter().enumerate() {
-        let mode = if entry.name.starts_with("usr/lib/usque/") {
+        let mode = if entry.name.starts_with("usr/lib/gate/") {
             0o755
         } else {
             0o644
@@ -546,7 +546,7 @@ fn publish_service(
         protocol_version: manifest.protocol_version,
         format: "appimage".into(),
         architecture: manifest.architecture.clone(),
-        engine_sha256: manifest.entry("usr/lib/usque/gate-engine")?.sha256.clone(),
+        engine_sha256: manifest.entry("usr/lib/gate/gate-engine")?.sha256.clone(),
     };
     let path = staging.join("candidate-record");
     let mut file = OpenOptions::new()

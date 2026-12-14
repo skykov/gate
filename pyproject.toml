@@ -1,8 +1,8 @@
 [project]
-name = "usque-tools"
+name = "gate-tools"
 version = "0.1.0"
 requires-python = ">=3.10"
-description = "Usque repository tooling and release-contract helpers"
+description = "Gate repository tooling and release-contract helpers"
 
 [tool.ruff]
 # Pin and verify in CI / tool/check_source.ps1: ruff 0.16.0

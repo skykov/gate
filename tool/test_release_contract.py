@@ -160,8 +160,8 @@ class ReleaseContractTests(unittest.TestCase):
         )
         with self.assertRaises(release_contract.ContractError):
             release_contract.verify_artifacts(self.root, legacy, require_macos=True)
-        arm = self.root / f"usque-{self.tag}-macos-arm64.dmg"
-        intel = self.root / f"usque-{self.tag}-macos-x86_64.dmg"
+        arm = self.root / f"gate-{self.tag}-macos-arm64.dmg"
+        intel = self.root / f"gate-{self.tag}-macos-x86_64.dmg"
         arm.write_bytes(b"Apple Silicon image")
         with self.assertRaises(release_contract.ContractError):
             create()
@@ -206,7 +206,7 @@ class ReleaseNotesContractTests(unittest.TestCase):
         return release_contract.render_release_notes(
             template or self.template,
             "v9.8.7",
-            "Example/Usque",
+            "Example/Gate",
             "b" * 64,
             "c" * 64,
         )
@@ -215,10 +215,10 @@ class ReleaseNotesContractTests(unittest.TestCase):
         rendered = self.render()
 
         self.assertNotIn("{{", rendered)
-        self.assertIn("Usque v9.8.7 official release", rendered)
-        self.assertIn("usque-v9.8.7-windows-x64-v2.exe", rendered)
-        self.assertNotIn("usque-v9.8.7-windows-x64-v2.msi", rendered)
-        self.assertIn("usque-v9.8.7-android-universal.apk", rendered)
+        self.assertIn("Gate v9.8.7 official release", rendered)
+        self.assertIn("gate-v9.8.7-windows-x64-v2.exe", rendered)
+        self.assertNotIn("gate-v9.8.7-windows-x64-v2.msi", rendered)
+        self.assertIn("gate-v9.8.7-android-universal.apk", rendered)
         self.assertIn("`" + "b" * 64 + "`", rendered)
         self.assertIn("`" + "c" * 64 + "`", rendered)
         self.assertLess(rendered.index("Download packages only"), rendered.index("请仅从此"))
@@ -284,13 +284,13 @@ class ReleaseNotesContractTests(unittest.TestCase):
             "v9.8.7", include_linux=True, include_macos=True
         )
         installers = {name for name in expected if not name.endswith(".msi")}
-        linked = re.findall(r"/releases/download/v9\.8\.7/(usque-[^)]+)", download)
+        linked = re.findall(r"/releases/download/v9\.8\.7/(gate-[^)]+)", download)
         self.assertEqual(len(linked), 14)
         self.assertEqual(set(linked), installers)
         badges = re.findall(r"!\[([^\]]+)\]\(([^)]+)\)", download)
         self.assertEqual(len(badges), 18)
         self.assertIn(
-            "![Apple](https://github.com/Example/Usque/blob/v9.8.7/"
+            "![Apple](https://github.com/Example/Gate/blob/v9.8.7/"
             "docs/assets/release/apple.svg?raw=true)<br>**macOS 13+**",
             download,
         )
@@ -304,7 +304,7 @@ class ReleaseNotesContractTests(unittest.TestCase):
         for alt, url in badges:
             self.assertTrue(alt.strip())
             self.assertTrue(
-                url.startswith("https://github.com/Example/Usque/blob/v9.8.7/docs/assets/release/")
+                url.startswith("https://github.com/Example/Gate/blob/v9.8.7/docs/assets/release/")
             )
             self.assertTrue(url.endswith(".svg?raw=true"))
         self.assertIn("Android 8.0+ (API 26)", download)
@@ -317,7 +317,7 @@ class ReleaseNotesContractTests(unittest.TestCase):
 
     def test_version_summary_puts_each_english_paragraph_before_its_chinese(self) -> None:
         rendered = self.render()
-        title = "## Usque v9.8.7 official release / Usque v9.8.7 正式版发布"
+        title = "## Gate v9.8.7 official release / Gate v9.8.7 正式版发布"
         self.assertEqual(rendered.count(title), 1)
         summary_start = rendered.index(title) + len(title)
         summary = rendered[summary_start : rendered.index("## Highlights / 更新亮点")]
@@ -325,9 +325,9 @@ class ReleaseNotesContractTests(unittest.TestCase):
         self.assertTrue(paragraphs)
         self.assertEqual(len(paragraphs) % 2, 0, paragraphs)
         for english, chinese in zip(paragraphs[::2], paragraphs[1::2], strict=True):
-            self.assertTrue(english.startswith("Usque v9.8.7 "), english)
+            self.assertTrue(english.startswith("Gate v9.8.7 "), english)
             self.assertNotRegex(english, CJK)
-            self.assertTrue(chinese.startswith("Usque v9.8.7 "), chinese)
+            self.assertTrue(chinese.startswith("Gate v9.8.7 "), chinese)
             self.assertRegex(chinese, CJK)
 
     def test_current_notes_describe_shipped_chain_features_without_retired_scanning(self) -> None:
@@ -399,7 +399,7 @@ class ReleaseWorkflowPolicyTests(unittest.TestCase):
         for name, job in jobs:
             # Reports and raw performance samples also require the same boundary.
             if not re.search(
-                r"name: usque-(?:restricted-|reliability-report-|performance-raw-|"
+                r"name: gate-(?:restricted-|reliability-report-|performance-raw-|"
                 r"protected-validation-summary)",
                 job,
             ):
@@ -544,11 +544,11 @@ class ReleaseVersionContractTests(unittest.TestCase):
             encoding="utf-8",
         )
         (self.root / "apps" / "gate_gui" / "pubspec.yaml").write_text(
-            "name: usque\nversion: 0.4.0+33\n", encoding="utf-8"
+            "name: gate\nversion: 0.4.0+33\n", encoding="utf-8"
         )
         for name in ("en.dart", "zh_cn.dart"):
             (self.locale_directory / name).write_text(
-                "const catalog = <String, String>{\n  'app_version': 'Usque 0.4.0',\n};\n",
+                "const catalog = <String, String>{\n  'app_version': 'Gate 0.4.0',\n};\n",
                 encoding="utf-8",
             )
         self.workflow_path = self.root / ".github" / "workflows" / "release.yml"
@@ -581,7 +581,7 @@ class ReleaseVersionContractTests(unittest.TestCase):
             with self.subTest(version=version):
                 (self.locale_directory / "network_quality.dart").write_text(
                     "const quality = <String, String>{\n"
-                    f"  'app_version': 'Usque {version}',\n"
+                    f"  'app_version': 'Gate {version}',\n"
                     "};\n",
                     encoding="utf-8",
                 )
@@ -589,7 +589,7 @@ class ReleaseVersionContractTests(unittest.TestCase):
                     release_contract.verify_release_version(self.root, "v0.4.0", 33)
 
     def test_rejects_missing_or_duplicate_registered_locale_versions(self) -> None:
-        for entries in ("", "  'app_version': 'Usque 0.4.0',\n" * 2):
+        for entries in ("", "  'app_version': 'Gate 0.4.0',\n" * 2):
             with self.subTest(entries=entries):
                 (self.locale_directory / "en.dart").write_text(
                     "const catalog = <String, String>{\n" + entries + "};\n", encoding="utf-8"
@@ -602,7 +602,7 @@ class ReleaseVersionContractTests(unittest.TestCase):
             with self.subTest(quote=quote):
                 (self.locale_directory / "network_quality.dart").write_text(
                     "const quality = <String, String>{"
-                    f"{quote}app_version{quote}: {quote}Usque 0.2.1{quote}"
+                    f"{quote}app_version{quote}: {quote}Gate 0.2.1{quote}"
                     "};\n",
                     encoding="utf-8",
                 )
@@ -644,7 +644,7 @@ class ReleaseVersionContractTests(unittest.TestCase):
             encoding="utf-8",
         )
         (self.root / "apps" / "gate_gui" / "pubspec.yaml").write_text(
-            "name: usque\nversion: 0.4.1+33\n", encoding="utf-8"
+            "name: gate\nversion: 0.4.1+33\n", encoding="utf-8"
         )
         with self.assertRaises(release_contract.ContractError):
             release_contract.verify_release_version(self.root, "v0.4.0", 33)
@@ -652,14 +652,14 @@ class ReleaseVersionContractTests(unittest.TestCase):
     def test_rejects_locale_or_workflow_version_drift(self) -> None:
         locale = self.root / "apps" / "gate_gui" / "lib" / "core" / "l10n" / "en.dart"
         locale.write_text(
-            "const catalog = <String, String>{\n  'app_version': 'Usque 0.2.1',\n};\n",
+            "const catalog = <String, String>{\n  'app_version': 'Gate 0.2.1',\n};\n",
             encoding="utf-8",
         )
         with self.assertRaises(release_contract.ContractError):
             release_contract.verify_release_version(self.root, "v0.4.0", 33)
 
         locale.write_text(
-            "const catalog = <String, String>{\n  'app_version': 'Usque 0.4.0',\n};\n",
+            "const catalog = <String, String>{\n  'app_version': 'Gate 0.4.0',\n};\n",
             encoding="utf-8",
         )
         self.workflow_path.write_text(

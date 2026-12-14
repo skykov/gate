@@ -11,7 +11,7 @@ final class ControlChannel {
                            "xyz.gate.vpn.engine"] + ProviderRole.allCases.map(\.identifier)
         listener = try ProviderIdentity.service(role).withCString { service in
             try ProviderIdentity.requirement(identifiers).withCString { requirement in
-                usque_native_xpc_listen(service, requirement, { context, identity, owner, bytes, length in
+                gate_native_xpc_listen(service, requirement, { context, identity, owner, bytes, length in
                     guard let context, let bytes else { return nil }
                     let channel = Unmanaged<ControlChannel>.fromOpaque(context).takeUnretainedValue()
                     let peer = identity.flatMap { try? JSONSerialization.jsonObject(with: Data(String(cString: $0).utf8)) } as? [String: String]
@@ -29,24 +29,24 @@ final class ProviderClient {
     private let role: ProviderRole
     private var connection: UnsafeMutableRawPointer?
     init(_ role: ProviderRole) { self.role = role }
-    deinit { if let connection { usque_native_xpc_close(connection) } }
+    deinit { if let connection { gate_native_xpc_close(connection) } }
     func request(_ data: Data, timeout: UInt32 = 10_000) throws -> Data {
         lock.lock(); defer { lock.unlock() }
         if connection == nil {
             connection = try ProviderIdentity.service(role).withCString { service in
                 try ProviderIdentity.requirement([role.identifier]).withCString { requirement in
-                    usque_native_xpc_open(service, requirement)
+                    gate_native_xpc_open(service, requirement)
                 }
             }
         }
         let pointer = data.withUnsafeBytes { buffer in
-            usque_native_xpc_request(connection, buffer.bindMemory(to: UInt8.self).baseAddress, data.count, timeout)
+            gate_native_xpc_request(connection, buffer.bindMemory(to: UInt8.self).baseAddress, data.count, timeout)
         }
         guard let pointer else {
-            if let connection { usque_native_xpc_close(connection) }; connection = nil
+            if let connection { gate_native_xpc_close(connection) }; connection = nil
             throw NativeFailure.providerUnavailable
         }
-        defer { usque_native_free(pointer) }
+        defer { gate_native_free(pointer) }
         return Data(String(cString: pointer).utf8)
     }
     func native(_ type: String, _ payload: [String: Any] = [:]) throws -> [String: Any] {

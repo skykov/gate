@@ -121,7 +121,7 @@
 
 ## 작동 방식
 
-앱은 켜 둔 VPN이나 프록시를 통해 Usque에 연결됩니다. Usque는 트래픽을 MASQUE로 WARP까지 전달하고, 그대로 인터넷으로 보내거나 선택한 체인 출구를 거쳐 내보냅니다. 명시적인 직접 연결 규칙과 일치하는 트래픽은 대신 현재 네트워크를 사용합니다.
+앱은 켜 둔 VPN이나 프록시를 통해 Gate에 연결됩니다. Gate는 트래픽을 MASQUE로 WARP까지 전달하고, 그대로 인터넷으로 보내거나 선택한 체인 출구를 거쳐 내보냅니다. 명시적인 직접 연결 규칙과 일치하는 트래픽은 대신 현재 네트워크를 사용합니다.
 
 ```mermaid
 flowchart LR
@@ -136,7 +136,7 @@ flowchart LR
   gate -->|"MASQUE<br/>HTTP/3 · HTTP/2"| warp
   warp --> net
   warp -.-> chain -.-> net
-  usque -.->|"직접 연결 규칙"| local -.-> net
+  gate -.->|"직접 연결 규칙"| local -.-> net
 
   classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
   class gate brand
@@ -169,8 +169,8 @@ Windows x64에는 **x86-64-v2**를 지원하는 CPU가 필요하며, ARM64 Windo
 
 ## 빠른 시작
 
-1. [검증된 공식 패키지](docs/INSTALLATION.md#verify-before-installing)를 설치하고 Usque를 엽니다.
-2. 첫 실행의 권한 및 약관 단계를 완료한 뒤 개인용 WARP® 계정을 등록하거나(필요하면 WARP 라이선스 키 입력), usque 또는 다른 Gate 앱이 만든 `config.json`을 가져옵니다. 설정이 중단되었다면 다시 등록하거나 가져오기 전에 저장된 결과를 확인하세요.
+1. [검증된 공식 패키지](docs/INSTALLATION.md#verify-before-installing)를 설치하고 Gate를 엽니다.
+2. 첫 실행의 권한 및 약관 단계를 완료한 뒤 개인용 WARP® 계정을 등록하거나(필요하면 WARP 라이선스 키 입력), gate 또는 다른 Gate 앱이 만든 `config.json`을 가져옵니다. 설정이 중단되었다면 다시 등록하거나 가져오기 전에 저장된 결과를 확인하세요.
 3. **프록시**를 엽니다. 필요에 따라 **이 기기의 트래픽**에서 **가상 네트워크 어댑터**(Android는 **VPN**, macOS는 초기 설정이나 **설정**에서 백그라운드 서비스 설치 후)를 켜고, **SOCKS5 프록시**·**HTTP 프록시**는 각 섹션 맨 위의 스위치로 켠 다음 **홈**에서 연결합니다.
 
 Android 설정에서는 선택 사항인 알림 권한만 요청합니다. VPN 출력으로 연결할 때 VPN 권한을 요청하며 다른 VPN이 끊길 수 있습니다. 프록시 전용 연결은 요청하지 않습니다. 이 스위치들은 즉시 적용됩니다. 수신 대기 주소나 포트를 수정했다면 **변경 적용**이 필요합니다.
@@ -180,7 +180,7 @@ Android 설정에서는 선택 사항인 알림 권한만 요청합니다. VPN �
 | VPN/TUN | Windows, macOS(백그라운드 서비스 설치 시), Linux, Android에서 우회 규칙과 Android 앱별 설정에 따라 시스템 트래픽을 터널로 보냅니다. |
 | SOCKS5 | 지원하는 앱에 로컬 TCP/UDP 프록시를 제공합니다. 기본적으로 원격 DNS 조회를 사용합니다. |
 | HTTP 프록시 | 지원하는 앱에 로컬 HTTP 프록시를 제공하며, CONNECT를 통한 HTTPS도 지원합니다. |
-| 시스템 프록시(Windows/Linux, macOS는 백그라운드 서비스 설치 시) | Windows, GNOME/KDE/Cinnamon/DDE 또는 macOS(백그라운드 서비스 설치 시) 프록시 설정을 Usque의 HTTP 프록시로 지정합니다. HTTP 연결 방식이 켜져 있어야 합니다. |
+| 시스템 프록시(Windows/Linux, macOS는 백그라운드 서비스 설치 시) | Windows, GNOME/KDE/Cinnamon/DDE 또는 macOS(백그라운드 서비스 설치 시) 프록시 설정을 Gate의 HTTP 프록시로 지정합니다. HTTP 연결 방식이 켜져 있어야 합니다. |
 
 VPN/TUN(Windows, Linux, Android 및 백그라운드 서비스가 설치된 macOS), SOCKS5, HTTP는 기본적으로 켜져 있고, 시스템 프록시는 꺼져 있습니다. 켜진 출력들은 하나의 WARP 연결을 공유하며 동시에 사용할 수 있습니다. 모두 끄면 WARP 연결은 유지되지만 앱 트래픽은 이 연결을 사용하지 않습니다. 인증 정보는 계정별로 저장하며, 한 번에 하나의 계정만 연결할 수 있습니다. 네트워크 설정은 모든 계정이 공유합니다.
 
@@ -195,7 +195,7 @@ VPN/TUN(Windows, Linux, Android 및 백그라운드 서비스가 설치된 macOS
 ### 시나리오와 계정
 
 - **[로컬 연결 시나리오](docs/SCENARIOS.md)**는 **프로필**에 저장되며 계정 연결, 체인 프록시, 엔드포인트, 엔드포인트 IP 선호 설정 및 전송 방식을 포함합니다. 적용 전에 변경 내용을 확인하고 최근 전환을 복원할 수 있습니다. 가상 네트워크 어댑터 및 프록시 스위치, 라우팅, DNS는 전역 설정을 사용합니다. 시나리오를 저장해도 현재 연결은 바뀌지 않으며 저장 상태와 적용 상태를 구분합니다. 계정은 **계정 관리 → 계정**에서 관리합니다.
-- **config.json 가져오기 및 내보내기:** 개인용 WARP®와 실험적 Zero Trust 계정을 업스트림 [usque](https://github.com/Diniboy1123/usque) 명령줄과 같은 형식의 `config.json`으로 가져오고 내보낼 수 있습니다. 가져오기는 계정을 추가하거나 누락되었거나 잘못된 로그인 정보를 복구할 때 쓰며, 정상 작동하는 로그인 정보는 바꾸지 않습니다. 개인용 가져오기에서는 파일의 비기본 엔드포인트로 공유 엔드포인트를 덮어쓰지 않고 해당 계정에 연결된 미선택 시나리오로 저장하며, Zero Trust 가져오기에서는 파일에 등록된 엔드포인트를 해당 계정에 적용합니다. 내보내기는 확인 후 진행되며 자격 증명이 평문으로 기록됩니다. 자세한 내용은 [config.json 가져오기 및 내보내기](docs/CONFIG_IMPORT_EXPORT.md)를 참고하세요.
+- **config.json 가져오기 및 내보내기:** 개인용 WARP®와 실험적 Zero Trust 계정을 업스트림 [the archived Go client](oracle/go) 명령줄과 같은 형식의 `config.json`으로 가져오고 내보낼 수 있습니다. 가져오기는 계정을 추가하거나 누락되었거나 잘못된 로그인 정보를 복구할 때 쓰며, 정상 작동하는 로그인 정보는 바꾸지 않습니다. 개인용 가져오기에서는 파일의 비기본 엔드포인트로 공유 엔드포인트를 덮어쓰지 않고 해당 계정에 연결된 미선택 시나리오로 저장하며, Zero Trust 가져오기에서는 파일에 등록된 엔드포인트를 해당 계정에 적용합니다. 내보내기는 확인 후 진행되며 자격 증명이 평문으로 기록됩니다. 자세한 내용은 [config.json 가져오기 및 내보내기](docs/CONFIG_IMPORT_EXPORT.md)를 참고하세요.
 
 ### 체인 프록시
 
@@ -219,7 +219,7 @@ VPN/TUN(Windows, Linux, Android 및 백그라운드 서비스가 설치된 macOS
 
 - **데스크톱(Windows, Linux, macOS):** Windows는 트레이(상태 배지, 가상 네트워크 어댑터와 시스템 프록시 스위치), 백그라운드 알림(5초 이상 이어지는 재연결, 연결 오류, 중단 후 복구), 단일 인스턴스 활성화, 시작 시 실행, 창을 닫을 때 트레이로 최소화, 창 위치 기억 및 단축키(**Ctrl+1~4** 페이지 전환, **Ctrl+S** 변경 적용, **F5** VPN Gate 또는 진단 새로 고침, [트레이 및 키보드 조작](docs/INSTALLATION.md#tray-and-keyboard-controls))를 지원합니다. Linux는 GNOME/KDE/Cinnamon/DDE 통합과 systemd 백그라운드 서비스를 지원하며, macOS는 창 크기와 위치를 유지하고 네이티브 메뉴 막대와 통합됩니다.
 - **Android:** 빠른 설정 타일, 런처 바로가기, 재부팅 후 복구, TV 리모컨 탐색.
-- **Android 앱별 프록시**는 모든 계정에 걸쳐 앱 전체에 적용됩니다. **모든 앱이 VPN을 사용합니다**, **선택한 앱만 프록시**(새로 설치한 앱은 직접 선택해야 함), **선택한 앱 제외**(선택한 앱은 Usque의 DNS, 광고 차단, 라우팅 규칙을 거치지 않고 직접 연결되며, 새 앱을 포함한 다른 모든 앱은 VPN을 사용) 중에서 고를 수 있습니다. 각 모드는 자체 앱 목록을 유지합니다. Android의 **VPN 없는 연결 차단**도 켜져 있으면, VPN을 사용하지 않는 앱은 터널을 우회하는 대신 연결이 차단됩니다.
+- **Android 앱별 프록시**는 모든 계정에 걸쳐 앱 전체에 적용됩니다. **모든 앱이 VPN을 사용합니다**, **선택한 앱만 프록시**(새로 설치한 앱은 직접 선택해야 함), **선택한 앱 제외**(선택한 앱은 Gate의 DNS, 광고 차단, 라우팅 규칙을 거치지 않고 직접 연결되며, 새 앱을 포함한 다른 모든 앱은 VPN을 사용) 중에서 고를 수 있습니다. 각 모드는 자체 앱 목록을 유지합니다. Android의 **VPN 없는 연결 차단**도 켜져 있으면, VPN을 사용하지 않는 앱은 터널을 우회하는 대신 연결이 차단됩니다.
 - **모든 플랫폼:** 21개 언어와 밝은 테마 및 어두운 테마를 지원합니다.
 
 ## 개인정보 보호와 보안
@@ -238,7 +238,7 @@ VPN/TUN(Windows, Linux, Android 및 백그라운드 서비스가 설치된 macOS
 
 - **직접 연결 규칙은 기본적으로 현재 네트워크 DNS를 사용합니다.** 국가 및 사용자 지정 도메인의 직접 연결 규칙은 기본적으로 **현재 네트워크 DNS**를 사용합니다. 일치하는 도메인 질의는 VPN 밖에 있는 현재 네트워크의 DNS 서버로 전송됩니다. 대신 **DoH**에는 전체 HTTPS URL을, **DoT**에는 서버 이름과 포트를 입력할 수 있습니다. 새 초안에는 Cloudflare가 미리 입력되며, 저장된 사용자 지정 설정은 유지됩니다. 이 리졸버가 질의를 받으며, 연결에 실패해도 평문 DNS로 바뀌지 않습니다. [설정 단계와 예시](docs/encrypted-direct-dns.md)를 참고하세요.
 - **그 밖의 원격 VPN 질의**는 WARP 터널 또는 선택한 최종 체인 출구를 사용합니다. HTTP/SOCKS5 체인 DNS는 기본적으로 해당 프록시를 통해 TLS를 검증하는 Cloudflare® DoH를 사용합니다. 사용자 지정 DNS나 기본값과 다른 상속 DNS는 TCP DNS를 유지합니다. 이 두 출구에서는 앱이 선택한 리졸버로 보내는 UDP/53 질의를 같은 리졸버로 보내는 TCP 질의로 변환하며, 물리 네트워크 DNS로 폴백하지 않습니다. [체인 DNS 선택지](docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口)를 참고하세요.
-- **앱 자체의 암호화 DNS를 사용하면** Usque가 도메인 이름을 볼 수 없으므로, 직접 연결 라우팅에는 IP 규칙을 사용합니다.
+- **앱 자체의 암호화 DNS를 사용하면** Gate가 도메인 이름을 볼 수 없으므로, 직접 연결 라우팅에는 IP 규칙을 사용합니다.
 - 연결이 끊긴 상태의 규칙 다운로드도 Android Lockdown 및 Windows에 남아 있는 Kill Switch의 제한을 따릅니다.
 
 ### 실험적 기능과 지원하지 않는 범위
@@ -309,7 +309,7 @@ Zero Trust는 처음에 등록된 주소를 사용합니다. 고급 네트워크
 
 ## 업스트림과 라이선스
 
-프로토콜 동작은 [Diniboy1123/usque](https://github.com/Diniboy1123/usque)를 참고합니다. 이 저장소는 상호 운용성 테스트를 위해 해당 클라이언트의 스냅샷을 `oracle/go`에 보관합니다. Flutter UI와 Rust 엔진은 새로 구현한 코드입니다. 업스트림 저작권 표시는 라이선스에 유지합니다.
+프로토콜 동작은 [the archived Go client](oracle/go)를 참고합니다. 이 저장소는 상호 운용성 테스트를 위해 해당 클라이언트의 스냅샷을 `oracle/go`에 보관합니다. Flutter UI와 Rust 엔진은 새로 구현한 코드입니다. 업스트림 저작권 표시는 라이선스에 유지합니다.
 
 프로젝트 소스는 [MIT](LICENSE.md) 라이선스입니다. 서드파티 구성 요소는 각자의 라이선스를 유지합니다. 선택적인 [체인 프록시](docs/CHAIN_PROXY.md)는 MPL-2.0의 OpenVPN 3 Core와 Apache-2.0의 Mbed TLS를 포함합니다. 해당 소스, 검토한 패치, 라이선스 전문은 `third_party`에 있으며, 앱의 VPN Gate 페이지에서 라이선스 고지를 확인할 수 있습니다. WireGuard는 BoringTun 0.7.1(BSD-3-Clause)을, 로컬 SVG 아이콘은 flutter_svg 2.5.1(MIT)을 사용합니다. 해당 고지는 앱의 라이선스 목록에도 포함되어 있습니다.
 
@@ -329,4 +329,4 @@ Zero Trust는 처음에 등록된 주소를 사용합니다. 고급 네트워크
 
 ---
 
-<sub>Usque는 독립 프로젝트입니다. Cloudflare, Inc.와 제휴 관계가 없으며, 해당 회사의 후원이나 추천을 받지 않습니다. 개인용 WARP 서비스 사용에는 여전히 Cloudflare의 이용 약관과 개인정보 처리방침이 적용됩니다. Cloudflare, WARP 및 Cloudflare One은 미국 및 기타 관할 지역에서 Cloudflare, Inc.의 상표 또는 등록 상표입니다.</sub>
+<sub>Gate는 독립 프로젝트입니다. Cloudflare, Inc.와 제휴 관계가 없으며, 해당 회사의 후원이나 추천을 받지 않습니다. 개인용 WARP 서비스 사용에는 여전히 Cloudflare의 이용 약관과 개인정보 처리방침이 적용됩니다. Cloudflare, WARP 및 Cloudflare One은 미국 및 기타 관할 지역에서 Cloudflare, Inc.의 상표 또는 등록 상표입니다.</sub>

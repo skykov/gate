@@ -54,7 +54,7 @@ final class TransparentProxyProvider: NETransparentProxyProvider {
         }
         return route(flow,remote:remote,proto:6)
     }
-    override func handleNewUDPFlow(_ flow: NEAppProxyUDPFlow, initialRemoteEndpoint remoteEndpoint: UsqueLegacyEndpoint) -> Bool {
+    override func handleNewUDPFlow(_ flow: NEAppProxyUDPFlow, initialRemoteEndpoint remoteEndpoint: GateLegacyEndpoint) -> Bool {
         if ProviderRole.allCases.map(\.identifier).contains(flow.metaData.sourceAppSigningIdentifier) { return false }
         guard let remote = remoteEndpoint as? NWHostEndpoint else { return reject(flow) }
         return route(flow,remote:remote,proto:17)
@@ -113,7 +113,7 @@ private final class DirectFlowRelay {
     private let lock = NSLock()
     private var fd: Int32 = -1
     private var ended = false
-    private let writer = DispatchQueue(label:"usque.direct.write")
+    private let writer = DispatchQueue(label:"gate.direct.write")
     private var renewal: DispatchSourceTimer?
     init(flow:NEAppProxyFlow,remote:NWHostEndpoint,proto:Int,key:SessionKey,completion:@escaping ()->Void) {
         self.flow = flow; self.remote = remote; self.proto = proto; self.key = key; self.completion = completion
@@ -133,8 +133,8 @@ private final class DirectFlowRelay {
                 setsockopt(socket,SOL_SOCKET,SO_SNDTIMEO,&timeout,socklen_t(MemoryLayout.size(ofValue:timeout)))
                 setsockopt(socket,SOL_SOCKET,SO_NOSIGPIPE,&one,socklen_t(MemoryLayout.size(ofValue:one)))
                 var pointer:UnsafeMutablePointer<CChar>?
-                guard usque_native_bind_probe_socket(socket,interface,&pointer) == 0, let pointer else { throw NativeFailure.providerUnavailable }
-                defer { usque_native_free(pointer) }
+                guard gate_native_bind_probe_socket(socket,interface,&pointer) == 0, let pointer else { throw NativeFailure.providerUnavailable }
+                defer { gate_native_free(pointer) }
                 guard let object = try JSONSerialization.jsonObject(with:Data(String(cString:pointer).utf8)) as? [String:Any] else { throw NativeFailure.invalidEnvelope }
                 _ = try ProviderServices.shared.filter.native("lease",["session":key.object,"local_ip":object["local_ip"] ?? "","local_port":object["local_port"] ?? 0,
                      "remote_ip":remote.hostname,"remote_port":Int(port),"protocol":proto,"interface_index":Int(interface)])

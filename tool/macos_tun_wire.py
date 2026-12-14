@@ -43,7 +43,7 @@ def numbers(phase: str, base: int, family: int, kind: int) -> tuple[int, int]:
 
 
 def dns_query(phase: str, port: int, family: int) -> bytes:
-    labels = (phase.encode("ascii"), b"usque", b"invalid")
+    labels = (phase.encode("ascii"), b"gate", b"invalid")
     qname = b"".join(bytes([len(label)]) + label for label in labels) + b"\0"
     return (
         struct.pack("!6H", port, 256, 1, 0, 0, 0)
@@ -212,7 +212,7 @@ def transmit(state: dict, phase: str) -> None:
                     payload = (
                         dns_query(phase, sp, f)
                         if kind == "dns"
-                        else f"usque/{phase}/udp".encode("ascii")
+                        else f"gate/{phase}/udp".encode("ascii")
                     )
                     try:
                         length = sock.sendto(payload, (dest, dp))

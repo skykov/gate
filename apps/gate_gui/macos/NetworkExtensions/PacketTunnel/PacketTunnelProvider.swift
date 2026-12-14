@@ -8,7 +8,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     private let channel = ControlChannel(.packet)
     private var runtime: UnsafeMutableRawPointer?
     private let runtimeLock = NSLock()
-    private let queue = DispatchQueue(label: "usque.packet.io")
+    private let queue = DispatchQueue(label: "gate.packet.io")
     private var running = false
     private var pending = PacketBatch()
     private var readInFlight = false
@@ -18,14 +18,14 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
     override func startTunnel(options: [String: NSObject]?, completionHandler: @escaping (Error?) -> Void) {
         do {
             try ProviderIdentity.gate()
-            runtime = usque_macos_runtime_create_with_broker({ context, bytes, count in
+            runtime = gate_macos_runtime_create_with_broker({ context, bytes, count in
                 guard let context, let bytes else { return -1 }
                 let provider = Unmanaged<PacketTunnelProvider>.fromOpaque(context).takeUnretainedValue()
                 return provider.platform(Data(bytes: bytes, count: count))
             }, { _,bytes,count,response,capacity,length in
                 guard let bytes,let response,let length,
-                      let result = usque_native_xpc_callback(bytes,count,15_000) else { return -1 }
-                defer { usque_native_free(result) }
+                      let result = gate_native_xpc_callback(bytes,count,15_000) else { return -1 }
+                defer { gate_native_free(result) }
                 let size = strlen(result)
                 guard size <= capacity else { return -1 }
                 memcpy(response,result,size); length.pointee = size; return 0
@@ -58,17 +58,17 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             }
             if let object = try JSONSerialization.jsonObject(with:data) as? [String:Any], object["native_action"] as? String == "runtime_snapshot" {
                 guard object["version"] as? Int == 1 else { throw NativeFailure.unsupportedVersion }
-                var output = UsqueBuffer(data:nil,len:0)
-                let code = usque_macos_runtime_snapshot(runtime,&output)
-                defer { usque_macos_buffer_free(output) }
+                var output = GateBuffer(data:nil,len:0)
+                let code = gate_macos_runtime_snapshot(runtime,&output)
+                defer { gate_macos_buffer_free(output) }
                 guard code == 0, let bytes = output.data,
                       let snapshot = try JSONSerialization.jsonObject(with:Data(bytes:bytes,count:output.len)) as? [String:Any] else { throw NativeFailure.providerUnavailable }
                 return try packetRuntimeReply(encodeJSON(["accepted":true,"snapshot":snapshot]))
             }
             let envelope = try ControlEnvelope(data)
-            var output = UsqueBuffer(data: nil, len: 0)
-            let code = data.withUnsafeBytes { usque_macos_runtime_command(runtime, $0.bindMemory(to: UInt8.self).baseAddress, data.count, &output) }
-            defer { usque_macos_buffer_free(output) }
+            var output = GateBuffer(data: nil, len: 0)
+            let code = data.withUnsafeBytes { gate_macos_runtime_command(runtime, $0.bindMemory(to: UInt8.self).baseAddress, data.count, &output) }
+            defer { gate_macos_buffer_free(output) }
             guard code == 0, let bytes = output.data else { throw NativeFailure.invalidEnvelope }
             if envelope.type == "start" || envelope.type == "replace" { state.transition("starting", key: envelope.session) }
             return try packetRuntimeReply(Data(bytes: bytes, count: output.len))
@@ -115,8 +115,8 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
                       request["generation"] as? UInt64 == key.network_generation,
                       let interface = PhysicalNetwork.shared.candidateInterface else { return -1 }
                 var pointer: UnsafeMutablePointer<CChar>?
-                guard usque_native_bind_probe_socket(Int32(socket), interface, &pointer) == 0, let pointer else { return -1 }
-                defer { usque_native_free(pointer) }
+                guard gate_native_bind_probe_socket(Int32(socket), interface, &pointer) == 0, let pointer else { return -1 }
+                defer { gate_native_free(pointer) }
                 guard let local = try JSONSerialization.jsonObject(with: Data(String(cString:pointer).utf8)) as? [String: Any] else { return -1 }
                 _ = try ProviderServices.shared.filter.native("lease", ["session":key.object,"local_ip":local["local_ip"] ?? "","local_port":local["local_port"] ?? 0,
                     "remote_ip":remote.0,"remote_port":Int(remote.1),"protocol":proto,"interface_index":Int(interface)])
@@ -159,7 +159,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             let identity = encodeJSON(session.object)
             let code = identity.withUnsafeBytes { key in
                 packet.withUnsafeBytes {
-                    usque_macos_runtime_send_session_packet(runtime, $0.bindMemory(to: UInt8.self).baseAddress, packet.count,
+                    gate_macos_runtime_send_session_packet(runtime, $0.bindMemory(to: UInt8.self).baseAddress, packet.count,
                         key.bindMemory(to: UInt8.self).baseAddress, identity.count)
                 }
             }
@@ -181,10 +181,10 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
         if !pending.isEmpty { flushPending() }
         guard running else { return }
         for _ in 0..<128 {
-            var buffer = UsqueBuffer(data:nil,len:0)
-            let code = usque_macos_runtime_receive_packet(runtime, &buffer)
-            guard code == 1, let pointer = buffer.data else { usque_macos_buffer_free(buffer); break }
-            let packet = Data(bytes:pointer,count:buffer.len); usque_macos_buffer_free(buffer)
+            var buffer = GateBuffer(data:nil,len:0)
+            let code = gate_macos_runtime_receive_packet(runtime, &buffer)
+            guard code == 1, let pointer = buffer.data else { gate_macos_buffer_free(buffer); break }
+            let packet = Data(bytes:pointer,count:buffer.len); gate_macos_buffer_free(buffer)
             guard let first = packet.first, [4,6].contains(first >> 4) else { continue }
             if !packetFlow.writePackets([packet], withProtocols:[NSNumber(value:first >> 4 == 6 ? AF_INET6 : AF_INET)]) {
                 failPacketIO(); return
@@ -205,7 +205,7 @@ final class PacketTunnelProvider: NEPacketTunnelProvider {
             guard let self else { completionHandler(); return }
             self.running = false; self.timer?.cancel(); self.pending.removeAll()
             self.runtimeLock.lock()
-            if let runtime = self.runtime { usque_macos_runtime_destroy(runtime); self.runtime = nil }
+            if let runtime = self.runtime { gate_macos_runtime_destroy(runtime); self.runtime = nil }
             self.runtimeLock.unlock()
             completionHandler()
         }

@@ -3,7 +3,7 @@
 
 #include <windows.h>
 
-namespace usque {
+namespace gate {
 
 enum class MaintenanceShutdownAction {
   kNone,
@@ -18,6 +18,6 @@ MaintenanceShutdownAction ClassifyMaintenanceShutdownMessage(
     WPARAM wparam,
     LPARAM lparam) noexcept;
 
-}  // namespace usque
+}  // namespace gate
 
 #endif  // RUNNER_MAINTENANCE_SHUTDOWN_H_

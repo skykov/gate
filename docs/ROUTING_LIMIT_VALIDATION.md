@@ -107,15 +107,15 @@ Earlier runs on this branch, each fixed in the harness only:
 
 ## Not run
 
-- Physical Android devices (`usque-android-device`): the boot receiver and
+- Physical Android devices (`gate-android-device`): the boot receiver and
   Always-on restarts with the largest rule set, low-memory TV hardware and a
   physical remote. The emulator acceptance covers the connect, save and
   settings-event handoffs only.
 - Windows Rust clippy and tests (`tool/build_windows_rust_release.ps1`):
   not authorized for this task.
-- `usque-performance-lab`: memory and CPU with 8192 rules on low-end Android
+- `gate-performance-lab`: memory and CPU with 8192 rules on low-end Android
   TV and desktop, including the settings result size on each event.
-- `usque-network-observer`: DIRECT/REJECT behavior with a maximum rule set.
+- `gate-network-observer`: DIRECT/REJECT behavior with a maximum rule set.
 - macOS native validation.
 
 ## 中文摘要

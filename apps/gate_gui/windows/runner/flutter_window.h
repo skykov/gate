@@ -76,7 +76,7 @@ class FlutterWindow : public Win32Window {
   bool pending_maximize_ = false;
   // The normal frame and its DPI must come from the same monitor, even if the
   // window is later maximized and closed on another monitor.
-  std::optional<usque::WindowPlacement> normal_placement_;
+  std::optional<gate::WindowPlacement> normal_placement_;
   std::unique_ptr<ProtonVerification> proton_verification_;
   // One modal file dialog at a time, whichever picker opened it.
   bool file_picker_busy_ = false;

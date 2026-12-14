@@ -79,7 +79,7 @@ impl Evidence for NativeReceipts {
             return Err(invalid());
         }
         if let Some(pf) = &self.pf
-            && (pf.anchor != format!("com.apple/zzzz.usque.{}", self.fence.session.simple())
+            && (pf.anchor != format!("com.apple/zzzz.gate.{}", self.fence.session.simple())
                 || (pf.intended_rules.trim().is_empty() != pf.removal_intended)
                 || pf.intended_rules.len() > 128 * 1024
                 || pf
@@ -190,7 +190,7 @@ mod tests {
         let mut good = valid;
         good.pf = Some(PfReceipt {
             removal_intended: false,
-            anchor: format!("com.apple/zzzz.usque.{}", good.fence.session.simple()),
+            anchor: format!("com.apple/zzzz.gate.{}", good.fence.session.simple()),
             enable_intended: false,
             enable_token: None,
             reference: None,

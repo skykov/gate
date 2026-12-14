@@ -150,7 +150,7 @@ def readme_assets(sdk: Path) -> None:
     executable = str(sdk / "bin/flutter")
     ffmpeg = command("ffmpeg")
     run([executable, "pub", "get", "--enforce-lockfile"], GUI)
-    with tempfile.TemporaryDirectory(prefix="usque-readme-frames-") as frames:
+    with tempfile.TemporaryDirectory(prefix="gate-readme-frames-") as frames:
         environment = {
             **os.environ,
             "GATE_README_ASSETS": str(ROOT),

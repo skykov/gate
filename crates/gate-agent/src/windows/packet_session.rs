@@ -178,7 +178,7 @@ impl PacketPump {
         let terminal_error = Arc::new(Mutex::new(None));
         let thread_error = Arc::clone(&terminal_error);
         let thread = thread::Builder::new()
-            .name("usque-wintun-pump".to_owned())
+            .name("gate-wintun-pump".to_owned())
             .spawn(move || {
                 let result = run_packet_pump(session, &thread_mapping);
                 if let Err(error) = &result

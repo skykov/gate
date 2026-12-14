@@ -1693,7 +1693,7 @@ mod tests {
 
         // The private API has returned empty/legacy host and port metadata in
         // the wild. The authenticated endpoint IPs remain authoritative while
-        // Usque deliberately fixes the Zero Trust SNI and primary port.
+        // Gate deliberately fixes the Zero Trust SNI and primary port.
         let mut enrolled = enrollment(&MasqueKeyPair::generate());
         enrolled.config.peers[0]
             .endpoint
@@ -2104,13 +2104,13 @@ mod tests {
             false,
         )
         .unwrap();
-        let request = prepare_endpoint_pin_refresh(&identity, Some("Usque")).unwrap();
+        let request = prepare_endpoint_pin_refresh(&identity, Some("Gate")).unwrap();
         assert_eq!(request.path_and_query(), "/v0a4471/reg/device-123");
         assert_eq!(request.bearer_token(), "super-secret-token");
         let body: serde_json::Value = serde_json::from_slice(request.body()).unwrap();
         assert_eq!(body["key_type"], "secp256r1");
         assert_eq!(body["tunnel_type"], "masque");
-        assert_eq!(body["name"], "Usque");
+        assert_eq!(body["name"], "Gate");
         assert!(!format!("{request:?}").contains("super-secret-token"));
     }
 

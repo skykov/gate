@@ -26,8 +26,8 @@ struct Shell {
   GKeyFile* preferences;
   GdkPixbuf* icon = nullptr;
   std::string directory;
-  std::unique_ptr<UsquePreferencesWriter> preferences_writer;
-  std::unique_ptr<UsqueLinuxPreferencesStore> shared_preferences;
+  std::unique_ptr<GatePreferencesWriter> preferences_writer;
+  std::unique_ptr<GateLinuxPreferencesStore> shared_preferences;
   bool files_ready = false;
   bool preferences_valid = false;
   bool window_touched = false;
@@ -135,7 +135,7 @@ void read_async(FlMethodCall* call, std::function<FlValue*()> read,
   });
 }
 
-void save_preferences(Shell* self, UsquePreferencesWriter::Completion completion = {}) {
+void save_preferences(Shell* self, GatePreferencesWriter::Completion completion = {}) {
   if (!self->files_ready || !self->preferences_valid) {
     if (completion) completion(false);
     return;
@@ -176,7 +176,7 @@ bool trusted_file(const char* path, bool executable = false) {
 }
 
 FlValue* installation_record() {
-  constexpr const char* path = "/etc/usque/install.json";
+  constexpr const char* path = "/etc/gate/install.json";
   if (!trusted_file(path)) return nullptr;
   const int fd = open(path, O_RDONLY | O_CLOEXEC | O_NOFOLLOW);
   if (fd < 0) return nullptr;
@@ -201,7 +201,7 @@ bool compatible_record(FlValue* record) {
          fl_value_get_int(protocol) == 3 &&
          schema != nullptr && fl_value_get_type(schema) == FL_VALUE_TYPE_INT &&
          fl_value_get_int(schema) == 1 &&
-         trusted_file("/usr/lib/usque/gate-engine", true);
+         trusted_file("/usr/lib/gate/gate-engine", true);
 }
 
 void quit_finished(GObject* source, GAsyncResult* result, gpointer data) {
@@ -619,12 +619,12 @@ void pick_configuration(Shell* self, FlMethodCall* call) {
 
 void method_call(FlMethodChannel*, FlMethodCall* call, gpointer data) {
   auto* self = static_cast<Shell*>(data);
-  if (usque_engine_method(call)) return;
-  if (usque_proton_verification_method(self->window, call)) return;
+  if (gate_engine_method(call)) return;
+  if (gate_proton_verification_method(self->window, call)) return;
   const char* method = fl_method_call_get_name(call);
   FlValue* args = fl_method_call_get_args(call);
   if (strcmp(method, "guiStartupObservation") == 0) {
-    g_autoptr(FlValue) value = usque_startup_snapshot(); success(call, value);
+    g_autoptr(FlValue) value = gate_startup_snapshot(); success(call, value);
   } else if (strcmp(method, "readLinuxPreferences") == 0) {
     after_files(self, call, [self, call] {
       g_object_ref(call);
@@ -682,23 +682,23 @@ void method_call(FlMethodChannel*, FlMethodCall* call, gpointer data) {
     g_autofree gchar* executable = g_file_read_link("/proc/self/exe", nullptr);
     const bool appimage_bundle = appdir != nullptr && appdir[0] == '/' &&
         executable != nullptr &&
-        std::string(executable) == std::string(appdir) + "/usr/lib/usque/usque";
+        std::string(executable) == std::string(appdir) + "/usr/lib/gate/gate";
     FlValue* state = fl_value_new_map();
     put(state, "installed", fl_value_new_bool(record != nullptr));
     put(state, "compatible", fl_value_new_bool(compatible_record(record)));
     const bool installed_appimage = record != nullptr &&
         strcmp(string(record, "format"), "appimage") == 0 &&
-        trusted_file("/usr/lib/usque/gate-update", true);
+        trusted_file("/usr/lib/gate/gate-update", true);
     put(state, "can_install", fl_value_new_bool(appimage_bundle &&
         (record == nullptr || (installed_appimage && !compatible_record(record)))));
-    put(state, "can_repair", fl_value_new_bool(record != nullptr && trusted_file("/usr/lib/usque/gate-update", true)));
+    put(state, "can_repair", fl_value_new_bool(record != nullptr && trusted_file("/usr/lib/gate/gate-update", true)));
     return state;
     });
   } else if (strcmp(method, "linuxEngineExecutable") == 0) {
     read_async(call, [] {
     g_autoptr(FlValue) record = installation_record();
     return compatible_record(record)
-        ? fl_value_new_string("/usr/lib/usque/gate-engine") : fl_value_new_null();
+        ? fl_value_new_string("/usr/lib/gate/gate-engine") : fl_value_new_null();
     });
   } else if (strcmp(method, "platformPreferences") == 0) {
     after_files(self, call, [self, call] { read_async(call, [] {
@@ -822,7 +822,7 @@ void method_call(FlMethodChannel*, FlMethodCall* call, gpointer data) {
   } else if (strcmp(method, "cancelZeroTrustLogin") == 0) {
     self->team.clear(); self->callback.clear(); success(call);
   } else if (strcmp(method, "exitApplication") == 0) {
-    usque_proton_verification_cancel();
+    gate_proton_verification_cancel();
     success(call); quit_after_preferences(G_APPLICATION(self->application));
   } else {
     fl_method_call_respond_not_implemented(call, nullptr);
@@ -833,8 +833,8 @@ gboolean window_state(GtkWidget* widget, GdkEvent*, gpointer data) {
   auto* self = static_cast<Shell*>(data);
   if (!self->files_ready) {
     int width, height; gtk_window_get_size(self->window, &width, &height);
-    self->window_touched |= width != kUsqueDefaultWindowWidth ||
-                           height != kUsqueDefaultWindowHeight || gtk_window_is_maximized(self->window);
+    self->window_touched |= width != kGateDefaultWindowWidth ||
+                           height != kGateDefaultWindowHeight || gtk_window_is_maximized(self->window);
     return FALSE;
   }
   const bool maximized = gtk_window_is_maximized(GTK_WINDOW(widget));
@@ -851,7 +851,7 @@ gboolean window_state(GtkWidget* widget, GdkEvent*, gpointer data) {
 
 void load_shell_files(Shell* self) {
   struct Files {
-    std::string directory, executable = "usque";
+    std::string directory, executable = "gate";
     GKeyFile* preferences = g_key_file_new();
     GdkPixbuf* icon = nullptr;
     bool valid = false;
@@ -867,7 +867,7 @@ void load_shell_files(Shell* self) {
         self->preferences = g_key_file_ref(files->preferences);
         self->preferences_valid = files->valid;
         self->icon = files->icon ? GDK_PIXBUF(g_object_ref(files->icon)) : nullptr;
-        self->shared_preferences = std::make_unique<UsqueLinuxPreferencesStore>(
+        self->shared_preferences = std::make_unique<GateLinuxPreferencesStore>(
             g_get_user_data_dir(), APPLICATION_ID, files->executable);
         self->close_to_tray = files->valid && g_key_file_get_boolean(self->preferences, "Window", "close-to-tray", nullptr);
         self->files_ready = true;
@@ -878,7 +878,7 @@ void load_shell_files(Shell* self) {
             gtk_window_resize(self->window, width, height);
           if (g_key_file_get_boolean(self->preferences, "Window", "maximized", nullptr)) gtk_window_maximize(self->window);
         } else window_state(GTK_WIDGET(self->window), nullptr, self);
-        usque_startup_mark(1, !files->valid);
+        gate_startup_mark(1, !files->valid);
         auto callbacks = std::move(self->ready_callbacks);
         for (auto& callback : callbacks) callback();
         if (self->bus) g_dbus_connection_emit_signal(self->bus, nullptr, "/StatusNotifierItem",
@@ -906,7 +906,7 @@ void load_shell_files(Shell* self) {
 }
 }  // namespace
 
-void usque_desktop_open_uri(const char* uri) {
+void gate_desktop_open_uri(const char* uri) {
   if (shell == nullptr || shell->team.empty() || uri == nullptr || strlen(uri) > 65536) return;
   for (const char* cursor = uri; *cursor != '\0'; ++cursor)
     if (static_cast<unsigned char>(*cursor) <= 0x20 || *cursor == 0x7f) return;
@@ -925,14 +925,14 @@ void usque_desktop_open_uri(const char* uri) {
   fl_method_channel_invoke_method(shell->channel, "zeroTrustCallbackArrived", nullptr, nullptr, nullptr, nullptr);
 }
 
-void usque_register_desktop_shell(GtkApplication* application, GtkWindow* window,
+void gate_register_desktop_shell(GtkApplication* application, GtkWindow* window,
                                    FlBinaryMessenger* messenger) {
   shell = new Shell {};
   shell->application = application;
   shell->window = window;
-  shell->directory = std::string(g_get_user_config_dir()) + "/usque";
+  shell->directory = std::string(g_get_user_config_dir()) + "/gate";
   shell->preferences = g_key_file_new();
-  shell->preferences_writer = std::make_unique<UsquePreferencesWriter>(
+  shell->preferences_writer = std::make_unique<GatePreferencesWriter>(
       shell->directory + "/" + kPreferences);
   // Window positioning belongs to the compositor on Wayland. GTK restores size
   // and maximization on both systems without moving windows to absent monitors.
@@ -948,7 +948,7 @@ void usque_register_desktop_shell(GtkApplication* application, GtkWindow* window
   shell->channel = fl_method_channel_new(messenger,
       "xyz.gate.vpn/engine", FL_METHOD_CODEC(codec));
   fl_method_channel_set_method_call_handler(shell->channel, method_call, shell, nullptr);
-  usque_register_engine_events(messenger);
+  gate_register_engine_events(messenger);
   g_autoptr(GSimpleAction) show = g_simple_action_new("show-window", nullptr);
   g_signal_connect(show, "activate", G_CALLBACK(+[](GSimpleAction*, GVariant*, gpointer data) {
     show_window(static_cast<Shell*>(data));

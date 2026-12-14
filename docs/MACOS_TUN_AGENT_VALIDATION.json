@@ -84,7 +84,7 @@
     "crates/gate-transport/src/socks5.rs": "5d2e859376fa31197084688c26f0ae8eedc8585111fbaebbfc92a0714894a3c4",
     "crates/gate-transport/src/split_dns.rs": "76b7530179a99f5a15c8b926bf4cb16779e161a0e8232e4eb2ba7d10bdf6d637",
     "crates/gate-transport/src/udp_io/portable.rs": "2ca45e11ba3585f34fb966a482fbea3de9722042faca26fe782ef357df678fee",
-    "proto/usque/agent/v1/agent.proto": "2660e2a697485421cfa50a4db6d60fc9e02a7140dbbd4621b1337de6dec3a70d",
+    "proto/gate/agent/v1/agent.proto": "2660e2a697485421cfa50a4db6d60fc9e02a7140dbbd4621b1337de6dec3a70d",
     "tool/build_macos_agent_maintenance.sh": "6df43eee24a62a395a7e72d2af6e0e25b6c53e0155bb5bd900cd262a1c628603",
     "tool/macos-agent/Main.swift": "c51cfd96941da7d9b7d90f2f776f6a6f33611f48e6be202f74aa6eb213b040c7",
     "tool/macos-agent/Maintenance.swift": "4491a86c46b38251506b3041f4aec620e23511d2487debae1998770bf8264f4f",
@@ -195,7 +195,7 @@
     },
     "swift_maintenance": {
       "status": "passed",
-      "command": "xcrun swiftc -swift-version 5 -warnings-as-errors -parse-as-library -module-cache-path .toolchains/cache/clang tool/macos-agent/Maintenance.swift tool/macos-agent/Tests.swift -o /tmp/usque-maintenance-tests && /tmp/usque-maintenance-tests",
+      "command": "xcrun swiftc -swift-version 5 -warnings-as-errors -parse-as-library -module-cache-path .toolchains/cache/clang tool/macos-agent/Maintenance.swift tool/macos-agent/Tests.swift -o /tmp/gate-maintenance-tests && /tmp/gate-maintenance-tests",
       "coverage": [
         "installation ordering",
         "recovery before uninstall",
@@ -278,12 +278,12 @@
   "artifacts": [
     {
       "architecture": "arm64",
-      "path": "build/macos-development/arm64/usque-v0.3.4-macos-arm64.dmg",
+      "path": "build/macos-development/arm64/gate-v0.3.4-macos-arm64.dmg",
       "size_bytes": 17995334,
       "sha256": "a2323ecadde3d2c15ec55cf7a9f3f653d647687ed4674cfdc083a989145dd3be",
-      "manifest": "build/macos-development/arm64/usque-v0.3.4-macos-arm64.manifest.json",
+      "manifest": "build/macos-development/arm64/gate-v0.3.4-macos-arm64.manifest.json",
       "manifest_sha256": "68f400845989d1aa57fb869ac3a4011a2e5aaebd772e7e033108fdaf5f13fc27",
-      "spdx_inventory": "build/macos-development/arm64/usque-v0.3.4-macos-arm64.dmg.spdx.json",
+      "spdx_inventory": "build/macos-development/arm64/gate-v0.3.4-macos-arm64.dmg.spdx.json",
       "spdx_sha256": "97a493fde618fece4cf1c2a522877ebcad34cf1868403534be0817f08d8acb3d",
       "signing": "ad-hoc",
       "notarized": false,
@@ -326,7 +326,7 @@
           "universal_container": false
         },
         {
-          "path": "Contents/MacOS/Usque",
+          "path": "Contents/MacOS/Gate",
           "architecture": "arm64",
           "minimum_macos": "13.0.0",
           "architectures": [
@@ -355,12 +355,12 @@
     },
     {
       "architecture": "x86_64",
-      "path": "build/macos-development/x86_64/usque-v0.3.4-macos-x86_64.dmg",
+      "path": "build/macos-development/x86_64/gate-v0.3.4-macos-x86_64.dmg",
       "size_bytes": 21230806,
       "sha256": "01ac5872277ee72098552cd50afb5d9812cb6a5739aa2310d53b4f790847fc50",
-      "manifest": "build/macos-development/x86_64/usque-v0.3.4-macos-x86_64.manifest.json",
+      "manifest": "build/macos-development/x86_64/gate-v0.3.4-macos-x86_64.manifest.json",
       "manifest_sha256": "bf9f178f27085f4c7e831bd7b1284779c00fedcf97505cb6b6bddf0e4c9313d1",
-      "spdx_inventory": "build/macos-development/x86_64/usque-v0.3.4-macos-x86_64.dmg.spdx.json",
+      "spdx_inventory": "build/macos-development/x86_64/gate-v0.3.4-macos-x86_64.dmg.spdx.json",
       "spdx_sha256": "b7b2bd850539dd7e54ff01dc8dc187393df2dcf0736a0faad246cd44a0f7c950",
       "signing": "ad-hoc",
       "notarized": false,
@@ -403,7 +403,7 @@
           "universal_container": false
         },
         {
-          "path": "Contents/MacOS/Usque",
+          "path": "Contents/MacOS/Gate",
           "architecture": "x86_64",
           "minimum_macos": "13.0.0",
           "architectures": [

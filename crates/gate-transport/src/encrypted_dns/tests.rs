@@ -695,7 +695,7 @@ pub(crate) fn test_certificates(
     let (leaf_key, private) = key(2);
     let mut subject = X509NameBuilder::new().unwrap();
     subject
-        .append_entry_by_text("CN", "Usque ephemeral DNS test CA")
+        .append_entry_by_text("CN", "Gate ephemeral DNS test CA")
         .unwrap();
     let subject = subject.build();
     let mut ca = X509::builder().unwrap();

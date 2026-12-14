@@ -3608,7 +3608,7 @@ class AppController extends ChangeNotifier {
   ProfileIdentityState identityState(String profileId) =>
       profileIdentityStates[profileId] ?? ProfileIdentityState.missing;
 
-  /// macOS asks once per Usque build before the Engine may open saved
+  /// macOS asks once per Gate build before the Engine may open saved
   /// accounts. One approval opens every account, so the request can come from
   /// an explained action instead of from the middle of a connection attempt.
   bool get keychainAccessPending =>

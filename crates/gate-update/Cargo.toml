@@ -1,6 +1,6 @@
 [package]
 name = "gate-update"
-description = "Verified Windows in-app update handoff helper for Usque"
+description = "Verified Windows in-app update handoff helper for Gate"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

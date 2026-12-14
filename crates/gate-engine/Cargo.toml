@@ -1,6 +1,6 @@
 [package]
 name = "gate-engine"
-description = "Unprivileged Usque engine process"
+description = "Unprivileged Gate engine process"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true

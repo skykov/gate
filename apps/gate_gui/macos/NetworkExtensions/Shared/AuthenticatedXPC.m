@@ -6,15 +6,15 @@
 #import <sys/socket.h>
 #import <ifaddrs.h>
 #import <net/if.h>
-#import "../include/usque_native.h"
+#import "../include/gate_native.h"
 
 static const size_t maximumControlBytes = 2 * 1024 * 1024;
 static xpc_connection_t controllerConnection;
 static NSLock *controllerLock;
-static UsqueControlHandler clientCallback;
+static GateControlHandler clientCallback;
 static void *clientCallbackContext;
 
-void usque_native_xpc_set_callback(UsqueControlHandler callback, void *context) {
+void gate_native_xpc_set_callback(GateControlHandler callback, void *context) {
     clientCallback = callback; clientCallbackContext = context;
 }
 
@@ -29,7 +29,7 @@ static char *identity(SecCodeRef code) {
     return strndup(data.bytes, data.length);
 }
 
-char *usque_native_self_identity(void) {
+char *gate_native_self_identity(void) {
     SecCodeRef code = NULL;
     SecRequirementRef requirement = NULL;
     if (SecCodeCopySelf(kSecCSDefaultFlags, &code) != errSecSuccess) return NULL;
@@ -41,7 +41,7 @@ char *usque_native_self_identity(void) {
     return result;
 }
 
-void *usque_native_xpc_listen(const char *service, const char *requirementText, UsqueControlHandler handler, void *context) {
+void *gate_native_xpc_listen(const char *service, const char *requirementText, GateControlHandler handler, void *context) {
     NSString *requiredString = [NSString stringWithUTF8String:requirementText];
     SecRequirementRef requirement = NULL;
     if (SecRequirementCreateWithString((__bridge CFStringRef)[NSString stringWithUTF8String:requirementText], 0, &requirement) != errSecSuccess) return NULL;
@@ -58,7 +58,7 @@ void *usque_native_xpc_listen(const char *service, const char *requirementText, 
                 [controllerLock unlock];
                 const char *event = "{\"native_event\":\"peer_disconnected\"}";
                 char *ignored = handler(context, "", owner.UTF8String, (const uint8_t *)event, strlen(event));
-                usque_native_free(ignored);
+                gate_native_free(ignored);
                 return;
             }
             if (xpc_get_type(message) != XPC_TYPE_DICTIONARY) return;
@@ -79,10 +79,10 @@ void *usque_native_xpc_listen(const char *service, const char *requirementText, 
             xpc_object_t reply = xpc_dictionary_create_reply(message);
             if (reply && data && length > 0 && length <= maximumControlBytes) {
                 char *result = handler(context, peerIdentity, owner.UTF8String, data, length);
-                if (result) { xpc_dictionary_set_data(reply, "payload", result, strlen(result)); usque_native_free(result); }
+                if (result) { xpc_dictionary_set_data(reply, "payload", result, strlen(result)); gate_native_free(result); }
                 xpc_connection_send_message(peer, reply);
             }
-            usque_native_free(peerIdentity);
+            gate_native_free(peerIdentity);
         });
         xpc_connection_activate(peer);
     });
@@ -93,7 +93,7 @@ void *usque_native_xpc_listen(const char *service, const char *requirementText, 
     return (__bridge_retained void *)listener;
 }
 
-void *usque_native_xpc_open(const char *service, const char *requirement) {
+void *gate_native_xpc_open(const char *service, const char *requirement) {
     xpc_connection_t connection = xpc_connection_create_mach_service(service, NULL, XPC_CONNECTION_MACH_SERVICE_PRIVILEGED);
     if (xpc_connection_set_peer_code_signing_requirement(connection, requirement) != 0) return NULL;
     xpc_connection_set_event_handler(connection, ^(xpc_object_t event) {
@@ -102,14 +102,14 @@ void *usque_native_xpc_open(const char *service, const char *requirement) {
         xpc_object_t reply = xpc_dictionary_create_reply(event);
         if (!reply || !data || !length || length > maximumControlBytes) return;
         char *result = clientCallback(clientCallbackContext, "", "", data, length);
-        if (result) { xpc_dictionary_set_data(reply, "payload", result, strlen(result)); usque_native_free(result); }
+        if (result) { xpc_dictionary_set_data(reply, "payload", result, strlen(result)); gate_native_free(result); }
         xpc_connection_send_message(connection, reply);
     });
     xpc_connection_activate(connection);
     return (__bridge_retained void *)connection;
 }
 
-char *usque_native_xpc_request(void *handle, const uint8_t *bytes, size_t length, uint32_t timeoutMs) {
+char *gate_native_xpc_request(void *handle, const uint8_t *bytes, size_t length, uint32_t timeoutMs) {
     if (!handle || length == 0 || length > maximumControlBytes) return NULL;
     xpc_connection_t connection = (__bridge xpc_connection_t)handle;
     xpc_object_t message = xpc_dictionary_create(NULL, NULL, 0);
@@ -134,31 +134,31 @@ char *usque_native_xpc_request(void *handle, const uint8_t *bytes, size_t length
     return output;
 }
 
-void usque_native_xpc_close(void *handle) {
+void gate_native_xpc_close(void *handle) {
     if (!handle) return;
     xpc_connection_t connection = (__bridge_transfer xpc_connection_t)handle;
     xpc_connection_cancel(connection);
 }
 
-char *usque_native_xpc_call(const char *service, const char *requirement, const uint8_t *bytes, size_t length, uint32_t timeoutMs) {
-    void *handle = usque_native_xpc_open(service, requirement);
-    char *result = usque_native_xpc_request(handle, bytes, length, timeoutMs);
-    usque_native_xpc_close(handle);
+char *gate_native_xpc_call(const char *service, const char *requirement, const uint8_t *bytes, size_t length, uint32_t timeoutMs) {
+    void *handle = gate_native_xpc_open(service, requirement);
+    char *result = gate_native_xpc_request(handle, bytes, length, timeoutMs);
+    gate_native_xpc_close(handle);
     return result;
 }
 
-char *usque_native_xpc_callback(const uint8_t *bytes, size_t length, uint32_t timeout) {
+char *gate_native_xpc_callback(const uint8_t *bytes, size_t length, uint32_t timeout) {
     [controllerLock lock]; xpc_connection_t connection = controllerConnection; [controllerLock unlock];
     if (!connection) return NULL;
-    return usque_native_xpc_request((__bridge void *)connection, bytes, length, timeout);
+    return gate_native_xpc_request((__bridge void *)connection, bytes, length, timeout);
 }
 
-void usque_native_free(void *value) {
+void gate_native_free(void *value) {
     if (value) { size_t length = strlen(value); volatile uint8_t *bytes = value; while (length--) *bytes++ = 0; }
     free(value);
 }
 
-char *usque_native_audit_identity(const uint8_t *bytes, size_t length, const char *text) {
+char *gate_native_audit_identity(const uint8_t *bytes, size_t length, const char *text) {
     if (length != sizeof(audit_token_t)) return NULL;
     NSData *token = [NSData dataWithBytes:bytes length:length];
     NSDictionary *attributes = @{(__bridge NSString *)kSecGuestAttributeAudit:token};
@@ -171,7 +171,7 @@ char *usque_native_audit_identity(const uint8_t *bytes, size_t length, const cha
     return result;
 }
 
-int32_t usque_native_bind_probe_socket(int32_t socket, uint32_t index, char **localJSON) {
+int32_t gate_native_bind_probe_socket(int32_t socket, uint32_t index, char **localJSON) {
     // This is only an explicitly labelled signed PoC experiment. enforceRoutes may
     // override IP[_V6]_BOUND_IF; correctness requires external packet observation.
     struct sockaddr_storage address = {0}; socklen_t size = sizeof(address);

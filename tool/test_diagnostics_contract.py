@@ -20,7 +20,7 @@ class DiagnosticsContractTests(unittest.TestCase):
         failure = (generator.ROOT / "crates/gate-core/src/failure.rs").read_text(encoding="utf-8")
         codes = set(re.findall(r'Self::\w+ => "([A-Z_0-9]+)"', failure))
         self.assertEqual(set(self.contract["failure_codes"]), codes)
-        proto = (generator.ROOT / "proto/usque/v1/control.proto").read_text(encoding="utf-8")
+        proto = (generator.ROOT / "proto/gate/v1/control.proto").read_text(encoding="utf-8")
         events = {
             value.lower()
             for value in re.findall(r"CONNECTION_EVENT_TYPE_(\w+)\s*=", proto)

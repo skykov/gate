@@ -1412,7 +1412,7 @@ internal class AndroidEngineMethodHandler(
     }
 
     /**
-     * The upstream usque `config.json` of one stored account: its decrypted
+     * The upstream gate `config.json` of one stored account: its decrypted
      * identity plus the endpoint pair the profile store says the account dials.
      * Both Consumer and Zero Trust accounts export. The caller wipes the result;
      * the decrypted identity never outlives this call.

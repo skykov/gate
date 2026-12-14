@@ -197,7 +197,7 @@ pub(crate) async fn disconnected_probe_safe() -> bool {
                 .await
                 .is_ok_and(|state| state.phase == AgentPhase::Clean as i32),
             Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-                !std::path::Path::new("/etc/usque/install.json").exists()
+                !std::path::Path::new("/etc/gate/install.json").exists()
             }
             Err(_) => false,
         }

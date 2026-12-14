@@ -219,7 +219,7 @@ fn replacement_manual_proxy_keeps_its_enable_bypass_and_automatic_settings() {
 }
 
 #[test]
-fn editing_only_bypass_does_not_leave_a_stopped_usque_proxy_enabled() {
+fn editing_only_bypass_does_not_leave_a_stopped_gate_proxy_enabled() {
     let previous = snapshots()[1].clone();
     let key = MemorySettings::new(&previous);
     let receipt = apply_memory(&key, receipt(&previous)).expect("apply");

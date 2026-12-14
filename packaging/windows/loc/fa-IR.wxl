@@ -3,24 +3,24 @@
   xmlns="http://wixtoolset.org/schemas/v4/wxl"
   Culture="fa-IR">
   <String
-    Id="UsqueRemoveDataTitle"
+    Id="GateRemoveDataTitle"
     Value="گزینه‌های حذف" />
   <String
-    Id="UsqueRemoveDataDescription"
+    Id="GateRemoveDataDescription"
     Value="انتخاب کنید که داده‌ها برای نصب دوباره در آینده نگه داشته شوند یا نه." />
   <String
-    Id="UsqueRemoveDataCheckbox"
+    Id="GateRemoveDataCheckbox"
     Value="نمایه‌ها، تنظیمات، گزارش‌ها، حافظهٔ نهان و هویت‌های WARP این کاربر ویندوز را حذف کن." />
   <String
-    Id="UsqueRemoveDataWarning"
+    Id="GateRemoveDataWarning"
     Value="این کار برگشت‌پذیر نیست. برای نگه داشتن داده‌های محلی گزینه را خالی بگذارید. سایر کاربران ویندوز تحت تأثیر نیستند." />
   <String
-    Id="UsqueRepairTitle"
+    Id="GateRepairTitle"
     Value="تعمیر پشتیبانی نمی‌شود" />
   <String
-    Id="UsqueRepairDescription"
-    Value="تعمیر ممکن است وضعیت بازیابی شبکهٔ دارای امتیاز را قطع کند. Remove را انتخاب کنید تا Usque حذف شود، سپس دوباره نصب کنید؛ مگر اینکه حذف را صریح انتخاب کنید، داده‌های کاربر حفظ می‌شود. نصب نسخهٔ جدیدتر نیز پشتیبانی می‌شود." />
+    Id="GateRepairDescription"
+    Value="تعمیر ممکن است وضعیت بازیابی شبکهٔ دارای امتیاز را قطع کند. Remove را انتخاب کنید تا Gate حذف شود، سپس دوباره نصب کنید؛ مگر اینکه حذف را صریح انتخاب کنید، داده‌های کاربر حفظ می‌شود. نصب نسخهٔ جدیدتر نیز پشتیبانی می‌شود." />
   <String
-    Id="UsqueRepairOk"
+    Id="GateRepairOk"
     Value="تأیید" />
 </WixLocalization>

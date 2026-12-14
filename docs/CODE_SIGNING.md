@@ -126,7 +126,7 @@ at that tag. The temporary directory below contains only the public certificate.
 
 ```sh
 set -eu
-image="usque-${tag}-macos-arm64.dmg"
+image="gate-${tag}-macos-arm64.dmg"
 certdir=$(mktemp -d)
 codesign --verify --strict "$image"
 codesign --display --extract-certificates="$certdir/leaf" "$image"

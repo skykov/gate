@@ -26,23 +26,23 @@ On a normal development machine, do not:
 - apply WFP filters, routes, interface DNS, or system-proxy changes;
 - run `gate-agent --recover-state`, `--emergency-remove-kill-switch`, or the engine `--purge-user-data` just to test a build;
 - install or exercise a release APK on a personal or shared Android device;
-- invoke `usque-reliability-runner`, provision its protected labels, or set `GATE_ISOLATED_SNAPSHOT_VM=1` as a workstation workaround.
+- invoke `gate-reliability-runner`, provision its protected labels, or set `GATE_ISOLATED_SNAPSHOT_VM=1` as a workstation workaround.
 
 Windows VPN, recovery, upgrade, and uninstall tests need a snapshot VM with another way in. Android VPN lifecycle tests need a dedicated device or isolated emulator.
 
 Keep the protected environments distinct:
 
-- `usque-snapshot-vm`: Windows install, upgrade, connected uninstall, crash
+- `gate-snapshot-vm`: Windows install, upgrade, connected uninstall, crash
   recovery, platform-state restoration, and Wintun lifecycle.
-- `usque-linux-snapshot-vm`: Linux package install/upgrade/removal, TUN,
+- `gate-linux-snapshot-vm`: Linux package install/upgrade/removal, TUN,
   nftables, DNS, multi-user ownership, reboot and session recovery. Require a
   snapshot and independent management channel; never substitute the Windows
   environment flag or a workstation label for isolation.
-- `usque-android-device`: Android device, Doze, process, Always-on, Lockdown,
+- `gate-android-device`: Android device, Doze, process, Always-on, Lockdown,
   reboot, upgrade, and TV lifecycle.
-- `usque-network-observer`: externally observed IPv4, IPv6, DNS, Kill Switch,
+- `gate-network-observer`: externally observed IPv4, IPv6, DNS, Kill Switch,
   route, endpoint, and direct-rule leak behavior.
-- `usque-performance-lab`: controlled repeated resource and performance
+- `gate-performance-lab`: controlled repeated resource and performance
   sampling.
 
 A label or environment variable alone is not proof of isolation. Windows
@@ -280,17 +280,17 @@ After the production compile, build and run the fixtures below for the host
 architecture:
 
 ```shell
-cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_socket_test
-apps/gate_gui/build/linux/x64/release/runner/usque_linux_socket_test
-cmake --build apps/gate_gui/build/linux/x64/release --target usque_proton_verification_test
-apps/gate_gui/build/linux/x64/release/runner/usque_proton_verification_test
-cmake --build apps/gate_gui/build/linux/x64/release --target usque_proton_resource_test
-apps/gate_gui/build/linux/x64/release/runner/usque_proton_resource_test
-cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_preferences_test
-apps/gate_gui/build/linux/x64/release/runner/usque_linux_preferences_test
-cmake --build apps/gate_gui/build/linux/x64/release --target usque_linux_startup_io_test usque_nm_dns_fixture
-apps/gate_gui/build/linux/x64/release/runner/usque_linux_startup_io_test
-GATE_NM_DNS_FIXTURE="$PWD/apps/gate_gui/build/linux/x64/release/runner/usque_nm_dns_fixture" \
+cmake --build apps/gate_gui/build/linux/x64/release --target gate_linux_socket_test
+apps/gate_gui/build/linux/x64/release/runner/gate_linux_socket_test
+cmake --build apps/gate_gui/build/linux/x64/release --target gate_proton_verification_test
+apps/gate_gui/build/linux/x64/release/runner/gate_proton_verification_test
+cmake --build apps/gate_gui/build/linux/x64/release --target gate_proton_resource_test
+apps/gate_gui/build/linux/x64/release/runner/gate_proton_resource_test
+cmake --build apps/gate_gui/build/linux/x64/release --target gate_linux_preferences_test
+apps/gate_gui/build/linux/x64/release/runner/gate_linux_preferences_test
+cmake --build apps/gate_gui/build/linux/x64/release --target gate_linux_startup_io_test gate_nm_dns_fixture
+apps/gate_gui/build/linux/x64/release/runner/gate_linux_startup_io_test
+GATE_NM_DNS_FIXTURE="$PWD/apps/gate_gui/build/linux/x64/release/runner/gate_nm_dns_fixture" \
   cargo test --locked -p gate-agent --lib private_network_manager_bus -- --ignored
 ```
 
@@ -449,12 +449,12 @@ matching host architecture; a cross-architecture test is recorded as `not_run`.
 ```
 
 Pass `-PythonPath` when Python 3.10+ is not on PATH. To inspect only simulated
-pages, add `-Preview` and open the separate `usque-setup-preview.exe`; it cannot
+pages, add `-Preview` and open the separate `gate-setup-preview.exe`; it cannot
 enter Burn or execute installation actions, even without command-line flags.
 For the Rust uninstall preview, initialize the native environment through the
 Windows Rust helper, then use `cargo build --locked --release --target
 x86_64-pc-windows-msvc -p gate-uninstall --features preview --bin
-usque-uninstall-preview`. The preview binary is not enabled by default or
+gate-uninstall-preview`. The preview binary is not enabled by default or
 included in the application payload. Never substitute the real installed
 uninstaller for a preview.
 
@@ -462,8 +462,8 @@ The complete inert MSI matrix can be run using the same helper as CI. Use a new
 empty output directory per run; none of its MSI/EXE artifacts are executed.
 
 ```powershell
-& ./tool/test_windows_installer_authoring.ps1 -Variant x64-v2 -BootstrapperPath target/bootstrapper-x64-v2/usque-setup.exe -OutputDirectory target/installer-authoring-x64-v2
-& ./tool/test_windows_installer_authoring.ps1 -Variant arm64 -BootstrapperPath target/bootstrapper-arm64/usque-setup.exe -OutputDirectory target/installer-authoring-arm64
+& ./tool/test_windows_installer_authoring.ps1 -Variant x64-v2 -BootstrapperPath target/bootstrapper-x64-v2/gate-setup.exe -OutputDirectory target/installer-authoring-x64-v2
+& ./tool/test_windows_installer_authoring.ps1 -Variant arm64 -BootstrapperPath target/bootstrapper-arm64/gate-setup.exe -OutputDirectory target/installer-authoring-arm64
 ```
 
 An explicitly inert matching-architecture PE can test the authoring when a
@@ -535,10 +535,10 @@ the global Android SDK CMake 3.22 cannot load the Visual Studio 18 generator;
 Flutter selects Visual Studio's bundled CMake instead.
 
 ```powershell
-cmake --build apps/gate_gui/build/windows/x64 --config Release --target usque_proton_verification_test
-& ./apps/gate_gui/build/windows/x64/tests/Release/usque_proton_verification_test.exe
-cmake --build apps/gate_gui/build/windows/x64 --config Release --target usque_proton_webview_test
-& ./apps/gate_gui/build/windows/x64/tests/Release/usque_proton_webview_test.exe
+cmake --build apps/gate_gui/build/windows/x64 --config Release --target gate_proton_verification_test
+& ./apps/gate_gui/build/windows/x64/tests/Release/gate_proton_verification_test.exe
+cmake --build apps/gate_gui/build/windows/x64 --config Release --target gate_proton_webview_test
+& ./apps/gate_gui/build/windows/x64/tests/Release/gate_proton_webview_test.exe
 ```
 
 Use the `arm64` directory for a Windows arm64 build. This fixture tests synthetic
@@ -546,7 +546,7 @@ handoff/message parsing, challenge binding and bounds; it does not open a
 WebView, authenticate an account or establish VPN behavior. It supplements the
 complete platform gates above.
 
-The separate `usque_proton_webview_test` requires the installed Evergreen
+The separate `gate_proton_webview_test` requires the installed Evergreen
 WebView2 runtime. It exercises the production verification session with a real
 cross-origin iframe at `verify-api.proton.me`, intercepting all requests with
 synthetic HTTPS documents. It checks automatic closure, a queued result followed

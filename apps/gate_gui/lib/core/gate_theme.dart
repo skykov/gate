@@ -148,7 +148,7 @@ class GateTokens extends ThemeExtension<GateTokens> {
   /// Border for hovered panels and outlined controls.
   final Color hairlineStrong;
 
-  /// The Usque orange, unchanged across themes.
+  /// The Gate orange, unchanged across themes.
   final Color brand;
 
   /// Brand wash for decorative fills.

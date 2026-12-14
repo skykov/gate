@@ -70,9 +70,9 @@ fn other_platforms_keep_their_independent_client_and_device_identity() {
         config.identity.app_version,
         gate_core::proton_vpn::APP_VERSION
     );
-    assert!(config.identity.user_agent.starts_with("Usque/"));
+    assert!(config.identity.user_agent.starts_with("Gate/"));
     let payload = config.payload(false);
-    let key = format!("usque-{}-v4-challenge-0", std::env::consts::OS);
+    let key = format!("gate-{}-v4-challenge-0", std::env::consts::OS);
     assert!(payload["Payload"].get(key).is_some());
     assert!(!payload.to_string().contains("vpn-android"));
 }

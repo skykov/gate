@@ -8,11 +8,11 @@ file(STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/flutter/ephemeral/generated_config.cma
   FLUTTER_TARGET_CONFIG REGEX "FLUTTER_TARGET=")
 if(FLUTTER_TARGET_CONFIG MATCHES "FLUTTER_TARGET=([^\"]*/)?lib/main_preview[.]dart")
   set(GATE_PREVIEW ON)
-  set(BINARY_NAME "usque_ui_preview")
+  set(BINARY_NAME "gate_ui_preview")
   set(APPLICATION_ID "xyz.gate.vpn.preview")
 else()
   set(GATE_PREVIEW OFF)
-  set(BINARY_NAME "usque")
+  set(BINARY_NAME "gate")
   set(APPLICATION_ID "xyz.gate.vpn")
 endif()
 
@@ -85,7 +85,7 @@ set_target_properties(${BINARY_NAME}
 # Generated plugin build rules, which manage building the plugins and adding
 # them to the application.
 include("../native/desktop_plugins.cmake")
-usque_add_desktop_plugins("${CMAKE_CURRENT_SOURCE_DIR}/flutter/generated_plugins.cmake")
+gate_add_desktop_plugins("${CMAKE_CURRENT_SOURCE_DIR}/flutter/generated_plugins.cmake")
 
 
 # === Installation ===

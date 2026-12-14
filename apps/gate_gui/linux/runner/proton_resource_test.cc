@@ -7,7 +7,7 @@ namespace {
 void Begin() {
   current=std::make_unique<Session>();
   current->handoff.version=2;
-  current->handoff.expires=usque::proton::Now()+30000;
+  current->handoff.expires=gate::proton::Now()+30000;
   current->monotonic_deadline=g_get_monotonic_time()+30000000;
   current->loaded=true;
 }
@@ -15,7 +15,7 @@ void Begin() {
 int main() {
   api.network_error=[] { return g_quark_from_static_string("synthetic-network"); };
   api.policy_error=[] { return g_quark_from_static_string("synthetic-policy"); };
-  const auto type=g_type_register_static_simple(G_TYPE_OBJECT,"UsqueSyntheticResource",
+  const auto type=g_type_register_static_simple(G_TYPE_OBJECT,"GateSyntheticResource",
     sizeof(GObjectClass),nullptr,sizeof(GObject),nullptr,GTypeFlags(0));
   g_signal_new("failed",type,G_SIGNAL_RUN_LAST,0,nullptr,nullptr,nullptr,G_TYPE_NONE,1,G_TYPE_ERROR);
   g_signal_new("finished",type,G_SIGNAL_RUN_LAST,0,nullptr,nullptr,nullptr,G_TYPE_NONE,0);

@@ -410,7 +410,7 @@ pub enum PacketRingError {
     Alignment,
     #[error("shared mapping is too small: need {required}, got {length}")]
     MappingSize { required: usize, length: usize },
-    #[error("shared mapping magic does not match Usque packet-ring v1")]
+    #[error("shared mapping magic does not match Gate packet-ring v1")]
     Magic,
     #[error("shared mapping layout version {0} is unsupported")]
     Version(u32),

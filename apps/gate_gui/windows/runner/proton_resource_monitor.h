@@ -7,7 +7,7 @@
 #include <string>
 #include <string_view>
 
-namespace usque::proton {
+namespace gate::proton {
 // This is browser-owned CDP metadata, never a page message. Keep it separate
 // from the deliberately restricted handoff parser. No URLs, headers or bodies
 // are retained or logged by the resource monitor.
@@ -53,5 +53,5 @@ inline bool ResourceNetworkFailure(const wchar_t* text) {
     }
   return false;
 }
-}  // namespace usque::proton
+}  // namespace gate::proton
 #endif

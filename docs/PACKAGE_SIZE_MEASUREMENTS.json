@@ -7046,7 +7046,7 @@
   ],
   "windows_msi": {
     "baseline": {
-      "artifact": "usque-v0.2.7-windows-x64-v2-size-baseline-e8a19bf.msi",
+      "artifact": "gate-v0.2.7-windows-x64-v2-size-baseline-e8a19bf.msi",
       "bytes": 21372928,
       "sha256": "fea30be93bf741e53046b158fddc08aa6621edcce97bb7dc88ac151e021ae6f9",
       "file_count": 296,
@@ -8239,7 +8239,7 @@
       ]
     },
     "final": {
-      "artifact": "usque-v0.2.7-windows-x64-v2-local-validation-size-3ee995d.msi",
+      "artifact": "gate-v0.2.7-windows-x64-v2-local-validation-size-3ee995d.msi",
       "bytes": 19017728,
       "sha256": "09401ebc2fa4d5bf7a101d9f85d219c68524c295594952a0ee8f1d2bb057064e",
       "file_count": 290,
@@ -9409,7 +9409,7 @@
     },
     "final_signer": {
       "staging_removed": true,
-      "subject": "CN=Usque v0.2.7 Local Validation",
+      "subject": "CN=Gate v0.2.7 Local Validation",
       "certificate_sha256": "b677b9fd551dad2b17bb8ed92cfd11fe6be43755e855e16a56a7deabe88445fb",
       "post_cleanup_authenticode_status": "UnknownError",
       "thumbprint": "659B518BA496AE712A477EDBC6CEA893E7B076B8",
@@ -9845,7 +9845,7 @@
           "attributed_bytes": 3830186
         },
         {
-          "name": "package:usque",
+          "name": "package:gate",
           "attributed_bytes": 1134928
         },
         {
@@ -9944,7 +9944,7 @@
           "attributed_bytes": 3399033
         },
         {
-          "name": "package:usque",
+          "name": "package:gate",
           "attributed_bytes": 934922
         },
         {
@@ -9992,32 +9992,32 @@
   ],
   "delivery_files": [
     {
-      "name": "usque-v0.2.7-android-arm64-v8a-local-validation-size-3ee995d.apk",
+      "name": "gate-v0.2.7-android-arm64-v8a-local-validation-size-3ee995d.apk",
       "bytes": 16678537,
       "sha256": "f451cd98f69dfd00af5ddb3efe5708fdfe028b1828b5f5f763fff58c1b7430d7"
     },
     {
-      "name": "usque-v0.2.7-android-armeabi-v7a-local-validation-size-3ee995d.apk",
+      "name": "gate-v0.2.7-android-armeabi-v7a-local-validation-size-3ee995d.apk",
       "bytes": 15483773,
       "sha256": "c6f689eebb52d8236944449383120432b6bdffbe5f391df831adf032c943a8dc"
     },
     {
-      "name": "usque-v0.2.7-android-universal-local-validation-size-3ee995d.apk",
+      "name": "gate-v0.2.7-android-universal-local-validation-size-3ee995d.apk",
       "bytes": 45630255,
       "sha256": "45e0c2232a48331431a7b6490ec0e1db1e42efb4ae371c8292ad2b10f66a6032"
     },
     {
-      "name": "usque-v0.2.7-android-x86_64-local-validation-size-3ee995d.apk",
+      "name": "gate-v0.2.7-android-x86_64-local-validation-size-3ee995d.apk",
       "bytes": 17196105,
       "sha256": "a26d44c3244f4d35dfe534559d450de5732d07590da80ef04dee7a73160e6f3e"
     },
     {
-      "name": "usque-v0.2.7-local-validation-size-3ee995d-flutter-symbols.zip",
+      "name": "gate-v0.2.7-local-validation-size-3ee995d-flutter-symbols.zip",
       "bytes": 8347322,
       "sha256": "7eb74f01b7879f5707932fb664aff2d981b4db726b67cb5b6aab161d9b26ce30"
     },
     {
-      "name": "usque-v0.2.7-windows-x64-v2-local-validation-size-3ee995d.msi",
+      "name": "gate-v0.2.7-windows-x64-v2-local-validation-size-3ee995d.msi",
       "bytes": 19017728,
       "sha256": "09401ebc2fa4d5bf7a101d9f85d219c68524c295594952a0ee8f1d2bb057064e"
     }

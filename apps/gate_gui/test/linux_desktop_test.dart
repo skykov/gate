@@ -82,7 +82,7 @@ void main() {
         final controller = AppController(engine, updateDownloader: downloader);
         addTearDown(controller.dispose);
         await controller.initialize();
-        final name = 'usque-v0.4.1-linux-amd64.$format';
+        final name = 'gate-v0.4.1-linux-amd64.$format';
         final path = 'test-update-cache/$name';
         controller.updateResult = UpdateCheckResult(
           available: true,
@@ -199,11 +199,11 @@ void main() {
   test('Linux XDG paths reject unsafe runtime and ignore relative config', () {
     expect(
       linuxConfigPath({'XDG_CONFIG_HOME': '/config', 'HOME': '/home/user'}),
-      '/config/usque/config.json',
+      '/config/gate/config.json',
     );
     expect(
       linuxConfigPath({'XDG_CONFIG_HOME': '../config', 'HOME': '/home/user'}),
-      '/home/user/.config/usque/config.json',
+      '/home/user/.config/gate/config.json',
     );
     for (final (environment, uid) in <(Map<String, String>, int?)>[
       ({}, 1000),
@@ -225,13 +225,13 @@ void main() {
     }
     expect(
       linuxSocketPath({'XDG_RUNTIME_DIR': '/run/user/1000'}),
-      '/run/user/1000/usque/engine-v1.sock',
+      '/run/user/1000/gate/engine-v1.sock',
     );
     expect(
       linuxSocketPath({
         'XDG_RUNTIME_DIR': '/run/user/1000',
       }, effectiveUid: 1000),
-      '/run/user/1000/usque/engine-v1.sock',
+      '/run/user/1000/gate/engine-v1.sock',
     );
     expect(
       () => linuxSocketPath({'XDG_RUNTIME_DIR': '/${'x' * 100}'}),
@@ -240,10 +240,10 @@ void main() {
   });
 
   test('Linux effective UID is read from the second procfs Uid field', () {
-    final directory = Directory.systemTemp.createTempSync('usque-uid-');
+    final directory = Directory.systemTemp.createTempSync('gate-uid-');
     addTearDown(() => directory.deleteSync(recursive: true));
     final status = File('${directory.path}/status');
-    status.writeAsStringSync('Name:\tusque\nUid:\t1000\t0\t0\t0\n');
+    status.writeAsStringSync('Name:\tgate\nUid:\t1000\t0\t0\t0\n');
     expect(linuxEffectiveUid(status.path), 0);
     status.writeAsStringSync('Uid:\t0\t1000\t1000\t1000\n');
     expect(linuxEffectiveUid(status.path), 1000);
@@ -599,14 +599,14 @@ void main() {
   test(
     'Linux update formats require exact extension and signed metadata',
     () async {
-      final root = await Directory.systemTemp.createTemp('usque-linux-update-');
+      final root = await Directory.systemTemp.createTemp('gate-linux-update-');
       addTearDown(() => root.delete(recursive: true));
       final downloader = UpdateDownloader(FakeEngineClient());
       for (final format in ['AppImage', 'deb', 'rpm']) {
         final package = UpdatePackage(
-          name: 'usque-v0.3.3-beta.1-linux-amd64.$format',
+          name: 'gate-v0.3.3-beta.1-linux-amd64.$format',
           downloadUrl:
-              'https://github.com/GeorgeXie2333/gate-app/releases/download/v0.3.3-beta.1/usque-v0.3.3-beta.1-linux-amd64.$format',
+              'https://github.com/GeorgeXie2333/gate-app/releases/download/v0.3.3-beta.1/gate-v0.3.3-beta.1-linux-amd64.$format',
           size: 10,
           sha256: 'a' * 64,
           platform: 'linux',

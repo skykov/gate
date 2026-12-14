@@ -30,8 +30,8 @@ class LinuxDevTests(unittest.TestCase):
     def test_windows_commands_and_symlink_targets_are_rejected(self):
         for path in (
             "/mnt/c/tools/flutter",
-            "/opt/usque-test/pwsh.exe",
-            "/opt/usque-test/flutter.bat",
+            "/opt/gate-test/pwsh.exe",
+            "/opt/gate-test/flutter.bat",
         ):
             with self.assertRaisesRegex(ValueError, "Linux executable"):
                 linux_dev.linux_executable(path)
@@ -69,16 +69,16 @@ class LinuxDevTests(unittest.TestCase):
                 properties.write_text("flutter.sdk=C:\\\\SDK\\\\flutter\n")
                 with self.assertRaisesRegex(ValueError, "absolute Linux path"):
                     linux_dev.flutter_sdk()
-                properties.write_text("flutter.sdk=/opt/usque-test/flutter\n")
+                properties.write_text("flutter.sdk=/opt/gate-test/flutter\n")
                 with patch.object(linux_dev, "linux_executable") as executable:
-                    self.assertEqual(linux_dev.flutter_sdk(), Path("/opt/usque-test/flutter"))
-                    executable.assert_called_once_with(Path("/opt/usque-test/flutter/bin/flutter"))
+                    self.assertEqual(linux_dev.flutter_sdk(), Path("/opt/gate-test/flutter"))
+                    executable.assert_called_once_with(Path("/opt/gate-test/flutter/bin/flutter"))
 
     def test_failed_command_keeps_its_exit_status_and_stops_the_check(self):
         failure = subprocess.CalledProcessError(17, ["flutter", "analyze"])
         with patch.object(linux_dev, "run", side_effect=failure) as run:
             with self.assertRaises(subprocess.CalledProcessError) as result:
-                linux_dev.flutter(Path("/opt/usque-test/flutter"))
+                linux_dev.flutter(Path("/opt/gate-test/flutter"))
             self.assertEqual(result.exception.returncode, 17)
             self.assertEqual(run.call_count, 1)
         with (
@@ -99,7 +99,7 @@ class LinuxDevTests(unittest.TestCase):
             patch.object(linux_dev, "run", side_effect=run_fixture),
             self.assertRaises(subprocess.CalledProcessError) as result,
         ):
-            linux_dev.flutter(Path("/opt/usque-test/flutter"))
+            linux_dev.flutter(Path("/opt/gate-test/flutter"))
         self.assertEqual(result.exception.returncode, 23)
 
     def test_other_architectures_report_golden_not_run(self):
@@ -108,7 +108,7 @@ class LinuxDevTests(unittest.TestCase):
             patch.object(linux_dev, "run") as run,
             patch("builtins.print") as output,
         ):
-            linux_dev.flutter(Path("/opt/usque-test/flutter"))
+            linux_dev.flutter(Path("/opt/gate-test/flutter"))
         self.assertFalse(any("linux-golden" in call.args[0] for call in run.call_args_list))
         output.assert_called_once_with(
             "Linux golden images: not_run; reviewed baselines require Linux amd64."
@@ -120,7 +120,7 @@ class LinuxDevTests(unittest.TestCase):
             patch.object(linux_dev, "run") as run,
             self.assertRaisesRegex(ValueError, "amd64"),
         ):
-            linux_dev.readme_assets(Path("/opt/usque-test/flutter"))
+            linux_dev.readme_assets(Path("/opt/gate-test/flutter"))
         run.assert_not_called()
 
     def test_readme_assets_render_then_encode_both_animations(self):
@@ -140,7 +140,7 @@ class LinuxDevTests(unittest.TestCase):
             patch.object(linux_dev, "command", return_value="/usr/bin/ffmpeg"),
             patch.object(linux_dev, "run", side_effect=run_fixture),
         ):
-            linux_dev.readme_assets(Path("/opt/usque-test/flutter"))
+            linux_dev.readme_assets(Path("/opt/gate-test/flutter"))
         render = next(env for args, env in calls if "readme-assets" in args)
         self.assertEqual(render["GATE_README_ASSETS"], str(linux_dev.ROOT))
         outputs = [args[-1] for args, _ in calls if args[0] == "/usr/bin/ffmpeg"]
@@ -159,7 +159,7 @@ class LinuxDevTests(unittest.TestCase):
             patch.object(linux_dev, "run") as run,
             self.assertRaisesRegex(ValueError, "No light animation frames"),
         ):
-            linux_dev.readme_assets(Path("/opt/usque-test/flutter"))
+            linux_dev.readme_assets(Path("/opt/gate-test/flutter"))
         self.assertFalse(any(call.args[0][0] == "/usr/bin/ffmpeg" for call in run.call_args_list))
 
 

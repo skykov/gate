@@ -232,7 +232,7 @@ def worker(snapshot: Path, architecture: str, destination: Path) -> dict:
 
 def restore(root: Path, architecture: str, destination: Path, commit: str) -> dict:
     source_commit(root, commit)
-    with tempfile.TemporaryDirectory(prefix="usque-legacy-engine-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="gate-legacy-engine-") as temporary:
         snapshot = Path(temporary) / "producer"
         snapshot.mkdir()
         compatibility = snapshot_and_check(root, snapshot)
@@ -275,7 +275,7 @@ def verify_receipt(root: Path, architecture: str, path: Path, commit: str) -> di
 
 def verify_staged(root: Path, architecture: str, build_root: Path, dll: Path, commit: str) -> dict:
     source_commit(root, commit)
-    with tempfile.TemporaryDirectory(prefix="usque-legacy-engine-") as temporary:
+    with tempfile.TemporaryDirectory(prefix="gate-legacy-engine-") as temporary:
         snapshot = Path(temporary) / "producer"
         snapshot.mkdir()
         compatibility = snapshot_and_check(root, snapshot)

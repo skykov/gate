@@ -36,7 +36,7 @@ impl BundledProviderControl {
         }
         let helpers = contents.join("Helpers");
         let executable = helpers
-            .join("usque-macos-control")
+            .join("gate-macos-control")
             .canonicalize()
             .map_err(|_| "bundled_provider_unavailable")?;
         if executable.parent() != Some(helpers.as_path()) {

@@ -20,7 +20,7 @@ const TARGET_PREFIX: &str = "xyz.gate.vpn/identity";
 pub struct WindowsCredentialVault;
 
 impl WindowsCredentialVault {
-    /// Removes every Usque identity owned by the current Windows user.
+    /// Removes every Gate identity owned by the current Windows user.
     ///
     /// This is intentionally namespace-scoped and is used by the optional
     /// uninstall cleanup path. Enumerating the namespace also removes orphaned
@@ -73,7 +73,7 @@ impl WindowsCredentialVault {
                 Ok(_) => {
                     if first_error.is_none() {
                         first_error = Some(VaultError::Platform(
-                            "Credential Manager returned a target outside the Usque namespace"
+                            "Credential Manager returned a target outside the Gate namespace"
                                 .to_owned(),
                         ));
                     }
@@ -87,7 +87,7 @@ impl WindowsCredentialVault {
                 }
             };
             let target = wide_null(&target);
-            // Usque writes only generic credentials in this namespace. Using
+            // Gate writes only generic credentials in this namespace. Using
             // the fixed type prevents an unexpected record type from widening
             // the cleanup operation.
             // SAFETY: target is a valid null-terminated UTF-16 string.

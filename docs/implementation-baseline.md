@@ -7,7 +7,7 @@ maps the later stages and checks. This baseline describes commit
 `3a032e7a56ed3078c58470790893590edbf2062b` on branch `dev`. No runtime or
 product behavior is changed by this baseline.
 
-Baseline ID: `usque-pr00-3a032e7a56ed-20260902`
+Baseline ID: `gate-pr00-3a032e7a56ed-20260902`
 
 ## Repository and toolchains
 
@@ -68,7 +68,7 @@ locked dependencies as follows:
 ## Configuration and protocol field map
 
 `CURRENT_SCHEMA_VERSION` is `12`. The live maxima below were read from
-`proto/usque/v1/control.proto`; reserved fields remain unavailable and are not
+`proto/gate/v1/control.proto`; reserved fields remain unavailable and are not
 counted as reusable gaps.
 
 | Type | Highest live field/value | Reserved fields | Next append-only value |
@@ -198,7 +198,7 @@ with seven `performance.*` gates. The current list is `REQUIRED_GATES` in
 
 ## Pre-change performance evidence
 
-No `usque-performance-lab`, protected Android device, external network
+No `gate-performance-lab`, protected Android device, external network
 observer, or Windows snapshot VM is available on this development workstation.
 The development-machine safety contract forbids manufacturing those
 environments with labels or environment variables. No raw sample or artifact

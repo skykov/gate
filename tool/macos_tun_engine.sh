@@ -8,8 +8,8 @@ umask 077
 engine=$1
 agent=$2
 test_binary=$3
-installed='/Library/PrivilegedHelperTools/com.usque.agent'
-journal='/Library/Application Support/Usque/Agent'
+installed='/Library/PrivilegedHelperTools/com.gate.agent'
+journal='/Library/Application Support/Gate/Agent'
 test ! -e "$installed"
 test ! -e "$journal"
 sudo -n true
@@ -35,7 +35,7 @@ cleanup() {
   trap - EXIT
   set +e
   if [[ $daemon_started == true ]]; then
-    sudo -n launchctl bootout system/com.usque.agent || result=1
+    sudo -n launchctl bootout system/com.gate.agent || result=1
     # The deadline supervisor handles recovery after the daemon releases its lock.
   fi
   if (( result != 0 )) && [[ ${GATE_TEST_LIVE_WARP:-} != 1 ]]; then

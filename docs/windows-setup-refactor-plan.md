@@ -95,14 +95,14 @@ All five batches were implemented on 2026-11-06.
   the Dart token it mirrors, seven derived colours with their formulas and the
   shared metrics. `tool/generate_windows_setup_tokens.py` writes the
   checked-in `setup_tokens.h` and `tokens_generated.rs`; its test rejects stale
-  projections and any value that differs from `usque_theme.dart`.
+  projections and any value that differs from `gate_theme.dart`.
 - `crates/gate-uninstall/src/paint.rs` and
   `packaging/windows/bootstrapper/paint.h` implement the same pure,
   anti-aliased rasterizer, bar renderer, bar motion and button roles, each
   with its own tests. Text stays native GDI.
 - Progress: a 6-pixel pill with a hairline track and primary fill. The waiting
-  segment travels over `UsqueMotion.scan`; values ease over
-  `UsqueMotion.base`; after 1.2 seconds without progress a soft highlight
+  segment travels over `GateMotion.scan`; values ease over
+  `GateMotion.base`; after 1.2 seconds without progress a soft highlight
   moves across the fill; rollback uses the caution tone. With client-area
   animation off, values jump and nothing moves. The native control still owns
   range, value and marquee state for accessibility; only its painting and
@@ -194,7 +194,7 @@ decreasing value and an unchanged bar position.
 Not run: the arm64 bootstrapper compile (no ARM64 C++ tools on the host),
 Windows PowerShell 5.1 checks (no scripts changed), and every real install,
 upgrade, uninstall, rollback and registration-cleanup run, which require
-`usque-snapshot-vm`.
+`gate-snapshot-vm`.
 
 ## Batch 2 validation, 2026-11-06
 
@@ -224,7 +224,7 @@ windows are mirrored by `PrintWindow`; the review accounted for that.
 
 Not run: the arm64 bootstrapper compile, system high-contrast themes on a real
 session, Windows PowerShell 5.1 checks (no scripts changed) and every real
-install, upgrade or uninstall in `usque-snapshot-vm`.
+install, upgrade or uninstall in `gate-snapshot-vm`.
 
 ## Batch 3 validation, 2026-11-06
 
@@ -246,12 +246,12 @@ were present and painted.
 
 Not run: the arm64 bootstrapper compile, a real system high-contrast session,
 the live setup-to-uninstall hand-off (it requires an installed product) and
-every real install, upgrade or uninstall in `usque-snapshot-vm`.
+every real install, upgrade or uninstall in `gate-snapshot-vm`.
 
 ## Validation boundary
 
 Workstation checks cover the pure models, compile-only builds, inert preview
 replays and the inert authoring matrix. Real installation, upgrade, uninstall,
-rollback and registration-cleanup progress requires `usque-snapshot-vm` and is
+rollback and registration-cleanup progress requires `gate-snapshot-vm` and is
 `not_run` until such a run exists. The exported uninstall counters allow a
 later isolated run to show whether MSI restarted or enlarged its progress.

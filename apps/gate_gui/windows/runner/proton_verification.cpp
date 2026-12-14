@@ -70,7 +70,7 @@ std::wstring PrivateDirectory() {
   unsigned char random[16];
   std::wstring directory;
   if (GetTempPathW(MAX_PATH,base) && BCryptGenRandom(nullptr,random,sizeof(random),BCRYPT_USE_SYSTEM_PREFERRED_RNG)>=0) {
-    directory=std::wstring(base)+L"usque-proton-"+Wide(Hex(random,sizeof(random)));
+    directory=std::wstring(base)+L"gate-proton-"+Wide(Hex(random,sizeof(random)));
     SECURITY_ATTRIBUTES attributes{sizeof(attributes),descriptor,FALSE};
     if (!CreateDirectoryW(directory.c_str(),&attributes)) directory.clear();
   }
@@ -79,7 +79,7 @@ std::wstring PrivateDirectory() {
 }
 }  // namespace
 struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
-  usque::proton::Handoff handoff;
+  gate::proton::Handoff handoff;
   std::unique_ptr<flutter::MethodResult<flutter::EncodableValue>> result;
   HWND window=nullptr;
   ComPtr<ICoreWebView2Environment> environment;
@@ -101,9 +101,9 @@ struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
     else Finish(true);
   }
 
-  bool Active() const { return !finished && usque::proton::Now()<handoff.expires && GetTickCount64()<deadline; }
+  bool Active() const { return !finished && gate::proton::Now()<handoff.expires && GetTickCount64()<deadline; }
   ~Session() {
-    usque::proton::Wipe(pending_message);
+    gate::proton::Wipe(pending_message);
     if (controller) controller->Close();
     webview.Reset(); controller.Reset(); environment.Reset();
     // InPrivate is mandatory: challenge cookies/storage are never persisted.
@@ -116,7 +116,7 @@ struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
     auto keep=shared_from_this();
     finished=true;
     resource_events.clear();
-    usque::proton::Wipe(pending_message);
+    gate::proton::Wipe(pending_message);
     if (window) { HWND target=window; window=nullptr; KillTimer(target,1); DestroyWindow(target); }
     if (controller) controller->Close();
     webview.Reset(); controller.Reset(); environment.Reset();
@@ -133,7 +133,7 @@ struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
   }
   void Complete() {
     std::string ready=std::move(pending_message);
-    usque::proton::Erase erase{ready};
+    gate::proton::Erase erase{ready};
     if (ready.empty()) return;
     LPWSTR current=nullptr;
     const bool bound=webview && SUCCEEDED(webview->get_Source(&current)) && Matches(current);
@@ -167,7 +167,7 @@ struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
   }
   bool Matches(const wchar_t* url) {
     std::string value=Utf8(url);
-    usque::proton::Erase erase{value};
+    gate::proton::Erase erase{value};
     return Active() && handoff.Matches(value,Sha);
   }
   void ResourceCommand(const std::wstring& session_id,const wchar_t* method,
@@ -209,8 +209,8 @@ struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
               LPWSTR text=nullptr;
               if (FAILED(args->get_ParameterObjectAsJson(&text))) { self->Finish(true); return S_OK; }
               if (attached) {
-                  const auto value=usque::proton::ResourceEvent(text);
-                  const auto id=usque::proton::ResourceString(value,L"sessionId");
+                  const auto value=gate::proton::ResourceEvent(text);
+                  const auto id=gate::proton::ResourceString(value,L"sessionId");
                   if (id.empty()) self->Finish(true);
                   else {
                     const std::wstring session_id(id);
@@ -220,7 +220,7 @@ struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
                       if (auto live=weak.lock()) live->ResourceCommand(session_id,L"Runtime.runIfWaitingForDebugger",L"{}",[]{});
                     });
                   }
-              } else if (!self->probe_stage && usque::proton::ResourceNetworkFailure(text)) self->NetworkFailed();
+              } else if (!self->probe_stage && gate::proton::ResourceNetworkFailure(text)) self->NetworkFailed();
               if (text) SecureZeroMemory(text,wcslen(text)*sizeof(wchar_t));
               CoTaskMemFree(text);
               return S_OK;
@@ -276,9 +276,9 @@ struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
           if (source) SecureZeroMemory(source,wcslen(source)*sizeof(wchar_t));
           if (current) SecureZeroMemory(current,wcslen(current)*sizeof(wchar_t));
           CoTaskMemFree(source); CoTaskMemFree(current); CoTaskMemFree(text);
-          usque::proton::Json wrapper;
-          if (message.size()<=32768 && usque::proton::Parser(message).Parse(wrapper) && wrapper.kind==usque::proton::Json::kObject && wrapper.object.size()==2) {
-            const auto nonce=usque::proton::Field(wrapper,"nonce",usque::proton::Json::kString), body=usque::proton::Field(wrapper,"message",usque::proton::Json::kString);
+          gate::proton::Json wrapper;
+          if (message.size()<=32768 && gate::proton::Parser(message).Parse(wrapper) && wrapper.kind==gate::proton::Json::kObject && wrapper.object.size()==2) {
+            const auto nonce=gate::proton::Field(wrapper,"nonce",gate::proton::Json::kString), body=gate::proton::Field(wrapper,"message",gate::proton::Json::kString);
             unsigned different=nonce && nonce->text.size()==self->nonce.size() ? 0 : 1;
             if (nonce) for (size_t i=0;i<self->nonce.size();++i) different |= static_cast<unsigned char>(self->nonce[i]) ^ static_cast<unsigned char>(i<nonce->text.size()?nonce->text[i]:0);
             if (!different && body && self->handoff.Accept(body->text)) {
@@ -288,7 +288,7 @@ struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
               if (!PostMessageW(self->window,kComplete,0,0)) self->Finish(true);
             }
           }
-          usque::proton::Wipe(message);
+          gate::proton::Wipe(message);
           return S_OK;
         }).Get(),&token))) { Finish(true); return; }
     if (FAILED(webview->add_NavigationCompleted(Callback<ICoreWebView2NavigationCompletedEventHandler>([weak](ICoreWebView2*,ICoreWebView2NavigationCompletedEventArgs* args)->HRESULT {
@@ -329,7 +329,7 @@ struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
       }).Get(),&token))) { Finish(true); return; }
     }
     // Default runtime TLS validation is retained; no certificate-error override.
-    const auto script=Wide(usque::proton::CaptchaScript(handoff,nonce));
+    const auto script=Wide(gate::proton::CaptchaScript(handoff,nonce));
     HRESULT status=webview->AddScriptToExecuteOnDocumentCreated(script.c_str(),Callback<ICoreWebView2AddScriptToExecuteOnDocumentCreatedCompletedHandler>([weak](HRESULT error,LPCWSTR)->HRESULT {
       auto self=weak.lock();
       if (!self) return S_OK;
@@ -349,7 +349,7 @@ struct ProtonVerification::Session : std::enable_shared_from_this<Session> {
     if (FAILED(status)) Finish(true);
   }
   void Start(HWND parent) {
-    const int64_t remaining=handoff.expires-usque::proton::Now();
+    const int64_t remaining=handoff.expires-gate::proton::Now();
     if (remaining<=0) { Finish(); return; }
     deadline=GetTickCount64()+static_cast<ULONGLONG>(remaining);
     unsigned char random[16];
@@ -405,7 +405,7 @@ void ProtonVerification::Begin(const std::vector<uint8_t>& handoff,std::unique_p
   current_=std::make_shared<Session>();
   current_->result=std::move(result);
   std::string bytes(handoff.begin(),handoff.end());
-  bool valid=usque::proton::Parse(bytes,current_->handoff,Sha);
-  usque::proton::Wipe(bytes);
-  if (!valid || !usque::proton::CaptchaOnly(current_->handoff) || usque::proton::Now() >= current_->handoff.expires) current_->Finish(true); else current_->Start(parent_);
+  bool valid=gate::proton::Parse(bytes,current_->handoff,Sha);
+  gate::proton::Wipe(bytes);
+  if (!valid || !gate::proton::CaptchaOnly(current_->handoff) || gate::proton::Now() >= current_->handoff.expires) current_->Finish(true); else current_->Start(parent_);
 }

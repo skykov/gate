@@ -29,9 +29,9 @@ mod accessibility;
 mod msi;
 mod restart;
 mod ui;
-const PRODUCT_KEY: &str = r"Software\Usque";
+const PRODUCT_KEY: &str = r"Software\Gate";
 const PRODUCT_VALUE: &str = "ProductCode";
-const BUNDLE_PROVIDER_KEYS: [&str; 2] = ["Usque.Windows.x64-v2", "Usque.Windows.arm64"];
+const BUNDLE_PROVIDER_KEYS: [&str; 2] = ["Gate.Windows.x64-v2", "Gate.Windows.arm64"];
 const DEPENDENCY_KEY_PREFIX: &str = r"Software\Classes\Installer\Dependencies";
 const BUNDLE_UNINSTALL_KEY_PREFIX: &str = r"Software\Microsoft\Windows\CurrentVersion\Uninstall";
 const BUNDLE_PROVIDER_VALUE: &str = "BundleProviderKey";
@@ -787,7 +787,7 @@ mod tests {
             .unwrap()
             .as_nanos();
         let fixture = std::env::temp_dir().join(format!(
-            "UsqueExecutableLockTest-{}-{unique}.exe",
+            "GateExecutableLockTest-{}-{unique}.exe",
             std::process::id()
         ));
         std::fs::write(&fixture, b"inert fixture").expect("write fixture");
@@ -834,7 +834,7 @@ mod tests {
             .expect("clock")
             .as_nanos();
         let root = std::env::temp_dir().join(format!(
-            "UsqueBundleCachePathTest-{}-{unique}",
+            "GateBundleCachePathTest-{}-{unique}",
             std::process::id()
         ));
         let bundle_id = "{11111111-1111-1111-1111-111111111111}";

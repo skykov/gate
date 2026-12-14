@@ -6,7 +6,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-CONTRACT = ROOT / "proto/usque/diagnostics-contract.json"
+CONTRACT = ROOT / "proto/gate/diagnostics-contract.json"
 NAMES = {
     "check_ids": "checkIds",
     "event_types": "eventTypes",

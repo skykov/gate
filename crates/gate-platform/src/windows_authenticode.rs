@@ -1,8 +1,8 @@
-//! Shared offline Authenticode verification for installed Usque executables.
+//! Shared offline Authenticode verification for installed Gate executables.
 //!
 //! Public releases use a fixed self-signed signing identity. WinVerifyTrust
 //! validates the embedded digest and signature, while the caller compares the
-//! embedded certificate SHA-256 fingerprint with a trusted Usque executable.
+//! embedded certificate SHA-256 fingerprint with a trusted Gate executable.
 
 use std::{ffi::c_void, io, mem, os::windows::ffi::OsStrExt, path::Path, ptr};
 
@@ -271,7 +271,7 @@ pub enum AuthenticodeError {
     Windows(&'static str, io::Error),
     #[error("Authenticode verification failed with HRESULT 0x{0:08x}")]
     Verification(i32),
-    #[error("the embedded signer certificate does not match the trusted Usque identity")]
+    #[error("the embedded signer certificate does not match the trusted Gate identity")]
     SignerMismatch,
     #[error("signer fingerprint must contain exactly 64 hexadecimal digits")]
     InvalidFingerprint,

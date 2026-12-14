@@ -39,7 +39,7 @@ def verify_signed_manifest(
     signature = Path(str(manifest_path) + ".sig")
     if not 0 < manifest_path.stat().st_size <= 64 * 1024 or signature.stat().st_size != 64:
         raise ValueError("Linux signed manifest has an invalid length")
-    with tempfile.TemporaryDirectory(prefix="usque-verify-linux-") as directory:
+    with tempfile.TemporaryDirectory(prefix="gate-verify-linux-") as directory:
         public = Path(directory) / "public.der"
         public.write_bytes(bytes.fromhex("302a300506032b6570032100" + public_key))
         # Fixed tool and argument vector; only the checked-in public key is used
@@ -117,7 +117,7 @@ def verify_linux_release(directory: Path, tag: str) -> str:
     if (directory / "TEST-IDENTITY-DO-NOT-PUBLISH").exists():
         raise ValueError("Compile-only Linux packages cannot be released")
     for architecture in ("amd64", "arm64"):
-        path = directory / f"usque-{tag}-linux-{architecture}.manifest.json"
+        path = directory / f"gate-{tag}-linux-{architecture}.manifest.json"
         value = verify_signed_manifest(
             path, architecture=architecture, version=tag.removeprefix("v")
         )

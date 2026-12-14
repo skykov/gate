@@ -7,8 +7,8 @@ Set-StrictMode -Version Latest
 $ErrorActionPreference = "Stop"
 
 . (Join-Path $PSScriptRoot "windows_quiet_uninstall.ps1")
-$waitForChild = ${function:Invoke-UsqueQuietChild}
-$fixtureRoot = Join-Path ([IO.Path]::GetTempPath()) "UsqueQuietTest-$([guid]::NewGuid().ToString('N'))"
+$waitForChild = ${function:Invoke-GateQuietChild}
+$fixtureRoot = Join-Path ([IO.Path]::GetTempPath()) "GateQuietTest-$([guid]::NewGuid().ToString('N'))"
 New-Item -ItemType Directory -Path $fixtureRoot | Out-Null
 $script:FixtureCopy = Join-Path $fixtureRoot "gate-uninstall.exe"
 $script:Calls = [Collections.Generic.List[string]]::new()
@@ -22,20 +22,20 @@ function Assert-QuietTest {
     if (-not $Condition) { throw "Quiet uninstall regression: $Description" }
 }
 
-function Get-UsqueInstalledHelperPath {
+function Get-GateInstalledHelperPath {
     # Metacharacters must remain a filename, not be interpreted as shell code.
     return 'C:\inert & % fixture\gate-uninstall.exe'
 }
 
-function Get-UsqueQuietCopyPath {
+function Get-GateQuietCopyPath {
     return $script:FixtureCopy
 }
 
-function Invoke-UsqueQuietChild {
+function Invoke-GateQuietChild {
     param([string]$FilePath, [string]$Arguments)
     $script:Calls.Add($Arguments)
     if ($Arguments -like "--stage-quiet=*") {
-        Assert-QuietTest ($FilePath -eq (Get-UsqueInstalledHelperPath)) "stage path changed"
+        Assert-QuietTest ($FilePath -eq (Get-GateInstalledHelperPath)) "stage path changed"
         if ($script:StageCode -eq 0) {
             New-Item -ItemType Directory -Path ([IO.Path]::GetDirectoryName($script:FixtureCopy)) -Force | Out-Null
             [IO.File]::WriteAllText($script:FixtureCopy, "inert fixture, not executable")
@@ -43,7 +43,7 @@ function Invoke-UsqueQuietChild {
         return $script:StageCode
     }
     if ($Arguments -like "--verify-quiet=*") {
-        Assert-QuietTest ($FilePath -eq (Get-UsqueInstalledHelperPath)) "verifier must use installed image"
+        Assert-QuietTest ($FilePath -eq (Get-GateInstalledHelperPath)) "verifier must use installed image"
         Assert-QuietTest ($script:Calls.Count -eq 2) "verification ran before staging finished"
     }
     else {
@@ -73,7 +73,7 @@ try {
         $script:Calls.Clear()
         $script:WorkerFinished = $false
         $script:WorkerCode = $code
-        $actual = Invoke-UsqueQuietUninstall
+        $actual = Invoke-GateQuietUninstall
         Assert-QuietTest ($actual -eq $code) "worker exit code $code was lost"
         Assert-QuietTest $script:WorkerFinished "launcher returned before worker finished"
         Assert-QuietTest (-not (Test-Path -LiteralPath $script:FixtureCopy)) "staged copy was left behind"
@@ -81,13 +81,13 @@ try {
 
     $script:StageCode = 5
     $script:Calls.Clear()
-    Assert-QuietTest ((Invoke-UsqueQuietUninstall) -eq 5) "staging failure became success"
+    Assert-QuietTest ((Invoke-GateQuietUninstall) -eq 5) "staging failure became success"
     Assert-QuietTest ($script:Calls.Count -eq 1) "failed staging started another process"
 
     $script:StageCode = 0
     $script:VerifyCode = 7
     $script:Calls.Clear()
-    Assert-QuietTest ((Invoke-UsqueQuietUninstall) -eq 7) "signature failure became success"
+    Assert-QuietTest ((Invoke-GateQuietUninstall) -eq 7) "signature failure became success"
     Assert-QuietTest ($script:Calls.Count -eq 2) "unverified worker was started"
 
     # Exercise the actual wait/exit-code wrapper with an inert system process.

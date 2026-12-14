@@ -12,7 +12,7 @@
 #include <string>
 #include <vector>
 
-namespace usque::proton {
+namespace gate::proton {
 inline int64_t Now() {
   return std::chrono::duration_cast<std::chrono::milliseconds>(
       std::chrono::system_clock::now().time_since_epoch()).count();
@@ -149,9 +149,9 @@ struct Handoff {
   unsigned version = 1, route_epoch = 0, proxy_port = 0;
   std::string proxy_username, proxy_password, proxy_nonce;
   std::string ProxyOrigin() const { return "http://127.0.0.1:"+std::to_string(proxy_port); }
-  std::string Probe(const std::string& path="probe") const { return "http://"+proxy_nonce+".usque-proton-proxy.invalid/"+path; }
-  std::string ProbeHttps() const { return "https://"+proxy_nonce+".usque-proton-proxy.invalid/"; }
-  std::string Ready(const Digest& sha) const { return "usque-proxy-ready://"+proxy_nonce+"/"+sha(proxy_password); }
+  std::string Probe(const std::string& path="probe") const { return "http://"+proxy_nonce+".gate-proton-proxy.invalid/"+path; }
+  std::string ProbeHttps() const { return "https://"+proxy_nonce+".gate-proton-proxy.invalid/"; }
+  std::string Ready(const Digest& sha) const { return "gate-proxy-ready://"+proxy_nonce+"/"+sha(proxy_password); }
   bool ProbeUrl(const std::string& candidate) const { return proxy_port && (candidate==Probe() || candidate==Probe("ready") || candidate==ProbeHttps()); }
   std::string NetworkFailure() const { return "{\"type\":\"GATE_VERIFICATION_NETWORK_FAILED\",\"route_epoch\":"+std::to_string(route_epoch)+"}"; }
 
@@ -317,5 +317,5 @@ inline bool CaptchaOnly(Handoff& h) {
 inline std::string CaptchaScript(const Handoff& h,const std::string& nonce) {
   return Script(h,"window.chrome.webview.postMessage(JSON.stringify({nonce:'"+nonce+"',message}));",true);
 }
-}  // namespace usque::proton
+}  // namespace gate::proton
 #endif

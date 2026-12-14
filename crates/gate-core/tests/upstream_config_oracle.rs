@@ -4,7 +4,7 @@
 //! `Config.SaveConfig` from a throwaway key pair (published fixed scalars, never
 //! registered with Cloudflare) and placeholder identifiers. Exporting what this
 //! crate parsed from it must reproduce the same bytes, so a file exported by
-//! Usque is exactly what upstream usque writes and reads.
+//! Gate is exactly what upstream gate writes and reads.
 
 use std::net::{Ipv4Addr, Ipv6Addr};
 

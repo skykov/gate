@@ -19,13 +19,13 @@ mod system_proxy;
 pub mod transaction;
 pub mod utun;
 
-pub const INSTALL_DIRECTORY: &str = "/Library/PrivilegedHelperTools/com.usque.agent";
-pub const STATE_DIRECTORY: &str = "/Library/Application Support/Usque/Agent";
-pub const SOCKET_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/control.sock";
-pub const ENGINE_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/gate-engine";
-pub const JOURNAL_PATH: &str = "/Library/Application Support/Usque/Agent/network.json";
-pub const INSTALL_RECORD_PATH: &str = "/Library/PrivilegedHelperTools/com.usque.agent/install.json";
-pub const RESOURCE_PATH: &str = "/Library/Application Support/Usque/Agent/resources.json";
+pub const INSTALL_DIRECTORY: &str = "/Library/PrivilegedHelperTools/com.gate.agent";
+pub const STATE_DIRECTORY: &str = "/Library/Application Support/Gate/Agent";
+pub const SOCKET_PATH: &str = "/Library/PrivilegedHelperTools/com.gate.agent/control.sock";
+pub const ENGINE_PATH: &str = "/Library/PrivilegedHelperTools/com.gate.agent/gate-engine";
+pub const JOURNAL_PATH: &str = "/Library/Application Support/Gate/Agent/network.json";
+pub const INSTALL_RECORD_PATH: &str = "/Library/PrivilegedHelperTools/com.gate.agent/install.json";
+pub const RESOURCE_PATH: &str = "/Library/Application Support/Gate/Agent/resources.json";
 pub const MACOS_PROTOCOL_VERSION: u32 = 1;
 // Approved for v0.4.0+ after external acceptance on both arm64 and x86_64.
 // No environment variable, GUI preference or install manifest can override it.
@@ -35,5 +35,5 @@ pub const RELEASE_APPROVED: bool = true;
 /// both helpers without executing them or relying on a mutable bundle plist.
 #[used]
 // SAFETY: this dedicated read-only Mach-O section contains one boolean byte.
-#[unsafe(link_section = "__TEXT,__usque_tun")]
+#[unsafe(link_section = "__TEXT,__gate_tun")]
 pub static TEST_TUN_ENABLED: bool = cfg!(feature = "macos-test-tun");

@@ -12,7 +12,7 @@
 #include <fstream>
 #include <iterator>
 
-namespace usque::setup {
+namespace gate::setup {
 namespace {
 struct Handle {
   HANDLE value = nullptr;
@@ -32,7 +32,7 @@ std::vector<BYTE> VerifiedCertificate(const std::wstring& path) {
   GUID action = WINTRUST_ACTION_GENERIC_VERIFY_V2;
   const LONG status = WinVerifyTrust(nullptr, &action, &trust);
   std::vector<BYTE> certificate;
-  // Usque's fixed pre-1.0 signer is self-signed. An untrusted root is allowed
+  // Gate's fixed pre-1.0 signer is self-signed. An untrusted root is allowed
   // only after Authenticode validation and exact certificate equality below.
   if (status == ERROR_SUCCESS || status == CERT_E_UNTRUSTEDROOT) {
     auto* provider = WTHelperProvDataFromStateData(trust.hWVTStateData);
@@ -111,7 +111,7 @@ bool UninstallDelegationAllowed() {
   PSID sid = reinterpret_cast<TOKEN_USER*>(user.data())->User.Sid;
   facts.service_identity = IsWellKnownSid(sid, WinLocalSystemSid) ||
       IsWellKnownSid(sid, WinLocalServiceSid) || IsWellKnownSid(sid, WinNetworkServiceSid);
-  return ::usque::setup::UninstallDelegationAllowed(facts);
+  return ::gate::setup::UninstallDelegationAllowed(facts);
 }
 
 bool SameVerifiedSigner(const std::wstring& file) {
@@ -139,13 +139,13 @@ ChildResult RunInstallerOptions(const std::wstring& file, bool query, bool deskt
   // Called only after successful MSI completion for the known install target.
   // Do not load or execute it: a reboot can still be required to replace it.
   // The shared shell API validates the path, user context and item ownership.
-  usque::shell::Command command;
-  command.mode = query ? usque::shell::CommandMode::kQuery : usque::shell::CommandMode::kApply;
-  command.desktop = desktop ? usque::shell::DesktopChoice::kCreate : usque::shell::DesktopChoice::kKeep;
-  command.startup = startup < 0 ? usque::shell::StartupChoice::kKeep : startup ?
-    usque::shell::StartupChoice::kEnable : usque::shell::StartupChoice::kDisable;
-  const auto result = usque::shell::ExecuteInstallerOptions(command, file);
-  return {static_cast<DWORD>(result.exit_code), usque::shell::ResultJson(result)};
+  gate::shell::Command command;
+  command.mode = query ? gate::shell::CommandMode::kQuery : gate::shell::CommandMode::kApply;
+  command.desktop = desktop ? gate::shell::DesktopChoice::kCreate : gate::shell::DesktopChoice::kKeep;
+  command.startup = startup < 0 ? gate::shell::StartupChoice::kKeep : startup ?
+    gate::shell::StartupChoice::kEnable : gate::shell::StartupChoice::kDisable;
+  const auto result = gate::shell::ExecuteInstallerOptions(command, file);
+  return {static_cast<DWORD>(result.exit_code), gate::shell::ResultJson(result)};
 }
 
 std::string ReadLicense() {
@@ -191,7 +191,7 @@ HRESULT SaveDetails(HWND owner, const std::string& contents) {
   DWORD flags = 0;
   dialog->GetOptions(&flags);
   dialog->SetOptions(flags | FOS_FORCEFILESYSTEM | FOS_OVERWRITEPROMPT | FOS_PATHMUSTEXIST);
-  dialog->SetFileName(L"usque-setup-details.txt");
+  dialog->SetFileName(L"gate-setup-details.txt");
   dialog->SetDefaultExtension(L"txt");
   result = dialog->Show(owner);
   if (SUCCEEDED(result)) {
@@ -217,4 +217,4 @@ HRESULT SaveDetails(HWND owner, const std::string& contents) {
   return result;
 }
 
-}  // namespace usque::setup
+}  // namespace gate::setup

@@ -60,7 +60,7 @@ skipped without an Agent observation. Kill Switch and interface DNS are
 expected only for TUN sessions; proxy-only sessions report Kill Switch as not
 applicable and skip the DNS path check.
 
-[diagnostics-contract.json](../proto/usque/diagnostics-contract.json) defines
+[diagnostics-contract.json](../proto/gate/diagnostics-contract.json) defines
 stable check IDs, failure/event codes, summary/remediation keys, evidence keys
 and fact tokens. [The generator](../tool/generate_diagnostics_contract.py)
 produces checked-in Rust, Kotlin and Dart projections; its freshness checks

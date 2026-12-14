@@ -508,7 +508,7 @@ mod tests {
     use serde_json::json;
 
     #[test]
-    #[ignore = "requires the private usque_nm_dns_fixture native target and dbus-daemon"]
+    #[ignore = "requires the private gate_nm_dns_fixture native target and dbus-daemon"]
     fn private_network_manager_bus_matches_public_ipv6_schema() {
         use std::{
             io::{BufRead, BufReader},

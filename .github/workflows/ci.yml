@@ -605,7 +605,7 @@ jobs:
         run: |
           & ./tool/test_windows_installer_authoring.ps1 `
             -Variant "${{ matrix.variant }}" `
-            -BootstrapperPath (Join-Path $env:RUNNER_TEMP "windows-bootstrapper-${{ matrix.variant }}/usque-setup.exe") `
+            -BootstrapperPath (Join-Path $env:RUNNER_TEMP "windows-bootstrapper-${{ matrix.variant }}/gate-setup.exe") `
             -OutputDirectory (Join-Path $env:RUNNER_TEMP "windows-authoring-${{ matrix.arch }}")
 
   gate:

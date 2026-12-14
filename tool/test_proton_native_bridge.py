@@ -127,7 +127,7 @@ run().then(value=>process.stdout.write(JSON.stringify(value))).catch(()=>{
 class NativeBridgeTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls) -> None:
-        cls.temporary = tempfile.TemporaryDirectory(prefix="usque-native-bridge-")
+        cls.temporary = tempfile.TemporaryDirectory(prefix="gate-native-bridge-")
         cls.addClassCleanup(cls.temporary.cleanup)
         directory = Path(cls.temporary.name)
         helper = directory / "script.cc"
@@ -137,12 +137,12 @@ class NativeBridgeTest(unittest.TestCase):
         helper.write_text(
             f"#include {json.dumps(str(header))}\n"
             "#include <iostream>\n"
-            "int main(int argc,char**){usque::proton::Handoff h;"
+            "int main(int argc,char**){gate::proton::Handoff h;"
             f"h.expires={EXPIRES_MS};h.digest={json.dumps(digest)};h.url={json.dumps(URL)};"
             'h.methods={"captcha","email"};if(argc>1){'
-            "if(!usque::proton::CaptchaOnly(h))return 2;"
-            f"std::cout<<usque::proton::CaptchaScript(h,{json.dumps(FIXTURE['nonce'])});"
-            "}else{std::cout<<usque::proton::Script(h,"
+            "if(!gate::proton::CaptchaOnly(h))return 2;"
+            f"std::cout<<gate::proton::CaptchaScript(h,{json.dumps(FIXTURE['nonce'])});"
+            "}else{std::cout<<gate::proton::Script(h,"
             + json.dumps(
                 "window.webkit.messageHandlers.proton.postMessage("
                 f"JSON.stringify({{nonce:'{FIXTURE['nonce']}',message}}));"

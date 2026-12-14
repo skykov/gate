@@ -6,7 +6,7 @@
 #include <string>
 #include <vector>
 
-namespace usque::setup {
+namespace gate::setup {
 
 std::wstring ModulePath();
 std::wstring RegistryString(HKEY root, const wchar_t* key, const wchar_t* name);
@@ -20,4 +20,4 @@ std::string ReadLicense();
 std::wstring SelectFolder(HWND owner, const std::wstring& initial);
 HRESULT SaveDetails(HWND owner, const std::string& contents);
 
-}  // namespace usque::setup
+}  // namespace gate::setup

@@ -23,7 +23,7 @@ pub(crate) fn export_secret_atomic(
         )
     })?;
     let mut temporary = tempfile::Builder::new()
-        .prefix(".usque-secret-")
+        .prefix(".gate-secret-")
         .tempfile_in(parent)?;
     temporary.write_all(secret.as_bytes())?;
     temporary.flush()?;

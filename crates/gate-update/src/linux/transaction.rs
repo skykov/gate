@@ -125,7 +125,7 @@ impl Store {
                     return Err(Error::Installation);
                 }
             }
-            let private = current == self.path("/var/lib/usque") || current == self.base();
+            let private = current == self.path("/var/lib/gate") || current == self.base();
             match fs::symlink_metadata(&current) {
                 Ok(metadata)
                     if metadata.is_dir()
@@ -1102,7 +1102,7 @@ mod tests {
     #[test]
     fn fresh_state_directories_are_private_without_changing_system_ancestors() {
         let (_root, store, stage) = fixture();
-        for path in [store.path("/var/lib/usque"), store.base(), stage] {
+        for path in [store.path("/var/lib/gate"), store.base(), stage] {
             assert_eq!(fs::metadata(path).unwrap().mode() & 0o777, 0o700);
         }
         assert_eq!(

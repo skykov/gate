@@ -1,4 +1,4 @@
-"""Generate deterministic platform assets from the user-supplied Usque icon.
+"""Generate deterministic platform assets from the user-supplied Gate icon.
 
 This intentionally uses Pillow rather than an image model: alpha edges, exact
 dimensions, and repeatability matter for application packaging. README banners
@@ -12,7 +12,7 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageMath
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCE = ROOT / "assets" / "branding" / "usque-app-icon.png"
+SOURCE = ROOT / "assets" / "branding" / "gate-icon.png"
 FLUTTER = ROOT / "apps" / "gate_gui"
 ORANGE = "#C2500C"
 INK = "#191C1E"
@@ -153,7 +153,7 @@ def save_android(source: Image.Image, monochrome: Image.Image) -> None:
         r"C:\Windows\Fonts\segoeui.ttf",
         14,
     )
-    draw.text((158, 56), "Usque", fill=ORANGE, font=title_font)
+    draw.text((158, 56), "Gate", fill=ORANGE, font=title_font)
     draw.text((160, 105), "Native WARP client", fill=INK, font=subtitle_font)
     # Notification bitmaps introduce all density folders. Keep the TV banner
     # complete in those folders too, rather than suppressing IconDensities.
@@ -200,12 +200,12 @@ def save_windows(source: Image.Image) -> None:
 def save_distribution_icons(source: Image.Image) -> None:
     branding = ROOT / "assets" / "branding"
     source.save(
-        branding / "usque-app-icon.ico",
+        branding / "gate-icon.ico",
         format="ICO",
         sizes=[(size, size) for size in (16, 24, 32, 48, 64, 128, 256)],
     )
     source.save(
-        branding / "usque-app-icon.icns",
+        branding / "gate-icon.icns",
         format="ICNS",
         sizes=[(size, size) for size in (16, 32, 64, 128, 256, 512, 1024)],
     )

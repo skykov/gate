@@ -81,17 +81,17 @@ and [macOS TUN Agent](MACOS_TUN_AGENT.md).
 
 ### Package names (v0.4.0)
 
-- `usque-v0.4.0-windows-x64-v2.exe`
-- `usque-v0.4.0-windows-arm64.exe`
-- `usque-v0.4.0-macos-arm64.dmg`
-- `usque-v0.4.0-macos-x86_64.dmg`
-- `usque-v0.4.0-android-arm64-v8a.apk`
-- `usque-v0.4.0-android-x86_64.apk`
-- `usque-v0.4.0-android-armeabi-v7a.apk`
-- `usque-v0.4.0-android-universal.apk`
+- `gate-v0.4.0-windows-x64-v2.exe`
+- `gate-v0.4.0-windows-arm64.exe`
+- `gate-v0.4.0-macos-arm64.dmg`
+- `gate-v0.4.0-macos-x86_64.dmg`
+- `gate-v0.4.0-android-arm64-v8a.apk`
+- `gate-v0.4.0-android-x86_64.apk`
+- `gate-v0.4.0-android-armeabi-v7a.apk`
+- `gate-v0.4.0-android-universal.apk`
 
-The release also includes `usque-v0.4.0-windows-x64-v2.msi` and
-`usque-v0.4.0-windows-arm64.msi` for Gate's in-app update flow. Use the EXE for
+The release also includes `gate-v0.4.0-windows-x64-v2.msi` and
+`gate-v0.4.0-windows-arm64.msi` for Gate's in-app update flow. Use the EXE for
 manual Windows installation. Linux AppImage/deb/rpm packages for amd64/arm64
 use the same version; the six filenames are listed in [Linux desktop](LINUX_DESKTOP.md#choose-and-verify-a-package).
 
@@ -110,7 +110,7 @@ downloaded. These commands inspect files without installing or running them.
 In PowerShell, open the folder containing the download and run:
 
 ```powershell
-$package = '.\usque-v0.4.0-windows-x64-v2.exe'
+$package = '.\gate-v0.4.0-windows-x64-v2.exe'
 Get-FileHash -LiteralPath $package -Algorithm SHA256
 ```
 
@@ -164,7 +164,7 @@ directory:
 
 ```powershell
 $apksignerPath = 'C:\path\to\Android\Sdk\build-tools\<version>\apksigner.bat'
-& $apksignerPath verify --verbose --print-certs '.\usque-v0.4.0-android-arm64-v8a.apk'
+& $apksignerPath verify --verbose --print-certs '.\gate-v0.4.0-android-arm64-v8a.apk'
 if ($LASTEXITCODE -ne 0) { throw 'APK signature verification failed.' }
 ```
 
