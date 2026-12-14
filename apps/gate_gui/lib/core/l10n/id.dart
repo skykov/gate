@@ -673,6 +673,17 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_event_queue_saturated': 'Antrean pengiriman mencapai kapasitas',
   'diag_event_disconnected': 'Terputus',
   'diag_event_failed': 'Koneksi gagal',
+  'diag_verdict_section': 'Penyebab paling mungkin',
+  'diag_verdict_no_problem': 'Tidak ada masalah yang ditemukan',
+  'diag_verdict_inconclusive': 'Pemeriksaan ini menguji terlalu sedikit untuk memutuskan',
+  'diag_verdict_secure_storage': 'Gate tidak dapat membaca data masuk tersimpan',
+  'diag_verdict_restore_incomplete': 'Koneksi sebelumnya hanya memulihkan sebagian pengaturan sistem',
+  'diag_verdict_mtu': 'Terowongan memakai ukuran paket lebih kecil',
+  'diag_verdict_quality': 'Koneksi lambat atau kehilangan paket',
+  'diag_verdict_reconnect_loop': 'Gate terus menyambung ulang',
+  'diag_verdict_migration': 'Koneksi tidak dapat pindah ke jalur yang lebih baik',
+  'diag_verdict_dns_direct': 'DNS terenkripsi tidak merespons',
+  'diag_verdict_proton': 'Proton tidak mempertahankan koneksi ini',
   'operation_failed':
       'Operasi tidak dapat diselesaikan. Coba lagi; jika masih gagal, buka Diagnostik dan ekspor bundel diagnostik untuk meminta bantuan.',
   'operation_timeout':

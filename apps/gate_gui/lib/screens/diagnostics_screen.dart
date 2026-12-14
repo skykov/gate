@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import '../models/diagnostics_models.dart';
+import '../core/diagnostic_reasoner.dart';
 import '../state/app_controller.dart';
 import '../widgets/common.dart';
 import '../widgets/desktop_shortcuts.dart';
@@ -54,6 +55,9 @@ class _DiagnosticsScreenState extends State<DiagnosticsScreen> {
   @override
   void initState() {
     super.initState();
+    // Compile the rule table off the UI isolate now, so the verdict section is
+    // on screen the moment the first run finishes rather than one frame later.
+    unawaited(DiagnosticRuleSet.ensureLoaded());
     controller.diagnostics.beginTimelineUpdates();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) {

@@ -671,6 +671,17 @@ const Map<String, String> kEnCatalog = <String, String>{
   'diag_event_queue_saturated': 'Send queue reached capacity',
   'diag_event_disconnected': 'Disconnected',
   'diag_event_failed': 'Connection failed',
+  'diag_verdict_section': 'Most likely cause',
+  'diag_verdict_no_problem': 'No problem was found',
+  'diag_verdict_inconclusive': 'This run tested too little to decide',
+  'diag_verdict_secure_storage': 'Gate cannot read its saved sign-in data',
+  'diag_verdict_restore_incomplete': 'A previous connection left the system partly restored',
+  'diag_verdict_mtu': 'The tunnel is using a smaller packet size',
+  'diag_verdict_quality': 'The connection is slow or lossy',
+  'diag_verdict_reconnect_loop': 'Gate keeps reconnecting',
+  'diag_verdict_migration': 'The connection could not move to a better path',
+  'diag_verdict_dns_direct': 'Encrypted DNS is not answering',
+  'diag_verdict_proton': 'Proton would not keep this connection',
   'operation_failed':
       'Could not complete the operation. Try again; if it still fails, open Diagnostics and export a diagnostic bundle for support.',
   'operation_timeout':

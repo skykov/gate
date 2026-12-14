@@ -81,14 +81,16 @@ jobs:
             test/vpn_gate_live_probe_test.dart test/vpn_gate_probe_port_test.dart \
             test/vpngate_test.dart test/localization_coverage_test.dart \
             test/update_downloader_test.dart test/gui_log_test.dart \
-            test/windows_paths_test.dart test/user_facing_errors_test.dart
+            test/windows_paths_test.dart test/user_facing_errors_test.dart \
+            test/diagnostic_reasoner_test.dart
           flutter --suppress-analytics analyze --no-pub \
             lib/services/vpn_gate_live_probe.dart lib/widgets/vpn_gate_server_row.dart \
             lib/screens/vpn_gate_chain_editor.dart lib/models/vpngate_models.dart \
             lib/core/l10n/gate_live.dart lib/core/app_strings.dart \
             lib/screens/user_guide_screen.dart lib/services/update_downloader.dart \
             lib/core/gui_log.dart lib/core/windows_paths.dart lib/state/app_controller.dart \
-            lib/core/user_facing_errors.dart
+            lib/core/user_facing_errors.dart lib/core/diagnostic_facts.dart \
+            lib/core/diagnostic_reasoner.dart lib/widgets/diagnostics/diagnostic_verdict_panel.dart
       - name: Core VPN Gate regression tests
         run: |
           rustup toolchain install 1.97.1 --profile minimal

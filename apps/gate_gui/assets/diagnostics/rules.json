@@ -1,0 +1,1088 @@
+{
+  "schema_version": 1,
+  "notes": [
+    "One row per known way Gate fails, ordered by how specific it is.",
+    "when: every test must hold. any: at least one must hold. none: none may hold.",
+    "A test is a fact and a comparison. Facts come from the report the engine",
+    "already produced: check:<id> (0 skipped, 1 passed, 2 warning, 3 failed),",
+    "code:<FAILURE_CODE> (occurrences), event:<timeline type>, evidence:<key>",
+    "(the number a check measured), tok:<key>=<token>, metric:<name>,",
+    "summary:<name>, platform and mode. title_code reuses the failure title the",
+    "banner shows; title_key is used only when no single code owns the situation.",
+    "action is a remediation token from diagnostics-contract.json."
+  ],
+  "rules": [
+    {
+      "id": "app_data_not_writable",
+      "priority": 1000,
+      "severity": "critical",
+      "confidence": 0.95,
+      "title_code": "APP_DATA_UNAVAILABLE",
+      "action": "restore_platform_state",
+      "checks": [
+        "engine.configuration"
+      ],
+      "when": [
+        "code:APP_DATA_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "engine_control_channel_down",
+      "priority": 990,
+      "severity": "critical",
+      "confidence": 0.95,
+      "title_code": "ENGINE_UNAVAILABLE",
+      "action": "retry",
+      "checks": [
+        "engine.control_channel"
+      ],
+      "when": [
+        "check:engine.control_channel>=3"
+      ]
+    },
+    {
+      "id": "engine_event_stream_down",
+      "priority": 985,
+      "severity": "error",
+      "confidence": 0.9,
+      "title_code": "ENGINE_UNAVAILABLE",
+      "action": "retry",
+      "checks": [
+        "engine.event_stream"
+      ],
+      "when": [
+        "check:engine.event_stream>=3"
+      ],
+      "none": [
+        "check:engine.control_channel>=3"
+      ]
+    },
+    {
+      "id": "engine_never_started",
+      "priority": 980,
+      "severity": "critical",
+      "confidence": 0.9,
+      "title_code": "ENGINE_START_FAILED",
+      "action": "retry",
+      "checks": [
+        "engine.control_channel"
+      ],
+      "when": [
+        "code:ENGINE_START_FAILED"
+      ],
+      "any": [
+        "check:engine.control_channel>=3",
+        "summary:failed>=1"
+      ]
+    },
+    {
+      "id": "engine_start_timed_out",
+      "priority": 975,
+      "severity": "error",
+      "confidence": 0.85,
+      "title_code": "ENGINE_START_TIMEOUT",
+      "action": "retry",
+      "checks": [
+        "engine.control_channel"
+      ],
+      "when": [
+        "code:ENGINE_START_TIMEOUT"
+      ]
+    },
+    {
+      "id": "app_configuration_rejected",
+      "priority": 970,
+      "severity": "error",
+      "confidence": 0.9,
+      "title_code": "CONFIGURATION_INVALID",
+      "action": "review_configuration",
+      "checks": [
+        "engine.configuration"
+      ],
+      "when": [
+        "code:CONFIGURATION_INVALID"
+      ]
+    },
+    {
+      "id": "secure_storage_metadata_unreadable",
+      "priority": 965,
+      "severity": "warning",
+      "confidence": 0.8,
+      "title_key": "diag_verdict_secure_storage",
+      "action": "restore_platform_state",
+      "checks": [
+        "engine.secure_storage_metadata"
+      ],
+      "when": [
+        "check:engine.secure_storage_metadata>=2"
+      ]
+    },
+    {
+      "id": "local_proxy_port_taken",
+      "priority": 960,
+      "severity": "warning",
+      "confidence": 0.9,
+      "title_code": "PROXY_PORT_IN_USE",
+      "action": "review_configuration",
+      "checks": [
+        "frontend.socks_port",
+        "frontend.http_port"
+      ],
+      "any": [
+        "check:frontend.socks_port>=3",
+        "check:frontend.http_port>=3"
+      ],
+      "none": [
+        "code:PROXY_PORT_IN_USE"
+      ]
+    },
+    {
+      "id": "local_proxy_port_taken_by_code",
+      "priority": 958,
+      "severity": "warning",
+      "confidence": 0.95,
+      "title_code": "PROXY_PORT_IN_USE",
+      "action": "review_configuration",
+      "checks": [
+        "frontend.socks_port"
+      ],
+      "when": [
+        "code:PROXY_PORT_IN_USE"
+      ]
+    },
+    {
+      "id": "system_proxy_left_behind",
+      "priority": 955,
+      "severity": "warning",
+      "confidence": 0.85,
+      "title_code": "SYSTEM_PROXY_STALE",
+      "action": "restore_platform_state",
+      "checks": [
+        "frontend.system_proxy_state",
+        "protection.recovery_journal"
+      ],
+      "when": [
+        "code:SYSTEM_PROXY_STALE"
+      ],
+      "any": [
+        "check:frontend.system_proxy_state>=2",
+        "check:protection.recovery_journal>=2"
+      ]
+    },
+    {
+      "id": "system_proxy_state_mismatch",
+      "priority": 950,
+      "severity": "warning",
+      "confidence": 0.8,
+      "title_code": "SYSTEM_PROXY_STATE_MISMATCH",
+      "action": "restore_platform_state",
+      "checks": [
+        "frontend.system_proxy_state"
+      ],
+      "when": [
+        "code:SYSTEM_PROXY_STATE_MISMATCH"
+      ]
+    },
+    {
+      "id": "no_physical_network",
+      "priority": 945,
+      "severity": "critical",
+      "confidence": 0.95,
+      "title_code": "PHYSICAL_IPV4_UNAVAILABLE",
+      "action": "check_physical_network",
+      "checks": [
+        "physical.network_present"
+      ],
+      "when": [
+        "check:physical.network_present>=3"
+      ]
+    },
+    {
+      "id": "no_ipv4_route",
+      "priority": 940,
+      "severity": "error",
+      "confidence": 0.9,
+      "title_code": "PHYSICAL_IPV4_UNAVAILABLE",
+      "action": "check_physical_network",
+      "checks": [
+        "physical.ipv4_route"
+      ],
+      "when": [
+        "check:physical.ipv4_route>=3"
+      ],
+      "none": [
+        "check:physical.network_present>=3"
+      ]
+    },
+    {
+      "id": "ipv6_only_network",
+      "priority": 935,
+      "severity": "warning",
+      "confidence": 0.8,
+      "title_code": "PHYSICAL_IPV6_UNAVAILABLE",
+      "action": "check_physical_network",
+      "checks": [
+        "physical.ipv4_route",
+        "physical.ipv6_route"
+      ],
+      "when": [
+        "check:physical.ipv4_route>=2",
+        "check:physical.ipv6_route<=1"
+      ],
+      "none": [
+        "code:PHYSICAL_IPV4_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "dns_unavailable_on_host",
+      "priority": 930,
+      "severity": "error",
+      "confidence": 0.9,
+      "title_code": "PHYSICAL_DNS_UNAVAILABLE",
+      "action": "check_physical_network",
+      "checks": [
+        "physical.dns_available"
+      ],
+      "when": [
+        "check:physical.dns_available>=3"
+      ]
+    },
+    {
+      "id": "network_changed_mid_attempt",
+      "priority": 925,
+      "severity": "warning",
+      "confidence": 0.7,
+      "title_code": "PHYSICAL_NETWORK_CHANGED",
+      "action": "retry",
+      "checks": [
+        "physical.network_generation"
+      ],
+      "when": [
+        "code:PHYSICAL_NETWORK_CHANGED"
+      ],
+      "any": [
+        "event:network_changed",
+        "metric:network_changes>=1"
+      ]
+    },
+    {
+      "id": "quic_blocked_udp",
+      "priority": 920,
+      "severity": "warning",
+      "confidence": 0.9,
+      "title_code": "H3_UDP_UNREACHABLE",
+      "action": "try_http2",
+      "checks": [
+        "transport.h3_connect",
+        "transport.h2_tcp"
+      ],
+      "when": [
+        "code:H3_UDP_UNREACHABLE",
+        "check:transport.h2_tcp<=1"
+      ]
+    },
+    {
+      "id": "quic_handshake_timed_out",
+      "priority": 915,
+      "severity": "warning",
+      "confidence": 0.85,
+      "title_code": "H3_HANDSHAKE_TIMEOUT",
+      "action": "try_http2",
+      "checks": [
+        "transport.h3_connect"
+      ],
+      "when": [
+        "code:H3_HANDSHAKE_TIMEOUT"
+      ]
+    },
+    {
+      "id": "quic_protocol_rejected",
+      "priority": 910,
+      "severity": "warning",
+      "confidence": 0.8,
+      "title_code": "H3_PROTOCOL_ERROR",
+      "action": "try_http2",
+      "checks": [
+        "transport.h3_connect"
+      ],
+      "when": [
+        "code:H3_PROTOCOL_ERROR"
+      ]
+    },
+    {
+      "id": "h3_fell_back_to_tcp",
+      "priority": 905,
+      "severity": "info",
+      "confidence": 0.9,
+      "title_key": "diag_verdict_quality",
+      "action": "http2_fallback_active",
+      "checks": [
+        "transport.fallback_policy",
+        "transport.h2_tcp"
+      ],
+      "when": [
+        "event:fallback_started",
+        "check:transport.h2_tcp<=1"
+      ],
+      "none": [
+        "code:H3_UDP_UNREACHABLE"
+      ]
+    },
+    {
+      "id": "http2_tcp_refused",
+      "priority": 900,
+      "severity": "error",
+      "confidence": 0.85,
+      "title_code": "H2_TCP_CONNECT_FAILED",
+      "action": "check_physical_network",
+      "checks": [
+        "transport.h2_tcp"
+      ],
+      "when": [
+        "code:H2_TCP_CONNECT_FAILED"
+      ]
+    },
+    {
+      "id": "tls_interception",
+      "priority": 895,
+      "severity": "critical",
+      "confidence": 0.75,
+      "title_code": "H2_TLS_FAILED",
+      "action": "export_diagnostics",
+      "checks": [
+        "transport.h2_tls"
+      ],
+      "when": [
+        "code:H2_TLS_FAILED"
+      ],
+      "any": [
+        "code:ENDPOINT_PIN_MISMATCH",
+        "event:pin_refresh_failed"
+      ]
+    },
+    {
+      "id": "http2_stream_closed",
+      "priority": 890,
+      "severity": "warning",
+      "confidence": 0.75,
+      "title_code": "H2_STREAM_CLOSED",
+      "action": "retry",
+      "checks": [
+        "transport.h2_connect"
+      ],
+      "when": [
+        "code:H2_STREAM_CLOSED"
+      ]
+    },
+    {
+      "id": "http2_connect_rejected",
+      "priority": 885,
+      "severity": "error",
+      "confidence": 0.8,
+      "title_code": "H2_CONNECT_REJECTED",
+      "action": "export_diagnostics",
+      "checks": [
+        "transport.h2_connect"
+      ],
+      "when": [
+        "code:H2_CONNECT_REJECTED"
+      ]
+    },
+    {
+      "id": "endpoint_pin_changed",
+      "priority": 880,
+      "severity": "critical",
+      "confidence": 0.85,
+      "title_code": "ENDPOINT_PIN_MISMATCH",
+      "action": "refresh_or_replace_identity",
+      "checks": [
+        "transport.endpoint_pin"
+      ],
+      "when": [
+        "code:ENDPOINT_PIN_MISMATCH"
+      ]
+    },
+    {
+      "id": "endpoint_pin_refresh_failed",
+      "priority": 878,
+      "severity": "error",
+      "confidence": 0.8,
+      "title_code": "ENDPOINT_PIN_REFRESH_FAILED",
+      "action": "export_diagnostics",
+      "checks": [
+        "transport.endpoint_pin"
+      ],
+      "when": [
+        "code:ENDPOINT_PIN_REFRESH_FAILED"
+      ]
+    },
+    {
+      "id": "endpoint_pin_retry_failed",
+      "priority": 876,
+      "severity": "error",
+      "confidence": 0.8,
+      "title_code": "ENDPOINT_PIN_RETRY_FAILED",
+      "action": "export_diagnostics",
+      "checks": [
+        "transport.endpoint_pin"
+      ],
+      "when": [
+        "code:ENDPOINT_PIN_RETRY_FAILED"
+      ]
+    },
+    {
+      "id": "identity_rejected",
+      "priority": 870,
+      "severity": "critical",
+      "confidence": 0.9,
+      "title_code": "IDENTITY_INVALID",
+      "action": "refresh_or_replace_identity",
+      "checks": [
+        "engine.configuration"
+      ],
+      "when": [
+        "code:IDENTITY_INVALID"
+      ]
+    },
+    {
+      "id": "authentication_rejected",
+      "priority": 868,
+      "severity": "critical",
+      "confidence": 0.9,
+      "title_code": "AUTHENTICATION_FAILED",
+      "action": "refresh_or_replace_identity",
+      "checks": [
+        "engine.configuration"
+      ],
+      "when": [
+        "code:AUTHENTICATION_FAILED"
+      ]
+    },
+    {
+      "id": "connect_ip_refused",
+      "priority": 860,
+      "severity": "error",
+      "confidence": 0.85,
+      "title_code": "CONNECT_IP_REJECTED",
+      "action": "review_configuration",
+      "checks": [
+        "transport.h2_connect",
+        "transport.h3_connect"
+      ],
+      "when": [
+        "code:CONNECT_IP_REJECTED"
+      ]
+    },
+    {
+      "id": "every_transport_failed",
+      "priority": 855,
+      "severity": "critical",
+      "confidence": 0.9,
+      "title_code": "ALL_TRANSPORTS_FAILED",
+      "action": "export_diagnostics",
+      "checks": [
+        "transport.h3_connect",
+        "transport.h2_tcp",
+        "transport.h2_tls"
+      ],
+      "when": [
+        "code:ALL_TRANSPORTS_FAILED"
+      ],
+      "any": [
+        "summary:failed>=2",
+        "check:transport.h2_tcp>=3"
+      ]
+    },
+    {
+      "id": "tunnel_has_no_address",
+      "priority": 850,
+      "severity": "error",
+      "confidence": 0.9,
+      "title_code": "TUN_ADDRESS_MISSING",
+      "action": "restore_platform_state",
+      "checks": [
+        "tunnel.address_assignment"
+      ],
+      "when": [
+        "code:TUN_ADDRESS_MISSING"
+      ],
+      "any": [
+        "check:tunnel.address_assignment>=3",
+        "code:ADDRESS_ASSIGNMENT_INVALID"
+      ]
+    },
+    {
+      "id": "routes_not_installed",
+      "priority": 845,
+      "severity": "error",
+      "confidence": 0.85,
+      "title_code": "ROUTE_APPLY_FAILED",
+      "action": "restore_platform_state",
+      "checks": [
+        "tunnel.routes",
+        "protection.route_ownership"
+      ],
+      "when": [
+        "code:ROUTE_APPLY_FAILED"
+      ],
+      "any": [
+        "check:tunnel.routes>=2",
+        "check:protection.route_ownership>=2"
+      ]
+    },
+    {
+      "id": "dns_not_applied",
+      "priority": 840,
+      "severity": "error",
+      "confidence": 0.85,
+      "title_code": "DNS_APPLY_FAILED",
+      "action": "restore_platform_state",
+      "checks": [
+        "tunnel.dns",
+        "protection.dns_path"
+      ],
+      "when": [
+        "code:DNS_APPLY_FAILED"
+      ],
+      "any": [
+        "check:tunnel.dns>=2",
+        "check:protection.dns_path>=2"
+      ]
+    },
+    {
+      "id": "kill_switch_not_applied",
+      "priority": 835,
+      "severity": "warning",
+      "confidence": 0.8,
+      "title_code": "KILL_SWITCH_APPLY_FAILED",
+      "action": "restore_platform_state",
+      "checks": [
+        "protection.kill_switch"
+      ],
+      "when": [
+        "code:KILL_SWITCH_APPLY_FAILED"
+      ]
+    },
+    {
+      "id": "kill_switch_state_mismatch",
+      "priority": 830,
+      "severity": "warning",
+      "confidence": 0.75,
+      "title_code": "KILL_SWITCH_STATE_MISMATCH",
+      "action": "restore_platform_state",
+      "checks": [
+        "protection.kill_switch"
+      ],
+      "when": [
+        "code:KILL_SWITCH_STATE_MISMATCH"
+      ]
+    },
+    {
+      "id": "platform_state_still_restoring",
+      "priority": 825,
+      "severity": "warning",
+      "confidence": 0.9,
+      "title_code": "PLATFORM_RECOVERY_PENDING",
+      "action": "restore_platform_state",
+      "checks": [
+        "protection.recovery_journal"
+      ],
+      "when": [
+        "code:PLATFORM_RECOVERY_PENDING"
+      ],
+      "any": [
+        "check:protection.recovery_journal>=2",
+        "code:ROUTE_RESTORE_INCOMPLETE",
+        "code:DNS_RESTORE_INCOMPLETE"
+      ]
+    },
+    {
+      "id": "recovery_journal_stale",
+      "priority": 820,
+      "severity": "warning",
+      "confidence": 0.7,
+      "title_key": "diag_verdict_restore_incomplete",
+      "action": "restore_platform_state",
+      "checks": [
+        "protection.recovery_journal"
+      ],
+      "when": [
+        "check:protection.recovery_journal>=2",
+        "tok:recovery_sample_status=stale"
+      ]
+    },
+    {
+      "id": "first_packet_never_left",
+      "priority": 815,
+      "severity": "error",
+      "confidence": 0.85,
+      "title_code": "PACKET_SEND_FAILED",
+      "action": "run_deep_diagnostics",
+      "checks": [
+        "tunnel.first_packet"
+      ],
+      "when": [
+        "check:tunnel.first_packet>=3"
+      ],
+      "any": [
+        "code:PACKET_SEND_FAILED",
+        "code:PACKET_SEND_TIMEOUT"
+      ],
+      "none": [
+        "event:first_packet_sent"
+      ]
+    },
+    {
+      "id": "no_reply_from_peer",
+      "priority": 810,
+      "severity": "error",
+      "confidence": 0.85,
+      "title_code": "PACKET_RECEIVE_STALLED",
+      "action": "run_deep_diagnostics",
+      "checks": [
+        "tunnel.first_packet"
+      ],
+      "when": [
+        "event:first_packet_sent"
+      ],
+      "any": [
+        "code:PACKET_RECEIVE_STALLED",
+        "code:PACKET_RECEIVE_FAILED"
+      ],
+      "none": [
+        "event:first_packet_received"
+      ]
+    },
+    {
+      "id": "mtu_black_hole",
+      "priority": 805,
+      "severity": "warning",
+      "confidence": 0.85,
+      "title_code": "PMTU_REVALIDATION_EXHAUSTED",
+      "action": "try_http2",
+      "checks": [
+        "quality.pmtu"
+      ],
+      "when": [
+        "code:PMTU_REVALIDATION_EXHAUSTED"
+      ],
+      "any": [
+        "evidence:pmtu_failures>=3",
+        "event:pmtu_revalidation_failed"
+      ]
+    },
+    {
+      "id": "mtu_below_default",
+      "priority": 800,
+      "severity": "info",
+      "confidence": 0.7,
+      "title_key": "diag_verdict_mtu",
+      "action": "inspect_platform_state",
+      "checks": [
+        "quality.pmtu"
+      ],
+      "when": [
+        "evidence:pmtu_bytes>0",
+        "evidence:pmtu_bytes<=1280"
+      ],
+      "none": [
+        "code:PMTU_REVALIDATION_EXHAUSTED"
+      ]
+    },
+    {
+      "id": "socket_protection_broken",
+      "priority": 795,
+      "severity": "error",
+      "confidence": 0.85,
+      "title_code": "SOCKET_PROTECTION_FAILED",
+      "action": "restore_platform_state",
+      "checks": [
+        "protection.route_ownership"
+      ],
+      "when": [
+        "code:SOCKET_PROTECTION_FAILED"
+      ]
+    },
+    {
+      "id": "socket_affinity_broken",
+      "priority": 790,
+      "severity": "warning",
+      "confidence": 0.8,
+      "title_code": "SOCKET_AFFINITY_INVALID",
+      "action": "check_physical_network",
+      "checks": [
+        "physical.network_generation"
+      ],
+      "when": [
+        "code:SOCKET_AFFINITY_INVALID"
+      ]
+    },
+    {
+      "id": "send_queue_saturated",
+      "priority": 785,
+      "severity": "warning",
+      "confidence": 0.85,
+      "title_code": "SEND_QUEUE_FULL",
+      "action": "generate_tunnel_traffic",
+      "checks": [
+        "quality.queue_pressure"
+      ],
+      "when": [
+        "code:SEND_QUEUE_FULL"
+      ],
+      "any": [
+        "evidence:queue_drops>=1",
+        "metric:queue_drops>=1",
+        "event:queue_saturated"
+      ]
+    },
+    {
+      "id": "queue_pressure_high",
+      "priority": 780,
+      "severity": "warning",
+      "confidence": 0.6,
+      "title_key": "diag_verdict_quality",
+      "action": "generate_tunnel_traffic",
+      "checks": [
+        "quality.queue_pressure"
+      ],
+      "when": [
+        "evidence:queue_percent>=60"
+      ],
+      "none": [
+        "code:SEND_QUEUE_FULL"
+      ]
+    },
+    {
+      "id": "packet_loss_visible",
+      "priority": 775,
+      "severity": "warning",
+      "confidence": 0.7,
+      "title_key": "diag_verdict_quality",
+      "action": "generate_tunnel_traffic",
+      "checks": [
+        "quality.packet_loss"
+      ],
+      "when": [
+        "evidence:loss_basis_points>=200"
+      ]
+    },
+    {
+      "id": "rtt_too_high",
+      "priority": 770,
+      "severity": "info",
+      "confidence": 0.6,
+      "title_key": "diag_verdict_quality",
+      "action": "inspect_platform_state",
+      "checks": [
+        "quality.rtt"
+      ],
+      "when": [
+        "evidence:rtt_ms>=400"
+      ]
+    },
+    {
+      "id": "reconnect_storm",
+      "priority": 765,
+      "severity": "warning",
+      "confidence": 0.75,
+      "title_key": "diag_verdict_reconnect_loop",
+      "action": "export_diagnostics",
+      "checks": [
+        "frontend.socks_port",
+        "transport.h2_tcp"
+      ],
+      "when": [
+        "metric:reconnects>=3"
+      ],
+      "any": [
+        "event:reconnect_scheduled",
+        "event:disconnected"
+      ],
+      "none": [
+        "check:physical.network_present>=3"
+      ]
+    },
+    {
+      "id": "migration_failed",
+      "priority": 760,
+      "severity": "warning",
+      "confidence": 0.7,
+      "title_key": "diag_verdict_migration",
+      "action": "retry",
+      "checks": [
+        "transport.migration_capability"
+      ],
+      "when": [
+        "event:migration_failed"
+      ],
+      "any": [
+        "evidence:migration_failures>=1",
+        "check:transport.migration_capability>=2"
+      ]
+    },
+    {
+      "id": "h2_only_path",
+      "priority": 755,
+      "severity": "info",
+      "confidence": 0.8,
+      "title_key": "diag_verdict_quality",
+      "action": "h3_not_active",
+      "checks": [
+        "transport.h3_connect",
+        "transport.h2_tcp"
+      ],
+      "when": [
+        "check:transport.h3_connect>=2",
+        "check:transport.h2_tcp<=1"
+      ],
+      "none": [
+        "code:H3_UDP_UNREACHABLE",
+        "code:H3_HANDSHAKE_TIMEOUT"
+      ]
+    },
+    {
+      "id": "direct_dns_degraded",
+      "priority": 750,
+      "severity": "warning",
+      "confidence": 0.65,
+      "title_key": "diag_verdict_dns_direct",
+      "action": "restore_platform_state",
+      "checks": [
+        "dns.direct_encrypted_runtime_state"
+      ],
+      "when": [
+        "event:direct_dns_degraded"
+      ],
+      "any": [
+        "evidence:dns_failures>=1",
+        "evidence:dns_timeouts>=1"
+      ]
+    },
+    {
+      "id": "plaintext_dns_fallback",
+      "priority": 748,
+      "severity": "warning",
+      "confidence": 0.6,
+      "title_key": "diag_verdict_dns_direct",
+      "action": "review_configuration",
+      "checks": [
+        "dns.direct_encrypted_configuration"
+      ],
+      "when": [
+        "tok:=plaintext_fallback"
+      ]
+    },
+    {
+      "id": "l4_session_failed",
+      "priority": 745,
+      "severity": "error",
+      "confidence": 0.7,
+      "title_code": "L4_SESSION_UNAVAILABLE",
+      "action": "export_diagnostics",
+      "checks": [
+        "transport.h2_connect"
+      ],
+      "any": [
+        "code:L4_SESSION_UNAVAILABLE",
+        "code:L4_CONNECT_REJECTED",
+        "code:L4_CONNECT_TIMEOUT",
+        "code:L4_PROTOCOL_ERROR"
+      ]
+    },
+    {
+      "id": "l4_resource_exhausted",
+      "priority": 742,
+      "severity": "warning",
+      "confidence": 0.6,
+      "title_code": "L4_RESOURCE_EXHAUSTED",
+      "action": "retry",
+      "checks": [
+        "tunnel.first_packet"
+      ],
+      "any": [
+        "code:L4_RESOURCE_EXHAUSTED",
+        "code:L4_DNS_FAILED"
+      ]
+    },
+    {
+      "id": "proton_authentication_failed",
+      "priority": 740,
+      "severity": "error",
+      "confidence": 0.9,
+      "action": "review_proton_account",
+      "checks": [
+        "transport.h2_tls"
+      ],
+      "when": [
+        "code:PROTON_AUTHENTICATION_FAILED"
+      ],
+      "title_key": "diag_verdict_proton"
+    },
+    {
+      "id": "proton_server_restricted",
+      "priority": 738,
+      "severity": "warning",
+      "confidence": 0.85,
+      "action": "retry_proton_connection",
+      "checks": [
+        "transport.h2_connect"
+      ],
+      "any": [
+        "code:PROTON_SERVER_RESTRICTED",
+        "code:PROTON_POLICY_RESTRICTED",
+        "code:PROTON_SERVER_FAILED"
+      ],
+      "title_key": "diag_verdict_proton"
+    },
+    {
+      "id": "proton_rate_limited",
+      "priority": 736,
+      "severity": "warning",
+      "confidence": 0.85,
+      "action": "retry_proton_connection",
+      "checks": [
+        "transport.h2_connect"
+      ],
+      "when": [
+        "code:PROTON_RATE_LIMITED"
+      ],
+      "title_key": "diag_verdict_proton"
+    },
+    {
+      "id": "proton_certificate_rejected",
+      "priority": 734,
+      "severity": "error",
+      "confidence": 0.8,
+      "action": "export_diagnostics",
+      "checks": [
+        "transport.h2_tls"
+      ],
+      "any": [
+        "code:PROTON_CERTIFICATE_FAILED",
+        "code:PROTON_PROTOCOL_FAILED",
+        "code:PROTON_TRANSPORT_FAILED"
+      ],
+      "title_key": "diag_verdict_proton"
+    },
+    {
+      "id": "proton_session_limit",
+      "priority": 732,
+      "severity": "warning",
+      "confidence": 0.8,
+      "action": "review_proton_account",
+      "checks": [
+        "transport.h2_connect"
+      ],
+      "any": [
+        "code:PROTON_SESSION_LIMIT",
+        "code:PROTON_KEY_REUSED"
+      ],
+      "title_key": "diag_verdict_proton"
+    },
+    {
+      "id": "diagnostic_dependency_missing",
+      "priority": 730,
+      "severity": "info",
+      "confidence": 0.95,
+      "title_code": "DIAGNOSTIC_DEPENDENCY_FAILED",
+      "action": "resolve_dependency",
+      "checks": [
+        "engine.control_channel"
+      ],
+      "when": [
+        "code:DIAGNOSTIC_DEPENDENCY_FAILED"
+      ]
+    },
+    {
+      "id": "deep_mode_needs_disconnected",
+      "priority": 728,
+      "severity": "info",
+      "confidence": 0.9,
+      "title_code": "DIAGNOSTIC_ALREADY_RUNNING",
+      "action": "active_probe_requires_disconnected_deep_mode",
+      "checks": [
+        "transport.h3_path_validation_probe"
+      ],
+      "when": [
+        "tok:=probe_cleanup_unconfirmed"
+      ],
+      "none": [
+        "mode:deep"
+      ]
+    },
+    {
+      "id": "linux_platform_unsupported",
+      "priority": 726,
+      "severity": "warning",
+      "confidence": 0.85,
+      "title_code": "LINUX_PLATFORM_FAILED",
+      "action": "platform_capability_unavailable",
+      "checks": [
+        "protection.kill_switch"
+      ],
+      "when": [
+        "code:LINUX_PLATFORM_FAILED"
+      ]
+    },
+    {
+      "id": "vpn_service_not_connected",
+      "priority": 724,
+      "severity": "warning",
+      "confidence": 0.8,
+      "title_code": "VPN_SERVICE_UNAVAILABLE",
+      "action": "retry",
+      "checks": [
+        "engine.control_channel"
+      ],
+      "when": [
+        "code:VPN_SERVICE_UNAVAILABLE"
+      ]
+    },
+    {
+      "id": "agent_unreachable",
+      "priority": 722,
+      "severity": "error",
+      "confidence": 0.8,
+      "title_code": "AGENT_UNREACHABLE",
+      "action": "resolve_dependency",
+      "checks": [
+        "engine.capabilities"
+      ],
+      "when": [
+        "code:AGENT_UNREACHABLE"
+      ]
+    },
+    {
+      "id": "everything_passed",
+      "priority": 1,
+      "severity": "info",
+      "confidence": 0.9,
+      "title_key": "diag_verdict_no_problem",
+      "action": "none",
+      "checks": [],
+      "when": [
+        "summary:failed<=0",
+        "summary:warnings<=0"
+      ],
+      "none": [
+        "summary:skipped>=3"
+      ]
+    },
+    {
+      "id": "only_skips_remain",
+      "priority": 0,
+      "severity": "info",
+      "confidence": 0.5,
+      "title_key": "diag_verdict_inconclusive",
+      "action": "run_deep_diagnostics",
+      "checks": [],
+      "when": [
+        "summary:skipped>=3"
+      ],
+      "none": [
+        "summary:failed>=1"
+      ]
+    }
+  ]
+}

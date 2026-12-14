@@ -685,6 +685,17 @@ const Map<String, String> kNlCatalog = <String, String>{
       'De verzendwachtrij heeft de capaciteit bereikt',
   'diag_event_disconnected': 'Verbinding verbroken',
   'diag_event_failed': 'Verbinding mislukt',
+  'diag_verdict_section': 'Meest waarschijnlijke oorzaak',
+  'diag_verdict_no_problem': 'Er is geen probleem gevonden',
+  'diag_verdict_inconclusive': 'Deze controle testte te weinig om te beslissen',
+  'diag_verdict_secure_storage': 'Gate kan je opgeslagen inloggegevens niet lezen',
+  'diag_verdict_restore_incomplete': 'Een eerdere verbinding heeft het systeem maar deels hersteld',
+  'diag_verdict_mtu': 'De tunnel gebruikt een kleinere pakketgrootte',
+  'diag_verdict_quality': 'De verbinding is traag of verliest pakketten',
+  'diag_verdict_reconnect_loop': 'Gate maakt steeds opnieuw verbinding',
+  'diag_verdict_migration': 'De verbinding kon niet naar een betere route overstappen',
+  'diag_verdict_dns_direct': 'Versleutelde DNS antwoordt niet',
+  'diag_verdict_proton': 'Proton hield deze verbinding niet in stand',
   'operation_failed':
       'De bewerking kon niet worden voltooid. Probeer het opnieuw; open bij aanhoudende problemen Diagnostiek en exporteer een diagnostisch pakket voor ondersteuning.',
   'operation_timeout':

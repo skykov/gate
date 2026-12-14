@@ -665,6 +665,17 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_event_queue_saturated': 'คิวส่งถึงขีดความจุแล้ว',
   'diag_event_disconnected': 'ตัดการเชื่อมต่อแล้ว',
   'diag_event_failed': 'การเชื่อมต่อล้มเหลว',
+  'diag_verdict_section': 'สาเหตุที่เป็นไปได้มากที่สุด',
+  'diag_verdict_no_problem': 'ไม่พบปัญหา',
+  'diag_verdict_inconclusive': 'การตรวจครั้งนี้ทดสอบน้อยเกินกว่าจะตัดสิน',
+  'diag_verdict_secure_storage': 'Gate อ่านข้อมูลลงชื่อเข้าใช้ที่บันทึกไว้ไม่ได้',
+  'diag_verdict_restore_incomplete': 'การเชื่อมต่อครั้งก่อนกู้คืนระบบเพียงบางส่วน',
+  'diag_verdict_mtu': 'อุโมงค์ใช้ขนาดแพ็กเก็ตที่เล็กลง',
+  'diag_verdict_quality': 'การเชื่อมต่อช้าหรือแพ็กเก็ตหาย',
+  'diag_verdict_reconnect_loop': 'Gate เชื่อมต่อใหม่ซ้ำ ๆ',
+  'diag_verdict_migration': 'การเชื่อมต่อเปลี่ยนไปเส้นทางที่ดีกว่าไม่ได้',
+  'diag_verdict_dns_direct': 'DNS ที่เข้ารหัสไม่ตอบสนอง',
+  'diag_verdict_proton': 'Proton รับการเชื่อมต่อนี้ไว้ไม่ได้',
   'operation_failed':
       'ดำเนินการไม่สำเร็จ โปรดลองอีกครั้ง หากยังไม่สำเร็จ ให้เปิด “การวินิจฉัย” แล้วส่งออกชุดข้อมูลวินิจฉัยเพื่อส่งให้ฝ่ายสนับสนุน',
   'operation_timeout':

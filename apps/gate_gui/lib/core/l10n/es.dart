@@ -694,6 +694,17 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_event_queue_saturated': 'La cola de envío alcanzó su capacidad',
   'diag_event_disconnected': 'Desconectado',
   'diag_event_failed': 'Conexión fallida',
+  'diag_verdict_section': 'Causa más probable',
+  'diag_verdict_no_problem': 'No se encontró ningún problema',
+  'diag_verdict_inconclusive': 'Esta prueba revisó demasiado poco para decidir',
+  'diag_verdict_secure_storage': 'Gate no puede leer sus datos de acceso guardados',
+  'diag_verdict_restore_incomplete': 'Una conexión anterior dejó el sistema restaurado solo en parte',
+  'diag_verdict_mtu': 'El túnel usa un tamaño de paquete menor',
+  'diag_verdict_quality': 'La conexión es lenta o pierde paquetes',
+  'diag_verdict_reconnect_loop': 'Gate no deja de reconectar',
+  'diag_verdict_migration': 'La conexión no pudo pasar a una ruta mejor',
+  'diag_verdict_dns_direct': 'El DNS cifrado no responde',
+  'diag_verdict_proton': 'Proton no mantuvo esta conexión',
   'operation_failed':
       'No se pudo completar la operación. Inténtalo de nuevo; si sigue fallando, abre Diagnóstico y exporta un paquete de diagnóstico para solicitar ayuda.',
   'operation_timeout':

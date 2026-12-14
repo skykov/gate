@@ -680,6 +680,17 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_event_queue_saturated': 'Очередь отправки достигла предельной ёмкости',
   'diag_event_disconnected': 'Отключено',
   'diag_event_failed': 'Сбой соединения',
+  'diag_verdict_section': 'Наиболее вероятная причина',
+  'diag_verdict_no_problem': 'Проблем не найдено',
+  'diag_verdict_inconclusive': 'Этот прогон проверил слишком мало, чтобы судить',
+  'diag_verdict_secure_storage': 'Gate не может прочитать сохранённые данные входа',
+  'diag_verdict_restore_incomplete': 'Предыдущее подключение восстановило систему лишь частично',
+  'diag_verdict_mtu': 'Туннель использует меньший размер пакета',
+  'diag_verdict_quality': 'Соединение медленное или теряет пакеты',
+  'diag_verdict_reconnect_loop': 'Gate постоянно переподключается',
+  'diag_verdict_migration': 'Не удалось перевести соединение на лучший маршрут',
+  'diag_verdict_dns_direct': 'Зашифрованный DNS не отвечает',
+  'diag_verdict_proton': 'Proton не удержал это соединение',
   'operation_failed':
       'Не удалось завершить операцию. Повторите попытку; если проблема сохраняется, откройте Диагностику и экспортируйте диагностический пакет для поддержки.',
   'operation_timeout':

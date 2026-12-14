@@ -672,6 +672,17 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_event_queue_saturated': 'صف ارسال به ظرفیت کامل رسید',
   'diag_event_disconnected': 'قطع شد',
   'diag_event_failed': 'اتصال ناموفق بود',
+  'diag_verdict_section': 'محتمل‌ترین علت',
+  'diag_verdict_no_problem': 'مشکلی پیدا نشد',
+  'diag_verdict_inconclusive': 'این بررسی برای تصمیم‌گیری بسیار کم آزمود',
+  'diag_verdict_secure_storage': 'Gate نمی‌تواند اطلاعات ورود ذخیره‌شده را بخواند',
+  'diag_verdict_restore_incomplete': 'اتصال قبلی سیستم را فقط تا حدی بازگرداند',
+  'diag_verdict_mtu': 'تونل از اندازه بستهٔ کوچک‌تری استفاده می‌کند',
+  'diag_verdict_quality': 'اتصال کند است یا بسته گم می‌شود',
+  'diag_verdict_reconnect_loop': 'Gate مدام دوباره وصل می‌شود',
+  'diag_verdict_migration': 'اتصال نتوانست به مسیر بهتری برود',
+  'diag_verdict_dns_direct': 'DNS رمزنگاری‌شده پاسخ نمی‌دهد',
+  'diag_verdict_proton': 'Proton این اتصال را نگه نداشت',
   'operation_failed':
       'عملیات انجام نشد. دوباره تلاش کنید؛ اگر مشکل ادامه داشت، عیب‌یابی را باز کنید و بستهٔ عیب‌یابی را برای پشتیبانی صادر کنید.',
   'operation_timeout':

@@ -682,6 +682,17 @@ const Map<String, String> kUkCatalog = <String, String>{
       'Черга надсилання досягла максимальної місткості',
   'diag_event_disconnected': 'Від’єднано',
   'diag_event_failed': 'Збій з’єднання',
+  'diag_verdict_section': 'Найімовірніша причина',
+  'diag_verdict_no_problem': 'Проблем не знайдено',
+  'diag_verdict_inconclusive': 'Цей прогін перевірив замало, щоб вирішити',
+  'diag_verdict_secure_storage': 'Gate не може прочитати збережені дані входу',
+  'diag_verdict_restore_incomplete': 'Попереднє підключення відновило систему лише частково',
+  'diag_verdict_mtu': 'Тунель використовує менший розмір пакета',
+  'diag_verdict_quality': 'З’єднання повільне або втрачає пакети',
+  'diag_verdict_reconnect_loop': 'Gate постійно перепідключається',
+  'diag_verdict_migration': 'Не вдалося перевести з’єднання на кращий маршрут',
+  'diag_verdict_dns_direct': 'Зашифрований DNS не відповідає',
+  'diag_verdict_proton': 'Proton не втримав це з’єднання',
   'operation_failed':
       'Не вдалося завершити операцію. Спробуйте ще раз; якщо проблема не зникне, відкрийте Діагностику й експортуйте діагностичний пакет для служби підтримки.',
   'operation_timeout':

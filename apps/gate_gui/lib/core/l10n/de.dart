@@ -693,6 +693,17 @@ const Map<String, String> kDeCatalog = <String, String>{
       'Sendewarteschlange hat ihre Kapazität erreicht',
   'diag_event_disconnected': 'Getrennt',
   'diag_event_failed': 'Verbindung fehlgeschlagen',
+  'diag_verdict_section': 'Wahrscheinlichste Ursache',
+  'diag_verdict_no_problem': 'Es wurde kein Problem gefunden',
+  'diag_verdict_inconclusive': 'Dieser Lauf hat zu wenig geprüft, um zu entscheiden',
+  'diag_verdict_secure_storage': 'Gate kann die gespeicherten Anmeldedaten nicht lesen',
+  'diag_verdict_restore_incomplete': 'Eine frühere Verbindung hat das System nur teilweise wiederhergestellt',
+  'diag_verdict_mtu': 'Der Tunnel nutzt eine kleinere Paketgröße',
+  'diag_verdict_quality': 'Die Verbindung ist langsam oder verliert Pakete',
+  'diag_verdict_reconnect_loop': 'Gate verbindet sich ständig neu',
+  'diag_verdict_migration': 'Die Verbindung konnte nicht auf einen besseren Pfad wechseln',
+  'diag_verdict_dns_direct': 'Verschlüsseltes DNS antwortet nicht',
+  'diag_verdict_proton': 'Proton hat diese Verbindung nicht gehalten',
   'operation_failed':
       'Der Vorgang konnte nicht abgeschlossen werden. Versuche es erneut. Besteht das Problem weiter, öffne Diagnose und exportiere ein Diagnosepaket für den Support.',
   'operation_timeout':

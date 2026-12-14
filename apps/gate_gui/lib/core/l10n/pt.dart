@@ -685,6 +685,17 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diag_event_queue_saturated': 'A fila de envio atingiu a capacidade',
   'diag_event_disconnected': 'Desconectado',
   'diag_event_failed': 'Falha na conexão',
+  'diag_verdict_section': 'Causa mais provável',
+  'diag_verdict_no_problem': 'Não foi encontrado qualquer problema',
+  'diag_verdict_inconclusive': 'Esta verificação testou demasiado pouco para decidir',
+  'diag_verdict_secure_storage': 'O Gate não consegue ler os dados de início de sessão guardados',
+  'diag_verdict_restore_incomplete': 'Uma ligação anterior deixou o sistema restaurado só em parte',
+  'diag_verdict_mtu': 'O túnel está a usar um tamanho de pacote menor',
+  'diag_verdict_quality': 'A ligação está lenta ou perde pacotes',
+  'diag_verdict_reconnect_loop': 'O Gate está sempre a restabelecer a ligação',
+  'diag_verdict_migration': 'A ligação não conseguiu passar para um caminho melhor',
+  'diag_verdict_dns_direct': 'O DNS encriptado não responde',
+  'diag_verdict_proton': 'O Proton não manteve esta ligação',
   'operation_failed':
       'Não foi possível concluir a operação. Tente novamente; se continuar falhando, abra Diagnósticos e exporte um pacote de diagnóstico para pedir ajuda.',
   'operation_timeout':

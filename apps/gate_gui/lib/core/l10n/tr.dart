@@ -679,6 +679,17 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_event_queue_saturated': 'Gönderme kuyruğu kapasitesine ulaştı',
   'diag_event_disconnected': 'Bağlantı kesildi',
   'diag_event_failed': 'Bağlantı başarısız oldu',
+  'diag_verdict_section': 'En olası neden',
+  'diag_verdict_no_problem': 'Sorun bulunamadı',
+  'diag_verdict_inconclusive': 'Bu denetim karar vermek için çok az şeyi test etti',
+  'diag_verdict_secure_storage': 'Gate kayıtlı oturum bilgilerini okuyamıyor',
+  'diag_verdict_restore_incomplete': 'Önceki bağlantı sistem ayarlarını yalnızca kısmen geri yükledi',
+  'diag_verdict_mtu': 'Tünel daha küçük paket boyutu kullanıyor',
+  'diag_verdict_quality': 'Bağlantı yavaş veya paket kaybediyor',
+  'diag_verdict_reconnect_loop': 'Gate sürekli yeniden bağlanıyor',
+  'diag_verdict_migration': 'Bağlantı daha iyi bir yola geçemedi',
+  'diag_verdict_dns_direct': 'Şifreli DNS yanıt vermiyor',
+  'diag_verdict_proton': 'Proton bu bağlantıyı sürdüremedi',
   'operation_failed':
       'İşlem tamamlanamadı. Yeniden deneyin; sorun sürerse Tanılama’yı açıp destek için bir tanılama paketi dışa aktarın.',
   'operation_timeout':

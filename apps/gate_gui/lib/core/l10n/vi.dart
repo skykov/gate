@@ -672,6 +672,17 @@ const Map<String, String> kViCatalog = <String, String>{
   'diag_event_queue_saturated': 'Hàng đợi gửi đã đạt giới hạn dung lượng',
   'diag_event_disconnected': 'Đã ngắt kết nối',
   'diag_event_failed': 'Kết nối thất bại',
+  'diag_verdict_section': 'Nguyên nhân khả dĩ nhất',
+  'diag_verdict_no_problem': 'Không tìm thấy vấn đề nào',
+  'diag_verdict_inconclusive': 'Lần kiểm tra này thử quá ít để kết luận',
+  'diag_verdict_secure_storage': 'Gate không đọc được dữ liệu đăng nhập đã lưu',
+  'diag_verdict_restore_incomplete': 'Lần kết nối trước chỉ khôi phục một phần cài đặt hệ thống',
+  'diag_verdict_mtu': 'Đường hầm dùng kích thước gói nhỏ hơn',
+  'diag_verdict_quality': 'Kết nối chậm hoặc mất gói',
+  'diag_verdict_reconnect_loop': 'Gate liên tục kết nối lại',
+  'diag_verdict_migration': 'Không chuyển được kết nối sang đường tốt hơn',
+  'diag_verdict_dns_direct': 'DNS mã hoá không phản hồi',
+  'diag_verdict_proton': 'Proton không giữ được kết nối này',
   'operation_failed':
       'Không thể hoàn tất thao tác. Hãy thử lại; nếu vẫn lỗi, hãy mở Chẩn đoán và xuất gói chẩn đoán để gửi cho bộ phận hỗ trợ.',
   'operation_timeout':

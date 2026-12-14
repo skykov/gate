@@ -12,6 +12,7 @@ import '../common.dart';
 import '../connection_timeline.dart';
 import '../diagnostic_check_tile.dart';
 import '../listenable_selector.dart';
+import 'diagnostic_verdict_panel.dart';
 
 /// Follows the locale and the diagnostics controller only: connection
 /// samples arriving every second never repaint the results.
@@ -305,6 +306,7 @@ class DiagnosticResultsPanel extends StatelessWidget {
       return PanelStack(
         spacing: 12,
         children: <Widget>[
+          DiagnosticVerdictPanel(controller: controller, rows: rows),
           for (final group in groupDiagnosticFindings(findings))
             if (group.settled)
               ExpansionTile(
