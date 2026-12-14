@@ -42,9 +42,13 @@ void main() {
       final verdict = rule.verdict;
       final code = verdict.titleCode;
       if (code != null) {
+        // A code is nameable either because the engine contract lists it or
+        // because the catalogue ships a title for it; the two sets overlap but
+        // neither contains the other (client-raised codes are catalogue-only).
         expect(
-          DiagnosticsContract.failureCodes,
-          contains(code),
+          DiagnosticsContract.failureCodes.contains(code) ||
+              kCatalogs['en']!.containsKey('diag_fail_$code'),
+          isTrue,
           reason: '${verdict.ruleId} names an unknown failure code $code',
         );
         continue;

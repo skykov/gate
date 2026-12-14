@@ -41,11 +41,11 @@ String diagnosticCheckLabel(AppStrings strings, String checkId) {
 }
 
 String diagnosticFailureTitle(AppStrings strings, String code) {
-  if (!DiagnosticsContract.failureCodes.contains(code)) {
-    return strings.get('operation_failed');
-  }
   final proton = protonConnectionFailure(strings, code);
   if (proton != null) return proton;
+  // The engine's contract is not the only source of codes: a failure the GUI
+  // raises itself (`APP_DATA_UNAVAILABLE`, the update family) has a catalogue
+  // title too, and neither the banner nor this page should hide it.
   return _catalogOrFallback(
     strings,
     'diag_fail_$code',
