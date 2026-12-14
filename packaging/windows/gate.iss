@@ -71,6 +71,39 @@ Filename: "{sys}\icacls.exe"; Parameters: """{app}"" /grant *S-1-5-32-545:(OI)(C
 Filename: "{app}\Gate.exe"; Description: "Launch Gate"; Flags: nowait postinstall skipifsilent
 
 [Code]
+procedure RemoveLegacyInstall();
+var
+  LegacyLocation: String;
+  ResultCode: Integer;
+begin
+  // Gate was shipped as another name until 1.0.0. Its installer has its own
+  // AppId, so Windows would happily keep both: two engines, two sets of
+  // services and a Start Menu entry nobody asked for. Take the old one out
+  // before the new files land.
+  if RegQueryStringValue(HKLM,
+       'Software\Microsoft\Windows\CurrentVersion\Uninstall\Usque', // legacy-sweep
+       'InstallLocation', LegacyLocation) then
+  begin
+    Log('Removing the previous install at ' + LegacyLocation);
+    Exec(ExpandConstant('{sys}\taskkill.exe'),
+      '/F /IM usque.exe /IM usque-engine.exe /IM usque-agent.exe', // legacy-sweep
+      '', SW_HIDE, ewWaitUntilTerminated, ResultCode);
+    DelTree(LegacyLocation, True, True, True);
+    RegDeleteKeyIncludingSubkeys(HKLM,
+      'Software\Microsoft\Windows\CurrentVersion\Uninstall\Usque'); // legacy-sweep
+  end;
+  // Shortcuts and per-user state outlive that uninstaller.
+  DelTree(ExpandConstant('{commonprograms}\Usque'), True, True, True); // legacy-sweep
+  DelTree(ExpandConstant('{userappdata}\io.github.georgexie2333'), True, True, True);
+  RegDeleteKeyIncludingSubkeys(HKCU, 'Software\io.github.georgexie2333\Usque'); // legacy-sweep
+end;
+
+procedure CurStepChanged(CurStep: TSetupStep);
+begin
+  if CurStep = ssInstall then
+    RemoveLegacyInstall();
+end;
+
 procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
 var
   RemoveData: Integer;

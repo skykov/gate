@@ -3,6 +3,10 @@
 The legacy spelling is assembled from two halves on purpose. Written as one
 literal, this file would be the single place that trips its own scan — and the
 same trick keeps accidental reintroduction obvious in review.
+
+A line may name the old product on purpose when it deletes what the old
+installer left behind. Those lines carry a ``legacy-sweep`` marker, so an
+accidental mention still fails while the cleanup code stays readable.
 """
 
 from __future__ import annotations
@@ -12,6 +16,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 LEGACY = "us" + "que"
+MARKER = "legacy-sweep"
 
 SKIP_DIRS = {".git", "target", "build", ".dart_tool", "node_modules",
              "__pycache__", "oracle", "third_party"}
@@ -40,6 +45,8 @@ class NoLegacyBrandTests(unittest.TestCase):
             except (UnicodeDecodeError, OSError):
                 continue
             for number, line in enumerate(text.splitlines(), 1):
+                if MARKER in line:
+                    continue
                 if LEGACY in line.lower():
                     offenders.append(f"{path.relative_to(ROOT).as_posix()}:{number}: {line.strip()[:120]}")
         self.assertEqual([], offenders, "files still name the previous product")
