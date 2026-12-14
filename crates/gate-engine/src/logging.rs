@@ -23,6 +23,10 @@ const MAX_TOTAL_BYTES: u64 = 20 * 1024 * 1024;
 const ROTATE_BYTES: u64 = 4 * 1024 * 1024;
 const MAX_EVENT_BYTES: usize = 256 * 1024;
 const MAX_AGE: Duration = Duration::from_secs(7 * 24 * 60 * 60);
+/// One tiny segment per engine start never crosses the byte budget, so a
+/// restart loop can still leave a directory full of files. Keep the newest
+/// segments and drop the rest.
+const MAX_LOG_SEGMENTS: usize = 40;
 const MAX_ACTIVE_SEGMENT_AGE: Duration = Duration::from_secs(24 * 60 * 60);
 const ACTIVE_LOG_NAME: &str = "engine.jsonl";
 const MAX_QUEUED_EVENTS: usize = 248;
@@ -903,6 +907,19 @@ fn prune_logs(directory: &Path, byte_limit: u64) -> io::Result<()> {
         logs.push((path, file_name == ACTIVE_LOG_NAME, modified, metadata.len()));
     }
     logs.sort_by_key(|(_, active, modified, _)| (*active, *modified));
+    if logs.len() > MAX_LOG_SEGMENTS {
+        // The vector is ordered oldest first with the active segment last, so
+        // dropping from the front keeps the newest history.
+        while logs.len() > MAX_LOG_SEGMENTS {
+            match logs.iter().position(|(_, active, _, _)| !*active) {
+                Some(index) => {
+                    let (path, _, _, _) = logs.remove(index);
+                    fs::remove_file(path)?;
+                }
+                None => break,
+            }
+        }
+    }
     let mut total = logs.iter().map(|(_, _, _, length)| *length).sum::<u64>();
     for (path, active, _, length) in logs {
         if total <= byte_limit {
@@ -1545,6 +1562,31 @@ mod tests {
         assert_eq!(factory.health().written_events, 1);
         assert_eq!(factory.health().repaired_tail_fragments, 1);
         assert!(!project_public_log(lines[1]).is_empty());
+    }
+
+    #[test]
+    fn a_restart_loop_cannot_leave_a_directory_full_of_segments() {
+        let directory = tempfile::tempdir().unwrap();
+        let config = directory.path().join("config.json");
+        let logs = log_directory(&config);
+        fs::create_dir(&logs).unwrap();
+        fs::write(logs.join(ACTIVE_LOG_NAME), b"{\"sequence\":1}\n").unwrap();
+        // Every restart writes one segment of a few hundred bytes: far below any
+        // byte budget, but a thousand files is still a leak.
+        for index in 0..200 {
+            fs::write(
+                logs.join(format!("engine-{}-{index}.jsonl", 1_700_000_000_000u64 + index)),
+                b"{\"level\":\"INFO\"}\n",
+            )
+            .unwrap();
+        }
+        prune_logs(&logs, 64 * 1024 * 1024).unwrap();
+        let remaining = fs::read_dir(&logs).unwrap().count();
+        assert!(
+            remaining <= MAX_LOG_SEGMENTS,
+            "kept {remaining} segments, expected at most {MAX_LOG_SEGMENTS}"
+        );
+        assert!(logs.join(ACTIVE_LOG_NAME).exists());
     }
 
     #[test]
