@@ -1224,7 +1224,89 @@ async fn resolve_registration_api() -> Result<Vec<SocketAddr>, WindowsVpnError> 
     .map_err(WindowsVpnError::ControlEndpointResolution)
 }
 
-pub(crate) struct WindowsSystemProxyGuard {
+/// Owns the Windows system proxy for exactly one connection.
+///
+/// A signed Agent is always preferred: it can keep the lease across a client
+/// crash and prove that Windows still honours the settings. An installation
+/// without that service — every build that is not signed yet — used to lose the
+/// whole connection here, so the current-user path takes over instead.
+pub(crate) enum WindowsSystemProxyGuard {
+    Agent(AgentSystemProxyGuard),
+    User(crate::system_proxy_user::UserSystemProxyGuard),
+}
+
+impl WindowsSystemProxyGuard {
+    pub(crate) async fn start(listener: std::net::SocketAddr) -> Result<Self, WindowsVpnError> {
+        match AgentSystemProxyGuard::start(listener).await {
+            Ok(guard) => Ok(Self::Agent(guard)),
+            Err(error) if agent_cannot_own_the_proxy(&error) => {
+                tracing::warn!(
+                    target: "gate_engine",
+                    agent_error = %error,
+                    "the Windows Agent cannot own the system proxy; using the current-user proxy instead"
+                );
+                crate::system_proxy_user::UserSystemProxyGuard::start(listener)
+                    .map(Self::User)
+                    .map_err(WindowsVpnError::UserSystemProxy)
+            }
+            Err(error) => Err(error),
+        }
+    }
+
+    /// A protected tunnel still requires the Agent: only it can prove a lease
+    /// that survives the client, so this path never falls back.
+    pub(crate) async fn start_for_tunnel(
+        listener: std::net::SocketAddr,
+        operation_id: Uuid,
+    ) -> Result<Self, WindowsVpnError> {
+        AgentSystemProxyGuard::start_for_tunnel(listener, operation_id)
+            .await
+            .map(Self::Agent)
+    }
+
+    pub(crate) async fn shutdown(&mut self) -> Result<(), WindowsVpnError> {
+        match self {
+            Self::Agent(guard) => guard.shutdown().await,
+            Self::User(guard) => guard.shutdown().map_err(WindowsVpnError::UserSystemProxy),
+        }
+    }
+
+    pub(crate) async fn shutdown_slot(slot: &mut Option<Self>) -> Result<(), WindowsVpnError> {
+        if let Some(guard) = slot.as_mut() {
+            guard.shutdown().await?;
+            slot.take();
+        }
+        Ok(())
+    }
+
+    pub(crate) fn lease_failed(&self) -> bool {
+        match self {
+            Self::Agent(guard) => guard.lease_failed(),
+            // The current-user guard owns the settings directly; there is no
+            // lease that could silently drop away from us.
+            Self::User(_) => false,
+        }
+    }
+}
+
+/// Errors that mean "no signed Agent is serving this machine". Each of them is
+/// expected on an unsigned installation and is recoverable without privilege.
+fn agent_cannot_own_the_proxy(error: &WindowsVpnError) -> bool {
+    matches!(
+        error,
+        WindowsVpnError::AgentService(
+            AgentServiceControlError::Missing
+                | AgentServiceControlError::Disabled
+                | AgentServiceControlError::AccessDenied
+                | AgentServiceControlError::MarkedForDelete
+        ) | WindowsVpnError::Io(_)
+            | WindowsVpnError::ProtocolVersion(_)
+            | WindowsVpnError::MissingCapabilities(_)
+            | WindowsVpnError::RpcTimeout
+    )
+}
+
+pub(crate) struct AgentSystemProxyGuard {
     client: WindowsAgentClient,
     operation_id: Uuid,
     pipe: Option<Arc<tokio::sync::Mutex<NamedPipeClient>>>,
@@ -1235,7 +1317,7 @@ pub(crate) struct WindowsSystemProxyGuard {
     cleanup_confirmed: bool,
 }
 
-impl WindowsSystemProxyGuard {
+impl AgentSystemProxyGuard {
     pub(crate) async fn start(listener: std::net::SocketAddr) -> Result<Self, WindowsVpnError> {
         Self::start_internal(listener, None).await
     }
@@ -1415,7 +1497,7 @@ impl WindowsSystemProxyGuard {
     }
 }
 
-impl Drop for WindowsSystemProxyGuard {
+impl Drop for AgentSystemProxyGuard {
     fn drop(&mut self) {
         // Closing the leased pipe is itself the crash-safe restore signal.
         // The Agent also recovers this transaction when its service restarts.
@@ -1462,7 +1544,7 @@ pub(crate) struct WindowsVpnRuntime {
     listeners: Vec<SocketAddr>,
     socks5_listeners: Vec<SocketAddr>,
     http_listeners: Vec<SocketAddr>,
-    system_proxy: Option<WindowsSystemProxyGuard>,
+    system_proxy: Option<AgentSystemProxyGuard>,
     transaction_open: bool,
     held_failure: bool,
     target_committed: bool,
@@ -2308,7 +2390,7 @@ impl WindowsVpnRuntime {
                 let listener = loopback_http_listener(tunnel.http_listeners())
                     .ok_or(WindowsVpnError::MissingSystemProxyListener)?;
                 self.system_proxy = Some(
-                    WindowsSystemProxyGuard::start_for_tunnel(listener, self.operation_id).await?,
+                    AgentSystemProxyGuard::start_for_tunnel(listener, self.operation_id).await?,
                 );
             }
             if startup_cancel.is_cancelled() {
@@ -2536,11 +2618,11 @@ impl WindowsVpnRuntime {
         profile: &Profile,
     ) -> Result<(), WindowsVpnError> {
         require_open_vpn_transaction(self.transaction_open, self.operation_id)?;
-        WindowsSystemProxyGuard::shutdown_slot(&mut self.system_proxy).await?;
+        AgentSystemProxyGuard::shutdown_slot(&mut self.system_proxy).await?;
         self.system_proxy = if profile.frontends.http && profile.proxy.system_proxy {
             let listener = loopback_http_listener(&self.http_listeners)
                 .ok_or(WindowsVpnError::MissingSystemProxyListener)?;
-            Some(WindowsSystemProxyGuard::start_for_tunnel(listener, self.operation_id).await?)
+            Some(AgentSystemProxyGuard::start_for_tunnel(listener, self.operation_id).await?)
         } else {
             None
         };
@@ -3014,7 +3096,7 @@ async fn bind_agent_session(
         if profile.frontends.http && profile.proxy.system_proxy {
             let listener = loopback_http_listener(&http_listeners)
                 .ok_or(WindowsVpnError::MissingSystemProxyListener)?;
-            WindowsSystemProxyGuard::start_for_tunnel(listener, operation_id)
+            AgentSystemProxyGuard::start_for_tunnel(listener, operation_id)
                 .await
                 .map(Some)
         } else {
@@ -5097,6 +5179,8 @@ pub(crate) enum WindowsVpnError {
     MissingCapabilities(String),
     #[error("Windows system proxy requires a Loopback listener, got {0}")]
     InvalidSystemProxyListener(std::net::SocketAddr),
+    #[error("the current-user system proxy failed: {0}")]
+    UserSystemProxy(#[from] crate::system_proxy_user::UserProxyError),
     #[error("Windows system proxy requires an active Loopback HTTP listener")]
     MissingSystemProxyListener,
     #[error(
@@ -8145,7 +8229,7 @@ mod tests {
         let client = WindowsAgentClient::for_test(pipe_name);
         let pipe = client.open_pipe().await.unwrap();
         server.connect().await.unwrap();
-        let mut guard = WindowsSystemProxyGuard::from_lease(client, Uuid::new_v4(), pipe, false);
+        let mut guard = AgentSystemProxyGuard::from_lease(client, Uuid::new_v4(), pipe, false);
         let transport = RuntimeHealth::Connected {
             path: RuntimePath {
                 transport: gate_core::Transport::Http3,
@@ -8198,7 +8282,7 @@ mod tests {
         let client = WindowsAgentClient::for_test(pipe_name);
         let pipe = client.open_pipe().await.unwrap();
         server.connect().await.unwrap();
-        let guard = WindowsSystemProxyGuard::from_lease(client, Uuid::new_v4(), pipe, false);
+        let guard = AgentSystemProxyGuard::from_lease(client, Uuid::new_v4(), pipe, false);
         tokio::task::yield_now().await;
         drop(guard);
         let mut probe = [0_u8; 1];
@@ -8469,7 +8553,7 @@ mod tests {
         });
         let client = WindowsAgentClient::for_test(pipe_name);
         let pipe = client.open_pipe().await.expect("open");
-        let mut guard = WindowsSystemProxyGuard::from_lease(client, operation_id, pipe, true);
+        let mut guard = AgentSystemProxyGuard::from_lease(client, operation_id, pipe, true);
         tokio::task::yield_now().await;
         assert!(!guard.lease_failed());
         guard.shutdown().await.expect("restore Active tunnel lease");
@@ -8513,13 +8597,13 @@ mod tests {
         });
         let client = WindowsAgentClient::for_test(pipe_name);
         let pipe = client.open_pipe().await.expect("open");
-        let mut slot = Some(WindowsSystemProxyGuard::from_lease(
+        let mut slot = Some(AgentSystemProxyGuard::from_lease(
             client,
             operation_id,
             pipe,
             false,
         ));
-        WindowsSystemProxyGuard::shutdown_slot(&mut slot)
+        AgentSystemProxyGuard::shutdown_slot(&mut slot)
             .await
             .expect("restore standalone lease");
         assert!(slot.is_none());

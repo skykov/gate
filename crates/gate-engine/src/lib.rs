@@ -69,6 +69,8 @@ mod gui_startup;
 mod ipc_stream;
 #[cfg(target_os = "linux")]
 mod linux_system_proxy;
+#[cfg(windows)]
+mod system_proxy_user;
 pub mod logging;
 #[cfg(all(test, target_os = "macos"))]
 mod macos_parity_tests;
