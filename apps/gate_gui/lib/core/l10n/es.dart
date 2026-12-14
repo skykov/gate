@@ -367,7 +367,7 @@ const Map<String, String> kEsCatalog = <String, String>{
       'Revisa problemas de conexión, exporta registros y administra los datos locales.',
   'engine_status': 'Información de conexión',
   'version': 'Versión',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Registros locales',
   'export_diagnostics': 'Exportar paquete de diagnóstico',
   'diagnostics_saved': 'Paquete de diagnóstico guardado en',
@@ -742,4 +742,8 @@ const Map<String, String> kEsCatalog = <String, String>{
       'Windows no permitió crear el adaptador VPN',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'El extremo del túnel no respondió',
+  'engine_config_system_proxy_needs_http':
+      'El proxy del sistema necesita el proxy HTTP: vuelve a activar el proxy HTTP o desactiva antes el proxy del sistema.',
+  'engine_config_rejected':
+      'Gate no arranca con esta configuracion de red. Vuelve a poner como estaba la opcion que acabas de cambiar.',
 };

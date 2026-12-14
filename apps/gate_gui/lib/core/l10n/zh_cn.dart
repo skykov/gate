@@ -315,7 +315,7 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   'diagnostics_subtitle': '检查连接问题、导出日志和管理本地数据。',
   'engine_status': '连接信息',
   'version': '版本',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': '本地日志',
   'export_diagnostics': '导出诊断包',
   'diagnostics_saved': '诊断包已保存至',
@@ -635,4 +635,8 @@ const Map<String, String> kZhCnCatalog = <String, String>{
       '系统没有允许创建 VPN 适配器',
     'diag_fail_ENDPOINT_UNREACHABLE':
       '隧道端点没有响应',
+  'engine_config_system_proxy_needs_http':
+      '系统代理需要 HTTP 代理才能生效：请重新打开 HTTP 代理，或先关闭系统代理再切换模式。',
+  'engine_config_rejected':
+      '当前网络设置自相矛盾，Gate 无法启动。请把刚才改动的选项改回去后再试。',
 };

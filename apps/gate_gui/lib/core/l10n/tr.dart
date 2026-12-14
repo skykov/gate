@@ -362,7 +362,7 @@ const Map<String, String> kTrCatalog = <String, String>{
       'Bağlantı sorunlarını kontrol edin, günlükleri dışa aktarın ve yerel verileri yönetin.',
   'engine_status': 'Bağlantı bilgileri',
   'version': 'Sürüm',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Yerel günlükler',
   'export_diagnostics': 'Tanılama paketini dışa aktar',
   'diagnostics_saved': 'Tanılama paketi şuraya kaydedildi',
@@ -727,4 +727,8 @@ const Map<String, String> kTrCatalog = <String, String>{
       'Windows VPN bağdaştırıcısının oluşturulmasına izin vermedi',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'Tünel uç noktası yanıt vermedi',
+  'engine_config_system_proxy_needs_http':
+      'Sistem vekil sunucusu HTTP vekil sunucusuna ihtiyac duyar: HTTP vekil sunucusunu yeniden acin veya once sistem vekil sunucusunu kapatin.',
+  'engine_config_rejected':
+      'Gate bu ag ayarlariyla baslamiyor. Az once degistirdiginiz secenegi geri alip yeniden deneyin.',
 };

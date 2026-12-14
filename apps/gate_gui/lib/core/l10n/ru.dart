@@ -361,7 +361,7 @@ const Map<String, String> kRuCatalog = <String, String>{
       'Проверяйте проблемы подключения, экспортируйте журналы и управляйте локальными данными.',
   'engine_status': 'Сведения о подключении',
   'version': 'Версия',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Локальные журналы',
   'export_diagnostics': 'Экспортировать диагностический пакет',
   'diagnostics_saved': 'Диагностический пакет сохранён в',
@@ -728,4 +728,8 @@ const Map<String, String> kRuCatalog = <String, String>{
       'Windows не разрешил создать адаптер VPN',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'Конечная точка туннеля не ответила',
+  'engine_config_system_proxy_needs_http':
+      'Системному прокси нужен HTTP-прокси: снова включите HTTP-прокси или сначала отключите системный прокси.',
+  'engine_config_rejected':
+      'Gate не запускается с текущими настройками сети. Верните изменённую настройку и повторите попытку.',
 };

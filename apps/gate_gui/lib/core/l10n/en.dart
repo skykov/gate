@@ -356,7 +356,7 @@ const Map<String, String> kEnCatalog = <String, String>{
       'Check connection problems, export logs and manage local data.',
   'engine_status': 'Connection information',
   'version': 'Version',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Local logs',
   'export_diagnostics': 'Export diagnostic bundle',
   'diagnostics_saved': 'Diagnostic bundle saved to',
@@ -719,4 +719,8 @@ const Map<String, String> kEnCatalog = <String, String>{
       'Windows did not allow the VPN adapter to be created',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'The tunnel endpoint did not answer',
+  'engine_config_system_proxy_needs_http':
+      'The system proxy needs the HTTP proxy: turn the HTTP proxy back on, or switch the system proxy off first.',
+  'engine_config_rejected':
+      'Gate will not start with the current network settings. Put back the option you just changed and try again.',
 };

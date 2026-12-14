@@ -371,7 +371,7 @@ const Map<String, String> kFrCatalog = <String, String>{
       'Vérifiez les problèmes de connexion, exportez les journaux et gérez les données locales.',
   'engine_status': 'Informations de connexion',
   'version': 'Version',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Journaux locaux',
   'export_diagnostics': 'Exporter l’archive de diagnostic',
   'diagnostics_saved': 'Archive de diagnostic enregistrée dans',
@@ -744,4 +744,8 @@ const Map<String, String> kFrCatalog = <String, String>{
       'Windows n’a pas autorisé la création de l’adaptateur VPN',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'L’extrémité du tunnel n’a pas répondu',
+  'engine_config_system_proxy_needs_http':
+      'Le proxy systeme exige le proxy HTTP : reactivez le proxy HTTP ou coupez le proxy systeme avant de changer de mode.',
+  'engine_config_rejected':
+      'Gate ne demarre pas avec cette configuration reseau. Remettez l option que vous venez de changer.',
 };

@@ -340,6 +340,12 @@ class AppController extends ChangeNotifier {
     Duration(seconds: 30),
   ];
 
+  /// A refused configuration never becomes valid on its own: cap the retry
+  /// delay and give up after [_bootstrapRetryLimit] attempts so the engine is
+  /// not restarted in a tight loop while the user reads the error.
+  static const int _bootstrapRetryLimit = 8;
+  static const int _bootstrapRetryCapSeconds = 30;
+
   final EngineClient _engine;
   final Set<AsyncCallback> _controlOperationReleases = {};
 
@@ -953,6 +959,7 @@ class AppController extends ChangeNotifier {
   bool _initialStatusLoaded = false;
   bool _startupAutoConnectChecked = false;
   Timer? _bootstrapRetryTimer;
+  int _bootstrapRetryAttempt = 0;
   Future<void>? _bootstrapWork;
   int _bootstrapGeneration = 0;
   int _dataGeneration = 0;
@@ -1373,6 +1380,7 @@ class AppController extends ChangeNotifier {
       }
       _bootstrapRetryTimer?.cancel();
       _bootstrapRetryTimer = null;
+      _bootstrapRetryAttempt = 0;
       unawaited(maintainAdsRules());
       if (!_startupAutoConnectChecked) {
         _startupAutoConnectChecked = true;
@@ -1390,7 +1398,16 @@ class AppController extends ChangeNotifier {
   void _scheduleBootstrapRetry() {
     _bootstrapRetryTimer?.cancel();
     if (_disposed || !_observationVisible) return;
-    _bootstrapRetryTimer = Timer(const Duration(seconds: 2), () {
+    // A configuration the engine refuses is permanent until the user fixes it,
+    // so retrying twice a second only restarts the engine in a loop. Back off
+    // and stop once the failure is clearly not transient.
+    if (_bootstrapRetryAttempt >= _bootstrapRetryLimit) return;
+    final seconds = 2 << _bootstrapRetryAttempt.clamp(0, 4);
+    final delay = Duration(seconds: seconds > _bootstrapRetryCapSeconds
+        ? _bootstrapRetryCapSeconds
+        : seconds);
+    _bootstrapRetryAttempt += 1;
+    _bootstrapRetryTimer = Timer(delay, () {
       _bootstrapRetryTimer = null;
       if (!_disposed && _observationVisible) unawaited(_finishBootstrap());
     });

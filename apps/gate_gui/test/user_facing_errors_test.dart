@@ -658,6 +658,48 @@ void main() {
       }
     }
   });
+
+  test('a configuration the engine refuses names the contradiction', () {
+    // The engine exits during startup when the system proxy is on without an
+    // HTTP listener. The banner used to blame the antivirus and retry forever.
+    const stderr =
+        'Error: Config(SystemProxyRequiresHttpMode)\n';
+    for (final entry in kCatalogs.entries) {
+      final strings = _catalogStrings(entry.key);
+      final text = userFacingFailure(
+        strings,
+        code: 'ENGINE_START_FAILED',
+        details:
+            'The local Gate Engine exited during startup with code 1: $stderr',
+      );
+      expect(
+        text,
+        strings.get('engine_config_system_proxy_needs_http'),
+        reason: entry.key,
+      );
+      final generic = userFacingFailure(
+        strings,
+        code: 'ENGINE_START_FAILED',
+        details: 'The local Gate Engine exited during startup with code 1: '
+            'Error: Config(SystemProxyRequiresLoopback)',
+      );
+      expect(generic, strings.get('engine_config_system_proxy_needs_http'));
+      final other = userFacingFailure(
+        strings,
+        code: 'ENGINE_START_FAILED',
+        details: 'The local Gate Engine exited during startup with code 1: '
+            'Error: Config(EdgeDnsRequiresL4)',
+      );
+      expect(other, strings.get('engine_config_rejected'));
+      // A crash that is not a config refusal keeps the file-level advice.
+      final crash = userFacingFailure(
+        strings,
+        code: 'ENGINE_START_FAILED',
+        details: 'The local Gate Engine exited during startup with code 1: ',
+      );
+      expect(crash, isNot(strings.get('engine_config_rejected')));
+    }
+  });
 }
 
 AppStrings _catalogStrings(String id) {

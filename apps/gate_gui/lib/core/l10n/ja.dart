@@ -338,7 +338,7 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diagnostics_subtitle': '接続の問題を調べ、ログの出力や端末内データの管理を行います。',
   'engine_status': '接続情報',
   'version': 'バージョン',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'ローカルログ',
   'export_diagnostics': '診断バンドルをエクスポート',
   'diagnostics_saved': '診断バンドルの保存先',
@@ -670,4 +670,8 @@ const Map<String, String> kJaCatalog = <String, String>{
       'Windows が VPN アダプターの作成を許可しませんでした',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'トンネルのエンドポイントが応答しませんでした',
+  'engine_config_system_proxy_needs_http':
+      'システムプロキシには HTTP プロキシが必要です。HTTP プロキシを再度オンにするか、先にシステムプロキシをオフにしてください。',
+  'engine_config_rejected':
+      '現在のネットワーク設定では Gate を起動できません。直前の変更を元に戻してから再試行してください。',
 };

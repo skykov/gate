@@ -34,3 +34,20 @@ const Map<String, String> _engineCodeAliases = {
   'PLATFORMPERMISSIONDENIED': 'PLATFORM_PERMISSION_DENIED',
   'ENDPOINTUNREACHABLE': 'ENDPOINT_UNREACHABLE',
 };
+
+/// Names the catalogue entry for a configuration the engine refused to boot
+/// with.
+///
+/// A refused configuration exits during startup, so the only evidence reaching
+/// the UI is the engine's stderr inside an `ENGINE_START_FAILED` message. That
+/// text names a `ConfigError` variant, which tells the user exactly which two
+/// settings contradict each other; without this the banner claims the antivirus
+/// quarantined the engine and retries forever.
+String? engineConfigRefusalKey(String? details) {
+  if (details == null || !details.contains('Config(')) return null;
+  if (details.contains('SystemProxyRequiresHttpMode') ||
+      details.contains('SystemProxyRequiresLoopback')) {
+    return 'engine_config_system_proxy_needs_http';
+  }
+  return 'engine_config_rejected';
+}

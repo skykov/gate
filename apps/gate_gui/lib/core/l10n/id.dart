@@ -359,7 +359,7 @@ const Map<String, String> kIdCatalog = <String, String>{
       'Periksa masalah koneksi, ekspor log, dan kelola data lokal.',
   'engine_status': 'Informasi koneksi',
   'version': 'Versi',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Log lokal',
   'export_diagnostics': 'Ekspor bundel diagnostik',
   'diagnostics_saved': 'Bundel diagnostik disimpan ke',
@@ -723,4 +723,8 @@ const Map<String, String> kIdCatalog = <String, String>{
       'Windows tidak mengizinkan pembuatan adaptor VPN',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'Titik akhir terowongan tidak merespons',
+  'engine_config_system_proxy_needs_http':
+      'Proxy sistem membutuhkan proxy HTTP: aktifkan lagi proxy HTTP atau matikan proxy sistem lebih dulu.',
+  'engine_config_rejected':
+      'Gate tidak mau mulai dengan pengaturan jaringan ini. Kembalikan opsi yang baru diubah lalu coba lagi.',
 };

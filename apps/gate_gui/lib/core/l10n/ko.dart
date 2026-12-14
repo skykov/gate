@@ -335,7 +335,7 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diagnostics_subtitle': '연결 문제를 확인하고 로그를 내보내거나 기기의 데이터를 관리합니다.',
   'engine_status': '연결 정보',
   'version': '버전',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': '로컬 로그',
   'export_diagnostics': '진단 번들 내보내기',
   'diagnostics_saved': '진단 번들을 저장한 위치',
@@ -668,4 +668,8 @@ const Map<String, String> kKoCatalog = <String, String>{
       'Windows가 VPN 어댑터 생성을 허용하지 않았습니다',
     'diag_fail_ENDPOINT_UNREACHABLE':
       '터널 끝점이 응답하지 않았습니다',
+  'engine_config_system_proxy_needs_http':
+      '시스템 프록시는 HTTP 프록시가 있어야 동작합니다. HTTP 프록시를 다시 켜거나 시스템 프록시를 먼저 끄세요.',
+  'engine_config_rejected':
+      '현재 네트워크 설정으로는 Gate 를 시작할 수 없습니다. 방금 바꾼 옵션을 되돌린 뒤 다시 시도하세요.',
 };

@@ -356,7 +356,7 @@ const Map<String, String> kViCatalog = <String, String>{
       'Kiểm tra sự cố kết nối, xuất nhật ký và quản lý dữ liệu cục bộ.',
   'engine_status': 'Thông tin kết nối',
   'version': 'Phiên bản',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Nhật ký cục bộ',
   'export_diagnostics': 'Xuất gói chẩn đoán',
   'diagnostics_saved': 'Đã lưu gói chẩn đoán vào',
@@ -719,4 +719,8 @@ const Map<String, String> kViCatalog = <String, String>{
       'Windows không cho phép tạo bộ điều hợp VPN',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'Điểm cuối đường hầm không phản hồi',
+  'engine_config_system_proxy_needs_http':
+      'Proxy he thong can proxy HTTP: hay bat lai proxy HTTP hoac tat proxy he thong truoc.',
+  'engine_config_rejected':
+      'Gate khong khoi dong voi cai dat mang hien tai. Hay tra lai tuy chon vua doi roi thu lai.',
 };

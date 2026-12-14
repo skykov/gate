@@ -316,7 +316,7 @@ const Map<String, String> kZhTwCatalog = <String, String>{
   'diagnostics_subtitle': '檢查連線問題、匯出紀錄及管理本機資料。',
   'engine_status': '連線資訊',
   'version': '版本',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': '本機記錄',
   'export_diagnostics': '匯出診斷套件',
   'diagnostics_saved': '診斷套件已儲存至',
@@ -638,4 +638,8 @@ const Map<String, String> kZhTwCatalog = <String, String>{
       '系統沒有允許建立 VPN 適配器',
     'diag_fail_ENDPOINT_UNREACHABLE':
       '通道端點沒有回應',
+  'engine_config_system_proxy_needs_http':
+      '系統代理需要 HTTP 代理才能生效：請重新開啟 HTTP 代理，或先關閉系統代理再切換模式。',
+  'engine_config_rejected':
+      '目前網路設定自相矛盾，Gate 無法啟動。請把剛才改動的選項改回去後再試。',
 };

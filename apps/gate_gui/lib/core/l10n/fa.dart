@@ -358,7 +358,7 @@ const Map<String, String> kFaCatalog = <String, String>{
       'مشکلات اتصال را بررسی کنید، گزارش‌ها را خروجی بگیرید و داده‌های محلی را مدیریت کنید.',
   'engine_status': 'اطلاعات اتصال',
   'version': 'نسخه',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'گزارش‌های محلی',
   'export_diagnostics': 'صادر کردن بستهٔ عیب‌یابی',
   'diagnostics_saved': 'بستهٔ عیب‌یابی در این مسیر ذخیره شد:',
@@ -720,4 +720,8 @@ const Map<String, String> kFaCatalog = <String, String>{
       'ویندوز اجازه ساخت آداپتور VPN را نداد',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'نقطه پایانی تونل پاسخ نداد',
+  'engine_config_system_proxy_needs_http':
+      'پراکسی سیستم به پراکسی HTTP نیاز دارد: پراکسی HTTP را دوباره روشن کنید یا نخست پراکسی سیستم را خاموش کنید.',
+  'engine_config_rejected':
+      'Gate با این تنظیمات شبکه شروع نمی‌شود. گزینه‌ای را که تغییر دادید برگردانید و دوباره تلاش کنید.',
 };

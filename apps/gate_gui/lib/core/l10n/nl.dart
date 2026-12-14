@@ -363,7 +363,7 @@ const Map<String, String> kNlCatalog = <String, String>{
       'Controleer verbindingsproblemen, exporteer logboeken en beheer lokale gegevens.',
   'engine_status': 'Verbindingsinformatie',
   'version': 'Versie',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Lokale logboeken',
   'export_diagnostics': 'Diagnostisch pakket exporteren',
   'diagnostics_saved': 'Diagnostisch pakket opgeslagen in',
@@ -733,4 +733,8 @@ const Map<String, String> kNlCatalog = <String, String>{
       'Windows stond niet toe dat de VPN-adapter werd aangemaakt',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'Het tunnel-eindpunt reageerde niet',
+  'engine_config_system_proxy_needs_http':
+      'De systeemproxy heeft de HTTP-proxy nodig: zet de HTTP-proxy weer aan of schakel eerst de systeemproxy uit.',
+  'engine_config_rejected':
+      'Gate start niet met deze netwerkinstellingen. Zet de zojuist gewijzigde optie terug.',
 };

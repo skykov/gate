@@ -368,7 +368,7 @@ const Map<String, String> kDeCatalog = <String, String>{
       'Verbindungsprobleme prüfen, Protokolle exportieren und lokale Daten verwalten.',
   'engine_status': 'Verbindungsinformationen',
   'version': 'Version',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Lokale Protokolle',
   'export_diagnostics': 'Diagnosepaket exportieren',
   'diagnostics_saved': 'Diagnosepaket gespeichert unter',
@@ -741,4 +741,8 @@ const Map<String, String> kDeCatalog = <String, String>{
       'Windows hat das Anlegen des VPN-Adapters nicht erlaubt',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'Der Tunnel-Endpunkt hat nicht geantwortet',
+  'engine_config_system_proxy_needs_http':
+      'Der Systemproxy braucht den HTTP-Proxy: schalte den HTTP-Proxy wieder ein oder zuerst den Systemproxy aus.',
+  'engine_config_rejected':
+      'Mit den aktuellen Netzwerkeinstellungen startet Gate nicht. Stelle die zuletzt geaenderte Option zurueck und versuche es erneut.',
 };

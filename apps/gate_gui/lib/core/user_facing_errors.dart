@@ -57,6 +57,10 @@ String userFacingFailure(
   }
   final recovery = strings.windowsRecoveryError(code, details: details);
   if (recovery != null) return recovery;
+  // A configuration the engine refused to boot with is not a crash and not a
+  // quarantined binary: name the contradiction instead of blaming antivirus.
+  final refusal = engineConfigRefusalKey(details);
+  if (refusal != null) return strings.get(refusal);
   // The engine names several failures with the Debug spelling of its error
   // enum (`PLATFORMSETUPFAILED`, `DNSUNAVAILABLE`). No catalogue carries those
   // keys, so resolve them onto the codes the catalogues do name before lookup.

@@ -364,7 +364,7 @@ const Map<String, String> kPtCatalog = <String, String>{
       'Verifique problemas de conexão, exporte registros e gerencie os dados locais.',
   'engine_status': 'Informações da conexão',
   'version': 'Versão',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Logs locais',
   'export_diagnostics': 'Exportar pacote de diagnóstico',
   'diagnostics_saved': 'Pacote de diagnóstico salvo em',
@@ -734,4 +734,8 @@ const Map<String, String> kPtCatalog = <String, String>{
       'O Windows não permitiu criar o adaptador VPN',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'O extremo do túnel não respondeu',
+  'engine_config_system_proxy_needs_http':
+      'O proxy do sistema precisa do proxy HTTP: reative o proxy HTTP ou desative primeiro o proxy do sistema.',
+  'engine_config_rejected':
+      'O Gate nao inicia com esta configuracao de rede. Volte a opcao alterada ao valor anterior.',
 };

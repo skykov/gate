@@ -368,7 +368,7 @@ const Map<String, String> kItCatalog = <String, String>{
       'Controlla i problemi di connessione, esporta i registri e gestisci i dati locali.',
   'engine_status': 'Informazioni sulla connessione',
   'version': 'Versione',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Log locali',
   'export_diagnostics': 'Esporta pacchetto diagnostico',
   'diagnostics_saved': 'Pacchetto diagnostico salvato in',
@@ -743,4 +743,8 @@ const Map<String, String> kItCatalog = <String, String>{
       'Windows non ha consentito di creare l’adattatore VPN',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'L’estremità del tunnel non ha risposto',
+  'engine_config_system_proxy_needs_http':
+      'Il proxy di sistema richiede il proxy HTTP: riattiva il proxy HTTP o disattiva prima il proxy di sistema.',
+  'engine_config_rejected':
+      'Gate non si avvia con questa configurazione di rete. Ripristina l opzione appena modificata.',
 };

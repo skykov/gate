@@ -352,7 +352,7 @@ const Map<String, String> kArCatalog = <String, String>{
       'تحقق من مشكلات الاتصال وصدّر السجلات وأدِر البيانات المحلية.',
   'engine_status': 'معلومات الاتصال',
   'version': 'الإصدار',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'السجلات المحلية',
   'export_diagnostics': 'تصدير حزمة التشخيص',
   'diagnostics_saved': 'تم حفظ حزمة التشخيص في',
@@ -706,4 +706,8 @@ const Map<String, String> kArCatalog = <String, String>{
       'لم يسمح Windows بإنشاء محوّل VPN',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'لم تستجب نقطة نهاية النفق',
+  'engine_config_system_proxy_needs_http':
+      'وكيل النظام يحتاج إلى وكيل HTTP: أعد تشغيل وكيل HTTP أو أوقف وكيل النظام أولاً.',
+  'engine_config_rejected':
+      'لا يستطيع Gate البدء بهذه الإعدادات. أعد الخيار الذي غيرته ثم حاول مرة أخرى.',
 };

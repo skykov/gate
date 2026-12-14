@@ -459,16 +459,28 @@ class _ProxyScreenState extends State<ProxyScreen> {
             value: enabled,
             onChanged: _saving
                 ? null
-                : (value) => controller.updateNetwork(
-                    profile.copyWith(
-                      frontends: socks5
-                          ? profile.frontends.copyWith(socks5: value)
-                          : profile.frontends.copyWith(http: value),
-                    ),
-                    changedFields: [
-                      socks5 ? 'frontends.socks5' : 'frontends.http',
-                    ],
-                  ),
+                : (value) {
+                    // The engine refuses to start when the system proxy is
+                    // enabled without an HTTP listener, so clearing the last
+                    // listener has to clear the system proxy with it instead of
+                    // leaving the next launch unable to boot.
+                    final dropsSystemProxy =
+                        !socks5 && !value && profile.proxy.systemProxy;
+                    controller.updateNetwork(
+                      profile.copyWith(
+                        frontends: socks5
+                            ? profile.frontends.copyWith(socks5: value)
+                            : profile.frontends.copyWith(http: value),
+                        proxy: dropsSystemProxy
+                            ? profile.proxy.copyWith(systemProxy: false)
+                            : profile.proxy,
+                      ),
+                      changedFields: [
+                        socks5 ? 'frontends.socks5' : 'frontends.http',
+                        if (dropsSystemProxy) 'proxy.system_proxy',
+                      ],
+                    );
+                  },
           ),
         ),
         const SizedBox(height: 6),

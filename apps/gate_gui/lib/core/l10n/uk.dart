@@ -360,7 +360,7 @@ const Map<String, String> kUkCatalog = <String, String>{
       'Перевірте проблеми зі з’єднанням, експортуйте журнали та керуйте локальними даними.',
   'engine_status': 'Відомості про з’єднання',
   'version': 'Версія',
-  'app_version': 'Gate 1.0.21',
+  'app_version': 'Gate 1.0.22',
   'logs': 'Локальні журнали',
   'export_diagnostics': 'Експортувати діагностичний пакет',
   'diagnostics_saved': 'Діагностичний пакет збережено до',
@@ -730,4 +730,8 @@ const Map<String, String> kUkCatalog = <String, String>{
       'Windows не дозволив створити адаптер VPN',
     'diag_fail_ENDPOINT_UNREACHABLE':
       'Кінцева точка тунелю не відповіла',
+  'engine_config_system_proxy_needs_http':
+      'Системному проксі потрібен HTTP-проксі: увімкніть HTTP-проксі знову або спершу вимкніть системний проксі.',
+  'engine_config_rejected':
+      'Gate не запускається з поточними налаштуваннями мережі. Поверніть змінену настройку й спробуйте ще раз.',
 };
