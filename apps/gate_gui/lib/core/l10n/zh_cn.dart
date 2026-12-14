@@ -629,4 +629,6 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   "routing_ads_unavailable": "广告规则库不可用，连接和自定义规则仍可使用。",
   "routing_pending": "下载的新规则在重新连接后生效。",
   'routing_current': "当前连接",
+  'failure_unnamed':
+      'Gate 未能完成这一步，当前版本还没有这条失败的说明。请导出诊断包，以便定位失败发生在哪一步。',
 };

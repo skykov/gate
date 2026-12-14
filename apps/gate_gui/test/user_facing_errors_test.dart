@@ -248,10 +248,12 @@ void main() {
         errorCode: 'FUTURE_PRIVATE_ERROR',
         warning: _privateError,
       );
-      expect(app.lastError, app.strings.get('operation_failed'));
+      expect(
+        app.lastError,
+        '${app.strings.get('failure_unnamed')}\n[FUTURE_PRIVATE_ERROR]',
+      );
       expect(app.lastError, isNot(contains('192.0.2.1')));
       expect(app.lastError, isNot(contains('secret')));
-      expect(app.lastError, isNot(contains('FUTURE_PRIVATE_ERROR')));
     }
   });
 
@@ -621,15 +623,18 @@ void main() {
     }
   });
 
-  test('a failure no catalogue names quotes the engine, never a bare retry', () {
+  test('a failure no catalogue names reports its code, never a bare retry', () {
     const code = 'PLATFORMSETUPFAILED';
     const detail = 'Wintun adapter creation failed (access denied)';
     for (final entry in kCatalogs.entries) {
       final strings = _catalogStrings(entry.key);
       final text = userFacingFailure(strings, code: code, details: detail);
-      expect(text, contains(detail), reason: entry.key);
+      // The engine's own words can carry paths and secrets; the code is the
+      // durable lead, and "try again" is not advice this failure honours.
       expect(text, contains('[$code]'), reason: entry.key);
+      expect(text, contains(strings.get('failure_unnamed')), reason: entry.key);
       expect(text, isNot(strings.get('operation_failed')), reason: entry.key);
+      expect(text, isNot(contains(detail)), reason: entry.key);
     }
   });
 }

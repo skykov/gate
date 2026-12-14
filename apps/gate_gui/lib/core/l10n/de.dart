@@ -735,4 +735,6 @@ const Map<String, String> kDeCatalog = <String, String>{
       "Werbeblocker-Regeln sind nicht verfügbar. Verbindungen und eigene Regeln bleiben verfügbar.",
   "routing_pending": "Heruntergeladene Regeln gelten nach erneutem Verbinden.",
   'routing_current': "Aktuelle Verbindung",
+  'failure_unnamed':
+      'Gate konnte diesen Schritt nicht abschließen, und diese Version erklärt den Fehler nicht. Exportieren Sie ein Diagnosepaket, damit sich der fehlgeschlagene Schritt bestimmen lässt.',
 };

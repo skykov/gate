@@ -713,4 +713,6 @@ const Map<String, String> kEnCatalog = <String, String>{
       "Ad-blocking rules are unavailable. Connections and custom rules remain available.",
   "routing_pending": "Downloaded rules apply after reconnecting.",
   'routing_current': "Current connection",
+  'failure_unnamed':
+      'Gate could not finish this step, and this build has no explanation for the failure. Export a diagnostic bundle so the failing step can be identified.',
 };

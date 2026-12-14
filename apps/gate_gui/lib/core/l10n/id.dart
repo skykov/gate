@@ -717,4 +717,6 @@ const Map<String, String> kIdCatalog = <String, String>{
   "routing_pending":
       "Aturan yang diunduh diterapkan setelah tersambung kembali.",
   'routing_current': "Koneksi saat ini",
+  'failure_unnamed':
+      'Gate tidak dapat menyelesaikan langkah ini dan versi ini tidak menjelaskan kegagalan tersebut. Ekspor bundel diagnostik untuk mengetahui langkah yang gagal.',
 };

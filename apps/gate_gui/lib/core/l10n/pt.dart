@@ -728,4 +728,6 @@ const Map<String, String> kPtCatalog = <String, String>{
       "As regras de bloqueio de anúncios estão indisponíveis. As conexões e as regras personalizadas continuam disponíveis.",
   "routing_pending": "As regras baixadas entram em vigor após reconectar.",
   'routing_current': "Conexão atual",
+  'failure_unnamed':
+      'O Gate não conseguiu concluir esta etapa e esta versão não explica esta falha. Exporte um pacote de diagnóstico para identificar em que etapa falhou.',
 };

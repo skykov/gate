@@ -662,4 +662,6 @@ const Map<String, String> kKoCatalog = <String, String>{
   "routing_ads_unavailable": "광고 차단 규칙을 사용할 수 없습니다. 연결과 사용자 규칙은 계속 사용할 수 있습니다.",
   "routing_pending": "다운로드한 규칙은 다시 연결한 후 적용됩니다.",
   'routing_current': "현재 연결",
+  'failure_unnamed':
+      'Gate가 이 단계를 완료하지 못했으며 이 버전에는 이 실패에 대한 설명이 없습니다. 진단 번들을 내보내 어느 단계에서 실패했는지 확인하세요.',
 };

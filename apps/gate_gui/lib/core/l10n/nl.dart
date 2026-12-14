@@ -727,4 +727,6 @@ const Map<String, String> kNlCatalog = <String, String>{
       "Regels voor advertentieblokkering zijn niet beschikbaar. Verbindingen en eigen regels blijven beschikbaar.",
   "routing_pending": "Gedownloade regels gelden na opnieuw verbinden.",
   'routing_current': "Huidige verbinding",
+  'failure_unnamed':
+      'Gate kon deze stap niet afronden en deze versie verklaart de fout niet. Exporteer een diagnosepakket om te bepalen bij welke stap het misging.',
 };

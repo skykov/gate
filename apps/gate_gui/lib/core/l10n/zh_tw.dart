@@ -632,4 +632,6 @@ const Map<String, String> kZhTwCatalog = <String, String>{
   "routing_ads_unavailable": "廣告阻擋規則無法使用，連線及自訂規則仍可使用。",
   "routing_pending": "下載的新規則在重新連線後生效。",
   'routing_current': "目前連線",
+  'failure_unnamed':
+      'Gate 未能完成這一步，目前版本還沒有這條失敗的說明。請匯出診斷包，以便找出失敗發生在哪一步。',
 };

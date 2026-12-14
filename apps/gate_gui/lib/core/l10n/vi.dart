@@ -713,4 +713,6 @@ const Map<String, String> kViCatalog = <String, String>{
       "Quy tắc chặn quảng cáo không khả dụng. Kết nối và quy tắc tùy chỉnh vẫn hoạt động.",
   "routing_pending": "Quy tắc đã tải áp dụng sau khi kết nối lại.",
   'routing_current': "Kết nối hiện tại",
+  'failure_unnamed':
+      'Gate không hoàn tất được bước này và phiên bản này chưa có giải thích cho lỗi đó. Hãy xuất gói chẩn đoán để xác định bước bị lỗi.',
 };

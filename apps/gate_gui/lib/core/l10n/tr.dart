@@ -721,4 +721,6 @@ const Map<String, String> kTrCatalog = <String, String>{
       "Reklam engelleme kuralları kullanılamıyor. Bağlantılar ve özel kurallar çalışmaya devam eder.",
   "routing_pending": "İndirilen kurallar yeniden bağlanınca uygulanır.",
   'routing_current': "Geçerli bağlantı",
+  'failure_unnamed':
+      'Gate bu adımı tamamlayamadı ve bu sürüm hatayı açıklamıyor. Hangi adımda başarısız olduğunu belirlemek için tanılama paketini dışa aktarın.',
 };

@@ -738,4 +738,6 @@ const Map<String, String> kFrCatalog = <String, String>{
       "Les règles de blocage des publicités sont indisponibles. Les connexions et règles personnalisées restent disponibles.",
   "routing_pending": "Les règles téléchargées s’appliquent après reconnexion.",
   'routing_current': "Connexion actuelle",
+  'failure_unnamed':
+      'Gate n\'a pas pu terminer cette étape et cette version n\'explique pas cet échec. Exportez un paquet de diagnostic pour identifier l\'étape en cause.',
 };

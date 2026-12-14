@@ -728,4 +728,6 @@ const Map<String, String> kPlCatalog = <String, String>{
       "Reguły blokowania reklam są niedostępne. Połączenia i własne reguły nadal działają.",
   "routing_pending": "Pobrane reguły obowiązują po ponownym połączeniu.",
   'routing_current': "Bieżące połączenie",
+  'failure_unnamed':
+      'Gate nie ukończył tego kroku, a ta wersja nie wyjaśnia błędu. Wyeksportuj pakiet diagnostyczny, aby ustalić, który krok zawiódł.',
 };

@@ -737,4 +737,6 @@ const Map<String, String> kItCatalog = <String, String>{
       "Le regole di blocco degli annunci non sono disponibili. Connessioni e regole personalizzate restano disponibili.",
   "routing_pending": "Le regole scaricate si applicano dopo la riconnessione.",
   'routing_current': "Connessione attuale",
+  'failure_unnamed':
+      'Gate non ha completato questo passaggio e questa versione non spiega l\'errore. Esporta un pacchetto di diagnostica per individuare il passaggio fallito.',
 };
