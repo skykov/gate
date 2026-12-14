@@ -10,6 +10,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../core/app_strings.dart';
 import '../core/gui_log.dart';
 import '../core/user_facing_errors.dart';
+import '../core/windows_paths.dart';
 import '../models/app_models.dart';
 import '../models/endpoint_subscriptions.dart';
 import '../models/scenarios.dart';
@@ -785,7 +786,10 @@ class AppController extends ChangeNotifier {
     if (errorKey != _dismissedConnectionErrorKey) {
       _dismissedConnectionErrorKey = null;
     }
-    if (banner != null) _setConnectionError(banner);
+    if (banner != null) {
+      _setConnectionError(banner);
+      _logConnectionSnapshot(value);
+    }
     quality.updateConnection(value, observeQuality: observeQuality);
   }
 
@@ -818,6 +822,7 @@ class AppController extends ChangeNotifier {
   String? _lastError;
   bool _lastErrorFromConnection = false;
   String? _dismissedConnectionErrorKey;
+  String? _loggedConnectionSnapshotKey;
   String? get lastError => _lastError;
   set lastError(String? value) {
     if (value != null && value != _lastError) {
@@ -848,6 +853,34 @@ class AppController extends ChangeNotifier {
       details: next.warning,
       protonContext: next.failure?.sanitizedDetail,
     );
+  }
+
+  /// The banner is a translation; keep the snapshot's own words so a report
+  /// names the failure class even when no catalogue title exists for it.
+  void _logConnectionSnapshot(EngineSnapshot value) {
+    final key = value.connectionErrorKey;
+    if (key == null || key == _loggedConnectionSnapshotKey) return;
+    _loggedConnectionSnapshotKey = key;
+    GuiLog.instance.record(
+      'connectionError',
+      'code=${value.errorCode ?? '-'} retryable=${value.errorRetryable ?? '-'} '
+      'failure=${value.failure?.code ?? '-'} '
+      'detail=${value.failure?.sanitizedDetail ?? '-'} '
+      'warning=${value.warning ?? '-'}',
+    );
+  }
+
+  /// Preferences outlive the data folder. An uninstall that removed
+  /// `%LOCALAPPDATA%\Gate` but left the preferences behind would otherwise
+  /// reopen a configured-looking app whose engine has no state at all, so the
+  /// onboarding flag only counts while the folder it describes still exists.
+  bool _onboardingStateExists() {
+    if (defaultTargetPlatform != TargetPlatform.windows) return true;
+    final local = windowsLocalAppData();
+    if (local == null) return true;
+    return File(
+      '$local${Platform.pathSeparator}Gate${Platform.pathSeparator}config.json',
+    ).existsSync();
   }
 
   String? lastNotice;
@@ -1179,7 +1212,9 @@ class AppController extends ChangeNotifier {
     markStartupStage(3);
     if (_disposed || dataGeneration != _dataGeneration) return;
     adsRulesFailed = _preferences?.getBool('ads_check_failed') ?? false;
-    onboardingComplete = _preferences?.getBool('onboarding_complete') ?? false;
+    onboardingComplete =
+        (_preferences?.getBool('onboarding_complete') ?? false) &&
+        _onboardingStateExists();
     onboardingTermsAccepted =
         _preferences?.getBool('onboarding_terms_accepted') ?? false;
     onboardingStep = (_preferences?.getInt('onboarding_step') ?? 0).clamp(0, 3);

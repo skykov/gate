@@ -69,3 +69,26 @@ Name: "{autodesktop}\Gate"; Filename: "{app}\Gate.exe"; WorkingDir: "{app}"; Tas
 ; {app} afterwards without prompting again.
 Filename: "{sys}\icacls.exe"; Parameters: """{app}"" /grant *S-1-5-32-545:(OI)(CI)M /T /C /Q"; Flags: runhidden; StatusMsg: "Preparing the install directory for updates..."
 Filename: "{app}\Gate.exe"; Description: "Launch Gate"; Flags: nowait postinstall skipifsilent
+
+[Code]
+procedure CurUninstallStepChanged(CurUninstallStep: TUninstallStep);
+var
+  RemoveData: Integer;
+begin
+  if CurUninstallStep <> usUninstall then
+    Exit;
+  { Accounts, settings and logs live outside {app}. A reinstall would adopt
+    them and skip onboarding, so the uninstaller has to ask before it leaves
+    them behind. }
+  RemoveData := MsgBox(
+    'Also delete Gate''s saved accounts, settings and logs?' + #13#10#13#10 +
+    'Choose No to keep them for a future install.' + #13#10#13#10 +
+    '同时删除 Gate 已保存的账号、设置与日志？选择“否”将保留，供以后安装继续使用。',
+    mbConfirmation, MB_YESNO or MB_DEFBUTTON1);
+  if RemoveData = IDYES then
+  begin
+    DelTree(ExpandConstant('{localappdata}\Gate'), True, True, True);
+    DelTree(ExpandConstant('{userappdata}\xyz.gate'), True, True, True);
+    DelTree(ExpandConstant('{userappdata}\io.github.georgexie2333'), True, True, True);
+  end;
+end;

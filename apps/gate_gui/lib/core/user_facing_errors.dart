@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../services/engine_client.dart';
 import '../services/update_downloader.dart';
 import 'app_strings.dart';
+import 'engine_code_aliases.dart';
 import 'proton_strings.dart';
 
 /// Translate structured failure codes, never backend messages or exception text.
@@ -56,7 +57,11 @@ String userFacingFailure(
   }
   final recovery = strings.windowsRecoveryError(code, details: details);
   if (recovery != null) return recovery;
-  final key = switch (code) {
+  // The engine names several failures with the Debug spelling of its error
+  // enum (`PLATFORMSETUPFAILED`, `DNSUNAVAILABLE`). No catalogue carries those
+  // keys, so resolve them onto the codes the catalogues do name before lookup.
+  final resolved = engineCodeAlias(code);
+  final key = switch (resolved) {
     'DISCONNECT_CLEANUP_FAILED' ||
     'DISCONNECT_CLEANUP_UNCONFIRMED' => 'disconnect_cleanup_failed',
     'MACOS_PROXY_AGENT_REQUIRED' => 'macos_proxy_agent_required',
@@ -145,16 +150,16 @@ String userFacingFailure(
     _ => null,
   };
   if (key != null) return strings.get(key);
-  if (code == 'VPN_GATE_UNSUPPORTED') return strings.vpnGateUnsupported;
+  if (resolved == 'VPN_GATE_UNSUPPORTED') return strings.vpnGateUnsupported;
   // Only translate known diagnostic codes. Never turn an unknown code into
   // English prose or append it to the user's message.
-  if (code != null) {
-    final titleKey = 'diag_fail_$code';
+  if (resolved != null) {
+    final titleKey = 'diag_fail_$resolved';
     final title = strings.get(titleKey);
     if (title != titleKey) {
       // A data folder Gate cannot write to needs its own advice: retrying or
       // exporting a bundle cannot clear an antivirus rule.
-      final remediation = switch (code) {
+      final remediation = switch (resolved) {
         'H3_DATAGRAM_UNAVAILABLE' => 'diag_fix_try_http2',
         'APP_DATA_UNAVAILABLE' => 'diag_fix_check_app_data',
         'ENGINE_BINARY_MISSING' ||
@@ -214,6 +219,12 @@ String userFacingFailure(
       };
       return '$title\n${strings.get(remediation)}';
     }
+    // Nothing in the catalogues names this failure. Quoting the engine beats
+    // repeating advice that cannot work: the code and the engine's own words
+    // are the only lead the user or support has left.
+    final detail = details?.trim();
+    if (detail != null && detail.isNotEmpty) return '$detail\n[$resolved]';
+    return '${strings.get('operation_failed')} [$resolved]';
   }
   return strings.get('operation_failed');
 }

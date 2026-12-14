@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/engine_code_aliases.dart';
 import 'package:gate/core/l10n/catalogs.dart';
 import 'package:gate/core/user_facing_errors.dart';
 import 'package:gate/models/app_models.dart';
@@ -597,4 +598,46 @@ void main() {
       }
     }
   });
+
+  test('the Debug spelling of an engine code still finds its title', () {
+    for (final entry in kCatalogs.entries) {
+      final strings = _catalogStrings(entry.key);
+      for (final code in const [
+        'IPCUNAVAILABLE',
+        'DNSUNAVAILABLE',
+        'TRANSPORTUNAVAILABLE',
+        'INVALIDCONFIGURATION',
+        'PINMISMATCH',
+        'PINREFRESHFAILED',
+      ]) {
+        final resolved = engineCodeAlias(code)!;
+        expect(resolved, isNot(code), reason: code);
+        expect(
+          userFacingFailure(strings, code: code),
+          contains(strings.get('diag_fail_$resolved')),
+          reason: '${entry.key}/$code',
+        );
+      }
+    }
+  });
+
+  test('a failure no catalogue names quotes the engine, never a bare retry', () {
+    const code = 'PLATFORMSETUPFAILED';
+    const detail = 'Wintun adapter creation failed (access denied)';
+    for (final entry in kCatalogs.entries) {
+      final strings = _catalogStrings(entry.key);
+      final text = userFacingFailure(strings, code: code, details: detail);
+      expect(text, contains(detail), reason: entry.key);
+      expect(text, contains('[$code]'), reason: entry.key);
+      expect(text, isNot(strings.get('operation_failed')), reason: entry.key);
+    }
+  });
+}
+
+AppStrings _catalogStrings(String id) {
+  final parts = id.split('_');
+  return AppStrings(
+    LocalePreference.system,
+    systemLocale: Locale(parts.first, parts.length > 1 ? parts[1] : null),
+  );
 }

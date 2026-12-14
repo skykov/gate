@@ -1,6 +1,7 @@
 import '../models/diagnostics_models.dart';
 import 'app_strings.dart';
 import 'diagnostics_contract_generated.dart';
+import 'engine_code_aliases.dart';
 import 'proton_strings.dart';
 
 String diagnosticStatusLabel(AppStrings strings, DiagnosticCheckStatus status) {
@@ -48,7 +49,7 @@ String diagnosticFailureTitle(AppStrings strings, String code) {
   // title too, and neither the banner nor this page should hide it.
   return _catalogOrFallback(
     strings,
-    'diag_fail_$code',
+    'diag_fail_${engineCodeAlias(code) ?? code}',
     strings.get('operation_failed'),
   );
 }
