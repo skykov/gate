@@ -1287,6 +1287,15 @@ impl WindowsSystemProxyGuard {
             Self::User(_) => false,
         }
     }
+
+    pub(crate) fn health(&self, transport: RuntimeHealth) -> RuntimeHealth {
+        match self {
+            Self::Agent(guard) => guard.health(transport),
+            // Nothing outside this process can revoke the current-user settings,
+            // so the transport's own verdict is already the whole truth.
+            Self::User(_) => transport,
+        }
+    }
 }
 
 /// Errors that mean "no signed Agent is serving this machine". Each of them is
