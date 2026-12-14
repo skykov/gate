@@ -77,13 +77,11 @@ var
 begin
   if CurUninstallStep <> usUninstall then
     Exit;
-  { Accounts, settings and logs live outside {app}. A reinstall would adopt
-    them and skip onboarding, so the uninstaller has to ask before it leaves
-    them behind. }
+  // Accounts, settings and logs live outside the install directory. A reinstall
+  // would adopt them and skip onboarding, so the uninstaller asks first.
   RemoveData := MsgBox(
     'Also delete Gate''s saved accounts, settings and logs?' + #13#10#13#10 +
-    'Choose No to keep them for a future install.' + #13#10#13#10 +
-    '同时删除 Gate 已保存的账号、设置与日志？选择“否”将保留，供以后安装继续使用。',
+    'Choose No to keep them for a future install.',
     mbConfirmation, MB_YESNO or MB_DEFBUTTON1);
   if RemoveData = IDYES then
   begin
