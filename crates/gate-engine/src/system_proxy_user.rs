@@ -90,7 +90,7 @@ impl UserSystemProxyGuard {
             return Err(UserProxyError::InvalidListener(listener));
         }
         let key = Key::open()?;
-        let previous = key.snapshot()?;
+        let previous = claim(key.snapshot()?, &listener.to_string());
         let applied = Settings {
             enable: Some(1),
             server: Some(listener.to_string()),
@@ -135,6 +135,27 @@ impl Drop for UserSystemProxyGuard {
         // Dropping the guard is the last chance to leave the machine usable.
         let _ = self.shutdown();
     }
+}
+
+/// Decides what counts as "the user's settings" before this connection overwrites
+/// them.
+///
+/// If the snapshot already points at the very address this connection is about to
+/// advertise, the previous run died while it owned the proxy and the machine has
+/// been offline ever since. Handing those values back on shutdown would restore a
+/// proxy that nothing listens on, so a leftover of our own is turned back off.
+fn claim(previous: Settings, server: &str) -> Settings {
+    if previous.enable == Some(1) && previous.server.as_deref() == Some(server) {
+        tracing::warn!(
+            server,
+            "a previous run left the Windows proxy pointing at this listener; turning it off"
+        );
+        return Settings {
+            enable: Some(0),
+            ..previous
+        };
+    }
+    previous
 }
 
 impl Settings {
@@ -375,6 +396,32 @@ mod tests {
         for host in ["localhost", "127.*", "[::1]", "<local>"] {
             assert!(BYPASS_HOSTS.split(';').any(|entry| entry == host));
         }
+    }
+
+    #[test]
+    fn a_leftover_of_our_own_is_never_handed_back_enabled() {
+        let crashed = Settings {
+            enable: Some(1),
+            server: Some("127.0.0.1:8080".to_owned()),
+            overrides: Some(BYPASS_HOSTS.to_owned()),
+            auto_config_url: None,
+        };
+        let claimed = claim(crashed, "127.0.0.1:8080");
+        assert_eq!(claimed.enable, Some(0), "a dead listener must not stay enabled");
+        assert_eq!(claimed.server.as_deref(), Some("127.0.0.1:8080"));
+    }
+
+    #[test]
+    fn someone_elses_proxy_is_left_alone() {
+        let theirs = Settings {
+            enable: Some(1),
+            server: Some("127.0.0.1:7890".to_owned()),
+            overrides: None,
+            auto_config_url: None,
+        };
+        let claimed = claim(theirs, "127.0.0.1:8080");
+        assert_eq!(claimed.enable, Some(1));
+        assert_eq!(claimed.server.as_deref(), Some("127.0.0.1:7890"));
     }
 
     #[test]

@@ -2791,6 +2791,7 @@ impl ControlService {
         // proxy, so requiring the service here would block every unsigned
         // installation for no reason.
         if profile.frontends.tunnel {
+            tracing::info!("a protected tunnel needs the Agent recovery journal first");
             let recovery = tokio::select! {
                 biased;
                 () = startup_cancel.cancelled() => return Ok(self.state.lock().await.snapshot().clone()),
@@ -2837,6 +2838,10 @@ impl ControlService {
                     return Err(error);
                 }
                 Err(error) => {
+                    tracing::warn!(
+                        %error,
+                        "the recovery preflight rejected this connection before any transport started"
+                    );
                     let error = map_windows_vpn_error(error);
                     if !startup_cancel.is_cancelled() {
                         self.mark_connection_error(&error).await;
@@ -2970,6 +2975,10 @@ impl ControlService {
                             .await;
                     }
                     Err(error) => {
+                        tracing::warn!(
+                            %error,
+                            "the platform VPN layer refused to start, so no transport was created"
+                        );
                         let error = map_windows_vpn_error(error);
                         if !startup_cancel.is_cancelled() {
                             self.mark_connection_error(&error).await;
