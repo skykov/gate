@@ -727,6 +727,10 @@ const Map<String, String> kNlCatalog = <String, String>{
       "Regels voor advertentieblokkering zijn niet beschikbaar. Verbindingen en eigen regels blijven beschikbaar.",
   "routing_pending": "Gedownloade regels gelden na opnieuw verbinden.",
   'routing_current': "Huidige verbinding",
-  'failure_unnamed':
-      'Gate kon deze stap niet afronden en deze versie verklaart de fout niet. Exporteer een diagnosepakket om te bepalen bij welke stap het misging.',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'Gate kon de VPN-adapter niet voorbereiden',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'Windows stond niet toe dat de VPN-adapter werd aangemaakt',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'Het tunnel-eindpunt reageerde niet',
 };

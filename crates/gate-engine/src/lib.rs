@@ -5973,9 +5973,23 @@ fn connection_error_wire_code(code: ErrorCode) -> String {
         ErrorCode::SystemProxyInvalidListener => "SYSTEM_PROXY_INVALID_LISTENER".to_owned(),
         ErrorCode::SystemProxyConflict => "SYSTEM_PROXY_CONFLICT".to_owned(),
         ErrorCode::SystemProxyUnavailable => "SYSTEM_PROXY_UNAVAILABLE".to_owned(),
-        // Preserve the pre-existing wire spelling for every other error.
-        code => format!("{code:?}").to_ascii_uppercase(),
+        // Every other error keeps the shape the client catalogues already use:
+        // upper case with one underscore per capital boundary. The Debug
+        // spelling this replaced (`PLATFORMSETUPFAILED`) matched no catalogue
+        // entry, so those failures all fell back to a generic "try again".
+        code => snake_case_code(&format!("{code:?}")),
     }
+}
+
+fn snake_case_code(debug: &str) -> String {
+    let mut out = String::with_capacity(debug.len() + 8);
+    for (index, ch) in debug.char_indices() {
+        if ch.is_ascii_uppercase() && index > 0 {
+            out.push('_');
+        }
+        out.push(ch.to_ascii_uppercase());
+    }
+    out
 }
 
 fn connection_error_for(error: &ControlServiceError) -> ConnectionError {
@@ -7218,6 +7232,33 @@ fn location_to_proto(location: &gate_core::GeoLocation) -> v1::GeoLocation {
 
 #[cfg(test)]
 mod tests {
+    use super::{connection_error_wire_code, snake_case_code};
+    use gate_core::ErrorCode;
+
+    #[test]
+    fn wire_codes_keep_a_catalogue_spelling() {
+        // These are the failures users hit when the adapter never comes up. The
+        // clients match on this exact string, so a spelling change is a silent
+        // regression to "the operation could not be completed".
+        assert_eq!(
+            connection_error_wire_code(ErrorCode::PlatformSetupFailed),
+            "PLATFORM_SETUP_FAILED"
+        );
+        assert_eq!(
+            connection_error_wire_code(ErrorCode::EndpointUnreachable),
+            "ENDPOINT_UNREACHABLE"
+        );
+        assert_eq!(
+            connection_error_wire_code(ErrorCode::DnsUnavailable),
+            "DNS_UNAVAILABLE"
+        );
+        assert_eq!(
+            connection_error_wire_code(ErrorCode::WindowsRecoveryTimeout),
+            "WINDOWS_RECOVERY_TIMEOUT"
+        );
+        assert_eq!(snake_case_code("Http3DatagramUnavailable"), "HTTP3_DATAGRAM_UNAVAILABLE");
+    }
+
     #[cfg(target_os = "macos")]
     #[tokio::test(flavor = "multi_thread", worker_threads = 1)]
     async fn failed_loopback_endpoint_replies_on_engine_worker() {

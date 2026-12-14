@@ -664,6 +664,10 @@ const Map<String, String> kJaCatalog = <String, String>{
   "routing_ads_unavailable": "広告ブロックのルールを利用できません。接続とカスタムルールは引き続き利用できます。",
   "routing_pending": "ダウンロードしたルールは再接続後に適用されます。",
   'routing_current': "現在の接続",
-  'failure_unnamed':
-      'Gate はこの手順を完了できませんでした。このバージョンにはこの失敗の説明がありません。診断バンドルを書き出して、どの手順で失敗したかを特定してください。',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'Gate は VPN アダプターを準備できませんでした',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'Windows が VPN アダプターの作成を許可しませんでした',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'トンネルのエンドポイントが応答しませんでした',
 };

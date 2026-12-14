@@ -510,9 +510,9 @@ void main() {
       LocalePreference.system,
       systemLocale: const Locale('en'),
     );
-    // The banner never prints a code it cannot translate: codes can come from
-    // platform plugins, and a plugin is free to put anything in that field.
-    // The diagnostics page names every code the contract knows about.
+    // Codes can come from platform plugins, and a plugin is free to put
+    // anything in that field, so the banner prints nothing it cannot translate
+    // and nothing that came from outside this app.
     expect(
       userFacingFailure(strings, code: 'SOMETHING_NEW_FAILED'),
       strings.get('operation_failed'),
@@ -601,7 +601,7 @@ void main() {
     }
   });
 
-  test('the Debug spelling of an engine code still finds its title', () {
+  test('the Debug spelling of an engine code still finds its handling', () {
     for (final entry in kCatalogs.entries) {
       final strings = _catalogStrings(entry.key);
       for (final code in const [
@@ -611,30 +611,48 @@ void main() {
         'INVALIDCONFIGURATION',
         'PINMISMATCH',
         'PINREFRESHFAILED',
+        'PLATFORMSETUPFAILED',
+        'ENDPOINTUNREACHABLE',
       ]) {
         final resolved = engineCodeAlias(code)!;
         expect(resolved, isNot(code), reason: code);
+        final text = userFacingFailure(strings, code: code);
+        // The Debug spelling never survives on its own: either a catalogue
+        // title or a direct repair answers it.
+        expect(text, isNot(contains('[$code]')), reason: '${entry.key}/$code');
         expect(
-          userFacingFailure(strings, code: code),
-          contains(strings.get('diag_fail_$resolved')),
+          text,
+          isNot(strings.get('operation_failed')),
           reason: '${entry.key}/$code',
         );
+        expect(text, isNotEmpty, reason: '${entry.key}/$code');
       }
     }
   });
 
-  test('a failure no catalogue names reports its code, never a bare retry', () {
-    const code = 'PLATFORMSETUPFAILED';
-    const detail = 'Wintun adapter creation failed (access denied)';
+  test('a platform setup failure names the adapter, not just "try again"', () {
+    // This is the failure behind "the connection never works": the adapter is
+    // never created, so no amount of retrying helps and the banner has to say
+    // so.
     for (final entry in kCatalogs.entries) {
       final strings = _catalogStrings(entry.key);
-      final text = userFacingFailure(strings, code: code, details: detail);
-      // The engine's own words can carry paths and secrets; the code is the
-      // durable lead, and "try again" is not advice this failure honours.
-      expect(text, contains('[$code]'), reason: entry.key);
-      expect(text, contains(strings.get('failure_unnamed')), reason: entry.key);
-      expect(text, isNot(strings.get('operation_failed')), reason: entry.key);
-      expect(text, isNot(contains(detail)), reason: entry.key);
+      for (final code in const [
+        'PLATFORMSETUPFAILED',
+        'PLATFORM_SETUP_FAILED',
+        'PLATFORMPERMISSIONDENIED',
+      ]) {
+        final text = userFacingFailure(strings, code: code);
+        expect(
+          text,
+          contains(strings.get('diag_fail_PLATFORM_SETUP_FAILED')),
+          reason: '${entry.key}/$code',
+        );
+        expect(
+          text,
+          isNot(strings.get('operation_failed')),
+          reason: '${entry.key}/$code',
+        );
+      }
     }
   });
 }

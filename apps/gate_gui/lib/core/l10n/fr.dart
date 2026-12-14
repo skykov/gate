@@ -738,6 +738,10 @@ const Map<String, String> kFrCatalog = <String, String>{
       "Les règles de blocage des publicités sont indisponibles. Les connexions et règles personnalisées restent disponibles.",
   "routing_pending": "Les règles téléchargées s’appliquent après reconnexion.",
   'routing_current': "Connexion actuelle",
-  'failure_unnamed':
-      'Gate n\'a pas pu terminer cette étape et cette version n\'explique pas cet échec. Exportez un paquet de diagnostic pour identifier l\'étape en cause.',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'Gate n’a pas pu préparer l’adaptateur VPN',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'Windows n’a pas autorisé la création de l’adaptateur VPN',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'L’extrémité du tunnel n’a pas répondu',
 };

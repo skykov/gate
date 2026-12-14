@@ -721,6 +721,10 @@ const Map<String, String> kTrCatalog = <String, String>{
       "Reklam engelleme kuralları kullanılamıyor. Bağlantılar ve özel kurallar çalışmaya devam eder.",
   "routing_pending": "İndirilen kurallar yeniden bağlanınca uygulanır.",
   'routing_current': "Geçerli bağlantı",
-  'failure_unnamed':
-      'Gate bu adımı tamamlayamadı ve bu sürüm hatayı açıklamıyor. Hangi adımda başarısız olduğunu belirlemek için tanılama paketini dışa aktarın.',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'Gate VPN bağdaştırıcısını hazırlayamadı',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'Windows VPN bağdaştırıcısının oluşturulmasına izin vermedi',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'Tünel uç noktası yanıt vermedi',
 };

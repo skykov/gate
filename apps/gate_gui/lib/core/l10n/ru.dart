@@ -722,6 +722,10 @@ const Map<String, String> kRuCatalog = <String, String>{
       "Правила блокировки рекламы недоступны. Подключение и свои правила продолжают работать.",
   "routing_pending": "Загруженные правила применятся после переподключения.",
   'routing_current': "Текущее подключение",
-  'failure_unnamed':
-      'Gate не смог завершить этот шаг, и в этой версии нет объяснения сбоя. Экспортируйте диагностический пакет, чтобы определить, на каком шаге произошёл сбой.',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'Gate не удалось подготовить адаптер VPN',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'Windows не разрешил создать адаптер VPN',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'Конечная точка туннеля не ответила',
 };

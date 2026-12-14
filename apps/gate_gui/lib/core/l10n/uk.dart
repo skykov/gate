@@ -724,6 +724,10 @@ const Map<String, String> kUkCatalog = <String, String>{
   "routing_pending":
       "Завантажені правила застосуються після повторного підключення.",
   'routing_current': "Поточне підключення",
-  'failure_unnamed':
-      'Gate не завершив цей крок, і ця версія не пояснює збій. Експортуйте діагностичний пакет, щоб визначити, на якому кроці стався збій.',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'Gate не вдалося підготувати адаптер VPN',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'Windows не дозволив створити адаптер VPN',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'Кінцева точка тунелю не відповіла',
 };

@@ -61,6 +61,11 @@ String userFacingFailure(
   // enum (`PLATFORMSETUPFAILED`, `DNSUNAVAILABLE`). No catalogue carries those
   // keys, so resolve them onto the codes the catalogues do name before lookup.
   final resolved = engineCodeAlias(code);
+  // An empty code means the platform handed us nothing to work with, and the
+  // banner has no failure to name.
+  if (resolved != null && resolved.isEmpty) {
+    return strings.get('operation_failed');
+  }
   final key = switch (resolved) {
     'DISCONNECT_CLEANUP_FAILED' ||
     'DISCONNECT_CLEANUP_UNCONFIRMED' => 'disconnect_cleanup_failed',
@@ -213,16 +218,17 @@ String userFacingFailure(
         'INTERNAL' => 'diag_fix_export_diagnostics',
         'ENDPOINT_PIN_MISMATCH' => 'diag_fix_refresh_or_replace_identity',
         'ADDRESS_ASSIGNMENT_INVALID' => 'diag_fix_review_configuration',
+        // The adapter itself never came up, so nothing on the network side is
+        // worth checking again until Gate can create it.
+        'PLATFORM_SETUP_FAILED' ||
+        'PLATFORM_PERMISSION_DENIED' => 'diag_fix_restore_platform_state',
+        'ENDPOINT_UNREACHABLE' => 'diag_fix_check_physical_network',
         'DIAGNOSTIC_DEPENDENCY_FAILED' => 'diag_fix_resolve_dependency',
         'DIAGNOSTIC_CANCELLED' => 'diag_fix_none',
         _ => 'diag_fix_default',
       };
       return '$title\n${strings.get(remediation)}';
     }
-    // Nothing in the catalogues names this failure. The engine's own text can
-    // carry paths and secrets, so it stays out of the banner; the code is the
-    // one durable lead, and "try again" is advice this failure does not honour.
-    return '${strings.get('failure_unnamed')}\n[$resolved]';
   }
   return strings.get('operation_failed');
 }

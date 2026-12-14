@@ -706,6 +706,10 @@ const Map<String, String> kThCatalog = <String, String>{
       "กฎบล็อกโฆษณาไม่พร้อมใช้งาน การเชื่อมต่อและกฎกำหนดเองยังใช้งานได้",
   "routing_pending": "กฎที่ดาวน์โหลดจะมีผลหลังเชื่อมต่อใหม่",
   'routing_current': "การเชื่อมต่อปัจจุบัน",
-  'failure_unnamed':
-      'Gate ทำขั้นตอนนี้ไม่สำเร็จ และเวอร์ชันนี้ไม่มีคำอธิบายของความล้มเหลวนี้ ส่งออกชุดวินิจฉัยเพื่อระบุว่าขั้นตอนใดล้มเหลว',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'Gate เตรียมอะแดปเตอร์ VPN ไม่สำเร็จ',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'Windows ไม่อนุญาตให้สร้างอะแดปเตอร์ VPN',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'ปลายทางของทันเนลไม่ตอบสนอง',
 };

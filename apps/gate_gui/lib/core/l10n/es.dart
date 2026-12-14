@@ -736,6 +736,10 @@ const Map<String, String> kEsCatalog = <String, String>{
       "Las reglas de bloqueo de anuncios no están disponibles. Las conexiones y las reglas personalizadas siguen disponibles.",
   "routing_pending": "Las reglas descargadas se aplican al volver a conectar.",
   'routing_current': "Conexión actual",
-  'failure_unnamed':
-      'Gate no pudo completar este paso y esta versión no explica este fallo. Exporta un paquete de diagnóstico para identificar en qué paso falló.',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'Gate no pudo preparar el adaptador VPN',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'Windows no permitió crear el adaptador VPN',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'El extremo del túnel no respondió',
 };

@@ -735,6 +735,10 @@ const Map<String, String> kDeCatalog = <String, String>{
       "Werbeblocker-Regeln sind nicht verfügbar. Verbindungen und eigene Regeln bleiben verfügbar.",
   "routing_pending": "Heruntergeladene Regeln gelten nach erneutem Verbinden.",
   'routing_current': "Aktuelle Verbindung",
-  'failure_unnamed':
-      'Gate konnte diesen Schritt nicht abschließen, und diese Version erklärt den Fehler nicht. Exportieren Sie ein Diagnosepaket, damit sich der fehlgeschlagene Schritt bestimmen lässt.',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'Gate konnte den VPN-Adapter nicht vorbereiten',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'Windows hat das Anlegen des VPN-Adapters nicht erlaubt',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'Der Tunnel-Endpunkt hat nicht geantwortet',
 };

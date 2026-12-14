@@ -700,6 +700,10 @@ const Map<String, String> kArCatalog = <String, String>{
       "قواعد حظر الإعلانات غير متاحة. تظل الاتصالات والقواعد المخصصة متاحة.",
   "routing_pending": "تُطبق القواعد المنزلة بعد إعادة الاتصال.",
   'routing_current': "الاتصال الحالي",
-  'failure_unnamed':
-      'لم يتمكن Gate من إتمام هذه الخطوة، ولا يقدّم هذا الإصدار تفسيرًا لهذا الفشل. صدّر حزمة تشخيص لتحديد الخطوة التي فشلت.',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'لم يتمكن Gate من تجهيز محوّل VPN',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'لم يسمح Windows بإنشاء محوّل VPN',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'لم تستجب نقطة نهاية النفق',
 };

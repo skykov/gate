@@ -714,6 +714,10 @@ const Map<String, String> kFaCatalog = <String, String>{
       "قواعد مسدودسازی تبلیغات در دسترس نیستند. اتصال‌ها و قواعد سفارشی همچنان در دسترس‌اند.",
   "routing_pending": "قواعد دانلودشده پس از اتصال مجدد اعمال می‌شوند.",
   'routing_current': "اتصال فعلی",
-  'failure_unnamed':
-      'Gate نتوانست این مرحله را کامل کند و این نسخه توضیحی برای این خطا ندارد. بستهٔ عیب‌یابی را صادر کنید تا مرحلهٔ ناموفق مشخص شود.',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'Gate نتوانست آداپتور VPN را آماده کند',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'ویندوز اجازه ساخت آداپتور VPN را نداد',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'نقطه پایانی تونل پاسخ نداد',
 };

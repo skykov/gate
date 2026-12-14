@@ -1,11 +1,11 @@
 /// Resolves the spellings the engine uses for one failure onto one code.
 ///
 /// `crates/gate-engine/src/lib.rs` spells a handful of failures out by hand and
-/// falls back to `format!("{code:?}")` for the rest, so `PlatformSetupFailed`
-/// reaches the UI as `PLATFORMSETUPFAILED` while `MISSING_CREDENTIAL` and
-/// `WINDOWS_RECOVERY_TIMEOUT` keep their contract spelling. Both spellings name
-/// one condition, and only some of them have a catalogue title, so every lookup
-/// goes through here first.
+/// derives the rest from the Rust variant name, so one condition can arrive as
+/// `PIN_MISMATCH` while its catalogue entry is `ENDPOINT_PIN_MISMATCH`, and
+/// builds older than the derivation sent `PINMISMATCH` without underscores at
+/// all. Both spellings name one condition, and only some of them have a
+/// catalogue title, so every lookup goes through here first.
 String? engineCodeAlias(String? code) {
   if (code == null) return null;
   return _engineCodeAliases[code] ?? code;
@@ -20,4 +20,17 @@ const Map<String, String> _engineCodeAliases = {
   'PINREFRESHFAILED': 'ENDPOINT_PIN_REFRESH_FAILED',
   'MISSINGCREDENTIAL': 'MISSING_CREDENTIAL',
   'AUTHENTICATIONFAILED': 'AUTHENTICATION_FAILED',
+  // The engine writes these with underscores, but its catalogue names differ.
+  'IPC_UNAVAILABLE': 'ENGINE_IPC_UNAVAILABLE',
+  'DNS_UNAVAILABLE': 'PHYSICAL_DNS_UNAVAILABLE',
+  'TRANSPORT_UNAVAILABLE': 'ALL_TRANSPORTS_FAILED',
+  'INVALID_CONFIGURATION': 'CONFIGURATION_INVALID',
+  'PIN_MISMATCH': 'ENDPOINT_PIN_MISMATCH',
+  'PIN_REFRESH_FAILED': 'ENDPOINT_PIN_REFRESH_FAILED',
+  // The engine spells `PlatformSetupFailed` this way through the Debug
+  // fallback, and that spelling is the one users actually hit: the adapter is
+  // never created, so every retry fails the same way.
+  'PLATFORMSETUPFAILED': 'PLATFORM_SETUP_FAILED',
+  'PLATFORMPERMISSIONDENIED': 'PLATFORM_PERMISSION_DENIED',
+  'ENDPOINTUNREACHABLE': 'ENDPOINT_UNREACHABLE',
 };

@@ -737,6 +737,10 @@ const Map<String, String> kItCatalog = <String, String>{
       "Le regole di blocco degli annunci non sono disponibili. Connessioni e regole personalizzate restano disponibili.",
   "routing_pending": "Le regole scaricate si applicano dopo la riconnessione.",
   'routing_current': "Connessione attuale",
-  'failure_unnamed':
-      'Gate non ha completato questo passaggio e questa versione non spiega l\'errore. Esporta un pacchetto di diagnostica per individuare il passaggio fallito.',
+    'diag_fail_PLATFORM_SETUP_FAILED':
+      'Gate non è riuscito a preparare l’adattatore VPN',
+    'diag_fail_PLATFORM_PERMISSION_DENIED':
+      'Windows non ha consentito di creare l’adattatore VPN',
+    'diag_fail_ENDPOINT_UNREACHABLE':
+      'L’estremità del tunnel non ha risposto',
 };
