@@ -228,7 +228,10 @@ final _testPattern = RegExp(
   r'^([a-z]+):([A-Za-z0-9_.\-]+?)(>=|<=|!=|=|>|<)?(-?[0-9]+(?:\.[0-9]+)?)?$',
 );
 
-final _tokenPattern = RegExp(r'^tok:([A-Za-z0-9_.\-]+)=([A-Za-z0-9_.\-]+)$');
+// The key is optional: the fact builder records both `tok:<key>=<token>` and,
+// so a rule can ask for a token without naming the evidence it came from,
+// `tok:=<token>`.
+final _tokenPattern = RegExp(r'^tok:([A-Za-z0-9_.\-]*)=([A-Za-z0-9_.\-]+)$');
 
 DiagnosticRuleSet _parseInIsolate(String source) {
   final decoded = jsonDecode(source);
