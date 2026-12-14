@@ -269,3 +269,29 @@ Known gaps after 1.0.21:
   is started again; the repair happens on the next start, not at kill time.
 - The GUI still has no idea that it repaired a stale proxy, so the user only
   sees "connected" rather than "your previous run had left the proxy on".
+
+## What changed in 1.0.22
+
+- The setup program now takes the pre-rename install out of the way. A machine
+  that used the old product name had two uninstall entries, an old copy in
+  `%LOCALAPPDATA%` that still launched, an old Start Menu folder, an old run
+  key, and an old per-user data directory; installing Gate left all of it in
+  place. `packaging/windows/gate.iss` sweeps them in `InitializeSetup`
+  (`SweepLegacyInstall`) and again before copying files. Nothing is deleted
+  unless the entry really belongs to the old vendor id, so a machine that never
+  had the old build sees no change.
+- The build workflow no longer carries a literal version default. `windows`,
+  `android` and `manifest` each resolve the version from `Cargo.toml` unless the
+  dispatch input says otherwise, so a build without `-f version=…` is stamped
+  with the authored version instead of a stale string. `tool/tests/test_gate_workflow_version.py`
+  keeps the `sed` in the workflow and the expectation in the test in step.
+- Engine logs are bounded by segment count as well as by size, and a failed
+  update check is recorded instead of vanishing.
+
+Known gaps after 1.0.22:
+
+- The legacy sweep runs while the old copy is not running; if the old build is
+  still executing, its files are skipped and the entry is removed on the next
+  setup run.
+- The uninstall prompt that offers to delete accounts, settings and logs cannot
+  be exercised by the automated guards; it is verified by inspection only.
