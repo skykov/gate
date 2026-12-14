@@ -161,7 +161,13 @@ String userFacingFailure(
         'APP_DATA_UNAVAILABLE' => 'diag_fix_check_app_data',
         'ENGINE_BINARY_MISSING' ||
         'ENGINE_START_FAILED' ||
-        'ENGINE_START_TIMEOUT' => 'diag_fix_check_engine_files',
+        'ENGINE_START_TIMEOUT' ||
+        'ENGINE_IPC_UNAVAILABLE' => 'diag_fix_check_engine_files',
+        // The service is running but stopped answering: a second attempt is the
+        // only thing the user can act on, and it clears most of these.
+        'ENGINE_REQUEST_TIMEOUT' || 'ENGINE_CLOSED' => 'diag_fix_retry',
+        // The user cancelled: advising anything would be noise.
+        'ENGINE_REQUEST_CANCELLED' => 'diag_fix_none',
         // Retrying from Gate cannot repair a truncated package or an install
         // shape that has no writable update directory.
         'UPDATE_STORAGE_UNAVAILABLE' => 'diag_fix_check_app_data',
@@ -210,6 +216,13 @@ String userFacingFailure(
       };
       return '$title\n${strings.get(remediation)}';
     }
+  }
+  // A code with no title is still a named failure. Showing only "operation
+  // failed" leaves the user and support with nothing to act on, so keep the
+  // token: it is stable, has no path or address in it, and the diagnostics
+  // contract lists every one of them.
+  if (code != null && code.isNotEmpty) {
+    return '${strings.get('operation_failed')} [$code]';
   }
   return strings.get('operation_failed');
 }

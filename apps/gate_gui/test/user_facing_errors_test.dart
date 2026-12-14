@@ -475,6 +475,51 @@ void main() {
     }
   });
 
+  test('a service that stopped answering keeps its own name', () {
+    // The desktop client raises these four itself, so no engine code path can
+    // give them a title. Without them the banner read "operation failed" for a
+    // request the service never answered, which is what the user reported.
+    const remedies = <String, String>{
+      'ENGINE_REQUEST_TIMEOUT': 'diag_fix_retry',
+      'ENGINE_CLOSED': 'diag_fix_retry',
+      'ENGINE_IPC_UNAVAILABLE': 'diag_fix_check_engine_files',
+      'ENGINE_REQUEST_CANCELLED': 'diag_fix_none',
+    };
+    for (final id in kCatalogs.keys) {
+      final parts = id.split('_');
+      final strings = AppStrings(
+        LocalePreference.system,
+        systemLocale: Locale(parts.first, parts.length > 1 ? parts[1] : null),
+      );
+      for (final entry in remedies.entries) {
+        expect(
+          userFacingFailure(strings, code: entry.key),
+          '${strings.get('diag_fail_${entry.key}')}\n'
+          '${strings.get(entry.value)}',
+          reason: '$id/${entry.key}',
+        );
+      }
+    }
+  });
+
+  test('a failure with no title still names its class', () {
+    final strings = AppStrings(
+      LocalePreference.system,
+      systemLocale: const Locale('en'),
+    );
+    // A code the catalogs do not know yet must reach the user as a token they
+    // can quote, never as bare "operation failed".
+    expect(
+      userFacingFailure(strings, code: 'SOMETHING_NEW_FAILED'),
+      '${strings.get('operation_failed')} [SOMETHING_NEW_FAILED]',
+    );
+    expect(
+      userFacingFailure(strings, code: ''),
+      strings.get('operation_failed'),
+    );
+    expect(userFacingFailure(strings), strings.get('operation_failed'));
+  });
+
   test('a broken update names its own repair, never a retry', () {
     // Retrying from inside Gate cannot fix any of these: the package is
     // already on disk, and the install shape or the helper is what failed.
