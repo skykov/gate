@@ -47,8 +47,12 @@ class DiagnosticVerdict {
 
 /// A compiled predicate: one lookup over [DiagnosticFacts].
 @immutable
-class _Test {
-  const _Test(this.fact, this.op, this.value, this.negate, {this.token});
+/// One compiled predicate over [DiagnosticFacts].
+///
+/// Public because a rule exposes its tests: `flutter analyze` treats a private
+/// type in a public field as a leak.
+class DiagnosticTest {
+  const DiagnosticTest(this.fact, this.op, this.value, this.negate, {this.token});
 
   final String fact;
   final String op;
@@ -95,9 +99,9 @@ class DiagnosticRule {
   });
 
   final DiagnosticVerdict verdict;
-  final List<_Test> all;
-  final List<_Test> any;
-  final List<_Test> none;
+  final List<DiagnosticTest> all;
+  final List<DiagnosticTest> any;
+  final List<DiagnosticTest> none;
 
   bool matches(DiagnosticFacts facts) {
     for (final test in all) {
@@ -315,12 +319,12 @@ DiagnosticRuleSet _parseInIsolate(String source) {
   return DiagnosticRuleSet._(List<DiagnosticRule>.unmodifiable(rules));
 }
 
-List<_Test> _compile(Object? raw, String id, String field) {
+List<DiagnosticTest> _compile(Object? raw, String id, String field) {
   if (raw == null) return const [];
   if (raw is! List) {
     throw FormatException('rule "$id" has a non-list "$field"');
   }
-  final tests = <_Test>[];
+  final tests = <DiagnosticTest>[];
   for (final rawEntry in raw) {
     if (rawEntry is! String) {
       throw FormatException('rule "$id" has a non-string "$field" entry');
@@ -334,7 +338,7 @@ List<_Test> _compile(Object? raw, String id, String field) {
     final token = _tokenPattern.firstMatch(entry);
     if (token != null) {
       tests.add(
-        _Test(
+        DiagnosticTest(
           'tok:${token.group(1)}',
           '=',
           1,
@@ -362,7 +366,7 @@ List<_Test> _compile(Object? raw, String id, String field) {
       throw FormatException('rule "$id" has an operator without a value');
     }
     tests.add(
-      _Test(
+      DiagnosticTest(
         fact,
         operator ?? '>',
         literal == null ? 0 : num.parse(literal),
@@ -370,5 +374,5 @@ List<_Test> _compile(Object? raw, String id, String field) {
       ),
     );
   }
-  return List<_Test>.unmodifiable(tests);
+  return List<DiagnosticTest>.unmodifiable(tests);
 }

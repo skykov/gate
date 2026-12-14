@@ -1,7 +1,5 @@
 import 'dart:collection';
 
-import 'package:meta/meta.dart';
-
 import '../models/diagnostics_models.dart';
 
 /// The facts a rule may test.
@@ -151,7 +149,6 @@ class DiagnosticFacts {
     return DiagnosticFacts._(numbers, tokens);
   }
 
-  @visibleForTesting
   factory DiagnosticFacts.fromMaps(
     Map<String, num> numbers, [
     Set<String> tokens = const {},
