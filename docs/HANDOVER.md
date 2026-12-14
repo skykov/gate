@@ -128,3 +128,35 @@ and the GUI log all live under that one folder.
 The two "cannot start" families are the ones users report as "won't open".
 Anything that renders `operation_failed` still hides its cause on purpose —
 adding a `diag_fail_<CODE>` entry is the sanctioned way to name a new one.
+
+## What changed in 1.0.13 - 1.0.17
+
+- 1.0.13 — every client-raised code with a repair path is named: the five
+  `CHAIN_FILE_*` codes, and a guard (`test_failure_code_coverage`) fails the
+  build when a thrown code has no `diag_fail_` entry.
+- 1.0.14 — the last three engine codes without a title
+  (`ENDPOINT_PIN_REFRESH_FAILED`, `ENDPOINT_PIN_RETRY_FAILED`,
+  `LINUX_PLATFORM_FAILED`) are named, so all 69 contract codes have one. The
+  release page also links each package instead of only printing its name.
+- 1.0.15 — the updater replaces the launcher in one step (`MoveFileExW` with
+  `MOVEFILE_REPLACE_EXISTING` through a `.new` staging name), so an interrupted
+  copy can no longer leave a zero-byte `Gate.exe`; a cancelled elevation keeps
+  the verified package instead of deleting it; an archive that wraps the
+  launcher in a folder is refused.
+- 1.0.16 — a snapshot failure keeps its own code in the banner: 26 codes the
+  engine already annotated with a remediation token now render the engine's own
+  advice instead of the generic retry. The diagnostics page opens the way the
+  settings row does, and a network-quality row no longer disappears when the
+  capability is merely unknown.
+- 1.0.17 — the diagnostics page ends with a judgement: 67 rules rank the
+  likeliest causes, each naming the checks that justify it and the repair the
+  engine already suggests (`assets/diagnostics/rules.json`, compiled once by
+  `DiagnosticRuleSet`, evaluated in under a millisecond). `test_diagnostic_rules.py`
+  checks the table statically; `diagnostic_reasoner_test.dart` checks it at
+  runtime, including the evaluation budget.
+
+`diagnosticFailureTitle` now accepts a code the GUI raised itself, so
+`APP_DATA_UNAVAILABLE` is titled on the diagnostics page as it already was in
+the banner. Known gap: the engine sometimes reports a connection failure
+through the snapshot with a message and no code; the banner then falls back to
+the generic text. Giving those errors a code is the next fix.
