@@ -551,6 +551,39 @@ mod tests {
     }
 
     #[tokio::test(start_paused = true)]
+    async fn a_pinned_refresh_leaves_the_mirror_branch_alone_when_the_tag_answers() {
+        // The branch form exists for the case where no tag was pushed. Asking it
+        // alongside the tag would double every refresh's requests for a rare
+        // fallback, so it stays a second phase.
+        let directory = tempfile::tempdir().unwrap();
+        let downloader = DirectoryDownloader::new(CatalogueStore::new(directory.path()));
+        let fixture = Fixture::new();
+        let mut replies = BTreeMap::from([(RAW_URL.into(), reply(1, Ok(fixture.index)))]);
+        replies.insert(
+            format!("{ORIGIN}{COMMIT}/pool/servers.json"),
+            reply(1, Ok(fixture.servers.clone())),
+        );
+        replies.insert(
+            format!("{ORIGIN}{COMMIT}/pool/countries.json"),
+            reply(1, Ok(fixture.countries.clone())),
+        );
+        let http = Arc::new(MockHttp {
+            replies,
+            ..Default::default()
+        });
+        downloader
+            .refresh(http.clone(), &warp(), &CancellationToken::new())
+            .await
+            .unwrap();
+        let calls = http.calls.lock().unwrap().clone();
+        assert!(
+            !calls.iter().any(|url| url.ends_with("/pool/servers.json")
+                && url.contains(&format!("/gh/{MIRROR_REPO}/"))),
+            "the branch form was asked even though the origin answered: {calls:?}"
+        );
+    }
+
+    #[tokio::test(start_paused = true)]
     async fn raw_timeout_then_first_complete_valid_cdn_wins_and_losers_drop() {
         let directory = tempfile::tempdir().unwrap();
         let downloader = DirectoryDownloader::new(CatalogueStore::new(directory.path()));

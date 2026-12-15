@@ -323,25 +323,34 @@ impl DirectoryDownloader {
         let race_cancel = cancel.child_token();
         let cdn: Vec<String> = CDN_HOSTS
             .iter()
-            .flat_map(|host| match pinned {
-                Some((sha, path)) => {
-                    // The mirror tags every state it copies, with a prefix
-                    // because a ref named exactly like a commit is rejected. A
-                    // tag can be missing though: the mirror's scheduler does not
-                    // fire on its own, so it may trail the origin by a copy. The
-                    // branch form is asked second and its bytes still have to
-                    // match the digest the manifest names, so a trailing mirror
-                    // loses the race on validation instead of serving the wrong
-                    // state.
-                    vec![
-                        format!("https://{host}/gh/{MIRROR_REPO}@{TAG_PREFIX}{sha}/{path}"),
-                        format!("https://{host}/gh/{MIRROR_REPO}/{path}"),
-                    ]
-                }
-                None => vec![format!("https://{host}{CDN_PATH}")],
+            .map(|host| {
+                pinned
+                    .map(|(sha, path)| {
+                        format!("https://{host}/gh/{MIRROR_REPO}@{TAG_PREFIX}{sha}/{path}")
+                    })
+                    .unwrap_or_else(|| format!("https://{host}{CDN_PATH}"))
             })
             .collect();
-        self.race(http, cdn, &race_cancel, stage, validate).await
+        if let Some(found) = self.race(http, cdn, &race_cancel, stage, validate).await? {
+            return Ok(Some(found));
+        }
+        // The mirror tags every state it copies, with a prefix because a ref
+        // named exactly like a commit is rejected — but a tag can be missing,
+        // because the scheduler that would create one does not fire in these
+        // repositories. The branch form is asked only after every tag has
+        // failed, and its bytes still have to match the digest the manifest
+        // names, so a mirror that trails the origin loses on validation instead
+        // of serving the wrong state. Asking it up front would double the
+        // requests of every ordinary refresh for a case that is rare.
+        let Some((_, path)) = pinned else {
+            return Ok(None);
+        };
+        let branch: Vec<String> = CDN_HOSTS
+            .iter()
+            .map(|host| format!("https://{host}/gh/{MIRROR_REPO}/{path}"))
+            .collect();
+        let retry = cancel.child_token();
+        self.race(http, branch, &retry, stage, validate).await
     }
 
     /// The first candidate that yields a value wins; losers are dropped.
