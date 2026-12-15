@@ -933,13 +933,6 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
                     color: theme.colorScheme.onSurfaceVariant,
                   ),
                 ),
-                Text(
-                  key: const ValueKey('vpn-gate-list-source'),
-                  '${strings.get('gate_source')}: ${vpnGateSourceLabel(_directory.sourceUrl)}',
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: theme.colorScheme.onSurfaceVariant,
-                  ),
-                ),
                 if (age != null && age > const Duration(hours: 3))
                   Padding(
                     padding: const EdgeInsets.only(top: 4),
@@ -1097,7 +1090,7 @@ class _VpnGateChainEditorState extends State<VpnGateChainEditor>
                       PageStorage(
                         bucket: _directoryTextStorage,
                         child: SelectableText(
-                          '${strings.get('gate_source')}: ${_directory.sourceUrl ?? '—'}',
+                          '${strings.get('gate_source')}: ${vpnGateSourceLabel(_directory.sourceUrl)}',
                         ),
                       ),
                       Text(
