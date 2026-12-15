@@ -264,8 +264,8 @@ fn malformed_pool_fields_paths_counts_hashes_and_rollback_are_rejected() {
     );
     for url in [
         "https://raw.githubusercontent.com/other/repo/main/pool/latest.json",
-        "https://cdn.jsdelivr.net/gh/GeorgeXie2333/vpngate-list-mirror@latest/pool/servers.json",
-        "https://cdn.jsdelivr.net/gh/GeorgeXie2333/vpngate-list-mirror@123/../../secret",
+        "https://cdn.jsdelivr.net/gh/skykov/gate-pool@latest/pool/servers.json",
+        "https://cdn.jsdelivr.net/gh/skykov/gate-pool@123/../../secret",
     ] {
         assert!(!approved_url(url));
     }

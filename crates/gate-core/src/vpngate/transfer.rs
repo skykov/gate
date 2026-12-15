@@ -291,7 +291,9 @@ impl DirectoryDownloader {
         validate: &F,
     ) -> Result<Option<(T, String)>, DirectoryError> {
         let (through_warp, skip_raw) = route;
-        let raw = pinned.map(|(sha,path)| format!("https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/{sha}/{path}")).unwrap_or_else(|| RAW_URL.into());
+        let raw = pinned
+            .map(|(sha, path)| format!("{ORIGIN}{sha}/{path}"))
+            .unwrap_or_else(|| RAW_URL.into());
         let raw_stage = if through_warp {
             DownloadStage::WarpRaw
         } else {
@@ -322,7 +324,7 @@ impl DirectoryDownloader {
             let race = race_cancel.clone();
             let url = pinned
                 .map(|(sha, path)| {
-                    format!("https://{host}/gh/GeorgeXie2333/vpngate-list-mirror@{sha}/{path}")
+                    format!("https://{host}/gh/{MIRROR_REPO}@{sha}/{path}")
                 })
                 .unwrap_or_else(|| format!("https://{host}{CDN_PATH}"));
             pending.push(async move {

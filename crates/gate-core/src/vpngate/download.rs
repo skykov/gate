@@ -10,8 +10,14 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use tokio::sync::{Mutex, watch};
 use tokio_util::sync::CancellationToken;
 
-pub const RAW_URL: &str =
-    "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/main/pool/latest.json";
+/// The pool Gate publishes for itself. Every byte the client shows comes from
+/// here: the index, the two directories and each configuration, the latter two
+/// pinned to the `data_commit` the index names.
+pub const ORIGIN: &str = "https://dl.903333.xyz/vpngate/";
+pub const RAW_URL: &str = "https://dl.903333.xyz/vpngate/pool/latest.json";
+/// Our own content-addressed mirror of the same tree, used when the origin is
+/// unreachable from the network the user is on.
+pub const MIRROR_REPO: &str = "skykov/gate-pool";
 pub const CDN_HOSTS: [&str; 5] = [
     "cdn.jsdelivr.net",
     "fastly.jsdelivr.net",
@@ -19,7 +25,12 @@ pub const CDN_HOSTS: [&str; 5] = [
     "testingcf.jsdelivr.net",
     "quantil.jsdelivr.net",
 ];
-pub const CDN_PATH: &str = "/gh/GeorgeXie2333/vpngate-list-mirror@latest/pool/latest.json";
+pub const CDN_PATH: &str = "/gh/skykov/gate-pool@latest/pool/latest.json";
+/// Sent on every pool request. The origin sits behind a CDN that treats a
+/// request with no agent at all as a bot, and an identifiable caller is the
+/// polite side of the same coin.
+pub const USER_AGENT: &str = concat!("Gate/", env!("CARGO_PKG_VERSION"));
+
 pub const RESPONSE_TIMEOUT: Duration = Duration::from_secs(15);
 pub const CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
 
@@ -81,6 +92,7 @@ impl DirectCatalogueHttp {
     pub fn new() -> Result<Self, DirectoryError> {
         let client = reqwest::Client::builder()
             .no_proxy()
+            .user_agent(USER_AGENT)
             .connect_timeout(CONNECT_TIMEOUT)
             .timeout(RESPONSE_TIMEOUT)
             .redirect(reqwest::redirect::Policy::none())
@@ -167,12 +179,13 @@ pub(super) fn legacy_cache_url(url: &str) -> bool {
 
 fn pinned_path(url: &str) -> Option<&str> {
     let rest = url
-        .strip_prefix("https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/")
+        .strip_prefix(ORIGIN)
+        .or_else(|| {
+            url.strip_prefix(&format!("https://raw.githubusercontent.com/{MIRROR_REPO}/"))
+        })
         .or_else(|| {
             CDN_HOSTS.iter().find_map(|host| {
-                url.strip_prefix(&format!(
-                    "https://{host}/gh/GeorgeXie2333/vpngate-list-mirror@"
-                ))
+                url.strip_prefix(&format!("https://{host}/gh/{MIRROR_REPO}@"))
             })
         })?;
     let (commit, path) = rest.split_once('/')?;
@@ -389,10 +402,10 @@ mod tests {
             ("pool/servers.json", fixture.servers),
             ("pool/countries.json", fixture.countries),
         ] {
-            replies.insert(format!("https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/{COMMIT}/{path}"), reply(1, Ok(bytes.clone())));
+            replies.insert(format!("https://raw.githubusercontent.com/skykov/gate-pool/{COMMIT}/{path}"), reply(1, Ok(bytes.clone())));
             for host in CDN_HOSTS {
                 replies.insert(
-                    format!("https://{host}/gh/GeorgeXie2333/vpngate-list-mirror@{COMMIT}/{path}"),
+                    format!("https://{host}/gh/skykov/gate-pool@{COMMIT}/{path}"),
                     reply(1, Ok(bytes.clone())),
                 );
             }
@@ -587,7 +600,7 @@ mod tests {
             .map(|(path, bytes)| {
                 (
                     format!(
-                        "https://{}/gh/GeorgeXie2333/vpngate-list-mirror@{COMMIT}/{path}",
+                        "https://{}/gh/skykov/gate-pool@{COMMIT}/{path}",
                         CDN_HOSTS[0]
                     ),
                     reply(1, Ok(bytes.clone())),
@@ -638,10 +651,10 @@ mod tests {
         let downloader = DirectoryDownloader::new(CatalogueStore::new(directory.path()));
         let f = Fixture::new();
         let servers = format!(
-            "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/{COMMIT}/pool/servers.json"
+            "https://raw.githubusercontent.com/skykov/gate-pool/{COMMIT}/pool/servers.json"
         );
         let countries = format!(
-            "https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/{COMMIT}/pool/countries.json"
+            "https://raw.githubusercontent.com/skykov/gate-pool/{COMMIT}/pool/countries.json"
         );
         let http = Arc::new(MockHttp {
             replies: [
@@ -770,7 +783,7 @@ mod tests {
         let server = store.list(&Default::default()).unwrap().servers.remove(0);
         let request =
             super::super::pool_tests::node_request(&server, super::super::NodeAction::Favorite);
-        let replies = fixture.configs.into_iter().map(|(path, bytes)| (format!("https://raw.githubusercontent.com/GeorgeXie2333/vpngate-list-mirror/{COMMIT}/{path}"), reply(100_000, Ok(bytes)))).collect();
+        let replies = fixture.configs.into_iter().map(|(path, bytes)| (format!("https://raw.githubusercontent.com/skykov/gate-pool/{COMMIT}/{path}"), reply(100_000, Ok(bytes)))).collect();
         let warp = Warp {
             http: Arc::new(MockHttp {
                 replies,

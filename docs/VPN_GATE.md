@@ -132,16 +132,19 @@ the probe cancels pending requests and retries for the old session.
 
 ## Directory and saved configuration
 
-The mirror's [cumulative pool contract](https://github.com/GeorgeXie2333/vpngate-list-mirror/blob/main/docs/pool.md)
-is validated in `gate-core::vpngate`. Discovery requests Raw
-`main/pool/latest.json`, then races the five complete, validated CDN responses
-at `cdn`, `fastly`, `gcore`, `testingcf` and `quantil.jsdelivr.net`, using
-`@latest/pool/latest.json`. A fast invalid response cannot win.
+The pool's cumulative contract
+is validated in `gate-core::vpngate`. Gate serves its own copy: discovery
+requests `https://dl.903333.xyz/vpngate/pool/latest.json`, then races the five
+complete, validated CDN responses for our mirror at `cdn`, `fastly`, `gcore`,
+`testingcf` and `quantil.jsdelivr.net`, using `@latest/pool/latest.json`. A fast
+invalid response cannot win.
 
-The chosen index pins the complete data commit. Both `pool/servers.json` and
-`pool/countries.json` must match their byte lengths, SHA-256 and schema, and
-agree on countries, counts and source acquisition time before an atomic cache
-switch. Compact and indented JSON parse identically; only the verified bytes
+The chosen index pins the complete data commit: every directory and
+configuration is then requested under `<commit>/pool/...` at the origin and under
+`@<commit>/pool/...` at each CDN host, so a refresh can never mix two
+generations. Both `pool/servers.json` and `pool/countries.json` must match their
+byte lengths, SHA-256 and schema, and agree on countries, counts and source
+acquisition time before an atomic cache switch. Compact and indented JSON parse identically; only the verified bytes
 matter. Country filters derive from that node snapshot. Older indexes cannot
 replace a newer valid cache. A corrupt downloadable cache can be repaired by
 a completely validated refresh without deleting favorites.
@@ -188,12 +191,12 @@ content area is wide enough and stack with explicit spacing at narrow widths or
 large text sizes.
 
 Source ratings, ping and speed come from VPN Gate, not from your device. Tunnel
-tests also run remotely: the mirror's scheduled test (`vpn_probe`) and batch
+tests also run remotely: the pool's scheduled test (`vpn_probe`) and batch
 scan (`local_vpn_probe`) open an OpenVPN tunnel through WARP and complete a
 certificate-validated HTTPS request. A pass does not mean OpenVPN will connect
 from your device. The newest decisive result wins, so a newer confirmed failure
 outranks an older success. Untested and inconclusive nodes are shown as unknown,
-not offline. The client no longer reads the mirror's historical `tcp_probe`.
+not offline. The client no longer reads the pool's historical `tcp_probe`.
 A test result is display-only: one that is malformed, from another source, for
 another configuration or transport is dropped for that node without rejecting
 the directory. The page marks test results older than twenty-four hours (two
