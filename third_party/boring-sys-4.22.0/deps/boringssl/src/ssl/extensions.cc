@@ -1086,7 +1086,7 @@ static bool ext_sigalgs_add_clienthello(const SSL_HANDSHAKE *hs, CBB *out,
   }
   // Advertisement only: do not add unsupported algorithms to verify_sigalgs.
   // tls12_check_peer_sigalg and EVP verification remain fail-closed.
-  if (hs->ssl->ctx->usque_chrome155_extensions &&
+  if (hs->ssl->ctx->gate_chrome155_extensions &&
       (!CBB_add_u16(&sigalgs_cbb,
                     ssl_get_grease_value(hs, ssl_grease_signature_algorithm)) ||
        !CBB_add_u16(&sigalgs_cbb, 0x0904) ||
@@ -2958,7 +2958,7 @@ static bool cert_compression_add_serverhello(SSL_HANDSHAKE *hs, CBB *out) {
 // https://tools.ietf.org/html/draft-vvv-tls-alps-01
 
 uint16_t ssl_application_settings_extension(const SSL *ssl) {
-  return ssl->ctx->usque_chrome155_extensions ? 17613
+  return ssl->ctx->gate_chrome155_extensions ? 17613
                                              : TLSEXT_TYPE_application_settings;
 }
 
@@ -3139,10 +3139,10 @@ bool ssl_negotiate_alps(SSL_HANDSHAKE *hs, uint8_t *out_alert,
 
 // Chrome 155.0.8059.40 Root Store advertisement, pinned to uTLS ff1b50fbbe9a.
 // These public IDs do not add trust roots or affect certificate/pin verification.
-static bool ext_usque_trust_anchors_add_clienthello(
+static bool ext_gate_trust_anchors_add_clienthello(
     const SSL_HANDSHAKE *hs, CBB *out, CBB *compressible,
     ssl_client_hello_type_t type) {
-  if (!hs->ssl->ctx->usque_chrome155_extensions) {
+  if (!hs->ssl->ctx->gate_chrome155_extensions) {
     return true;
   }
   CBB contents, ids, id;
@@ -3360,7 +3360,7 @@ static const struct tls_extension kExtensions[] = {
   },
   {
     0xca34,
-    ext_usque_trust_anchors_add_clienthello,
+    ext_gate_trust_anchors_add_clienthello,
     forbid_parse_serverhello,
     ignore_parse_clienthello,
     dont_add_serverhello,

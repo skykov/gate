@@ -5,9 +5,9 @@ package cmd
 import (
 	"fmt"
 
-	"github.com/Diniboy1123/usque/api"
-	"github.com/Diniboy1123/usque/config"
-	"github.com/Diniboy1123/usque/internal"
+	"github.com/skykov/gate/api"
+	"github.com/skykov/gate/config"
+	"github.com/skykov/gate/internal"
 	"golang.zx2c4.com/wireguard/tun"
 )
 
@@ -16,7 +16,7 @@ var longDescription = "Expose Warp as a native TUN device that accepts any IP tr
 
 func (t *tunDevice) create() (api.TunnelDevice, error) {
 	if t.name == "" {
-		t.name = "usque"
+		t.name = "gate"
 	}
 
 	dev, err := tun.CreateTUN(t.name, t.mtu)

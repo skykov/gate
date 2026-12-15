@@ -5,9 +5,9 @@ import (
 	"log"
 	"time"
 
-	"github.com/Diniboy1123/usque/api"
-	"github.com/Diniboy1123/usque/config"
-	"github.com/Diniboy1123/usque/internal"
+	"github.com/skykov/gate/api"
+	"github.com/skykov/gate/config"
+	"github.com/skykov/gate/internal"
 	"github.com/spf13/cobra"
 )
 
@@ -197,10 +197,10 @@ var nativeTunCmd = &cobra.Command{
 		log.Printf("Created TUN device: %s", t.name)
 
 		hookEnv := map[string]string{
-			"USQUE_MODE":  "nativetun",
-			"USQUE_IFACE": t.name,
-			"USQUE_IPV4":  config.AppConfig.IPv4,
-			"USQUE_IPV6":  config.AppConfig.IPv6,
+			"GATE_MODE":  "nativetun",
+			"GATE_IFACE": t.name,
+			"GATE_IPV4":  config.AppConfig.IPv4,
+			"GATE_IPV6":  config.AppConfig.IPv6,
 		}
 
 		go api.MaintainTunnel(context.Background(), api.MaintainTunnelConfig{
@@ -240,7 +240,7 @@ func init() {
 	nativeTunCmd.Flags().Bool("insecure", false, "Disable endpoint certificate pinning and trust any certificate")
 	nativeTunCmd.Flags().StringP("interface-name", "n", "", "Custom interface name for the TUN interface")
 	nativeTunCmd.Flags().Bool("persist", false, "Linux only: Keep the TUN interface after exit")
-	nativeTunCmd.Flags().String("on-connect", "", "Path to an executable to run after each successful tunnel connect (no args; context via USQUE_* env vars)")
-	nativeTunCmd.Flags().String("on-disconnect", "", "Path to an executable to run after each tunnel disconnect (no args; context via USQUE_* env vars)")
+	nativeTunCmd.Flags().String("on-connect", "", "Path to an executable to run after each successful tunnel connect (no args; context via GATE_* env vars)")
+	nativeTunCmd.Flags().String("on-disconnect", "", "Path to an executable to run after each tunnel disconnect (no args; context via GATE_* env vars)")
 	rootCmd.AddCommand(nativeTunCmd)
 }

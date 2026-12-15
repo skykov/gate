@@ -5,9 +5,9 @@ import (
 	"fmt"
 	"log"
 
-	"github.com/Diniboy1123/usque/api"
-	"github.com/Diniboy1123/usque/config"
-	"github.com/Diniboy1123/usque/internal"
+	"github.com/skykov/gate/api"
+	"github.com/skykov/gate/config"
+	"github.com/skykov/gate/internal"
 	"github.com/spf13/cobra"
 )
 

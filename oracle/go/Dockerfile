@@ -9,13 +9,13 @@ RUN go mod download
 
 COPY . .
 
-RUN go build -o usque -ldflags="-s -w" .
+RUN go build -o gate -ldflags="-s -w" .
 
 # scratch won't be enough, because we need a cert store
 FROM alpine:latest
 
 WORKDIR /app
 
-COPY --from=builder /app/usque /bin/usque
+COPY --from=builder /app/gate /bin/gate
 
-ENTRYPOINT ["/bin/usque"]
+ENTRYPOINT ["/bin/gate"]

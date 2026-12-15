@@ -3,14 +3,14 @@ package cmd
 import (
 	"log"
 
-	"github.com/Diniboy1123/usque/config"
-	"github.com/Diniboy1123/usque/internal"
+	"github.com/skykov/gate/config"
+	"github.com/skykov/gate/internal"
 	"github.com/spf13/cobra"
 )
 
 var rootCmd = &cobra.Command{
-	Use:   "usque",
-	Short: "Usque Warp CLI",
+	Use:   "gate",
+	Short: "Gate Warp CLI",
 	Long:  "An unofficial Cloudflare Warp CLI that uses the MASQUE protocol and exposes the tunnel as various different services.",
 	PersistentPreRun: func(cmd *cobra.Command, args []string) {
 		configPath, err := cmd.Flags().GetString("config")

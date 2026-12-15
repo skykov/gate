@@ -1,6 +1,8 @@
 use super::pool::{COUNTRIES_PATH, SERVERS_PATH};
 use super::*;
 use futures::stream::{FuturesUnordered, StreamExt};
+use std::future::Future;
+use std::pin::Pin;
 use std::sync::Arc;
 use std::time::Duration;
 use tokio_util::sync::CancellationToken;
@@ -319,30 +321,34 @@ impl DirectoryDownloader {
         };
         self.set_stage(stage);
         let race_cancel = cancel.child_token();
-        let mut pending = FuturesUnordered::new();
-        for host in CDN_HOSTS {
-            let race = race_cancel.clone();
-            let url = pinned
-                .map(|(sha, path)| {
-                    format!("https://{host}/gh/{MIRROR_REPO}@{sha}/{path}")
-                })
-                .unwrap_or_else(|| format!("https://{host}{CDN_PATH}"));
-            pending.push(async move {
-                let result = fetch(http, &url, &race, validate).await;
-                (url, result)
-            });
-        }
+        // Every candidate has its own type when written inline, so the race
+        // holds boxed futures; that also lets the raw host join the same race.
+        type Race<'a, T> =
+            Pin<Box<dyn Future<Output = (String, Result<T, DirectoryError>)> + Send + 'a>>;
+        let mut pending: FuturesUnordered<Race<'_, T>> = FuturesUnordered::new();
+        let mut candidates: Vec<String> = CDN_HOSTS
+            .iter()
+            .map(|host| {
+                pinned
+                    .map(|(sha, path)| format!("https://{host}/gh/{MIRROR_REPO}@{sha}/{path}"))
+                    .unwrap_or_else(|| format!("https://{host}{CDN_PATH}"))
+            })
+            .collect();
         // jsdelivr resolves a branch but not an arbitrary commit for this
         // repository, so a pinned file is only reachable through GitHub's raw
         // host. It races with the CDN rather than replacing it: whichever
         // answers first wins, and the manifest digest still decides validity.
         if let Some((sha, path)) = pinned {
+            candidates.push(format!(
+                "https://raw.githubusercontent.com/{MIRROR_REPO}/{sha}/{path}"
+            ));
+        }
+        for url in candidates {
             let race = race_cancel.clone();
-            let url = format!("https://raw.githubusercontent.com/{MIRROR_REPO}/{sha}/{path}");
-            pending.push(async move {
+            pending.push(Box::pin(async move {
                 let result = fetch(http, &url, &race, validate).await;
                 (url, result)
-            });
+            }));
         }
         while let Some((url, result)) = pending.next().await {
             match result {

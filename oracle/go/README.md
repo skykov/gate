@@ -1,4 +1,4 @@
-# usque
+# gate
 
 🥚➡️🍏🍎
 
@@ -6,7 +6,7 @@ Gate is an open-source reimplementation of the Cloudflare WARP client's MASQUE m
 
 ## Table of Contents
 
-- [usque](#usque)
+- [gate](#gate)
   - [Table of Contents](#table-of-contents)
   - [Installation](#installation)
   - [Building from source](#building-from-source)
@@ -51,9 +51,9 @@ Gate is an open-source reimplementation of the Cloudflare WARP client's MASQUE m
 
 ## Installation
 
-You can download the latest release from the [releases page](https://github.com/Diniboy1123/usque/releases). For now, Android (`arm64`), Linux (`armv5`, `armv6`, `armv7`, `arm64`, `amd64`), Windows (`arm64`, `amd64`, `386`) and Darwin (`arm64`, `amd64`) binaries are provided. **However only the Linux `amd64` binary was tested.** If you have a different platform, you can build from source.
+You can download the latest release from the [releases page](https://github.com/skykov/gate/releases). For now, Android (`arm64`), Linux (`armv5`, `armv6`, `armv7`, `arm64`, `amd64`), Windows (`arm64`, `amd64`, `386`) and Darwin (`arm64`, `amd64`) binaries are provided. **However only the Linux `amd64` binary was tested.** If you have a different platform, you can build from source.
 
-Extract the archive and you will find a binary named `usque` in the root directory. You can move this binary to a directory in your `PATH` to make it accessible from anywhere.
+Extract the archive and you will find a binary named `gate` in the root directory. You can move this binary to a directory in your `PATH` to make it accessible from anywhere.
 
 ## Building from source
 
@@ -66,7 +66,7 @@ Since the tool is written in Go, it should be rather trivial.
 CGO_ENABLED=0 go build -ldflags="-s -w" .
 ```
 
-And that will produce an `usque` binary in the current directory.
+And that will produce an `gate` binary in the current directory.
 
 If you would rather cross compile, set the `GOOS` and `GOARCH` environment variables accordingly. For example, to build for Windows on a Linux system:
 ```shell
@@ -78,23 +78,23 @@ GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -ldflags="-s -w" .
 You can deploy the tool using Docker. [Dockerfile](Dockerfile) is provided in the repository. To build the image, run:
 
 ```shell
-docker build -t usque:latest .
+docker build -t gate:latest .
 ```
 
 Example usage *(spawns a SOCKS proxy and exposes it on port 1080)*:
 
 ```shell
-docker run -it --rm -p 1080:1080 usque:latest socks
+docker run -it --rm -p 1080:1080 gate:latest socks
 ```
 
 ## Usage
 
 ```shell
-$ ./usque --help
+$ ./gate --help
 An unofficial Cloudflare Warp CLI that uses the MASQUE protocol and exposes the tunnel as various different services.
 
 Usage:
-  usque [command]
+  gate [command]
 
 Available Commands:
   completion    Generate the autocompletion script for the specified shell
@@ -107,13 +107,13 @@ Available Commands:
   portfw        Forward ports through a MASQUE tunnel
   register      Register a new client and enroll a device key
   socks         Expose Warp as a SOCKS5 proxy
-  version       Print the version number of usque
+  version       Print the version number of gate
 
 Flags:
   -c, --config string   config file (default is config.json) (default "config.json")
-  -h, --help            help for usque
+  -h, --help            help for gate
 
-Use "usque [command] --help" for more information about a command.
+Use "gate [command] --help" for more information about a command.
 ```
 
 Before doing anything, you need to *register*.
@@ -125,7 +125,7 @@ There is a handy *(though not too feature-rich)* `register` subcommand that crea
 A simple example would be:
 
 ```shell
-$ ./usque register
+$ ./gate register
 ```
 
 > [!TIP]
@@ -149,7 +149,7 @@ While the registration command also handles device enrollment, in some cases, yo
 > When using ZeroTrust this command can update the config with the newly assigned IPv4 and IPv6 addresses. This is useful, because IPv6 doesn't seem to work there if the IPv6 in config isn't up to date. Personal WARP doesn't seem to be affected by this.
 
 ```shell
-$ ./usque enroll
+$ ./gate enroll
 ```
 
 ### Native Tunnel Mode (for Advanced Users, Linux and Windows only!)
@@ -167,10 +167,10 @@ It requires the [wintun.dll](https://www.wintun.net/) file to be present in the 
 To bring up a native tunnel, execute:
 
 ```shell
-$ sudo ./usque nativetun
+$ sudo ./gate nativetun
 ```
 
-Unless otherwise specified, you should see a `tun0` (or `tun1`, `tun2`, etc.) interface appear on Linux. On Windows, the interface is typically named `usque`. If you didn't disable IPv4 and IPv6 inside the tunnel using cli flags (on Linux), you should also see the IPv4 and IPv6 address pre-assigned to this interface. This should be enough for applications that can route traffic through a specific network interface to function. For example `ping`:
+Unless otherwise specified, you should see a `tun0` (or `tun1`, `tun2`, etc.) interface appear on Linux. On Windows, the interface is typically named `gate`. If you didn't disable IPv4 and IPv6 inside the tunnel using cli flags (on Linux), you should also see the IPv4 and IPv6 address pre-assigned to this interface. This should be enough for applications that can route traffic through a specific network interface to function. For example `ping`:
 
 ```shell
 $ ping -I tun0 1.1
@@ -220,14 +220,14 @@ Before adding default routes, determine the gateway for your tunnel interface by
 ipconfig
 ```
 
-Look for the adapter named `usque` (or whatever name you have for your tunnel interface) and note its gateway address.
+Look for the adapter named `gate` (or whatever name you have for your tunnel interface) and note its gateway address.
 
 Assuming:
 
 * Tunnel endpoint: `162.159.198.1`
 * Gateway: `192.168.1.1`
 * Interface index: `12`
-* Tunnel interface: `usque` (replace with the actual name or index of your tunnel interface)
+* Tunnel interface: `gate` (replace with the actual name or index of your tunnel interface)
 
 Run the following commands in an **elevated Command Prompt** (Run as Administrator):
 
@@ -259,13 +259,13 @@ If you just want to expose the tunnel as a quickly deployable proxy and your cli
 To start a SOCKS5 proxy, you can run:
 
 ```shell
-$ ./usque socks
+$ ./gate socks
 ```
 
 By default this will launch a SOCKS5 proxy on `0.0.0.0:1080` **with no authentication**. You can choose to bind to a specific address and port by specifying `-b` and `-p` respectively. You can also enable authentication by specifying `-u` and `-w` for username and password. For example:
 
 ```shell
-$ ./usque socks -b 127.0.0.1 -p 8080 -u myuser -w mypass
+$ ./gate socks -b 127.0.0.1 -p 8080 -u myuser -w mypass
 ```
 
 Will start a SOCKS5 proxy accessible only on `127.0.0.1:8080` with username `myuser` and password `mypass`.
@@ -280,7 +280,7 @@ curl -x socks5://myuser:mypass@localhost:8080 https://cloudflare.com/cdn-cgi/tra
 > Since the proxy emulates its own networking stack, it's generally safe to say that users won't be able to access internal IPs and services the host has access to using the proxy. However the internal WARP network is available for them unfiltered. If you have ZeroTrust and Gateway on, users of your proxy may be able to reach each other as no manual filtering is applied. **Inside the tunnel they will be able to connect to any TCP or UDP service**.
 
 > [!CAUTION]
-> Local SOCKS5 **traffic is not encrypted** since SOCKS5 does not support encryption. You probably shouldn't transport statewide secrets from one device to another on a public WiFi that has `usque` running.
+> Local SOCKS5 **traffic is not encrypted** since SOCKS5 does not support encryption. You probably shouldn't transport statewide secrets from one device to another on a public WiFi that has `gate` running.
 
 > [!NOTE]
 > For now only one `user:pass` is supported.
@@ -295,13 +295,13 @@ Another easy to "*get up and running*" mode of operation is the HTTP proxy mode.
 To start a HTTP proxy, you can run:
 
 ```shell
-$ ./usque http-proxy
+$ ./gate http-proxy
 ```
 
 By default this will launch a HTTP proxy on `0.0.0.0:8000` **with no authentication**. You can choose to bind to a specific address and port by specifying `-b` and `-p` respectively. You can also enable authentication by specifying `-u` and `-w` for username and password. For example:
 
 ```shell
-$ ./usque http-proxy -b 127.0.0.1 -p 8080 -u myuser -w mypass
+$ ./gate http-proxy -b 127.0.0.1 -p 8080 -u myuser -w mypass
 ```
 
 Will start a HTTP proxy accessible only on `127.0.0.1:8080` with username `myuser` and password `mypass`.
@@ -316,7 +316,7 @@ curl -x http://myuser:mypass@localhost:8080 https://cloudflare.com/cdn-cgi/trace
 > Since the proxy emulates its own networking stack, it's generally safe to say that users won't be able to access internal IPs and services the host has access to using the proxy. However the internal WARP network is available for them unfiltered. If you have ZeroTrust and Gateway on, users of your proxy may be able to reach each other as no manual filtering is applied. **Inside the tunnel they will be able to connect to any TCP service.**
 
 > [!CAUTION]
-> Local HTTP **traffic is not encrypted** since HTTP does not support encryption, and HTTPS isn't implemented. It should be trivial to add, but I didn't need it yet. You probably shouldn't transport statewide secrets from one device to another on a public WiFi that has `usque` running.
+> Local HTTP **traffic is not encrypted** since HTTP does not support encryption, and HTTPS isn't implemented. It should be trivial to add, but I didn't need it yet. You probably shouldn't transport statewide secrets from one device to another on a public WiFi that has `gate` running.
 
 > [!NOTE]
 > For now only one `user:pass` is supported.
@@ -328,16 +328,16 @@ If your clients are fine with TCP only proxying, the L4 modes are the lighter op
 Use `l4-http-proxy` when you want an HTTP proxy with CONNECT support, or `l4-socks` when you want SOCKS5 compatibility:
 
 ```shell
-$ ./usque l4-http-proxy
+$ ./gate l4-http-proxy
 ```
 
 ```shell
-$ ./usque l4-socks
+$ ./gate l4-socks
 ```
 
 They support the same bind, port, auth, DNS, and hook flags as the other proxy modes. **For TCP-only workloads, these modes should generally outperform the full proxy stack.**
 
-More details [in the wiki](https://github.com/Diniboy1123/usque/wiki/L4-proxy-mode).
+More details [in the wiki](https://github.com/skykov/gate/wiki/L4-proxy-mode).
 
 ### Port Forwarding Mode (for Advanced Users, cross-platform)
 
@@ -359,7 +359,7 @@ As for the setup. Let's say you have this in the config:
 Which means that your device's internal IPv4 address is `100.96.0.3`. You are running a webserver on the host machine on port `8080`. Then there is another device with internal IPv4 address `100.96.0.2` that also exposes a webserver on port `8081`. You would like to forward the host's port `8080` to the WARP network and the WARP network's port `8081` to the host. To set this up, you can run:
 
 ```shell
-$ ./usque portfw -R 100.96.0.3:8080:localhost:8080 -L localhost:8081:100.96.0.2:8081
+$ ./gate portfw -R 100.96.0.3:8080:localhost:8080 -L localhost:8081:100.96.0.2:8081
 ```
 
 > [!TIP]
@@ -391,13 +391,13 @@ The hook subprocess inherits the parent environment (so `PATH`, `HOME`, etc. wor
 #### Example on Linux
 
 ```shell
-$ sudo ./usque nativetun \
-    --on-connect /etc/usque/up.sh \
-    --on-disconnect /etc/usque/down.sh
+$ sudo ./gate nativetun \
+    --on-connect /etc/gate/up.sh \
+    --on-disconnect /etc/gate/down.sh
 ```
 
 ```shell
-# /etc/usque/up.sh
+# /etc/gate/up.sh
 #!/bin/sh
 set -e
 ip route replace 162.159.198.1/32 via 192.168.1.1 dev eth0
@@ -409,16 +409,16 @@ echo "nameserver 1.1.1.1" > /etc/resolv.conf
 
 #### Example on Windows
 
-On Windows you can point `--on-connect` / `--on-disconnect` at a `.bat`, `.cmd`, or `.exe`. Env vars are accessed as `%GATE_IFACE%`, `%GATE_IPV4%`, etc. Run `usque` in an elevated Command Prompt so the hook inherits the privileges needed to modify routes.
+On Windows you can point `--on-connect` / `--on-disconnect` at a `.bat`, `.cmd`, or `.exe`. Env vars are accessed as `%GATE_IFACE%`, `%GATE_IPV4%`, etc. Run `gate` in an elevated Command Prompt so the hook inherits the privileges needed to modify routes.
 
 ```cmd
 > Gate.exe nativetun ^
-    --on-connect C:\usque\up.bat ^
-    --on-disconnect C:\usque\down.bat
+    --on-connect C:\gate\up.bat ^
+    --on-disconnect C:\gate\down.bat
 ```
 
 ```bat
-@rem C:\usque\up.bat
+@rem C:\gate\up.bat
 @echo off
 netsh interface ipv4 delete route 0.0.0.0/0 "%GATE_IFACE%" >nul 2>&1
 netsh interface ipv4 add route    0.0.0.0/0 "%GATE_IFACE%" 0.0.0.0
@@ -436,9 +436,9 @@ If you prefer PowerShell, keep the hook itself pointed at a small `.bat` stub th
 
 ### TCP and HTTP/2 Support
 
-While `usque` was originally designed with a focus on **QUIC** and **HTTP/3**, Cloudflare has since introduced TCP fallback support in their official clients. `usque` now supports this connection method via `--http2`.
+While `gate` was originally designed with a focus on **QUIC** and **HTTP/3**, Cloudflare has since introduced TCP fallback support in their official clients. `gate` now supports this connection method via `--http2`.
 
-For full details and troubleshooting, see the wiki page: [HTTP/2 support](https://github.com/Diniboy1123/usque/wiki/HTTP-2-support).
+For full details and troubleshooting, see the wiki page: [HTTP/2 support](https://github.com/skykov/gate/wiki/HTTP-2-support).
 
 #### HTTP/2 Configuration
 
@@ -451,7 +451,7 @@ Because endpoints cannot be reliably pulled from the API, you can manage HTTP/2 
 
 Default behavior:
 
-- If `endpoint_h2_v4` is not set, `usque` uses `162.159.198.2`.
+- If `endpoint_h2_v4` is not set, `gate` uses `162.159.198.2`.
 - `endpoint_h2_v6` is intentionally empty by default and must be configured manually when you want HTTP/2 over IPv6.
 
 ### Configuration
@@ -494,7 +494,7 @@ Example config:
 
 In my view ZeroTrust is Cloudflare's enterprise version of WARP. Explaining this in depth would be beyond the scope of this README.
 
-While the tool won't be able to log you in to ZeroTrust *(as SSO is required for login there)* practice shows that you can get connection working if you really want to. For that you need to run `./usque register --jwt <jwt>` or put together a config file manually. If you choose to put together a config file manually, I suggest using the `register` command to obtain a personal WARP config. Keep all fields unchanged except for `access_token` and `id`. As for how to obtain these, be creative. For example both of these can be carved out from `/var/lib/cloudflare-warp/reg.json` if using the official WARP client on Linux. Or existing device IDs are listed in the ZeroTrust dashboard. Once these are in place, you can use the `enroll` command to refresh the config with the new data. You will see that the `license` field is empty. This is normal. ZeroTrust doesn't use licenses *(to my knowledge)*.
+While the tool won't be able to log you in to ZeroTrust *(as SSO is required for login there)* practice shows that you can get connection working if you really want to. For that you need to run `./gate register --jwt <jwt>` or put together a config file manually. If you choose to put together a config file manually, I suggest using the `register` command to obtain a personal WARP config. Keep all fields unchanged except for `access_token` and `id`. As for how to obtain these, be creative. For example both of these can be carved out from `/var/lib/cloudflare-warp/reg.json` if using the official WARP client on Linux. Or existing device IDs are listed in the ZeroTrust dashboard. Once these are in place, you can use the `enroll` command to refresh the config with the new data. You will see that the `license` field is empty. This is normal. ZeroTrust doesn't use licenses *(to my knowledge)*.
 
 Warp to warp communication is supported by all modes of this tool if you have it [correctly set up](https://developers.cloudflare.com/cloudflare-one/connections/connect-networks/private-net/warp-to-warp/). Proxies and tunnels can reach services exposed on other devices and [port forwarding](#port-forwarding-mode-for-advanced-users-cross-platform) can be used to forward ports to and from the WARP network.
 
@@ -540,7 +540,7 @@ By default all modes except for the native tunnel mode will use [Quad9](https://
 For example:
 
 ```shell
-$ ./usque socks -d 1.1.1.1 -d 1.0.0.1 -d 2606:4700:4700::1111 -d 2606:4700:4700::1001
+$ ./gate socks -d 1.1.1.1 -d 1.0.0.1 -d 2606:4700:4700::1111 -d 2606:4700:4700::1001
 ```
 
 Native tunnels will not customize DNS. Whatever you have set on your system will be preferred. Routing of DNS packets to the tunnel or somewhere else is also entirely up to you.
@@ -607,7 +607,7 @@ Because Cloudflare's implementation isn't exactly RFC 9484 compliant and it's no
 
 Obviously I didn't plan to name it `warp`, `cloudflare` or anything similar to reduce conflicts or to make users knock on the wrong doors for support because of my faulty implementation attempts.
 
-Since the underlying technology is MASQUE, I wanted to come up with something short, memorable and unique, but still related to the underlying technology. I had a fun 4 years of Latin in school, so I figured the perfect name would be `usque`. If I can trust my rusty memory, it means `all the way`. I thought it was a good fit, because it is a tool that tunnels all the way to the Cloudflare network. We also go a long way until this becomes stable. You get the idea... 😊  It is also (hopefully) unique enough to not conflict with other projects.
+Since the underlying technology is MASQUE, I wanted to come up with something short, memorable and unique, but still related to the underlying technology. I had a fun 4 years of Latin in school, so I figured the perfect name would be `gate`. If I can trust my rusty memory, it means `all the way`. I thought it was a good fit, because it is a tool that tunnels all the way to the Cloudflare network. We also go a long way until this becomes stable. You get the idea... 😊  It is also (hopefully) unique enough to not conflict with other projects.
 
 ## Contributing
 

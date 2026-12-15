@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"os"
 
-	"github.com/Diniboy1123/usque/cmd"
+	"github.com/skykov/gate/cmd"
 )
 
 func main() {

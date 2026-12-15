@@ -8,9 +8,9 @@ import (
 	"os"
 	"time"
 
-	"github.com/Diniboy1123/usque/api"
-	"github.com/Diniboy1123/usque/config"
-	"github.com/Diniboy1123/usque/internal"
+	"github.com/skykov/gate/api"
+	"github.com/skykov/gate/config"
+	"github.com/skykov/gate/internal"
 	"github.com/spf13/cobra"
 	"golang.zx2c4.com/wireguard/tun/netstack"
 )
@@ -236,9 +236,9 @@ var socksCmd = &cobra.Command{
 		}
 
 		hookEnv := map[string]string{
-			"USQUE_MODE": "socks",
-			"USQUE_IPV4": config.AppConfig.IPv4,
-			"USQUE_IPV6": config.AppConfig.IPv6,
+			"GATE_MODE": "socks",
+			"GATE_IPV4": config.AppConfig.IPv4,
+			"GATE_IPV6": config.AppConfig.IPv6,
 		}
 
 		tunDev, tunNet, err := netstack.CreateNetTUN(localAddresses, dnsAddrs, mtu)
@@ -316,7 +316,7 @@ func init() {
 	socksCmd.Flags().Bool("insecure", false, "Disable endpoint certificate pinning and trust any certificate")
 	socksCmd.Flags().BoolP("local-dns", "l", false, "Do not send proxy DNS through the tunnel; use -d over the host instead. Add --system-dns to use the OS resolver instead of -d")
 	socksCmd.Flags().Bool("system-dns", false, "With -l, resolve names via the OS (e.g. /etc/resolv.conf) instead of -d")
-	socksCmd.Flags().String("on-connect", "", "Path to an executable to run after each successful tunnel connect (no args; context via USQUE_* env vars)")
-	socksCmd.Flags().String("on-disconnect", "", "Path to an executable to run after each tunnel disconnect (no args; context via USQUE_* env vars)")
+	socksCmd.Flags().String("on-connect", "", "Path to an executable to run after each successful tunnel connect (no args; context via GATE_* env vars)")
+	socksCmd.Flags().String("on-disconnect", "", "Path to an executable to run after each tunnel disconnect (no args; context via GATE_* env vars)")
 	rootCmd.AddCommand(socksCmd)
 }

@@ -291,7 +291,7 @@ Anyway this was a great learning experience for me both technically as I learnt 
 ## Interesting other CONNECT-IP related projects
 
 - [connect-ip-go](https://github.com/quic-go/connect-ip-go) - A Go implementation of RFC 9484 that uses [quic-go](https://github.com/quic-go/quic-go) for the QUIC part. I found it very easy to read and understand, but it lacks IP Forwarding support as of now.
-- [Google quiche's masque implementation](https://github.com/google/quiche/tree/main/quiche/quic/masque) - Very cool prototype MASQUE implementation with support for `CONNECT-UDP`, `CONNECT-IP` and even `CONNECT-ETHERNET` modes as it was [brought to my attention](https://github.com/Diniboy1123/usque/issues/6). Seems to be a small, yet feature packed codebase with a strong focus on RFC compliance.
+- [Google quiche's masque implementation](https://github.com/google/quiche/tree/main/quiche/quic/masque) - Very cool prototype MASQUE implementation with support for `CONNECT-UDP`, `CONNECT-IP` and even `CONNECT-ETHERNET` modes as it was [brought to my attention](https://github.com/skykov/gate/issues/6). Seems to be a small, yet feature packed codebase with a strong focus on RFC compliance.
 - [masquerade](https://github.com/ErikBcd/masquerade) - Awesome stuff on top of the original [project](https://github.com/jromwu/masquerade) extending it with `CONNECT-IP` support. Comes with both a server and a client both written in Rust. Great practical example that relies on Cloudflare's quiche for the QUIC part.
 
 ## Interesting other QUIC related projects

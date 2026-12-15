@@ -41,7 +41,7 @@ struct MSSParms
                     throw option_error(ERR_INVALID_OPTION_VAL, "mssfix must have a value");
             }
 
-            // Usque: an explicit zero disables MSS rewriting, including the
+            // Gate: an explicit zero disables MSS rewriting, including the
             // default calculation performed later during key setup.
             if (*val == "0")
             {

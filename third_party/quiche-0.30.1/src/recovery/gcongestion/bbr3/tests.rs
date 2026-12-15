@@ -1,4 +1,4 @@
-// Copyright (c) 2026 The Usque contributors.
+// Copyright (c) 2026 The Gate contributors.
 // SPDX-License-Identifier: BSD-3-Clause
 use super::*;
 

@@ -3255,7 +3255,7 @@ mod test {
     }
 
     #[test]
-    fn usque_tcp_budget_resegments_unacked_data_without_reset() {
+    fn gate_tcp_budget_resegments_unacked_data_without_reset() {
         let mut s = socket_established_with_buffer_sizes(4096, 4096);
         s.remote_win_len = 4096;
         s.remote_mss = 1460;
@@ -3292,7 +3292,7 @@ mod test {
     }
 
     #[test]
-    fn usque_tcp_budget_validates_preserves_peer_mss_and_counts_timestamp_options() {
+    fn gate_tcp_budget_validates_preserves_peer_mss_and_counts_timestamp_options() {
         let mut s = socket_established_with_buffer_sizes(4096, 4096);
         assert_eq!(s.tx_ip_packet_limit, None);
         for limit in [0, 127, 65536, usize::MAX] {
@@ -3323,7 +3323,7 @@ mod test {
     }
 
     #[test]
-    fn usque_tcp_budget_survives_connect_and_bounds_syn_mss() {
+    fn gate_tcp_budget_survives_connect_and_bounds_syn_mss() {
         let mut s = socket();
         assert!(s.set_tx_ip_packet_limit(Some(1100)));
         s.socket.connect(&mut s.cx, REMOTE_END, LOCAL_END).unwrap();

@@ -3724,7 +3724,7 @@ struct ssl_ctx_st {
   bool grease_enabled : 1;
 
   // Explicit opt-in; does not alter peer authentication or verification support.
-  bool usque_chrome155_extensions : 1;
+  bool gate_chrome155_extensions : 1;
 
   // permute_extensions is whether to permute extensions when sending messages.
   bool permute_extensions : 1;

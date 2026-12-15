@@ -7,8 +7,8 @@ import (
 	"log"
 	"net"
 
-	"github.com/Diniboy1123/usque/api"
-	"github.com/Diniboy1123/usque/config"
+	"github.com/skykov/gate/api"
+	"github.com/skykov/gate/config"
 	"github.com/songgao/water"
 	"github.com/vishvananda/netlink"
 )

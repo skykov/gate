@@ -9,8 +9,8 @@ import (
 	"net/http"
 	"strings"
 
-	"github.com/Diniboy1123/usque/api"
-	"github.com/Diniboy1123/usque/internal"
+	"github.com/skykov/gate/api"
+	"github.com/skykov/gate/internal"
 	"github.com/spf13/cobra"
 )
 
