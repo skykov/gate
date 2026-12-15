@@ -221,9 +221,8 @@ impl UpdateChecker {
     /// `platform`/`variant` entry matches this build and its URL, size and
     /// SHA-256 digest all pass `package_from_self_hosted`.
     ///
-    /// Both the self-hosted file and its GitHub release asset are the same
-    /// document; when the configured source cannot be read, the mirror is tried
-    /// once so a host outage does not silently disable update checks.
+    /// The configured endpoint is read once with no mirror behind it, so a
+    /// failed check reports the distribution host's own error.
     async fn check_manifest(
         &self,
         current: ComparableVersion,
@@ -293,29 +292,13 @@ fn is_manifest_asset(endpoint: &str) -> bool {
     endpoint.starts_with(GITHUB_MANIFEST_ENDPOINT)
 }
 
-/// The mirror to read when the configured source cannot be reached.
+/// Reads the manifest from the configured endpoint.
 ///
-/// Only the self-hosted source has one: the GitHub endpoint is itself the
-/// fallback, so there is nothing behind it.
-fn manifest_fallback(endpoint: &str) -> Option<&'static str> {
-    is_self_hosted(endpoint).then_some(GITHUB_MANIFEST_ENDPOINT)
-}
-
-/// Reads the manifest, falling back to the mirror when the configured source
-/// fails at the transport or status level.
-///
-/// The configured source is the authority, so a fallback failure reports the
-/// original error rather than a mirror problem the user cannot act on.
+/// The distribution host is the only source of updates: a second host would
+/// cost the user the sum of both timeouts whenever either one is unreachable,
+/// and a mirror that lags behind the checklist can hand out an older build.
 async fn fetch_manifest(client: &Client, endpoint: &str) -> Result<Vec<u8>, UpdateError> {
-    match fetch_bounded(client, endpoint, MAX_RELEASE_MANIFEST_BYTES).await {
-        Ok(bytes) => Ok(bytes),
-        Err(primary) => match manifest_fallback(endpoint) {
-            Some(mirror) => fetch_bounded(client, mirror, MAX_RELEASE_MANIFEST_BYTES)
-                .await
-                .map_err(|_| primary),
-            None => Err(primary),
-        },
-    }
+    fetch_bounded(client, endpoint, MAX_RELEASE_MANIFEST_BYTES).await
 }
 
 /// Release notes link for a manifest that carries none of its own.
@@ -1298,14 +1281,12 @@ mod tests {
     }
 
     #[test]
-    fn only_the_self_hosted_source_has_a_mirror_behind_it() {
-        assert_eq!(
-            manifest_fallback(UPDATE_ENDPOINT),
-            Some(GITHUB_MANIFEST_ENDPOINT)
-        );
-        // The GitHub endpoint is the fallback; there is nothing behind it.
-        assert_eq!(manifest_fallback(GITHUB_MANIFEST_ENDPOINT), None);
-        assert_eq!(manifest_fallback(RELEASES_ENDPOINT), None);
+    fn updates_are_read_from_one_endpoint_only() {
+        // A second host would add its timeout to every check and could serve a
+        // manifest that lags the distribution host, so the checker reads one.
+        assert!(is_self_hosted(UPDATE_ENDPOINT));
+        assert_eq!(UPDATE_HOST, "dl.903333.xyz");
+        assert!(UPDATE_ENDPOINT.starts_with("https://dl.903333.xyz/"));
     }
 
     #[test]
