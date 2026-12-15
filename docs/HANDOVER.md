@@ -396,3 +396,15 @@ Known gaps after 1.0.25:
   (`packaging/android/maven-mirror.init.gradle`, copied into
   `$HOME/.gradle/init.d`), and `actions/cache` holds `~/.gradle/caches` so a warm
   runner never asks the network at all.
+
+- That init script is gone: Gradle prefers settings repositories, so a project-level
+  `allprojects { repositories }` fails configuration outright, and the Google mirror
+  serves a Kotlin plugin POM whose bytes do not match the digest recorded in
+  `apps/gate_gui/android/gradle/verification-metadata.xml` — dependency
+  verification then aborts the build. The job keeps only `actions/cache`, which is
+  what actually removed the 429s.
+- 1.0.27 is published. Build 49635917714 (all four jobs green), mirror release
+  `v1.0.27`, `public-verification.txt` beside the assembled packages. The published
+  `latest.json` carries no `extras` field; `crates/gate-core/src/update.rs` never
+  reads one, so the setup executable is published next to the packages without
+  changing what a client installs.
