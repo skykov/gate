@@ -14,6 +14,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 SETTINGS = ROOT / "apps/gate_gui/android/settings.gradle.kts"
 BUILD = ROOT / "apps/gate_gui/android/build.gradle.kts"
+INIT_SCRIPT = ROOT / "packaging/android/maven-mirror.init.gradle"
 WORKFLOW = ROOT / ".github/workflows/gate-build.yml"
 
 MIRROR = "https://maven-central.storage-download.googleapis.com/maven2"
@@ -45,6 +46,21 @@ class AndroidRepositoryResilienceTest(unittest.TestCase):
         self.assertIn("GRADLE_OPTS", text)
         self.assertIn("org.gradle.internal.repository.max.retries=6", text)
         self.assertIn("org.gradle.internal.repository.initial.backoff=3000", text)
+
+    def test_an_init_script_reaches_the_plugin_resolution_too(self) -> None:
+        text = _text(INIT_SCRIPT)
+        self.assertIn(MIRROR, text)
+        self.assertIn("settingsEvaluated", text)
+        self.assertIn("pluginManagement.repositories", text)
+        self.assertIn("allprojects", text)
+        self.assertLess(text.index(MIRROR), text.index("mavenCentral()"))
+
+    def test_the_apk_job_installs_the_init_script_and_caches_artefacts(self) -> None:
+        text = _text(WORKFLOW)
+        self.assertIn('cp packaging/android/maven-mirror.init.gradle', text)
+        self.assertIn("$HOME/.gradle/init.d/gate-mirror.gradle", text)
+        self.assertIn("actions/cache@v4", text)
+        self.assertIn("~/.gradle/caches", text)
 
 
 if __name__ == "__main__":
