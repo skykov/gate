@@ -1,6 +1,6 @@
 # Chrome ClientHello compatibility experiment
 
-Date: 2026-10-14. Scope: [issue #110](https://github.com/GeorgeXie2333/gate-app/issues/110),
+Date: 2026-10-14. Scope: [issue #110](https://github.com/skykov/gate/issues/110),
 authenticated Cloudflare WARP MASQUE CONNECT-IP over H2 and H3.
 
 ## Candidate and fingerprint

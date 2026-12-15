@@ -29,18 +29,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/gate-app/releases/latest"><img alt="최신 버전 다운로드" src="https://img.shields.io/github/v/release/GeorgeXie2333/gate-app?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases/latest"><img alt="최신 버전 다운로드" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=C2500C"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/gate-app/releases"><img alt="총 다운로드 수" src="https://img.shields.io/github/downloads/GeorgeXie2333/gate-app/total?color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases"><img alt="총 다운로드 수" src="https://img.shields.io/github/downloads/skykov/gate/total?color=C2500C"></a>
   <img alt="지원 플랫폼: Windows, macOS, Linux, Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
   <a href="LICENSE.md"><img alt="MIT 라이선스" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fgate-app | Trendshift" width="250" height="55"/></a>
-</p>
 
 <p align="center">
   <sub>독립 프로젝트입니다. Cloudflare, Inc.와 제휴 관계가 없으며, 해당 회사의 후원이나 추천을 받지 않습니다.</sub>
@@ -156,7 +153,7 @@ flowchart LR
 Windows x64에는 **x86-64-v2**를 지원하는 CPU가 필요하며, ARM64 Windows에는 네이티브 ARM64 패키지를 사용합니다. Android ABI를 모르면 ABI 3종을 모두 포함하고 용량이 더 큰 범용 APK를 사용할 수 있습니다. 각 릴리스에는 앱 내 업데이트 전용 Windows MSI 2개도 있습니다. Windows를 직접 설치할 때는 EXE를 사용하세요.
 
 > [!IMPORTANT]
-> **공식 패키지는 [GitHub Releases](https://github.com/GeorgeXie2333/gate-app/releases)에서만 다운로드하세요.** Pull Request 산출물, 로컬 빌드, 태그가 없는 바이너리는 공식 릴리스가 아닙니다.
+> **공식 패키지는 [GitHub Releases](https://github.com/skykov/gate/releases)에서만 다운로드하세요.** Pull Request 산출물, 로컬 빌드, 태그가 없는 바이너리는 공식 릴리스가 아닙니다.
 >
 > **설치 전에 검증하세요.** 패키지의 SHA-256을 `SHA256SUMS` 및 GitHub에 표시된 파일 다이제스트와 대조하고, 릴리스 노트에 명시된 서명자 지문도 확인하세요. Linux에서는 Ed25519 서명 매니페스트도 검증하세요. 하나라도 일치하지 않으면 설치를 중단하세요.
 >
@@ -248,7 +245,7 @@ iOS, 앱 스토어 배포, 공개 CLI는 이번 릴리스 범위에 포함되지
 
 ### macOS
 
-공식 macOS 패키지(macOS 13 이상용 Apple Silicon `arm64` 및 Intel `x86_64` DMG)는 프로젝트 자체 서명 인증서로 서명되어 [GitHub Releases](https://github.com/GeorgeXie2333/gate-app/releases)에 배포됩니다(Apple 공증 미적용).
+공식 macOS 패키지(macOS 13 이상용 Apple Silicon `arm64` 및 Intel `x86_64` DMG)는 프로젝트 자체 서명 인증서로 서명되어 [GitHub Releases](https://github.com/skykov/gate/releases)에 배포됩니다(Apple 공증 미적용).
 
 - **시스템 전체 TUN/VPN 및 시스템 프록시(v0.4.0부터):** 초기 설정이나 **설정**에서 macOS 백그라운드 서비스를 설치하면 시스템 전체 TUN/VPN(PF 보호 및 DNS/라우트 복구 포함)과 시스템 프록시를 사용할 수 있습니다. 백그라운드 서비스를 설치하지 않아도 로컬 HTTP 및 SOCKS5 프록시를 바로 사용할 수 있습니다.
 - **단일 키체인 승인:** 계정과 공유 비밀 값은 단일 키체인 보관함 키로 암호화되어 저장되므로, 앱 업데이트 후 항목별로 묻지 않고 한 번만 승인을 요청합니다.
@@ -293,13 +290,13 @@ Zero Trust는 처음에 등록된 주소를 사용합니다. 고급 네트워크
 
 ## 문서와 개발
 
-설정과 실용적인 사용 방법은 [Wiki](https://github.com/GeorgeXie2333/gate-app/wiki/Home)에서 시작하세요. 전체 참고 자료는 [문서 목록](docs/README.md)에 있으며, 기술 문서는 대부분 영어입니다.
+설정과 실용적인 사용 방법은 [Wiki](https://github.com/skykov/gate/wiki/Home)에서 시작하세요. 전체 참고 자료는 [문서 목록](docs/README.md)에 있으며, 기술 문서는 대부분 영어입니다.
 
 | 필요한 정보 | 읽을 문서 |
 | --- | --- |
 | 설치, 업데이트, 제거, 복구 | [설치](docs/INSTALLATION.md) |
 | 네이티브 Proton 게스트/계정 설정 | [Proton VPN 가이드와 현재 제한](docs/PROTON_VPN.md) |
-| WARP를 통해 Proton VPN에 연결 | [WireGuard over MASQUE 튜토리얼](https://github.com/GeorgeXie2333/gate-app/wiki/Proton-VPN-over-MASQUE) |
+| WARP를 통해 Proton VPN에 연결 | [WireGuard over MASQUE 튜토리얼](https://github.com/skykov/gate/wiki/Proton-VPN-over-MASQUE) |
 | 로컬 품질 검사의 의미 | [Network Doctor](docs/network-doctor.md) |
 | 변경 사항의 안전한 빌드 및 테스트 | [기여 안내](CONTRIBUTING.md) |
 | 구현 및 검증 상태 | [구현 현황](docs/IMPLEMENTATION.md) |
@@ -314,18 +311,6 @@ Zero Trust는 처음에 등록된 주소를 사용합니다. 고급 네트워크
 프로젝트 소스는 [MIT](LICENSE.md) 라이선스입니다. 서드파티 구성 요소는 각자의 라이선스를 유지합니다. 선택적인 [체인 프록시](docs/CHAIN_PROXY.md)는 MPL-2.0의 OpenVPN 3 Core와 Apache-2.0의 Mbed TLS를 포함합니다. 해당 소스, 검토한 패치, 라이선스 전문은 `third_party`에 있으며, 앱의 VPN Gate 페이지에서 라이선스 고지를 확인할 수 있습니다. WireGuard는 BoringTun 0.7.1(BSD-3-Clause)을, 로컬 SVG 아이콘은 flutter_svg 2.5.1(MIT)을 사용합니다. 해당 고지는 앱의 라이선스 목록에도 포함되어 있습니다.
 
 독립 Proton SRP 구현은 Proton go-srp(MIT)를 참조합니다. [저작권 고지와 전체 라이선스](apps/gate_gui/assets/licenses/proton-srp.txt)는 소스, 테스트 벡터와 앱 라이선스 목록에 보존됩니다.
-
-## Star History
-
-<p align="center">
-  <a href="https://star-history.com/#GeorgeXie2333/gate-app&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date&theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date">
-      <img alt="Star History 차트" src="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date">
-    </picture>
-  </a>
-</p>
 
 ---
 

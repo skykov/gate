@@ -76,7 +76,7 @@ editor search, paging, error visibility and a 600-line paste.
 
 ## Hosted emulator acceptance
 
-Run [45567942499](https://github.com/GeorgeXie2333/gate-app/actions/runs/45567942499)
+Run [45567942499](https://github.com/skykov/gate/actions/runs/45567942499)
 at `087f7931` passed on both devices with no connection retries. After the
 per-app phases recorded in
 [ANDROID_PER_APP_VALIDATION.md](ANDROID_PER_APP_VALIDATION.md), which passed
@@ -101,9 +101,9 @@ Earlier runs on this branch, each fixed in the harness only:
 
 | Run | Commit | Result and cause |
 | --- | --- | --- |
-| [45559897787](https://github.com/GeorgeXie2333/gate-app/actions/runs/45559897787) | `2ec5b1d6` | Failed: `1.1.1.1` redirects the trace to HTTPS; the phone search field has no label; TV typing sent blind deletes |
-| [45563293705](https://github.com/GeorgeXie2333/gate-app/actions/runs/45563293705) | `72d558cb` | Failed: the save bar says Apply changes; the direct trace timed out over IPv6 |
-| [45565927700](https://github.com/GeorgeXie2333/gate-app/actions/runs/45565927700) | `59b51191` | Phone passed; TV per-app phase read a busy screen as a finished edit |
+| [45559897787](https://github.com/skykov/gate/actions/runs/45559897787) | `2ec5b1d6` | Failed: `1.1.1.1` redirects the trace to HTTPS; the phone search field has no label; TV typing sent blind deletes |
+| [45563293705](https://github.com/skykov/gate/actions/runs/45563293705) | `72d558cb` | Failed: the save bar says Apply changes; the direct trace timed out over IPv6 |
+| [45565927700](https://github.com/skykov/gate/actions/runs/45565927700) | `59b51191` | Phone passed; TV per-app phase read a busy screen as a finished edit |
 
 ## Not run
 

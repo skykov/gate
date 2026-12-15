@@ -1,7 +1,7 @@
 # Installation and removal
 
 Download packages from this repository's
-[GitHub Releases page](https://github.com/GeorgeXie2333/gate-app/releases).
+[GitHub Releases page](https://github.com/skykov/gate/releases).
 
 ## Version scope
 

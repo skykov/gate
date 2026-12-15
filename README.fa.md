@@ -29,18 +29,15 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/gate-app/releases/latest"><img alt="دانلود آخرین نسخه" src="https://img.shields.io/github/v/release/GeorgeXie2333/gate-app?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases/latest"><img alt="دانلود آخرین نسخه" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=C2500C"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/GeorgeXie2333/gate-app/releases"><img alt="مجموع دانلودها" src="https://img.shields.io/github/downloads/GeorgeXie2333/gate-app/total?color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases"><img alt="مجموع دانلودها" src="https://img.shields.io/github/downloads/skykov/gate/total?color=C2500C"></a>
   <img alt="سکوها: Windows، macOS، Linux، Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
   <a href="LICENSE.md"><img alt="مجوز MIT" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
 </p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/203867?utm_source=repository-badge&amp;utm_medium=badge&amp;utm_campaign=badge-repository-203867" target="_blank" rel="noopener noreferrer"><img src="https://trendshift.io/api/badge/repositories/203867" alt="GeorgeXie2333%2Fgate-app | Trendshift" width="250" height="55"/></a>
-</p>
 
 <p align="center">
   <sub>پروژه‌ای مستقل. به Cloudflare, Inc. وابسته نیست، از آن حمایت مالی نمی‌گیرد و مورد تأیید آن نیست.</sub>
@@ -156,7 +153,7 @@ flowchart LR
 Windows x64 به پردازنده‌ای با پشتیبانی از **x86-64-v2** نیاز دارد؛ برای Windows ARM64 از بستهٔ بومی ARM64 استفاده کنید. اگر ABI دستگاه Android معلوم نیست، APK یکپارچهٔ بزرگ‌تر را که هر سه ABI را دارد به کار ببرید. هر نسخه همچنین دو فایل Windows MSI ویژهٔ به‌روزرسانی درون‌برنامه دارد؛ برای نصب دستی Windows از EXE استفاده کنید.
 
 > [!IMPORTANT]
-> **بسته‌های رسمی را فقط از [GitHub Releases](https://github.com/GeorgeXie2333/gate-app/releases) بگیرید.** خروجی‌های ساخت Pull Request، ساخت‌های محلی و باینری‌های بدون برچسب رسمی نیستند.
+> **بسته‌های رسمی را فقط از [GitHub Releases](https://github.com/skykov/gate/releases) بگیرید.** خروجی‌های ساخت Pull Request، ساخت‌های محلی و باینری‌های بدون برچسب رسمی نیستند.
 >
 > **پیش از نصب بررسی کنید.** SHA-256 بسته را با `SHA256SUMS` و چکیدهٔ فایل در GitHub مقایسه کنید، سپس اثرانگشت امضاکننده را که در یادداشت‌های انتشار آمده بررسی کنید. در Linux امضای Ed25519 فهرست بسته را هم بررسی کنید. اگر هر مقداری فرق داشت، متوقف شوید.
 >
@@ -249,7 +246,7 @@ iOS، توزیع فروشگاهی و CLI عمومی بیرون از محدوده
 
 ### macOS
 
-بسته‌های رسمی macOS (فایل‌های DMG برای Apple Silicon `arm64` و Intel `x86_64` روی macOS 13 و جدیدتر) با گواهی خودامضای پروژه در [GitHub Releases](https://github.com/GeorgeXie2333/gate-app/releases) منتشر می‌شوند (بدون notarization از سوی Apple).
+بسته‌های رسمی macOS (فایل‌های DMG برای Apple Silicon `arm64` و Intel `x86_64` روی macOS 13 و جدیدتر) با گواهی خودامضای پروژه در [GitHub Releases](https://github.com/skykov/gate/releases) منتشر می‌شوند (بدون notarization از سوی Apple).
 
 - **TUN/VPN سراسری و پروکسی سیستم (از v0.4.0):** برای فعال کردن TUN/VPN سراسری (همراه با حفاظت PF و بازیابی DNS/مسیر) و پروکسی سیستم، سرویس پس‌زمینهٔ macOS را در راه‌اندازی اولیه یا در **تنظیمات** نصب کنید. بدون نصب سرویس پس‌زمینه نیز پروکسی‌های محلی HTTP و SOCKS5 آمادهٔ استفاده‌اند.
 - **تأیید یک‌بارهٔ Keychain:** حساب‌ها و اطلاعات حساس مشترک با یک کلید خزانه در Keychain مهروموم می‌شوند تا پس از به‌روزرسانی برنامه به‌جای هر مورد، تنها یک بار تأیید خواسته شود.
@@ -294,13 +291,13 @@ Zero Trust ابتدا از نشانی‌های ثبت‌شده استفاده م
 
 ## مستندات و توسعه
 
-برای راه‌اندازی و راهنماهای عملی از [Wiki](https://github.com/GeorgeXie2333/gate-app/wiki/Home) شروع کنید. مرجع کامل در [فهرست مستندات](docs/README.md) است؛ بیشتر سندهای فنی به انگلیسی‌اند.
+برای راه‌اندازی و راهنماهای عملی از [Wiki](https://github.com/skykov/gate/wiki/Home) شروع کنید. مرجع کامل در [فهرست مستندات](docs/README.md) است؛ بیشتر سندهای فنی به انگلیسی‌اند.
 
 | نیاز | سند |
 | --- | --- |
 | نصب، به‌روزرسانی، حذف یا بازیابی | [نصب](docs/INSTALLATION.md) |
 | راه‌اندازی بومی مهمان یا حساب Proton | [راهنمای Proton VPN و محدودیت‌های فعلی](docs/PROTON_VPN.md) |
-| اتصال به Proton VPN از راه WARP | [راهنمای WireGuard over MASQUE](https://github.com/GeorgeXie2333/gate-app/wiki/Proton-VPN-over-MASQUE) |
+| اتصال به Proton VPN از راه WARP | [راهنمای WireGuard over MASQUE](https://github.com/skykov/gate/wiki/Proton-VPN-over-MASQUE) |
 | بررسی محلی کیفیت | [Network Doctor](docs/network-doctor.md) |
 | ساخت و آزمودن امن تغییرات | [مشارکت](CONTRIBUTING.md) |
 | وضعیت پیاده‌سازی و راستی‌آزمایی | [پیاده‌سازی](docs/IMPLEMENTATION.md) |
@@ -315,18 +312,6 @@ Zero Trust ابتدا از نشانی‌های ثبت‌شده استفاده م
 کد خود پروژه تحت مجوز [MIT](LICENSE.md) است. اجزای شخص ثالث مجوز خودشان را حفظ می‌کنند. [پروکسی زنجیره‌ای](docs/CHAIN_PROXY.md) اختیاری، OpenVPN 3 Core را تحت MPL-2.0 و Mbed TLS را تحت Apache-2.0 در خود دارد. منبع متناظر، وصله‌های بازبینی‌شده و متن مجوزها در `third_party` هستند؛ برنامه این اعلامیه‌ها را در صفحهٔ VPN Gate نشان می‌دهد. WireGuard از BoringTun 0.7.1 (BSD-3-Clause) استفاده می‌کند و آیکون‌های SVG محلی از flutter_svg 2.5.1 (MIT)؛ اعلامیه‌های آن‌ها در فهرست مجوزهای برنامه است.
 
 پیاده‌سازی مستقل Proton SRP از Proton go-srp با مجوز MIT به‌عنوان مرجع استفاده می‌کند. [اعلان حق نشر و متن کامل مجوز](apps/gate_gui/assets/licenses/proton-srp.txt) در منبع، بردارهای آزمون و فهرست مجوزهای برنامه حفظ شده‌اند.
-
-## Star History
-
-<p align="center">
-  <a href="https://star-history.com/#GeorgeXie2333/gate-app&Date">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date&theme=dark">
-      <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date">
-      <img alt="نمودار Star History" src="https://api.star-history.com/svg?repos=GeorgeXie2333/gate-app&type=Date">
-    </picture>
-  </a>
-</p>
 
 ---
 

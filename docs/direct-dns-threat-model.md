@@ -7,7 +7,7 @@ boundaries; this is not a repository-wide vulnerability scan. The independent
 architecture review used `1558ebfebe1ed38e969578628ffd8138166519e9`; the final
 source check includes PR-12's flags, Android startup correction and native
 timeline bridge. The stable target is the sanitized repository identity
-`https://github.com/GeorgeXie2333/gate-app`, SHA-256
+`https://github.com/skykov/gate`, SHA-256
 `a09f265cd93232d0857d07e515244e870406de2d40dffdfda6132591abbaa587`.
 This scoped document does not replace a shared whole-repository model.
 Root `SECURITY.md` is the applicable policy; no nested policy was found.

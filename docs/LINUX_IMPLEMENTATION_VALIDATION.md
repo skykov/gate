@@ -395,7 +395,7 @@ golden passes do not substitute for those environments.
 
 ## First hosted CI run and portability fixes — 2026-10-18
 
-[CI run 39089750805](https://github.com/GeorgeXie2333/gate-app/actions/runs/39089750805)
+[CI run 39089750805](https://github.com/skykov/gate/actions/runs/39089750805)
 tested commit `0d06a8ca34ebcb2474f7e451d7e7e754944a8b71`. Rust, Windows exact
 goldens, Flutter/Linux goldens, Android unit/lint, both MSI authoring jobs,
 tooling, workflow lint, dependency audit, release contracts and the archived
@@ -503,7 +503,7 @@ the full native arm64 CI job. The isolated lifecycle and network checks remain
 
 ## Distribution license references — 2026-10-18
 
-[CI run 39092293053](https://github.com/GeorgeXie2333/gate-app/actions/runs/39092293053)
+[CI run 39092293053](https://github.com/skykov/gate/actions/runs/39092293053)
 tested `b7e84bc387d307fe812e41564525e8ea6e6da028`. Both native Ubuntu 22.04
 architectures passed Rust checks/tests/release builds, Flutter checks and 1086
 widget tests (1 Windows-only skip), preview and production compiles, and the

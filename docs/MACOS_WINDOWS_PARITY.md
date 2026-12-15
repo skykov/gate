@@ -213,7 +213,7 @@ network settings. No replacement installer was packaged or published.
 
 ## PR #147 follow-up (2026-11-05)
 
-This follow-up addresses the [November 4 review](https://github.com/GeorgeXie2333/gate-app/pull/147#pullrequestreview-5765085399).
+This follow-up addresses the [November 4 review](https://github.com/skykov/gate/pull/147#pullrequestreview-5765085399).
 It does not establish Windows-equivalent system-wide networking. The existing
 development installer predates this source; no replacement installer was built
 or published.

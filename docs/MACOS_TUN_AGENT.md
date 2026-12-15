@@ -272,9 +272,9 @@ x86_64.
   and IPv6 probes during active and retained protection. The independent HTTPS
   receiver observed both architectures' positive controls and no protected
   requests.
-  [GitHub Actions run](https://github.com/GeorgeXie2333/gate-app/actions/runs/44214270081)
+  [GitHub Actions run](https://github.com/skykov/gate/actions/runs/44214270081)
 - Live WARP acceptance verified WARP Consumer registration, TUN traffic and
-  disconnect. [GitHub Actions run](https://github.com/GeorgeXie2333/gate-app/actions/runs/44214223883)
+  disconnect. [GitHub Actions run](https://github.com/skykov/gate/actions/runs/44214223883)
 
 Maintainer live testing of the TUN build has also been completed across macOS
 hardware prior to opening `RELEASE_APPROVED = true` for `v0.4.0`. Automated

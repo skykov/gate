@@ -1434,7 +1434,7 @@ or release APK was exercised for this feature.
 
 ### 2026-10-25 dependency audit follow-up
 
-[CI run 40197648510](https://github.com/GeorgeXie2333/gate-app/actions/runs/40197648510)
+[CI run 40197648510](https://github.com/skykov/gate/actions/runs/40197648510)
 failed the shipping dependency audit on `crypto-bigint@0.7.5` because of
 [RUSTSEC-2026-0387](https://rustsec.org/advisories/RUSTSEC-2026-0387.html).
 The workspace pin and lockfile now use the patched `0.7.6`; no other locked

@@ -51,7 +51,7 @@ the `gate-android-device` environment runs them.
 
 ### 2026-11-25: emulator acceptance passed / 模拟器验收通过
 
-Run [45510590638](https://github.com/GeorgeXie2333/gate-app/actions/runs/45510590638)
+Run [45510590638](https://github.com/skykov/gate/actions/runs/45510590638)
 at `34195c99` (feature `33b6123e` plus harness commits), debug x86_64 APK,
 live WARP Free registration, no connection retries on either device.
 

@@ -1,6 +1,6 @@
 # Zero Trust endpoint editing validation
 
-Date: 2026-10-06. Issue: [#92](https://github.com/GeorgeXie2333/gate-app/issues/92).
+Date: 2026-10-06. Issue: [#92](https://github.com/skykov/gate/issues/92).
 
 The tested source was baseline `d76cd42fa6b6e586c22a813857409612a3765051`
 plus the uncommitted endpoint-editing changes. This record does not identify a
@@ -88,7 +88,7 @@ checks are not passes, and the local builds are not official release packages.
 ## Persistent Home notice follow-up — 2026-10-06
 
 This follow-up implements the
-[persistent-warning suggestion](https://github.com/GeorgeXie2333/gate-app/issues/92#issuecomment-6012739125).
+[persistent-warning suggestion](https://github.com/skykov/gate/issues/92#issuecomment-6012739125).
 The tested source was `cceed2a5fb0f2c36f4b023e220d5b355df8e803a` plus
 uncommitted Home-warning changes; this likewise does not uniquely identify the
 complete source snapshot. The earlier validation counts above remain historical.

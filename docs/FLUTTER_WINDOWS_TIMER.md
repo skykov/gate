@@ -2,7 +2,7 @@
 
 The repository retains the dependency repair, standalone regression tests, and
 a Windows engine source-build recipe for
-[#142](https://github.com/GeorgeXie2333/gate-app/issues/142). Windows build and
+[#142](https://github.com/skykov/gate/issues/142). Windows build and
 release workflows verify that the application contains this pinned engine's
 exact DLL. Current releases (v0.3.5 and later using the same pinned engine) may reuse the specifically reviewed attested
 source-build artifacts; their original build inputs and producer identity are

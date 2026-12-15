@@ -90,7 +90,7 @@ see [v0.3.4 preparation](RELEASE.md#preparing-v034).
 
 ## Released in v0.3.3
 
-[v0.3.3](https://github.com/GeorgeXie2333/gate-app/releases/tag/v0.3.3) was
+[v0.3.3](https://github.com/skykov/gate/releases/tag/v0.3.3) was
 published on 2026-10-26 (UTC) from `1d44597d`; v0.3.3-beta.1 and beta.2 were
 its prereleases. It uses configuration schema 26, Agent protocol 3,
 Windows/Linux recovery journals 6/1 and recovery export 2. See the
@@ -128,7 +128,7 @@ settings have no active preset.
 Older engines/Agents reject the newer schemas. Keep the newer-Agent-first
 upgrade bridge and see [upgrade compatibility](INSTALLATION.md#configuration-compatibility-when-upgrading).
 
-[v0.3.2](https://github.com/GeorgeXie2333/gate-app/releases/tag/v0.3.2) was
+[v0.3.2](https://github.com/skykov/gate/releases/tag/v0.3.2) was
 published on 2026-10-17 from `02685ee3`. [Release preparation](RELEASE.md#preparing-v032)
 and the [v0.3.2 readiness review](RELEASE_V0.3.2_READINESS.md) record that preparation.
 DIRECT/REJECT/PROXY, WARP encrypted DNS, chain exits and native Windows

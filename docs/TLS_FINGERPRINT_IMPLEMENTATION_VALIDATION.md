@@ -1,7 +1,7 @@
 # TLS fingerprint implementation validation
 
 Date: 2026-10-14. Scope: the production implementation of
-[issue #110](https://github.com/GeorgeXie2333/gate-app/issues/110) on local `dev`.
+[issue #110](https://github.com/skykov/gate/issues/110) on local `dev`.
 The [user guide](TLS_FINGERPRINT.md) describes the controls and their limits.
 
 The initial implementation results below precede the review fixes. The
