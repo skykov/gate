@@ -1,0 +1,58 @@
+"""Guards for the pool tooling we run on the origin host.
+
+The scripts under ``tool/gate_pool`` never run in CI — they run as systemd units
+on the host that serves the client. That is exactly why the pieces that the
+client will judge have to be pinned here: the provenance label must match a
+value the client accepts, the index must stay inside the size the client allows,
+and the tooling must not reach for anyone else's repository.
+"""
+
+import pathlib
+import unittest
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+POOL = ROOT / "tool" / "gate_pool"
+
+
+class PoolToolingTest(unittest.TestCase):
+    def setUp(self):
+        self.sync = (POOL / "pool_sync.py").read_text(encoding="utf-8")
+        self.probe = (POOL / "vpn_probe.py").read_text(encoding="utf-8")
+
+    def test_the_provenance_label_is_one_the_client_accepts(self):
+        # crates/gate-core/src/vpngate/probe.rs compares probe_source against
+        # SCHEDULED_SOURCE, so the two spellings have to agree.
+        probe_rs = (ROOT / "crates" / "gate-core" / "src" / "vpngate" / "probe.rs").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn('SCHEDULED_SOURCE: &str = "render_warp"', probe_rs)
+        self.assertIn('"render_warp"', self.probe)
+
+    def test_the_index_lists_only_the_two_documents_the_client_downloads(self):
+        # Listing every configuration would blow through MAX_DIRECTORY_BYTES
+        # (16 MiB) long before the pool is full.
+        self.assertIn('"pool/servers.json"', self.sync)
+        self.assertIn('"pool/countries.json"', self.sync)
+        self.assertNotIn('"files": configs', self.sync)
+
+    def test_probe_results_are_only_attached_to_the_configuration_they_measured(self):
+        self.assertIn("def attach_vpn_probes(", self.sync)
+        self.assertIn('record.get("config_sha256")', self.sync)
+        self.assertIn('record.get("protocol")', self.sync)
+
+    def test_the_probe_never_runs_in_the_host_network_namespace(self):
+        # Every command that touches the network is wrapped, so an OpenVPN run
+        # cannot install routes on the host.
+        self.assertIn('["ip", "netns", "exec", NAMESPACE', self.probe)
+        setup = (POOL / "setup_probe_ns.sh").read_text(encoding="utf-8")
+        self.assertIn("iptables -I FORWARD 1", setup)
+
+    def test_the_tooling_does_not_point_at_another_account(self):
+        retired = "George" + "Xie2333"
+        for name in ("pool_sync.py", "vpn_probe.py", "setup_probe_ns.sh", "README.md"):
+            text = (POOL / name).read_text(encoding="utf-8")
+            self.assertNotIn(retired, text, name)
+
+
+if __name__ == "__main__":
+    unittest.main()

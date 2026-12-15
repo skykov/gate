@@ -1,0 +1,13 @@
+[Unit]
+Description=Gate VPN Gate pool refresh
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=www-data
+Group=www-data
+ExecStart=/usr/bin/python3 /opt/gate-pool/pool_sync.py --out /srv/gate-dist/vpngate --state /var/lib/gate-pool
+ExecStartPost=/usr/bin/python3 /opt/gate-pool/validate_pool.py /srv/gate-dist/vpngate
+Nice=10
+TimeoutStartSec=300

@@ -1,0 +1,12 @@
+[Unit]
+Description=Gate pool tunnel probe (OpenVPN in its own namespace)
+After=network-online.target gate-pool.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+ExecStart=/usr/bin/python3 /opt/gate-pool/vpn_probe.py --limit 4
+Nice=10
+IOSchedulingClass=idle
+TimeoutStartSec=900

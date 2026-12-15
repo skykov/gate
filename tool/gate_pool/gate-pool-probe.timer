@@ -1,0 +1,10 @@
+[Unit]
+Description=Probe four Gate pool nodes every ten minutes
+
+[Timer]
+OnCalendar=*:05/10
+Persistent=true
+RandomizedDelaySec=60
+
+[Install]
+WantedBy=timers.target
