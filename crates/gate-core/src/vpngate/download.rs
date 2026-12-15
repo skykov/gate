@@ -402,7 +402,7 @@ mod tests {
             ("pool/servers.json", fixture.servers),
             ("pool/countries.json", fixture.countries),
         ] {
-            replies.insert(format!("https://raw.githubusercontent.com/skykov/gate-pool/{COMMIT}/{path}"), reply(1, Ok(bytes.clone())));
+            replies.insert(format!("{ORIGIN}{COMMIT}/{path}"), reply(1, Ok(bytes.clone())));
             for host in CDN_HOSTS {
                 replies.insert(
                     format!("https://{host}/gh/skykov/gate-pool@{COMMIT}/{path}"),
@@ -650,12 +650,8 @@ mod tests {
         let directory = tempfile::tempdir().unwrap();
         let downloader = DirectoryDownloader::new(CatalogueStore::new(directory.path()));
         let f = Fixture::new();
-        let servers = format!(
-            "https://raw.githubusercontent.com/skykov/gate-pool/{COMMIT}/pool/servers.json"
-        );
-        let countries = format!(
-            "https://raw.githubusercontent.com/skykov/gate-pool/{COMMIT}/pool/countries.json"
-        );
+        let servers = format!("{ORIGIN}{COMMIT}/pool/servers.json");
+        let countries = format!("{ORIGIN}{COMMIT}/pool/countries.json");
         let http = Arc::new(MockHttp {
             replies: [
                 (RAW_URL.into(), reply(1, Ok(f.index))),
@@ -783,7 +779,7 @@ mod tests {
         let server = store.list(&Default::default()).unwrap().servers.remove(0);
         let request =
             super::super::pool_tests::node_request(&server, super::super::NodeAction::Favorite);
-        let replies = fixture.configs.into_iter().map(|(path, bytes)| (format!("https://raw.githubusercontent.com/skykov/gate-pool/{COMMIT}/{path}"), reply(100_000, Ok(bytes)))).collect();
+        let replies = fixture.configs.into_iter().map(|(path, bytes)| (format!("{ORIGIN}{COMMIT}/{path}"), reply(100_000, Ok(bytes)))).collect();
         let warp = Warp {
             http: Arc::new(MockHttp {
                 replies,
