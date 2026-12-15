@@ -408,3 +408,16 @@ Known gaps after 1.0.25:
   `latest.json` carries no `extras` field; `crates/gate-core/src/update.rs` never
   reads one, so the setup executable is published next to the packages without
   changing what a client installs.
+- 1.0.28 is published. Build 49649553461 (all four jobs green), mirror release
+  `v1.0.28`, `public-verification.txt` beside the assembled packages. A node the
+  upstream list no longer names is now labelled as removed instead of ageing into
+  "expired", and the guard modules are checked against the pipeline so a test file
+  that nobody runs cannot hide in `tool/tests` again.
+- 1.0.29 is the mirror fix. A pinned pool read asks the tag
+  `pool-<data_commit>` first and the branch form second, because the mirror may
+  hold no tag at all: GitHub's scheduler never fires in these repositories. A
+  probe workflow with `cron: */5` was committed to `skykov/gate-pool`, crossed two
+  trigger points, and produced no run (zero `event=schedule` runs across both
+  repositories, ever). The mirror's cadence is therefore a maintainer dispatch, not
+  a timer, and the branch read is only honoured when its bytes match the digest the
+  manifest names.
