@@ -321,12 +321,7 @@ impl DirectoryDownloader {
         };
         self.set_stage(stage);
         let race_cancel = cancel.child_token();
-        // Every candidate has its own type when written inline, so the race
-        // holds boxed futures; that also lets the raw host join the same race.
-        type Race<'a, T> =
-            Pin<Box<dyn Future<Output = (String, Result<T, DirectoryError>)> + Send + 'a>>;
-        let mut pending: FuturesUnordered<Race<'_, T>> = FuturesUnordered::new();
-        let mut candidates: Vec<String> = CDN_HOSTS
+        let cdn: Vec<String> = CDN_HOSTS
             .iter()
             .map(|host| {
                 pinned
@@ -334,15 +329,41 @@ impl DirectoryDownloader {
                     .unwrap_or_else(|| format!("https://{host}{CDN_PATH}"))
             })
             .collect();
-        // jsdelivr resolves a branch but not an arbitrary commit for this
-        // repository, so a pinned file is only reachable through GitHub's raw
-        // host. It races with the CDN rather than replacing it: whichever
-        // answers first wins, and the manifest digest still decides validity.
-        if let Some((sha, path)) = pinned {
-            candidates.push(format!(
-                "https://raw.githubusercontent.com/{MIRROR_REPO}/{sha}/{path}"
-            ));
+        if let Some((value, url)) = self.race(http, cdn, &race_cancel, stage, validate).await? {
+            return Ok(Some((value, url)));
         }
+        // jsdelivr resolves a branch but not an arbitrary commit for this
+        // repository, so a pinned file is only reachable from GitHub's raw host.
+        // It is tried after the CDN, not beside it: a working CDN should not pay
+        // for a request that could only ever be answered by somebody else.
+        let raw_hosts: Vec<String> = pinned
+            .map(|(sha, path)| {
+                vec![format!(
+                    "https://raw.githubusercontent.com/{MIRROR_REPO}/{sha}/{path}"
+                )]
+            })
+            .unwrap_or_default();
+        if raw_hosts.is_empty() {
+            return Ok(None);
+        }
+        self.race(http, raw_hosts, &race_cancel, stage, validate).await
+    }
+
+    /// The first candidate that yields a value wins; losers are dropped.
+    ///
+    /// Every candidate has its own type when written inline, so the race holds
+    /// boxed futures — that also lets a fallback list be raced the same way.
+    async fn race<T: Send, F: Fn(&[u8]) -> Result<T, DirectoryError> + Sync>(
+        &self,
+        http: &dyn CatalogueHttp,
+        candidates: Vec<String>,
+        race_cancel: &CancellationToken,
+        stage: DownloadStage,
+        validate: &F,
+    ) -> Result<Option<(T, String)>, DirectoryError> {
+        type Race<'a, T> =
+            Pin<Box<dyn Future<Output = (String, Result<T, DirectoryError>)> + Send + 'a>>;
+        let mut pending: FuturesUnordered<Race<'_, T>> = FuturesUnordered::new();
         for url in candidates {
             let race = race_cancel.clone();
             pending.push(Box::pin(async move {
