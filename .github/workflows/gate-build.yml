@@ -347,6 +347,11 @@ jobs:
           GATE_ANDROID_STORE_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
           GATE_ANDROID_KEY_ALIAS: ${{ secrets.GATE_KEY_ALIAS || 'gate-build-only' }}
           GATE_ANDROID_KEY_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
+          # A single 429 from a public repository used to fail the whole APK
+          # job; Gradle retries these itself once told how hard to try.
+          GRADLE_OPTS: >-
+            -Dorg.gradle.internal.repository.max.retries=6
+            -Dorg.gradle.internal.repository.initial.backoff=3000
         run: |
           set -euo pipefail
           flutter --suppress-analytics pub get

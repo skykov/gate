@@ -12,6 +12,9 @@ pluginManagement {
 
     repositories {
         google()
+        // Maven Central answers 429 under CI bursts; the Google-run mirror
+        // serves the same artefacts, so a throttled lookup still resolves.
+        maven("https://maven-central.storage-download.googleapis.com/maven2")
         mavenCentral()
         gradlePluginPortal()
     }
