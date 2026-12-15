@@ -52,8 +52,10 @@ class AndroidRepositoryResilienceTest(unittest.TestCase):
         self.assertIn(MIRROR, text)
         self.assertIn("settingsEvaluated", text)
         self.assertIn("pluginManagement.repositories", text)
-        self.assertIn("allprojects", text)
         self.assertLess(text.index(MIRROR), text.index("mavenCentral()"))
+        # Project-level repositories from an init script trip Gradle's
+        # "prefer settings repositories" switch and fail the build outright.
+        self.assertNotIn("allprojects", text)
 
     def test_the_apk_job_installs_the_init_script_and_caches_artefacts(self) -> None:
         text = _text(WORKFLOW)

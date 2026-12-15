@@ -373,3 +373,26 @@ Known gaps after 1.0.25:
   would have been an extra request that could only fail. `download.rs::pinned_path`
   strips `TAG_PREFIX` before it validates the digest, so a cached manifest keeps
   recognising its own files.
+- The scheduled test column now reports a test that ran. `pool_sync.py` probes
+  every node it publishes: it sends the first packet an OpenVPN client sends, over
+  the transport and port the node's own configuration names, and requires that
+  node's `P_CONTROL_HARD_RESET_SERVER_V2` answer. Over TCP the packet needs its
+  two-byte length prefix, without which SoftEther closes the connection and the
+  probe looks dead. Current list: 99 nodes in the source, 53 answered, 46 did not;
+  the pool keeps 343 nodes from earlier rounds and probes the ones that are still
+  listed. `gate-pool.timer` now runs every ten minutes and `PROBE_MAX_AGE` is
+  eight, so a published result stays inside the client's fifteen-minute window.
+- The GUI no longer turns "never measured" into "expired". `VpnGateServerRow`
+  derives `expired` from a real `checkedAt` only, and labels a node with no
+  observation as untested (`gate_vpn_untested`, all 21 catalogs). The transport
+  badge already came from `probe_reason`; the pool used to write a literal `udp`
+  for every node, so the badge was a guess — it now matches the configuration.
+- A verification pass needs a user agent: the mirror answers a bot-looking
+  `Python-urllib/3.10` with 403 but serves the same bytes to `curl` and to
+  `Gate/<version>`. Use `-A` when checking the pool by hand.
+- The Android job lost a second APK build to `429 Too Many Requests` while
+  resolving the Kotlin Gradle plugin, because plugin resolution ignored
+  `settings.gradle.kts`. The mirror now also arrives as a Gradle init script
+  (`packaging/android/maven-mirror.init.gradle`, copied into
+  `$HOME/.gradle/init.d`), and `actions/cache` holds `~/.gradle/caches` so a warm
+  runner never asks the network at all.

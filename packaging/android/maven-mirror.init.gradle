@@ -1,22 +1,19 @@
 // A single 429 from repo.maven.apache.org has already wiped out two APK jobs.
 // Google runs a read-through mirror of Maven Central, so ask it first and keep
 // the canonical hosts as the answer of last resort. An init script is the only
-// place that reaches every build Gradle starts here, including the plugin
-// resolution that failed: settings.gradle.kts only covers our own projects.
+// place that reaches the plugin resolution that failed: settings.gradle.kts only
+// covers our own projects.
+//
+// Only pluginManagement is touched. Adding repositories to projects from an init
+// script trips "Build was configured to prefer settings repositories over
+// project repositories", which fails the build before it starts; the project
+// repositories already carry the same mirror in build.gradle.kts.
 def mirror = 'https://maven-central.storage-download.googleapis.com/maven2'
 
 settingsEvaluated { settings ->
     settings.pluginManagement.repositories {
         maven { url mirror }
         gradlePluginPortal()
-        google()
-        mavenCentral()
-    }
-}
-
-allprojects {
-    repositories {
-        maven { url mirror }
         google()
         mavenCentral()
     }
