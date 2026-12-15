@@ -323,18 +323,24 @@ impl DirectoryDownloader {
         let race_cancel = cancel.child_token();
         let cdn: Vec<String> = CDN_HOSTS
             .iter()
-            .map(|host| {
-                pinned
-                    .map(|(sha, path)| {
-                        format!("https://{host}/gh/{MIRROR_REPO}@{TAG_PREFIX}{sha}/{path}")
-                    })
-                    .unwrap_or_else(|| format!("https://{host}{CDN_PATH}"))
+            .flat_map(|host| match pinned {
+                Some((sha, path)) => {
+                    // The mirror tags every state it copies, with a prefix
+                    // because a ref named exactly like a commit is rejected. A
+                    // tag can be missing though: the mirror's scheduler does not
+                    // fire on its own, so it may trail the origin by a copy. The
+                    // branch form is asked second and its bytes still have to
+                    // match the digest the manifest names, so a trailing mirror
+                    // loses the race on validation instead of serving the wrong
+                    // state.
+                    vec![
+                        format!("https://{host}/gh/{MIRROR_REPO}@{TAG_PREFIX}{sha}/{path}"),
+                        format!("https://{host}/gh/{MIRROR_REPO}/{path}"),
+                    ]
+                }
+                None => vec![format!("https://{host}{CDN_PATH}")],
             })
             .collect();
-        // The mirror tags every state it copies, and the tag name carries a
-        // prefix because a ref named exactly like a commit is rejected. That is
-        // why a pinned read stays on the CDN hosts: a raw-host path would need a
-        // git commit, while what we hold is the origin's own digest.
         self.race(http, cdn, &race_cancel, stage, validate).await
     }
 

@@ -168,6 +168,23 @@ pub fn approved_url(url: &str) -> bool {
             .iter()
             .any(|host| url == format!("https://{host}{CDN_PATH}"))
         || pinned_path(url).is_some()
+        // A mirror copy may hold the default branch and no tag at all, because
+        // the scheduler that would create one does not run in these
+        // repositories. The URL then names no digest, so the only thing keeping
+        // it honest is the digest check on the bytes themselves; the host and
+        // the path are still ours to name.
+        || unversioned_mirror_path(url).is_some()
+}
+
+fn unversioned_mirror_path(url: &str) -> Option<&str> {
+    let path = CDN_HOSTS.iter().find_map(|host| {
+        url.strip_prefix(&format!("https://{host}/gh/{MIRROR_REPO}/"))
+    })?;
+    if matches!(path, "pool/servers.json" | "pool/countries.json") {
+        Some(path)
+    } else {
+        None
+    }
 }
 pub(super) fn legacy_cache_url(url: &str) -> bool {
     approved_url(url)
@@ -485,6 +502,52 @@ mod tests {
             !calls.iter().any(|url| url.contains("raw.githubusercontent.com")),
             "a raw-host path cannot serve the origin's digest"
         );
+    }
+
+    #[tokio::test(start_paused = true)]
+    async fn a_pinned_file_still_arrives_when_the_mirror_has_no_tag_yet() {
+        // The mirror copies on a timer that these repositories do not get, so it
+        // may hold the default branch and no tag at all. The branch form is the
+        // second candidate; the bytes still have to match the manifest digest,
+        // which is what keeps a trailing mirror from serving the wrong state.
+        let directory = tempfile::tempdir().unwrap();
+        let downloader = DirectoryDownloader::new(CatalogueStore::new(directory.path()));
+        let fixture = Fixture::new();
+        let branch_pinned = format!(
+            "https://{}/gh/{MIRROR_REPO}/pool/servers.json",
+            CDN_HOSTS[0]
+        );
+        let mut replies = BTreeMap::from([
+            (RAW_URL.into(), reply(1, Ok(fixture.index))),
+            (
+                format!("https://{}/gh/{MIRROR_REPO}/pool/servers.json", CDN_HOSTS[0]),
+                reply(1, Ok(fixture.servers.clone())),
+            ),
+            (
+                format!("https://{}/gh/{MIRROR_REPO}/pool/countries.json", CDN_HOSTS[0]),
+                reply(1, Ok(fixture.countries.clone())),
+            ),
+            (
+                format!("{ORIGIN}{COMMIT}/pool/countries.json"),
+                reply(1, Ok(fixture.countries)),
+            ),
+        ]);
+        replies.remove(&format!("{ORIGIN}{COMMIT}/pool/servers.json"));
+        let http = Arc::new(MockHttp {
+            replies,
+            ..Default::default()
+        });
+        let progress = downloader
+            .refresh(http.clone(), &warp(), &CancellationToken::new())
+            .await
+            .unwrap();
+        let calls = http.calls.lock().unwrap().clone();
+        assert!(
+            calls.iter().any(|url| url == &branch_pinned),
+            "the mirror branch was never asked: {calls:?}"
+        );
+        assert_eq!(progress.stage, DownloadStage::Complete);
+        assert!(approved_url(&branch_pinned), "a branch read must be approved");
     }
 
     #[tokio::test(start_paused = true)]
