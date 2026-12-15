@@ -345,16 +345,6 @@ jobs:
             echo "::warning::No GATE_KEYSTORE_BASE64 secret: this APK carries a new signing key and needs an uninstall before it installs."
           fi
 
-      # Plugin resolution walked past settings.gradle.kts and still asked
-      # repo.maven.apache.org, so the mirror also goes in as a Gradle init
-      # script, which every build this job starts inherits.
-      - name: Point Gradle at a Maven Central mirror
-        run: |
-          set -euo pipefail
-          mkdir -p "$HOME/.gradle/init.d"
-          cp packaging/android/maven-mirror.init.gradle \
-            "$HOME/.gradle/init.d/gate-mirror.gradle"
-
       # The retry budget above still costs minutes when a repository throttles
       # us; a hit on this cache means the artefacts never leave the runner.
       - name: Cache the Gradle artefacts
