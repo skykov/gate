@@ -26,7 +26,7 @@ jobs:
   engine:
     name: Engine ${{ matrix.architecture }}
     if: >-
-      github.repository == 'GeorgeXie2333/gate-app' &&
+      github.repository == 'skykov/gate' &&
       (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/dev')
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 360

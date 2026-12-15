@@ -606,7 +606,7 @@ void main() {
         final package = UpdatePackage(
           name: 'gate-v0.3.3-beta.1-linux-amd64.$format',
           downloadUrl:
-              'https://github.com/GeorgeXie2333/gate-app/releases/download/v0.3.3-beta.1/gate-v0.3.3-beta.1-linux-amd64.$format',
+              'https://github.com/skykov/gate/releases/download/v0.3.3-beta.1/gate-v0.3.3-beta.1-linux-amd64.$format',
           size: 10,
           sha256: 'a' * 64,
           platform: 'linux',

@@ -968,7 +968,7 @@ void main() {
       package: UpdatePackage(
         name: 'gate-v0.4.1-android-arm64-v8a.apk',
         downloadUrl:
-            'https://github.com/GeorgeXie2333/gate-app/releases/download/v0.4.1/gate-v0.4.1-android-arm64-v8a.apk',
+            'https://github.com/skykov/gate/releases/download/v0.4.1/gate-v0.4.1-android-arm64-v8a.apk',
         size: 1024,
         sha256:
             'a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5',
@@ -4052,11 +4052,11 @@ void main() {
           available: true,
           version: 'v0.4.1',
           releaseUrl:
-              'https://github.com/GeorgeXie2333/gate-app/releases/tag/v0.4.1',
+              'https://github.com/skykov/gate/releases/tag/v0.4.1',
           package: UpdatePackage(
             name: 'gate-v0.4.1-windows-x64-v2.msi',
             downloadUrl:
-                'https://github.com/GeorgeXie2333/gate-app/releases/download/v0.4.1/gate-v0.4.1-windows-x64-v2.msi',
+                'https://github.com/skykov/gate/releases/download/v0.4.1/gate-v0.4.1-windows-x64-v2.msi',
             size: 20 * 1024 * 1024,
             sha256:
                 'a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5',

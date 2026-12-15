@@ -178,7 +178,7 @@ as described above. You can then copy that verified file to the Android device.
 If you have GitHub CLI, verify the attestation for the same downloaded file:
 
 ```powershell
-gh attestation verify $package --repo GeorgeXie2333/gate-app --source-ref refs/tags/v0.4.0 --signer-workflow GeorgeXie2333/gate-app/.github/workflows/release.yml
+gh attestation verify $package --repo skykov/gate --source-ref refs/tags/v0.4.0 --signer-workflow skykov/gate/.github/workflows/release.yml
 if ($LASTEXITCODE -ne 0) { throw 'Build provenance verification failed.' }
 ```
 

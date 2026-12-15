@@ -100,7 +100,7 @@ def notice_text(root: Path, packages: list[dict]) -> str:
     result = [
         "Gate embedded OpenVPN source and license notices\n",
         "Corresponding source, local patches and reproducible build instructions: "
-        "https://github.com/GeorgeXie2333/gate-app\n",
+        "https://github.com/skykov/gate\n",
         "OpenVPN 3 Core is used under MPL-2.0; Mbed TLS under Apache-2.0. "
         "Alternate licenses in upstream texts are reproduced as notices, not selected.\n",
     ]

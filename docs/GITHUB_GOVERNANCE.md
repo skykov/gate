@@ -1,6 +1,6 @@
 # GitHub repository rules
 
-Documented policy for `GeorgeXie2333/gate-app`. The public repository is
+Documented policy for `skykov/gate`. The public repository is
 expected to keep Issues on, Discussions off, and blank issues disabled in favor
 of the Bug and Feature forms. Private Vulnerability Reporting, the dependency
 graph, Dependabot, Secret Scanning, Push Protection, and CodeQL must remain

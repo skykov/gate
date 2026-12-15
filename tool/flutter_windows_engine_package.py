@@ -22,7 +22,7 @@ from pathlib import Path
 
 import flutter_windows_engine as engine
 
-REPOSITORY = "GeorgeXie2333/gate-app"
+REPOSITORY = "skykov/gate"
 WORKFLOW = ".github/workflows/flutter-engine.yml"
 TRUSTED_BRANCHES = {"main", "dev"}
 INPUT_FILES = (

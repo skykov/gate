@@ -17,7 +17,7 @@ macOS Proton guest registration and its embedded browser remain removed.
 ## Earlier published development preview
 
 The earlier [contributor fork dev pre-release](https://github.com/JustinL330/gate-app/releases/tag/macos-dev-v0.3.3-compact-12636756)
-(hosted on contributor fork `JustinL330/gate-app`, not the official `GeorgeXie2333/gate-app` repository)
+(hosted on contributor fork `JustinL330/gate-app`, not the official `skykov/gate` repository)
 provides historical macOS 13+ disk images, SHA-256 files, development manifests and SPDX file
 inventories. Its pinned release tag `macos-dev-v0.3.3-compact-12636756` points to dev commit
 `12636756a527267e029f34173c9e3e035ddaacfc`; the reused GUI, Engine and CEF source candidate is
