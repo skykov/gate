@@ -340,8 +340,8 @@ Known gaps after 1.0.25:
 - The whole node-list chain is ours: origin, mirror repository, client URLs. The
   bullet above records the split between the origin job and the fallback copy.
 - The reference port and the vendored patches carry our name: `go.mod` points at
-  `skykov/gate`, `USQUE-PATCH.md` became `GATE-PATCH.md`, and the working tree
-  directory was renamed `usque-src` to `gate-src`.
+  `skykov/gate`, the patch notes file became `GATE-PATCH.md`, and the working
+  tree directory and this checkout now sit in `gate-src`.
   `tool/tests/test_no_legacy_brand.py` no longer skips `oracle/` or
   `third_party/`, because we patch those trees too.
 - Our own tooling and docs point at `skykov` instead of the retired account. The
