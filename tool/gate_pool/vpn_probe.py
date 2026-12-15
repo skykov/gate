@@ -48,6 +48,16 @@ def fetch(url: str) -> bytes:
     return urllib.request.urlopen(request, timeout=30).read()
 
 
+def batch_size(total: int, covered: int) -> int:
+    """Probe hard while the pool is uncoloured, then settle into a refresh."""
+    remaining = max(total - covered, 0)
+    if remaining > 200:
+        return 24
+    if remaining > 50:
+        return 12
+    return 4
+
+
 def namespace(*command: str, timeout: float = 30.0):
     return subprocess.run(
         ["ip", "netns", "exec", NAMESPACE, *command],
@@ -143,7 +153,7 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--root", default="/srv/gate-dist/vpngate")
     parser.add_argument("--state", default="/var/lib/gate-pool")
-    parser.add_argument("--limit", type=int, default=4)
+    parser.add_argument("--limit", type=int, default=0)
     args = parser.parse_args()
     root = pathlib.Path(args.root)
     state = pathlib.Path(args.state)
@@ -162,7 +172,20 @@ def main() -> int:
         return 1
 
     probed = 0
-    for server in candidates(servers, results, args.limit):
+    eligible = [
+        server for server in servers
+        if server.get("present_in_latest_source") and server.get("probe_reason") in ("tcp", "udp")
+    ]
+    measured = sum(
+        1 for server in eligible
+        if results.get(server["id"], {}).get("config_sha256") == server.get("openvpn_config_sha256")
+    )
+    limit = args.limit or batch_size(len(eligible), measured)
+    print(
+        f"probing {limit} of {len(eligible)} nodes ({measured} measured for their current config)",
+        flush=True,
+    )
+    for server in candidates(servers, results, limit):
         digest = server["openvpn_config_sha256"]
         document = root / index["data_commit"] / server["config"]["path"]
         try:

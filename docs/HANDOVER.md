@@ -421,3 +421,32 @@ Known gaps after 1.0.25:
   repositories, ever). The mirror's cadence is therefore a maintainer dispatch, not
   a timer, and the branch read is only honoured when its bytes match the digest the
   manifest names.
+
+## 1.0.29
+
+The pinned mirror fallback had one hole: a mirror only answers a pinned commit
+when it carries a `pool-<commit>` tag, and the GitHub scheduler never fires in
+these repositories, so a mirror can sit on its branch with no tag at all.
+`resource()` now tries the tagged shape first and only after every tagged host
+has failed does it race the unpacked branch path, which still has to match the
+`sha256` in the index — a mirror one snapshot behind is rejected at verification
+instead of being served as current.
+
+The pool's "remote VPN check" column is now produced by our own probe
+(`tool/gate_pool/vpn_probe.py`): OpenVPN inside the `gateprobe` network
+namespace, then a certificate-validated HTTPS request through it. Only that
+combination counts as verified; failures record the stage (`openvpn` or `https`)
+and are retried once. Results are attached to a node only when its id, its
+configuration digest and its transport all still match.
+
+Two things worth remembering about that host:
+
+* the Oracle image ends its `FORWARD` chain with a `REJECT`, so the namespace
+  needs `iptables -I FORWARD 1`; an appended rule never matches;
+* `openvpn` without a network namespace would take over the default route and
+  cut the machine off, which is why the probe never runs that way.
+
+The probe sizes its own batch: it takes 24 nodes while the pool is mostly
+unmeasured, 12 while a tail remains, and settles at four. It also retries a
+non-verified node once, because VPN Gate nodes are busy relays rather than
+stable hosts — a single lost handshake is not a verdict.

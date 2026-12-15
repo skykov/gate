@@ -6,7 +6,7 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 User=root
-ExecStart=/usr/bin/python3 /opt/gate-pool/vpn_probe.py --limit 4
+ExecStart=/usr/bin/python3 /opt/gate-pool/vpn_probe.py
 Nice=10
 IOSchedulingClass=idle
 TimeoutStartSec=900
