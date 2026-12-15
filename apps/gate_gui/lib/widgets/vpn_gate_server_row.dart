@@ -130,7 +130,11 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
     final checkedAge = metadata?.checkedAt == null
         ? null
         : widget.now.difference(metadata!.checkedAt!);
+    // A node the source stopped listing is never probed again, so its result is
+    // frozen rather than late; the absent tag already says why.
+    final listed = metadata?.present ?? false;
     final expired = checkedAge != null &&
+        listed &&
         (checkedAge.isNegative || checkedAge >= const Duration(minutes: 15));
     String statusText(VpnGateProbeStatus status) =>
         strings.get(switch (status) {
@@ -235,7 +239,10 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
 
     final sourceSummary = <Widget>[
       if (metadata != null) ...[
-        if (!metadata.inPool) tag('gate_pool_absent_short'),
+        // The pool keeps a node for a week after the upstream list drops it, and
+        // no round probes a node the source no longer names. Saying "no longer
+        // listed" explains the frozen result better than letting it look stale.
+        if (!metadata.inPool || !metadata.present) tag('gate_pool_absent_short'),
         observedTime(strings.get('gate_last_seen_short'), metadata.lastSeenAt),
       ],
     ];

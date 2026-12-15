@@ -15,7 +15,7 @@ final observationNow = DateTime(2026, 9, 13, 22, 22);
 
 VpnGateServer observationServer({
   String id = 'observed',
-  bool present = false,
+  bool present = true,
   bool inPool = true,
   bool expired = false,
   VpnGateProbeStatus vpnStatus = VpnGateProbeStatus.verified,
@@ -399,7 +399,7 @@ void main() {
         ),
       ),
     ));
-    expect(find.text(strings.get('gate_vpn_untested')), findsWidgets);
+    expect(find.textContaining(strings.get('gate_vpn_untested')), findsWidgets);
     expect(find.text(strings.get('gate_probe_expired')), findsNothing);
   });
 
@@ -418,7 +418,26 @@ void main() {
         ),
       ),
     ));
-    expect(find.text(strings.get('gate_vpn_verified')), findsWidgets);
+    expect(find.textContaining(strings.get('gate_vpn_verified')), findsWidgets);
+    expect(find.text(strings.get('gate_probe_expired')), findsNothing);
+  });
+
+  testWidgets('a node the source dropped is explained, not shown as expired',
+      (tester) async {
+    final strings = AppStrings(LocalePreference.simplifiedChinese);
+    await tester.pumpWidget(MaterialApp(
+      theme: GateTheme.light(),
+      home: Scaffold(
+        body: VpnGateServerRow(
+          server: observationServer(present: false, expired: true),
+          strings: strings,
+          now: observationNow,
+          selected: false,
+          onSelect: () {},
+        ),
+      ),
+    ));
+    expect(find.text(strings.get('gate_pool_absent_short')), findsWidgets);
     expect(find.text(strings.get('gate_probe_expired')), findsNothing);
   });
 
