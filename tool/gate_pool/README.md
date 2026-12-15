@@ -32,7 +32,7 @@ from the base64 payload, and the snapshot directory matching the live bytes.
 ## The remote check column is ours
 
 ```
-vpn_probe.py --limit 4
+vpn_probe.py            # no --limit: the batch grows while the pool is uncoloured
 ```
 
 For each node it starts OpenVPN inside the `gateprobe` network namespace

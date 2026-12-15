@@ -56,3 +56,16 @@ class PoolToolingTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+class ProbeBatchTest(unittest.TestCase):
+    def test_the_batch_grows_while_the_pool_is_uncoloured(self):
+        source = (ROOT / 'tool' / 'gate_pool' / 'vpn_probe.py').read_text(encoding='utf-8')
+        body = source.split('def batch_size(', 1)[1].split('\ndef ', 1)[0]
+        self.assertIn('remaining > 200', body)
+        self.assertIn('return 24', body)
+        self.assertIn('return 16', body)
+        self.assertIn('return 8', body)
+        self.assertNotIn('--limit 4', (ROOT / 'tool' / 'gate_pool' / 'README.md').read_text(encoding='utf-8'))
+        service = (ROOT / 'tool' / 'gate_pool' / 'gate-pool-probe.service').read_text(encoding='utf-8')
+        self.assertIn('TimeoutStartSec=1200', service)
+

@@ -53,9 +53,9 @@ def batch_size(total: int, covered: int) -> int:
     remaining = max(total - covered, 0)
     if remaining > 200:
         return 24
-    if remaining > 50:
-        return 12
-    return 4
+    if remaining > 40:
+        return 16
+    return 8
 
 
 def namespace(*command: str, timeout: float = 30.0):
