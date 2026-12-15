@@ -196,17 +196,23 @@ descending saved time and omit the field. The controls share a row when the
 content area is wide enough and stack with explicit spacing at narrow widths or
 large text sizes.
 
-Source ratings, ping and speed come from VPN Gate, not from your device. Tunnel
-tests also run remotely: the pool's scheduled test (`vpn_probe`) and batch
-scan (`local_vpn_probe`) open an OpenVPN tunnel through WARP and complete a
-certificate-validated HTTPS request. A pass does not mean OpenVPN will connect
-from your device. The newest decisive result wins, so a newer confirmed failure
-outranks an older success. Untested and inconclusive nodes are shown as unknown,
-not offline. The client no longer reads the pool's historical `tcp_probe`.
+Source ratings, ping and speed come from VPN Gate, not from your device. Tests
+also run remotely. The pool's scheduled test (`vpn_probe`) is run by the list
+service: it sends the first packet an OpenVPN client sends, over the transport
+and port the node's configuration names, and requires that node's own
+control-channel answer. A pass therefore means the endpoint answered an OpenVPN
+handshake from the probing host; it does not carry traffic through the tunnel,
+so no tunnel latency is reported. The batch scan (`local_vpn_probe`) is the
+fuller test through WARP with a certificate-validated HTTPS request. A pass does
+not mean OpenVPN will connect from your device. The newest decisive result wins, so a newer confirmed failure
+outranks an older success. A node the service has not reached stays untested and
+is labelled that way, never as an expired result. The client no longer reads the
+pool's historical `tcp_probe`.
 A test result is display-only: one that is malformed, from another source, for
 another configuration or transport is dropped for that node without rejecting
-the directory. The page marks test results older than twenty-four hours (two
-twelve-hour test rounds) and source data older than three or twenty-four hours. It shows when your device fetched the list and when the mirror fetched it
+the directory. The page marks a scheduled result older than fifteen minutes —
+the list service re-tests every ten — and source data older than three or
+twenty-four hours. It shows when your device fetched the list and when the mirror fetched it
 from VPN Gate, which can lag behind even with hourly refreshes.
 
 Server rows show relative observation times, updated once a minute while the
@@ -216,8 +222,8 @@ favorites removed from the server pool retain their listing-status label.
 the last success and each test's status, failure stage, HTTPS time and scan pass
 count with full local timestamps; hover hints are optional shortcuts, not the
 only way to read them. Summaries wrap at narrow widths and large text sizes.
-A passing, failing or unknown mark repeats the status text, and test results
-older than twenty-four hours are marked expired.
+A passing, failing or unknown mark repeats the status text, and a scheduled
+result older than fifteen minutes is marked expired.
 Details and favorite actions remain available when server selection is disabled
 and do not change the pending selection.
 

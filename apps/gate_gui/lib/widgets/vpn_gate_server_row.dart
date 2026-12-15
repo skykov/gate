@@ -124,21 +124,24 @@ class _VpnGateServerRowState extends State<VpnGateServerRow> {
     final style = theme.textTheme.bodySmall!.copyWith(color: secondary);
     // A remote success is only recent evidence for 15 minutes. Missing or
     // future timestamps must not make a cached result appear fresh.
+    // A node the pool never tested is not an expired result: nothing was
+    // measured, so there is nothing to age out. Only a real observation can
+    // go stale.
     final checkedAge = metadata?.checkedAt == null
         ? null
         : widget.now.difference(metadata!.checkedAt!);
-    final expired = metadata != null &&
-        (checkedAge == null || checkedAge.isNegative ||
-            checkedAge >= const Duration(minutes: 15));
+    final expired = checkedAge != null &&
+        (checkedAge.isNegative || checkedAge >= const Duration(minutes: 15));
     String statusText(VpnGateProbeStatus status) =>
         strings.get(switch (status) {
           VpnGateProbeStatus.verified => 'gate_vpn_verified',
           VpnGateProbeStatus.failed => 'gate_vpn_failed',
           VpnGateProbeStatus.unknown => 'gate_vpn_unknown',
         });
-    final vpnStatus = statusText(
-      metadata?.vpnStatus ?? VpnGateProbeStatus.unknown,
-    );
+    final vpnStatus = checkedAge == null && metadata?.vpnStatus !=
+            VpnGateProbeStatus.failed
+        ? strings.get('gate_vpn_untested')
+        : statusText(metadata?.vpnStatus ?? VpnGateProbeStatus.unknown);
     final tone = expired ? StatusTone.neutral : switch (metadata?.vpnStatus) {
       VpnGateProbeStatus.verified => StatusTone.success,
       VpnGateProbeStatus.failed => StatusTone.danger,
