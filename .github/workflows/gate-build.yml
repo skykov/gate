@@ -81,6 +81,10 @@ jobs:
         run: |
           python3 -m unittest tool.tests.test_gate_installer_legacy
           python3 -m unittest tool.tests.test_diagnostic_rules
+      - name: Release helpers
+        run: |
+          python3 -m unittest tool.tests.test_gate_release_helpers
+          python3 -m unittest tool.tests.test_gate_pool_tooling
       - name: Every guard ships with the pipeline
         run: python3 -m unittest tool.tests.test_gate_ci_covers_every_guard
       - name: Install pinned Flutter
