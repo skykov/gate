@@ -306,9 +306,13 @@ The node list stopped belonging to somebody else.
   and `.../countries.json`. `crates/gate-core/src/vpngate/download.rs` builds no
   other shape, and `pool.rs` verifies every byte and digest against the manifest
   before it replaces the cached copy. A list that does not verify is discarded.
-- The manifest is produced hourly by `.github/workflows/sync.yml` in
-  `skykov/gate-pool`, which fetches `https://www.vpngate.net/api/iphone/` itself,
-  merges the probe results kept in Worker KV, and publishes under a new commit.
+- The manifest is produced on the origin (`dl.903333.xyz/vpngate/pool/`): a
+  Cloudflare Worker dispatches the job every hour at :29 and :59 UTC, it runs
+  `python -m mirror sync`, fetches `https://www.vpngate.net/api/iphone/`, merges
+  the probe results kept in Worker KV, and publishes a new commit. The workflow
+  never probes a node itself. `skykov/gate-pool` is only a fallback copy of those
+  bytes, refreshed by its own `.github/workflows/sync.yml` at :07 each hour; it
+  fetches nothing from VPN Gate and rewrites nothing.
   Clients never contact a third-party raw/ jsdelivr path that belongs to another
   account any more; the two old URLs are still accepted only to keep an existing
   cache usable until it expires (`download.rs::legacy_cache_url`).
@@ -330,3 +334,25 @@ Known gaps after 1.0.25:
   source; `@main` and `@latest` still answer, the latter up to an hour stale.
 - Nothing in the app shows which origin the node list came from, so a `source_url`
   change is only visible in the engine log.
+
+## 1.0.26
+
+- The whole node-list chain is ours: origin, mirror repository, client URLs. The
+  bullet above records the split between the origin job and the fallback copy.
+- The reference port and the vendored patches carry our name: `go.mod` points at
+  `skykov/gate`, `USQUE-PATCH.md` became `GATE-PATCH.md`, and the working tree
+  directory was renamed `usque-src` to `gate-src`.
+  `tool/tests/test_no_legacy_brand.py` no longer skips `oracle/` or
+  `third_party/`, because we patch those trees too.
+- Our own tooling and docs point at `skykov` instead of the retired account. The
+  legacy strings that remain are the cleanup lists an installer and the purge
+  path need in order to remove an old install.
+- A connection failure now takes over the notice slot instead of stacking a
+  second banner on top of it (`AppController.visibleNotice`).
+- `git push` over the SSH SOCKS tunnel is not usable for authenticated pushes on
+  this host: `ServicePointManager` rejects the `socks5h` scheme and the push
+  stalls. Use the local HTTP proxy on 7890 with an `x-access-token` basic header.
+  `ls-remote` still works over SOCKS, which makes a hang look like a credential
+  problem rather than a transport one.
+- The mirror README now states which stage produces the list and which stage only
+  copies it, so the two schedules are not confused for each other.
