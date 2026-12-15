@@ -77,6 +77,12 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_android_repositories
       - name: Localised strings
         run: python3 -m unittest tool.tests.test_l10n_duplicate_words
+      - name: Installer sweep and diagnostic rules
+        run: |
+          python3 -m unittest tool.tests.test_gate_installer_legacy
+          python3 -m unittest tool.tests.test_diagnostic_rules
+      - name: Every guard ships with the pipeline
+        run: python3 -m unittest tool.tests.test_gate_ci_covers_every_guard
       - name: Install pinned Flutter
         run: |
           git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
