@@ -141,13 +141,19 @@ invalid response cannot win.
 
 The chosen index pins the complete data commit: every directory and
 configuration is then requested under `<commit>/pool/...` at the origin and under
-`@<commit>/pool/...` at each CDN host, so a refresh can never mix two
+`@pool-<commit>/pool/...` at each CDN host, so a refresh can never mix two
 generations. Both `pool/servers.json` and `pool/countries.json` must match their
 byte lengths, SHA-256 and schema, and agree on countries, counts and source
 acquisition time before an atomic cache switch. Compact and indented JSON parse identically; only the verified bytes
 matter. Country filters derive from that node snapshot. Older indexes cannot
 replace a newer valid cache. A corrupt downloadable cache can be repaired by
 a completely validated refresh without deleting favorites.
+
+The CDN ref carries a `pool-` prefix because the digest in the manifest is the
+origin's snapshot id rather than a git commit, and GitHub rejects a ref whose name
+is exactly a 40-character hash. The mirror tags each state it copies with
+`pool-<data_commit>`, which is the only ref that names those particular bytes; a
+branch would hand back whatever was published last.
 
 A Raw timeout disables Raw for the rest of that acquisition and its WARP
 fallback. Lazy configuration requests inherit the selected snapshot's download

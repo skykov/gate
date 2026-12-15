@@ -356,3 +356,20 @@ Known gaps after 1.0.25:
   problem rather than a transport one.
 - The mirror README now states which stage produces the list and which stage only
   copies it, so the two schedules are not confused for each other.
+
+## 1.0.27
+
+- The pinned read has a second host again, and the earlier "known gap" is closed.
+  The digest in the manifest is the origin's own snapshot id, not a git commit, so
+  a raw-host path could never serve it. The mirror now tags every state it copies
+  as `pool-<data_commit>` and jsdelivr resolves that tag: verified against
+  `cdn.jsdelivr.net` and `fastly.jsdelivr.net` at 200 with the digest intact.
+  The prefix is not cosmetic — GitHub rejects a ref whose name is exactly a
+  40-character hash, which is what the first attempt ran into
+  (`pre-receive hook declined`).
+- `crates/gate-core/src/vpngate/transfer.rs` therefore builds
+  `https://{host}/gh/{MIRROR_REPO}@pool-{sha}/{path}` for a pinned file, and the
+  raw-host candidate is gone: on every network that could not reach the origin it
+  would have been an extra request that could only fail. `download.rs::pinned_path`
+  strips `TAG_PREFIX` before it validates the digest, so a cached manifest keeps
+  recognising its own files.

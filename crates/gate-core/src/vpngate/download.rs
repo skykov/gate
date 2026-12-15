@@ -18,6 +18,9 @@ pub const RAW_URL: &str = "https://dl.903333.xyz/vpngate/pool/latest.json";
 /// Our own content-addressed mirror of the same tree, used when the origin is
 /// unreachable from the network the user is on.
 pub const MIRROR_REPO: &str = "skykov/gate-pool";
+/// Prefix on the mirror's tag for each state it copies. GitHub rejects a ref
+/// whose name is exactly a commit hash, so the tag cannot be the plain digest.
+pub const TAG_PREFIX: &str = "pool-";
 pub const CDN_HOSTS: [&str; 5] = [
     "cdn.jsdelivr.net",
     "fastly.jsdelivr.net",
@@ -188,7 +191,10 @@ fn pinned_path(url: &str) -> Option<&str> {
                 url.strip_prefix(&format!("https://{host}/gh/{MIRROR_REPO}@"))
             })
         })?;
-    let (commit, path) = rest.split_once('/')?;
+    let (reference, path) = rest.split_once('/')?;
+    // A CDN ref is a tag name, and GitHub refuses a ref whose name is exactly a
+    // commit hash, so the mirror prefixes the digest it is tagging.
+    let commit = reference.strip_prefix(TAG_PREFIX).unwrap_or(reference);
     if !super::pool::valid_commit(commit) {
         return None;
     }
@@ -432,34 +438,54 @@ mod tests {
     }
 
     #[tokio::test(start_paused = true)]
-    async fn a_pinned_file_also_arrives_from_the_raw_host() {
-        // jsdelivr answers a branch but not an arbitrary commit for our pool
-        // repository, so the pinned race has to include GitHub's raw host.
+    async fn a_pinned_file_also_arrives_from_the_mirror_tag() {
+        // The mirror tags every state it copies with the digest the index names,
+        // and jsdelivr resolves that tag. Without the tag a pinned read has only
+        // the origin, which defeats the reason for keeping a mirror at all.
         let directory = tempfile::tempdir().unwrap();
         let downloader = DirectoryDownloader::new(CatalogueStore::new(directory.path()));
         let fixture = Fixture::new();
-        let raw_pinned = format!(
-            "https://raw.githubusercontent.com/{MIRROR_REPO}/{COMMIT}/pool/servers.json"
+        let tag_pinned = format!(
+            "https://{}/gh/{MIRROR_REPO}@{TAG_PREFIX}{COMMIT}/pool/servers.json",
+            CDN_HOSTS[0]
         );
+        let origin_pinned = format!("{ORIGIN}{COMMIT}/pool/servers.json");
         let countries = format!("{ORIGIN}{COMMIT}/pool/countries.json");
+        let mut replies = BTreeMap::from([(RAW_URL.into(), reply(1, Ok(fixture.index)))]);
+        for (i, host) in CDN_HOSTS.into_iter().enumerate() {
+            replies.insert(
+                format!("https://{host}/gh/{MIRROR_REPO}@{TAG_PREFIX}{COMMIT}/pool/servers.json"),
+                if i == 0 {
+                    reply(1, Ok(fixture.servers.clone()))
+                } else {
+                    reply(10_000, Ok(fixture.servers.clone()))
+                },
+            );
+        }
+        replies.insert(countries, reply(1, Ok(fixture.countries)));
         let http = Arc::new(MockHttp {
-            replies: [
-                (RAW_URL.into(), reply(1, Ok(fixture.index))),
-                (raw_pinned.clone(), reply(1, Ok(fixture.servers))),
-                (countries, reply(1, Ok(fixture.countries))),
-            ]
-            .into(),
+            replies,
             ..Default::default()
         });
-        downloader
+        let progress = downloader
             .refresh(http.clone(), &warp(), &CancellationToken::new())
             .await
             .unwrap();
+        let calls = http.calls.lock().unwrap().clone();
         assert!(
-            http.calls.lock().unwrap().iter().any(|url| url == &raw_pinned),
-            "the raw pinned host was never asked"
+            calls.iter().any(|url| url == &origin_pinned),
+            "the origin was never asked for the pinned file first"
         );
-        assert!(approved_url(&raw_pinned));
+        assert!(
+            calls.iter().any(|url| url == &tag_pinned),
+            "the mirror tag was never asked"
+        );
+        assert_eq!(progress.source_url.as_deref(), Some(tag_pinned.as_str()));
+        assert!(approved_url(&tag_pinned));
+        assert!(
+            !calls.iter().any(|url| url.contains("raw.githubusercontent.com")),
+            "a raw-host path cannot serve the origin's digest"
+        );
     }
 
     #[tokio::test(start_paused = true)]

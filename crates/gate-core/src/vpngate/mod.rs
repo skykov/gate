@@ -16,7 +16,7 @@ mod tests;
 pub use download::{
     CDN_HOSTS, CDN_PATH, CONNECT_TIMEOUT, CatalogueHttp, DirectCatalogueHttp, DirectoryDownloader,
     DownloadProgress, DownloadStage, MIRROR_REPO, ORIGIN, RAW_URL, RESPONSE_TIMEOUT, StageFailure,
-    WarpCatalogueSource, approved_url, response_limit,
+    TAG_PREFIX, WarpCatalogueSource, approved_url, response_limit,
 };
 pub use profile::{MAX_CONFIG_BYTES, PreparedProfile, UnsupportedReason, prepare_profile};
 

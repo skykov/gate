@@ -325,28 +325,17 @@ impl DirectoryDownloader {
             .iter()
             .map(|host| {
                 pinned
-                    .map(|(sha, path)| format!("https://{host}/gh/{MIRROR_REPO}@{sha}/{path}"))
+                    .map(|(sha, path)| {
+                        format!("https://{host}/gh/{MIRROR_REPO}@{TAG_PREFIX}{sha}/{path}")
+                    })
                     .unwrap_or_else(|| format!("https://{host}{CDN_PATH}"))
             })
             .collect();
-        if let Some((value, url)) = self.race(http, cdn, &race_cancel, stage, validate).await? {
-            return Ok(Some((value, url)));
-        }
-        // jsdelivr resolves a branch but not an arbitrary commit for this
-        // repository, so a pinned file is only reachable from GitHub's raw host.
-        // It is tried after the CDN, not beside it: a working CDN should not pay
-        // for a request that could only ever be answered by somebody else.
-        let raw_hosts: Vec<String> = pinned
-            .map(|(sha, path)| {
-                vec![format!(
-                    "https://raw.githubusercontent.com/{MIRROR_REPO}/{sha}/{path}"
-                )]
-            })
-            .unwrap_or_default();
-        if raw_hosts.is_empty() {
-            return Ok(None);
-        }
-        self.race(http, raw_hosts, &race_cancel, stage, validate).await
+        // The mirror tags every state it copies, and the tag name carries a
+        // prefix because a ref named exactly like a commit is rejected. That is
+        // why a pinned read stays on the CDN hosts: a raw-host path would need a
+        // git commit, while what we hold is the origin's own digest.
+        self.race(http, cdn, &race_cancel, stage, validate).await
     }
 
     /// The first candidate that yields a value wins; losers are dropped.
