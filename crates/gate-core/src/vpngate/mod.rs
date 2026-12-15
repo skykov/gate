@@ -591,9 +591,17 @@ impl CatalogueStore {
         if !download::legacy_cache_url(&record.source_url) {
             return Err(DirectoryError::InvalidDirectory);
         }
+        // A cache written before the list moved to our own origin still starts
+        // the client offline, but it came from a feed we no longer publish, so
+        // it is reported as stale and refreshed on the next check.
+        let fetched_at = if download::approved_url(&record.source_url) {
+            record.fetched_at_unix_ms
+        } else {
+            0
+        };
         Ok(Some((
             Catalogue::validate(record.document)?,
-            record.fetched_at_unix_ms,
+            fetched_at,
             record.source_url,
         )))
     }

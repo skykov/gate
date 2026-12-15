@@ -18,11 +18,9 @@ use serde::{Deserialize, Serialize};
 use thiserror::Error;
 
 #[allow(dead_code)]
-const RELEASES_ENDPOINT: &str =
-    "https://api.github.com/repos/GeorgeXie2333/gate-app/releases/latest";
-const RELEASE_URL_PREFIX: &str = "https://github.com/GeorgeXie2333/gate-app/releases/";
-const RELEASE_DOWNLOAD_PREFIX: &str =
-    "https://github.com/GeorgeXie2333/gate-app/releases/download/";
+const RELEASES_ENDPOINT: &str = "https://api.github.com/repos/skykov/gate-dist/releases/latest";
+const RELEASE_URL_PREFIX: &str = "https://github.com/skykov/gate-dist/releases/";
+const RELEASE_DOWNLOAD_PREFIX: &str = "https://github.com/skykov/gate-dist/releases/download/";
 /// Self-hosted manifest. Served by the distribution host, which is reachable
 /// without a browser session so the updater can poll it unattended.
 const UPDATE_ENDPOINT: &str = "https://dl.903333.xyz/latest.json";
