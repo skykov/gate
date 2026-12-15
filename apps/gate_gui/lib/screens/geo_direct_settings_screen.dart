@@ -261,11 +261,11 @@ class _GeoDirectSettingsScreenState extends State<GeoDirectSettingsScreen> {
                       ),
               ),
               BannerSlot(
-                child: controller.lastNotice == null
+                child: controller.visibleNotice == null
                     ? null
                     : WarningBanner(
                         title: strings.get('notice'),
-                        message: controller.lastNotice!,
+                        message: controller.visibleNotice!,
                         onDismiss: controller.clearNotice,
                       ),
               ),

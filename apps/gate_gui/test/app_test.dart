@@ -1289,6 +1289,34 @@ void main() {
     },
   );
 
+  testWidgets('a connection failure hides the notice it replaced', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues(<String, Object>{});
+    final engine = EventEngineClient();
+    final controller = AppController(engine);
+    await controller.initialize();
+    controller.lastNotice = 'restarting the tunnel';
+
+    engine.emitSnapshot(
+      const EngineSnapshot(
+        phase: ConnectionPhase.error,
+        warning: 'the Gate Agent service is not installed',
+        errorCode: 'PLATFORM_SETUP_FAILED',
+      ),
+    );
+    await tester.pump();
+
+    expect(controller.lastError, isNotNull);
+    expect(controller.lastNotice, 'restarting the tunnel');
+    expect(controller.visibleNotice, isNull);
+
+    controller.clearError();
+    await tester.pump();
+    expect(controller.visibleNotice, 'restarting the tunnel');
+    controller.dispose();
+  });
+
   test('quality-only engine events update bounded controller state', () async {
     SharedPreferences.setMockInitialValues(<String, Object>{});
     final engine = EventEngineClient();

@@ -894,6 +894,13 @@ class AppController extends ChangeNotifier {
   }
 
   String? lastNotice;
+
+  /// The notice a screen may show. A connection failure already explains itself
+  /// in the warning banner, so the connection notice that led up to it is not
+  /// stacked on top of the same event.
+  String? get visibleNotice =>
+      _lastError != null && _lastErrorFromConnection ? null : lastNotice;
+
   bool snapshotStreamDegraded = false;
   bool _userDisconnectedThisSession = false;
   UpdateCheckResult? updateResult;

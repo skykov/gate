@@ -169,7 +169,7 @@ class _DiagnosticsBanners extends StatelessWidget {
         catalog: controller.strings.catalogId,
         error: controller.lastError,
         diagnosticsError: diagnostics.lastError,
-        notice: controller.lastNotice,
+        notice: controller.visibleNotice,
         statusDegraded:
             controller.snapshotStreamDegraded &&
             (snapshot.isConnected || snapshot.isTransitional),

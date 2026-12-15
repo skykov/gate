@@ -605,7 +605,7 @@ class _ShellScreenState extends State<ShellScreen> {
                     downloadedUpdatePath: controller.downloadedUpdatePath,
                     busy: controller.busy,
                     error: controller.lastError,
-                    notice: controller.lastNotice,
+                    notice: controller.visibleNotice,
                     profile: controller.activeProfile,
                   ),
                   builder: (context, _) =>
