@@ -11,8 +11,8 @@ use crate::country::CountryCode;
 use crate::error::{ArtifactKind, GeoError};
 use crate::fetch::{
     ALLOWED_HOSTS, HttpFetch, MAX_CHECKSUM_BYTES, MAX_GEOIP_BYTES, MAX_GEOSITE_BYTES,
-    MAX_GLOBAL_GEOIP_BYTES, fetch_first_ok, geoip_dat_url, geoip_sha256_url, geosite_dat_url,
-    geosite_sha256_url,
+    MAX_GLOBAL_GEOIP_BYTES, ORIGIN_HOST, fetch_first_ok, geoip_dat_url, geoip_sha256_url,
+    geosite_dat_url, geosite_sha256_url,
 };
 use crate::geoip::GeoIpSet;
 use crate::geosite::GeoSiteSet;
@@ -287,7 +287,12 @@ impl<F: HttpFetch> GeoDownloader<F> {
 fn url_fallbacks(
     build: impl Fn(&str) -> Result<String, GeoError>,
 ) -> Result<Vec<String>, GeoError> {
-    ALLOWED_HOSTS.iter().copied().map(build).collect()
+    // Our own mirror first: it answers from the same host as the rest of the
+    // app, and jsdelivr is the fallback rather than the default.
+    std::iter::once(ORIGIN_HOST)
+        .chain(ALLOWED_HOSTS)
+        .map(build)
+        .collect()
 }
 
 fn map_geoip_404(country: &CountryCode, error: GeoError) -> GeoError {
@@ -351,6 +356,19 @@ mod tests {
                 body: body.into(),
             })
         }
+    }
+
+    #[test]
+    fn the_rule_files_are_asked_from_our_origin_first() {
+        let country = CountryCode::parse("CN").unwrap();
+        let geoip = url_fallbacks(|host| geoip_dat_url(host, &country)).unwrap();
+        assert_eq!(geoip[0], "https://dl.903333.xyz/geo/cn.dat");
+        assert!(
+            geoip.iter().any(|url| url.contains("cdn.jsdelivr.net")),
+            "jsdelivr has to stay as the fallback"
+        );
+        let geosite = url_fallbacks(geosite_dat_url).unwrap();
+        assert_eq!(geosite[0], "https://dl.903333.xyz/geo/dlc.dat");
     }
 
     fn ads_catalogue(host: &str) -> Vec<u8> {

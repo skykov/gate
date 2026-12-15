@@ -332,6 +332,18 @@ impl DirectoryDownloader {
                 (url, result)
             });
         }
+        // jsdelivr resolves a branch but not an arbitrary commit for this
+        // repository, so a pinned file is only reachable through GitHub's raw
+        // host. It races with the CDN rather than replacing it: whichever
+        // answers first wins, and the manifest digest still decides validity.
+        if let Some((sha, path)) = pinned {
+            let race = race_cancel.clone();
+            let url = format!("https://raw.githubusercontent.com/{MIRROR_REPO}/{sha}/{path}");
+            pending.push(async move {
+                let result = fetch(http, &url, &race, validate).await;
+                (url, result)
+            });
+        }
         while let Some((url, result)) = pending.next().await {
             match result {
                 Ok(value) => {

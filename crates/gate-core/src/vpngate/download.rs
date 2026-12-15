@@ -432,6 +432,37 @@ mod tests {
     }
 
     #[tokio::test(start_paused = true)]
+    async fn a_pinned_file_also_arrives_from_the_raw_host() {
+        // jsdelivr answers a branch but not an arbitrary commit for our pool
+        // repository, so the pinned race has to include GitHub's raw host.
+        let directory = tempfile::tempdir().unwrap();
+        let downloader = DirectoryDownloader::new(CatalogueStore::new(directory.path()));
+        let fixture = Fixture::new();
+        let raw_pinned = format!(
+            "https://raw.githubusercontent.com/{MIRROR_REPO}/{COMMIT}/pool/servers.json"
+        );
+        let countries = format!("{ORIGIN}{COMMIT}/pool/countries.json");
+        let http = Arc::new(MockHttp {
+            replies: [
+                (RAW_URL.into(), reply(1, Ok(fixture.index))),
+                (raw_pinned.clone(), reply(1, Ok(fixture.servers))),
+                (countries, reply(1, Ok(fixture.countries))),
+            ]
+            .into(),
+            ..Default::default()
+        });
+        downloader
+            .refresh(http.clone(), &warp(), &CancellationToken::new())
+            .await
+            .unwrap();
+        assert!(
+            http.calls.lock().unwrap().iter().any(|url| url == &raw_pinned),
+            "the raw pinned host was never asked"
+        );
+        assert!(approved_url(&raw_pinned));
+    }
+
+    #[tokio::test(start_paused = true)]
     async fn raw_timeout_then_first_complete_valid_cdn_wins_and_losers_drop() {
         let directory = tempfile::tempdir().unwrap();
         let downloader = DirectoryDownloader::new(CatalogueStore::new(directory.path()));

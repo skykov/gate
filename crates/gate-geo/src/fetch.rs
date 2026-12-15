@@ -15,6 +15,12 @@ pub const ALLOWED_HOSTS: [&str; 3] = [
     "fastly.jsdelivr.net",
 ];
 
+/// Our own origin. The rule files are mirrored there by
+/// `gate-geo-refresh`, so a machine behind a blocked or throttled jsdelivr can
+/// still classify traffic; jsdelivr stays as the fallback.
+pub const ORIGIN_HOST: &str = "dl.903333.xyz";
+
+const ORIGIN_PATH_PREFIX: &str = "/geo/";
 const GEOIP_PATH_PREFIX: &str = "/gh/v2fly/geoip@";
 const GEOSITE_PATH_PREFIX: &str = "/gh/v2fly/domain-list-community@";
 
@@ -109,7 +115,8 @@ pub(crate) fn parse_allowed_url(url: &str) -> Result<reqwest::Url, GeoError> {
     let host = parsed
         .host_str()
         .ok_or_else(|| GeoError::DisallowedUrl(url.to_owned()))?;
-    if !ALLOWED_HOSTS.contains(&host) {
+    let on_origin = host == ORIGIN_HOST;
+    if !on_origin && !ALLOWED_HOSTS.contains(&host) {
         return Err(GeoError::DisallowedHost(host.to_owned()));
     }
     if parsed
@@ -119,7 +126,12 @@ pub(crate) fn parse_allowed_url(url: &str) -> Result<reqwest::Url, GeoError> {
     {
         return Err(GeoError::DisallowedUrl(url.to_owned()));
     }
-    if !jsdelivr_path_allowed(parsed.path()) {
+    let path_allowed = if on_origin {
+        origin_path_allowed(parsed.path())
+    } else {
+        jsdelivr_path_allowed(parsed.path())
+    };
+    if !path_allowed {
         return Err(GeoError::DisallowedUrl(url.to_owned()));
     }
     Ok(parsed)
@@ -127,6 +139,23 @@ pub(crate) fn parse_allowed_url(url: &str) -> Result<reqwest::Url, GeoError> {
 
 fn jsdelivr_path_allowed(path: &str) -> bool {
     path.starts_with(GEOIP_PATH_PREFIX) || path.starts_with(GEOSITE_PATH_PREFIX)
+}
+
+/// Only the mirrored objects, and only one level deep: the origin must never be
+/// asked for anything it does not host.
+fn origin_path_allowed(path: &str) -> bool {
+    let Some(name) = path.strip_prefix(ORIGIN_PATH_PREFIX) else {
+        return false;
+    };
+    if name.is_empty() || name.contains('/') {
+        return false;
+    }
+    let stem = name.strip_suffix(".sha256sum").unwrap_or(name);
+    let stem = stem.strip_suffix(".dat").unwrap_or(stem);
+    !stem.is_empty()
+        && stem
+            .chars()
+            .all(|ch| ch.is_ascii_alphanumeric() || ch == '-' || ch == '_')
 }
 
 pub(crate) fn geoip_release_object(country: &CountryCode) -> String {
@@ -140,6 +169,9 @@ pub(crate) fn geoip_release_object(country: &CountryCode) -> String {
 
 pub(crate) fn geoip_dat_url(host: &str, country: &CountryCode) -> Result<String, GeoError> {
     allowlisted_host(host)?;
+    if host == ORIGIN_HOST {
+        return Ok(origin_url(&geoip_release_object(country)));
+    }
     Ok(format!(
         "https://{host}/gh/v2fly/geoip@release/{}",
         geoip_release_object(country)
@@ -148,6 +180,12 @@ pub(crate) fn geoip_dat_url(host: &str, country: &CountryCode) -> Result<String,
 
 pub(crate) fn geoip_sha256_url(host: &str, country: &CountryCode) -> Result<String, GeoError> {
     allowlisted_host(host)?;
+    if host == ORIGIN_HOST {
+        return Ok(origin_url(&format!(
+            "{}.sha256sum",
+            geoip_release_object(country)
+        )));
+    }
     Ok(format!(
         "https://{host}/gh/v2fly/geoip@release/{}.sha256sum",
         geoip_release_object(country)
@@ -156,6 +194,9 @@ pub(crate) fn geoip_sha256_url(host: &str, country: &CountryCode) -> Result<Stri
 
 pub(crate) fn geosite_dat_url(host: &str) -> Result<String, GeoError> {
     allowlisted_host(host)?;
+    if host == ORIGIN_HOST {
+        return Ok(origin_url("dlc.dat"));
+    }
     Ok(format!(
         "https://{host}/gh/v2fly/domain-list-community@release/dlc.dat"
     ))
@@ -163,13 +204,20 @@ pub(crate) fn geosite_dat_url(host: &str) -> Result<String, GeoError> {
 
 pub(crate) fn geosite_sha256_url(host: &str) -> Result<String, GeoError> {
     allowlisted_host(host)?;
+    if host == ORIGIN_HOST {
+        return Ok(origin_url("dlc.dat.sha256sum"));
+    }
     Ok(format!(
         "https://{host}/gh/v2fly/domain-list-community@release/dlc.dat.sha256sum"
     ))
 }
 
+fn origin_url(name: &str) -> String {
+    format!("https://{ORIGIN_HOST}{ORIGIN_PATH_PREFIX}{name}")
+}
+
 fn allowlisted_host(host: &str) -> Result<(), GeoError> {
-    if ALLOWED_HOSTS.contains(&host) {
+    if host == ORIGIN_HOST || ALLOWED_HOSTS.contains(&host) {
         Ok(())
     } else {
         Err(GeoError::DisallowedHost(host.to_owned()))
@@ -222,8 +270,8 @@ mod tests {
     use bytes::Bytes;
 
     use super::{
-        ALLOWED_HOSTS, FetchedBody, HttpFetch, MAX_GEOIP_BYTES, extend_capped, fetch_first_ok,
-        geoip_dat_url, geoip_sha256_url, parse_allowed_url,
+        ALLOWED_HOSTS, FetchedBody, HttpFetch, MAX_GEOIP_BYTES, ORIGIN_HOST, extend_capped,
+        fetch_first_ok, geoip_dat_url, geoip_sha256_url, geosite_dat_url, parse_allowed_url,
     };
     use crate::country::CountryCode;
     use crate::error::GeoError;
@@ -343,3 +391,41 @@ mod tests {
         assert!(matches!(error, GeoError::DisallowedUrl(_)));
     }
 }
+    #[test]
+    fn our_own_origin_serves_the_mirrored_objects() {
+        let country = CountryCode::parse("CN").unwrap();
+        assert_eq!(
+            geoip_dat_url(ORIGIN_HOST, &country).unwrap(),
+            "https://dl.903333.xyz/geo/cn.dat"
+        );
+        assert_eq!(
+            geoip_sha256_url(ORIGIN_HOST, &country).unwrap(),
+            "https://dl.903333.xyz/geo/cn.dat.sha256sum"
+        );
+        assert_eq!(
+            geosite_dat_url(ORIGIN_HOST).unwrap(),
+            "https://dl.903333.xyz/geo/dlc.dat"
+        );
+        for url in [
+            "https://dl.903333.xyz/geo/cn.dat",
+            "https://dl.903333.xyz/geo/geoip.dat",
+            "https://dl.903333.xyz/geo/dlc.dat.sha256sum",
+        ] {
+            assert!(parse_allowed_url(url).is_ok(), "{url} should be allowed");
+        }
+    }
+
+    #[test]
+    fn the_origin_is_never_asked_for_anything_else() {
+        for url in [
+            "https://dl.903333.xyz/latest.json",
+            "https://dl.903333.xyz/geo/",
+            "https://dl.903333.xyz/geo/../secret",
+            "https://dl.903333.xyz/geo/sub/cn.dat",
+        ] {
+            assert!(
+                parse_allowed_url(url).is_err(),
+                "{url} must not reach the origin"
+            );
+        }
+    }

@@ -69,6 +69,12 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_workflow_version
       - name: Release notes links
         run: python3 -m unittest tool.tests.test_gate_release_notes
+      - name: Self-hosted dependencies
+        run: |
+          python3 -m unittest tool.tests.test_gate_self_hosted_dependencies
+          python3 -m unittest tool.tests.test_gate_pool_origin
+      - name: Android artefact repositories
+        run: python3 -m unittest tool.tests.test_gate_android_repositories
       - name: Localised strings
         run: python3 -m unittest tool.tests.test_l10n_duplicate_words
       - name: Install pinned Flutter
