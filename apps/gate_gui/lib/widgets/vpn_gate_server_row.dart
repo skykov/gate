@@ -29,6 +29,17 @@ String vpnGateObservationAge(
   return strings.get(key).replaceAll('{count}', '$count');
 }
 
+/// The host a cached list came from, never the whole path.
+///
+/// The same bytes are reachable from our origin and from five mirror hosts, and
+/// the mirror can trail the origin by hours. Naming the host is what makes that
+/// difference visible; printing the URL would only add a commit hash.
+String vpnGateSourceLabel(String? url) {
+  if (url == null || url.isEmpty) return '—';
+  final host = Uri.tryParse(url)?.host ?? '';
+  return host.isEmpty ? '—' : host;
+}
+
 class VpnGateServerRow extends StatefulWidget {
   const VpnGateServerRow({
     required this.server,

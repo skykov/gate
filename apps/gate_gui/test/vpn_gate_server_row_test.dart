@@ -366,4 +366,19 @@ void main() {
       }
     },
   );
+
+  test('a list names the host that served it', () {
+    // The mirror can trail the origin by hours, so the screen says which one
+    // answered instead of leaving a stale list looking like a fresh one.
+    expect(vpnGateSourceLabel('https://dl.903333.xyz/vpngate/pool/latest.json'),
+        'dl.903333.xyz');
+    expect(
+        vpnGateSourceLabel(
+            'https://cdn.jsdelivr.net/gh/skykov/gate-pool@latest/pool/latest.json'),
+        'cdn.jsdelivr.net');
+    expect(vpnGateSourceLabel(null), '—');
+    expect(vpnGateSourceLabel(''), '—');
+    expect(vpnGateSourceLabel('not a url'), '—');
+  });
 }
+
