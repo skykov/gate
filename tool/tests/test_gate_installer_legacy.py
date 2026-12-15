@@ -53,6 +53,10 @@ class InstallerLegacySweepTests(unittest.TestCase):
         self.assertIn("LegacyProductName()", self.flat)
         self.assertIn("{commonprograms}", self.text)
         self.assertIn("io.github.georgexie2333", self.text)
+        # The rename moved the data directory as well: a machine can carry the
+        # vendor folder and the bare product folder at once, in both profiles.
+        for constant in ("{userappdata}", "{localappdata}"):
+            self.assertIn(rf"ExpandConstant('{constant}\') + LegacyProductName()", self.flat)
 
     def test_the_sweep_runs_before_the_new_files(self):
         # ssInstall is the first phase after the wizard closes; anything later

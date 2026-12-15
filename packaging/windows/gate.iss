@@ -140,6 +140,11 @@ begin
   // Shortcuts and per-user state outlive that uninstaller.
   DelTree(ExpandConstant('{commonprograms}\') + LegacyProductName(), True, True, True);
   DelTree(ExpandConstant('{userappdata}\io.github.georgexie2333'), True, True, True);
+  // The rename moved the per-user data directory too, and both the vendor
+  // folder and the bare product folder can still hold a full profile.
+  DelTree(ExpandConstant('{userappdata}\') + LegacyProductName(), True, True, True);
+  DelTree(ExpandConstant('{localappdata}\') + LegacyProductName(), True, True, True);
+  DelTree(ExpandConstant('{localappdata}\io.github.georgexie2333'), True, True, True);
   RegDeleteKeyIncludingSubkeys(HKCU,
     'Software\io.github.georgexie2333\' + LegacyProductName());
 end;
