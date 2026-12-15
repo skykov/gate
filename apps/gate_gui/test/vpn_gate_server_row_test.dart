@@ -367,6 +367,61 @@ void main() {
     },
   );
 
+  testWidgets('a node nobody probed says so instead of looking expired',
+      (tester) async {
+    // Every round only reaches the nodes the source still lists, so a node can
+    // sit in the pool with no observation at all. That is not an aged result.
+    final strings = AppStrings(LocalePreference.simplifiedChinese);
+    final server = VpnGateServer(
+      id: 'unprobed',
+      ip: '203.0.113.9',
+      hostname: 'vpn203003009',
+      configSha256: 'unprobed-configuration',
+      countryCode: 'JP',
+      score: 120000,
+      pingMs: 48,
+      speedBps: 12000000,
+      protocol: 'tcp',
+      pool: VpnGatePoolMetadata(
+        firstSeenAt: observationNow.subtract(const Duration(days: 3)),
+        lastSeenAt: observationNow.subtract(const Duration(minutes: 4)),
+      ),
+    );
+    await tester.pumpWidget(MaterialApp(
+      theme: GateTheme.light(),
+      home: Scaffold(
+        body: VpnGateServerRow(
+          server: server,
+          strings: strings,
+          now: observationNow,
+          selected: false,
+          onSelect: () {},
+        ),
+      ),
+    ));
+    expect(find.text(strings.get('gate_vpn_untested')), findsWidgets);
+    expect(find.text(strings.get('gate_probe_expired')), findsNothing);
+  });
+
+  testWidgets('a verification inside the window stays a live success',
+      (tester) async {
+    final strings = AppStrings(LocalePreference.simplifiedChinese);
+    await tester.pumpWidget(MaterialApp(
+      theme: GateTheme.light(),
+      home: Scaffold(
+        body: VpnGateServerRow(
+          server: observationServer(),
+          strings: strings,
+          now: observationNow,
+          selected: false,
+          onSelect: () {},
+        ),
+      ),
+    ));
+    expect(find.text(strings.get('gate_vpn_verified')), findsWidgets);
+    expect(find.text(strings.get('gate_probe_expired')), findsNothing);
+  });
+
   test('a list names the host that served it', () {
     // The mirror can trail the origin by hours, so the screen says which one
     // answered instead of leaving a stale list looking like a fresh one.
