@@ -66,6 +66,8 @@ const Map<String, String> kEnCatalog = <String, String>{
   'retry': 'Retry',
   'disconnect': 'Disconnect',
   'connecting': 'Connecting…',
+  'connecting_h3': 'Connecting over HTTP/3…',
+  'connecting_h2': 'Connecting over HTTP/2…',
   'disconnected': 'Disconnected',
   'connected': 'Connected',
   'degraded': 'Connected with limited connectivity',

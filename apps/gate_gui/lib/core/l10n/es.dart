@@ -69,6 +69,8 @@ const Map<String, String> kEsCatalog = <String, String>{
   'retry': 'Reintentar',
   'disconnect': 'Desconectar',
   'connecting': 'Conectando…',
+  'connecting_h3': 'Conectando mediante HTTP/3…',
+  'connecting_h2': 'Conectando mediante HTTP/2…',
   'disconnected': 'Desconectado',
   'connected': 'Conectado',
   'degraded': 'Conectado con conectividad limitada',

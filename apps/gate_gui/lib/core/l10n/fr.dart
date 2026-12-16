@@ -70,6 +70,8 @@ const Map<String, String> kFrCatalog = <String, String>{
   'retry': 'Réessayer',
   'disconnect': 'Se déconnecter',
   'connecting': 'Connexion…',
+  'connecting_h3': 'Connexion via HTTP/3…',
+  'connecting_h2': 'Connexion via HTTP/2…',
   'disconnected': 'Déconnecté',
   'connected': 'Connecté',
   'degraded': 'Connecté avec une connectivité limitée',

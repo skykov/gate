@@ -79,11 +79,17 @@ class ConnectionPresentation {
         actionKey: 'cancel',
         recoverable: false,
       ),
-      ConnectionPhase.connectingH3 ||
+      ConnectionPhase.connectingH3 => const ConnectionPresentation(
+        mode: RingMode.scan,
+        tone: StatusTone.brand,
+        labelKey: 'connecting_h3',
+        actionKey: 'cancel',
+        recoverable: false,
+      ),
       ConnectionPhase.connectingH2 => const ConnectionPresentation(
         mode: RingMode.scan,
         tone: StatusTone.brand,
-        labelKey: 'connecting',
+        labelKey: 'connecting_h2',
         actionKey: 'cancel',
         recoverable: false,
       ),

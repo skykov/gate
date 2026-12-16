@@ -69,6 +69,8 @@ const Map<String, String> kDeCatalog = <String, String>{
   'retry': 'Erneut versuchen',
   'disconnect': 'Trennen',
   'connecting': 'Verbinden…',
+  'connecting_h3': 'Verbinden über HTTP/3…',
+  'connecting_h2': 'Verbinden über HTTP/2…',
   'disconnected': 'Getrennt',
   'connected': 'Verbunden',
   'degraded': 'Verbunden mit eingeschränkter Konnektivität',

@@ -695,13 +695,15 @@ the exact code and tests so later rounds do not rebuild them by guesswork.
    - Fallback: `crates/gate-transport/src/endpoint_race.rs` races the candidate
      families (`FAMILY_DELAY` 250 ms, `race_batch` 2 s); guard test
      `native_h3_blackhole_race_times_out_and_preserves_h2_fallback` (`:556`).
-   - Remaining gap is presentation only: `ConnectionPresentation.of`
-     (`apps/gate_gui/lib/core/connection_presentation.dart:82-89`) collapses
-     `connectingH3` and `connectingH2` into the single `connecting` label, so
-     an h3 -> h2 fallback is not visible as it happens; the per-stage copy
-     would need a new key in every `core/l10n/*.dart` catalog (AppStrings falls
-     back to English for missing keys, so a partial catalog is consistent but
-     not localized).
+   - Presentation now tells the two families apart: `ConnectionPresentation.of`
+     (`apps/gate_gui/lib/core/connection_presentation.dart:82-97`) maps
+     `connectingH3` to `connecting_h3` and `connectingH2` to `connecting_h2`.
+     Both keys were added to the main catalog of all 21 locales
+     (`lib/core/l10n/*.dart`; e.g. zh_CN `正在通过 HTTP/3 连接…` /
+     `正在通过 HTTP/2 连接…`, en `Connecting over HTTP/3…` /
+     `Connecting over HTTP/2…`), so the `localization_coverage_test.dart`
+     "all keys in every locale" check still holds. The file is now part of the
+     `flutter analyze` list in the `verify` job.
 
 2. Takeover failure rollback
    - Windows tunnel path: `crates/gate-engine/src/windows_agent.rs:2823

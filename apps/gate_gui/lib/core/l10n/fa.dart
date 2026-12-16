@@ -67,6 +67,8 @@ const Map<String, String> kFaCatalog = <String, String>{
   'retry': 'تلاش دوباره',
   'disconnect': 'قطع اتصال',
   'connecting': 'در حال اتصال…',
+  'connecting_h3': 'در حال اتصال از طریق HTTP/3…',
+  'connecting_h2': 'در حال اتصال از طریق HTTP/2…',
   'disconnected': 'قطع‌شده',
   'connected': 'متصل',
   'degraded': 'متصل با دسترسی محدود',

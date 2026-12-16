@@ -114,7 +114,8 @@ jobs:
             lib/screens/user_guide_screen.dart lib/services/update_downloader.dart \
             lib/core/gui_log.dart lib/core/windows_paths.dart lib/state/app_controller.dart \
             lib/core/user_facing_errors.dart lib/core/diagnostic_facts.dart \
-            lib/core/diagnostic_reasoner.dart lib/widgets/diagnostics/diagnostic_verdict_panel.dart
+            lib/core/diagnostic_reasoner.dart lib/widgets/diagnostics/diagnostic_verdict_panel.dart \
+            lib/core/connection_presentation.dart
       - name: Core VPN Gate regression tests
         run: |
           rustup toolchain install 1.97.1 --profile minimal

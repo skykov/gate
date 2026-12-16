@@ -61,6 +61,8 @@ const Map<String, String> kZhTwCatalog = <String, String>{
   'retry': '重試',
   'disconnect': '中斷連線',
   'connecting': '連線中…',
+  'connecting_h3': '正在透過 HTTP/3 連線…',
+  'connecting_h2': '正在透過 HTTP/2 連線…',
   'disconnected': '已中斷連線',
   'connected': '已連線',
   'degraded': '已連線，但連線受限',

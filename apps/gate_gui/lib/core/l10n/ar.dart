@@ -65,6 +65,8 @@ const Map<String, String> kArCatalog = <String, String>{
   'retry': 'إعادة المحاولة',
   'disconnect': 'قطع الاتصال',
   'connecting': 'جارٍ الاتصال…',
+  'connecting_h3': 'جارٍ الاتصال عبر HTTP/3…',
+  'connecting_h2': 'جارٍ الاتصال عبر HTTP/2…',
   'disconnected': 'غير متصل',
   'connected': 'متصل',
   'degraded': 'متصل باتصال محدود',

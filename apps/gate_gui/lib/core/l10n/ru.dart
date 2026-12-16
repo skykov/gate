@@ -67,6 +67,8 @@ const Map<String, String> kRuCatalog = <String, String>{
   'retry': 'Повторить',
   'disconnect': 'Отключить',
   'connecting': 'Подключение…',
+  'connecting_h3': 'Подключение через HTTP/3…',
+  'connecting_h2': 'Подключение через HTTP/2…',
   'disconnected': 'Отключено',
   'connected': 'Подключено',
   'degraded': 'Подключено с ограниченной связью',

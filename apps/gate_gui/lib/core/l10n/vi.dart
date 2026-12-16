@@ -66,6 +66,8 @@ const Map<String, String> kViCatalog = <String, String>{
   'retry': 'Thử lại',
   'disconnect': 'Ngắt kết nối',
   'connecting': 'Đang kết nối…',
+  'connecting_h3': 'Đang kết nối qua HTTP/3…',
+  'connecting_h2': 'Đang kết nối qua HTTP/2…',
   'disconnected': 'Đã ngắt kết nối',
   'connected': 'Đã kết nối',
   'degraded': 'Đã kết nối nhưng kết nối bị hạn chế',

@@ -68,6 +68,8 @@ const Map<String, String> kPtCatalog = <String, String>{
   'retry': 'Tentar novamente',
   'disconnect': 'Desconectar',
   'connecting': 'Conectando…',
+  'connecting_h3': 'Conectando via HTTP/3…',
+  'connecting_h2': 'Conectando via HTTP/2…',
   'disconnected': 'Desconectado',
   'connected': 'Conectado',
   'degraded': 'Conectado com conectividade limitada',

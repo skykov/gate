@@ -67,6 +67,8 @@ const Map<String, String> kNlCatalog = <String, String>{
   'retry': 'Opnieuw proberen',
   'disconnect': 'Verbinding verbreken',
   'connecting': 'Verbinden…',
+  'connecting_h3': 'Verbinden via HTTP/3…',
+  'connecting_h2': 'Verbinden via HTTP/2…',
   'disconnected': 'Niet verbonden',
   'connected': 'Verbonden',
   'degraded': 'Verbonden met beperkte connectiviteit',

@@ -70,6 +70,8 @@ const Map<String, String> kItCatalog = <String, String>{
   'retry': 'Riprova',
   'disconnect': 'Disconnetti',
   'connecting': 'Connessione…',
+  'connecting_h3': 'Connessione tramite HTTP/3…',
+  'connecting_h2': 'Connessione tramite HTTP/2…',
   'disconnected': 'Disconnesso',
   'connected': 'Connesso',
   'degraded': 'Connesso con connettività limitata',

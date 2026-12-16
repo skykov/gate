@@ -68,6 +68,8 @@ const Map<String, String> kTrCatalog = <String, String>{
   'retry': 'Yeniden dene',
   'disconnect': 'Bağlantıyı kes',
   'connecting': 'Bağlanılıyor…',
+  'connecting_h3': 'HTTP/3 üzerinden bağlanıyor…',
+  'connecting_h2': 'HTTP/2 üzerinden bağlanıyor…',
   'disconnected': 'Bağlantı kesildi',
   'connected': 'Bağlandı',
   'degraded': 'Sınırlı bağlantıyla bağlandı',

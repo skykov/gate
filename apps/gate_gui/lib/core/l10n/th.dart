@@ -67,6 +67,8 @@ const Map<String, String> kThCatalog = <String, String>{
   'retry': 'ลองใหม่',
   'disconnect': 'ตัดการเชื่อมต่อ',
   'connecting': 'กำลังเชื่อมต่อ…',
+  'connecting_h3': 'กำลังเชื่อมต่อผ่าน HTTP/3…',
+  'connecting_h2': 'กำลังเชื่อมต่อผ่าน HTTP/2…',
   'disconnected': 'ไม่ได้เชื่อมต่อ',
   'connected': 'เชื่อมต่อแล้ว',
   'degraded': 'เชื่อมต่อแล้ว แต่การสื่อสารจำกัด',

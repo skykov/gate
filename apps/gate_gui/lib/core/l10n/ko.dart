@@ -63,6 +63,8 @@ const Map<String, String> kKoCatalog = <String, String>{
   'retry': '다시 시도',
   'disconnect': '연결 해제',
   'connecting': '연결 중…',
+  'connecting_h3': 'HTTP/3로 연결 중…',
+  'connecting_h2': 'HTTP/2로 연결 중…',
   'disconnected': '연결 안 됨',
   'connected': '연결됨',
   'degraded': '연결됨 · 네트워크가 제한됨',

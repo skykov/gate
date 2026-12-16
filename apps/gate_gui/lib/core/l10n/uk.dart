@@ -67,6 +67,8 @@ const Map<String, String> kUkCatalog = <String, String>{
   'retry': 'Повторити',
   'disconnect': 'Відʼєднати',
   'connecting': 'Зʼєднання…',
+  'connecting_h3': 'Зʼєднання через HTTP/3…',
+  'connecting_h2': 'Зʼєднання через HTTP/2…',
   'disconnected': 'Відʼєднано',
   'connected': 'Зʼєднано',
   'degraded': 'Зʼєднано з обмеженою доступністю',

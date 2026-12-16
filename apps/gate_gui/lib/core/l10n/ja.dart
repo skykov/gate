@@ -63,6 +63,8 @@ const Map<String, String> kJaCatalog = <String, String>{
   'retry': '再試行',
   'disconnect': '切断',
   'connecting': '接続中…',
+  'connecting_h3': 'HTTP/3 で接続中…',
+  'connecting_h2': 'HTTP/2 で接続中…',
   'disconnected': '未接続',
   'connected': '接続済み',
   'degraded': '接続済み（通信が制限されています）',

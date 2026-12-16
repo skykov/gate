@@ -66,6 +66,8 @@ const Map<String, String> kIdCatalog = <String, String>{
   'retry': 'Coba lagi',
   'disconnect': 'Putuskan',
   'connecting': 'Menyambungkan…',
+  'connecting_h3': 'Menyambungkan melalui HTTP/3…',
+  'connecting_h2': 'Menyambungkan melalui HTTP/2…',
   'disconnected': 'Terputus',
   'connected': 'Tersambung',
   'degraded': 'Tersambung dengan konektivitas terbatas',

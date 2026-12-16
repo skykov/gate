@@ -67,6 +67,8 @@ const Map<String, String> kPlCatalog = <String, String>{
   'retry': 'Ponów',
   'disconnect': 'Rozłącz',
   'connecting': 'Łączenie…',
+  'connecting_h3': 'Łączenie przez HTTP/3…',
+  'connecting_h2': 'Łączenie przez HTTP/2…',
   'disconnected': 'Rozłączono',
   'connected': 'Połączono',
   'degraded': 'Połączono z ograniczoną łącznością',
