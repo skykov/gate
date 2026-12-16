@@ -674,3 +674,9 @@ digests (countries 1189 B 5a1c7d72…, servers 279817 B fd063859…), and the en
 pipe probe from a host where the raw origin times out finished
 `stage=complete` via `primary_cdn`: 264 nodes, verified 158 / unknown 5 /
 failed 101, 68 fresh verified within 15 minutes.
+
+Automatic proof 2026-12-16 08:42Z: after `gate-pool.service` published commit
+`d55b6bdc48d9bed6d076f51471f4e8b382d538cf`, `gate-pool-mirror.timer` fired at
+08:42:15Z, `mirror_dispatch.py` logged `dispatched sync.yml for pool-d55b6bdc…`, and
+workflow run 49755955851 finished `success` with the matching tag pushed to
+`skykov/gate-pool`.

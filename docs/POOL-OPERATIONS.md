@@ -74,6 +74,7 @@ sudo -n journalctl -u gate-pool-probe.service -n 20 --no-pager
   的 tag 路径 5 host 全 200 且 sha 匹配；引擎管道探针 `.tmp\pipeprobe_gate2.py`
   从本机（raw 超时）走 CDN tag 成功 `stage=complete`，264 条节点 verified 158 /
   unknown 5 / failed 101，15 分钟内新鲜 verified 68。
+- 自动验证（2026-12-16 08:40–08:43Z）：`gate-pool.service` 发布 `d55b6bdc48d9bed6d076f51471f4e8b382d538cf`（244 节点）后，`gate-pool-mirror.timer` 于 08:42:15Z 触发，`mirror_dispatch.py` 输出 `dispatched sync.yml for pool-d55b6bdc…`，workflow run `49755955851` success，tag `pool-d55b6bdc48d9bed6d076f51471f4e8b382d538cf` 已出现在 `skykov/gate-pool`。
 
 ## 已知边界
 
