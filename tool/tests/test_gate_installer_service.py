@@ -46,8 +46,24 @@ class SetupRegistersTheAgentService(unittest.TestCase):
         sdset = [line for line in self.iss.splitlines() if "sdset" in line]
         self.assertTrue(sdset, "the Setup install must mirror the MSI's service SDDL")
         self.assertIn(SERVICE_NAME, sdset[0])
-        self.assertIn(";;;SY)", sdset[0])
-        self.assertIn(";;;IU)", sdset[0])
+        # Not just "some SDDL with SYSTEM and INTERACTIVE in it": the exact string
+        # the MSI installs. A wrong mask here is silent — the service starts for
+        # administrators and every standard-user connect fails with access denied.
+        msi_sddl = re.search(r'Sddl="([^"]+)"', WIX.read_text(encoding="utf-8"))
+        self.assertIsNotNone(msi_sddl, "Gate.wxs no longer carries a PermissionEx Sddl")
+        assert msi_sddl is not None
+        self.assertIn(
+            msi_sddl.group(1),
+            sdset[0],
+            "gate.iss sdset must match Gate.wxs PermissionEx Sddl byte for byte",
+        )
+        install = re.search(r"<ServiceInstall\b.*?>", WIX.read_text(encoding="utf-8"), re.S)
+        self.assertIsNotNone(install, "Gate.wxs no longer declares a ServiceInstall")
+        assert install is not None
+        msi_description = re.search(r'Description="([^"]+)"', install.group(0))
+        self.assertIsNotNone(msi_description)
+        assert msi_description is not None
+        self.assertIn(msi_description.group(1), self.iss)
 
     def test_the_uninstaller_stops_and_deletes_the_service(self) -> None:
         self.assertIn("[UninstallRun]", self.iss)

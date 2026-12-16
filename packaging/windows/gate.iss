@@ -75,7 +75,7 @@ Filename: "{sys}\icacls.exe"; Parameters: """{app}"" /grant *S-1-5-32-545:(OI)(C
 ; MSI uses (packaging/windows/Gate.wxs, ServiceInstall GateAgentServiceInstall).
 Filename: "{sys}\sc.exe"; Parameters: "create GateAgent binPath= ""\""{app}\gate-agent.exe\"" --service"" start= demand DisplayName= ""Gate Agent"""; Flags: runhidden waituntilterminated; StatusMsg: "Registering the Gate Agent service..."
 Filename: "{sys}\sc.exe"; Parameters: "description GateAgent ""Least-privilege service for Gate network state."""; Flags: runhidden waituntilterminated
-Filename: "{sys}\sc.exe"; Parameters: "sdset GateAgent D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCDSWR;;;IU)"; Flags: runhidden waituntilterminated
+Filename: "{sys}\sc.exe"; Parameters: "sdset GateAgent D:P(A;;0xF01FF;;;SY)(A;;0xF01FF;;;BA)(A;;0x14;;;IU)"; Flags: runhidden waituntilterminated
 Filename: "{app}\Gate.exe"; Description: "Launch Gate"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]

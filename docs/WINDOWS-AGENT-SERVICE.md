@@ -50,16 +50,19 @@ sc start GateAgent
 Uninstalling Gate does not remove that service; drop it with
 `sc delete GateAgent` if the install goes away.
 
-## Fixed in 1.0.30
+## Fixed in 1.0.30, SDDL corrected in 1.0.31
 
 `packaging/windows/gate.iss` now carries the same service lifecycle as the MSI:
 
 - `[Run]` runs `sc.exe create GateAgent binPath= "\"{app}\gate-agent.exe" --service"`
   with `start= demand` and `DisplayName= "Gate Agent"`, then `sc.exe description`
-  and the `sc.exe sdset` line that mirrors the MSI's `PermissionEx` SDDL
-  (`D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCDSWR;;;IU)`),
-  so a standard user can start the demand-start service while stop and delete stay
-  privileged.
+  and the `sc.exe sdset` line that copies the MSI's `PermissionEx` SDDL byte for
+  byte: `D:P(A;;0xF01FF;;;SY)(A;;0xF01FF;;;BA)(A;;0x14;;;IU)` — SYSTEM and
+  Administrators full control, an interactive logon may only query status and
+  start the demand-start service, so stop and delete stay privileged. (1.0.30
+  carried a hand-written expansion of that mask whose bits did not match the MSI;
+  `test_gate_installer_service` now reads the Sddl attribute out of `Gate.wxs` and
+  requires the exact string in `gate.iss`.)
 - `[UninstallRun]` stops and then deletes it, each with its own `RunOnceId`, so a
   leftover registration cannot point at a deleted binary.
 - `tool/tests/test_gate_installer_service.py` keeps the two installers from
