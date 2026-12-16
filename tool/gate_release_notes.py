@@ -29,6 +29,22 @@ def describe(root: pathlib.Path, pattern: str) -> tuple[str, int, str] | None:
     return path.name, len(data), hashlib.sha256(data).hexdigest()
 
 
+def origin_base(root: pathlib.Path) -> str:
+    """The distribution host (no trailing slash) named by the manifest's notes URL."""
+    manifest = root / "latest.json"
+    if manifest.exists():
+        try:
+            payload = json.loads(manifest.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            payload = {}
+        notes = payload.get("notes_url")
+        if isinstance(notes, str):
+            match = re.match(r"^(https?://[^/]+)/", notes)
+            if match:
+                return match.group(1)
+    return "https://dl.903333.xyz"
+
+
 def published_urls(root: pathlib.Path) -> tuple[dict[str, str], str]:
     """Map each file name to the URL the client actually downloads from.
 
@@ -39,18 +55,13 @@ def published_urls(root: pathlib.Path) -> tuple[dict[str, str], str]:
     """
     manifest = root / "latest.json"
     urls: dict[str, str] = {}
-    origin = "https://dl.903333.xyz"
+    origin = origin_base(root)
     mirror_base = ""
     if manifest.exists():
         try:
             payload = json.loads(manifest.read_text(encoding="utf-8"))
         except json.JSONDecodeError:
             payload = {}
-        notes = payload.get("notes_url")
-        if isinstance(notes, str):
-            match = re.match(r"^(https?://[^/]+)/", notes)
-            if match:
-                origin = match.group(1)
         for artifact in payload.get("artifacts", []) or []:
             url = artifact.get("url")
             name = pathlib.PurePosixPath(str(url or "")).name
@@ -88,15 +99,26 @@ def artefact_row(
     described: tuple[str, int, str] | None,
     urls: dict[str, str],
     mirror_base: str,
+    origin: str = "",
 ) -> str:
     if described is None:
         return ""
     name, size, digest = described
     href = urls.get(name) or f"{mirror_base}/{quote(name)}"
+    link = f'<a href="{html.escape(href, quote=True)}"><code>{html.escape(name)}</code></a>'
+    if origin:
+        origin_href = f"{origin}/files/{quote(name)}"
+        if origin_href != href:
+            # The origin host is the one path that stayed reachable when the
+            # GitHub release mirror timed out; keep the mirror as the second link.
+            link = (
+                f'<a href="{html.escape(origin_href, quote=True)}"><code>{html.escape(name)}</code></a>'
+                f'（<a href="{html.escape(href, quote=True)}">GitHub 镜像</a>）'
+            )
     return (
         "      <li>\n"
         f"        <strong>{html.escape(label)}</strong> — "
-        f'<a href="{html.escape(href, quote=True)}"><code>{html.escape(name)}</code></a>'
+        f"{link}"
         f"（{human(size)}）\n"
         f'        <div class="sha">SHA-256 <code>{digest}</code></div>\n'
         "      </li>\n"
@@ -134,6 +156,7 @@ def main() -> int:
         )
 
     urls, mirror_base = published_urls(args.artifacts)
+    origin = origin_base(args.artifacts)
 
     page = f"""<!doctype html>
 <html lang="zh-CN">
@@ -157,7 +180,7 @@ def main() -> int:
 {highlights}
     <h2>下载</h2>
     <ul>
-{artefact_row("Windows 便携包（内置更新用这个）", windows, urls, mirror_base)}{artefact_row("Windows 安装包", setup, urls, mirror_base)}{artefact_row("Android APK（arm64-v8a）", android, urls, mirror_base)}    </ul>
+{artefact_row("Windows 便携包（内置更新用这个）", windows, urls, mirror_base, origin)}{artefact_row("Windows 安装包", setup, urls, mirror_base, origin)}{artefact_row("Android APK（arm64-v8a）", android, urls, mirror_base, origin)}    </ul>
 
     <h2>安装与升级</h2>
     <ul>

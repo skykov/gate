@@ -79,6 +79,15 @@ class FailingVerify extends FakeEngineClient {
   }
 }
 
+class InstantPublisher extends HeldPublisher {
+  InstantPublisher(super.engine);
+  @override
+  Future<String> publish(String path, UpdatePackage package) async {
+    actions.add('publish-$downloads');
+    return 'test-update.msi';
+  }
+}
+
 class FailingDiscard extends HeldPublisher {
   FailingDiscard(super.engine);
   @override
@@ -200,4 +209,24 @@ void main() {
       );
     },
   );
+
+  test('a failed re-check keeps a verified download installable', () async {
+    final engine = FakeEngineClient()
+      ..updateCheckError = const EngineException(
+        'UPDATE_CHECK_NETWORK',
+        'timed out',
+      );
+    final app = AppController(engine, updateDownloader: InstantPublisher(engine))
+      ..updateResult = available;
+    addTearDown(app.dispose);
+    await app.downloadUpdate();
+    expect(app.updatePhase, UpdateOperationPhase.ready);
+    expect(app.downloadedUpdatePath, isNotNull);
+
+    await app.checkForUpdates();
+
+    expect(app.updatePhase, UpdateOperationPhase.ready);
+    expect(app.downloadedUpdatePath, isNotNull);
+    expect(app.updateOperationActive, false);
+  });
 }

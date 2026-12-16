@@ -958,6 +958,16 @@ class AppController extends ChangeNotifier {
     _ => false,
   };
 
+  /// Where a check that never answered leaves the update card. A verified
+  /// download outranks a fresh "available": re-checking while an update is
+  /// already downloaded must not hide its install button when the server is
+  /// unreachable.
+  UpdateOperationPhase get _updatePhaseAfterFailedCheck {
+    if (updateResult?.available != true) return UpdateOperationPhase.idle;
+    if (downloadedUpdatePath != null) return UpdateOperationPhase.ready;
+    return UpdateOperationPhase.available;
+  }
+
   GateProfile sharedNetwork = GateProfile.defaultProfile();
   NetworkSettingsState? _acceptedSettings;
   bool _profilesLoaded = false;
@@ -3290,9 +3300,7 @@ class AppController extends ChangeNotifier {
         if (!_disposed &&
             generation == _updateOperationGeneration &&
             updatePhase == UpdateOperationPhase.checking) {
-          updatePhase = updateResult?.available == true
-              ? UpdateOperationPhase.available
-              : UpdateOperationPhase.idle;
+          updatePhase = _updatePhaseAfterFailedCheck;
           _notifyListeners();
         }
       }
@@ -3316,9 +3324,7 @@ class AppController extends ChangeNotifier {
     } else if (!_disposed &&
         generation == _updateOperationGeneration &&
         updatePhase == UpdateOperationPhase.checking) {
-      updatePhase = updateResult?.available == true
-          ? UpdateOperationPhase.available
-          : UpdateOperationPhase.idle;
+      updatePhase = _updatePhaseAfterFailedCheck;
       _notifyListeners();
     }
   }

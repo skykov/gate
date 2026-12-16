@@ -108,7 +108,7 @@ jobs:
             test/windows_paths_test.dart test/user_facing_errors_test.dart \
             test/diagnostic_reasoner_test.dart \
             test/network_quality_controller_test.dart test/network_quality_trace_test.dart \
-            test/quality_presentation_test.dart
+            test/quality_presentation_test.dart test/audit_cleanup_test.dart
           flutter --suppress-analytics analyze --no-pub \
             lib/services/vpn_gate_live_probe.dart lib/widgets/vpn_gate_server_row.dart \
             lib/screens/vpn_gate_chain_editor.dart lib/models/vpngate_models.dart \
