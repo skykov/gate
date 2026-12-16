@@ -722,6 +722,11 @@ the exact code and tests so later rounds do not rebuild them by guesswork.
      failed restore silently turned the Drop retry into a no-op. The flag is
      now set only after a successful write, and `Drop` logs a warning when the
      restore fails instead of discarding the error.
+   - Also fixed 2026-12-16: the failed-`activate_final` branch of the proxy
+     connect (`crates/gate-engine/src/lib.rs:3254-3290`) shut the loopback
+     runtime down before restoring the system proxy and discarded a restore
+     error. It now restores the guard first, while the listener still serves,
+     and logs a warning when the restore fails.
 
 3. Quality-trace sampling and drawing
    - Source: `crates/gate-transport/src/network_quality.rs:18 SAMPLE_INTERVAL =

@@ -3270,10 +3270,20 @@ impl ControlService {
                         )
                         .await;
                         #[cfg(not(target_os = "macos"))]
-                        runtime.shutdown().await;
-                        #[cfg(any(windows, target_os = "linux"))]
-                        if let Some(mut guard) = system_proxy {
-                            let _ = guard.shutdown().await;
+                        {
+                            // Restore the system proxy while the loopback listener is
+                            // still serving, so a failed connect never leaves the user
+                            // pointed at a port that is already closed.
+                            #[cfg(any(windows, target_os = "linux"))]
+                            if let Some(mut guard) = system_proxy {
+                                if let Err(restore) = guard.shutdown().await {
+                                    tracing::warn!(
+                                        error = %restore,
+                                        "could not restore the system proxy after a failed connect"
+                                    );
+                                }
+                            }
+                            runtime.shutdown().await;
                         }
                         let error = ControlServiceError::Transport(error);
                         if !startup_cancel.is_cancelled() {
