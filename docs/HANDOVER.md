@@ -936,3 +936,33 @@ latest.json 1.0.38 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
 match, notes `/notes/1.0.38/` 3,386 B, pool 200 (495 servers, commit
 `f46b5780`, generated 2026-12-16T22:40:31Z), `/geo/cn.dat` 238,553 B,
 gate-dist.service active, host sha matched.
+
+## 1.0.39 - a failed install stays in the update card
+
+- `installDownloadedUpdate()` used to copy `lastError` into `updateError` and
+  leave `lastError` in place, so a failed install showed the same message
+  three times: the red banner on Home, the Settings top banner and the update
+  card. Now the message is moved (`final failure = lastError; lastError = null;
+  updateError = failure;`), so only the update card reports the failure.
+- Test: `apps/gate_gui/test/audit_cleanup_test.dart` adds "a failed install
+  keeps its message in the update card" (`installUpdateError =
+  UPDATE_INSTALL_LAUNCH_FAILED`; asserts `updatePhase == available`,
+  `updateError != null`, `lastError == null`, `downloadedUpdatePath == null`).
+
+Release evidence (2026-12-17): commit `b402ce5` (fix), `4f33bac` (bump 1.0.39,
+pubspec `1.0.39+39`); build run `49925500750` success on all four jobs
+(Regression checks, Windows x64, Android arm64-v8a, Collect artefacts).
+GitHub release id `485591364`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.39) holds five assets.
+Packages: `Gate-1.0.39-windows-x64.zip` 29,914,170 B sha256
+`cea651795d24e38d1ddbac9e26ec9e15661a4dc06af921243f7a80db007fddd1`,
+`gate-1.0.39-android-arm64-v8a.apk` 20,862,020 B sha256
+`0d37fa66405379ed7afebff7e28cea049a3826e03f9e1b131fa7b3d7df5b771a`,
+`Gate-Setup-1.0.39-x64.exe` 21,300,228 B sha256
+`35c28e8cf53c746cf995d60e280acf633ab7695e358744ef415619ad3686d021`.
+Deployed from `/tmp/gate-final-49925500750` with the light backup
+`/srv/gate-backups/gate-1.0.39-before-49925500750`. Public read-back:
+latest.json 1.0.39 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
+match, notes `/notes/1.0.39/` 3,386 B, pool 200 (499 servers, commit
+`5db3dee7`, generated 2026-12-16T23:10:21Z), `/geo/cn.dat` 238,553 B,
+gate-dist.service active, host sha matched.
