@@ -897,3 +897,42 @@ read-back: latest.json 1.0.37 (792 B), zip/apk size + sha match, notes
 `/notes/1.0.37/` 4,003 B with the `dl.903333.xyz/files/...` links first,
 pool 200 (408 nodes, commit `eb0b34e5`), `/geo/cn.dat` 238,553 B,
 gate-dist.service active.
+
+## 1.0.38 - a manual update check keeps to its own card
+
+- A manual "check for updates" no longer runs through `_run`. It calls
+  `_engine.checkForUpdates(manual: manual)` directly inside `_checkForUpdates`
+  (`apps/gate_gui/lib/state/app_controller.dart`), so a failure now sets
+  `updateError = userFacingError(strings, error)` and restores the phase with
+  `_updatePhaseAfterFailedCheck` instead of raising `lastError`. Before this,
+  the failure showed the red Home banner (`home_screen.dart` `_ErrorSlot`) and
+  the Settings top banner while the update card itself stayed silent; the
+  shared `busy` lock also disabled the connect control and the tray menu for
+  the whole 45 s request timeout.
+- The manual branch logs `GuiLog 'updateCheck' 'manual check failed: ...'`,
+  applies a successful answer through `_applyUpdateResult`, then writes the
+  same notice as before. The entry guard also stops while `_exitCleanup != null`.
+- Tests: `apps/gate_gui/test/app_test.dart` ("automatic update failure stays
+  silent and manual failure is visible") now asserts `lastError == null`,
+  `updateError == update_check_failed`, `updatePhase == idle`, `busy == false`;
+  `apps/gate_gui/test/audit_cleanup_test.dart` (CI list) adds "a failed manual
+  check reports inside the update card, not on Home" and "an in-flight manual
+  check leaves the connection control alone".
+
+Release evidence (2026-12-17): commits `d043aa0` (fix) and `b9dee78` (bump
+1.0.38, pubspec `1.0.38+38`); verify run `49916778891` success (the Flutter log
+shows both new `audit_cleanup_test.dart` tests passing); build run
+`49918434651` success on all four jobs. GitHub release id `485558749`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.38) holds five assets.
+Packages: `Gate-1.0.38-windows-x64.zip` 29,913,485 B sha256
+`2bfe2963e62040e13cbd18c4b5548a952bb2635dd231d6e9d349f6a1cc17a4ef`,
+`gate-1.0.38-android-arm64-v8a.apk` 20,862,396 B sha256
+`664437e10786583c914835093bf1e159d27c3950b52db47ce205ee5480ae0f54`,
+`Gate-Setup-1.0.38-x64.exe` 21,301,923 B sha256
+`f1fc3dc493f8a4cf6e3e63084ff06b395aa8fbda511387ffe7440e0b5acfc058`.
+Deployed from `/tmp/gate-final-49918434651` with the light backup
+`/srv/gate-backups/gate-1.0.38-before-49918434651`. Public read-back:
+latest.json 1.0.38 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
+match, notes `/notes/1.0.38/` 3,386 B, pool 200 (495 servers, commit
+`f46b5780`, generated 2026-12-16T22:40:31Z), `/geo/cn.dat` 238,553 B,
+gate-dist.service active, host sha matched.
