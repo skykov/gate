@@ -861,3 +861,39 @@ asset download is dead (`http=000`, 0 bytes in 10 s) while the manifest and
 `https://dl.903333.xyz/files/<name>` answer directly at ~3.6 MB/s (5.6 MB/s
 through the local proxy) - checking for an update works and downloading it
 would fail.
+
+## 1.0.37 - the update card, the error copy and the notes page agree
+
+- A manual "check for updates" that fails while a verified download is ready
+  no longer demotes the card from ready to available.
+  `_updatePhaseAfterFailedCheck` (`apps/gate_gui/lib/state/app_controller.dart`)
+  keeps `ready` when `updateResult?.available == true && downloadedUpdatePath != null`,
+  and both failure branches of `_checkForUpdates` use it. Test:
+  `apps/gate_gui/test/audit_cleanup_test.dart` "a failed re-check keeps a
+  verified download installable"; that file is now in the CI Flutter
+  regression list (`flutter test ... test/audit_cleanup_test.dart`).
+- The six `update_check_*` messages no longer name GitHub; all 21 locales in
+  `apps/gate_gui/lib/core/l10n/update_check.dart` say "update server" /
+  "official release page".
+- `tool/gate_release_notes.py` derives the origin host from the manifest
+  `notes_url` (`origin_base`) and renders `<origin>/files/<name>` first with the
+  GitHub mirror as a second link ("GitHub 镜像"); `tool/tests/test_gate_release_notes.py`
+  asserts the order and that a row without an origin keeps the single link.
+
+Release evidence (2026-12-17): commits `2ecb9d1` (fix) and `4e474d5` (bump
+1.0.37, pubspec `1.0.37+37`); verify run `49902502059` success (the Flutter
+log shows `test/audit_cleanup_test.dart` passing); build run `49903179591`
+success on all four jobs. GitHub release id `485477966`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.37) holds five assets.
+Packages: `Gate-1.0.37-windows-x64.zip` 29,916,673 B sha256
+`06238037f1b3834086f4c11c92e75a821575a5c5ebab299aabfe3ef88e1384da`,
+`gate-1.0.37-android-arm64-v8a.apk` 20,862,588 B sha256
+`93453fe12bc3742d3aeccce019398d0cc010a0dc6737a707e99524b8236ae27d`,
+`Gate-Setup-1.0.37-x64.exe` 21,301,815 B sha256
+`16b879bc14cf7184f2ef5f7a1813f5ea628d87ecb901142094f26080b7056502`.
+Deployed from `/tmp/gate-final-49903179591` with full backup
+`/srv/gate-backups/gate-1.0.37-before-49903179591` (32 G free). Public
+read-back: latest.json 1.0.37 (792 B), zip/apk size + sha match, notes
+`/notes/1.0.37/` 4,003 B with the `dl.903333.xyz/files/...` links first,
+pool 200 (408 nodes, commit `eb0b34e5`), `/geo/cn.dat` 238,553 B,
+gate-dist.service active.
