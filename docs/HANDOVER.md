@@ -450,3 +450,55 @@ The probe sizes its own batch: it takes 24 nodes while the pool is mostly
 unmeasured, 12 while a tail remains, and settles at four. It also retries a
 non-verified node once, because VPN Gate nodes are busy relays rather than
 stable hosts — a single lost handshake is not a verdict.
+
+## 1.0.29 delivery evidence (2026-12-16)
+
+**Build** run `49658645017` on head `3a3ddb3`, four jobs green: Regression
+checks, Windows x64, Android arm64-v8a, Collect artefacts. A second run
+`49672592472` on head `8d1d1a7` proved the new CI guard steps without changing
+the artefacts.
+
+**Artefacts** (sha256 as published):
+
+```
+Gate-1.0.29-windows-x64.zip        29,863,677  5673b233db987a3689d5f2674621ae4b9bcc2b9c5a71ad5b29fb2964bffd2ebb
+gate-1.0.29-android-arm64-v8a.apk  20,856,928  095ea6a40d0ec9098f15ca2126ce4654f48a30804ef22b453d648f202683ec16
+Gate-Setup-1.0.29-x64.exe          21,275,090  a9ee97a835b7c2d5e6ce8b8e3a7b7c6226458b9bb2ffc25557e8995c1e1ea107
+notes-1.0.29.html                       4,168  89467700e8d7a0b00bb7cd2d33cb9dae837b98a4e158833fe96d88f9a3578872
+```
+
+**Published** as `skykov/gate-dist` release `483983123` (tag `v1.0.29`) and deployed
+to the origin; `gate-dist.service`, `gate-pool.timer`, `gate-pool-probe.timer` and
+`gate-geo-refresh.timer` all reported `active` after the deploy.
+
+**Public checks from the origin host** (`tool/release/verify_release.sh`):
+
+```
+/latest.json                       200  792 B  version 1.0.29, 2 artifacts, no-store, DYNAMIC
+/files/Gate-1.0.29-windows-x64.zip 200  29,863,677 B  sha_match=yes, immutable, HIT
+/files/gate-1.0.29-…-v8a.apk       200  20,856,928 B  sha_match=yes
+/notes/1.0.29                     301  -> /notes/1.0.29/  200  4,168 B
+/vpngate/pool/latest.json          200  542 B  server_count 419, commit e7adf794012b
+/geo/cn.dat                        200  238,553 B
+```
+
+**Pinned pool read** for the same commit: `/vpngate/e7adf794012b/pool/servers.json`
+and one node configuration under `/vpngate/e7adf794012b/pool/configs/<sha>.json`
+both returned `200` with byte lengths matching the manifest, and the configuration
+now carries `public, max-age=31536000, immutable` (it used to fall through to
+`no-store`). The mirror forms were checked too: `@pool-<commit>` on jsDelivr and
+the plain branch form both matched the manifest digest for the commit that was
+current at the time.
+
+**Remote-check column**: 419 nodes in the pool, 96 listed upstream; 39 `verified`
+(https_ms median 499, fastest 183), 51 `failed`, and only the nodes that had just
+appeared in the upstream list were still unmeasured. Both the guest-side probe and
+the pool generator agree with `validate_pool.py`, which prints `VALID` after every
+refresh.
+
+**Still open**: driving the installed client by hand. The portable 1.0.29 package
+does start (`Gate.exe` 1.0.29+29 with a `gate-engine` child), but this session can
+no longer capture its window — `PrintWindow` returns a blank frame (Flutter does
+not answer it) and `CopyFromScreen` returns the window behind it or white. Gui
+verification therefore waits for the user to be at the machine; nothing else in
+this list depends on it.
