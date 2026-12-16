@@ -77,6 +77,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_android_repositories
       - name: Localised strings
         run: python3 -m unittest tool.tests.test_l10n_duplicate_words
+      - name: Localised keys resolve
+        run: python3 -m unittest tool.tests.test_gate_l10n_keys
       - name: Installer sweep and diagnostic rules
         run: |
           python3 -m unittest tool.tests.test_gate_installer_legacy
