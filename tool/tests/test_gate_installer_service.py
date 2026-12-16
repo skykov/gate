@@ -36,7 +36,9 @@ class SetupRegistersTheAgentService(unittest.TestCase):
         line = create[0]
         self.assertIn("binPath=", line)
         self.assertIn("gate-agent.exe", line)
-        self.assertIn("--service", line)
+        # The arguments moved into AgentServiceArguments so both branches carry
+        # --service (with or without the pinned signer).
+        self.assertIn("--service", self.iss)
         self.assertIn("start= demand", line)
         self.assertIn(DISPLAY_NAME, line)
 
@@ -92,6 +94,47 @@ class TheInstallersAgree(unittest.TestCase):
             )
         }
         self.assertEqual(names, {SERVICE_NAME})
+
+
+class TheServiceUnderstandsTheSignedEngine(unittest.TestCase):
+    """The Agent refuses to start without a pinned signer fingerprint.
+
+    ``crates/gate-agent/src/windows/auth.rs`` rejects a missing
+    ``--signer-sha256`` with "a pinned signer fingerprint is required", so the
+    Inno Setup service arguments must carry the cloud build's fingerprint and
+    the workflow must sign the payload that produces it.
+    """
+
+    def setUp(self) -> None:
+        self.iss = INNO.read_text(encoding="utf-8")
+        self.workflow = (ROOT / ".github/workflows/gate-build.yml").read_text(
+            encoding="utf-8"
+        )
+
+    def test_the_service_arguments_take_the_pinned_signer(self) -> None:
+        self.assertIn("#ifdef SignerSha256", self.iss)
+        self.assertRegex(
+            self.iss, r'#define AgentServiceArguments "--service --signer-sha256 " \+ SignerSha256'
+        )
+        create = next(
+            line for line in self.iss.splitlines() if "sc.exe" in line and "create" in line
+        )
+        self.assertIn("{#AgentServiceArguments}", create)
+
+    def test_the_workflow_passes_the_fingerprint_to_iscc(self) -> None:
+        self.assertIn('/DSignerSha256=$env:WINDOWS_SIGNER_SHA256', self.workflow)
+        self.assertIn("WINDOWS_SIGNER_SHA256: ${{ vars.WINDOWS_SIGNER_SHA256 }}", self.workflow)
+        self.assertIn("WINDOWS_SIGNING_PFX_BASE64: ${{ secrets.WINDOWS_SIGNING_PFX_BASE64 }}", self.workflow)
+        self.assertIn(
+            "WINDOWS_SIGNING_PFX_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}",
+            self.workflow,
+        )
+
+    def test_the_workflow_signs_the_payload_but_never_wintun(self) -> None:
+        self.assertIn("verify_windows_authenticode.ps1", self.workflow)
+        self.assertIn("-AllowPinnedUntrustedRoot", self.workflow)
+        self.assertIn('$officialWintun = [IO.Path]::GetFullPath((Join-Path $directory "wintun.dll"))', self.workflow)
+        self.assertIn("Signing failed for $($binary.FullName).", self.workflow)
 
 
 if __name__ == "__main__":

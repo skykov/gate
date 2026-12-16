@@ -124,6 +124,17 @@ jobs:
     if: ${{ inputs.only != 'android' && inputs.only != 'verify' }}
     runs-on: windows-2025
     timeout-minutes: 240
+    env:
+      # Cloud builds sign the payload with Gate's own self-signed identity and
+      # pin its SHA-256 fingerprint in the Agent service arguments. The Agent
+      # refuses to start without a pinned signer (crates/gate-agent/src/
+      # windows/auth.rs) and only accepts CERT_E_UNTRUSTEDROOT as the chain
+      # result, so these binaries never need a public CA. The same three
+      # names feed release.yml.
+      WINDOWS_SIGNER_SHA256: ${{ vars.WINDOWS_SIGNER_SHA256 }}
+      WINDOWS_SIGNING_PFX_BASE64: ${{ secrets.WINDOWS_SIGNING_PFX_BASE64 }}
+      WINDOWS_SIGNING_PFX_PASSWORD: ${{ secrets.WINDOWS_SIGNING_PFX_PASSWORD }}
+      WINDOWS_TIMESTAMP_URL: http://timestamp.digicert.com
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -201,6 +212,45 @@ jobs:
           flutter --suppress-analytics build windows --release --no-pub
           if ($LASTEXITCODE -ne 0) { throw "Flutter Windows build failed." }
 
+      - name: Import the Windows signing identity
+        shell: pwsh
+        run: |
+          Set-StrictMode -Version Latest
+          $ErrorActionPreference = "Stop"
+          if (
+            [string]::IsNullOrWhiteSpace($env:WINDOWS_SIGNING_PFX_BASE64) -or
+            [string]::IsNullOrWhiteSpace($env:WINDOWS_SIGNING_PFX_PASSWORD) -or
+            [string]::IsNullOrWhiteSpace($env:WINDOWS_SIGNER_SHA256)
+          ) {
+            throw "Windows signing identity is missing (secrets + WINDOWS_SIGNER_SHA256 variable)."
+          }
+          $pfx = Join-Path $env:RUNNER_TEMP "gate-signing.pfx"
+          [IO.File]::WriteAllBytes(
+            $pfx,
+            [Convert]::FromBase64String($env:WINDOWS_SIGNING_PFX_BASE64)
+          )
+          $password = ConvertTo-SecureString `
+            $env:WINDOWS_SIGNING_PFX_PASSWORD -AsPlainText -Force
+          $imported = @(
+            Import-PfxCertificate -FilePath $pfx -CertStoreLocation Cert:\CurrentUser\My -Password $password
+          )
+          $certificate = $imported | Where-Object { $_.HasPrivateKey } | Select-Object -First 1
+          if ($null -eq $certificate) { throw "PFX does not contain a private signing identity." }
+          "GATE_CERT_THUMBPRINT=$($certificate.Thumbprint)" | Out-File $env:GITHUB_ENV -Append
+          $sha = [Security.Cryptography.SHA256]::Create()
+          try {
+            $rawFingerprint = ($sha.ComputeHash($certificate.GetRawCertData()) | ForEach-Object { $_.ToString("X2") }) -join ""
+          } finally {
+            $sha.Dispose()
+          }
+          if (-not [StringComparer]::OrdinalIgnoreCase.Equals($rawFingerprint, $env:WINDOWS_SIGNER_SHA256)) {
+            throw "PFX signer does not match WINDOWS_SIGNER_SHA256."
+          }
+          $signTool = Get-ChildItem "${env:ProgramFiles(x86)}\Windows Kits\10\bin\*\x64\signtool.exe" |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          if ($null -eq $signTool) { throw "SignTool was not found." }
+          "GATE_SIGNTOOL=$($signTool.FullName)" | Out-File $env:GITHUB_ENV -Append
+
       - name: Assemble the portable directory
         shell: pwsh
         run: |
@@ -223,6 +273,21 @@ jobs:
             if (-not (Test-Path -LiteralPath (Join-Path $directory $name))) {
               throw "Windows output is missing $name."
             }
+          }
+          # Sign every project binary with Gate's self-signed identity before
+          # packing. wintun.dll keeps its upstream WireGuard signature and is
+          # never touched. The Agent verifies the Engine's signer against the
+          # fingerprint pinned in the service arguments imported above.
+          $officialWintun = [IO.Path]::GetFullPath((Join-Path $directory "wintun.dll"))
+          $binaries = Get-ChildItem $directory -File -Recurse |
+            Where-Object { $_.Extension -in ".exe", ".dll" }
+          foreach ($binary in $binaries) {
+            if ([StringComparer]::OrdinalIgnoreCase.Equals([IO.Path]::GetFullPath($binary.FullName), $officialWintun)) {
+              continue
+            }
+            & $env:GATE_SIGNTOOL sign /sha1 $env:GATE_CERT_THUMBPRINT /s My /fd SHA256 /tr $env:WINDOWS_TIMESTAMP_URL /td SHA256 $binary.FullName
+            if ($LASTEXITCODE -ne 0) { throw "Signing failed for $($binary.FullName)." }
+            & ./tool/verify_windows_authenticode.ps1 -Path $binary.FullName -SignerSha256 $env:WINDOWS_SIGNER_SHA256 -AllowPinnedUntrustedRoot | Out-Null
           }
           # Leading capital: Windows "Extract All" names the folder after the
           # archive, and the shipped folder has to read "Gate-1.0.7-閳?, not
@@ -252,7 +317,10 @@ jobs:
           $release = (Resolve-Path "apps/gate_gui/build/windows/x64/runner/Release").Path
           $output = (Resolve-Path "dist").Path
           $icon = (Resolve-Path "apps/gate_gui/windows/runner/resources/app_icon.ico").Path
-          & $iscc "/DAppVersion=$env:GATE_VERSION" "/DSourceDir=$release" `
+          if ([string]::IsNullOrWhiteSpace($env:WINDOWS_SIGNER_SHA256)) {
+            throw "WINDOWS_SIGNER_SHA256 is empty; the Agent service would have no pinned signer."
+          }
+          & $iscc "/DAppVersion=$env:GATE_VERSION" "/DSignerSha256=$env:WINDOWS_SIGNER_SHA256" "/DSourceDir=$release" `
             "/DOutputDir=$output" "/DIconFile=$icon" "packaging/windows/gate.iss"
           if ($LASTEXITCODE -ne 0) { throw "The installer build failed." }
           $setup = Join-Path $output "Gate-Setup-$env:GATE_VERSION-x64.exe"

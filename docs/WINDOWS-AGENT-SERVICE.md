@@ -72,7 +72,49 @@ Uninstalling Gate does not remove that service; drop it with
   `ISCC` on every build, so a syntax error or an unresolved define fails the
   build instead of the customer's install.
 
-The signer fingerprint is still the one difference: the MSI substitutes
-`$(SignerSha256)` while our builds are unsigned, so the Inno path passes
-`--service` alone. That is the same shape the engine expects from an unsigned
-install; sign the binaries and both paths gain the fingerprint together.
+Until 1.0.31 the signer fingerprint was the one difference: the MSI substitutes
+`$(SignerSha256)` while the cloud builds were unsigned, so the Inno path passed
+`--service` alone — which the Agent rejects at startup. 1.0.32 signs both
+payloads and pins the same fingerprint; see the next section.
+
+## 1.0.32: cloud builds sign their payload and pin the signer
+
+Before 1.0.32 the Inno service was registered with `--service` alone. That is
+not enough for the Agent: `crates/gate-agent/src/windows/auth.rs` refuses to
+start a release build without a pinned signer ("a pinned signer fingerprint is
+required") and compares the Engine's Authenticode certificate SHA-256 with it.
+Every 1.0.30/1.0.31 Setup install therefore registered a service that exited at
+startup, and the engine kept reporting that the Agent could not be reached.
+
+Gate's own verifier is built for this: `authenticode_status_is_acceptable`
+in `crates/gate-platform/src/windows_authenticode.rs` accepts status 0 and
+`CERT_E_UNTRUSTEDROOT` only, and callers pin the extracted certificate digest.
+A self-signed identity needs no public CA.
+
+- The `Windows x64` job in `.github/workflows/gate-build.yml` now reads
+  `secrets.WINDOWS_SIGNING_PFX_BASE64`, `secrets.WINDOWS_SIGNING_PFX_PASSWORD`
+  and `vars.WINDOWS_SIGNER_SHA256` (SHA-256 fingerprint of the certificate's
+  DER bytes, 64 hex characters). It imports the PFX, checks the computed
+  fingerprint against the variable, and finds `signtool.exe` in the runner's
+  Windows Kits.
+- After assembling the portable directory it signs every `.exe`/`.dll` with
+  `/fd SHA256 /tr http://timestamp.digicert.com /td SHA256`, skipping
+  `wintun.dll` (that keeps its upstream WireGuard signature), and verifies each
+  file with `tool/verify_windows_authenticode.ps1 -AllowPinnedUntrustedRoot`
+  before zipping.
+- `ISCC` receives `/DSignerSha256=$env:WINDOWS_SIGNER_SHA256`; `gate.iss`
+  turns it into `AgentServiceArguments` and `sc create GateAgent binPath=`
+  now carries `--service --signer-sha256 <fingerprint>`. Without the define the
+  script still compiles (arguments stay `--service`) so local builds keep
+  working.
+- Current identity: fingerprint
+  `CF4D1EDF832FE31EF40C6B8D370255290530D2646015D01BA133B5A95ACE52AF`,
+  self-signed `CN=Gate Cloud Build`, RSA-3072, valid to 2029-12-16. Rotating it
+  means regenerating the PFX, updating both secrets and the variable, and
+  shipping a build whose setup passes the new fingerprint; Agent and Engine are
+  always signed in the same run, so they always agree.
+- `tool/tests/test_gate_installer_service.py` guards the define, the ISCC
+  argument, the three workflow env names, and the wintun exclusion.
+
+Manual "remedy" registrations from earlier versions must use the new arguments
+on a 1.0.32 install: `binPath= "\"C:\Program Files\Gate\gate-agent.exe\" --service --signer-sha256 CF4D1EDF...ACE52AF"`.

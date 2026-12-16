@@ -21,6 +21,17 @@
 #ifndef IconFile
   #define IconFile "..\..\apps\gate_gui\windows\runner\resources\app_icon.ico"
 #endif
+; The Gate Agent only trusts an Engine carrying the Authenticode signer whose
+; SHA-256 fingerprint is pinned in its arguments (crates/gate-agent/src/windows/
+; auth.rs: "a pinned signer fingerprint is required"). The WiX installer passes
+; $(SignerSha256) the same way. Cloud builds sign every project binary with a
+; self-signed identity and must pass /DSignerSha256=<fingerprint>; without it
+; the service would start and exit, leaving the engine unable to connect.
+#ifdef SignerSha256
+  #define AgentServiceArguments "--service --signer-sha256 " + SignerSha256
+#else
+  #define AgentServiceArguments "--service"
+#endif
 
 [Setup]
 AppId={{6C1A9D74-2B85-4E31-9F0C-3A5D8E7B41C2}
@@ -73,7 +84,7 @@ Filename: "{sys}\icacls.exe"; Parameters: """{app}"" /grant *S-1-5-32-545:(OI)(C
 ; always registered that service; this Inno path never did, so a Setup install
 ; could never connect. Create it here with the same name, arguments and SDDL the
 ; MSI uses (packaging/windows/Gate.wxs, ServiceInstall GateAgentServiceInstall).
-Filename: "{sys}\sc.exe"; Parameters: "create GateAgent binPath= ""\""{app}\gate-agent.exe\"" --service"" start= demand DisplayName= ""Gate Agent"""; Flags: runhidden waituntilterminated; StatusMsg: "Registering the Gate Agent service..."
+Filename: "{sys}\sc.exe"; Parameters: "create GateAgent binPath= ""\""{app}\gate-agent.exe\"" {#AgentServiceArguments}"" start= demand DisplayName= ""Gate Agent"""; Flags: runhidden waituntilterminated; StatusMsg: "Registering the Gate Agent service..."
 Filename: "{sys}\sc.exe"; Parameters: "description GateAgent ""Least-privilege service for Gate network state."""; Flags: runhidden waituntilterminated
 Filename: "{sys}\sc.exe"; Parameters: "sdset GateAgent D:P(A;;0xF01FF;;;SY)(A;;0xF01FF;;;BA)(A;;0x14;;;IU)"; Flags: runhidden waituntilterminated
 Filename: "{app}\Gate.exe"; Description: "Launch Gate"; Flags: nowait postinstall skipifsilent
