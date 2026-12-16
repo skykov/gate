@@ -755,3 +755,25 @@ Evidence (2026-12-16, all runs on `skykov/gate`):
      shutdown ordering compiles).
    - `f48c6f6` all-job run `49793425552` - Regression checks, Windows x64,
      Android arm64-v8a and Collect artefacts all success.
+
+## 1.0.33 - the polish fixes of the 1.0.27 review ship
+
+Build run `49798452968` (head `b0908e6`, `only=all`) four jobs green. Release
+`484803447` (`https://github.com/skykov/gate-dist/releases/tag/v1.0.33`):
+`Gate-1.0.33-windows-x64.zip` 29,908,835 B sha256 `e276cf49...40a4`,
+`gate-1.0.33-android-arm64-v8a.apk` 20,859,208 B sha256 `3f30f654...a179`,
+`Gate-Setup-1.0.33-x64.exe` 21,298,128 B sha256 `7a461ac4...99d1`.
+Deployed from `/tmp/gate-final-49798452968` (`DEPLOY_OK`, backup
+`/srv/gate-backups/gate-1.0.33-before-49798452968`). Public read-back on the
+origin: latest.json 1.0.33 (792 B), zip/apk size + sha match, notes
+`/notes/1.0.33/` 4,032 B, `/geo/cn.dat` 238,553 B, pool 200 (404 nodes,
+commit `e68c678f`), gate-dist.service active. Evidence files:
+`D:\DSH_Desktop_Work\_release\gate-1.0.33\public-verification.txt` and
+`package-verification.json`.
+
+Contents since 1.0.32: the HTTP/3 and HTTP/2 connect stages are separate
+strings in 21 locales (`98b3aba`); a failed connect restores the system proxy
+before the loopback listener shuts down and logs a restore error
+(`f48c6f6`); the current-user proxy restore stays armed until the registry
+write succeeds (`2fa6381`); the network-quality trace tests and the
+`connection_presentation.dart` analyze entry run in CI (`6ca643c`).
