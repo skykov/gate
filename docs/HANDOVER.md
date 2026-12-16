@@ -502,3 +502,17 @@ no longer capture its window — `PrintWindow` returns a blank frame (Flutter do
 not answer it) and `CopyFromScreen` returns the window behind it or white. Gui
 verification therefore waits for the user to be at the machine; nothing else in
 this list depends on it.
+
+### The Setup installer ships no Gate Agent service
+
+Found on 2026-12-16: an install that came from `Gate-Setup-*-x64.exe` cannot
+connect, because `packaging/windows/gate.iss` never registers the `GateAgent`
+service that `crates/gate-engine/src/windows_agent.rs` requires — the MSI
+(`packaging/windows/Gate.wxs`) does. The machine's own log carries
+`warning=the Windows platform VPN failed: Windows Agent service startup failed:
+the Gate Agent service is not installed` at `2026-12-15T17:20:59Z`.
+
+Details, the one-command remedy for existing installs, and the planned
+`[Run]`/`[UninstallRun]` change live in `docs/WINDOWS-AGENT-SERVICE.md`. The fix is
+intentionally not applied yet: no Inno compiler on the build host, so the script
+cannot be compiled before it ships.
