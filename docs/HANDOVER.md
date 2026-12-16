@@ -620,3 +620,17 @@ config under `%LOCALAPPDATA%` the engine then writes `logs/engine.jsonl` and the
 `initial-identity` lock normally. Two Gate instances cannot run side by side:
 `Local\xyz.gate.vpn.ui.<sid>` in `apps/gate_gui/windows/runner/main.cpp` forwards
 a second launch to the running window and exits 0.
+
+The engine side was then proven without the GUI at all: launching
+`C:\ProgramData\gate-test-1032\gate-engine.exe --config <copy>\config.json --pipe
+\\.\pipe\xyz.gate.vpn.engine.v1-<label>` and speaking the framed protobuf protocol
+(4-byte big-endian length + `ControlRequest`, see `proto/gate/v1/control.proto`)
+to that pipe returns, against a copy of the real profile store: `chain_profile`
+`list` → `error: null` with the two saved profiles (`WARP via WireGuard`,
+`Proton guest`); `import` → new `socks5_proxy` profile; `remove` → back to two;
+`proton_vpn` `{"action":"get"}` → the guest profile; `list_vpn_gate` (field 43) →
+254 nodes with `pool.vpn_status` verified 137 / failed 89 / unknown 28. So the
+store reads, encrypts, locks and deletes normally once the engine runs outside
+the workspace; the two red toasts seen in 1.0.32 were the harness sandbox, not a
+regression. A repeatable client for this lives in
+`D:\DSH_Desktop_Work\_tmp\pipeprobe.py` (hand-rolled protobuf, no dependencies).
