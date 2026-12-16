@@ -158,6 +158,12 @@ impl UpdateChecker {
         );
         headers.insert(ACCEPT, HeaderValue::from_static("application/json"));
         let client = Client::builder()
+            // The manifest is fetched straight from the distribution host. An
+            // ambient HTTPS_PROXY/HTTP_PROXY variable (left behind by another
+            // tool, or pointing at a port nothing listens on) must not turn a
+            // reachable update endpoint into a network error. The VPN Gate
+            // directory client makes the same choice.
+            .no_proxy()
             .default_headers(headers)
             .connect_timeout(Duration::from_secs(8))
             .timeout(Duration::from_secs(15))

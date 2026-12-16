@@ -58,6 +58,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_transport_names
       - name: Update cache contract
         run: python3 -m unittest tool.tests.test_gate_update_cache_path
+      - name: Update check bypasses the ambient proxy
+        run: python3 -m unittest tool.tests.test_gate_update_proxy_bypass
       - name: No legacy product name
         run: python3 -m unittest tool.tests.test_no_legacy_brand
       - name: Failure code coverage

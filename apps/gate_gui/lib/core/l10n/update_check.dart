@@ -4,7 +4,7 @@ const kUpdateCheckCatalogs = <String, Map<String, String>>{
     'update_check_failed':
         "Update check failed. Try again; if it persists, download the latest version from the official GitHub Releases page.",
     'update_check_network':
-        "Could not reach GitHub to check for updates, or the request timed out. Check your network and try again.",
+        "Could not reach the update server, or the request timed out. Check your network and try again.",
     'update_check_rate_limited':
         "GitHub has temporarily limited update requests. Please try again later.",
     'update_check_unavailable':
@@ -16,7 +16,7 @@ const kUpdateCheckCatalogs = <String, Map<String, String>>{
   },
   'zh_CN': {
     'update_check_failed': "检查更新失败。请重试；若仍失败，请前往 GitHub 官方发布页下载最新版本。",
-    'update_check_network': "无法连接 GitHub 检查更新，或请求已超时。请检查网络后重试。",
+    'update_check_network': "无法连接更新服务器，或请求已超时。请检查网络后重试。",
     'update_check_rate_limited': "GitHub 暂时限制了更新请求，请稍后重试。",
     'update_check_unavailable': "暂时无法获取 GitHub 更新信息，请稍后重试或打开官方发布页。",
     'update_check_response_too_large': "更新响应超过安全大小限制。请前往 GitHub 官方发布页查看新版本。",
@@ -24,7 +24,7 @@ const kUpdateCheckCatalogs = <String, Map<String, String>>{
   },
   'zh_TW': {
     'update_check_failed': "檢查更新失敗。請重試；若仍失敗，請前往 GitHub 官方發佈頁下載最新版本。",
-    'update_check_network': "無法連線至 GitHub 檢查更新，或請求已逾時。請檢查網路後重試。",
+    'update_check_network': "無法連線至更新伺服器，或請求已逾時。請檢查網路後重試。",
     'update_check_rate_limited': "GitHub 暫時限制了更新請求，請稍後重試。",
     'update_check_unavailable': "暫時無法取得 GitHub 更新資訊，請稍後重試或開啟官方發佈頁。",
     'update_check_response_too_large': "更新回應超過安全大小限制。請前往 GitHub 官方發佈頁查看新版本。",
@@ -32,7 +32,7 @@ const kUpdateCheckCatalogs = <String, Map<String, String>>{
   },
   'zh_HK': {
     'update_check_failed': "檢查更新失敗。請重試；若仍失敗，請前往 GitHub 官方發佈頁下載最新版本。",
-    'update_check_network': "無法連線至 GitHub 檢查更新，或請求已逾時。請檢查網絡後重試。",
+    'update_check_network': "無法連線至更新伺服器，或請求已逾時。請檢查網絡後重試。",
     'update_check_rate_limited': "GitHub 暫時限制了更新請求，請稍後重試。",
     'update_check_unavailable': "暫時無法取得 GitHub 更新資訊，請稍後重試或開啟官方發佈頁。",
     'update_check_response_too_large': "更新回應超過安全大小限制。請前往 GitHub 官方發佈頁查看新版本。",
