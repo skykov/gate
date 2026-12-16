@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -93,6 +94,25 @@ class FailingDiscard extends HeldPublisher {
   @override
   Future<void> discard(String? path) async =>
       throw StateError('secondary cleanup');
+}
+
+class CacheDirectoryEngine extends FakeEngineClient {
+  CacheDirectoryEngine(this.directory);
+  final String directory;
+  @override
+  Future<String> getUpdateCacheDirectory() async => directory;
+}
+
+class RejectingEngine extends CacheDirectoryEngine {
+  RejectingEngine(super.directory);
+  @override
+  Future<void> verifyUpdatePackage({
+    required String path,
+    required String version,
+    required UpdatePackage package,
+  }) async {
+    throw const EngineException('UPDATE_PACKAGE_INVALID', 'digest mismatch');
+  }
 }
 
 void main() {
@@ -290,5 +310,47 @@ void main() {
     expect(app.updateError, isNotNull);
     expect(app.lastError, isNull);
     expect(app.downloadedUpdatePath, isNull);
+  });
+
+  test(
+    'a package left in the cache by an earlier run is ready again',
+    () async {
+      final directory = await Directory.systemTemp.createTemp('gate-update-');
+      addTearDown(() => directory.delete(recursive: true));
+      final cached = File(
+        '${directory.path}${Platform.pathSeparator}${package.name}',
+      );
+      await cached.writeAsBytes(<int>[0]);
+      final engine = CacheDirectoryEngine(directory.path)
+        ..updateCheckResult = available;
+      final app = AppController(engine);
+      addTearDown(app.dispose);
+
+      await app.checkForUpdates();
+
+      expect(app.updatePhase, UpdateOperationPhase.ready);
+      expect(app.downloadedUpdatePath, cached.path);
+      expect(engine.calls, contains('verifyUpdatePackage'));
+      expect(app.updateError, isNull);
+    },
+  );
+
+  test('a cache file that no longer verifies is discarded quietly', () async {
+    final directory = await Directory.systemTemp.createTemp('gate-update-');
+    addTearDown(() => directory.delete(recursive: true));
+    final cached = File(
+      '${directory.path}${Platform.pathSeparator}${package.name}',
+    );
+    await cached.writeAsBytes(<int>[0]);
+    final engine = RejectingEngine(directory.path)
+      ..updateCheckResult = available;
+    final app = AppController(engine);
+    addTearDown(app.dispose);
+
+    await app.checkForUpdates();
+
+    expect(app.updatePhase, UpdateOperationPhase.available);
+    expect(app.downloadedUpdatePath, isNull);
+    expect(await cached.exists(), isFalse);
   });
 }

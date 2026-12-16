@@ -3370,8 +3370,51 @@ class AppController extends ChangeNotifier {
     } else {
       updatePhase = UpdateOperationPhase.available;
       updateTotalBytes = result.package?.size ?? 0;
+      await _recoverCachedUpdate(result, generation);
+      if (_disposed || generation != _updateOperationGeneration) return;
     }
     updateError = cleanupError;
+  }
+
+  /// Turns a package an earlier run downloaded and verified back into the
+  /// ready state, so closing the app before installing does not throw the
+  /// download away and ask for it again.
+  Future<void> _recoverCachedUpdate(
+    UpdateCheckResult result,
+    int generation,
+  ) async {
+    final package = result.package;
+    final version = result.version;
+    if (package == null || version == null) return;
+    final path = await _updateDownloader.cachedPackage(package);
+    if (path == null) return;
+    if (_disposed || generation != _updateOperationGeneration) return;
+    try {
+      await _engine.verifyUpdatePackage(
+        path: path,
+        version: version,
+        package: package,
+      );
+    } on Object catch (error, stack) {
+      // A cache file that no longer verifies must not stay installable, nor
+      // fail the check itself: the card simply offers the download again.
+      GuiLog.instance.record(
+        'updateCheck',
+        'cached update package rejected: $error',
+        stack: stack,
+      );
+      try {
+        await _updateDownloader.discard(path);
+      } on Object {
+        // The next download replaces the file anyway.
+      }
+      return;
+    }
+    if (_disposed || generation != _updateOperationGeneration) return;
+    downloadedUpdatePath = path;
+    updateDownloadedBytes = package.size;
+    updateTotalBytes = package.size;
+    updatePhase = UpdateOperationPhase.ready;
   }
 
   Future<bool> _run(

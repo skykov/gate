@@ -274,6 +274,27 @@ class UpdateDownloader {
     return (await partial.rename(destination.path)).path;
   }
 
+  /// The package file an earlier run published, when it is still in the
+  /// cache at the announced size.
+  ///
+  /// The byte-for-byte check stays with the engine
+  /// (`verifyUpdatePackage`), so this only narrows the candidates and a
+  /// truncated or foreign file never reaches the ready state.
+  Future<String?> cachedPackage(UpdatePackage package) async {
+    try {
+      _validatePackage(package);
+      final directory = Directory(await _engine.getUpdateCacheDirectory());
+      final file = File(
+        '${directory.path}${Platform.pathSeparator}${package.name}',
+      );
+      if (!await file.exists()) return null;
+      if (await file.length() != package.size) return null;
+      return file.path;
+    } on Object {
+      return null;
+    }
+  }
+
   Future<void> cleanupStale({Directory? directory}) async {
     final root =
         directory ?? Directory(await _engine.getUpdateCacheDirectory());
