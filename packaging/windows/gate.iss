@@ -68,7 +68,22 @@ Name: "{autodesktop}\Gate"; Filename: "{app}\Gate.exe"; WorkingDir: "{app}"; Tas
 ; One elevation at install time, so the in-app updater can replace files in
 ; {app} afterwards without prompting again.
 Filename: "{sys}\icacls.exe"; Parameters: """{app}"" /grant *S-1-5-32-545:(OI)(CI)M /T /C /Q"; Flags: runhidden; StatusMsg: "Preparing the install directory for updates..."
+; The engine talks to a demand-start LocalSystem service and refuses to connect
+; without it ("the Gate Agent service is not installed"). The WiX installer has
+; always registered that service; this Inno path never did, so a Setup install
+; could never connect. Create it here with the same name, arguments and SDDL the
+; MSI uses (packaging/windows/Gate.wxs, ServiceInstall GateAgentServiceInstall).
+Filename: "{sys}\sc.exe"; Parameters: "create GateAgent binPath= ""\""{app}\gate-agent.exe\"" --service"" start= demand DisplayName= ""Gate Agent"""; Flags: runhidden waituntilterminated; StatusMsg: "Registering the Gate Agent service..."
+Filename: "{sys}\sc.exe"; Parameters: "description GateAgent ""Least-privilege service for Gate network state."""; Flags: runhidden waituntilterminated
+Filename: "{sys}\sc.exe"; Parameters: "sdset GateAgent D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCDSWR;;;IU)"; Flags: runhidden waituntilterminated
 Filename: "{app}\Gate.exe"; Description: "Launch Gate"; Flags: nowait postinstall skipifsilent
+
+[UninstallRun]
+; The service holds no state, but a leftover registration would point at a
+; deleted binary and every later connect would fail on it. Stop then delete,
+; mirroring the MSI's ServiceControl.
+Filename: "{sys}\sc.exe"; Parameters: "stop GateAgent"; Flags: runhidden waituntilterminated; RunOnceId: "StopGateAgent"
+Filename: "{sys}\sc.exe"; Parameters: "delete GateAgent"; Flags: runhidden waituntilterminated; RunOnceId: "DeleteGateAgent"
 
 [Code]
 function LegacyProductName(): String;

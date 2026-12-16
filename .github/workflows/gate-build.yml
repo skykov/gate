@@ -82,6 +82,7 @@ jobs:
       - name: Installer sweep and diagnostic rules
         run: |
           python3 -m unittest tool.tests.test_gate_installer_legacy
+          python3 -m unittest tool.tests.test_gate_installer_service
           python3 -m unittest tool.tests.test_diagnostic_rules
       - name: Release helpers
         run: |

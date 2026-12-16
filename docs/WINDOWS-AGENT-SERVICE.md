@@ -1,4 +1,4 @@
-# The Setup installer does not register the Gate Agent service
+# The Setup installer did not register the Gate Agent service
 
 Written 2026-12-16 while auditing why this machine could not connect. Read this
 before shipping another `Gate-Setup-*-x64.exe`.
@@ -50,22 +50,26 @@ sc start GateAgent
 Uninstalling Gate does not remove that service; drop it with
 `sc delete GateAgent` if the install goes away.
 
-## Planned fix (not implemented yet, not verified)
+## Fixed in 1.0.30
 
-`packaging/windows/gate.iss` should gain the same service lifecycle as the MSI:
+`packaging/windows/gate.iss` now carries the same service lifecycle as the MSI:
 
-- `[Run]`: `sc.exe create GateAgent binPath= … start= demand`,
-  `sc.exe description`, and the `sc.exe sdset` line that mirrors the MSI's
-  `PermissionEx` SDDL so a standard user can start the demand-start service while
-  stop/delete stay privileged.
-- `[UninstallRun]`: `sc.exe stop GateAgent` then `sc.exe delete GateAgent`, each
-  with its own `RunOnceId`.
-- The signer fingerprint needs a decision: the MSI substitutes
-  `$(SignerSha256)`, and our builds are unsigned, so the Inno path has nothing to
-  substitute today.
+- `[Run]` runs `sc.exe create GateAgent binPath= "\"{app}\gate-agent.exe" --service"`
+  with `start= demand` and `DisplayName= "Gate Agent"`, then `sc.exe description`
+  and the `sc.exe sdset` line that mirrors the MSI's `PermissionEx` SDDL
+  (`D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCDSWR;;;IU)`),
+  so a standard user can start the demand-start service while stop and delete stay
+  privileged.
+- `[UninstallRun]` stops and then deletes it, each with its own `RunOnceId`, so a
+  leftover registration cannot point at a deleted binary.
+- `tool/tests/test_gate_installer_service.py` keeps the two installers from
+  drifting: one service name, the same `--service` argument, the same display
+  name, description and SDDL, and an uninstall path that removes it.
+- The Windows job in `.github/workflows/gate-build.yml` compiles `gate.iss` with
+  `ISCC` on every build, so a syntax error or an unresolved define fails the
+  build instead of the customer's install.
 
-This is deliberately left unimplemented: Inno Setup (`ISCC`) is not installed on
-the build host, so a change to `gate.iss` cannot be compiled before it ships, and
-a wrong `binPath` or SDDL would leave the service half-registered. Implement it
-together with a machine that can install and connect, then add a guard that the
-two installers name the same service and arguments.
+The signer fingerprint is still the one difference: the MSI substitutes
+`$(SignerSha256)` while our builds are unsigned, so the Inno path passes
+`--service` alone. That is the same shape the engine expects from an unsigned
+install; sign the binaries and both paths gain the fingerprint together.
