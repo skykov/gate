@@ -65,7 +65,10 @@ class UpdateDownloader {
     IOSink Function(File file)? sinkFactory,
     this.uriPolicy,
     this.responseTimeout = const Duration(seconds: 30),
-  }) : _clientFactory = clientFactory ?? HttpClient.new,
+    Uri? selfHostedBase,
+  }) : _selfHostedBase =
+           selfHostedBase ?? Uri.parse('https://dl.903333.xyz/files/'),
+       _clientFactory = clientFactory ?? HttpClient.new,
        _sinkFactory =
            sinkFactory ?? ((file) => file.openWrite(mode: FileMode.writeOnly));
 
@@ -80,6 +83,15 @@ class UpdateDownloader {
   final Duration responseTimeout;
   final bool Function(Uri uri, bool initial)? uriPolicy;
 
+  /// Where the self-hosted origin serves a bare package name.
+  ///
+  /// The published manifest names the GitHub release as the mirror, and a
+  /// network that blocks or throttles github.com never starts the download
+  /// there. The same bare name is also served by the self-hosted origin
+  /// (`/files/<name>`), so it is the second candidate for every package the
+  /// manifest points elsewhere.
+  final Uri _selfHostedBase;
+
   /// Keep download, verification, publication and cleanup in one ownership
   /// interval, including across controller replacement in the same isolate.
   Future<T> runExclusive<T>(Future<T> Function() operation) {
@@ -92,6 +104,23 @@ class UpdateDownloader {
       }
     });
     return result.future;
+  }
+
+  /// The URLs [package] is fetched from, in order.
+  ///
+  /// The manifest's own URL is always first. When it names a host other than
+  /// the self-hosted origin, `<selfHostedBase>/<name>` is added as the second
+  /// candidate; a candidate the active policy refuses is left out so a policy
+  /// that only admits a test server does not turn into a second network call.
+  @visibleForTesting
+  List<Uri> downloadCandidates(UpdatePackage package) {
+    final primary = Uri.parse(package.downloadUrl);
+    final selfHosted = _selfHostedBase.resolve(package.name);
+    if (selfHosted == primary ||
+        _downloadViolation(selfHosted, initial: true) != null) {
+      return <Uri>[primary];
+    }
+    return <Uri>[primary, selfHosted];
   }
 
   Future<String> download(
@@ -110,6 +139,34 @@ class UpdateDownloader {
     await _deleteIfPresent(destination);
     await _deleteIfPresent(partial);
 
+    Object? failure;
+    StackTrace? failureStack;
+    for (final candidate in downloadCandidates(package)) {
+      try {
+        return await _downloadFrom(
+          package,
+          candidate,
+          partial: partial,
+          onProgress: onProgress,
+          cancellation: cancellation,
+        );
+      } on UpdateDownloadCancelled {
+        rethrow;
+      } on Object catch (error, stack) {
+        failure ??= error;
+        failureStack ??= stack;
+      }
+    }
+    Error.throwWithStackTrace(failure!, failureStack!);
+  }
+
+  Future<String> _downloadFrom(
+    UpdatePackage package,
+    Uri uri, {
+    required File partial,
+    required UpdateProgressCallback onProgress,
+    required UpdateDownloadCancellation cancellation,
+  }) async {
     final client = _clientFactory();
     IOSink? sink;
     var retainPartial = false;
@@ -120,7 +177,7 @@ class UpdateDownloader {
       if (cancellation.isCancelled) throw const UpdateDownloadCancelled();
       final response = await _openResponse(
         client,
-        Uri.parse(package.downloadUrl),
+        uri,
       );
       final contentLength = response.contentLength;
       if (contentLength >= 0 && contentLength != package.size) {
@@ -386,20 +443,16 @@ class UpdateDownloader {
     return selfHostedAsset || genericReleaseAsset;
   }
 
-  void _validateDownloadUri(Uri uri, {required bool initial}) {
+  /// Why [uri] is refused, or null when the active policy accepts it.
+  String? _downloadViolation(Uri uri, {required bool initial}) {
     final policy = uriPolicy;
     if (policy != null) {
-      if (!policy(uri, initial)) {
-        throw const UpdateDownloadException(
-          'The update download URL was rejected by the active policy.',
-        );
-      }
-      return;
+      return policy(uri, initial)
+          ? null
+          : 'The update download URL was rejected by the active policy.';
     }
     if (uri.scheme != 'https' || uri.userInfo.isNotEmpty || uri.hasFragment) {
-      throw const UpdateDownloadException(
-        'The update download URL was not an approved HTTPS URL.',
-      );
+      return 'The update download URL was not an approved HTTPS URL.';
     }
     final host = uri.host.toLowerCase();
     final allowed = switch (host) {
@@ -410,14 +463,19 @@ class UpdateDownloader {
       _ => _approvedDownloadHosts.contains(host),
     };
     if (!allowed) {
-      throw const UpdateDownloadException(
-        'The update download left the approved release hosts.',
-      );
+      return 'The update download left the approved release hosts.';
     }
     if (initial && host != 'github.com' && !_approvedDownloadHosts.contains(host)) {
-      throw const UpdateDownloadException(
-        'The update download redirected outside the approved release hosts.',
-      );
+      return 'The update download redirected outside the approved release '
+          'hosts.';
+    }
+    return null;
+  }
+
+  void _validateDownloadUri(Uri uri, {required bool initial}) {
+    final violation = _downloadViolation(uri, initial: initial);
+    if (violation != null) {
+      throw UpdateDownloadException(violation);
     }
   }
 

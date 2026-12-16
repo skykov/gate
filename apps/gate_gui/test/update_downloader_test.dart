@@ -430,4 +430,129 @@ void main() {
       isTrue,
     );
   });
+
+  test('a manifest URL on the release mirror is followed by the origin', () {
+    final downloader = UpdateDownloader(_CacheEngine(root.path));
+    final package = UpdatePackage(
+      name: 'Gate-1.0.36-windows-x64.zip',
+      downloadUrl:
+          'https://github.com/skykov/gate-dist/releases/download/'
+          'v1.0.36/Gate-1.0.36-windows-x64.zip',
+      size: 1,
+      sha256: List<String>.filled(32, 'a5').join(),
+      platform: 'windows',
+      variant: 'x64-v2',
+    );
+
+    final candidates = downloader.downloadCandidates(package);
+    expect(candidates, hasLength(2));
+    expect(candidates.first.toString(), package.downloadUrl);
+    expect(
+      candidates.last.toString(),
+      'https://dl.903333.xyz/files/Gate-1.0.36-windows-x64.zip',
+    );
+
+    // A manifest that already names the origin needs no second candidate.
+    final direct = UpdatePackage(
+      name: package.name,
+      downloadUrl: candidates.last.toString(),
+      size: 1,
+      sha256: package.sha256,
+      platform: 'windows',
+      variant: 'x64-v2',
+    );
+    expect(downloader.downloadCandidates(direct), hasLength(1));
+  });
+
+  test('a refused mirror answers from the self-hosted fallback', () async {
+    final mirror = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    mirror.listen((request) async {
+      request.response.statusCode = HttpStatus.serviceUnavailable;
+      await request.response.close();
+    });
+    final origin = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    final requested = <String>[];
+    final bytes = List<int>.filled(64, 9);
+    origin.listen((request) async {
+      requested.add(request.uri.path);
+      request.response.contentLength = bytes.length;
+      request.response.add(bytes);
+      await request.response.close();
+    });
+    try {
+      final package = UpdatePackage(
+        name: 'gate-1.0.2-android-arm64-v8a.apk',
+        downloadUrl: 'http://127.0.0.1:${mirror.port}/asset',
+        size: bytes.length,
+        sha256: List<String>.filled(32, 'a5').join(),
+        platform: 'android',
+        variant: 'arm64-v8a',
+      );
+      final tool = UpdateDownloader(
+        _CacheEngine(root.path),
+        uriPolicy: (uri, _) => uri.host == '127.0.0.1',
+        selfHostedBase: Uri.parse('http://127.0.0.1:${origin.port}/files/'),
+      );
+
+      final path = await tool.download(
+        package,
+        cancellation: UpdateDownloadCancellation(),
+        onProgress: (_, _) {},
+      );
+
+      expect(requested, ['/files/${package.name}']);
+      expect(path, endsWith('${package.name}.part'));
+      expect(await File(path).readAsBytes(), bytes);
+    } finally {
+      await mirror.close(force: true);
+      await origin.close(force: true);
+    }
+  });
+
+  test('when both candidates fail the first failure is reported', () async {
+    final mirror = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    mirror.listen((request) async {
+      request.response.statusCode = HttpStatus.serviceUnavailable;
+      await request.response.close();
+    });
+    final origin = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
+    origin.listen((request) async {
+      request.response.statusCode = HttpStatus.notFound;
+      await request.response.close();
+    });
+    try {
+      final package = UpdatePackage(
+        name: 'gate-1.0.2-android-arm64-v8a.apk',
+        downloadUrl: 'http://127.0.0.1:${mirror.port}/asset',
+        size: 4,
+        sha256: List<String>.filled(32, 'a5').join(),
+        platform: 'android',
+        variant: 'arm64-v8a',
+      );
+      final tool = UpdateDownloader(
+        _CacheEngine(root.path),
+        uriPolicy: (uri, _) => uri.host == '127.0.0.1',
+        selfHostedBase: Uri.parse('http://127.0.0.1:${origin.port}/files/'),
+      );
+
+      await expectLater(
+        tool.download(
+          package,
+          cancellation: UpdateDownloadCancellation(),
+          onProgress: (_, _) {},
+        ),
+        throwsA(
+          isA<UpdateDownloadException>().having(
+            (error) => error.code,
+            'code',
+            'http_503',
+          ),
+        ),
+      );
+      expect(await root.list().toList(), isEmpty);
+    } finally {
+      await mirror.close(force: true);
+      await origin.close(force: true);
+    }
+  });
 }
