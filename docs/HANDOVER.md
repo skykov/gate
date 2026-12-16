@@ -680,3 +680,51 @@ Automatic proof 2026-12-16 08:42Z: after `gate-pool.service` published commit
 08:42:15Z, `mirror_dispatch.py` logged `dispatched sync.yml for pool-d55b6bdc…`, and
 workflow run 49755955851 finished `success` with the matching tag pushed to
 `skykov/gate-pool`.
+
+### Polish audit: what already covers the three open review items
+
+The user review of 1.0.27 listed four items. The double-toast was fixed in
+`594c874`. The other three already have machinery in the tree; this note pins
+the exact code and tests so later rounds do not rebuild them by guesswork.
+
+1. Connect stage timeout and automatic h3 -> h2 fallback
+   - Budget: `crates/gate-core/src/endpoints.rs:214 endpoint_connection_budget`,
+     `crates/gate-engine/src/lib.rs:2934-2935 connection_deadline =
+     connection_started + endpoint_connection_budget(&profile)`, passed as
+     `deadline` into all four runtimes (`lib.rs:2955/3008/3061/3135`).
+   - Fallback: `crates/gate-transport/src/endpoint_race.rs` races the candidate
+     families (`FAMILY_DELAY` 250 ms, `race_batch` 2 s); guard test
+     `native_h3_blackhole_race_times_out_and_preserves_h2_fallback` (`:556`).
+   - Remaining gap is presentation only: `ConnectionPresentation.of`
+     (`apps/gate_gui/lib/core/connection_presentation.dart:82-89`) collapses
+     `connectingH3` and `connectingH2` into the single `connecting` label, so
+     an h3 -> h2 fallback is not visible as it happens; the per-stage copy
+     would need a new key in every `core/l10n/*.dart` catalog (AppStrings falls
+     back to English for missing keys, so a partial catalog is consistent but
+     not localized).
+
+2. Takeover failure rollback
+   - Windows tunnel path: `crates/gate-engine/src/windows_agent.rs:2823
+     async fn rollback_startup`, recovery preflight at `:3692/3810-3840`,
+     `request_recovery()` at `:2038`; the leftover-proxy crash repair landed in
+     `9078571 fix(gate): recover from a proxy our own crash left behind`.
+   - Current-user proxy takeover (no Agent service installed) lives in
+     `crates/gate-engine/src/system_proxy_user.rs` with its pre-takeover
+     snapshot restored on disconnect and on the next start.
+
+3. Quality-trace sampling and drawing
+   - Source: `crates/gate-transport/src/network_quality.rs:18 SAMPLE_INTERVAL =
+     1s`, `:19 DELIVERY_HISTORY_SAMPLES = 16`, sampler published once per tick
+     by `spawn_sampler` (`:1595-1618`); every sample carries `sequence`,
+     `sampled_at_unix_ms` and `monotonic_millis` relative to the first sample.
+   - Display: `apps/gate_gui/lib/state/network_quality_controller.dart` slots by
+     `(monotonicMillis / 1000).round()` (`:284`), keeps 300 readings, draws a
+     60-slot window (`traceFor`, `:431-457`) and derives rates from counter
+     deltas (`_intervalRate`, `:400-406`); `QualityTrace`
+     (`lib/widgets/network_quality/quality_layout.dart:112-148`) reads
+     `known.length/60`.
+   - Guard tests: `apps/gate_gui/test/network_quality_controller_test.dart`
+     (6 cases) and `apps/gate_gui/test/network_quality_trace_test.dart`
+     (5 cases) now run in the `verify` job of `.github/workflows/gate-build.yml`
+     alongside `quality_presentation_test.dart`; `flutter` is not installed on
+     this host, so the workflow run is the first place they execute.
