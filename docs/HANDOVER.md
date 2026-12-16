@@ -744,3 +744,14 @@ the exact code and tests so later rounds do not rebuild them by guesswork.
      (5 cases) now run in the `verify` job of `.github/workflows/gate-build.yml`
      alongside `quality_presentation_test.dart`; `flutter` is not installed on
      this host, so the workflow run is the first place they execute.
+
+Evidence (2026-12-16, all runs on `skykov/gate`):
+   - `6ca643c` `verify` run `49784727226` - Regression checks success.
+   - `98b3aba` `verify` run `49785884917` - Regression checks success (21-locale
+     key parity and the new `connection_presentation.dart` analyze entry).
+   - `2fa6381` `windows` run `49787718553` - Windows x64 success (restore-armed
+     fix compiles).
+   - `f48c6f6` `windows` run `49790625607` - Windows x64 success (restore before
+     shutdown ordering compiles).
+   - `f48c6f6` all-job run `49793425552` - Regression checks, Windows x64,
+     Android arm64-v8a and Collect artefacts all success.
