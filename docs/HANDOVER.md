@@ -832,3 +832,32 @@ return 0 bytes after TLS; no TUN adapter is present, so the loss is on the
 local egress path. The retries and the IPv4 preference reduce the failure
 rate; they do not remove it. A mirror fallback (`GITHUB_MANIFEST_ENDPOINT`)
 is the next lever if it needs to be stronger.
+
+## 1.0.36 - the update check falls back to the ambient proxy
+
+Build run `49884219704` (head `dd526cb`, `only=all`) four jobs green. Release
+`485376212` (`https://github.com/skykov/gate-dist/releases/tag/v1.0.36`):
+`Gate-1.0.36-windows-x64.zip` 29,915,665 B sha256 `c44e07c5...80d3c2`,
+`gate-1.0.36-android-arm64-v8a.apk` 20,862,020 B sha256
+`442aedf0...9232ff`, `Gate-Setup-1.0.36-x64.exe` 21,300,071 B sha256
+`d866dd6d...90b2e`. Deployed from `/tmp/gate-final-49884219704` with the
+light backup `/srv/gate-backups/gate-1.0.36-before-49884219704`. Public
+read-back: latest.json 1.0.36 (792 B), zip/apk size + sha match, notes
+`/notes/1.0.36/` 3,115 B, pool 200 (406 nodes, commit `8e1bc737`, generated
+2026-12-16T19:50:23Z), `/geo/cn.dat` 238,553 B, gate-dist.service active.
+
+Contents since 1.0.35 (`9e39b0f`): the update client asks the origin host
+directly first (`no_proxy()`, `Ipv4FirstResolver`, connect timeout 5 s,
+request timeout 10 s) and, only when that request failed on connect, timeout
+or a body read, asks again through the ambient proxy (`proxy_client`, built
+by the shared `update_client_builder`). The direct error is the one reported
+when both fail. `tool/tests/test_gate_update_proxy_bypass.py` has 6 tests,
+`cargo test -p gate-core --lib update::` 15 passed.
+
+Field observation behind the next item: the published manifest points every
+artifact at the GitHub release (`--mirror-base`), and the GUI downloader
+opens exactly that URL with no second host. On this machine a direct GitHub
+asset download is dead (`http=000`, 0 bytes in 10 s) while the manifest and
+`https://dl.903333.xyz/files/<name>` answer directly at ~3.6 MB/s (5.6 MB/s
+through the local proxy) - checking for an update works and downloading it
+would fail.
