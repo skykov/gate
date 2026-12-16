@@ -6,11 +6,14 @@
 //! size and SHA-256 digest. The GitHub release path is retained for tests and
 //! for installations that still point at the upstream release feed.
 
+use std::net::SocketAddr;
+use std::sync::Arc;
 use std::time::Duration;
 
 use futures::StreamExt;
 use reqwest::{
     Client, StatusCode,
+    dns::{Addrs, Name, Resolve, Resolving},
     header::{ACCEPT, HeaderMap, HeaderValue, USER_AGENT},
     redirect::Policy,
 };
@@ -149,6 +152,32 @@ pub struct UpdateChecker {
     endpoint: String,
 }
 
+/// Resolves a host, asking for its IPv4 addresses first.
+///
+/// The distribution host sits behind an edge that completes the IPv6 TCP
+/// handshake but stalls TLS on some residential networks. The connector's
+/// Happy Eyeballs race (300 ms) hands the socket to IPv6 whenever that
+/// connect wins, so the check times out on a host that answers over IPv4.
+/// IPv6-only hosts still resolve normally when no IPv4 address exists.
+struct Ipv4FirstResolver;
+
+impl Resolve for Ipv4FirstResolver {
+    fn resolve(&self, name: Name) -> Resolving {
+        let host = name.as_str().to_owned();
+        Box::pin(async move {
+            let addrs: Vec<SocketAddr> =
+                tokio::net::lookup_host((host.as_str(), 0)).await?.collect();
+            let ipv4: Vec<SocketAddr> = addrs
+                .iter()
+                .copied()
+                .filter(SocketAddr::is_ipv4)
+                .collect();
+            let chosen = if ipv4.is_empty() { addrs } else { ipv4 };
+            Ok(Box::new(chosen.into_iter()) as Addrs)
+        })
+    }
+}
+
 impl UpdateChecker {
     pub fn new() -> Result<Self, UpdateError> {
         let mut headers = HeaderMap::new();
@@ -164,6 +193,7 @@ impl UpdateChecker {
             // reachable update endpoint into a network error. The VPN Gate
             // directory client makes the same choice.
             .no_proxy()
+            .dns_resolver(Arc::new(Ipv4FirstResolver))
             .default_headers(headers)
             .connect_timeout(Duration::from_secs(8))
             .timeout(Duration::from_secs(15))

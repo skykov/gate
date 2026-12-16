@@ -36,6 +36,12 @@ class UpdateCheckerProxyTest(unittest.TestCase):
             "the update client falls back to an ambient HTTPS_PROXY, so a stale proxy "
             "variable breaks the update check",
         )
+        self.assertIn(
+            ".dns_resolver(Arc::new(Ipv4FirstResolver))",
+            builder.group("tail"),
+            "the update client races IPv6 against IPv4 and loses to a stalling IPv6 edge",
+        )
+        self.assertIn("impl Resolve for Ipv4FirstResolver", source)
 
     def test_the_directory_client_keeps_the_same_choice(self) -> None:
         source = VPNGATE_DOWNLOAD.read_text(encoding="utf-8")
