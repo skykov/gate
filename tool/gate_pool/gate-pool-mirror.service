@@ -1,0 +1,8 @@
+[Unit]
+Description=Ask the gate-pool mirror to tag the published pool commit
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/python3 /opt/gate-pool/mirror_dispatch.py

@@ -103,6 +103,24 @@ class PinnedConfigCacheTest(unittest.TestCase):
         self.assertIn('(pool, configs) != ("pool", "configs")', body)
 
 
+class MirrorDispatchTest(unittest.TestCase):
+    def test_dispatch_only_when_the_published_commit_has_no_mirror_tag(self):
+        source = (POOL / 'mirror_dispatch.py').read_text(encoding='utf-8')
+        self.assertIn('/srv/gate-dist/vpngate/pool/latest.json', source)
+        self.assertIn('f"{API}/repos/{REPO}/git/ref/tags/pool-{commit}"', source)
+        self.assertIn('if status == 200:', source)
+        self.assertIn('if status != 404:', source)
+        self.assertIn('actions/workflows/{WORKFLOW}/dispatches', source)
+        self.assertIn('skykov/gate-pool', source)
+        self.assertIn('gate-pool-mirror.token', source)
+
+    def test_the_timer_runs_after_the_pool_sync(self):
+        timer = (POOL / 'gate-pool-mirror.timer').read_text(encoding='utf-8')
+        service = (POOL / 'gate-pool-mirror.service').read_text(encoding='utf-8')
+        self.assertIn('OnCalendar=*:2/10', timer)
+        self.assertIn('/usr/bin/python3 /opt/gate-pool/mirror_dispatch.py', service)
+
+
 if __name__ == "__main__":
     unittest.main()
 

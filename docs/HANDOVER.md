@@ -651,3 +651,26 @@ Pitfall recorded in `docs/POOL-OPERATIONS.md`: never `pkill -x openvpn` to clean
 up probe children — all network namespaces share one PID namespace, so the
 first parallel sweep killed 52 in-flight tunnels of other workers and turned
 verified nodes into failed. Terminate only the `Popen` child you own.
+
+### Field note: the jsDelivr mirror is dispatched by the origin host (2026-12-16)
+
+GitHub's scheduled workflows do not fire in `skykov/gate-pool`, so the mirror
+went stale after the last manual dispatch (2026-12-15T22:05:46Z): the origin
+published new commits whose `pool-<data_commit>` tags did not exist, and the
+jsDelivr branch URL served day-old bytes that still reason the client's digest
+validation (`VPN Gate directory has an invalid schema or checksum`).
+
+Fix: the origin host now dispatches the mirror itself. `mirror_dispatch.py`
+(root, `/etc/gate-pool-mirror.token` 0600) reads
+`/srv/gate-dist/vpngate/pool/latest.json`, checks the mirror's
+`git/ref/tags/pool-<commit>`, and only on 404 POSTs a `sync.yml` dispatch;
+`gate-pool-mirror.timer` runs at `*:2/10`, a minute after `gate-pool.service`
+(`*:0/10`). Files live in `tool/gate_pool/` with guards in
+`tool/tests/test_gate_pool_tooling.py`.
+
+Verified 2026-12-16 08:31Z: dispatch run 49754109256 tagged the mirror at
+`pool-17f4afd2…`; the five jsDelivr hosts' tag URLs returned the manifest's
+digests (countries 1189 B 5a1c7d72…, servers 279817 B fd063859…), and the engine
+pipe probe from a host where the raw origin times out finished
+`stage=complete` via `primary_cdn`: 264 nodes, verified 158 / unknown 5 /
+failed 101, 68 fresh verified within 15 minutes.

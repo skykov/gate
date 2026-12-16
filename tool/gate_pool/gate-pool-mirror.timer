@@ -1,0 +1,10 @@
+[Unit]
+Description=Dispatch the gate-pool mirror sync when the published commit is not tagged
+
+[Timer]
+OnCalendar=*:2/10
+Persistent=true
+RandomizedDelaySec=15
+
+[Install]
+WantedBy=timers.target

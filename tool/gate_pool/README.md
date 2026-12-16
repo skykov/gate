@@ -54,12 +54,31 @@ and cut the machine off. Forwarding has to be inserted at the top of the
 `FORWARD` chain (`iptables -I FORWARD 1 ...`) because the Oracle image ships a
 trailing `REJECT` that a plain append would sit behind.
 
+## The jsDelivr mirror
+
+GitHub's scheduled workflows do not fire in `skykov/gate-pool`, so the mirror
+(`https://cdn.jsdelivr.net/gh/skykov/gate-pool@pool-<data_commit>/pool/...`, the
+fallback the client races when the origin is slow) goes stale on its own. The
+origin host therefore dispatches that repository's `sync.yml` itself:
+
+```
+mirror_dispatch.py     # reads /srv/gate-dist/vpngate/pool/latest.json
+```
+
+It looks up the tag `pool-<data_commit>` on the mirror. Tag present → nothing to
+do. Tag missing (404) → `POST .../actions/workflows/sync.yml/dispatches`. The
+token lives in `/etc/gate-pool-mirror.token` (root, 0600). Until the workflow
+finishes, the client's pinned jsDelivr read is a 404 and it falls back to the
+origin — the branch URL is never trusted on its own because its bytes must
+still match the digest `latest.json` names.
+
 ## Units
 
 | file | runs as | schedule |
 | --- | --- | --- |
 | `gate-pool.service` + `.timer` | `www-data` | every ten minutes (`*:0/10`) |
 | `gate-pool-probe.service` + `.timer` | `root` | the whole pool every ten minutes (`*:5/10`) |
+| `gate-pool-mirror.service` + `.timer` | `root` | ten minutes at `*:2/10`, one minute after the pool sync |
 
 `serve.py` is the static host in front of the tree. It marks `/files/` and
 `/vpngate/pool/configs/` immutable and everything else `no-store`, so a client

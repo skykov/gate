@@ -58,8 +58,25 @@ sudo -n journalctl -u gate-pool-probe.service -n 20 --no-pager
 - 清单里的 `files` 只列 `pool/servers.json` 与 `pool/countries.json`。把每个配置也列进去
   会把索引撑破客户端的 64 KiB 上限。
 
+## 镜像同步（jsDelivr 回退链）
+
+- 镜像 `skykov/gate-pool` 的 GitHub schedule 不触发（实测该仓库 schedule 从不跑），
+  所以源站 VPS 自己按需派发：`gate-pool-mirror.timer` 在每 10 分钟的 `*:2/10` 跑
+  `tool/gate_pool/mirror_dispatch.py`，读 `/srv/gate-dist/vpngate/pool/latest.json` 的
+  `data_commit`，查镜像 tag `pool-<commit>`；404 就
+  `POST /repos/skykov/gate-pool/actions/workflows/sync.yml/dispatches`（ref `main`）。
+  tag 已存在则什么都不做。口令放 `/etc/gate-pool-mirror.token`（root 0600）。
+- 镜像落后时的客户端回退链：raw origin 固定提交地址 → 5 个 jsDelivr host 的
+  `@pool-<commit>` tag → 都失败才请求无版本 branch（内容仍须匹配 manifest 摘要）。
+  2026-12-16 16:25Z 复现：branch 的 `countries.json` 是前一天缓存的 1134 B（sha
+  `559ea0b6…`），而 manifest 要 1189 B（sha `f1e52fea…`），于是客户端记
+  `VPN Gate directory has an invalid schema or checksum`。派发修复后同 commit
+  的 tag 路径 5 host 全 200 且 sha 匹配；引擎管道探针 `.tmp\pipeprobe_gate2.py`
+  从本机（raw 超时）走 CDN tag 成功 `stage=complete`，264 条节点 verified 158 /
+  unknown 5 / failed 101，15 分钟内新鲜 verified 68。
+
 ## 已知边界
 
-- 镜像 `skykov/gate-pool` 的定时器在 GitHub 上不触发（那个仓库的 schedule 从不跑），
-  所以镜像只在我们手动 `workflow_dispatch` 时同步；客户端拿不到 tag 时会退回 origin。
+- 若 GitHub Actions 派发后在 origin 下一次发布前还没跑完，新 commit 的 tag 会缺失，
+  此时客户端只有 raw origin 可用；镜像 tag 是在 workflow 成功结束后才出现。
 - 探针只验证「能开隧道 + 能发一次 HTTPS」，不代表带宽与稳定性。
