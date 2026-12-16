@@ -1174,7 +1174,7 @@ void main() {
         expect(requestTimeoutForPayload(27), const Duration(seconds: 1415));
         expect(requestTimeoutForPayload(23), const Duration(seconds: 240));
         expect(requestTimeoutForPayload(26), const Duration(seconds: 180));
-        expect(requestTimeoutForPayload(20), const Duration(seconds: 20));
+        expect(requestTimeoutForPayload(20), const Duration(seconds: 45));
         expect(requestTimeoutForPayload(21), const Duration(seconds: 15));
         expect(requestTimeoutForPayload(22), const Duration(seconds: 30));
         expect(requestTimeoutForPayload(34), const Duration(seconds: 90));

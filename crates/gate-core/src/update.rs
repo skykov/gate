@@ -301,8 +301,17 @@ fn is_manifest_asset(endpoint: &str) -> bool {
 /// The distribution host is the only source of updates: a second host would
 /// cost the user the sum of both timeouts whenever either one is unreachable,
 /// and a mirror that lags behind the checklist can hand out an older build.
+/// The same host is asked once more when the connection itself fails: an edge
+/// that drops a TLS handshake answers the next attempt, and the manifest is a
+/// tiny read-only document.
 async fn fetch_manifest(client: &Client, endpoint: &str) -> Result<Vec<u8>, UpdateError> {
-    fetch_bounded(client, endpoint, MAX_RELEASE_MANIFEST_BYTES).await
+    match fetch_bounded(client, endpoint, MAX_RELEASE_MANIFEST_BYTES).await {
+        Ok(bytes) => Ok(bytes),
+        Err(UpdateError::Request(error)) if error.is_connect() || error.is_timeout() => {
+            fetch_bounded(client, endpoint, MAX_RELEASE_MANIFEST_BYTES).await
+        }
+        Err(error) => Err(error),
+    }
 }
 
 /// Release notes link for a manifest that carries none of its own.

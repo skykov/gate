@@ -43,6 +43,18 @@ class UpdateCheckerProxyTest(unittest.TestCase):
         self.assertIsNotNone(builder, "the VPN Gate directory client builder moved")
         self.assertIn(".no_proxy()", builder.group("tail"))
 
+    def test_the_manifest_fetch_asks_the_same_host_once_more(self) -> None:
+        source = UPDATE.read_text(encoding="utf-8")
+        fetch = re.search(r"async fn fetch_manifest\(.*?\n\}\n", source, re.S)
+        self.assertIsNotNone(fetch, "fetch_manifest is missing from update.rs")
+        body = fetch.group(0)
+        self.assertIn("error.is_connect() || error.is_timeout()", body)
+        self.assertGreaterEqual(
+            body.count("fetch_bounded("),
+            2,
+            "a failed TLS handshake to the distribution edge should get one more attempt",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

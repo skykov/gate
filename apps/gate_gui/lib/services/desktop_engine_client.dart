@@ -1551,7 +1551,9 @@ Duration requestTimeoutForPayload(int payloadField) {
       // returning. Keep that cleanup outside the registration HTTP budget.
       return identityRegistrationTimeout + const Duration(seconds: 60);
     case 20:
-      return const Duration(seconds: 20);
+      // The update check asks the distribution host twice when a TLS
+      // handshake fails, so the bound covers two full 15-second attempts.
+      return const Duration(seconds: 45);
     case 21:
       return const Duration(seconds: 15);
     case 22:
