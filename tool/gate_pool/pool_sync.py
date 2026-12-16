@@ -42,7 +42,8 @@ MAX_SERVERS = 5000
 MAX_CONFIG_BYTES = 128 * 1024
 MAX_DIRECTORY_BYTES = 16 * 1024 * 1024
 MAX_SAFE_INTEGER = 9_007_199_254_740_991
-RETENTION_DAYS = 7
+RETENTION_DAYS = 2
+UNPROVEN_RETENTION_HOURS = 6
 KEEP_UNREFERENCED_CONFIGS = 200
 # Probing. A node answers an OpenVPN control-channel handshake only when the
 # server really is up and reachable from here; silence is not proof of death,
@@ -358,11 +359,19 @@ def merge(rows, nodes, fetched_at: str):
         configs[digest] = encoded
 
     horizon = time.time() - RETENTION_DAYS * 86400
+    unproven = time.time() - UNPROVEN_RETENTION_HOURS * 3600
     for key, entry in list(nodes.items()):
         if key in present:
             continue
         entry["present_in_latest_source"] = False
-        if epoch_of(entry.get("last_seen_at")) < horizon:
+        gone_since = epoch_of(entry.get("last_seen_at"))
+        if gone_since < horizon:
+            del nodes[key]
+            continue
+        # A node that vanished and never passed a tunnel test is dead weight:
+        # it only fills the list with entries the client shows as unknown.
+        probe = entry.get("vpn_probe") or {}
+        if probe.get("status") != "verified" and gone_since < unproven:
             del nodes[key]
     return configs
 

@@ -69,3 +69,12 @@ class ProbeBatchTest(unittest.TestCase):
         service = (ROOT / 'tool' / 'gate_pool' / 'gate-pool-probe.service').read_text(encoding='utf-8')
         self.assertIn('TimeoutStartSec=1200', service)
 
+class RetentionTest(unittest.TestCase):
+    def test_unproven_nodes_are_dropped_long_before_proven_ones(self):
+        source = (ROOT / 'tool' / 'gate_pool' / 'pool_sync.py').read_text(encoding='utf-8')
+        self.assertIn('RETENTION_DAYS = 2', source)
+        self.assertIn('UNPROVEN_RETENTION_HOURS = 6', source)
+        body = source.split('UNPROVEN_RETENTION_HOURS * 3600', 1)[1]
+        self.assertIn('probe.get("status") != "verified"', body)
+        self.assertIn('gone_since < unproven', body)
+
