@@ -12,7 +12,7 @@ use std::time::Duration;
 
 use futures::StreamExt;
 use reqwest::{
-    Client, StatusCode,
+    Client, ClientBuilder, StatusCode,
     dns::{Addrs, Name, Resolve, Resolving},
     header::{ACCEPT, HeaderMap, HeaderValue, USER_AGENT},
     redirect::Policy,
@@ -39,6 +39,10 @@ const MAX_RELEASE_RESPONSE_BYTES: u64 = 512 * 1024;
 const MAX_RELEASE_MANIFEST_BYTES: u64 = 64 * 1024;
 const MAX_UPDATE_PACKAGE_BYTES: u64 = 512 * 1024 * 1024;
 const RELEASE_MANIFEST_NAME: &str = "release-manifest.json";
+/// One attempt has to answer inside this budget: a stalled TLS handshake is a
+/// miss, not a reason to wait for the next attempt to start.
+const UPDATE_CONNECT_TIMEOUT: Duration = Duration::from_secs(5);
+const UPDATE_REQUEST_TIMEOUT: Duration = Duration::from_secs(10);
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 pub struct UpdateInfo {
@@ -149,6 +153,7 @@ fn current_update_target() -> Option<UpdateTarget> {
 #[derive(Debug, Clone)]
 pub struct UpdateChecker {
     client: Client,
+    proxy_client: Client,
     endpoint: String,
 }
 
@@ -186,30 +191,22 @@ impl UpdateChecker {
             HeaderValue::from_static(concat!("Gate/", env!("CARGO_PKG_VERSION"), " update-check")),
         );
         headers.insert(ACCEPT, HeaderValue::from_static("application/json"));
-        let client = Client::builder()
-            // The manifest is fetched straight from the distribution host. An
-            // ambient HTTPS_PROXY/HTTP_PROXY variable (left behind by another
-            // tool, or pointing at a port nothing listens on) must not turn a
-            // reachable update endpoint into a network error. The VPN Gate
-            // directory client makes the same choice.
+        // The manifest is fetched straight from the distribution host first.
+        // An ambient HTTPS_PROXY/HTTP_PROXY variable (left behind by another
+        // tool, or pointing at a port nothing listens on) must not turn a
+        // reachable update endpoint into a network error. The VPN Gate
+        // directory client makes the same choice.
+        let client = update_client_builder(headers.clone())
             .no_proxy()
             .dns_resolver(Arc::new(Ipv4FirstResolver))
-            .default_headers(headers)
-            .connect_timeout(Duration::from_secs(8))
-            .timeout(Duration::from_secs(15))
-            .redirect(Policy::custom(|attempt| {
-                if attempt.previous().len() >= 5 {
-                    return attempt.error("the update request exceeded the redirect limit");
-                }
-                if approved_update_url(attempt.url()) {
-                    attempt.follow()
-                } else {
-                    attempt.error("the update request redirected outside the approved update hosts")
-                }
-            }))
             .build()?;
+        // When the direct path stalls, the proxy the machine already routes
+        // through (an HTTPS_PROXY or the Windows system proxy) may still reach
+        // the host. This second client is the same checker without `.no_proxy()`.
+        let proxy_client = update_client_builder(headers).build()?;
         Ok(Self {
             client,
+            proxy_client,
             endpoint: UPDATE_ENDPOINT.to_owned(),
         })
     }
@@ -261,7 +258,23 @@ impl UpdateChecker {
         &self,
         current: ComparableVersion,
     ) -> Result<UpdateInfo, UpdateError> {
-        let bytes = fetch_manifest(&self.client, &self.endpoint).await?;
+        // The direct client is tried first (twice, see `fetch_manifest`). A
+        // machine whose route to the host is blocked or flapping can still
+        // reach it through the proxy it already exports, so one more attempt
+        // goes through `proxy_client` before the direct error is reported.
+        let bytes = match fetch_manifest(&self.client, &self.endpoint).await {
+            Ok(bytes) => bytes,
+            Err(direct) => match fetch_bounded(
+                &self.proxy_client,
+                &self.endpoint,
+                MAX_RELEASE_MANIFEST_BYTES,
+            )
+            .await
+            {
+                Ok(bytes) => bytes,
+                Err(_) => return Err(direct),
+            },
+        };
         let manifest: ServerManifest = serde_json::from_slice(&bytes)?;
         let version = parse_version(&manifest.version)?;
         if version <= current {
@@ -288,6 +301,25 @@ impl UpdateChecker {
             package,
         })
     }
+}
+
+/// The parts every update client shares: headers, the per-attempt timeouts
+/// and the redirect policy that only follows approved update hosts.
+fn update_client_builder(headers: HeaderMap) -> ClientBuilder {
+    Client::builder()
+        .default_headers(headers)
+        .connect_timeout(UPDATE_CONNECT_TIMEOUT)
+        .timeout(UPDATE_REQUEST_TIMEOUT)
+        .redirect(Policy::custom(|attempt| {
+            if attempt.previous().len() >= 5 {
+                return attempt.error("the update request exceeded the redirect limit");
+            }
+            if approved_update_url(attempt.url()) {
+                attempt.follow()
+            } else {
+                attempt.error("the update request redirected outside the approved update hosts")
+            }
+        }))
 }
 
 fn approved_update_url(url: &reqwest::Url) -> bool {
@@ -337,7 +369,9 @@ fn is_manifest_asset(endpoint: &str) -> bool {
 async fn fetch_manifest(client: &Client, endpoint: &str) -> Result<Vec<u8>, UpdateError> {
     match fetch_bounded(client, endpoint, MAX_RELEASE_MANIFEST_BYTES).await {
         Ok(bytes) => Ok(bytes),
-        Err(UpdateError::Request(error)) if error.is_connect() || error.is_timeout() => {
+        Err(UpdateError::Request(error))
+            if error.is_connect() || error.is_timeout() || error.is_body() =>
+        {
             fetch_bounded(client, endpoint, MAX_RELEASE_MANIFEST_BYTES).await
         }
         Err(error) => Err(error),

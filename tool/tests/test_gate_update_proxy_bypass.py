@@ -1,12 +1,16 @@
-"""The update checker has to reach the distribution host on its own.
+"""The update checker has to reach the distribution host by every route the
+machine offers.
 
 reqwest enables the ambient proxy configuration by default
 (`auto_sys_proxy`), so a user-level `HTTPS_PROXY`/`HTTP_PROXY` left behind by
 another tool -- or pointing at a local port nothing listens on any more --
 silently turns `https://dl.903333.xyz/latest.json` into a network error and
-the check reports `UPDATE_CHECK_NETWORK`. The VPN Gate directory client
-already builds its client with `.no_proxy()`; this guard keeps the update
-checker on the same footing. Nothing at compile time holds the two together.
+the check reports `UPDATE_CHECK_NETWORK`. The direct client is therefore
+built with `.no_proxy()` (as the VPN Gate directory client already is). The
+direct route itself can stall (a dead IPv6 edge answers the TCP handshake and
+then goes silent), so the same manifest is then requested once more through
+the proxy the machine already exports. Nothing at compile time holds the
+three pieces together.
 """
 
 from __future__ import annotations
@@ -21,6 +25,15 @@ VPNGATE_DOWNLOAD = ROOT / "crates/gate-core/src/vpngate/download.rs"
 
 NEW_BODY = re.compile(r"pub fn new\(\) -> Result<Self, UpdateError> \{(?P<body>.*?)\n    \}", re.S)
 BUILDER = re.compile(r"Client::builder\(\)(?P<tail>.*?)\.build\(\)", re.S)
+DIRECT_CLIENT = re.compile(
+    r"let client = update_client_builder\(headers\.clone\(\)\)(?P<tail>.*?)\.build\(\)", re.S
+)
+PROXY_CLIENT = re.compile(
+    r"let proxy_client = update_client_builder\(headers\)(?P<tail>.*?)\.build\(\)", re.S
+)
+SHARED_BUILDER = re.compile(
+    r"fn update_client_builder\(headers: HeaderMap\) -> ClientBuilder \{(?P<body>.*?)\n\}\n", re.S
+)
 
 
 class UpdateCheckerProxyTest(unittest.TestCase):
@@ -28,8 +41,8 @@ class UpdateCheckerProxyTest(unittest.TestCase):
         source = UPDATE.read_text(encoding="utf-8")
         new = NEW_BODY.search(source)
         self.assertIsNotNone(new, "UpdateChecker::new() is missing from update.rs")
-        builder = BUILDER.search(new.group("body"))
-        self.assertIsNotNone(builder, "UpdateChecker::new() no longer builds a reqwest client")
+        builder = DIRECT_CLIENT.search(new.group("body"))
+        self.assertIsNotNone(builder, "UpdateChecker::new() no longer builds its direct client")
         self.assertIn(
             ".no_proxy()",
             builder.group("tail"),
@@ -43,6 +56,44 @@ class UpdateCheckerProxyTest(unittest.TestCase):
         )
         self.assertIn("impl Resolve for Ipv4FirstResolver", source)
 
+    def test_the_second_client_keeps_the_ambient_proxy(self) -> None:
+        source = UPDATE.read_text(encoding="utf-8")
+        new = NEW_BODY.search(source)
+        self.assertIsNotNone(new)
+        fallback = PROXY_CLIENT.search(new.group("body"))
+        self.assertIsNotNone(
+            fallback,
+            "UpdateChecker::new() no longer builds the proxy fallback client",
+        )
+        self.assertNotIn(
+            ".no_proxy()",
+            fallback.group("tail"),
+            "the fallback client must keep the proxy the machine exports",
+        )
+
+    def test_the_shared_builder_keeps_the_timeouts_and_redirect_policy(self) -> None:
+        source = UPDATE.read_text(encoding="utf-8")
+        shared = SHARED_BUILDER.search(source)
+        self.assertIsNotNone(shared, "update_client_builder is missing from update.rs")
+        body = shared.group("body")
+        for anchor in (
+            ".connect_timeout(UPDATE_CONNECT_TIMEOUT)",
+            ".timeout(UPDATE_REQUEST_TIMEOUT)",
+            "approved_update_url(attempt.url())",
+        ):
+            self.assertIn(anchor, body)
+        self.assertIn("const UPDATE_CONNECT_TIMEOUT: Duration = Duration::from_secs(5);", source)
+        self.assertIn("const UPDATE_REQUEST_TIMEOUT: Duration = Duration::from_secs(10);", source)
+
+    def test_a_failed_direct_check_falls_back_to_the_ambient_proxy(self) -> None:
+        source = UPDATE.read_text(encoding="utf-8")
+        check = re.search(r"async fn check_manifest\(.*?\n    \}\n", source, re.S)
+        self.assertIsNotNone(check, "check_manifest is missing from update.rs")
+        body = check.group(0)
+        self.assertIn("fetch_manifest(&self.client, &self.endpoint)", body)
+        self.assertRegex(body, r"fetch_bounded\(\s*&self\.proxy_client,")
+        self.assertIn("Err(_) => return Err(direct)", body)
+
     def test_the_directory_client_keeps_the_same_choice(self) -> None:
         source = VPNGATE_DOWNLOAD.read_text(encoding="utf-8")
         builder = BUILDER.search(source)
@@ -54,7 +105,7 @@ class UpdateCheckerProxyTest(unittest.TestCase):
         fetch = re.search(r"async fn fetch_manifest\(.*?\n\}\n", source, re.S)
         self.assertIsNotNone(fetch, "fetch_manifest is missing from update.rs")
         body = fetch.group(0)
-        self.assertIn("error.is_connect() || error.is_timeout()", body)
+        self.assertIn("error.is_connect() || error.is_timeout() || error.is_body()", body)
         self.assertGreaterEqual(
             body.count("fetch_bounded("),
             2,
