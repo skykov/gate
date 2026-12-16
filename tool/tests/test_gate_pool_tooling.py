@@ -78,3 +78,12 @@ class RetentionTest(unittest.TestCase):
         self.assertIn('probe.get("status") != "verified"', body)
         self.assertIn('gone_since < unproven', body)
 
+class PinnedConfigCacheTest(unittest.TestCase):
+    def test_a_pinned_config_is_served_as_immutable(self):
+        source = (ROOT / 'tool' / 'gate_pool' / 'serve.py').read_text(encoding='utf-8')
+        self.assertIn('def _is_pinned_pool_config', source)
+        self.assertIn('return self._is_pinned_pool_config(path)', source)
+        body = source.split('def _is_pinned_pool_config', 1)[1]
+        self.assertIn('any(ch not in "0123456789abcdef" for ch in commit)', body)
+        self.assertIn('(pool, configs) != ("pool", "configs")', body)
+

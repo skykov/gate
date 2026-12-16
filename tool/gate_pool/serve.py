@@ -48,7 +48,26 @@ class Handler(http.server.SimpleHTTPRequestHandler):
             if not relative or "/" in relative or ".." in relative:
                 return False
             return os.path.isfile(os.path.join(ROOT, prefix.strip("/"), relative))
-        return False
+        return self._is_pinned_pool_config(path)
+
+    def _is_pinned_pool_config(self, path):
+        """``/vpngate/<commit>/pool/configs/<sha>.json`` is content addressed too.
+
+        A client that pinned a commit asks for the same bytes forever, so the
+        copy can be cached for a year even though it does not sit under the
+        live ``/vpngate/pool/configs/`` tree.
+        """
+        parts = path.strip("/").split("/")
+        if len(parts) != 5 or parts[0] != "vpngate":
+            return False
+        commit, pool, configs, name = parts[1], parts[2], parts[3], parts[4]
+        if len(commit) != 40 or any(ch not in "0123456789abcdef" for ch in commit):
+            return False
+        if (pool, configs) != ("pool", "configs"):
+            return False
+        if not name or ".." in name:
+            return False
+        return os.path.isfile(os.path.join(ROOT, "vpngate", commit, pool, configs, name))
 
     def log_message(self, fmt, *args):
         sys.stderr.write("%s %s\n" % (self.address_string(), fmt % args))
