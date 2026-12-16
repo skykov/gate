@@ -3269,7 +3269,7 @@ class AppController extends ChangeNotifier {
     required bool manual,
     required bool silent,
   }) async {
-    if (updateOperationActive || _clearing) return;
+    if (updateOperationActive || _clearing || _exitCleanup != null) return;
     final generation = ++_updateOperationGeneration;
     updatePhase = UpdateOperationPhase.checking;
     updateError = null;
@@ -3307,26 +3307,34 @@ class AppController extends ChangeNotifier {
       return;
     }
 
-    UpdateCheckResult? checked;
-    final success = await _run(() async {
+    // A manual check is a read-only request for the update card: its outcome
+    // (including a failure) stays in that card instead of raising the Home
+    // error banner, and it does not take the shared busy lock, so a slow
+    // answer leaves the connection control and the tray menu usable.
+    final UpdateCheckResult checked;
+    try {
       checked = await _engine.checkForUpdates(manual: manual);
-    }, affectsConnection: false);
-    if (success &&
-        checked != null &&
-        generation == _updateOperationGeneration) {
-      await _applyUpdateResult(checked!, generation);
+    } on Object catch (error, stack) {
       if (_disposed || generation != _updateOperationGeneration) return;
-      lastNotice = checked!.available
-          ? '${strings.get('update_available')} ${checked!.version ?? ''}'
-                .trim()
-          : strings.get('already_latest');
+      GuiLog.instance.record(
+        'updateCheck',
+        'manual check failed: $error',
+        stack: stack,
+      );
+      if (updatePhase == UpdateOperationPhase.checking) {
+        updateError = userFacingError(strings, error);
+        updatePhase = _updatePhaseAfterFailedCheck;
+      }
       _notifyListeners();
-    } else if (!_disposed &&
-        generation == _updateOperationGeneration &&
-        updatePhase == UpdateOperationPhase.checking) {
-      updatePhase = _updatePhaseAfterFailedCheck;
-      _notifyListeners();
+      return;
     }
+    if (_disposed || generation != _updateOperationGeneration) return;
+    await _applyUpdateResult(checked, generation);
+    if (_disposed || generation != _updateOperationGeneration) return;
+    lastNotice = checked.available
+        ? '${strings.get('update_available')} ${checked.version ?? ''}'.trim()
+        : strings.get('already_latest');
+    _notifyListeners();
   }
 
   Future<void> _applyUpdateResult(

@@ -229,4 +229,46 @@ void main() {
     expect(app.downloadedUpdatePath, isNotNull);
     expect(app.updateOperationActive, false);
   });
+
+  test(
+    'a failed manual check reports inside the update card, not on Home',
+    () async {
+      final engine = FakeEngineClient()
+        ..updateCheckError = const EngineException(
+          'UPDATE_CHECK_NETWORK',
+          'timed out',
+        );
+      final app = AppController(engine);
+      addTearDown(app.dispose);
+
+      await app.checkForUpdates();
+
+      expect(app.lastError, isNull);
+      expect(app.updateError, app.strings.get('update_check_network'));
+      expect(app.updatePhase, UpdateOperationPhase.idle);
+      expect(app.busy, isFalse);
+    },
+  );
+
+  test(
+    'an in-flight manual check leaves the connection control alone',
+    () async {
+      final engine = FakeEngineClient()
+        ..pendingUpdateCheck = Completer<UpdateCheckResult>();
+      final app = AppController(engine);
+      addTearDown(app.dispose);
+
+      final checking = app.checkForUpdates();
+      await Future<void>.delayed(Duration.zero);
+
+      expect(app.updatePhase, UpdateOperationPhase.checking);
+      expect(app.busy, isFalse);
+      expect(app.connectionActionEnabled, isTrue);
+
+      engine.pendingUpdateCheck!.complete(const UpdateCheckResult.current());
+      await checking;
+      expect(app.updatePhase, UpdateOperationPhase.idle);
+      expect(app.lastError, isNull);
+    },
+  );
 }
