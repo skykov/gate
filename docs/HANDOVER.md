@@ -559,3 +559,48 @@ match, notes 4,187 B, pool commit `dd6ad8f0…` 289 nodes. Full evidence in
 `D:\DSH_Desktop_Work\_release\gate-1.0.31\public-verification.txt`.
 
 Still unverified: installing the Setup elevated and completing a real connection.
+
+## 1.0.32 — cloud builds sign their payload and pin the Agent signer
+
+1.0.30 and 1.0.31 fixed the installer, but the Agent service they registered
+still never came up. The reason was in the payload, not the installer:
+`crates/gate-agent/src/windows/auth.rs` (`signer.is_none()` on a release build
+yields `InvalidPolicy("a pinned signer fingerprint is required")`), while cloud
+builds signed nothing at all; `gate-engine` starts the service with a bare
+`StartServiceW` and does not spawn the agent itself, so the service exited at
+once. `gate-update`'s `verify_signer_if_signed` already skips unsigned helpers,
+which is why nothing else complained.
+
+Cloud builds now sign with Gate's own self-signed identity — CN `Gate Cloud
+Build`, SHA-256 fingerprint
+`CF4D1EDF832FE31EF40C6B8D370255290530D2646015D01BA133B5A95ACE52AF`, valid to
+2029-12-16. In `.github/workflows/gate-build.yml` the Windows job imports the
+PFX from the `WINDOWS_SIGNING_PFX_BASE64` / `WINDOWS_SIGNING_PFX_PASSWORD`
+secrets, refuses to continue unless the certificate fingerprint equals the
+`WINDOWS_SIGNER_SHA256` variable, signs every `.exe`/`.dll` in the Release
+folder with `signtool` (wintun.dll keeps WireGuard's upstream signature), and
+verifies each one with `tool/verify_windows_authenticode.ps1
+-AllowPinnedUntrustedRoot`. `packaging/windows/gate.iss` takes the fingerprint
+through the `SignerSha256` define and writes `binPath`
+`--service --signer-sha256 <fingerprint>`; `ISCC /DSignerSha256=…` is passed in
+the same job. `tool/tests/test_gate_installer_service.py` gained
+`TheServiceUnderstandsTheSignedEngine`, which fails the build if the define,
+the flag, the workflow's three env names, the wintun exclusion or the verify
+step ever go missing. Rotation (three years): new cert → upload the two secrets →
+set the variable → the next build re-signs; nothing in the source needs editing.
+
+Build run `49719992848` (head `49a2730`) four jobs green. Local signature check
+on the downloaded zip: `Gate.exe`, `gate-engine.exe`, `gate-agent.exe`,
+`gate-uninstall.exe`, `gate-update.exe`, `flutter_windows.dll` all carry
+CN=Gate Cloud Build and the certificate RawData hash equals the pinned
+fingerprint; `wintun.dll` is Valid, CN=WireGuard LLC. Release `484291313`
+(`https://github.com/skykov/gate-dist/releases/tag/v1.0.32`), deployed and
+verified from the origin: latest.json 1.0.32, zip/apk sha match, notes 4,231 B
+listing the signer change, `/geo/cn.dat` 200. The 1.0.32 bump also fixed
+`apps/gate_gui/pubspec.yaml`, which had been stuck at `+29`.
+
+Still unverified: an elevated Setup install on a clean machine with the service
+staying Running and a real connection through the GUI. Also: the origin root
+filesystem was at 96% after the pre-deploy backup copy — old release files and
+the `gate-1.0.30`/`gate-1.0.31` backups are waiting for the owner's go-ahead.
+Full evidence in `D:\DSH_Desktop_Work\_release\gate-1.0.32\public-verification.txt`.
