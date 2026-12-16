@@ -516,3 +516,25 @@ Details, the one-command remedy for existing installs, and the planned
 `[Run]`/`[UninstallRun]` change live in `docs/WINDOWS-AGENT-SERVICE.md`. The fix is
 intentionally not applied yet: no Inno compiler on the build host, so the script
 cannot be compiled before it ships.
+
+## 1.0.30 — the Setup installer now registers the agent service
+
+Round three of the unattended night. The Setup installer shipped a real defect:
+`packaging/windows/gate.iss` never created the demand-start `GateAgent` service,
+and `crates/gate-engine/src/windows_agent.rs` refuses to talk to the agent
+without it (`the Gate Agent service is not installed`), so every Setup install
+could never connect. The MSI path was fine, which is why this survived until now.
+
+`gate.iss` now mirrors the MSI exactly — same name, same `--service` argument,
+same display name, same description, same SDDL
+(`D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;BA)(A;;CCLCDSWR;;;IU)`),
+and `[UninstallRun]` stops then deletes the registration so it cannot outlive the
+binaries. `tool/tests/test_gate_installer_service.py` fails the build if the two
+installers ever disagree again, and the Windows job compiles `gate.iss` with
+`ISCC` on every run, so a broken script fails here rather than on a customer's
+machine.
+
+Still unverified: whether the installed service actually starts the engine and
+carries a real connection. That needs an elevated install on a machine someone is
+sitting at. The manual remedy for an existing install is in
+`docs/WINDOWS-AGENT-SERVICE.md` (`sc create` / `sc description` / `sc start`).
