@@ -538,3 +538,24 @@ Still unverified: whether the installed service actually starts the engine and
 carries a real connection. That needs an elevated install on a machine someone is
 sitting at. The manual remedy for an existing install is in
 `docs/WINDOWS-AGENT-SERVICE.md` (`sc create` / `sc description` / `sc start`).
+
+## 1.0.31 — the Setup installer now copies the MSI SDDL verbatim
+
+1.0.30's `gate.iss` carried a hand-expanded SDDL
+(`D:(A;;CCDCLCSWRPWPDTLOCRSDRCWDWO;;;SY)…(A;;CCLCDSWR;;;IU)`) whose bits did not
+match the MSI's `PermissionEx` mask
+(`D:P(A;;0xF01FF;;;SY)(A;;0xF01FF;;;BA)(A;;0x14;;;IU)`); a standard-user connect
+would have failed with access denied. 1.0.31 changes `sdset` to the exact MSI
+string and tightens `tool/tests/test_gate_installer_service.py` to read the
+`Sddl` and `ServiceInstall Description` attributes out of `Gate.wxs` and require
+those exact strings in `gate.iss`.
+
+Build run `49712230128` (head `b1882ec`) four jobs green; the Windows job (id
+`153135299308`) log shows `Successful compile (15.703 sec). Resulting Setup
+program filename is: D:\a\gate\gate\dist\Gate-Setup-1.0.31-x64.exe`.
+Release `484245136` (`https://github.com/skykov/gate-dist/releases/tag/v1.0.31`),
+deployed to the origin, verified from the host: latest.json 1.0.31, zip/apk sha
+match, notes 4,187 B, pool commit `dd6ad8f0…` 289 nodes. Full evidence in
+`D:\DSH_Desktop_Work\_release\gate-1.0.31\public-verification.txt`.
+
+Still unverified: installing the Setup elevated and completing a real connection.
