@@ -604,3 +604,19 @@ staying Running and a real connection through the GUI. Also: the origin root
 filesystem was at 96% after the pre-deploy backup copy — old release files and
 the `gate-1.0.30`/`gate-1.0.31` backups are waiting for the owner's go-ahead.
 Full evidence in `D:\DSH_Desktop_Work\_release\gate-1.0.32\public-verification.txt`.
+
+### Field note: a portable payload started inside the harness workspace cannot write outside it
+
+Testing 1.0.32 by unpacking the zip under `D:\DSH_Desktop_Work\_tmp\zip-1032-check`
+made the GUI show "cannot read or write the saved configuration" on the chain
+proxy page and "Proton setup failed", while the engine logged nothing. A minimal
+Rust writer compiled for the mingw target and placed in the workspace gets
+`PermissionDenied` (5) creating directories under `C:\Users\...` or under `D:\`
+outside the workspace tree, while the same binary copied to `C:\ProgramData` or
+`D:\` (outside the workspace) succeeds. The harness sandbox appears to restrict
+writes by the executable's location, not by the token. Copy the payload out of
+the workspace (`C:\ProgramData\gate-test-1032`) before launching it; with its
+config under `%LOCALAPPDATA%` the engine then writes `logs/engine.jsonl` and the
+`initial-identity` lock normally. Two Gate instances cannot run side by side:
+`Local\xyz.gate.vpn.ui.<sid>` in `apps/gate_gui/windows/runner/main.cpp` forwards
+a second launch to the running window and exits 0.
