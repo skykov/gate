@@ -122,18 +122,24 @@ impl UserSystemProxyGuard {
             return Ok(());
         }
         let key = Key::open()?;
-        let result = key.write(&self.previous);
+        // Only a completed write counts as restored: if it fails the guard
+        // stays armed so Drop (or the next shutdown) tries again instead of
+        // leaving the user pointed at a listener that is about to stop.
+        key.write(&self.previous)?;
         self.restored = true;
-        let notified = notify_settings_changed();
-        result?;
-        notified
+        notify_settings_changed()
     }
 }
 
 impl Drop for UserSystemProxyGuard {
     fn drop(&mut self) {
         // Dropping the guard is the last chance to leave the machine usable.
-        let _ = self.shutdown();
+        if let Err(error) = self.shutdown() {
+            tracing::warn!(
+                error = %error,
+                "could not restore the previous Windows proxy settings"
+            );
+        }
     }
 }
 

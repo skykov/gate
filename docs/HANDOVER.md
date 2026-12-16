@@ -713,6 +713,15 @@ the exact code and tests so later rounds do not rebuild them by guesswork.
    - Current-user proxy takeover (no Agent service installed) lives in
      `crates/gate-engine/src/system_proxy_user.rs` with its pre-takeover
      snapshot restored on disconnect and on the next start.
+   - All Agent-path startup failures funnel through `fail_startup`
+     (`windows_agent.rs:2922`) -> `abort_startup` (`:2953`) -> `rollback_startup`
+     (`:2823`), 13 call sites; `AgentSystemProxyGuard::shutdown_with_timeout`
+     (`:1456`) sets `cleanup_confirmed` only after a Restore reply/readback.
+   - Fixed 2026-12-16: `UserSystemProxyGuard::shutdown` (`system_proxy_user.rs:120`)
+     set `restored = true` before checking `key.write(&self.previous)`, so a
+     failed restore silently turned the Drop retry into a no-op. The flag is
+     now set only after a successful write, and `Drop` logs a warning when the
+     restore fails instead of discarding the error.
 
 3. Quality-trace sampling and drawing
    - Source: `crates/gate-transport/src/network_quality.rs:18 SAMPLE_INTERVAL =
