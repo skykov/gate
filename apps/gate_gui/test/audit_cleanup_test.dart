@@ -271,4 +271,24 @@ void main() {
       expect(app.lastError, isNull);
     },
   );
+
+  test('a failed install keeps its message in the update card', () async {
+    final engine = FakeEngineClient()
+      ..installUpdateError = const EngineException(
+        'UPDATE_INSTALL_LAUNCH_FAILED',
+        'launch failed',
+      );
+    final app = AppController(engine)
+      ..updateResult = available
+      ..downloadedUpdatePath = 'test-update.msi'
+      ..updatePhase = UpdateOperationPhase.ready;
+    addTearDown(app.dispose);
+
+    await app.installDownloadedUpdate();
+
+    expect(app.updatePhase, UpdateOperationPhase.available);
+    expect(app.updateError, isNotNull);
+    expect(app.lastError, isNull);
+    expect(app.downloadedUpdatePath, isNull);
+  });
 }

@@ -2829,7 +2829,12 @@ class AppController extends ChangeNotifier {
       );
     }, affectsConnection: false);
     if (!success && !_disposed && generation == _updateOperationGeneration) {
-      updateError = lastError;
+      // The install failure belongs to the update card. `_run` already
+      // published it as `lastError`, so move the message into the card
+      // instead of showing the same banner on Home and in Settings.
+      final failure = lastError;
+      lastError = null;
+      updateError = failure;
       if (package.platform == 'linux') {
         // Linux authorization cancellation, a busy package manager or a
         // read-only AppImage location can be retried with the verified file.
