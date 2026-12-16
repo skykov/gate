@@ -358,7 +358,7 @@ const Map<String, String> kThCatalog = <String, String>{
       'ตรวจสอบปัญหาการเชื่อมต่อ ส่งออกบันทึก และจัดการข้อมูลในเครื่อง',
   'engine_status': 'ข้อมูลการเชื่อมต่อ',
   'version': 'เวอร์ชัน',
-  'app_version': 'Gate 1.0.34',
+  'app_version': 'Gate 1.0.35',
   'logs': 'บันทึกในเครื่อง',
   'export_diagnostics': 'ส่งออกชุดข้อมูลวินิจฉัย',
   'diagnostics_saved': 'บันทึกชุดข้อมูลวินิจฉัยไปที่',
