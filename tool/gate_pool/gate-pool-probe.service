@@ -9,4 +9,4 @@ User=root
 ExecStart=/usr/bin/python3 /opt/gate-pool/vpn_probe.py
 Nice=10
 IOSchedulingClass=idle
-TimeoutStartSec=1200
+TimeoutStartSec=1800

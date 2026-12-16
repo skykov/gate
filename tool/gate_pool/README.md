@@ -32,28 +32,34 @@ from the base64 payload, and the snapshot directory matching the live bytes.
 ## The remote check column is ours
 
 ```
-vpn_probe.py            # no --limit: the batch grows while the pool is uncoloured
+vpn_probe.py            # sweeps every listed node, one namespace per worker
 ```
 
-For each node it starts OpenVPN inside the `gateprobe` network namespace
-(`setup_probe_ns.sh` builds it), waits for the tunnel, then requests
-`https://1.1.1.1/` through it. Only a tunnel plus a certificate-validated HTTPS
-response counts as `verified`; failures record the stage (`openvpn` or `https`)
-and are retried once before being published, because a busy node is not a broken
-node. Results land in `/var/lib/gate-pool/vpn-probes.json` and reach the pool on
-the next `pool_sync.py` run.
+For each node it starts OpenVPN inside one of the `gateprobe*` network
+namespaces (`setup_probe_ns.sh gateprobe`, `gateprobe1`, …, one subnet and veth
+pair per namespace), waits for the tunnel, then requests `https://1.1.1.1/`
+through it. Only a tunnel plus a certificate-validated HTTPS response counts as
+`verified`; failures record the stage (`openvpn` or `https`) and are retried once
+before being published, because a busy node is not a broken node. Results land
+in `/var/lib/gate-pool/vpn-probes.json` and reach the pool on the next
+`pool_sync.py` run.
 
-The namespace is not decoration: an unnamespaced `openvpn` would take over the
-host's default route and cut the machine off. Forwarding has to be inserted at
-the top of the `FORWARD` chain (`iptables -I FORWARD 1 ...`) because the Oracle
-image ships a trailing `REJECT` that a plain append would sit behind.
+A pass covers up to `MAX_SWEEP` (200) listed nodes, least recently probed first,
+split round-robin across the namespaces that exist (up to four). The client
+shows a remote check as fresh for fifteen minutes, so the pass is sized to finish
+inside the ten-minute timer slot; every probe result is persisted as it lands, so
+a node stuck until the unit timeout costs only itself. The namespace is not
+decoration: an unnamespaced `openvpn` would take over the host's default route
+and cut the machine off. Forwarding has to be inserted at the top of the
+`FORWARD` chain (`iptables -I FORWARD 1 ...`) because the Oracle image ships a
+trailing `REJECT` that a plain append would sit behind.
 
 ## Units
 
 | file | runs as | schedule |
 | --- | --- | --- |
 | `gate-pool.service` + `.timer` | `www-data` | every ten minutes (`*:0/10`) |
-| `gate-pool-probe.service` + `.timer` | `root` | four nodes every ten minutes (`*:5/10`) |
+| `gate-pool-probe.service` + `.timer` | `root` | the whole pool every ten minutes (`*:5/10`) |
 
 `serve.py` is the static host in front of the tree. It marks `/files/` and
 `/vpngate/pool/configs/` immutable and everything else `no-store`, so a client

@@ -1,5 +1,5 @@
 [Unit]
-Description=Probe four Gate pool nodes every ten minutes
+Description=Probe the whole Gate pool every ten minutes
 
 [Timer]
 OnCalendar=*:05/10

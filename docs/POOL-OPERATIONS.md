@@ -27,16 +27,26 @@ sudo -n journalctl -u gate-pool-probe.service -n 20 --no-pager
 
 ## 探针怎么工作
 
-`vpn_probe.py` 会 `ip netns exec gateprobe` 起一个短命的 `openvpn --config`，隧道起来后
-在同一个命名空间里发一次 `https://api.ipify.org` 验证出口，成功即 `verified/connected`
+每轮把**当前清单里的全部节点**都测一遍（`MAX_SWEEP=200` 封顶，最久没测的排在前面）。
+每个 worker 是一个独立命名空间（`gateprobe`、`gateprobe1`…`gateprobe3`，`setup_probe_ns.sh <ns>`
+各自建一条 veth + 子网 + MASQUERADE 规则），`vpn_probe.py` 用线程池把候选按轮转切片并行探测。
+客户端把超过 15 分钟的远测结果当过期，所以一轮必须在一个 10 分钟定时槽内跑完：4 个命名空间下
+99 个节点实测约 3 分钟。每测完一个节点就原子写一次 `vpn-probes.json`，被 `TimeoutStartSec=1800`
+杀掉也只会丢在测的那一个。
+
+`vpn_probe.py` 会 `ip netns exec <ns>` 起一个短命的 `openvpn --config`，隧道起来后
+在同一个命名空间里发一次 `https://1.1.1.1/` 验证出口，成功即 `verified/connected`
 （附 `https_ms`），失败按阶段记 `failed/openvpn` 等。**不要给探针加
 `--auth-user-pass`**：实测加了之后原本能连的节点会被判 `AUTH_FAILED`。
 
-批量是自适应的：剩余未测多于 200 时一轮 24 个，多于 40 时 16 个，接近铺满时 8 个。
-一轮的耗时被 `TimeoutStartSec=1200` 兜住。
+命名空间由 `setup_probe_ns.sh <ns>` 建：`gateprobe` 是 `10.200.0.2/24` 走 `veth-p/veth-g`，
+`gateprobeN` 是 `10.(200+N).0.2/24` 走 `vpN/vgN`；转发在 `FORWARD` 链第 1、2 条放行双向，
+第 3 条 REJECT 兜底。4 个命名空间都要先各跑一次脚本建好（`sudo -n bash tool/gate_pool/setup_probe_ns.sh gateprobe1` 等），
+`vpn_probe.py` 启动时按实际存在的命名空间数分配 worker（只剩 1 个也能跑，只是慢）。
 
-命名空间由 `setup_probe_ns.sh` 建：`gateprobe` 里 `10.200.0.2/24` 走 `veth-p`，转发在
-`FORWARD` 链第 1、2 条放行双向，第 3 条 REJECT 兜底。
+**不要用 `pkill -x openvpn` 做清理**：四个网络命名空间共用同一个 PID 命名空间，一杀就是全部 worker
+正在握手的 openvpn。只结束自己 Popen 出来的那个进程（terminate → kill）。2026-12-16 第一次并行扫
+就因为 finally 里的 pkill，99 个节点里 52 个原本 verified 的被误杀成 failed。
 
 ## 池子的取舍
 

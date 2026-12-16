@@ -7,6 +7,7 @@ value the client accepts, the index must stay inside the size the client allows,
 and the tooling must not reach for anyone else's repository.
 """
 
+import importlib.util
 import pathlib
 import unittest
 
@@ -43,9 +44,16 @@ class PoolToolingTest(unittest.TestCase):
     def test_the_probe_never_runs_in_the_host_network_namespace(self):
         # Every command that touches the network is wrapped, so an OpenVPN run
         # cannot install routes on the host.
-        self.assertIn('["ip", "netns", "exec", NAMESPACE', self.probe)
+        self.assertIn('["ip", "netns", "exec", target', self.probe)
         setup = (POOL / "setup_probe_ns.sh").read_text(encoding="utf-8")
         self.assertIn("iptables -I FORWARD 1", setup)
+
+    def test_each_worker_namespace_gets_its_own_subnet(self):
+        setup = (POOL / "setup_probe_ns.sh").read_text(encoding="utf-8")
+        self.assertIn('ns="${1:-gateprobe}"', setup)
+        self.assertIn('subnet="10.${octet}.0.0/24"', setup)
+        self.assertIn('octet=$((200 + index))', setup)
+        self.assertIn("veth_host=\"vp$index\"", setup)
 
     def test_the_tooling_does_not_point_at_another_account(self):
         retired = "George" + "Xie2333"
@@ -54,20 +62,27 @@ class PoolToolingTest(unittest.TestCase):
             self.assertNotIn(retired, text, name)
 
 
-if __name__ == "__main__":
-    unittest.main()
-
 class ProbeBatchTest(unittest.TestCase):
-    def test_the_batch_grows_while_the_pool_is_uncoloured(self):
-        source = (ROOT / 'tool' / 'gate_pool' / 'vpn_probe.py').read_text(encoding='utf-8')
-        body = source.split('def batch_size(', 1)[1].split('\ndef ', 1)[0]
-        self.assertIn('remaining > 200', body)
-        self.assertIn('return 24', body)
-        self.assertIn('return 16', body)
-        self.assertIn('return 8', body)
-        self.assertNotIn('--limit 4', (ROOT / 'tool' / 'gate_pool' / 'README.md').read_text(encoding='utf-8'))
-        service = (ROOT / 'tool' / 'gate_pool' / 'gate-pool-probe.service').read_text(encoding='utf-8')
-        self.assertIn('TimeoutStartSec=1200', service)
+    def test_a_pass_sweeps_the_whole_listed_set(self):
+        # The client shows a remote check as fresh for fifteen minutes, so the
+        # sweep has to cover every node inside one timer slot, not a slice of it.
+        spec = importlib.util.spec_from_file_location(
+            'vpn_probe_under_test', POOL / 'vpn_probe.py'
+        )
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        self.assertEqual(module.batch_size(99, 99), 99)
+        self.assertEqual(module.batch_size(500, 500), module.MAX_SWEEP)
+        self.assertEqual(module.EXTRA_NAMESPACES, ('gateprobe1', 'gateprobe2', 'gateprobe3'))
+        source = (POOL / 'vpn_probe.py').read_text(encoding='utf-8')
+        self.assertIn('ThreadPoolExecutor', source)
+        # Parallel workers share one PID namespace: a broad pkill would kill
+        # every other worker's in-flight tunnel. The word may only appear in
+        # the comment that explains why it is gone.
+        self.assertNotIn('"pkill"', source)
+        self.assertNotIn('--limit 4', (POOL / 'README.md').read_text(encoding='utf-8'))
+        service = (POOL / 'gate-pool-probe.service').read_text(encoding='utf-8')
+        self.assertIn('TimeoutStartSec=1800', service)
 
 class RetentionTest(unittest.TestCase):
     def test_unproven_nodes_are_dropped_long_before_proven_ones(self):
@@ -86,4 +101,8 @@ class PinnedConfigCacheTest(unittest.TestCase):
         body = source.split('def _is_pinned_pool_config', 1)[1]
         self.assertIn('any(ch not in "0123456789abcdef" for ch in commit)', body)
         self.assertIn('(pool, configs) != ("pool", "configs")', body)
+
+
+if __name__ == "__main__":
+    unittest.main()
 

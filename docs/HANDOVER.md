@@ -634,3 +634,20 @@ store reads, encrypts, locks and deletes normally once the engine runs outside
 the workspace; the two red toasts seen in 1.0.32 were the harness sandbox, not a
 regression. A repeatable client for this lives in
 `D:\DSH_Desktop_Work\_tmp\pipeprobe.py` (hand-rolled protobuf, no dependencies).
+### Pool probe: sweep every listed node, one namespace per worker (2026-12-16)
+
+The client treats a remote check older than fifteen minutes as expired, while
+`tool/gate_pool/vpn_probe.py` used to take only 24/16/8 nodes per ten-minute
+slot once the pool was measured — a 99-node list took about two hours to go
+round. Now a pass sweeps up to `MAX_SWEEP=200` listed nodes, least recently
+probed first, in parallel across `gateprobe` plus `gateprobe1..3` (one veth and
+subnet each from `setup_probe_ns.sh <ns>`), persisting `vpn-probes.json` after
+every node inside a lock so a hung node cannot cost the pass's progress.
+Measured 2026-12-16 07:58–08:02Z: 99 nodes in ~3.3 minutes, 73 verified /
+26 failed; after `gate-pool.service` the public pool showed 73 fresh verified
+out of 161 verified overall.
+
+Pitfall recorded in `docs/POOL-OPERATIONS.md`: never `pkill -x openvpn` to clean
+up probe children — all network namespaces share one PID namespace, so the
+first parallel sweep killed 52 in-flight tunnels of other workers and turned
+verified nodes into failed. Terminate only the `Popen` child you own.
