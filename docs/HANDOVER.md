@@ -777,3 +777,58 @@ before the loopback listener shuts down and logs a restore error
 (`f48c6f6`); the current-user proxy restore stays armed until the registry
 write succeeds (`2fa6381`); the network-quality trace tests and the
 `connection_presentation.dart` analyze entry run in CI (`6ca643c`).
+
+## 1.0.34 - the update check ignores a dead proxy and retries once
+
+Build run `49814968338` (head `ca8aff4`, `only=all`) four jobs green. Release
+`484930378` (`https://github.com/skykov/gate-dist/releases/tag/v1.0.34`):
+`Gate-1.0.34-windows-x64.zip` 29,909,387 B sha256 `b032913f...946ec`,
+`gate-1.0.34-android-arm64-v8a.apk` 20,859,280 B sha256 `378cf9ff...238a6`,
+`Gate-Setup-1.0.34-x64.exe` 21,299,963 B sha256 `cde949c2...f1545`.
+Deployed from `/tmp/gate-final-49814968338` with a light backup (the origin
+volume hit 100% on the full-backup deploy; `/srv/gate-backups/
+gate-1.0.34-before-49814968338` holds only `latest.json` and
+`notes/index.html`, 16 KiB). Public read-back: latest.json 1.0.34 (792 B),
+zip/apk size + sha match, notes `/notes/1.0.34/` 3,824 B, `/geo/cn.dat`
+238,553 B, gate-dist.service active.
+
+Contents since 1.0.33: the update client skips ambient proxy variables
+(`.no_proxy()`, `78eee0f`); a failed manifest fetch is retried once when the
+error is a connect failure or a timeout, and the GUI update check allows 45 s
+(`ca8aff4`); the update-check failure copy in four locales says "update
+server" instead of GitHub (`78eee0f`).
+
+The bump script left `apps/gate_gui/pubspec.yaml` at `1.0.33+33` - repaired
+in 1.0.35.
+
+## 1.0.35 - the update check asks for IPv4 first
+
+Build run `49830654743` (head `ae37faf`, `only=all`) four jobs green. Release
+`485042529` (`https://github.com/skykov/gate-dist/releases/tag/v1.0.35`):
+`Gate-1.0.35-windows-x64.zip` 29,912,673 B sha256 `ba80b3ab...55439`,
+`gate-1.0.35-android-arm64-v8a.apk` 20,861,044 B sha256 `da834138...8f5933`,
+`Gate-Setup-1.0.35-x64.exe` 21,299,526 B sha256 `6ea3e16a...0e64a5`.
+Deployed from `/tmp/gate-final-49830654743` with the light backup
+`/srv/gate-backups/gate-1.0.35-before-49830654743` (`DEPLOY_OK`). Public
+read-back on the origin: latest.json 1.0.35 (792 B), zip/apk size + sha
+match, notes `/notes/1.0.35/` 3,115 B, `/geo/cn.dat` 238,553 B, pool 200
+(374 nodes, commit `48466aa3`, generated 2026-12-16T15:40:24Z),
+gate-dist.service active. `Gate.exe` in the zip reports
+`FileVersion=1.0.35+35` (the pubspec repair landed).
+
+Contents since 1.0.34: `UpdateChecker` installs `Ipv4FirstResolver` on its
+client (`91c0f39`); when the host has any IPv4 address only those are
+handed to the connector, so the Happy Eyeballs race can no longer pick the
+IPv6 edge. Tests: `cargo test -p gate-core --lib update::` 15 passed,
+`tool/tests/test_gate_update_proxy_bypass.py` asserts the resolver.
+
+Field data after 1.0.35, measured from this machine with a dead
+`HTTPS_PROXY` (port 7899) against the 1.0.35 engine: 6 of 10 probes
+succeeded (`update: {}`), 3 failed with `UPDATE_CHECK_NETWORK`, 1 failed
+with `error decoding response body`. `curl --noproxy '*'` to
+`https://dl.903333.xyz/latest.json`: both Cloudflare A addresses
+(`172.67.218.87`, `104.21.24.109`) sometimes time out on connect or
+return 0 bytes after TLS; no TUN adapter is present, so the loss is on the
+local egress path. The retries and the IPv4 preference reduce the failure
+rate; they do not remove it. A mirror fallback (`GITHUB_MANIFEST_ENDPOINT`)
+is the next lever if it needs to be stronger.
