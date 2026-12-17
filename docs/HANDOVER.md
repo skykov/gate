@@ -1333,3 +1333,43 @@ releases stayed valid: 1.0.47 (notes 3,386 B; zip 29,927,182 B; apk
 apk 20,862,020 B; setup 21,300,071 B) and 1.0.10 (notes 3,584 B; zip
 29,788,782 B; apk 20,783,340 B; setup 21,516,799 B) all answered HTTP 200,
 and every backup from 1.0.33 onwards remains under `/srv/gate-backups/`.
+
+## 1.0.49 - the Android installer names how the system install ended
+
+- `apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidUpdateInstaller.kt`
+  and `MainActivity.kt`: the system install receiver now reports a structured
+  `code` next to `success` and `message` on `updateInstallFinished`, and the
+  pending terminal result persists it (`TERMINAL_CODE`). `STATUS_FAILURE_ABORTED`
+  maps to `UPDATE_INSTALL_CANCELLED`; a pending confirmation the activity could
+  not open maps to `UPDATE_INSTALL_CONFIRM_UNAVAILABLE`; anything else stays
+  unnamed and keeps the generic text.
+- `apps/gate_gui/lib/services/platform_shell_bridge.dart` forwards the code and
+  `apps/gate_gui/lib/state/app_controller.dart` `noteUpdateInstallFinished`
+  resolves it through `userFacingFailure`, so the update card shows the failure
+  title and its repair instead of "operation_failed".
+- `apps/gate_gui/lib/core/user_facing_errors.dart` maps
+  `UPDATE_INSTALL_CONFIRM_UNAVAILABLE` to `diag_fix_download_update_again` and
+  names `UPDATE_INSTALL_CANCELLED` `diag_fix_none`. New locale key
+  `diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE` in all 21 locales.
+- Tests: `apps/gate_gui/test/audit_cleanup_test.dart` covers a cancelled system
+  install and an unnamed one; `user_facing_errors_test.dart` lists the new
+  remedies row.
+
+Release evidence (2026-12-17): commit `f697be2` (fix), `80c24c6` (bump 1.0.49,
+pubspec `1.0.49+49`); verify run `50030485967` success; build run `50031345932`
+success on all four jobs (Android compiled the Kotlin changes). GitHub release
+id `486215993` (https://github.com/skykov/gate-dist/releases/tag/v1.0.49) holds
+five assets. Packages: `Gate-1.0.49-windows-x64.zip` 29,926,685 B sha256
+`3478378ae962525b0564a4ace56a96badd238dc481c2fa8a7e60e6bd6980d638`,
+`gate-1.0.49-android-arm64-v8a.apk` 20,870,428 B sha256
+`d967c5d95392230bb960ff32c4d4567fa2ad15d7e7e207c1d7f93b220e7bdb25`,
+`Gate-Setup-1.0.49-x64.exe` 21,308,510 B sha256
+`982dd479d0325feccd935c304429c3fe1b7b324308d9ca42069ad3c91f339491`.
+Deployed from `/tmp/gate-final-50031345932` with the light backup
+`/srv/gate-backups/gate-1.0.49-before-50031345932`. Public read-back:
+zip/apk/setup sha matched the host, notes `/notes/1.0.49/`, pool 200
+(497 servers, commit `19db2412`, generated 2026-12-17T10:50:17Z),
+`/geo/cn.dat` 238,553 B, gate-dist.service active. Older releases stayed
+valid: 1.0.48 (notes 3,386 B; zip 29,925,472 B; apk 20,869,624 B; setup
+21,307,265 B), 1.0.36 and 1.0.10 all answered HTTP 200, and every backup from
+1.0.33 onwards remains under `/srv/gate-backups/`.
