@@ -1569,3 +1569,36 @@ active. Older releases stayed valid: 1.0.53 (notes 3,386 B; zip 29,936,458 B;
 apk 20,878,536 B; setup 21,314,463 B), 1.0.52, 1.0.51, 1.0.50, 1.0.45,
 1.0.36 and 1.0.10 all answered HTTP 200, and every backup from 1.0.33
 through 1.0.54 remains under `/srv/gate-backups/`.
+
+## 1.0.55 - a failed manual update check clears the notice it replaced
+
+- `apps/gate_gui/lib/state/app_controller.dart`: `_checkForUpdates` now clears
+  `lastNotice` when a manual check starts (`if (!silent) lastNotice = null`).
+  Previously the notice from an earlier action ("You are up to date" / "Update
+  available") stayed on screen above a manual check that just failed, so the
+  Settings card carried both the failure and a stale success line. Silent
+  startup checks leave the notice alone.
+- `apps/gate_gui/test/audit_cleanup_test.dart`: new case `a failed manual
+  check clears the notice the last check left` — a successful manual check
+  sets `already_latest`, a following failed manual check leaves `lastNotice`
+  null, the network error in the update card, and the phase at idle.
+
+Release evidence (2026-12-18): commit `265435a` (fix), `cd4bf15` (bump
+1.0.55, pubspec `1.0.55+55`); verify run `50153220363` success; build run
+`50154366809` success on all four jobs. GitHub release id `487046023`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.55) holds five
+assets. Packages: `Gate-1.0.55-windows-x64.zip` 29,940,326 B sha256
+`f8cc4037c598d2dfcfaef7f15db25e1dbf42245990673d46b587e3a6b3467064`,
+`gate-1.0.55-android-arm64-v8a.apk` 20,882,780 B sha256
+`3677111d01d71ea9e46c9cd3c9c6fc762e0471a06bed83fcd869cf65ced5823f`,
+`Gate-Setup-1.0.55-x64.exe` 21,315,943 B sha256
+`0cb4a62f240cb6382f2d12cc9e812672e260f18f732439223fb6b7145ceba5fa`.
+Deployed from `/tmp/gate-final-50154366809` with backup
+`/srv/gate-backups/gate-1.0.55-before-50154366809`. Public read-back: zip and
+apk HTTP 200 with sha matched the host, 792 B no-store manifest, notes
+`/notes/1.0.55/` 3,386 B, pool 200 (531 servers, commit `c586dcac`,
+generated 2026-12-17T21:30:57Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+active. Older releases stayed valid: 1.0.54 (notes 3,386 B; zip 29,940,681 B;
+apk 20,882,744 B; setup 21,316,146 B), 1.0.53, 1.0.52, 1.0.51, 1.0.50,
+1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every backup from
+1.0.33 through 1.0.55 remains under `/srv/gate-backups/`.
