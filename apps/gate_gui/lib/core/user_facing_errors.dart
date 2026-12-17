@@ -196,6 +196,10 @@ String userFacingFailure(
         'UPDATE_INSTALL_SESSION_FAILED' ||
         'UPDATE_INSTALL_IN_PROGRESS' => 'diag_fix_retry',
         'UPDATE_INSTALL_CANCELLED' => 'diag_fix_none',
+        // The system installer never took the package: the cached file is gone,
+        // so the next attempt starts with a fresh download.
+        'UPDATE_INSTALL_CONFIRM_UNAVAILABLE' =>
+          'diag_fix_download_update_again',
         // The tunnel stayed up, so the verified package is still on disk and a
         // second attempt is the whole remedy.
         'UPDATE_DISCONNECT_FAILED' => 'diag_fix_retry',

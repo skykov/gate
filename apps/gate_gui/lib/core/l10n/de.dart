@@ -584,6 +584,7 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate benötigt die Berechtigung zum Installieren unbekannter Apps',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Eine Update-Installation wartet bereits auf die Bestätigung',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Die Update-Installation wurde abgebrochen',
+  'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android konnte die Installationsbestätigung nicht öffnen',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate konnte die Verbindung vor der Installation nicht trennen',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate-Verbindungsdienst nicht verfügbar',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Aktualisierung der gespeicherten Server-IP-Adresse fehlgeschlagen',

@@ -90,7 +90,7 @@ class PlatformShellBridge {
       if (arguments is Map) {
         _controller.noteUpdateInstallFinished(
           success: arguments['success'] == true,
-          message: arguments['message'] as String?,
+          code: arguments['code'] as String?,
         );
       }
       return null;

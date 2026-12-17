@@ -379,6 +379,39 @@ void main() {
       expect(app.lastError, isNull);
     },
   );
+
+  test('a cancelled system install names the cancellation', () {
+    final app = AppController(FakeEngineClient())
+      ..updateResult = available
+      ..downloadedUpdatePath = 'gate-update.apk'
+      ..updatePhase = UpdateOperationPhase.installing;
+    addTearDown(app.dispose);
+
+    app.noteUpdateInstallFinished(
+      success: false,
+      code: 'UPDATE_INSTALL_CANCELLED',
+    );
+
+    expect(app.updatePhase, UpdateOperationPhase.available);
+    expect(app.downloadedUpdatePath, isNull);
+    expect(
+      app.updateError,
+      '${app.strings.get('diag_fail_UPDATE_INSTALL_CANCELLED')}\n'
+      '${app.strings.get('diag_fix_none')}',
+    );
+  });
+
+  test('an unnamed system install failure keeps the generic text', () {
+    final app = AppController(FakeEngineClient())
+      ..updateResult = available
+      ..downloadedUpdatePath = 'gate-update.apk'
+      ..updatePhase = UpdateOperationPhase.installing;
+    addTearDown(app.dispose);
+
+    app.noteUpdateInstallFinished(success: false);
+
+    expect(app.updateError, app.strings.get('operation_failed'));
+  });
 }
 
 class StuckConnectionEngine extends FakeEngineClient {

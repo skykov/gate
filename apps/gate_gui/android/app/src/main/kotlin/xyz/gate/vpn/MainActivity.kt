@@ -556,11 +556,11 @@ class MainActivity : FlutterFragmentActivity() {
                 methodHandler.handle(call, result)
             }
         }
-        AndroidUpdateInstaller.terminalListener = { success, message ->
-            runOnUiThread { publishUpdateInstallResult(success, message) }
+        AndroidUpdateInstaller.terminalListener = { success, code, message ->
+            runOnUiThread { publishUpdateInstallResult(success, code, message) }
         }
-        updateInstaller.consumeTerminalResult()?.let { (success, message) ->
-            publishUpdateInstallResult(success, message)
+        updateInstaller.consumeTerminalResult()?.let { (success, code, message) ->
+            publishUpdateInstallResult(success, code, message)
         }
         EventChannel(flutterEngine.dartExecutor.binaryMessenger, EVENT_CHANNEL)
             .setStreamHandler(
@@ -911,11 +911,12 @@ class MainActivity : FlutterFragmentActivity() {
 
     private fun publishUpdateInstallResult(
         success: Boolean,
+        code: String?,
         message: String?,
     ) {
         engineMethodChannel?.invokeMethod(
             "updateInstallFinished",
-            mapOf("success" to success, "message" to message),
+            mapOf("success" to success, "code" to code, "message" to message),
         )
     }
 

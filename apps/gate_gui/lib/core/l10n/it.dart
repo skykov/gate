@@ -588,6 +588,7 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate ha bisogno del permesso di installare app sconosciute',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Un\'installazione di aggiornamento è già in attesa di conferma',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'L\'installazione dell\'aggiornamento è stata annullata',
+  'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android non è riuscito ad aprire la conferma dell\'installazione',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate non è riuscito a chiudere la connessione prima dell\'installazione',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Servizio di connessione Gate non disponibile',

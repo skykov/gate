@@ -225,15 +225,19 @@ internal class AndroidUpdateInstaller(
             }
     }
 
-    fun consumeTerminalResult(): Pair<Boolean, String?>? {
+    fun consumeTerminalResult(): Triple<Boolean, String?, String?>? {
         val preferences = installPreferences()
         if (!preferences.getBoolean(TERMINAL_PENDING, false)) return null
         val result =
-            preferences.getBoolean(TERMINAL_SUCCESS, false) to
-                preferences.getString(TERMINAL_MESSAGE, null)
+            Triple(
+                preferences.getBoolean(TERMINAL_SUCCESS, false),
+                preferences.getString(TERMINAL_CODE, null),
+                preferences.getString(TERMINAL_MESSAGE, null),
+            )
         preferences.edit(commit = true) {
             remove(TERMINAL_PENDING)
             remove(TERMINAL_SUCCESS)
+            remove(TERMINAL_CODE)
             remove(TERMINAL_MESSAGE)
         }
         return result
@@ -394,13 +398,16 @@ internal class AndroidUpdateInstaller(
         internal const val EXTRA_SESSION_ID = "session_id"
         internal const val TERMINAL_PENDING = "terminal_pending"
         internal const val TERMINAL_SUCCESS = "terminal_success"
+        internal const val TERMINAL_CODE = "terminal_code"
         internal const val TERMINAL_MESSAGE = "terminal_message"
+        internal const val FAILURE_CANCELLED = "UPDATE_INSTALL_CANCELLED"
+        internal const val FAILURE_CONFIRM_UNAVAILABLE = "UPDATE_INSTALL_CONFIRM_UNAVAILABLE"
         internal const val PENDING_REQUEST_PATH = "pending_request_path"
         private const val STALE_MILLIS = 7L * 24L * 60L * 60L * 1000L
         private val SHA256 = Regex("^[0-9a-f]{64}$")
 
         @Volatile
-        internal var terminalListener: ((Boolean, String?) -> Unit)? = null
+        internal var terminalListener: ((Boolean, String?, String?) -> Unit)? = null
 
         internal fun sessionKey(sessionId: Int): String = "session_$sessionId"
 
@@ -484,6 +491,13 @@ internal class UpdateInstallStatusReceiver : BroadcastReceiver() {
             val _ = runCatching { File(path).delete() }
         }
         val success = status == PackageInstaller.STATUS_SUCCESS
+        val failureCode =
+            when {
+                success -> null
+                status == PackageInstaller.STATUS_FAILURE_ABORTED -> AndroidUpdateInstaller.FAILURE_CANCELLED
+                terminalMessage != null -> AndroidUpdateInstaller.FAILURE_CONFIRM_UNAVAILABLE
+                else -> null
+            }
         val message =
             if (success) {
                 null
@@ -499,13 +513,18 @@ internal class UpdateInstallStatusReceiver : BroadcastReceiver() {
             if (path != null && pendingPath == path) remove(AndroidUpdateInstaller.PENDING_REQUEST_PATH)
             putBoolean(AndroidUpdateInstaller.TERMINAL_PENDING, true)
             putBoolean(AndroidUpdateInstaller.TERMINAL_SUCCESS, success)
+            if (failureCode == null) {
+                remove(AndroidUpdateInstaller.TERMINAL_CODE)
+            } else {
+                putString(AndroidUpdateInstaller.TERMINAL_CODE, failureCode)
+            }
             if (message == null) {
                 remove(AndroidUpdateInstaller.TERMINAL_MESSAGE)
             } else {
                 putString(AndroidUpdateInstaller.TERMINAL_MESSAGE, message)
             }
         }
-        AndroidUpdateInstaller.terminalListener?.invoke(success, message)
+        AndroidUpdateInstaller.terminalListener?.invoke(success, failureCode, message)
     }
 }
 

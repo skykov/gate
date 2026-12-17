@@ -539,6 +539,7 @@ void main() {
       'UPDATE_INSTALL_PERMISSION_DENIED': 'diag_fix_allow_install_permission',
       'UPDATE_INSTALL_IN_PROGRESS': 'diag_fix_retry',
       'UPDATE_INSTALL_CANCELLED': 'diag_fix_none',
+      'UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'diag_fix_download_update_again',
       'UPDATE_DISCONNECT_FAILED': 'diag_fix_retry',
     };
     for (final id in kCatalogs.keys) {

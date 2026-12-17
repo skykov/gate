@@ -508,6 +508,7 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': '需要允许 Gate 安装未知应用',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': '已有一个更新正在等待确认安装',
   'diag_fail_UPDATE_INSTALL_CANCELLED': '更新安装已取消',
+  'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android 无法打开安装确认界面',
   'diag_fail_UPDATE_DISCONNECT_FAILED': '安装前未能断开当前连接',
   'diag_fail_ENGINE_UNAVAILABLE': '无法使用 Gate 连接服务',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': '无法刷新已保存的节点地址',

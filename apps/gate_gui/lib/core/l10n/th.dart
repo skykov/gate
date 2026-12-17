@@ -564,6 +564,7 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate ต้องได้รับอนุญาตให้ติดตั้งแอปที่ไม่รู้จัก',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'มีการติดตั้งการอัปเดตรายการอื่นรอการยืนยันอยู่แล้ว',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'การติดตั้งการอัปเดตถูกยกเลิกแล้ว',
+  'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android ไม่สามารถเปิดการยืนยันการติดตั้งได้',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate ปิดการเชื่อมต่อก่อนติดตั้งไม่สำเร็จ',
   'diag_fail_ENGINE_UNAVAILABLE': 'บริการเชื่อมต่อไม่พร้อมใช้งาน',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'ไม่สามารถรีเฟรชที่อยู่เอนด์พอยต์ที่บันทึกไว้ได้',

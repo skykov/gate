@@ -509,6 +509,7 @@ const Map<String, String> kZhTwCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': '需要允許 Gate 安裝未知應用程式',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': '已有一個更新正在等待確認安裝',
   'diag_fail_UPDATE_INSTALL_CANCELLED': '更新安裝已取消',
+  'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android 無法開啟安裝確認畫面',
   'diag_fail_UPDATE_DISCONNECT_FAILED': '安裝前未能中斷目前連線',
   'diag_fail_ENGINE_UNAVAILABLE': '連線服務無法使用',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': '無法重新整理已儲存的節點位址',

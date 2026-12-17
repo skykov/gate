@@ -2869,14 +2869,18 @@ class AppController extends ChangeNotifier {
     }
   }
 
-  void noteUpdateInstallFinished({required bool success, String? message}) {
+  void noteUpdateInstallFinished({required bool success, String? code}) {
     if (success) return;
     downloadedUpdatePath = null;
     updateDownloadedBytes = 0;
     updatePhase = updateResult?.available == true
         ? UpdateOperationPhase.available
         : UpdateOperationPhase.idle;
-    updateError = strings.get('operation_failed');
+    // The system installer names its own ending in [code]; keep the generic
+    // failure only when it handed over nothing this app can translate.
+    updateError = code == null || code.isEmpty
+        ? strings.get('operation_failed')
+        : userFacingFailure(strings, code: code);
     _notifyListeners();
   }
 
