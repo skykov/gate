@@ -1295,3 +1295,41 @@ releases stayed valid: 1.0.46 (notes 3,386 B; zip 29,925,688 B; apk
 apk 20,862,020 B; setup 21,300,071 B) and 1.0.10 (notes 3,584 B; zip
 29,788,782 B; apk 20,783,340 B; setup 21,516,799 B) all answered HTTP 200,
 and every backup from 1.0.33 onwards remains under `/srv/gate-backups/`.
+
+## 1.0.48 - the profiles banner stops stacking its notice on a failure
+
+- `apps/gate_gui/lib/widgets/profiles_status.dart` read `app.lastNotice`
+  directly, while every other screen reads `AppController.visibleNotice`:
+  a connection failure already explains itself in the warning banner, so the
+  connection notice that led up to it is not stacked on top of the same event.
+  The Profiles and Profiles Hub screens therefore showed both the failure and
+  the stale notice. The banner now uses `app.visibleNotice`.
+- `apps/gate_gui/test/profiles_notice_banner_test.dart` is new: the notice
+  shows by itself; an `ALL_TRANSPORTS_FAILED` error snapshot hides it and
+  shows the failure instead; `clearError()` brings the notice back.
+  `.github/workflows/gate-build.yml` runs the new test and analyzes
+  `lib/widgets/profiles_status.dart`.
+
+Release evidence (2026-12-17): commits `c2c2e60` (fix), `8adfb66` (bump 1.0.48,
+pubspec `1.0.48+48`); verify run `50013151580` success (Regression checks; the
+first run `50012424763` failed on the new widget test because the snapshot
+setter does not notify listeners, and the test now re-pumps the tree); build
+run `50014390918` success on all four jobs. GitHub release id `486108589`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.48) holds five assets.
+Packages: `Gate-1.0.48-windows-x64.zip` 29,925,472 B sha256
+`760ca7ae67daa2d873ce3edd04c262c1a911b6b7b543351d68f9daa2002320a6`,
+`gate-1.0.48-android-arm64-v8a.apk` 20,869,624 B sha256
+`ea405b47d510ec3a7eba6fd15cd47e878a482f8a74a11da4194e754ee083b234`,
+`Gate-Setup-1.0.48-x64.exe` 21,307,265 B sha256
+`fa589303a7e0bef1d5b8258fab12a8b505d1fad940ba9303eb063e0b61c4d48d`.
+Deployed from `/tmp/gate-final-50014390918` with the light backup
+`/srv/gate-backups/gate-1.0.48-before-50014390918`. Public read-back:
+latest.json 1.0.48 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
+match, notes `/notes/1.0.48/` 3,386 B, zip header immutable HIT, pool 200
+(495 servers, commit `3eb235cd`, generated 2026-12-17T09:20:52Z),
+`/geo/cn.dat` 238,553 B, gate-dist.service active, host sha matched. Older
+releases stayed valid: 1.0.47 (notes 3,386 B; zip 29,927,182 B; apk
+20,869,736 B; setup 21,306,102 B), 1.0.36 (notes 3,115 B; zip 29,915,665 B;
+apk 20,862,020 B; setup 21,300,071 B) and 1.0.10 (notes 3,584 B; zip
+29,788,782 B; apk 20,783,340 B; setup 21,516,799 B) all answered HTTP 200,
+and every backup from 1.0.33 onwards remains under `/srv/gate-backups/`.
