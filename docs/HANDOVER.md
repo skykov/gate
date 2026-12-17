@@ -1414,3 +1414,43 @@ Older releases stayed valid: 1.0.49 (notes 3,386 B; zip 29,926,685 B; apk
 20,870,428 B; setup 21,308,510 B), 1.0.48, 1.0.47, 1.0.46, 1.0.45, 1.0.36 and
 1.0.10 all answered HTTP 200, and every backup from 1.0.33 through 1.0.50
 remains under `/srv/gate-backups/`.
+
+## 1.0.51 - a failed update download names the failure, not its token
+
+- `apps/gate_gui/lib/core/user_facing_errors.dart`: a failed update download
+  showed `operation_failed [http_403]` / `operation_failed [size_mismatch]`.
+  It now resolves onto named copy through the new
+  `updateDownloadFailureCode(code)`: `size_mismatch`, `size_exceeded` and
+  `size_truncated` -> `UPDATE_DOWNLOAD_SIZE_MISMATCH` with
+  `diag_fix_download_update_again`; every other token -> `UPDATE_DOWNLOAD_FAILED`
+  with `diag_fix_retry`. The downloader's specific token stays in the log.
+- `apps/gate_gui/lib/state/app_controller.dart`: the `downloadUpdate` catch logs
+  the failure with `GuiLog.instance.record('updateDownload', 'download failed',
+  detail: error is UpdateDownloadException ? error.code : error)`.
+- Two new locale keys in all 21 locales: `diag_fail_UPDATE_DOWNLOAD_FAILED`,
+  `diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH`.
+- Tests: `apps/gate_gui/test/user_facing_errors_test.dart` rewrites
+  `a failed download names the download, not the server response` and
+  adds `a download of the wrong size asks for a fresh download`;
+  `apps/gate_gui/test/audit_cleanup_test.dart` adds `RefusingDownload` and
+  `a download the server refused names the download, not the code`.
+
+Release evidence (2026-12-17): commit `93a597e` (fix), `508deca` (bump 1.0.51,
+pubspec `1.0.51+51`); verify run `50069337829` success (21 Python guards ok);
+build run `50070359687` success on all four jobs. GitHub release id `486512514`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.51) holds five assets.
+Packages: `Gate-1.0.51-windows-x64.zip` 29,934,100 B sha256
+`d98ecb003c849071818f5628ee5fc6f8d7fd3284baa8725023887d0118cb3828`,
+`gate-1.0.51-android-arm64-v8a.apk` 20,878,016 B sha256
+`746c240ff3f326713c1ff5ba1f1d009f61a29228c2370928721935af2cdf069f`,
+`Gate-Setup-1.0.51-x64.exe` 21,313,150 B sha256
+`1c7d32edf8e0039bdbf76279c2fd81afb63a98f65596cdcaa9cc2d0f0294a9f7`.
+Deployed from `/tmp/gate-final-50070359687` with backup
+`/srv/gate-backups/gate-1.0.51-before-50070359687`. Public read-back: zip/apk
+sha matched the host, about 792 B no-store manifest, notes `/notes/1.0.51/`
+3,386 B, pool 200 (526 servers, commit `3894adf3`, generated
+2026-12-17T14:40:38Z), `/geo/cn.dat` 238,553 B, gate-dist.service active.
+Older releases stayed valid: 1.0.50 (notes 3,386 B; zip 29,932,843 B; apk
+20,874,548 B; setup 21,310,647 B), 1.0.49, 1.0.48, 1.0.47, 1.0.46, 1.0.45, 1.0.36
+and 1.0.10 all answered HTTP 200, and every backup from 1.0.33 through 1.0.51
+remains under `/srv/gate-backups/`.
