@@ -1454,3 +1454,42 @@ Older releases stayed valid: 1.0.50 (notes 3,386 B; zip 29,932,843 B; apk
 20,874,548 B; setup 21,310,647 B), 1.0.49, 1.0.48, 1.0.47, 1.0.46, 1.0.45, 1.0.36
 and 1.0.10 all answered HTTP 200, and every backup from 1.0.33 through 1.0.51
 remains under `/srv/gate-backups/`.
+
+## 1.0.52 - an Android install refusal keeps the verified package
+
+- `apps/gate_gui/lib/state/app_controller.dart`: after a failed
+  `installDownloadedUpdate`, a non-Linux platform threw the verified package
+  away and returned to `available`, even when the installer refused before it
+  touched the file (permission not granted, installer busy, session failed,
+  cancelled). It now captures the `EngineException.code` of
+  `installUpdatePackage` and keeps `updatePhase = ready` with the downloaded
+  path for `_installKeepsVerifiedPackage`: `UPDATE_INSTALL_PERMISSION_UNAVAILABLE`,
+  `UPDATE_INSTALL_PERMISSION_DENIED`, `UPDATE_INSTALL_IN_PROGRESS`,
+  `UPDATE_INSTALL_SESSION_FAILED`, `UPDATE_INSTALL_CANCELLED`. A package the
+  installer found invalid (`UPDATE_PACKAGE_INVALID`) and the desktop helper
+  failures still discard and return to `available`.
+- Tests: `apps/gate_gui/test/audit_cleanup_test.dart` adds `androidPackage`,
+  `androidAvailable`, `an install waiting for Android permission keeps the
+  verified package`, and `an Android package the installer rejects asks for a
+  fresh download`.
+
+Release evidence (2026-12-17): commit `835cc5c` (fix), `e9898a8` (bump 1.0.52,
+pubspec `1.0.52+52`); verify run `50084844237` success (new tests ran, analyze
+`No issues found! (ran in 7.2s)`); build run `50086142028` success on all four
+jobs. GitHub release id `486627601`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.52) holds five assets.
+Packages: `Gate-1.0.52-windows-x64.zip` 29,934,844 B sha256
+`171a3f4ad26f6a986978fc786dfa902c5c6ba7d9a93884d104568ea6506d6832`,
+`gate-1.0.52-android-arm64-v8a.apk` 20,878,164 B sha256
+`3bf47a3c75d863be2d9fbb3504447f6849e56ec9a3a1a6cb28059e6a42fdda3e`,
+`Gate-Setup-1.0.52-x64.exe` 21,313,153 B sha256
+`5c28342136c7657cac6b992ef58beb2aa0f8a0e3ef7bc5516b40cf88541269b5`.
+Deployed from `/tmp/gate-final-50086142028` with backup
+`/srv/gate-backups/gate-1.0.52-before-50086142028`. Public read-back: zip/apk
+sha matched the host, about 792 B no-store manifest, notes `/notes/1.0.52/`
+3,386 B, pool 200 (512 servers, commit `61beeebc`, generated
+2026-12-17T15:50:44Z), `/geo/cn.dat` 238,553 B, gate-dist.service active.
+Older releases stayed valid: 1.0.51 (notes 3,386 B; zip 29,934,100 B; apk
+20,878,016 B; setup 21,313,150 B), 1.0.50, 1.0.49, 1.0.46, 1.0.45, 1.0.36 and
+1.0.10 all answered HTTP 200, and every backup from 1.0.33 through 1.0.52
+remains under `/srv/gate-backups/`.
