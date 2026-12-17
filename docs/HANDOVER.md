@@ -1116,3 +1116,44 @@ latest.json 1.0.43 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
 match, notes `/notes/1.0.43/` 3,386 B, pool 200 (437 servers, commit
 `a9c41452`, generated 2026-12-17T02:50:49Z), `/geo/cn.dat` 238,553 B,
 gate-dist.service active, host sha matched.
+
+## 1.0.44 - the desktop connection notices speak the chain headline
+
+- The desktop tray notifications (`connectionNoticeText`) titled the
+  interrupted, failed and restored notices with `strings.get('reconnecting')`,
+  `'error'` and `'connected'`. When an enabled chain exit drives the Home
+  headline, the tray status, the caption lamp and the diagnostics header
+  already show the chain sentence, while the notification title still used the
+  connection phase wording.
+- `apps/gate_gui/lib/services/platform_shell_bridge.dart` now passes
+  `chainStatus: trayHomeStatus(_controller)` into `connectionNoticeText`, and
+  the function takes an optional `ChainHomeStatus? chainStatus`; the title
+  follows `chainStatus.label(strings)` when `chainStatus.drivesHome`, otherwise
+  keeps the phase key. The body and the Kill Switch suffix are unchanged.
+- Cleanup in the same change: `ConnectionNoticeTracker.update` dropped its
+  unused `killSwitchArmed` parameter (the Kill Switch line only follows the
+  native `killSwitchState == 'active'`); the test helper lost its `armed`
+  argument and the Kill Switch test is now "Kill Switch blocking follows the
+  native active state".
+- Tests: `apps/gate_gui/test/connection_notice_test.dart` adds "notification
+  titles follow the chain status that drives Home" covering a reconnecting
+  chain, a chain error stage, a connected chain stage, and an idle enabled
+  chain falling back to the phase title.
+
+Release evidence (2026-12-17): commits `e1f7c32` (fix), `5d31bef`,
+`7f5cae0`, `bcd4ace` (test fixture stages), `036d7fb` (bump 1.0.44, pubspec
+`1.0.44+44`); verify run `49968117062` success (168 tests); build run
+`49968706758` success on all four jobs. GitHub release id `485818173`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.44) holds five assets.
+Packages: `Gate-1.0.44-windows-x64.zip` 29,918,658 B sha256
+`2f0c3fd86d056553cb61d3f922298c10c8b79fb6815d8c229fe1cb68f8e0df5a`,
+`gate-1.0.44-android-arm64-v8a.apk` 20,863,528 B sha256
+`747044efce5073674f55a4d5b238e2ebc6e675919d1d022184564c4d89d9a6e1`,
+`Gate-Setup-1.0.44-x64.exe` 21,304,317 B sha256
+`552abace773a3a25a4ba961a13a8d7c053dce1565162aa02d255a78266bb7d72`.
+Deployed from `/tmp/gate-final-49968706758` with the light backup
+`/srv/gate-backups/gate-1.0.44-before-49968706758`. Public read-back:
+latest.json 1.0.44 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
+match, notes `/notes/1.0.44/` 3,386 B, pool 200 (473 servers, commit
+`fe121282`, generated 2026-12-17T04:00:26Z), `/geo/cn.dat` 238,573? no ->
+238,553 B, gate-dist.service active, host sha matched.
