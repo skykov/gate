@@ -1157,3 +1157,41 @@ latest.json 1.0.44 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
 match, notes `/notes/1.0.44/` 3,386 B, pool 200 (473 servers, commit
 `fe121282`, generated 2026-12-17T04:00:26Z), `/geo/cn.dat` 238,573? no ->
 238,553 B, gate-dist.service active, host sha matched.
+
+## 1.0.45 - the home error banner asks where the message came from
+
+- `_ErrorSlot` in `apps/gate_gui/lib/screens/home_screen.dart` decided that a
+  banner belonged to a failed connection from `snapshot.phase ==
+  ConnectionPhase.error` alone. When another operation failed while the tunnel
+  was down (for example a license write or a preferences reset), its message
+  lost its own `error_generic` title, gained the Diagnostics action and was
+  labelled as a connection failure.
+- `AppController` now exposes `lastErrorIsConnection` (the same
+  `_lastErrorFromConnection` flag that already drives `visibleNotice`,
+  `clearError` and the connection banner). The home selector uses that flag
+  together with the error phase, so a connection failure keeps the snapshot
+  titleless banner with the Diagnostics button, while an unrelated failure
+  keeps its own title and no Diagnostics action.
+- Tests: `apps/gate_gui/test/home_error_diagnostics_test.dart` now drives the
+  connection failure through `EngineSnapshot(phase: error, errorCode:
+  'ALL_TRANSPORTS_FAILED')` and adds "another operation keeps its own title on
+  a failed connection"; `apps/gate_gui/test/mobile_home_test.dart` updates its
+  "home error banner names only connection failures" case to the same snapshot
+  path. Both files joined the CI Flutter test list.
+
+Release evidence (2026-12-17): commits `3671e1c` (fix), `bf64508` (bump
+1.0.45, pubspec `1.0.45+45`); verify run `49979421356` success;
+build run `49980010652` success on all four jobs. GitHub release id `485876864`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.45) holds five assets.
+Packages: `Gate-1.0.45-windows-x64.zip` 29,919,551 B sha256
+`378c18355a8d70191c879831691618bc2ada78df557386b1297587e8f6b2b12b`,
+`gate-1.0.45-android-arm64-v8a.apk` 20,864,060 B sha256
+`641d52ae14598142817f2951e3b2cd69f309a613d4222b18df298d99ccdbf288`,
+`Gate-Setup-1.0.45-x64.exe` 21,304,766 B sha256
+`3ea8fe619ed636947499c2da4d3b4418cfc4b9580e7e5fcc29dea79105328a7a`.
+Deployed from `/tmp/gate-final-49980010652` with the light backup
+`/srv/gate-backups/gate-1.0.45-before-49980010652`. Public read-back:
+latest.json 1.0.45 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
+match, notes `/notes/1.0.45/` 3,386 B, pool 200 (417 servers, commit
+`c8ca9b58`, generated 2026-12-17T05:20:54Z), `/geo/cn.dat` 238,553 B,
+gate-dist.service active, host sha matched.
