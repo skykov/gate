@@ -140,10 +140,7 @@ class PlatformShellBridge {
     final snapshot = _controller.snapshot;
     final strings = _controller.strings;
     final profile = _controller.activeProfile;
-    _notices?.update(
-      snapshot,
-      killSwitchArmed: profile.frontends.tunnel && profile.killSwitch,
-    );
+    _notices?.update(snapshot);
     final connected = _controller.connectionActionDisconnects;
     final status = trayStatus(strings, _controller);
     final showOutputs =
@@ -191,7 +188,11 @@ class PlatformShellBridge {
 
   void _showNotice(ConnectionNotice notice) {
     final strings = _controller.strings;
-    final (title, body, level) = connectionNoticeText(strings, notice);
+    final (title, body, level) = connectionNoticeText(
+      strings,
+      notice,
+      chainStatus: trayHomeStatus(_controller),
+    );
     unawaited(
       _channel
           .invokeMethod<bool>('showTrayNotification', <String, Object>{
@@ -287,27 +288,36 @@ String _badgeFor(ConnectionPresentation presentation) {
 ///
 /// The text is fixed copy: engine error details can carry addresses and stay
 /// inside the app instead of the system notification history.
+///
+/// [chainStatus] lets the title follow the Home headline when an enabled
+/// chain exit is driving it, so a reconnect notice says "Connecting" there
+/// instead of the connection phase's "Reconnecting".
 @visibleForTesting
 (String, String, String) connectionNoticeText(
   AppStrings strings,
-  ConnectionNotice notice,
-) {
+  ConnectionNotice notice, {
+  ChainHomeStatus? chainStatus,
+}) {
+  String title(String key) =>
+      chainStatus != null && chainStatus.drivesHome
+          ? chainStatus.label(strings)
+          : strings.get(key);
   String withKillSwitch(String body) => notice.killSwitchBlocking
       ? '$body\n${strings.get('notice_kill_switch_blocking')}'
       : body;
   return switch (notice.kind) {
     ConnectionNoticeKind.interrupted => (
-      strings.get('reconnecting'),
+      title('reconnecting'),
       withKillSwitch(strings.get('notice_connection_interrupted')),
       'warning',
     ),
     ConnectionNoticeKind.failed => (
-      strings.get('error'),
+      title('error'),
       withKillSwitch(strings.get('notice_connection_failed')),
       'error',
     ),
     ConnectionNoticeKind.restored => (
-      strings.get('connected'),
+      title('connected'),
       strings.get('notice_connection_restored'),
       'info',
     ),

@@ -1,6 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/chain_home_status.dart';
 import 'package:gate/core/chain_strings.dart';
 import 'package:gate/models/app_models.dart';
 import 'package:gate/models/chain_exit_models.dart';
@@ -54,11 +55,8 @@ void main() {
 
     tearDown(() => tracker.dispose());
 
-    void phase(ConnectionPhase value, {String? killSwitch, bool armed = true}) {
-      tracker.update(
-        _snapshot(value, killSwitch: killSwitch),
-        killSwitchArmed: armed,
-      );
+    void phase(ConnectionPhase value, {String? killSwitch}) {
+      tracker.update(_snapshot(value, killSwitch: killSwitch));
     }
 
     testWidgets('a reconnect that outlasts the delay is reported once', (
@@ -109,14 +107,11 @@ void main() {
       expect(notices, hasLength(1));
     });
 
-    test(
-      'Kill Switch blocking follows native active state even when preference is off',
-      () {
-        phase(ConnectionPhase.connected, armed: false);
-        phase(ConnectionPhase.error, killSwitch: 'active', armed: false);
-        expect(notices.single.killSwitchBlocking, isTrue);
-      },
-    );
+    test('Kill Switch blocking follows the native active state', () {
+      phase(ConnectionPhase.connected);
+      phase(ConnectionPhase.error, killSwitch: 'active');
+      expect(notices.single.killSwitchBlocking, isTrue);
+    });
 
     test('the first snapshot after start-up is not a change', () {
       phase(ConnectionPhase.error);
@@ -161,6 +156,47 @@ void main() {
     );
     expect(restored.$2, strings.get('notice_connection_restored'));
     expect(restored.$3, 'info');
+  });
+
+  test('notification titles follow the chain status that drives Home', () {
+    final strings = AppStrings(LocalePreference.simplifiedChinese);
+    ChainHomeStatus chain(ConnectionPhase phase, {String stage = ''}) =>
+        ChainHomeStatus.of(
+          phase: phase,
+          chainEnabled: true,
+          chainStage: stage,
+          gateStage: '',
+          hasCurrentProfile: false,
+          hasGateServer: false,
+        );
+
+    final (interrupted, _, _) = connectionNoticeText(
+      strings,
+      const ConnectionNotice(ConnectionNoticeKind.interrupted),
+      chainStatus: chain(ConnectionPhase.reconnecting),
+    );
+    expect(interrupted, strings.chain('connecting'));
+
+    final (failed, _, _) = connectionNoticeText(
+      strings,
+      const ConnectionNotice(ConnectionNoticeKind.failed),
+      chainStatus: chain(ConnectionPhase.error),
+    );
+    expect(failed, strings.chain('error'));
+
+    final (restoredChain, _, _) = connectionNoticeText(
+      strings,
+      const ConnectionNotice(ConnectionNoticeKind.restored),
+      chainStatus: chain(ConnectionPhase.connected, stage: 'connected'),
+    );
+    expect(restoredChain, strings.chain('connected'));
+
+    final (idleTitle, _, _) = connectionNoticeText(
+      strings,
+      const ConnectionNotice(ConnectionNoticeKind.interrupted),
+      chainStatus: chain(ConnectionPhase.disconnected),
+    );
+    expect(idleTitle, strings.get('reconnecting'));
   });
 
   group('tray output shortcuts', () {

@@ -34,9 +34,9 @@ class ConnectionNoticeTracker {
   bool _interruptionReported = false;
   Timer? _pendingInterruption;
 
-  /// [killSwitchArmed] is the saved preference for a tunnel session that
-  /// blocks traffic while it is down.
-  void update(EngineSnapshot snapshot, {required bool killSwitchArmed}) {
+  /// The Kill Switch line follows the native blocking state reported in
+  /// [snapshot], not the saved preference.
+  void update(EngineSnapshot snapshot) {
     final previous = _phase;
     final phase = snapshot.phase;
     _killSwitchBlocking = snapshot.killSwitchState == 'active';
