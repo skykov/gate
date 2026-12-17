@@ -539,6 +539,8 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': '更新のインストールがキャンセルされました',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android でインストールの確認を開けません',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'インストール前に接続を切断できませんでした',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': '更新をダウンロードできませんでした',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'ダウンロードした更新が公開されたパッケージと一致しません',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate の接続サービスを利用できません',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Gate が保存したサーバーの IP アドレスを更新できませんでした',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Gate が保存したサーバーの IP アドレスで再試行しても接続できませんでした',

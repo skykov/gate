@@ -514,6 +514,8 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': '更新安装已取消',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android 无法打开安装确认界面',
   'diag_fail_UPDATE_DISCONNECT_FAILED': '安装前未能断开当前连接',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': '未能下载更新文件',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': '下载的更新文件与已发布的安装包不一致',
   'diag_fail_ENGINE_UNAVAILABLE': '无法使用 Gate 连接服务',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': '无法刷新已保存的节点地址',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': '重试已保存的节点地址失败',

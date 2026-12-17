@@ -515,6 +515,8 @@ const Map<String, String> kZhTwCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': '更新安裝已取消',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android 無法開啟安裝確認畫面',
   'diag_fail_UPDATE_DISCONNECT_FAILED': '安裝前未能中斷目前連線',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': '未能下載更新檔案',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': '下載的更新檔案與已發布的安裝包不一致',
   'diag_fail_ENGINE_UNAVAILABLE': '連線服務無法使用',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': '無法重新整理已儲存的節點位址',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': '重試已儲存的節點位址失敗',

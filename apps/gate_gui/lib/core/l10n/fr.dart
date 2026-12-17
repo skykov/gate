@@ -596,6 +596,8 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'L\'installation de la mise à jour a été annulée',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android n\'a pas pu ouvrir la confirmation d\'installation',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate n\'a pas pu fermer la connexion avant l\'installation',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate n\'a pas pu télécharger la mise à jour',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'La mise à jour téléchargée ne correspond pas au paquet publié',
   'diag_fail_ENGINE_UNAVAILABLE': 'Service de connexion Gate indisponible',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Les adresses d’extrémité enregistrées n’ont pas pu être actualisées',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'La nouvelle tentative avec les adresses enregistrées a échoué',

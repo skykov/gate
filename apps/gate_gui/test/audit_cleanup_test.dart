@@ -89,6 +89,21 @@ class InstantPublisher extends HeldPublisher {
   }
 }
 
+class RefusingDownload extends UpdateDownloader {
+  RefusingDownload(super.engine);
+  @override
+  Future<String> download(
+    UpdatePackage package, {
+    required UpdateProgressCallback onProgress,
+    required UpdateDownloadCancellation cancellation,
+  }) async {
+    throw const UpdateDownloadException(
+      'The update server returned HTTP 403.',
+      code: 'http_403',
+    );
+  }
+}
+
 class FailingDiscard extends HeldPublisher {
   FailingDiscard(super.engine);
   @override
@@ -227,6 +242,27 @@ void main() {
         '${app.strings.get('diag_fail_ENGINE_REQUEST_TIMEOUT')}\n'
         '${app.strings.get('diag_fix_retry')}',
       );
+    },
+  );
+
+  test(
+    'a download the server refused names the download, not the code',
+    () async {
+      final engine = FakeEngineClient();
+      final app = AppController(
+        engine,
+        updateDownloader: RefusingDownload(engine),
+      )..updateResult = available;
+      addTearDown(app.dispose);
+      await app.downloadUpdate();
+      expect(app.updatePhase, UpdateOperationPhase.failed);
+      expect(app.lastError, isNull);
+      expect(
+        app.updateError,
+        '${app.strings.get('diag_fail_UPDATE_DOWNLOAD_FAILED')}\n'
+        '${app.strings.get('diag_fix_retry')}',
+      );
+      expect(app.updateError, isNot(contains('http_403')));
     },
   );
 

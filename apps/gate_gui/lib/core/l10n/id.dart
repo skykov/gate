@@ -576,6 +576,8 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Pemasangan pembaruan dibatalkan',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android tidak dapat membuka konfirmasi pemasangan',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate tidak dapat memutuskan koneksi sebelum pemasangan',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate tidak dapat mengunduh pembaruan',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'Pembaruan yang diunduh tidak cocok dengan paket yang diterbitkan',
   'diag_fail_ENGINE_UNAVAILABLE': 'Layanan koneksi Gate tidak tersedia',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Alamat endpoint tersimpan tidak dapat diperbarui',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Percobaan ulang alamat tersimpan gagal',

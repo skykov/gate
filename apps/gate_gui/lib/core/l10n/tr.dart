@@ -583,6 +583,8 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Güncelleme kurulumu iptal edildi',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android yükleme onayını açamadı',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate kurulumdan önce bağlantıyı kapatamadı',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate güncellemeyi indiremedi',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'İndirilen güncelleme yayımlanan paketle eşleşmiyor',
   'diag_fail_ENGINE_UNAVAILABLE': 'Bağlantı hizmeti kullanılamıyor',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Kaydedilen uç nokta adresleri yenilenemedi',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Kaydedilen adreslerle yeniden deneme başarısız',

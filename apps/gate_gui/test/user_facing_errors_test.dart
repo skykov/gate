@@ -282,7 +282,7 @@ void main() {
     },
   );
 
-  test('a failed download names its failure class, not its message', () {
+  test('a failed download names the download, not the server response', () {
     for (final locale in LocalePreference.values.where(
       (l) => l != LocalePreference.system,
     )) {
@@ -294,8 +294,34 @@ void main() {
           code: 'http_403',
         ),
       );
-      expect(message, '${strings.get('operation_failed')} [http_403]');
-      expect(message, isNot(contains('403.')));
+      expect(
+        message,
+        '${strings.get('diag_fail_UPDATE_DOWNLOAD_FAILED')}\n'
+        '${strings.get('diag_fix_retry')}',
+      );
+      expect(message, isNot(contains('http_')));
+      expect(message, isNot(contains('403')));
+      expect(message, isNot(contains('operation_failed')));
+    }
+  });
+
+  test('a download of the wrong size asks for a fresh download', () {
+    for (final locale in LocalePreference.values.where(
+      (l) => l != LocalePreference.system,
+    )) {
+      final strings = AppStrings(locale);
+      for (final code in ['size_mismatch', 'size_exceeded', 'size_truncated']) {
+        final message = userFacingError(
+          strings,
+          UpdateDownloadException('The update file was 10 bytes.', code: code),
+        );
+        expect(
+          message,
+          '${strings.get('diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH')}\n'
+          '${strings.get('diag_fix_download_update_again')}',
+        );
+        expect(message, isNot(contains(code)));
+      }
     }
   });
 

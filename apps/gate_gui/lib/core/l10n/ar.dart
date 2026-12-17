@@ -566,6 +566,8 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'تم إلغاء تثبيت التحديث',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'تعذّر على Android فتح تأكيد التثبيت',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'تعذر على Gate إغلاق الاتصال قبل التثبيت',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'تعذّر على Gate تنزيل التحديث',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'التحديث الذي تم تنزيله لا يطابق الحزمة المنشورة',
   'diag_fail_ENGINE_UNAVAILABLE': 'خدمة الاتصال غير متاحة',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'تعذّر تحديث عناوين نقاط النهاية المحفوظة',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'فشلت إعادة المحاولة على العناوين المحفوظة',

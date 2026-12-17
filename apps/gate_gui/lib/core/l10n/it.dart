@@ -594,6 +594,8 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'L\'installazione dell\'aggiornamento è stata annullata',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android non è riuscito ad aprire la conferma dell\'installazione',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate non è riuscito a chiudere la connessione prima dell\'installazione',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate non è riuscito a scaricare l\'aggiornamento',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'L\'aggiornamento scaricato non corrisponde al pacchetto pubblicato',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Servizio di connessione Gate non disponibile',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Impossibile aggiornare gli indirizzi salvati',

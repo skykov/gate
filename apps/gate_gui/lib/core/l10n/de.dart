@@ -590,6 +590,8 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Die Update-Installation wurde abgebrochen',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android konnte die Installationsbestätigung nicht öffnen',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate konnte die Verbindung vor der Installation nicht trennen',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate konnte das Update nicht herunterladen',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'Das heruntergeladene Update stimmt nicht mit dem veröffentlichten Paket überein',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate-Verbindungsdienst nicht verfügbar',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Aktualisierung der gespeicherten Server-IP-Adresse fehlgeschlagen',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Verbindungsversuch mit der gespeicherten Server-IP-Adresse fehlgeschlagen',

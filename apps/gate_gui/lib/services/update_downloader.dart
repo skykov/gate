@@ -50,8 +50,9 @@ class UpdateDownloadException implements Exception {
   final String message;
 
   /// Stable, non-sensitive token that names the failure class. The message
-  /// itself never reaches the user, so this is what the banner and the log
-  /// carry when a download fails on a device we cannot inspect.
+  /// itself never reaches the user, so the log carries this token and the
+  /// banner names the failure class it stands for, on a device we cannot
+  /// inspect.
   final String code;
 
   @override

@@ -570,6 +570,8 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'การติดตั้งการอัปเดตถูกยกเลิกแล้ว',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android ไม่สามารถเปิดการยืนยันการติดตั้งได้',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate ปิดการเชื่อมต่อก่อนติดตั้งไม่สำเร็จ',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate ไม่สามารถดาวน์โหลดการอัปเดตได้',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'การอัปเดตที่ดาวน์โหลดไม่ตรงกับแพ็กเกจที่เผยแพร่',
   'diag_fail_ENGINE_UNAVAILABLE': 'บริการเชื่อมต่อไม่พร้อมใช้งาน',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'ไม่สามารถรีเฟรชที่อยู่เอนด์พอยต์ที่บันทึกไว้ได้',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'ลองใหม่กับที่อยู่ที่บันทึกไว้ไม่สำเร็จ',

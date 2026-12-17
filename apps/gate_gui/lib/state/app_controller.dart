@@ -2775,6 +2775,14 @@ class AppController extends ChangeNotifier {
         } on Object {
           // Keep the primary failure; cleanup cannot leave the UI busy.
         }
+        // The banner names the failure class only; the token with its server
+        // status and transport kind lives here for support.
+        GuiLog.instance.record(
+          'updateDownload',
+          'download failed',
+          detail: error is UpdateDownloadException ? error.code : error,
+          stack: StackTrace.current,
+        );
         if (!_disposed && generation == _updateOperationGeneration) {
           updateError = userFacingError(strings, error);
           updatePhase = UpdateOperationPhase.failed;

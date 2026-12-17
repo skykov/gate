@@ -15,10 +15,13 @@ import 'proton_strings.dart';
 String userFacingError(AppStrings strings, Object error) {
   if (error is TimeoutException) return strings.get('operation_timeout');
   return switch (error) {
-    // The download message names a file, a host or a status code, so the user
-    // only sees the class of failure; the token is stable and carries no path.
-    UpdateDownloadException() =>
-      '${strings.get('operation_failed')} [${error.code}]',
+    // The download message names a file, a host or a status code, so it never
+    // reaches the user. Its token picks the named failure the update card can
+    // act on; the log keeps the token itself.
+    UpdateDownloadException() => userFacingFailure(
+      strings,
+      code: updateDownloadFailureCode(error.code),
+    ),
     EngineException() => userFacingFailure(
       strings,
       code: error.code,
@@ -32,6 +35,16 @@ String userFacingError(AppStrings strings, Object error) {
     _ => strings.get('operation_failed'),
   };
 }
+
+/// Maps an update downloader token onto a failure code the catalogue names.
+/// The downloader keeps its specific token (`http_403`, `transport_...`) for
+/// the log; the banner only names what the user can act on.
+String updateDownloadFailureCode(String code) => switch (code) {
+  'size_mismatch' ||
+  'size_exceeded' ||
+  'size_truncated' => 'UPDATE_DOWNLOAD_SIZE_MISMATCH',
+  _ => 'UPDATE_DOWNLOAD_FAILED',
+};
 
 String userFacingFailure(
   AppStrings strings, {
@@ -218,6 +231,12 @@ String userFacingFailure(
         // The tunnel stayed up, so the verified package is still on disk and a
         // second attempt is the whole remedy.
         'UPDATE_DISCONNECT_FAILED' => 'diag_fix_retry',
+        // The bytes that arrived were not the published package, so only a
+        // fresh download from the release page can verify.
+        'UPDATE_DOWNLOAD_SIZE_MISMATCH' => 'diag_fix_download_update_again',
+        // A blocked, slow or briefly unavailable server clears on its own; the
+        // Download button retries right here.
+        'UPDATE_DOWNLOAD_FAILED' => 'diag_fix_retry',
         // A chain profile Gate cannot read is almost always the wrong file;
         // only a file another program still holds open is worth a retry.
         'CHAIN_FILE_BUSY' => 'diag_fix_retry',

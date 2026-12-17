@@ -538,6 +538,8 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': '업데이트 설치가 취소되었습니다',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android에서 설치 확인을 열지 못했습니다',
   'diag_fail_UPDATE_DISCONNECT_FAILED': '설치 전에 연결을 끊지 못했습니다',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': '업데이트를 다운로드하지 못했습니다',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': '다운로드한 업데이트가 게시된 패키지와 일치하지 않습니다',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate 연결 서비스를 사용할 수 없습니다',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Gate가 저장한 서버 IP 주소를 업데이트하지 못했습니다',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Gate가 저장한 서버 IP 주소로 다시 시도했지만 연결에 실패했습니다',

@@ -575,6 +575,8 @@ const Map<String, String> kEnCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'The update installation was cancelled',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android could not open the install confirmation',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate could not close the connection before installing',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate could not download the update',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'The downloaded update did not match the published package',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate connection service unavailable',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'The saved endpoint addresses could not be refreshed',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Retrying the saved endpoint addresses failed',

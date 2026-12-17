@@ -580,6 +580,8 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Встановлення оновлення скасовано',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android не зміг відкрити підтвердження встановлення',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate не зміг закрити з’єднання перед встановленням',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate не зміг завантажити оновлення',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'Завантажене оновлення не збігається з опублікованим пакетом',
   'diag_fail_ENGINE_UNAVAILABLE': 'Служба з’єднання Gate недоступна',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Не вдалося оновити збережені адреси',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Не вдалося повторити спробу зі збереженими адресами',

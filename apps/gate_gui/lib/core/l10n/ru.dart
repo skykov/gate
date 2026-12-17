@@ -581,6 +581,8 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Установка обновления отменена',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android не смог открыть подтверждение установки',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate не смог закрыть соединение перед установкой',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate не смог скачать обновление',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'Скачанное обновление не совпадает с опубликованным пакетом',
   'diag_fail_ENGINE_UNAVAILABLE': 'Служба подключения Gate недоступна',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Не удалось обновить IP-адрес сервера, сохранённый клиентом Gate',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Повторная попытка подключения по сохранённому клиентом Gate IP-адресу сервера не удалась',

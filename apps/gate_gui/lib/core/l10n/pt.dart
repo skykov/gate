@@ -585,6 +585,8 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'A instalação da atualização foi cancelada',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'O Android não conseguiu abrir a confirmação de instalação',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'O Gate não conseguiu encerrar a conexão antes da instalação',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'O Gate não conseguiu baixar a atualização',
+  'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'A atualização baixada não corresponde ao pacote publicado',
   'diag_fail_ENGINE_UNAVAILABLE': 'Serviço de conexão do Gate indisponível',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Não foi possível atualizar os endereços guardados',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Falhou a nova tentativa com os endereços guardados',
