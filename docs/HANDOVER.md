@@ -1195,3 +1195,55 @@ latest.json 1.0.45 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
 match, notes `/notes/1.0.45/` 3,386 B, pool 200 (417 servers, commit
 `c8ca9b58`, generated 2026-12-17T05:20:54Z), `/geo/cn.dat` 238,553 B,
 gate-dist.service active, host sha matched.
+
+## 1.0.46 - Android install failures name their own repair
+
+- The Android update installer reports five distinct failures
+  (`UPDATE_INSTALL_SESSION_FAILED`, `UPDATE_INSTALL_PERMISSION_UNAVAILABLE`,
+  `UPDATE_INSTALL_PERMISSION_DENIED`, `UPDATE_INSTALL_IN_PROGRESS`,
+  `UPDATE_INSTALL_CANCELLED`), but the GUI only mapped
+  `UPDATE_INSTALL_LAUNCH_FAILED`. Every other install failure fell through to
+  `operation_failed`, so the update card offered "Retry" for a missing
+  permission and hid why the install stopped.
+- `apps/gate_gui/lib/core/user_facing_errors.dart` now maps the four
+  permission/session codes to dedicated `diag_fail_UPDATE_INSTALL_*` keys with
+  their own remedy (`UPDATE_INSTALL_PERMISSION_UNAVAILABLE`/`DENIED` ->
+  `diag_fix_allow_install_permission`, `SESSION_FAILED`/`IN_PROGRESS` ->
+  `diag_fix_retry`, `CANCELLED` -> `diag_fix_none`). All 21 locale catalogs in
+  `apps/gate_gui/lib/core/l10n/` carry the five titles plus
+  `diag_fix_allow_install_permission`; `test_failure_code_coverage.py` needed
+  no change because the codes were already thrown from Dart.
+- Tests: `apps/gate_gui/test/user_facing_errors_test.dart` remedies table lists
+  every new code with its non-generic title and remedy; the Android handoff
+  failure test in `apps/gate_gui/test/app_test.dart` expects the permission
+  title and `diag_fix_allow_install_permission`.
+- Release discipline (user request of 2026-12-17): `docs/RELEASE_COMPATIBILITY.md`
+  records the rules this repository now follows - never delete older
+  `files/`/`notes/<ver>/` entries or GitHub releases, keep `latest.json`
+  schema additive, leave existing clients time to upgrade and only notify,
+  back up the files a deploy replaces, and verify that previous versions still
+  answer before calling a release done. The public read-back run on the origin
+  now also checks 1.0.45, 1.0.36 and 1.0.10 and lists the backups kept.
+
+Release evidence (2026-12-17): commits `353566b` (fix), `8b1fcf5` (release
+compatibility doc), `ee374e4` (bump 1.0.46, pubspec `1.0.46+46`); verify run
+`49989871820` success; build run `49992332973` success on all four jobs.
+GitHub release id `485951527`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.46) holds five assets.
+Packages: `Gate-1.0.46-windows-x64.zip` 29,925,688 B sha256
+`b173b1cd732a08a4e463e4e94e2d299e26b7660d7fc3ebb8de88c97c316a1d00`,
+`gate-1.0.46-android-arm64-v8a.apk` 20,868,844 B sha256
+`71c0efa3ebb1c93b0805724c02662e0480d858220361371fbae6918ee5111231`,
+`Gate-Setup-1.0.46-x64.exe` 21,307,182 B sha256
+`ee7d51dfd23da77996a6c2ad2c7a9056869fca8e54d07ba881e0e3f41fc66b52`.
+Deployed from `/tmp/gate-final-49992332973` with the light backup
+`/srv/gate-backups/gate-1.0.46-before-49992332973`. Public read-back:
+latest.json 1.0.46 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
+match, notes `/notes/1.0.46/` 3,386 B, zip header immutable HIT, pool 200
+(470 servers, commit `efffd44e`, generated 2026-12-17T06:50:19Z),
+`/geo/cn.dat` 238,553 B, gate-dist.service active, host sha matched. Older
+releases stayed valid: 1.0.45 (notes 3,386 B; zip 29,919,551 B; apk
+20,864,060 B; setup 21,304,766 B), 1.0.36 (notes 3,115 B; zip 29,915,665 B;
+apk 20,862,020 B; setup 21,300,071 B) and 1.0.10 (notes 3,584 B; zip
+29,788,782 B; apk 20,783,340 B; setup 21,516,799 B) all answered HTTP 200,
+and every backup from 1.0.33 onwards remains under `/srv/gate-backups/`.
