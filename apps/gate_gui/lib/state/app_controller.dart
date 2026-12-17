@@ -2269,7 +2269,7 @@ class AppController extends ChangeNotifier {
         await flushProfileWrites();
         if (!await scenarios.synchronizeActivation()) {
           throw EngineException(
-            'SCENARIO_RESULT_UNKNOWN',
+            'SCENARIO_ACTIVATION_UNCONFIRMED',
             strings.get('scenario_confirm_before_connect'),
           );
         }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../core/scenario_errors.dart';
 import '../state/app_controller.dart';
 import 'common.dart';
 
@@ -126,20 +127,3 @@ Widget? profilesOperationBanner(AppController app, {bool refreshable = false}) {
     ],
   );
 }
-
-String scenarioErrorKey(String? code) => switch (code) {
-  'SCENARIO_ACCOUNT_UNAVAILABLE' ||
-  'SCENARIO_DEPENDENCY_UNAVAILABLE' => 'scenario_reference_missing',
-  'SCENARIO_VPN_PERMISSION_REQUIRED' => 'scenario_vpn_permission',
-  'SCENARIO_RULES_UNAVAILABLE' => 'scenario_rules_missing',
-  'SCENARIO_UNCONFIRMED' ||
-  'SCENARIO_COMMIT_UNCONFIRMED' ||
-  'SCENARIO_RESULT_UNKNOWN' => 'scenario_unknown',
-  'SCENARIO_PLATFORM_UNSUPPORTED' => 'scenario_platform_unsupported',
-  'SCENARIO_NOT_APPLIED' => 'scenario_not_applied',
-  'SCENARIO_INVALID_SETTINGS' => 'scenario_settings_invalid',
-  'SCENARIO_PROTECTION_UNAVAILABLE' => 'protection_handoff_unavailable',
-  'SCENARIO_LIMIT' => 'scenario_limit',
-  'SCENARIOS_UNSUPPORTED' => 'scenario_unsupported',
-  _ => 'scenario_save_failed',
-};

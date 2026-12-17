@@ -8,6 +8,7 @@ import '../services/update_downloader.dart';
 import 'app_strings.dart';
 import 'engine_code_aliases.dart';
 import 'proton_strings.dart';
+import 'scenario_errors.dart';
 
 /// Translate structured failure codes, never backend messages or exception text.
 /// Raw diagnostics may contain paths, addresses or credentials. The existing
@@ -82,6 +83,13 @@ String userFacingFailure(
   // banner has no failure to name.
   if (resolved != null && resolved.isEmpty) {
     return strings.get('operation_failed');
+  }
+  // Scene refusals reach the banner from connecting and applying, not only
+  // from the scene screens; use the words the scene catalogue gives them.
+  if (resolved != null &&
+      (resolved.startsWith('SCENARIO_') ||
+          resolved == 'SCENARIOS_UNSUPPORTED')) {
+    return strings.get(scenarioErrorKey(resolved));
   }
   final key = switch (resolved) {
     'DISCONNECT_CLEANUP_FAILED' ||

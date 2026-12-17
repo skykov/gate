@@ -724,6 +724,37 @@ void main() {
     }
   });
 
+  test('scene refusals keep the words the scene catalogue gives them', () {
+    // Connecting while the previous scene switch was still being confirmed
+    // used to show "Operation failed" although the catalogue named the wait.
+    const named = {
+      'SCENARIO_ACTIVATION_UNCONFIRMED': 'scenario_confirm_before_connect',
+      'SCENARIO_UNCONFIRMED': 'scenario_unknown',
+      'SCENARIO_RESULT_UNKNOWN': 'scenario_unknown',
+      'SCENARIO_VPN_PERMISSION_REQUIRED': 'scenario_vpn_permission',
+      'SCENARIO_RULES_UNAVAILABLE': 'scenario_rules_missing',
+      'SCENARIO_ACCOUNT_UNAVAILABLE': 'scenario_reference_missing',
+      'SCENARIO_PLATFORM_UNSUPPORTED': 'scenario_platform_unsupported',
+      'SCENARIO_NOT_APPLIED': 'scenario_not_applied',
+      'SCENARIO_INVALID_SETTINGS': 'scenario_settings_invalid',
+      'SCENARIO_PROTECTION_UNAVAILABLE': 'protection_handoff_unavailable',
+      'SCENARIO_LIMIT': 'scenario_limit',
+      'SCENARIOS_UNSUPPORTED': 'scenario_unsupported',
+    };
+    for (final entry in kCatalogs.entries) {
+      final strings = _catalogStrings(entry.key);
+      for (final code in named.keys) {
+        final text = userFacingFailure(strings, code: code);
+        expect(text, strings.get(named[code]!), reason: '${entry.key}/$code');
+        expect(
+          text,
+          isNot(strings.get('operation_failed')),
+          reason: '${entry.key}/$code',
+        );
+      }
+    }
+  });
+
   test('a configuration the engine refuses names the contradiction', () {
     // The engine exits during startup when the system proxy is on without an
     // HTTP listener. The banner used to blame the antivirus and retry forever.

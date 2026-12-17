@@ -4,14 +4,14 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/chain_strings.dart';
+import '../core/scenario_errors.dart';
 import '../models/app_models.dart';
 import '../models/endpoint_subscriptions.dart';
 import '../models/scenarios.dart';
 import '../state/app_controller.dart';
 import '../state/scenario_gate_leases.dart';
 import '../widgets/common.dart';
-import '../widgets/profiles_status.dart'
-    show profilesSelectedAccountLabel, scenarioErrorKey;
+import '../widgets/profiles_status.dart' show profilesSelectedAccountLabel;
 import '../widgets/save_changes_bar.dart';
 import '../widgets/scenario_endpoint_editor.dart';
 import '../widgets/tv_text_input.dart';

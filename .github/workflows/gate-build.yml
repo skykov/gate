@@ -119,7 +119,8 @@ jobs:
             lib/core/l10n/gate_live.dart lib/core/app_strings.dart \
             lib/screens/user_guide_screen.dart lib/services/update_downloader.dart \
             lib/core/gui_log.dart lib/core/windows_paths.dart lib/state/app_controller.dart \
-            lib/core/user_facing_errors.dart lib/core/diagnostic_facts.dart \
+            lib/core/user_facing_errors.dart lib/core/scenario_errors.dart \
+            lib/core/diagnostic_facts.dart \
             lib/core/diagnostic_reasoner.dart lib/widgets/diagnostics/diagnostic_verdict_panel.dart \
             lib/core/connection_presentation.dart \
             lib/services/platform_shell_bridge.dart lib/core/chain_home_status.dart \
