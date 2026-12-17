@@ -182,7 +182,7 @@ void main() {
     final (failed, _, _) = connectionNoticeText(
       strings,
       const ConnectionNotice(ConnectionNoticeKind.failed),
-      chainStatus: chain(ConnectionPhase.error),
+      chainStatus: chain(ConnectionPhase.error, stage: 'error'),
     );
     expect(failed, strings.chain('error'));
 
