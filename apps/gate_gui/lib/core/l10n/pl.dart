@@ -577,6 +577,7 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate potrzebuje uprawnienia do instalowania nieznanych aplikacji',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Inna instalacja aktualizacji czeka już na potwierdzenie',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Instalacja aktualizacji została anulowana',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate nie zdołał zamknąć połączenia przed instalacją',
   'diag_fail_ENGINE_UNAVAILABLE': 'Usługa połączenia Gate jest niedostępna',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Nie udało się odświeżyć zapisanych adresów',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Ponowna próba z zapisanymi adresami nie powiodła się',

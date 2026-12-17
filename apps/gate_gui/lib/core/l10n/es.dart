@@ -584,6 +584,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate necesita permiso para instalar apps desconocidas',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Ya hay una instalación de actualización esperando confirmación',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Se canceló la instalación de la actualización',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate no pudo cerrar la conexión antes de instalar',
   'diag_fail_ENGINE_UNAVAILABLE': 'Servicio de conexión de Gate no disponible',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'No se pudieron actualizar las direcciones guardadas',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Falló el reintento con las direcciones guardadas',

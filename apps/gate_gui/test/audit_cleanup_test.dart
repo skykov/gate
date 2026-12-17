@@ -353,4 +353,39 @@ void main() {
     expect(app.downloadedUpdatePath, isNull);
     expect(await cached.exists(), isFalse);
   });
+
+  test(
+    'a verified package stays ready when closing the connection fails',
+    () async {
+      final engine = StuckConnectionEngine();
+      final app = AppController(engine)
+        ..updateResult = available
+        ..downloadedUpdatePath = 'test-update.msi'
+        ..updatePhase = UpdateOperationPhase.ready
+        ..snapshot = const EngineSnapshot(phase: ConnectionPhase.connected);
+      addTearDown(app.dispose);
+
+      await app.installDownloadedUpdate();
+
+      expect(engine.calls, contains('disconnect'));
+      expect(engine.calls, isNot(contains('installUpdatePackage')));
+      expect(app.updatePhase, UpdateOperationPhase.ready);
+      expect(app.downloadedUpdatePath, 'test-update.msi');
+      expect(
+        app.updateError,
+        '${app.strings.get('diag_fail_UPDATE_DISCONNECT_FAILED')}\n'
+        '${app.strings.get('diag_fix_retry')}',
+      );
+      expect(app.lastError, isNull);
+    },
+  );
+}
+
+class StuckConnectionEngine extends FakeEngineClient {
+  @override
+  Future<EngineSnapshot> disconnect() async {
+    calls.add('disconnect');
+    current = const EngineSnapshot(phase: ConnectionPhase.connected);
+    return current;
+  }
 }

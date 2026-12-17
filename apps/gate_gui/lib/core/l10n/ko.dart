@@ -532,6 +532,7 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': '출처를 알 수 없는 앱 설치 권한이 필요합니다',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': '다른 업데이트가 이미 확인을 기다리고 있습니다',
   'diag_fail_UPDATE_INSTALL_CANCELLED': '업데이트 설치가 취소되었습니다',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': '설치 전에 연결을 끊지 못했습니다',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate 연결 서비스를 사용할 수 없습니다',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Gate가 저장한 서버 IP 주소를 업데이트하지 못했습니다',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Gate가 저장한 서버 IP 주소로 다시 시도했지만 연결에 실패했습니다',

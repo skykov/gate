@@ -533,6 +533,7 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate に不明なアプリのインストール権限が必要です',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': '別の更新がすでに確認待ちです',
   'diag_fail_UPDATE_INSTALL_CANCELLED': '更新のインストールがキャンセルされました',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'インストール前に接続を切断できませんでした',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate の接続サービスを利用できません',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Gate が保存したサーバーの IP アドレスを更新できませんでした',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Gate が保存したサーバーの IP アドレスで再試行しても接続できませんでした',

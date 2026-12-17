@@ -575,6 +575,7 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate нужно разрешение на установку неизвестных приложений',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Установка обновления уже ожидает подтверждения',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Установка обновления отменена',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate не смог закрыть соединение перед установкой',
   'diag_fail_ENGINE_UNAVAILABLE': 'Служба подключения Gate недоступна',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Не удалось обновить IP-адрес сервера, сохранённый клиентом Gate',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Повторная попытка подключения по сохранённому клиентом Gate IP-адресу сервера не удалась',

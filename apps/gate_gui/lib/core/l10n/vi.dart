@@ -569,6 +569,7 @@ const Map<String, String> kViCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate cần quyền cài đặt ứng dụng không xác định',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Đã có một bản cập nhật đang chờ xác nhận cài đặt',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Cài đặt bản cập nhật đã bị hủy',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate không thể đóng kết nối trước khi cài đặt',
   'diag_fail_ENGINE_UNAVAILABLE': 'Dịch vụ kết nối không khả dụng',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Không thể làm mới địa chỉ endpoint đã lưu',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Thử lại địa chỉ đã lưu không thành công',

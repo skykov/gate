@@ -577,6 +577,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate heeft toestemming nodig om onbekende apps te installeren',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Er wacht al een update-installatie op bevestiging',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'De update-installatie is geannuleerd',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate kon de verbinding voor de installatie niet sluiten',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Verbindingsdienst van Gate niet beschikbaar',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'De opgeslagen adressen konden niet worden vernieuwd',

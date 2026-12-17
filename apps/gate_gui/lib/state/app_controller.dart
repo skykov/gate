@@ -2810,13 +2810,21 @@ class AppController extends ChangeNotifier {
     updatePhase = UpdateOperationPhase.installing;
     updateError = null;
     _notifyListeners();
+    var disconnectFailed = false;
     final success = await _run(() async {
       await flushProfileWrites();
       if (_disposed || generation != _updateOperationGeneration) return;
       if (snapshot.phase != ConnectionPhase.disconnected) {
-        final disconnected = await _engine.disconnect();
+        final EngineSnapshot disconnected;
+        try {
+          disconnected = await _engine.disconnect();
+        } on Object {
+          disconnectFailed = true;
+          rethrow;
+        }
         if (_disposed || generation != _updateOperationGeneration) return;
         if (disconnected.phase != ConnectionPhase.disconnected) {
+          disconnectFailed = true;
           throw const EngineException(
             'UPDATE_DISCONNECT_FAILED',
             'Gate could not disconnect safely before installing the update.',
@@ -2839,10 +2847,12 @@ class AppController extends ChangeNotifier {
       final failure = lastError;
       lastError = null;
       updateError = failure;
-      if (package.platform == 'linux') {
+      if (package.platform == 'linux' || disconnectFailed) {
         // Linux authorization cancellation, a busy package manager or a
         // read-only AppImage location can be retried with the verified file.
         // The maintenance helper independently verifies it again each time.
+        // A connection that refused to close leaves the package equally
+        // installable once the tunnel does go down.
         updatePhase = UpdateOperationPhase.ready;
         _notifyListeners();
         return;

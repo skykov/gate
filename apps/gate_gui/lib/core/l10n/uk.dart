@@ -574,6 +574,7 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate потрібен дозвіл на встановлення невідомих застосунків',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Встановлення оновлення вже очікує на підтвердження',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Встановлення оновлення скасовано',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate не зміг закрити з’єднання перед встановленням',
   'diag_fail_ENGINE_UNAVAILABLE': 'Служба з’єднання Gate недоступна',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Не вдалося оновити збережені адреси',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Не вдалося повторити спробу зі збереженими адресами',

@@ -590,6 +590,7 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate a besoin de l\'autorisation d\'installer des applications inconnues',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Une installation de mise à jour attend déjà une confirmation',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'L\'installation de la mise à jour a été annulée',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate n\'a pas pu fermer la connexion avant l\'installation',
   'diag_fail_ENGINE_UNAVAILABLE': 'Service de connexion Gate indisponible',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Les adresses d’extrémité enregistrées n’ont pas pu être actualisées',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'La nouvelle tentative avec les adresses enregistrées a échoué',

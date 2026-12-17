@@ -570,6 +570,7 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate memerlukan izin untuk memasang aplikasi tidak dikenal',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Pemasangan pembaruan lain sudah menunggu konfirmasi',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Pemasangan pembaruan dibatalkan',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate tidak dapat memutuskan koneksi sebelum pemasangan',
   'diag_fail_ENGINE_UNAVAILABLE': 'Layanan koneksi Gate tidak tersedia',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Alamat endpoint tersimpan tidak dapat diperbarui',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Percobaan ulang alamat tersimpan gagal',

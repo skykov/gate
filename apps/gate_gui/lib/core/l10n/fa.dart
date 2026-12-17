@@ -570,6 +570,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate برای نصب برنامه‌های ناشناس به مجوز نیاز دارد',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'یک نصب به‌روزرسانی دیگر هم‌اکنون در انتظار تأیید است',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'نصب به‌روزرسانی لغو شد',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate نتوانست پیش از نصب، اتصال را قطع کند',
   'diag_fail_ENGINE_UNAVAILABLE': 'سرویس اتصال در دسترس نیست',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'نشانیهای ذخیرهشده بهروزرسانی نشد',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'تلاش دوباره با نشانیهای ذخیرهشده ناموفق بود',

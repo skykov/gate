@@ -577,6 +577,7 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate bilinmeyen uygulamaları yüklemek için izin gerektirir',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Başka bir güncelleme kurulumu zaten onay bekliyor',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Güncelleme kurulumu iptal edildi',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate kurulumdan önce bağlantıyı kapatamadı',
   'diag_fail_ENGINE_UNAVAILABLE': 'Bağlantı hizmeti kullanılamıyor',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Kaydedilen uç nokta adresleri yenilenemedi',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Kaydedilen adreslerle yeniden deneme başarısız',

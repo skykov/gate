@@ -196,6 +196,9 @@ String userFacingFailure(
         'UPDATE_INSTALL_SESSION_FAILED' ||
         'UPDATE_INSTALL_IN_PROGRESS' => 'diag_fix_retry',
         'UPDATE_INSTALL_CANCELLED' => 'diag_fix_none',
+        // The tunnel stayed up, so the verified package is still on disk and a
+        // second attempt is the whole remedy.
+        'UPDATE_DISCONNECT_FAILED' => 'diag_fix_retry',
         // A chain profile Gate cannot read is almost always the wrong file;
         // only a file another program still holds open is worth a retry.
         'CHAIN_FILE_BUSY' => 'diag_fix_retry',
