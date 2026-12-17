@@ -1532,3 +1532,40 @@ Older releases stayed valid: 1.0.52 (notes 3,386 B; zip 29,934,844 B; apk
 20,878,164 B; setup 21,313,153 B), 1.0.51, 1.0.50, 1.0.49, 1.0.48, 1.0.47,
 1.0.46, 1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every backup
 from 1.0.33 through 1.0.53 remains under `/srv/gate-backups/`.
+
+## 1.0.54 - engine control failures name the part, not Operation failed
+
+- `apps/gate_gui/lib/core/l10n/*.dart` (21 locales) gain six
+  `diag_fail_*` keys: `DATA_PLANE_FAILED`, `PROXY_LISTENER_FAILED`,
+  `PLATFORM_VPN_FAILED`, `GEO_RULES_FAILED`, `PERSISTENCE_FAILED`,
+  `VPN_GATE_FAILED`. All six are emitted by `crates/gate-engine/src/lib.rs`
+  `control_error_code` and reach the connection banner through
+  `userFacingFailure`, where they previously had no copy and fell back to
+  the generic `operation_failed`.
+- `apps/gate_gui/lib/core/user_facing_errors.dart`: remediation routing now
+  sends `PERSISTENCE_FAILED` to `diag_fix_check_app_data`,
+  `PLATFORM_VPN_FAILED` to `diag_fix_restore_platform_state`, and leaves
+  the other four on the default (retry plus export diagnostics).
+- `apps/gate_gui/test/user_facing_errors_test.dart`: new case
+  `engine control failures say which part stopped, not "try again"` walks
+  every catalog and checks title plus remediation for the six codes.
+
+Release evidence (2026-12-18): commit `f2a0855` (fix), `a601896` (bump
+1.0.54, pubspec `1.0.54+54`); verify run `50139099970` success; build run
+`50140552402` success on all four jobs. GitHub release id `486959300`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.54) holds five
+assets. Packages: `Gate-1.0.54-windows-x64.zip` 29,940,681 B sha256
+`85c8907fc0ceb8ad69f6bc78289c2400abd386f48427d7fec50d349c43447e99`,
+`gate-1.0.54-android-arm64-v8a.apk` 20,882,744 B sha256
+`a03e5e47e96c381be8b5c14ec6950ae660cb02f7402489645221d0f558683c89`,
+`Gate-Setup-1.0.54-x64.exe` 21,316,146 B sha256
+`865dadf2b835a38e06289b30fe408af71f1670c97f8f9dd886a6cfa4f4b2607d`.
+Deployed from `/tmp/gate-final-50140552402` with backup
+`/srv/gate-backups/gate-1.0.54-before-50140552402`. Public read-back: zip and
+apk HTTP 200 with sha matched the host, 792 B no-store manifest, notes
+`/notes/1.0.54/` 3,386 B, pool 200 (567 servers, commit `112d0dce`,
+generated 2026-12-17T20:10:24Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+active. Older releases stayed valid: 1.0.53 (notes 3,386 B; zip 29,936,458 B;
+apk 20,878,536 B; setup 21,314,463 B), 1.0.52, 1.0.51, 1.0.50, 1.0.45,
+1.0.36 and 1.0.10 all answered HTTP 200, and every backup from 1.0.33
+through 1.0.54 remains under `/srv/gate-backups/`.
