@@ -3328,6 +3328,10 @@ class AppController extends ChangeNotifier {
     final generation = ++_updateOperationGeneration;
     updatePhase = UpdateOperationPhase.checking;
     updateError = null;
+    // A manual check owns the outcome: clear the notice an earlier check (or
+    // another action) left, so a stale "already up to date" cannot sit above
+    // a check that just failed.
+    if (!silent) lastNotice = null;
     _notifyListeners();
     if (silent) {
       try {

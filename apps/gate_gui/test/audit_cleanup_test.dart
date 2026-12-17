@@ -322,6 +322,28 @@ void main() {
   );
 
   test(
+    'a failed manual check clears the notice the last check left',
+    () async {
+      final engine = FakeEngineClient();
+      final app = AppController(engine);
+      addTearDown(app.dispose);
+
+      await app.checkForUpdates();
+      expect(app.lastNotice, app.strings.get('already_latest'));
+
+      engine.updateCheckError = const EngineException(
+        'UPDATE_CHECK_NETWORK',
+        'timed out',
+      );
+      await app.checkForUpdates();
+
+      expect(app.lastNotice, isNull);
+      expect(app.updateError, app.strings.get('update_check_network'));
+      expect(app.updatePhase, UpdateOperationPhase.idle);
+    },
+  );
+
+  test(
     'an in-flight manual check leaves the connection control alone',
     () async {
       final engine = FakeEngineClient()
