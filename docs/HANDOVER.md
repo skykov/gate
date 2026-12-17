@@ -1040,3 +1040,42 @@ latest.json 1.0.41 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
 match, notes `/notes/1.0.41/` 3,386 B, pool 200 (432 servers, commit
 `2a3c6f00`, generated 2026-12-17T01:00:20Z), `/geo/cn.dat` 238,553 B,
 gate-dist.service active, host sha matched.
+
+## 1.0.42 - the caption lamp speaks the same status as the home ring
+
+- The desktop window caption draws a small connection lamp next to the app
+  name (`apps/gate_gui/lib/widgets/window_titlebar.dart`, `_ConnectionLamp`).
+  It only knew `ConnectionPresentation.of(phase)`, so with an enabled chain exit
+  it could paint the connection colour (for example caution while
+  reconnecting) while the Home ring already followed `ChainHomeStatus`.
+- `app.dart` now derives one presentation for the window chrome:
+  `windowChromePresentation(ChromeView view)` builds the same
+  `ChainHomeStatus.of(...)` inputs as the Home hero and returns the chain
+  presentation when it `drivesHome`. `_WindowChrome` selects phase, locale,
+  chain enabled, chain stage, gate stage, chain profile and gate server, and
+  passes the result as `WindowFrameScaffold(presentation: ...)`.
+  `WindowTitleBar` and `_ConnectionLamp` take an optional `presentation`; when
+  it is null they keep the old phase-only behaviour.
+- Tests: `apps/gate_gui/test/window_frame_test.dart` adds the case "the caption
+  lamp follows the chain status when it drives Home" (reconnecting with an
+  enabled idle chain resolves to the chain `connecting` brand presentation,
+  chain-off keeps the connection `reconnecting` warning) and the widget test
+  "the caption lamp paints the presentation it is handed". `window_frame_test.dart`
+  joins the CI Flutter regression list.
+
+Release evidence (2026-12-17): commit `9801636` (fix), `a0f1f2f` (bump 1.0.42,
+pubspec `1.0.42+42`); verify run `49950336494` success (163 tests); build run
+`49951241215` success on all four jobs. GitHub release id `485715263`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.42) holds five assets.
+Packages: `Gate-1.0.42-windows-x64.zip` 29,917,347 B sha256
+`18b0b549974211a14b13217dfb175072969b82d0666474001c747ce8696737ad`,
+`gate-1.0.42-android-arm64-v8a.apk` 20,863,308 B sha256
+`a366653fc33ad8682bafd340a1248e2d427a5c5b729751e10f19bd2d20ce7385`,
+`Gate-Setup-1.0.42-x64.exe` 21,302,771 B sha256
+`42bbbdbdb1dde59957d117b9255a493644e2a0827a28a510ea62f2c1e79d4506`.
+Deployed from `/tmp/gate-final-49951241215` with the light backup
+`/srv/gate-backups/gate-1.0.42-before-49951241215`. Public read-back:
+latest.json 1.0.42 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
+match, notes `/notes/1.0.42/` 3,386 B, pool 200 (433 servers, commit
+`4fb2c513`, generated 2026-12-17T01:50:16Z), `/geo/cn.dat` 238,553 B,
+gate-dist.service active, host sha matched.
