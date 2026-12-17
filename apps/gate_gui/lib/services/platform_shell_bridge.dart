@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import '../core/app_strings.dart';
+import '../core/chain_home_status.dart';
 import '../core/connection_presentation.dart';
 import '../models/app_models.dart';
 import '../state/app_controller.dart';
@@ -144,9 +145,7 @@ class PlatformShellBridge {
       killSwitchArmed: profile.frontends.tunnel && profile.killSwitch,
     );
     final connected = _controller.connectionActionDisconnects;
-    final status = strings.get(
-      ConnectionPresentation.of(snapshot.phase).labelKey,
-    );
+    final status = trayStatus(strings, _controller);
     final showOutputs =
         _controller.initialized && _controller.networkSettings.supported;
     final state = <String, Object>{
@@ -158,7 +157,7 @@ class PlatformShellBridge {
           _controller.initialized &&
           _controller.nativeNetworkActionsAllowed &&
           _controller.connectionActionEnabled,
-      'badge': trayBadge(snapshot.phase),
+      'badge': trayStatusBadge(_controller),
       'open': strings.get('tray_open'),
       'settings': strings.get('settings'),
       'quit_failed': strings.get('macos_quit_failed'),
@@ -231,10 +230,50 @@ class PlatformShellBridge {
   }
 }
 
+/// The chain status that drives the Home headline for [controller].
+///
+/// The tray menu reads the same value so both surfaces report one sentence
+/// for a connection that an enabled chain exit is running.
+@visibleForTesting
+ChainHomeStatus trayHomeStatus(AppController controller) {
+  final snapshot = controller.snapshot;
+  return ChainHomeStatus.of(
+    phase: snapshot.phase,
+    chainEnabled: controller.activeProfile.chainEnabled,
+    chainStage: snapshot.chainExit.stage,
+    gateStage: snapshot.vpnGate.stage,
+    hasCurrentProfile: snapshot.chainExit.currentProfile != null,
+    hasGateServer: snapshot.vpnGate.server != null,
+  );
+}
+
+/// Tray status text for [controller], matching the Home headline.
+@visibleForTesting
+String trayStatus(AppStrings strings, AppController controller) {
+  final status = trayHomeStatus(controller);
+  if (status.drivesHome) return status.label(strings);
+  return strings.get(
+    ConnectionPresentation.of(controller.snapshot.phase).labelKey,
+  );
+}
+
+/// Tray status dot for [controller], following the same presentation the
+/// tray text uses.
+@visibleForTesting
+String trayStatusBadge(AppController controller) {
+  final connection = ConnectionPresentation.of(controller.snapshot.phase);
+  final status = trayHomeStatus(controller);
+  return _badgeFor(
+    status.drivesHome ? status.presentation(connection) : connection,
+  );
+}
+
 /// Tray status dot for [phase]; `idle` keeps the plain application icon.
 @visibleForTesting
-String trayBadge(ConnectionPhase phase) {
-  final presentation = ConnectionPresentation.of(phase);
+String trayBadge(ConnectionPhase phase) =>
+    _badgeFor(ConnectionPresentation.of(phase));
+
+String _badgeFor(ConnectionPresentation presentation) {
   if (presentation.mode == RingMode.idle) return 'idle';
   return switch (presentation.tone) {
     StatusTone.success => 'connected',

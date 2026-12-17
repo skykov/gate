@@ -1,7 +1,9 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/chain_strings.dart';
 import 'package:gate/models/app_models.dart';
+import 'package:gate/models/chain_exit_models.dart';
 import 'package:gate/services/engine_client.dart';
 import 'package:gate/services/platform_shell_bridge.dart';
 import 'package:gate/state/app_controller.dart';
@@ -206,6 +208,67 @@ void main() {
       expect(app.networkShortcutsLocked, isTrue);
       expect(await toggleTunnelShortcut(app), isFalse);
       expect(engine.edits, isEmpty);
+    });
+  });
+
+  group('tray status follows the Home headline', () {
+    Future<AppController> controller({required bool chain}) async {
+      SharedPreferences.setMockInitialValues({'update_checks_enabled': false});
+      final engine = _OutputsEngine()..legacyProfilesImported = true;
+      final profile = GateProfile.defaultProfile();
+      engine.storedProfiles = [
+        profile.copyWith(
+          chainExit: ChainExitSettings(
+            enabled: chain,
+            source: ChainSource.vpnGate,
+          ),
+        ),
+      ];
+      final app = AppController(engine);
+      addTearDown(app.dispose);
+      await app.initialize();
+      return app;
+    }
+
+    test('an enabled chain reports its own sentences', () async {
+      final app = await controller(chain: true);
+      final strings = AppStrings(LocalePreference.simplifiedChinese);
+      app.snapshot = const EngineSnapshot(
+        phase: ConnectionPhase.connected,
+        chainExit: ChainExitStatus(stage: 'connecting_server'),
+      );
+      expect(trayStatus(strings, app), strings.chain('connecting'));
+      expect(trayStatusBadge(app), 'busy');
+
+      app.snapshot = const EngineSnapshot(
+        phase: ConnectionPhase.connected,
+        chainExit: ChainExitStatus(stage: 'connected'),
+      );
+      expect(trayStatus(strings, app), strings.chain('connected'));
+      expect(trayStatusBadge(app), 'connected');
+
+      app.snapshot = const EngineSnapshot(
+        phase: ConnectionPhase.error,
+        chainExit: ChainExitStatus(stage: 'error'),
+      );
+      expect(trayStatus(strings, app), strings.chain('error'));
+      expect(trayStatusBadge(app), 'error');
+    });
+
+    test('an idle enabled chain still reports the connection phase', () async {
+      final app = await controller(chain: true);
+      final strings = AppStrings(LocalePreference.simplifiedChinese);
+      app.snapshot = const EngineSnapshot(phase: ConnectionPhase.disconnected);
+      expect(trayStatus(strings, app), strings.get('disconnected'));
+      expect(trayStatusBadge(app), 'idle');
+    });
+
+    test('a chain-off profile keeps the connection presentation', () async {
+      final app = await controller(chain: false);
+      final strings = AppStrings(LocalePreference.simplifiedChinese);
+      app.snapshot = const EngineSnapshot(phase: ConnectionPhase.connected);
+      expect(trayStatus(strings, app), strings.get('connected'));
+      expect(trayStatusBadge(app), 'connected');
     });
   });
 }
