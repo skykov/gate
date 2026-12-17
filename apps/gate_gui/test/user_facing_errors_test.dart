@@ -550,6 +550,35 @@ void main() {
     expect(userFacingFailure(strings), strings.get('operation_failed'));
   });
 
+  test('engine control failures say which part stopped, not "try again"', () {
+    // The control layer collapses the engine's own failures into rolling codes
+    // that never appear in Diagnostics. Without titles of their own they all
+    // reached the banner as the generic operation_failed text.
+    const remedies = <String, String>{
+      'DATA_PLANE_FAILED': 'diag_fix_default',
+      'PROXY_LISTENER_FAILED': 'diag_fix_default',
+      'PLATFORM_VPN_FAILED': 'diag_fix_restore_platform_state',
+      'GEO_RULES_FAILED': 'diag_fix_default',
+      'PERSISTENCE_FAILED': 'diag_fix_check_app_data',
+      'VPN_GATE_FAILED': 'diag_fix_default',
+    };
+    for (final id in kCatalogs.keys) {
+      final parts = id.split('_');
+      final strings = AppStrings(
+        LocalePreference.system,
+        systemLocale: Locale(parts.first, parts.length > 1 ? parts[1] : null),
+      );
+      for (final entry in remedies.entries) {
+        expect(
+          userFacingFailure(strings, code: entry.key),
+          '${strings.get('diag_fail_${entry.key}')}\n'
+          '${strings.get(entry.value)}',
+          reason: '$id/${entry.key}',
+        );
+      }
+    }
+  });
+
   test('a broken update names its own repair, never a retry', () {
     // Retrying from inside Gate cannot fix any of these: the package is
     // already on disk, and the install shape or the helper is what failed.

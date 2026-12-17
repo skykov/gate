@@ -584,6 +584,12 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android kon de installatiebevestiging niet openen',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate kon de verbinding voor de installatie niet sluiten',
   'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate kon de update niet downloaden',
+  'diag_fail_DATA_PLANE_FAILED': 'De verbinding kon geen verkeer doorgeven',
+  'diag_fail_PROXY_LISTENER_FAILED': 'Gate kon de lokale proxy niet starten',
+  'diag_fail_PLATFORM_VPN_FAILED': 'De systeem-VPN kon niet worden ingesteld',
+  'diag_fail_GEO_RULES_FAILED': 'Gate kon de omzeilingsregels niet toepassen',
+  'diag_fail_PERSISTENCE_FAILED': 'Gate kon de gegevens niet opslaan',
+  'diag_fail_VPN_GATE_FAILED': 'De VPN Gate-serverlijst kon niet worden vernieuwd',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'De gedownloade update komt niet overeen met het gepubliceerde pakket',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Verbindingsdienst van Gate niet beschikbaar',

@@ -595,6 +595,12 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android non è riuscito ad aprire la conferma dell\'installazione',
   'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate non è riuscito a chiudere la connessione prima dell\'installazione',
   'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate non è riuscito a scaricare l\'aggiornamento',
+  'diag_fail_DATA_PLANE_FAILED': 'La connessione non è riuscita a trasmettere traffico',
+  'diag_fail_PROXY_LISTENER_FAILED': 'Gate non è riuscito ad avviare il proxy locale',
+  'diag_fail_PLATFORM_VPN_FAILED': 'Non è stato possibile configurare la VPN di sistema',
+  'diag_fail_GEO_RULES_FAILED': 'Gate non è riuscito ad applicare le regole di bypass',
+  'diag_fail_PERSISTENCE_FAILED': 'Gate non è riuscito a salvare i dati',
+  'diag_fail_VPN_GATE_FAILED': 'Non è stato possibile aggiornare l’elenco dei server VPN Gate',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'L\'aggiornamento scaricato non corrisponde al pacchetto pubblicato',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Servizio di connessione Gate non disponibile',

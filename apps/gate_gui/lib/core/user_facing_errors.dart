@@ -206,7 +206,8 @@ String userFacingFailure(
       // exporting a bundle cannot clear an antivirus rule.
       final remediation = switch (resolved) {
         'H3_DATAGRAM_UNAVAILABLE' => 'diag_fix_try_http2',
-        'APP_DATA_UNAVAILABLE' => 'diag_fix_check_app_data',
+        'APP_DATA_UNAVAILABLE' ||
+        'PERSISTENCE_FAILED' => 'diag_fix_check_app_data',
         'ENGINE_BINARY_MISSING' ||
         'ENGINE_START_FAILED' ||
         'ENGINE_START_TIMEOUT' ||
@@ -283,7 +284,8 @@ String userFacingFailure(
         // The adapter itself never came up, so nothing on the network side is
         // worth checking again until Gate can create it.
         'PLATFORM_SETUP_FAILED' ||
-        'PLATFORM_PERMISSION_DENIED' => 'diag_fix_restore_platform_state',
+        'PLATFORM_PERMISSION_DENIED' ||
+        'PLATFORM_VPN_FAILED' => 'diag_fix_restore_platform_state',
         'ENDPOINT_UNREACHABLE' => 'diag_fix_check_physical_network',
         'DIAGNOSTIC_DEPENDENCY_FAILED' => 'diag_fix_resolve_dependency',
         'DIAGNOSTIC_CANCELLED' => 'diag_fix_none',
