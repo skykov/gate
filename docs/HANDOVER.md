@@ -1002,3 +1002,41 @@ match, notes `/notes/1.0.40/` 3,386 B with the `dl.903333.xyz/files/` links
 first and the GitHub mirror next, pool 200 (495 servers, commit `89f26a23`,
 generated 2026-12-17T00:20:23Z), `/geo/cn.dat` 238,553 B, gate-dist.service
 active, host sha matched.
+
+## 1.0.41 - the tray speaks the same chain headline as the home card
+
+- The tray menu status and badge used to read the connection phase
+  (`ConnectionPresentation.of(snapshot.phase)`), while the Home hero switches
+  to the chain sentences (`ChainHomeStatus`) as soon as a chain exit is
+  enabled. With an enabled chain the two surfaces could disagree (for example
+  the card saying "Connecting" while the tray said "Connecting over HTTP/3").
+- `platform_shell_bridge.dart` now shares one derivation with Home:
+  `trayHomeStatus(controller)` builds the same `ChainHomeStatus.of(...)`, and
+  `trayStatus(strings, controller)` / `trayStatusBadge(controller)` follow the
+  chain label and tone when it `drivesHome`, falling back to the connection
+  presentation otherwise. `trayBadge(phase)` keeps its old behaviour through
+  the shared `_badgeFor`.
+- Tests: `apps/gate_gui/test/connection_notice_test.dart` adds the group
+  "tray status follows the Home headline" (enabled chain connecting /
+  connected / error; idle enabled chain falls back to the connection phase;
+  chain-off profile keeps the connection presentation). That file is now part
+  of the CI Flutter regression list, and `flutter analyze` also covers
+  `lib/services/platform_shell_bridge.dart` and `lib/core/chain_home_status.dart`.
+
+Release evidence (2026-12-17): commit `fa1ed00` (fix), `22f0496` (bump 1.0.41,
+pubspec `1.0.41+41`); verify run `49942992153` success; build run `49943632408`
+success on all four jobs (Regression checks, Windows x64, Android arm64-v8a,
+Collect artefacts). GitHub release id `485676809`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.41) holds five assets.
+Packages: `Gate-1.0.41-windows-x64.zip` 29,917,011 B sha256
+`4861fdde733f72ea46450ef6a02dcc561f5d003f9d829c981e9fa7941b1c7912`,
+`gate-1.0.41-android-arm64-v8a.apk` 20,863,328 B sha256
+`66b3a59e24d2755abf98fcd6373333b2561d92d84e29bd486293121266ca2ac1`,
+`Gate-Setup-1.0.41-x64.exe` 21,305,337 B sha256
+`c95e25958ff49e8e416efecdf59ea7c32c7cc93a15b9b1ecc506a100060b6348`.
+Deployed from `/tmp/gate-final-49943632408` with the light backup
+`/srv/gate-backups/gate-1.0.41-before-49943632408`. Public read-back:
+latest.json 1.0.41 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
+match, notes `/notes/1.0.41/` 3,386 B, pool 200 (432 servers, commit
+`2a3c6f00`, generated 2026-12-17T01:00:20Z), `/geo/cn.dat` 238,553 B,
+gate-dist.service active, host sha matched.
