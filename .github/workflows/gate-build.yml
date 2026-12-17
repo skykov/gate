@@ -110,7 +110,8 @@ jobs:
             test/network_quality_controller_test.dart test/network_quality_trace_test.dart \
             test/quality_presentation_test.dart test/audit_cleanup_test.dart \
             test/connection_notice_test.dart test/window_frame_test.dart \
-            test/diagnostic_run_panel_test.dart
+            test/diagnostic_run_panel_test.dart \
+            test/home_error_diagnostics_test.dart test/mobile_home_test.dart
           flutter --suppress-analytics analyze --no-pub \
             lib/services/vpn_gate_live_probe.dart lib/widgets/vpn_gate_server_row.dart \
             lib/screens/vpn_gate_chain_editor.dart lib/models/vpngate_models.dart \

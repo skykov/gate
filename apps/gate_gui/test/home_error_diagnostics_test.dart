@@ -35,11 +35,16 @@ void main() {
         app.profileIdentityStates = {
           app.activeProfileId: ProfileIdentityState.ready,
         };
-        app.snapshot = const EngineSnapshot(phase: ConnectionPhase.error);
-        app.lastError = 'The connection is unavailable.';
+        // A connection failure reaches the banner through the snapshot, which
+        // is what marks the message as belonging to the connection.
+        app.snapshot = const EngineSnapshot(
+          phase: ConnectionPhase.error,
+          errorCode: 'ALL_TRANSPORTS_FAILED',
+        );
         await tester.pumpWidget(shell(app));
         await tester.pumpAndSettle();
 
+        expect(find.text(app.strings.get('error_generic')), findsNothing);
         final action = find.byKey(const ValueKey('home-error-diagnostics'));
         expect(action, findsOneWidget);
         expect(
@@ -86,6 +91,27 @@ void main() {
     expect(find.text('Saved accounts were reset.'), findsOneWidget);
     expect(find.byKey(const ValueKey('home-error-diagnostics')), findsNothing);
     expect(engine.modes, isEmpty);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
+  testWidgets('another operation keeps its own title on a failed connection', (
+    tester,
+  ) async {
+    await tester.binding.setSurfaceSize(const Size(1280, 900));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    final engine = QualityEngineStub();
+    final app = qualityApp(engine, state: 'disconnected');
+    addTearDown(app.dispose);
+    app.snapshot = const EngineSnapshot(
+      phase: ConnectionPhase.error,
+      errorCode: 'ALL_TRANSPORTS_FAILED',
+    );
+    app.lastError = 'Saved accounts were reset.';
+    await tester.pumpWidget(shell(app));
+    await tester.pumpAndSettle();
+    expect(find.text('Saved accounts were reset.'), findsOneWidget);
+    expect(find.text(app.strings.get('error_generic')), findsOneWidget);
+    expect(find.byKey(const ValueKey('home-error-diagnostics')), findsNothing);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }

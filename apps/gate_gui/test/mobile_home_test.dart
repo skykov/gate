@@ -632,10 +632,11 @@ void main() {
       phase: ConnectionPhase.error,
       errorCode: 'TEST_FAILED',
     );
-    fixture.app.lastError = 'The connection is unavailable.';
     fixture.app.selectSection(AppSection.home);
     await tester.pumpAndSettle();
-    expect(find.text('The connection is unavailable.'), findsOneWidget);
+    // The snapshot's code names the failure; the banner carries no title of
+    // its own.
+    expect(find.text(strings.get('operation_failed')), findsOneWidget);
     // The status heading names the failure; the banner adds only the message.
     expect(find.text(strings.get('error')), findsOneWidget);
     expect(find.text(strings.get('error_generic')), findsNothing);

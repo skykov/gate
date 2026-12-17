@@ -342,7 +342,12 @@ class _ErrorSlot extends StatelessWidget {
       active: (controller) => controller.section == AppSection.home,
       selector: (controller) => (
         error: controller.lastError,
-        failed: controller.snapshot.phase == ConnectionPhase.error,
+        // The connection heading already names a failed connection. Ask the
+        // controller where the banner message came from instead of sampling
+        // the phase: another operation may fail while the tunnel is down.
+        failed:
+            controller.lastErrorIsConnection &&
+            controller.snapshot.phase == ConnectionPhase.error,
       ),
       builder: (context, view) => BannerSlot(
         child: view.error == null

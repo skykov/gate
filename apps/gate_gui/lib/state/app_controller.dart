@@ -849,6 +849,10 @@ class AppController extends ChangeNotifier {
     _lastErrorFromConnection = true;
   }
 
+  /// Whether the banner message describes the connection itself rather than
+  /// an operation that happened to fail while the connection was down.
+  bool get lastErrorIsConnection => _lastErrorFromConnection;
+
   String? _connectionBanner(EngineSnapshot next) {
     final key = next.connectionErrorKey;
     if (key == null || key == _dismissedConnectionErrorKey) return null;
