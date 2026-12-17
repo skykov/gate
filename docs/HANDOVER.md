@@ -1247,3 +1247,51 @@ releases stayed valid: 1.0.45 (notes 3,386 B; zip 29,919,551 B; apk
 apk 20,862,020 B; setup 21,300,071 B) and 1.0.10 (notes 3,584 B; zip
 29,788,782 B; apk 20,783,340 B; setup 21,516,799 B) all answered HTTP 200,
 and every backup from 1.0.33 onwards remains under `/srv/gate-backups/`.
+
+## 1.0.47 - a failed disconnect leaves the verified update ready
+
+- `installDownloadedUpdate()` closes the tunnel before installing a desktop
+  update. When the disconnect threw or the engine reported anything other than
+  `disconnected`, the method still failed with `UPDATE_DISCONNECT_FAILED`, but
+  the failure path only kept the downloaded package on Linux: every other
+  platform discarded the verified file and dropped the card back to
+  "available", forcing another ~30 MB download for a transient connection
+  state. The same code also had no dedicated copy and fell through to
+  `operation_failed`.
+- `apps/gate_gui/lib/core/user_facing_errors.dart` maps `UPDATE_DISCONNECT_FAILED`
+  to `diag_fail_UPDATE_DISCONNECT_FAILED` with the retry remedy; all 21 locale
+  catalogs carry the title.
+- `apps/gate_gui/lib/state/app_controller.dart` records whether the install
+  attempt failed while closing the connection (`disconnectFailed`) and keeps
+  `updatePhase == ready` with the verified file intact in that case, so the
+  next install tap retries from the package already on disk. Other install
+  failures keep their previous behaviour.
+- Tests: `apps/gate_gui/test/user_facing_errors_test.dart` remedies table lists
+  `UPDATE_DISCONNECT_FAILED`; `apps/gate_gui/test/audit_cleanup_test.dart` adds
+  "a verified package stays ready when closing the connection fails"
+  (`StuckConnectionEngine` returns a still-connected snapshot from disconnect,
+  the test expects `downloadedUpdatePath` unchanged, phase `ready`, and the
+  disconnect title in `updateError`).
+
+Release evidence (2026-12-17): commits `3ba57ae` (fix), `725ffcd` (bump 1.0.47,
+pubspec `1.0.47+47`); verify run `50002408354` success (187 Flutter tests,
+`flutter analyze --no-pub` clean); build run `50003215115` success on all four
+jobs. GitHub release id `486023183`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.47) holds five assets.
+Packages: `Gate-1.0.47-windows-x64.zip` 29,927,182 B sha256
+`1386ff553377d5842dce14c3b056e51c89e891736c139a693d24ba45e39000f4`,
+`gate-1.0.47-android-arm64-v8a.apk` 20,869,736 B sha256
+`d32775bfe601dc4896396f692f10298a97c5186b849a29c5e761b17584a568af`,
+`Gate-Setup-1.0.47-x64.exe` 21,306,102 B sha256
+`12becca7b3b249c2af0c1718091d2468d9701436a8eb3050aab8160c9a35b1f0`.
+Deployed from `/tmp/gate-final-50003215115` with the light backup
+`/srv/gate-backups/gate-1.0.47-before-50003215115`. Public read-back:
+latest.json 1.0.47 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
+match, notes `/notes/1.0.47/` 3,386 B, zip header immutable HIT, pool 200
+(475 servers, commit `6340c60f`, generated 2026-12-17T08:10:15Z),
+`/geo/cn.dat` 238,553 B, gate-dist.service active, host sha matched. Older
+releases stayed valid: 1.0.46 (notes 3,386 B; zip 29,925,688 B; apk
+20,868,844 B; setup 21,307,182 B), 1.0.36 (notes 3,115 B; zip 29,915,665 B;
+apk 20,862,020 B; setup 21,300,071 B) and 1.0.10 (notes 3,584 B; zip
+29,788,782 B; apk 20,783,340 B; setup 21,516,799 B) all answered HTTP 200,
+and every backup from 1.0.33 onwards remains under `/srv/gate-backups/`.
