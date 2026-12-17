@@ -150,6 +150,10 @@ const Map<String, String> kKoCatalog = <String, String>{
       '이 기기의 계정과 로그인 정보를 삭제합니다. 조직의 Zero Trust 관리 화면에 남은 기기 기록도 삭제하도록 관리자에게 요청하세요.',
   'license_not_applicable': '조직 계정 · 실험적',
   'zero_trust_reauthenticate': '이 조직에 다시 로그인',
+  'license_invalid': '이 WARP 라이선스 키가 올바르지 않습니다. 키를 확인한 후 다시 시도하세요.',
+  'zero_trust_login_denied': '조직에서 이 로그인을 거부했습니다. 관리자에게 접근 권한을 요청한 뒤 다시 로그인하세요.',
+  'zero_trust_login_expired': '조직 로그인이 만료되었습니다. 로그인 페이지를 열고 다시 로그인하세요.',
+  'zero_trust_contract_changed': '설정 중에 조직 로그인 약관이 변경되었습니다. 로그인 페이지를 열고 다시 로그인하세요.',
   'zero_trust_admin_cleanup_note':
       '이 계정을 제거해도 Zero Trust 대시보드에서 기기 등록이 철회되지 않습니다.',
   'mode': '연결 모드',

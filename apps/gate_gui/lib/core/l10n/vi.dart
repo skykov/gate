@@ -162,6 +162,10 @@ const Map<String, String> kViCatalog = <String, String>{
       'Tài khoản và thông tin đăng nhập này sẽ bị xóa khỏi thiết bị. Để hủy đăng ký thiết bị trong Zero Trust của tổ chức, hãy liên hệ quản trị viên.',
   'license_not_applicable': 'Tài khoản tổ chức · Thử nghiệm',
   'zero_trust_reauthenticate': 'Đăng nhập lại vào tổ chức này',
+  'license_invalid': 'Khóa bản quyền WARP này không hợp lệ. Hãy kiểm tra khóa rồi thử lại.',
+  'zero_trust_login_denied': 'Tổ chức đã từ chối lần đăng nhập này. Hãy đề nghị quản trị viên cấp quyền truy cập rồi đăng nhập lại.',
+  'zero_trust_login_expired': 'Phiên đăng nhập tổ chức đã hết hạn. Hãy mở trang đăng nhập và đăng nhập lại.',
+  'zero_trust_contract_changed': 'Điều khoản đăng nhập của tổ chức đã thay đổi trong quá trình thiết lập. Hãy mở trang đăng nhập và đăng nhập lại.',
   'zero_trust_admin_cleanup_note':
       'Xóa mục tài khoản này không thu hồi thiết bị trên bảng điều khiển Zero Trust.',
   'mode': 'Chế độ kết nối',

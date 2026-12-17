@@ -163,6 +163,10 @@ const Map<String, String> kTrCatalog = <String, String>{
       'Bu hesap ve oturum açma bilgileri bu cihazdan silinir. Cihazın kuruluşun Zero Trust kaydını kaldırmak için yöneticinize başvurun.',
   'license_not_applicable': 'Kuruluş hesabı · Deneysel',
   'zero_trust_reauthenticate': 'Bu kuruluşa yeniden oturum açın',
+  'license_invalid': 'Bu WARP lisans anahtarı geçerli değil. Anahtarı kontrol edip yeniden deneyin.',
+  'zero_trust_login_denied': 'Kuruluş bu oturum açmayı reddetti. Yöneticinizden erişim isteyip yeniden oturum açın.',
+  'zero_trust_login_expired': 'Kuruluş oturumunun süresi doldu. Giriş sayfasını açıp yeniden oturum açın.',
+  'zero_trust_contract_changed': 'Kuruluş giriş koşulları kurulum sırasında değişti. Giriş sayfasını açıp yeniden oturum açın.',
   'zero_trust_admin_cleanup_note':
       'Bu hesap kaydını kaldırmak, cihazın Zero Trust yönetim panelindeki kaydını iptal etmez.',
   'mode': 'Bağlantı modu',

@@ -151,6 +151,10 @@ const Map<String, String> kJaCatalog = <String, String>{
       'この端末のアカウントとログイン情報を削除します。組織の Zero Trust 管理画面にも端末記録が残るため、管理者に削除を依頼してください。',
   'license_not_applicable': '組織アカウント · 試験的',
   'zero_trust_reauthenticate': 'この組織にもう一度サインイン',
+  'license_invalid': 'この WARP ライセンスキーは無効です。キーを確認して再試行してください。',
+  'zero_trust_login_denied': '組織がこのサインインを拒否しました。管理者にアクセス権を依頼してから、もう一度サインインしてください。',
+  'zero_trust_login_expired': '組織のサインインの有効期限が切れました。ログインページを開いて、もう一度サインインしてください。',
+  'zero_trust_contract_changed': 'セットアップ中に組織のサインイン規約が変更されました。ログインページを開いて、もう一度サインインしてください。',
   'zero_trust_admin_cleanup_note':
       'このアカウント項目を削除しても、Zero Trust ダッシュボード上のデバイスは取り消されません。',
   'mode': '接続モード',

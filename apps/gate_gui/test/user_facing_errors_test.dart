@@ -667,6 +667,37 @@ void main() {
     }
   });
 
+  test('account setup failures name the answer the engine gave', () {
+    // A failed registration used to fall through to "Operation failed" even
+    // when the engine had already said which part of setup was refused.
+    const named = {
+      'REGISTRATION_FAILED': 'onboarding_failed',
+      'ZERO_TRUST_REGISTRATION_FAILED': 'onboarding_failed',
+      'INVALID_LICENSE_KEY': 'license_invalid',
+      'ZERO_TRUST_LOGIN_REQUIRED': 'zero_trust_reauthenticate',
+      'ZERO_TRUST_LOGIN_EXPIRED': 'zero_trust_login_expired',
+      'ZERO_TRUST_LOGIN_DENIED': 'zero_trust_login_denied',
+      'ZERO_TRUST_CONTRACT_CHANGED': 'zero_trust_contract_changed',
+      'ZERO_TRUST_CALLBACK_INVALID': 'zero_trust_callback_invalid',
+      'ZERO_TRUST_LOCAL_COMMIT_FAILED': 'identity_setup_failed',
+      'INITIAL_IDENTITY_COMMIT_FAILED': 'identity_setup_failed',
+      'INITIAL_IDENTITY_REPAIR_REQUIRED': 'identity_setup_failed',
+      'INITIAL_IDENTITY_SUPERSEDED': 'onboarding_interrupted',
+    };
+    for (final entry in kCatalogs.entries) {
+      final strings = _catalogStrings(entry.key);
+      for (final code in named.keys) {
+        final text = userFacingFailure(strings, code: code);
+        expect(text, strings.get(named[code]!), reason: '${entry.key}/$code');
+        expect(
+          text,
+          isNot(strings.get('operation_failed')),
+          reason: '${entry.key}/$code',
+        );
+      }
+    }
+  });
+
   test('a configuration the engine refuses names the contradiction', () {
     // The engine exits during startup when the system proxy is on without an
     // HTTP listener. The banner used to blame the antivirus and retry forever.

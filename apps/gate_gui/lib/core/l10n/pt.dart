@@ -165,6 +165,10 @@ const Map<String, String> kPtCatalog = <String, String>{
       'Apaga a conta e seus dados de login deste dispositivo. Peça ao administrador que também remova o registro do dispositivo no painel Zero Trust da organização.',
   'license_not_applicable': 'Conta da organização · Experimental',
   'zero_trust_reauthenticate': 'Entre novamente nesta organização',
+  'license_invalid': 'Esta chave de licença WARP não é válida. Verifique a chave e tente novamente.',
+  'zero_trust_login_denied': 'A organização negou este início de sessão. Peça acesso ao administrador e inicie sessão novamente.',
+  'zero_trust_login_expired': 'O início de sessão da organização expirou. Abra a página de início de sessão e inicie sessão novamente.',
+  'zero_trust_contract_changed': 'Os termos de início de sessão da organização mudaram durante a configuração. Abra a página de início de sessão e inicie sessão novamente.',
   'zero_trust_admin_cleanup_note':
       'Remover esta conta não revoga o dispositivo no painel do Zero Trust.',
   'mode': 'Modo de conexão',

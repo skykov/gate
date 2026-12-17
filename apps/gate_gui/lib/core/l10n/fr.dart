@@ -169,6 +169,10 @@ const Map<String, String> kFrCatalog = <String, String>{
       'Le compte et ses informations de connexion seront supprimés de cet appareil. Demandez aussi à l’administrateur de retirer l’appareil du tableau de bord Zero Trust de l’organisation.',
   'license_not_applicable': 'Compte d’organisation · Expérimental',
   'zero_trust_reauthenticate': 'Reconnectez-vous à cette organisation',
+  'license_invalid': 'Cette clé de licence WARP n\'est pas valide. Vérifiez la clé et réessayez.',
+  'zero_trust_login_denied': 'L\'organisation a refusé cette connexion. Demandez l\'accès à votre administrateur, puis reconnectez-vous.',
+  'zero_trust_login_expired': 'La connexion à l\'organisation a expiré. Ouvrez la page de connexion et reconnectez-vous.',
+  'zero_trust_contract_changed': 'Les conditions de connexion de l\'organisation ont changé pendant la configuration. Ouvrez la page de connexion et reconnectez-vous.',
   'zero_trust_admin_cleanup_note':
       'La suppression de cette entrée de compte ne révoque pas l’appareil dans le tableau de bord Zero Trust.',
   'mode': 'Mode de connexion',

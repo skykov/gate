@@ -165,6 +165,10 @@ const Map<String, String> kNlCatalog = <String, String>{
       'Verwijdert het account en de aanmeldgegevens van dit apparaat. Vraag de beheerder ook het apparaat uit het Zero Trust-dashboard van de organisatie te verwijderen.',
   'license_not_applicable': 'Organisatieaccount · Experimenteel',
   'zero_trust_reauthenticate': 'Opnieuw aanmelden bij deze organisatie',
+  'license_invalid': 'Deze WARP-licentiesleutel is ongeldig. Controleer de sleutel en probeer het opnieuw.',
+  'zero_trust_login_denied': 'De organisatie heeft deze aanmelding geweigerd. Vraag je beheerder om toegang en meld je daarna opnieuw aan.',
+  'zero_trust_login_expired': 'De aanmelding bij de organisatie is verlopen. Open de inlogpagina en meld je opnieuw aan.',
+  'zero_trust_contract_changed': 'De aanmeldvoorwaarden van de organisatie zijn gewijzigd tijdens de installatie. Open de inlogpagina en meld je opnieuw aan.',
   'zero_trust_admin_cleanup_note':
       'Het verwijderen van dit account trekt de apparaatregistratie in het Zero Trust-dashboard niet in.',
   'mode': 'Verbindingsmodus',

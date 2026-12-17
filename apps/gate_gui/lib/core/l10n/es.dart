@@ -167,6 +167,10 @@ const Map<String, String> kEsCatalog = <String, String>{
       'Se borrarán la cuenta y sus datos de acceso de este dispositivo. Pide al administrador que elimine también el registro del dispositivo en el panel Zero Trust de la organización.',
   'license_not_applicable': 'Cuenta de organización · Experimental',
   'zero_trust_reauthenticate': 'Iniciar sesión de nuevo en esta organización',
+  'license_invalid': 'Esta clave de licencia de WARP no es válida. Comprueba la clave e inténtalo de nuevo.',
+  'zero_trust_login_denied': 'La organización denegó este inicio de sesión. Pide acceso a tu administrador y vuelve a iniciar sesión.',
+  'zero_trust_login_expired': 'El inicio de sesión de la organización ha caducado. Abre la página de inicio de sesión y vuelve a iniciar sesión.',
+  'zero_trust_contract_changed': 'Las condiciones de inicio de sesión de la organización cambiaron durante la configuración. Abre la página de inicio de sesión y vuelve a iniciar sesión.',
   'zero_trust_admin_cleanup_note':
       'Quitar esta cuenta no revoca el dispositivo en el panel de Zero Trust.',
   'mode': 'Modo de conexión',

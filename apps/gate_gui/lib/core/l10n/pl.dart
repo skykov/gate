@@ -165,6 +165,10 @@ const Map<String, String> kPlCatalog = <String, String>{
       'Usuwa konto i dane logowania z tego urządzenia. Poproś administratora o usunięcie również wpisu urządzenia z panelu Zero Trust organizacji.',
   'license_not_applicable': 'Konto organizacji · Eksperymentalne',
   'zero_trust_reauthenticate': 'Zaloguj się ponownie do tej organizacji',
+  'license_invalid': 'Ten klucz licencyjny WARP jest nieprawidłowy. Sprawdź klucz i spróbuj ponownie.',
+  'zero_trust_login_denied': 'Organizacja odrzuciła to logowanie. Poproś administratora o dostęp i zaloguj się ponownie.',
+  'zero_trust_login_expired': 'Logowanie do organizacji wygasło. Otwórz stronę logowania i zaloguj się ponownie.',
+  'zero_trust_contract_changed': 'Warunki logowania organizacji zmieniły się w trakcie konfiguracji. Otwórz stronę logowania i zaloguj się ponownie.',
   'zero_trust_admin_cleanup_note':
       'Usunięcie tego wpisu konta nie odwołuje urządzenia w panelu Zero Trust.',
   'mode': 'Tryb połączenia',

@@ -168,6 +168,10 @@ const Map<String, String> kDeCatalog = <String, String>{
       'Löscht das Konto und seine Anmeldedaten von diesem Gerät. Bitte die Administration, auch den Geräteeintrag im Zero-Trust-Dashboard der Organisation zu entfernen.',
   'license_not_applicable': 'Organisationskonto · Experimentell',
   'zero_trust_reauthenticate': 'Erneut bei dieser Organisation anmelden',
+  'license_invalid': 'Dieser WARP-Lizenzschlüssel ist ungültig. Prüfe den Schlüssel und versuche es erneut.',
+  'zero_trust_login_denied': 'Die Organisation hat diese Anmeldung abgelehnt. Bitte deinen Administrator um Zugriff und melde dich dann erneut an.',
+  'zero_trust_login_expired': 'Die Organisationsanmeldung ist abgelaufen. Öffne die Anmeldeseite und melde dich erneut an.',
+  'zero_trust_contract_changed': 'Die Anmeldebedingungen der Organisation haben sich während der Einrichtung geändert. Öffne die Anmeldeseite und melde dich erneut an.',
   'zero_trust_admin_cleanup_note':
       'Das Entfernen dieses Kontosatzes widerruft das Gerät nicht im Zero Trust-Dashboard.',
   'mode': 'Verbindungsmodus',

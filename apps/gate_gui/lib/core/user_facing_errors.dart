@@ -140,6 +140,21 @@ String userFacingFailure(
     'IMPORT_FILE_READ_FAILED' => 'cfg_err_read_failed',
     'IMPORT_FILE_REQUIRED' => 'cfg_err_file_required',
     'ZERO_TRUST_TEAM_INVALID' => 'zero_trust_team_invalid',
+    // The engine names the answer account registration got: a wrong license,
+    // a login that expired, or terms that changed. Without these keys the
+    // onboarding banner said only "Operation failed".
+    'ZERO_TRUST_CALLBACK_INVALID' => 'zero_trust_callback_invalid',
+    'ZERO_TRUST_LOGIN_REQUIRED' => 'zero_trust_reauthenticate',
+    'ZERO_TRUST_LOGIN_EXPIRED' => 'zero_trust_login_expired',
+    'ZERO_TRUST_LOGIN_DENIED' => 'zero_trust_login_denied',
+    'ZERO_TRUST_CONTRACT_CHANGED' => 'zero_trust_contract_changed',
+    'ZERO_TRUST_REGISTRATION_FAILED' ||
+    'REGISTRATION_FAILED' => 'onboarding_failed',
+    'ZERO_TRUST_LOCAL_COMMIT_FAILED' ||
+    'INITIAL_IDENTITY_COMMIT_FAILED' ||
+    'INITIAL_IDENTITY_REPAIR_REQUIRED' => 'identity_setup_failed',
+    'INITIAL_IDENTITY_SUPERSEDED' => 'onboarding_interrupted',
+    'INVALID_LICENSE_KEY' => 'license_invalid',
     'IDENTITY_PROVIDER_CHANGE_UNSUPPORTED' =>
       'identity_provider_change_unsupported',
     // The same refusal from a config.json import, named by the controller.

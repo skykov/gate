@@ -160,6 +160,10 @@ const Map<String, String> kEnCatalog = <String, String>{
       'This removes the account and its login information from this device. Ask your administrator to also remove this device from the organization’s Zero Trust dashboard.',
   'license_not_applicable': 'Organization account · Experimental',
   'zero_trust_reauthenticate': 'Sign in again to this organization',
+  'license_invalid': 'This WARP License Key is not valid. Check the key and try again.',
+  'zero_trust_login_denied': 'The organization denied this sign-in. Ask your administrator for access, then sign in again.',
+  'zero_trust_login_expired': 'The organization sign-in expired. Open the login page and sign in again.',
+  'zero_trust_contract_changed': 'The organization sign-in terms changed during setup. Open the login page and sign in again.',
   'zero_trust_admin_cleanup_note':
       'Removing this account entry does not revoke the device in the Zero Trust dashboard.',
   'mode': 'Connection mode',

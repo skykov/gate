@@ -161,6 +161,10 @@ const Map<String, String> kIdCatalog = <String, String>{
       'Akun dan informasi masuk dihapus dari perangkat ini. Minta administrator menghapus juga catatan perangkat di dasbor Zero Trust organisasi.',
   'license_not_applicable': 'Akun organisasi · Eksperimental',
   'zero_trust_reauthenticate': 'Masuk lagi ke organisasi ini',
+  'license_invalid': 'Kunci lisensi WARP ini tidak valid. Periksa kuncinya lalu coba lagi.',
+  'zero_trust_login_denied': 'Organisasi menolak proses masuk ini. Minta akses kepada administrator, lalu masuk lagi.',
+  'zero_trust_login_expired': 'Sesi masuk organisasi telah kedaluwarsa. Buka halaman login lalu masuk lagi.',
+  'zero_trust_contract_changed': 'Ketentuan login organisasi berubah selama penyiapan. Buka halaman login lalu masuk lagi.',
   'zero_trust_admin_cleanup_note':
       'Menghapus entri akun ini tidak mencabut perangkat di dasbor Zero Trust.',
   'mode': 'Mode koneksi',

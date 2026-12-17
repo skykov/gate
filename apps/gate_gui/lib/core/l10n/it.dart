@@ -167,6 +167,10 @@ const Map<String, String> kItCatalog = <String, String>{
       'Cancella l’account e i dati di accesso da questo dispositivo. Chiedi all’amministratore di rimuovere anche il dispositivo dal pannello Zero Trust dell’organizzazione.',
   'license_not_applicable': 'Account dell’organizzazione · Sperimentale',
   'zero_trust_reauthenticate': 'Accedi di nuovo a questa organizzazione',
+  'license_invalid': 'Questa chiave di licenza WARP non è valida. Controlla la chiave e riprova.',
+  'zero_trust_login_denied': 'L\'organizzazione ha negato questo accesso. Chiedi l\'accesso all\'amministratore e accedi di nuovo.',
+  'zero_trust_login_expired': 'L\'accesso all\'organizzazione è scaduto. Apri la pagina di accesso e accedi di nuovo.',
+  'zero_trust_contract_changed': 'I termini di accesso dell\'organizzazione sono cambiati durante la configurazione. Apri la pagina di accesso e accedi di nuovo.',
   'zero_trust_admin_cleanup_note':
       'La rimozione di questo account non revoca il dispositivo nella dashboard Zero Trust.',
   'mode': 'Modalità di connessione',
