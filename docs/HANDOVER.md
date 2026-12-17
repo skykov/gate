@@ -1079,3 +1079,40 @@ latest.json 1.0.42 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
 match, notes `/notes/1.0.42/` 3,386 B, pool 200 (433 servers, commit
 `4fb2c513`, generated 2026-12-17T01:50:16Z), `/geo/cn.dat` 238,553 B,
 gate-dist.service active, host sha matched.
+
+## 1.0.43 - the diagnostics run header follows the chain status
+
+- The "Run diagnostics" header pill (`DiagnosticRunPanel` trailing
+  `InlineStatus`) read only `ConnectionPresentation.of(phase)`. With an enabled
+  chain exit the Home ring, tray and caption lamp already follow
+  `ChainHomeStatus`, while this header could still say "Reconnecting" on the
+  warning tone.
+- `apps/gate_gui/lib/widgets/diagnostics/diagnostic_run_panel.dart` now selects
+  the chain fields (enabled, chain/gate stage, current profile, gate server)
+  and builds one `diagnosticRunStatus(...)` from the same `ChainHomeStatus.of`
+  inputs as Home. The pill label, tone and icon follow the chain presentation
+  when it `drivesHome`; chain-off keeps the phase wording. The icon mapping
+  matches the old per-phase one (danger -> circleX, steady -> circleCheck,
+  otherwise circle), so chain-off rendering is unchanged.
+- Tests: new `apps/gate_gui/test/diagnostic_run_panel_test.dart` covers
+  connecting/reconnecting chain -> brand "Connecting", chain stage error ->
+  danger, connected chain over a degraded phase -> warning with the check, and
+  chain-off phase wording/icons. The file joins the CI Flutter regression list
+  and `flutter analyze` also covers `diagnostic_run_panel.dart`.
+
+Release evidence (2026-12-17): commit `85fe3e1` (fix), `2a416c4` (bump 1.0.43,
+pubspec `1.0.43+43`); verify run `49958770541` success (167 tests); build run
+`49959215647` success on all four jobs. GitHub release id `485762276`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.43) holds five assets.
+Packages: `Gate-1.0.43-windows-x64.zip` 29,920,450 B sha256
+`509a7f0c4895722d7847f3bcc1fa564e8f1921c5e6d5ece8605ae09d62fbac7d`,
+`gate-1.0.43-android-arm64-v8a.apk` 20,864,136 B sha256
+`0244d7df697fa61d3f34e65ee552d083b5dae15aaa49e43f27a730aa8cf36bb9`,
+`Gate-Setup-1.0.43-x64.exe` 21,304,141 B sha256
+`88f096013eff48f4d5c1e950ede422c647b61643d7da0a4d6c69a3215a0b053f`.
+Deployed from `/tmp/gate-final-49959215647` with the light backup
+`/srv/gate-backups/gate-1.0.43-before-49959215647`. Public read-back:
+latest.json 1.0.43 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
+match, notes `/notes/1.0.43/` 3,386 B, pool 200 (437 servers, commit
+`a9c41452`, generated 2026-12-17T02:50:49Z), `/geo/cn.dat` 238,553 B,
+gate-dist.service active, host sha matched.
