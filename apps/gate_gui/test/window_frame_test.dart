@@ -3,10 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gate/app.dart';
 import 'package:gate/core/app_strings.dart';
+import 'package:gate/core/connection_presentation.dart';
 import 'package:gate/core/gate_theme.dart';
 import 'package:gate/models/app_models.dart';
 import 'package:gate/state/window_frame.dart';
+import 'package:gate/widgets/common.dart';
 import 'package:gate/widgets/window_titlebar.dart';
 
 void main() {
@@ -180,4 +183,75 @@ void main() {
     },
     variant: TargetPlatformVariant.only(TargetPlatform.macOS),
   );
+
+  test('the caption lamp follows the chain status when it drives Home', () {
+    final ChromeView chained = (
+      phase: ConnectionPhase.reconnecting,
+      locale: LocalePreference.english,
+      chainEnabled: true,
+      chainStage: 'disabled',
+      gateStage: 'disabled',
+      chainProfile: false,
+      gateServer: false,
+    );
+    final ConnectionPresentation chain = windowChromePresentation(chained);
+    expect(chain.labelKey, 'connecting');
+    expect(chain.mode, RingMode.scan);
+    expect(chain.tone, StatusTone.brand);
+
+    final ChromeView plain = (
+      phase: ConnectionPhase.reconnecting,
+      locale: LocalePreference.english,
+      chainEnabled: false,
+      chainStage: 'disabled',
+      gateStage: 'disabled',
+      chainProfile: false,
+      gateServer: false,
+    );
+    final ConnectionPresentation connection = windowChromePresentation(plain);
+    expect(connection.labelKey, 'reconnecting');
+    expect(connection.tone, StatusTone.warning);
+  });
+
+  testWidgets('the caption lamp paints the presentation it is handed', (
+    tester,
+  ) async {
+    WindowFrame.instance.debugEnable();
+    const presentation = ConnectionPresentation(
+      mode: RingMode.fault,
+      tone: StatusTone.danger,
+      labelKey: 'error',
+      actionKey: 'connect',
+      recoverable: true,
+    );
+    Color? expected;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: GateTheme.light(),
+        home: Builder(
+          builder: (context) {
+            expected = presentation.indicatorColor(
+              GateTokens.of(context),
+              Theme.of(context).colorScheme,
+            );
+            return WindowTitleBar(
+              strings: AppStrings(LocalePreference.english),
+              phase: ConnectionPhase.connected,
+              presentation: presentation,
+            );
+          },
+        ),
+      ),
+    );
+    await tester.pump();
+    final AnimatedContainer lamp = tester.widget(
+      find.byWidgetPredicate(
+        (widget) =>
+            widget is AnimatedContainer &&
+            widget.decoration is BoxDecoration &&
+            (widget.decoration! as BoxDecoration).shape == BoxShape.circle,
+      ),
+    );
+    expect((lamp.decoration! as BoxDecoration).color, expected);
+  });
 }

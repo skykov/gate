@@ -22,10 +22,19 @@ const double kWindowCaptionButtonWidth = 46;
 /// Display-only: Windows hit testing and AppKit own window commands and drag.
 /// Native close handling preserves each platform's close-to-tray preference.
 class WindowTitleBar extends StatelessWidget {
-  const WindowTitleBar({required this.strings, required this.phase, super.key});
+  const WindowTitleBar({
+    required this.strings,
+    required this.phase,
+    this.presentation,
+    super.key,
+  });
 
   final AppStrings strings;
   final ConnectionPhase phase;
+
+  /// The Home card's presentation when a chain drives it; the phase alone
+  /// otherwise. The lamp mirrors the connection ring, not the raw phase.
+  final ConnectionPresentation? presentation;
 
   @override
   Widget build(BuildContext context) {
@@ -74,7 +83,10 @@ class WindowTitleBar extends StatelessWidget {
                               ),
                             ),
                             const SizedBox(width: 10),
-                            _ConnectionLamp(phase: phase),
+                            _ConnectionLamp(
+                              phase: phase,
+                              presentation: presentation,
+                            ),
                           ],
                         ),
                       ),
@@ -117,16 +129,16 @@ class WindowTitleBar extends StatelessWidget {
 /// Small tinted dot mirroring the connection ring, so the window state is
 /// readable while the app is a thin strip at the top of the screen.
 class _ConnectionLamp extends StatelessWidget {
-  const _ConnectionLamp({required this.phase});
+  const _ConnectionLamp({required this.phase, this.presentation});
 
   final ConnectionPhase phase;
+  final ConnectionPresentation? presentation;
 
   @override
   Widget build(BuildContext context) {
     final ThemeData theme = Theme.of(context);
-    final Color color = ConnectionPresentation.of(
-      phase,
-    ).indicatorColor(GateTokens.of(context), theme.colorScheme);
+    final Color color = (presentation ?? ConnectionPresentation.of(phase))
+        .indicatorColor(GateTokens.of(context), theme.colorScheme);
     return AnimatedContainer(
       duration: GateMotion.of(context, GateMotion.base),
       width: 6,
@@ -230,12 +242,14 @@ class WindowFrameScaffold extends StatelessWidget {
   const WindowFrameScaffold({
     required this.strings,
     required this.phase,
+    this.presentation,
     required this.child,
     super.key,
   });
 
   final AppStrings strings;
   final ConnectionPhase phase;
+  final ConnectionPresentation? presentation;
   final Widget child;
 
   @override
@@ -248,7 +262,11 @@ class WindowFrameScaffold extends StatelessWidget {
       child: Column(
         children: <Widget>[
           IgnorePointer(
-            child: WindowTitleBar(strings: strings, phase: phase),
+            child: WindowTitleBar(
+              strings: strings,
+              phase: phase,
+              presentation: presentation,
+            ),
           ),
           Expanded(child: child),
         ],

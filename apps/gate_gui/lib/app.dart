@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 
 import 'core/app_strings.dart';
+import 'core/chain_home_status.dart';
+import 'core/connection_presentation.dart';
 import 'core/gate_theme.dart';
 import 'models/app_models.dart';
 import 'screens/onboarding_screen.dart';
@@ -217,7 +219,32 @@ class _GateBootstrapState extends State<GateBootstrap>
   }
 }
 
-typedef _ChromeView = ({ConnectionPhase phase, LocalePreference locale});
+typedef ChromeView = ({
+  ConnectionPhase phase,
+  LocalePreference locale,
+  bool chainEnabled,
+  String chainStage,
+  String gateStage,
+  bool chainProfile,
+  bool gateServer,
+});
+
+/// The connection ring's presentation, with the chain status replacing it when
+/// the Home card follows a chain. The caption lamp mirrors that ring.
+@visibleForTesting
+ConnectionPresentation windowChromePresentation(ChromeView view) {
+  final ConnectionPresentation connection =
+      ConnectionPresentation.of(view.phase);
+  final ChainHomeStatus chain = ChainHomeStatus.of(
+    phase: view.phase,
+    chainEnabled: view.chainEnabled,
+    chainStage: view.chainStage,
+    gateStage: view.gateStage,
+    hasCurrentProfile: view.chainProfile,
+    hasGateServer: view.gateServer,
+  );
+  return chain.drivesHome ? chain.presentation(connection) : connection;
+}
 
 /// Wraps every route in the Flutter-drawn desktop caption.
 class _WindowChrome extends StatelessWidget {
@@ -228,15 +255,21 @@ class _WindowChrome extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ControllerSelector<_ChromeView>(
+    return ControllerSelector<ChromeView>(
       controller: controller,
       selector: (controller) => (
         phase: controller.snapshot.phase,
         locale: controller.localePreference,
+        chainEnabled: controller.activeProfile.chainEnabled,
+        chainStage: controller.snapshot.chainExit.stage,
+        gateStage: controller.snapshot.vpnGate.stage,
+        chainProfile: controller.snapshot.chainExit.currentProfile != null,
+        gateServer: controller.snapshot.vpnGate.server != null,
       ),
       builder: (context, view) => WindowFrameScaffold(
         strings: controller.strings,
         phase: view.phase,
+        presentation: windowChromePresentation(view),
         child: child,
       ),
     );
