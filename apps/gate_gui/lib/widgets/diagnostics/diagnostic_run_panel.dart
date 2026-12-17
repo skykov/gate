@@ -2,13 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/app_strings.dart';
+import '../../core/chain_home_status.dart';
 import '../../core/connection_presentation.dart';
 import '../../models/app_models.dart';
 import '../../models/diagnostics_models.dart';
 import '../../state/app_controller.dart';
 import '../common.dart';
-import '../listenable_selector.dart';
 import '../gate_dialog.dart';
+import '../listenable_selector.dart';
 
 /// Asks before a Deep run, which may send probes or reconnect.
 Future<bool> confirmDeepDiagnostics(
@@ -34,6 +35,42 @@ Future<bool> confirmDeepDiagnostics(
     ),
   );
   return confirmed == true;
+}
+
+/// Status pill for the run header. The Home ring, tray and caption lamp all
+/// follow the chain status once a chain drives Home, so the pill does too.
+({String label, StatusTone tone, IconData icon}) diagnosticRunStatus(
+  AppStrings strings, {
+  required ConnectionPhase phase,
+  required bool chainEnabled,
+  required String chainStage,
+  required String gateStage,
+  required bool hasCurrentProfile,
+  required bool hasGateServer,
+}) {
+  final connection = ConnectionPresentation.of(phase);
+  final chain = ChainHomeStatus.of(
+    phase: phase,
+    chainEnabled: chainEnabled,
+    chainStage: chainStage,
+    gateStage: gateStage,
+    hasCurrentProfile: hasCurrentProfile,
+    hasGateServer: hasGateServer,
+  );
+  final presentation = chain.drivesHome
+      ? chain.presentation(connection)
+      : connection;
+  return (
+    label: chain.drivesHome
+        ? chain.label(strings)
+        : strings.get(connection.labelKey),
+    tone: presentation.tone,
+    icon: presentation.tone == StatusTone.danger
+        ? LucideIcons.circleX
+        : presentation.mode == RingMode.steady
+        ? LucideIcons.circleCheck
+        : LucideIcons.circle,
+  );
 }
 
 /// Mode choice, Start and Cancel. An active or requested run's mode wins
@@ -74,11 +111,24 @@ class _DiagnosticRunPanelState extends State<DiagnosticRunPanel> {
         runningMode: session?.isActive == true
             ? session!.mode
             : diagnostics.requestedMode,
+        chainEnabled: controller.activeProfile.chainEnabled,
+        chainStage: controller.snapshot.chainExit.stage,
+        gateStage: controller.snapshot.vpnGate.stage,
+        chainProfile: controller.snapshot.chainExit.currentProfile != null,
+        gateServer: controller.snapshot.vpnGate.server != null,
       );
     },
     builder: (context, view) {
       final strings = controller.strings;
-      final presentation = ConnectionPresentation.of(view.phase);
+      final status = diagnosticRunStatus(
+        strings,
+        phase: view.phase,
+        chainEnabled: view.chainEnabled,
+        chainStage: view.chainStage,
+        gateStage: view.gateStage,
+        hasCurrentProfile: view.chainProfile,
+        hasGateServer: view.gateServer,
+      );
       final selectedMode = view.runningMode ?? _selectedMode;
       final cancelling = view.state == DiagnosticsControllerState.cancelling;
       return ContentSection(
@@ -86,14 +136,9 @@ class _DiagnosticRunPanelState extends State<DiagnosticRunPanel> {
         title: strings.get('diag_run_title'),
         subtitle: strings.get('diag_run_subtitle'),
         trailing: InlineStatus(
-          label: strings.get(presentation.labelKey),
-          tone: presentation.tone,
-          icon: switch (view.phase) {
-            ConnectionPhase.connected ||
-            ConnectionPhase.degraded => LucideIcons.circleCheck,
-            ConnectionPhase.error => LucideIcons.circleX,
-            _ => LucideIcons.circle,
-          },
+          label: status.label,
+          tone: status.tone,
+          icon: status.icon,
         ),
         children: <Widget>[
           SegmentedButton<DiagnosticMode>(
