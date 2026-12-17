@@ -167,7 +167,7 @@ void main() {
       phase: phase,
       chainEnabled: true,
       chainStage: stage,
-      gateStage: '',
+      gateStage: 'disabled',
       hasCurrentProfile: false,
       hasGateServer: false,
     );
