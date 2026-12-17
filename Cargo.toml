@@ -39,7 +39,7 @@ default-members = [
 ]
 
 [workspace.package]
-version = "1.0.43"
+version = "1.0.44"
 edition = "2024"
 rust-version = "1.97.1"
 license = "MIT"
