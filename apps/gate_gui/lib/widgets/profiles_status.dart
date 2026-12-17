@@ -81,10 +81,12 @@ Widget? profilesOperationBanner(AppController app, {bool refreshable = false}) {
         danger: true,
         onDismiss: app.clearError,
       ),
-    if (app.lastNotice != null)
+    // Other screens read [AppController.visibleNotice] so a connection failure
+    // does not stack the notice that led up to it; read the same value here.
+    if (app.visibleNotice case final notice?)
       WarningBanner(
         title: strings.get('notice'),
-        message: app.lastNotice!,
+        message: notice,
         onDismiss: app.clearNotice,
       ),
     if (state?.currentSettingsError != null)
