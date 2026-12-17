@@ -24,6 +24,19 @@ import 'network_quality_controller.dart';
 import 'network_settings_controller.dart';
 import 'scenarios_controller.dart';
 
+/// Android's install refusals that leave the verified package on disk. The
+/// permission refusals send the user to system settings before the install can
+/// continue, a second attempt clears a busy installer or a failed session, and
+/// a cancellation is the user's own stop. Only a package the installer found
+/// invalid has to be downloaded again.
+const _installKeepsVerifiedPackage = <String>{
+  'UPDATE_INSTALL_PERMISSION_UNAVAILABLE',
+  'UPDATE_INSTALL_PERMISSION_DENIED',
+  'UPDATE_INSTALL_IN_PROGRESS',
+  'UPDATE_INSTALL_SESSION_FAILED',
+  'UPDATE_INSTALL_CANCELLED',
+};
+
 class _AdsRulesWork {
   _AdsRulesWork({required this.manual, required this.prepare});
 
@@ -2819,6 +2832,7 @@ class AppController extends ChangeNotifier {
     updateError = null;
     _notifyListeners();
     var disconnectFailed = false;
+    var installFailureCode = '';
     final success = await _run(() async {
       await flushProfileWrites();
       if (_disposed || generation != _updateOperationGeneration) return;
@@ -2842,11 +2856,16 @@ class AppController extends ChangeNotifier {
         _notifyListeners();
       }
       if (_disposed || generation != _updateOperationGeneration) return;
-      await _engine.installUpdatePackage(
-        path: path,
-        version: version,
-        package: package,
-      );
+      try {
+        await _engine.installUpdatePackage(
+          path: path,
+          version: version,
+          package: package,
+        );
+      } on EngineException catch (error) {
+        installFailureCode = error.code;
+        rethrow;
+      }
     }, affectsConnection: false);
     if (!success && !_disposed && generation == _updateOperationGeneration) {
       // The install failure belongs to the update card. `_run` already
@@ -2855,12 +2874,17 @@ class AppController extends ChangeNotifier {
       final failure = lastError;
       lastError = null;
       updateError = failure;
-      if (package.platform == 'linux' || disconnectFailed) {
+      if (package.platform == 'linux' ||
+          disconnectFailed ||
+          _installKeepsVerifiedPackage.contains(installFailureCode)) {
         // Linux authorization cancellation, a busy package manager or a
         // read-only AppImage location can be retried with the verified file.
         // The maintenance helper independently verifies it again each time.
         // A connection that refused to close leaves the package equally
-        // installable once the tunnel does go down.
+        // installable once the tunnel does go down. Android's permission,
+        // busy-installer and session refusals hand the APK back the same way,
+        // so the message's advice to allow the permission and retry does not
+        // turn into a fresh download.
         updatePhase = UpdateOperationPhase.ready;
         _notifyListeners();
         return;

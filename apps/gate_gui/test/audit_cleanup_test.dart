@@ -25,6 +25,21 @@ const available = UpdateCheckResult(
   version: '0.4.1',
   package: package,
 );
+const androidPackage = UpdatePackage(
+  name: 'gate-1.0.52-android-universal.apk',
+  downloadUrl:
+      'https://github.com/skykov/gate/releases/download/v1.0.52/'
+      'gate-1.0.52-android-universal.apk',
+  size: 1,
+  sha256: 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa',
+  platform: 'android',
+  variant: 'universal',
+);
+const androidAvailable = UpdateCheckResult(
+  available: true,
+  version: '1.0.52',
+  package: androidPackage,
+);
 
 class HeldCleanupEngine extends FakeEngineClient {
   Completer<NetworkSettingsState>? settingsReply;
@@ -347,6 +362,59 @@ void main() {
     expect(app.lastError, isNull);
     expect(app.downloadedUpdatePath, isNull);
   });
+
+  test(
+    'an install waiting for Android permission keeps the verified package',
+    () async {
+      final engine = FakeEngineClient()
+        ..installUpdateError = const EngineException(
+          'UPDATE_INSTALL_PERMISSION_DENIED',
+          'Permission to install updates from Gate was not granted.',
+        );
+      final app = AppController(engine)
+        ..updateResult = androidAvailable
+        ..downloadedUpdatePath = 'gate-1.0.52-android-universal.apk'
+        ..updatePhase = UpdateOperationPhase.ready;
+      addTearDown(app.dispose);
+
+      await app.installDownloadedUpdate();
+
+      expect(app.updatePhase, UpdateOperationPhase.ready);
+      expect(app.downloadedUpdatePath, 'gate-1.0.52-android-universal.apk');
+      expect(
+        app.updateError,
+        '${app.strings.get('diag_fail_UPDATE_INSTALL_PERMISSION_DENIED')}\n'
+        '${app.strings.get('diag_fix_allow_install_permission')}',
+      );
+      expect(app.lastError, isNull);
+    },
+  );
+
+  test(
+    'an Android package the installer rejects asks for a fresh download',
+    () async {
+      final engine = FakeEngineClient()
+        ..installUpdateError = const EngineException(
+          'UPDATE_PACKAGE_INVALID',
+          'Android could not verify the update package.',
+        );
+      final app = AppController(engine)
+        ..updateResult = androidAvailable
+        ..downloadedUpdatePath = 'gate-1.0.52-android-universal.apk'
+        ..updatePhase = UpdateOperationPhase.ready;
+      addTearDown(app.dispose);
+
+      await app.installDownloadedUpdate();
+
+      expect(app.updatePhase, UpdateOperationPhase.available);
+      expect(app.downloadedUpdatePath, isNull);
+      expect(
+        app.updateError,
+        '${app.strings.get('diag_fail_UPDATE_PACKAGE_INVALID')}\n'
+        '${app.strings.get('diag_fix_download_update_again')}',
+      );
+    },
+  );
 
   test(
     'a package left in the cache by an earlier run is ready again',
