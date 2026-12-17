@@ -1373,3 +1373,44 @@ zip/apk/setup sha matched the host, notes `/notes/1.0.49/`, pool 200
 valid: 1.0.48 (notes 3,386 B; zip 29,925,472 B; apk 20,869,624 B; setup
 21,307,265 B), 1.0.36 and 1.0.10 all answered HTTP 200, and every backup from
 1.0.33 onwards remains under `/srv/gate-backups/`.
+
+## 1.0.50 - account setup failures say what the engine refused
+
+- `apps/gate_gui/lib/core/user_facing_errors.dart`: the engine's account setup
+  codes now resolve onto named copy instead of `operation_failed`:
+  `REGISTRATION_FAILED` and `ZERO_TRUST_REGISTRATION_FAILED` -> `onboarding_failed`;
+  `INVALID_LICENSE_KEY` -> `license_invalid`;
+  `ZERO_TRUST_LOGIN_REQUIRED` -> `zero_trust_reauthenticate`;
+  `ZERO_TRUST_LOGIN_EXPIRED` -> `zero_trust_login_expired`;
+  `ZERO_TRUST_LOGIN_DENIED` -> `zero_trust_login_denied`;
+  `ZERO_TRUST_CONTRACT_CHANGED` -> `zero_trust_contract_changed`;
+  `ZERO_TRUST_CALLBACK_INVALID` -> `zero_trust_callback_invalid`;
+  `ZERO_TRUST_LOCAL_COMMIT_FAILED`, `INITIAL_IDENTITY_COMMIT_FAILED` and
+  `INITIAL_IDENTITY_REPAIR_REQUIRED` -> `identity_setup_failed`;
+  `INITIAL_IDENTITY_SUPERSEDED` -> `onboarding_interrupted`.
+- Four new locale keys in all 21 locales (main catalogue):
+  `license_invalid`, `zero_trust_login_denied`, `zero_trust_login_expired`,
+  `zero_trust_contract_changed`; the rest reuse existing onboarding copy.
+- Tests: `apps/gate_gui/test/user_facing_errors_test.dart` gains
+  `account setup failures name the answer the engine gave`, checking all 12
+  codes against every locale catalogue.
+
+Release evidence (2026-12-17): commit `141ae95` (fix), `bbf039f` (bump 1.0.50,
+pubspec `1.0.50+50`); verify run `50050272841` success (191 tests, analyze
+clean); build run `50051166711` success on all four jobs. GitHub release id
+`486358239` (https://github.com/skykov/gate-dist/releases/tag/v1.0.50) holds
+five assets. Packages: `Gate-1.0.50-windows-x64.zip` 29,932,843 B sha256
+`91c82382ee4444f88ac5ad16979a641dacbf82a28fd0ff2d351d176f1fabe938`,
+`gate-1.0.50-android-arm64-v8a.apk` 20,874,548 B sha256
+`30c2b04dc14af9b34c43c3974bc19b18f5d990544c462f90a54fdb97af243691`,
+`Gate-Setup-1.0.50-x64.exe` 21,310,647 B sha256
+`664128f240eab5de301a4b6fa215377d3410a0949c7e8619d6ff9f2ba792c846`.
+Deployed from `/tmp/gate-final-50051166711` with backup
+`/srv/gate-backups/gate-1.0.50-before-50051166711`. Public read-back:
+zip/apk/setup sha matched the host, about 792 B no-store manifest, notes
+`/notes/1.0.50/` 3,386 B, pool 200 (467 servers, commit `db1a7ef4`, generated
+2026-12-17T12:50:40Z), `/geo/cn.dat` 238,553 B, gate-dist.service active.
+Older releases stayed valid: 1.0.49 (notes 3,386 B; zip 29,926,685 B; apk
+20,870,428 B; setup 21,308,510 B), 1.0.48, 1.0.47, 1.0.46, 1.0.45, 1.0.36 and
+1.0.10 all answered HTTP 200, and every backup from 1.0.33 through 1.0.50
+remains under `/srv/gate-backups/`.
