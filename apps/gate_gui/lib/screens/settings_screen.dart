@@ -53,6 +53,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
         defaultTargetPlatform == TargetPlatform.windows ||
         defaultTargetPlatform == TargetPlatform.linux ||
         defaultTargetPlatform == TargetPlatform.macOS;
+    final lastError = controller.lastError;
+    // The recents tile states the same failure and offers Retry right under
+    // it; a second copy in the top banner reads as two separate problems.
+    final recentsErrorInline =
+        controller.recentsSettingsError &&
+        lastError == strings.get('hide_recents_failed');
     return PageFrame(
       title: strings.get('settings'),
       contentWidth: 880,
@@ -61,11 +67,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: <Widget>[
           BannerSlot(
-            child: controller.lastError == null
+            child: lastError == null || recentsErrorInline
                 ? null
                 : WarningBanner(
                     title: strings.get('error_generic'),
-                    message: controller.lastError!,
+                    message: lastError,
                     danger: true,
                     onDismiss: controller.clearError,
                   ),

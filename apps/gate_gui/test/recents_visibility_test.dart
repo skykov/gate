@@ -230,6 +230,11 @@ void main() {
       expect(app.hideFromRecentsKnown, isTrue);
       expect(app.recentsSettingsError, isTrue);
       expect(app.lastError, app.strings.get('hide_recents_failed'));
+      // Stated once, beside the switch that offers Retry.
+      expect(
+        find.text(app.strings.get('hide_recents_failed')),
+        findsOneWidget,
+      );
       engine.failRead = true;
       await app.setHideFromRecents(true);
       await tester.pumpAndSettle();
