@@ -966,3 +966,39 @@ latest.json 1.0.39 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
 match, notes `/notes/1.0.39/` 3,386 B, pool 200 (499 servers, commit
 `5db3dee7`, generated 2026-12-16T23:10:21Z), `/geo/cn.dat` 238,553 B,
 gate-dist.service active, host sha matched.
+
+## 1.0.40 - a verified download survives a restart
+
+- Closing Gate after an update was downloaded and verified used to throw the
+  package away from the update card: the next check started from `available`
+  and asked for the same download again, even though the file still sat in
+  the update cache under its announced name and size.
+- `UpdateDownloader.cachedPackage(package)` returns the cached file when it
+  exists with the announced size (`verifyUpdatePackage` still checks the
+  digest in the engine). `AppController._recoverCachedUpdate` runs after the
+  manifest announces a newer version: a file that verifies turns the card
+  straight to `ready` with `downloadedUpdatePath` set; a file that fails
+  verification is logged as `updateCheck` "cached update package rejected" and
+  discarded, and the card simply offers the download again.
+- Tests: `apps/gate_gui/test/audit_cleanup_test.dart` adds "a package left in
+  the cache by an earlier run is ready again" and "a cache file that no longer
+  verifies is discarded quietly".
+
+Release evidence (2026-12-17): commit `74ace7e` (fix), `8f44ec6` (bump 1.0.40,
+pubspec `1.0.40+40`); verify run `49935786848` success; build run
+`49936348553` success on all four jobs (Regression checks, Windows x64,
+Android arm64-v8a, Collect artefacts). GitHub release id `485645683`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.40) holds five assets.
+Packages: `Gate-1.0.40-windows-x64.zip` 29,918,833 B sha256
+`5c1278ffca5d044f22b1b5b5ae5d13ffe0d8d446ab42c99d8d83c256d193d157`,
+`gate-1.0.40-android-arm64-v8a.apk` 20,863,492 B sha256
+`02e74e63cfbc8748882d900c18e03ffef51c2073a680596e92eb10665066309d`,
+`Gate-Setup-1.0.40-x64.exe` 21,301,870 B sha256
+`cfb2a939fececf7a18c00fd3f0c638f0c958cf7e7a914045fb04ee9b45c13af7`.
+Deployed from `/tmp/gate-final-49936348553` with the light backup
+`/srv/gate-backups/gate-1.0.40-before-49936348553`. Public read-back:
+latest.json 1.0.40 (792 B, no-store DYNAMIC), zip/apk HTTP 200 size + sha
+match, notes `/notes/1.0.40/` 3,386 B with the `dl.903333.xyz/files/` links
+first and the GitHub mirror next, pool 200 (495 servers, commit `89f26a23`,
+generated 2026-12-17T00:20:23Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+active, host sha matched.
