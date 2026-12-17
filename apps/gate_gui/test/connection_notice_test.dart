@@ -160,15 +160,17 @@ void main() {
 
   test('notification titles follow the chain status that drives Home', () {
     final strings = AppStrings(LocalePreference.simplifiedChinese);
-    ChainHomeStatus chain(ConnectionPhase phase, {String stage = ''}) =>
-        ChainHomeStatus.of(
-          phase: phase,
-          chainEnabled: true,
-          chainStage: stage,
-          gateStage: '',
-          hasCurrentProfile: false,
-          hasGateServer: false,
-        );
+    ChainHomeStatus chain(
+      ConnectionPhase phase, {
+      String stage = 'disabled',
+    }) => ChainHomeStatus.of(
+      phase: phase,
+      chainEnabled: true,
+      chainStage: stage,
+      gateStage: '',
+      hasCurrentProfile: false,
+      hasGateServer: false,
+    );
 
     final (interrupted, _, _) = connectionNoticeText(
       strings,
