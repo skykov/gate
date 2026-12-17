@@ -583,6 +583,11 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_UPDATE_HELPER_UNAVAILABLE': 'Manca l\'helper di aggiornamento di Gate',
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Questa installazione non può aggiornarsi da sola',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate non è riuscito ad avviare il programma di aggiornamento',
+  'diag_fail_UPDATE_INSTALL_SESSION_FAILED': 'Android non è riuscito a preparare l\'installazione dell\'aggiornamento',
+  'diag_fail_UPDATE_INSTALL_PERMISSION_UNAVAILABLE': 'Android non è riuscito a verificare il permesso di installazione',
+  'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate ha bisogno del permesso di installare app sconosciute',
+  'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Un\'installazione di aggiornamento è già in attesa di conferma',
+  'diag_fail_UPDATE_INSTALL_CANCELLED': 'L\'installazione dell\'aggiornamento è stata annullata',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Servizio di connessione Gate non disponibile',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Impossibile aggiornare gli indirizzi salvati',
@@ -672,6 +677,7 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate non riesce ad aprire la cartella dati',
     'diag_fix_download_update_again': 'Scarica di nuovo l\'aggiornamento dalla pagina delle release e riprova da Gate.',
   'diag_fix_install_manually': 'Scarica la nuova versione dalla pagina delle release e installala sopra la cartella attuale.',
+  'diag_fix_allow_install_permission': 'Consenti a Gate di installare app sconosciute nelle impostazioni di Android, quindi riprova.',
   'diag_fix_check_app_data': 'Verifica se l\'antivirus o un criterio di sicurezza impedisce a Gate di scrivere nella cartella utente, quindi riapri Gate.',
     'diag_fix_choose_chain_file': 'Scegli un file di profilo concatenato esportato da Gate. Se proviene da un altro strumento, esportalo di nuovo da lì.',
   'diag_fix_default':

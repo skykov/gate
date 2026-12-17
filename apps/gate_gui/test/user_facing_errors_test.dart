@@ -533,6 +533,12 @@ void main() {
       'UPDATE_HELPER_UNAVAILABLE': 'diag_fix_check_engine_files',
       'UPDATE_PLATFORM_UNSUPPORTED': 'diag_fix_install_manually',
       'UPDATE_INSTALL_LAUNCH_FAILED': 'diag_fix_install_manually',
+      'UPDATE_INSTALL_SESSION_FAILED': 'diag_fix_retry',
+      'UPDATE_INSTALL_PERMISSION_UNAVAILABLE':
+          'diag_fix_allow_install_permission',
+      'UPDATE_INSTALL_PERMISSION_DENIED': 'diag_fix_allow_install_permission',
+      'UPDATE_INSTALL_IN_PROGRESS': 'diag_fix_retry',
+      'UPDATE_INSTALL_CANCELLED': 'diag_fix_none',
     };
     for (final id in kCatalogs.keys) {
       final parts = id.split('_');

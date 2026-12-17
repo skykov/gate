@@ -572,6 +572,11 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_UPDATE_HELPER_UNAVAILABLE': 'De updatehelper van Gate ontbreekt',
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Deze installatie kan zichzelf niet bijwerken',
   'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate kon het updateprogramma niet starten',
+  'diag_fail_UPDATE_INSTALL_SESSION_FAILED': 'Android kon de update-installatie niet voorbereiden',
+  'diag_fail_UPDATE_INSTALL_PERMISSION_UNAVAILABLE': 'Android kon de installatiemachtiging niet controleren',
+  'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate heeft toestemming nodig om onbekende apps te installeren',
+  'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Er wacht al een update-installatie op bevestiging',
+  'diag_fail_UPDATE_INSTALL_CANCELLED': 'De update-installatie is geannuleerd',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Verbindingsdienst van Gate niet beschikbaar',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'De opgeslagen adressen konden niet worden vernieuwd',
@@ -660,6 +665,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_APP_DATA_UNAVAILABLE': 'Gate kan de gegevensmap niet openen',
     'diag_fix_download_update_again': 'Download de update opnieuw via de releasepagina en probeer het daarna vanuit Gate.',
   'diag_fix_install_manually': 'Download de nieuwe versie via de releasepagina en installeer deze over de huidige map.',
+  'diag_fix_allow_install_permission': 'Sta Gate in de Android-instellingen toe onbekende apps te installeren en probeer het opnieuw.',
   'diag_fix_check_app_data': 'Controleer of antivirus of een beveiligingsbeleid verhindert dat Gate in je gebruikersmap schrijft en open Gate opnieuw.',
     'diag_fix_choose_chain_file': 'Kies een chainprofielbestand dat Gate heeft geëxporteerd. Komt het uit een ander programma, exporteer het daar opnieuw.',
   'diag_fix_default':

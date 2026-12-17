@@ -987,7 +987,11 @@ void main() {
     expect(downloader.discardedPath, path);
     expect(controller.downloadedUpdatePath, isNull);
     expect(controller.updatePhase, UpdateOperationPhase.available);
-    expect(controller.updateError, controller.strings.get('operation_failed'));
+    expect(
+      controller.updateError,
+      '${controller.strings.get('diag_fail_UPDATE_INSTALL_PERMISSION_DENIED')}'
+      '\n${controller.strings.get('diag_fix_allow_install_permission')}',
+    );
     controller.dispose();
   });
 

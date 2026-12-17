@@ -187,6 +187,15 @@ String userFacingFailure(
         'UPDATE_HELPER_UNAVAILABLE' => 'diag_fix_check_engine_files',
         'UPDATE_PLATFORM_UNSUPPORTED' ||
         'UPDATE_INSTALL_LAUNCH_FAILED' => 'diag_fix_install_manually',
+        // Android's installer names its own refusals. Only the permission
+        // needs a trip to the settings screen; a second prompt can be retried
+        // and a cancellation needs no advice at all.
+        'UPDATE_INSTALL_PERMISSION_UNAVAILABLE' ||
+        'UPDATE_INSTALL_PERMISSION_DENIED' =>
+          'diag_fix_allow_install_permission',
+        'UPDATE_INSTALL_SESSION_FAILED' ||
+        'UPDATE_INSTALL_IN_PROGRESS' => 'diag_fix_retry',
+        'UPDATE_INSTALL_CANCELLED' => 'diag_fix_none',
         // A chain profile Gate cannot read is almost always the wrong file;
         // only a file another program still holds open is worth a retry.
         'CHAIN_FILE_BUSY' => 'diag_fix_retry',
