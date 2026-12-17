@@ -1493,3 +1493,42 @@ Older releases stayed valid: 1.0.51 (notes 3,386 B; zip 29,934,100 B; apk
 20,878,016 B; setup 21,313,150 B), 1.0.50, 1.0.49, 1.0.46, 1.0.45, 1.0.36 and
 1.0.10 all answered HTTP 200, and every backup from 1.0.33 through 1.0.52
 remains under `/srv/gate-backups/`.
+
+## 1.0.53 - a refused scene switch names the scene, not Operation failed
+
+- `apps/gate_gui/lib/core/scenario_errors.dart` (new): `scenarioErrorKey(code)`
+  moved out of `widgets/profiles_status.dart` so every surface shares one
+  table, plus `SCENARIO_ACTIVATION_UNCONFIRMED => scenario_confirm_before_connect`.
+- `apps/gate_gui/lib/core/user_facing_errors.dart`: `userFacingFailure` now
+  sends any `SCENARIO_*` (and `SCENARIOS_UNSUPPORTED`) through
+  `scenarioErrorKey` before the `diag_fail_` lookup. Scenes' refusal codes
+  already had 23 localized keys, but from Connect the banner only said
+  `operation_failed`.
+- `apps/gate_gui/lib/state/app_controller.dart`: `_startConnection` throws
+  `SCENARIO_ACTIVATION_UNCONFIRMED` with the existing
+  `scenario_confirm_before_connect` text when `synchronizeActivation()` is
+  still unconfirmed, instead of a code with no copy.
+- `apps/gate_gui/lib/widgets/profiles_status.dart` and
+  `apps/gate_gui/lib/screens/scenario_editor_screen.dart` call the shared
+  helper. Tests: `apps/gate_gui/test/user_facing_errors_test.dart` adds the
+  scenario-code coverage; the workflow's analyze job now includes lib.
+
+Release evidence (2026-12-18): commit `f2336f1` (fix), `d0f873e` (bump 1.0.53,
+pubspec `1.0.53+53`); verify run `50120655578` success; build run
+`50124009142` success on all four jobs. GitHub release id `486865049`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.53) holds five assets.
+Packages: `Gate-1.0.53-windows-x64.zip` 29,936,458 B sha256
+`7c8683894be03767d704471ee5c6934e23976249f6f0f42cef479ec29ca047fe`,
+`gate-1.0.53-android-arm64-v8a.apk` 20,878,536 B sha256
+`f79af1cd1f7d818e4e2acb284983a21e15be81c468b591d5923bd57b95d4a853`,
+`Gate-Setup-1.0.53-x64.exe` 21,314,463 B sha256
+`7d2e5f7162bfbce7227be85cd77c6daabf83aad76abc91f226228a619d094567`.
+Deployed from `/tmp/gate-final-50124009142` with backup
+`/srv/gate-backups/gate-1.0.53-before-50124009142`. Public read-back: zip/apk
+sha matched the host, about 792 B no-store manifest, notes `/notes/1.0.53/`
+3,386 B, pool 200 (520 servers, commit `26d85c9a`, generated
+2026-12-17T19:00:42Z), `/geo/cn.dat` 238,553 B, gate-dist.service active.
+Older releases stayed valid: 1.0.52 (notes 3,386 B; zip 29,934,844 B; apk
+20,878,164 B; setup 21,313,153 B), 1.0.51, 1.0.50, 1.0.49, 1.0.48, 1.0.47,
+1.0.46, 1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every backup
+from 1.0.33 through 1.0.53 remains under `/srv/gate-backups/`.
