@@ -1741,3 +1741,52 @@ apk 20,883,220 B; setup 21,316,522 B), 1.0.56, 1.0.55, 1.0.54, 1.0.53, 1.0.52,
 1.0.51, 1.0.50, 1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every
 backup from 1.0.33 through 1.0.58 (26 in total) remains under
 `/srv/gate-backups/`.
+
+## 1.0.59 - a refused diagnostic action names what happened instead of Operation failed
+
+- `apps/gate_gui/lib/core/user_facing_errors.dart`: the diagnostics control
+  errors `DIAGNOSTICS_EXPORT_FAILED`, `DIAGNOSTICS_NOT_STARTED` and
+  `DIAGNOSTIC_SESSION_MISMATCH` had no title or repair text, so a failed
+  export, a cancel with no run in progress, or an export racing a restart fell
+  back to the generic "Operation failed". They now resolve to dedicated
+  `diag_fail_*` titles; export guidance points to a new
+  `diag_fix_export_bundle` line in all 21 UI locales, while "not started" and
+  "session mismatch" map to `diag_fix_none` because there is nothing to
+  repair.
+- `apps/gate_gui/lib/core/l10n/<locale>.dart` (21 files): new
+  `diag_fail_DIAGNOSTICS_EXPORT_FAILED`, `diag_fail_DIAGNOSTICS_NOT_STARTED`,
+  `diag_fail_DIAGNOSTIC_SESSION_MISMATCH` and `diag_fix_export_bundle` keys
+  (e.g. "Gate could not save the diagnostic bundle", "No diagnostic run is
+  in progress", "That diagnostic run is no longer current", "Choose a folder
+  Gate can write to, then export the diagnostic bundle again.").
+- `apps/gate_gui/test/user_facing_errors_test.dart`: new case "a refused
+  diagnostic export names the folder it needs" checks all three codes across
+  every locale catalog; the Turkish catalog's apostrophe in `Gate\'in` was
+  escaped after the first verify run failed to compile `lib/core/l10n/tr.dart`.
+
+Release evidence (2026-12-18): commits `65dabce` (fix), `13899a6` (Turkish
+apostrophe), `e1ff0e2` (bump 1.0.59, pubspec `1.0.59+59`); verify run
+`50227420966` green (228 tests, analyze clean, new case listed as passing);
+build run `50228117892` success on all four jobs. GitHub release id `487428962`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.59) holds five assets.
+Packages: `Gate-1.0.59-windows-x64.zip` 29,945,352 B sha256
+`bf5934021a40808a31a286c763e38fb73cdd6374c6409c6aeb3c8f36826a096d`,
+`gate-1.0.59-android-arm64-v8a.apk` 20,886,456 B sha256
+`6bc4678f566a91bd6ec24fc373b746b283e13f275c6fa600f212a49a24c34a47`,
+`Gate-Setup-1.0.59-x64.exe` 21,319,949 B sha256
+`58fc1d85b74dbc6f1626c477c784cab3c4e3d2017b3dc3e9e03bad1a60c7d712`,
+`latest.json` 792 B sha256
+`ea6ebf2598cbd0c7723b88df8f069171f79a9bada8cd9b6d03d2b2ff70ee4123`,
+`notes-1.0.59.html` 3,386 B sha256
+`47ea81061edc948c9526ea7c275a49b150e464cd25432583ed2102a02e8d5308`.
+Deployed from `/tmp/gate-final-50228117892` with backup
+`/srv/gate-backups/gate-1.0.59-before-50228117892`. Public read-back: zip and
+apk HTTP 200 with sha matched the host, 792 B no-store manifest, notes
+`/notes/1.0.59/` 3,386 B, pool 200 (591 servers, commit `a55e5829`,
+generated 2026-12-18T05:30:55Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+active. Older releases stayed valid: 1.0.58 (notes 3,386 B; zip 29,941,188 B;
+apk 20,884,700 B; setup 21,313,485 B), 1.0.57 (3,386 B; 29,941,510 B;
+20,883,220 B; 21,316,522 B), and 1.0.56, 1.0.55, 1.0.54, 1.0.53, 1.0.52,
+1.0.51, 1.0.50, 1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every
+backup from 1.0.33 through 1.0.59 (27 in total) remains under
+`/srv/gate-backups/`.
