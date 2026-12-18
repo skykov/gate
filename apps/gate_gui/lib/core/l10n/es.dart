@@ -597,6 +597,9 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fail_GEO_RULES_FAILED': 'Gate no pudo aplicar las reglas de conexión directa',
   'diag_fail_PERSISTENCE_FAILED': 'Gate no pudo guardar sus datos',
   'diag_fail_VPN_GATE_FAILED': 'No se pudo actualizar la lista de servidores de VPN Gate',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate no pudo guardar el paquete de diagnóstico',
+  'diag_fail_DIAGNOSTICS_NOT_STARTED': 'No hay ningún diagnóstico en ejecución',
+  'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Ese diagnóstico ya no es el actual',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'La actualización descargada no coincide con el paquete publicado',
   'diag_fail_ENGINE_UNAVAILABLE': 'Servicio de conexión de Gate no disponible',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'No se pudieron actualizar las direcciones guardadas',
@@ -691,6 +694,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fix_allow_install_permission': 'Permite que Gate instale apps desconocidas en los ajustes de Android y vuelve a intentarlo.',
   'diag_fix_check_app_data': 'Comprueba si el antivirus o una política de seguridad impide que Gate escriba en tu carpeta de usuario y vuelve a abrir Gate.',
     'diag_fix_choose_chain_file': 'Elige un archivo de perfil de cadena exportado por Gate. Si viene de otra herramienta, vuelve a exportarlo desde ella.',
+  'diag_fix_export_bundle': 'Elige una carpeta en la que Gate pueda escribir y vuelve a exportar el paquete de diagnóstico.',
   'diag_fix_default':
       'Inténtalo de nuevo. Si el problema persiste, abre Diagnóstico y exporta un paquete de diagnóstico para solicitar ayuda.',
   'diag_event_attempt_started': 'Intento de conexión iniciado',

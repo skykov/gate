@@ -583,6 +583,9 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fail_GEO_RULES_FAILED': 'Gate نتوانست قواعد عبور مستقیم را اعمال کند',
   'diag_fail_PERSISTENCE_FAILED': 'Gate نتوانست داده‌های خود را ذخیره کند',
   'diag_fail_VPN_GATE_FAILED': 'فهرست سرورهای VPN Gate به‌روزرسانی نشد',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate نتوانست بستهٔ تشخیص را ذخیره کند',
+  'diag_fail_DIAGNOSTICS_NOT_STARTED': 'هیچ تشخیصی در حال اجرا نیست',
+  'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'آن اجرای تشخیص دیگر اجرای فعلی نیست',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'به‌روزرسانی دانلودشده با بستهٔ منتشرشده مطابقت ندارد',
   'diag_fail_ENGINE_UNAVAILABLE': 'سرویس اتصال در دسترس نیست',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'نشانیهای ذخیرهشده بهروزرسانی نشد',
@@ -670,6 +673,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fix_allow_install_permission': 'در تنظیمات Android به Gate اجازه دهید برنامه‌های ناشناس را نصب کند، سپس دوباره تلاش کنید.',
   'diag_fix_check_app_data': 'بررسی کنید آنتی‌ویروس یا خط‌مشی امنیتی مانع نوشتن Gate در پوشه کاربری شما می‌شود، سپس Gate را دوباره باز کنید.',
     'diag_fix_choose_chain_file': 'پرونده پروفایل زنجیره‌ای را انتخاب کنید که Gate صادر کرده است. اگر از ابزار دیگری آمده، دوباره از همان ابزار صادر کنید.',
+  'diag_fix_export_bundle': 'پوشه‌ای را انتخاب کنید که Gate بتواند در آن بنویسد، سپس بستهٔ تشخیص را دوباره صادر کنید.',
   'diag_fix_default':
       'دوباره تلاش کنید. اگر مشکل ادامه داشت، عیب‌یابی را باز کنید و بستهٔ عیب‌یابی را برای پشتیبانی صادر کنید.',
   'diag_event_attempt_started': 'تلاش اتصال آغاز شد',

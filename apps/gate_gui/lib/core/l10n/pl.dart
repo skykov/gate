@@ -590,6 +590,9 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diag_fail_GEO_RULES_FAILED': 'Gate nie zdołał zastosować reguł omijania',
   'diag_fail_PERSISTENCE_FAILED': 'Gate nie zdołał zapisać danych',
   'diag_fail_VPN_GATE_FAILED': 'Nie udało się odświeżyć listy serwerów VPN Gate',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate nie zdołał zapisać pakietu diagnostycznego',
+  'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Brak trwającej diagnostyki',
+  'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Ta diagnostyka nie jest już bieżąca',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'Pobrana aktualizacja nie jest zgodna z opublikowanym pakietem',
   'diag_fail_ENGINE_UNAVAILABLE': 'Usługa połączenia Gate jest niedostępna',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Nie udało się odświeżyć zapisanych adresów',
@@ -684,6 +687,7 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diag_fix_allow_install_permission': 'Zezwól Gate na instalowanie nieznanych aplikacji w ustawieniach Androida, a potem spróbuj ponownie.',
   'diag_fix_check_app_data': 'Sprawdź, czy program antywirusowy lub zasada zabezpieczeń nie blokuje zapisu Gate w Twoim folderze użytkownika, i otwórz Gate ponownie.',
     'diag_fix_choose_chain_file': 'Wybierz plik profilu łańcucha wyeksportowany przez Gate. Jeśli pochodzi z innego narzędzia, wyeksportuj go tam ponownie.',
+  'diag_fix_export_bundle': 'Wybierz folder, w którym Gate może zapisywać, i ponownie wyeksportuj pakiet diagnostyczny.',
   'diag_fix_default':
       'Spróbuj ponownie. Jeśli problem pozostanie, otwórz Diagnostykę i wyeksportuj pakiet diagnostyczny, aby uzyskać pomoc.',
   'diag_event_attempt_started': 'Rozpoczęto próbę połączenia',

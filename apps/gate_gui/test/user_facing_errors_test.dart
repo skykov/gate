@@ -579,6 +579,32 @@ void main() {
     }
   });
 
+  test('a refused diagnostic export names the folder it needs', () {
+    // Exporting a bundle fails at the destination Gate cannot write, and a
+    // cancel that raced the end of a run is already settled. Without titles of
+    // their own these three reached the diagnostics banner as operation_failed.
+    const remedies = <String, String>{
+      'DIAGNOSTICS_EXPORT_FAILED': 'diag_fix_export_bundle',
+      'DIAGNOSTICS_NOT_STARTED': 'diag_fix_none',
+      'DIAGNOSTIC_SESSION_MISMATCH': 'diag_fix_none',
+    };
+    for (final id in kCatalogs.keys) {
+      final parts = id.split('_');
+      final strings = AppStrings(
+        LocalePreference.system,
+        systemLocale: Locale(parts.first, parts.length > 1 ? parts[1] : null),
+      );
+      for (final entry in remedies.entries) {
+        expect(
+          userFacingFailure(strings, code: entry.key),
+          '${strings.get('diag_fail_${entry.key}')}\n'
+          '${strings.get(entry.value)}',
+          reason: '$id/${entry.key}',
+        );
+      }
+    }
+  });
+
   test('a broken update names its own repair, never a retry', () {
     // Retrying from inside Gate cannot fix any of these: the package is
     // already on disk, and the install shape or the helper is what failed.

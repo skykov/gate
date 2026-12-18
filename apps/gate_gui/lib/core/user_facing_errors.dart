@@ -289,6 +289,13 @@ String userFacingFailure(
         'ENDPOINT_UNREACHABLE' => 'diag_fix_check_physical_network',
         'DIAGNOSTIC_DEPENDENCY_FAILED' => 'diag_fix_resolve_dependency',
         'DIAGNOSTIC_CANCELLED' => 'diag_fix_none',
+        // The bundle is written by the engine into the folder chosen in the
+        // save dialog: only another folder or its write permission helps.
+        'DIAGNOSTICS_EXPORT_FAILED' => 'diag_fix_export_bundle',
+        // Cancelling a run that just ended is not an error to act on; the
+        // screen re-reads the current session by itself.
+        'DIAGNOSTICS_NOT_STARTED' ||
+        'DIAGNOSTIC_SESSION_MISMATCH' => 'diag_fix_none',
         _ => 'diag_fix_default',
       };
       return '$title\n${strings.get(remediation)}';

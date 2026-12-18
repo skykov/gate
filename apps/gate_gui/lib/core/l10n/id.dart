@@ -583,6 +583,9 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fail_GEO_RULES_FAILED': 'Gate tidak dapat menerapkan aturan koneksi langsung',
   'diag_fail_PERSISTENCE_FAILED': 'Gate tidak dapat menyimpan datanya',
   'diag_fail_VPN_GATE_FAILED': 'Daftar server VPN Gate tidak dapat diperbarui',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate tidak dapat menyimpan bundel diagnostik',
+  'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Tidak ada diagnostik yang sedang berjalan',
+  'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Diagnostik tersebut bukan lagi yang sedang berjalan',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'Pembaruan yang diunduh tidak cocok dengan paket yang diterbitkan',
   'diag_fail_ENGINE_UNAVAILABLE': 'Layanan koneksi Gate tidak tersedia',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Alamat endpoint tersimpan tidak dapat diperbarui',
@@ -671,6 +674,7 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fix_allow_install_permission': 'Izinkan Gate memasang aplikasi tidak dikenal di setelan Android, lalu coba lagi.',
   'diag_fix_check_app_data': 'Periksa apakah antivirus atau kebijakan keamanan menghalangi Gate menulis ke folder pengguna Anda, lalu buka Gate lagi.',
     'diag_fix_choose_chain_file': 'Pilih berkas profil rantai yang diekspor Gate. Jika berasal dari alat lain, ekspor ulang dari alat tersebut.',
+  'diag_fix_export_bundle': 'Pilih folder yang dapat ditulis oleh Gate, lalu ekspor bundel diagnostik lagi.',
   'diag_fix_default':
       'Coba lagi. Jika masalah berlanjut, buka Diagnostik dan ekspor bundel diagnostik untuk meminta bantuan.',
   'diag_event_attempt_started': 'Percobaan koneksi dimulai',

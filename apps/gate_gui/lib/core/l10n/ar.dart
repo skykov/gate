@@ -573,6 +573,9 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fail_GEO_RULES_FAILED': 'تعذّر على Gate تطبيق قواعد التجاوز',
   'diag_fail_PERSISTENCE_FAILED': 'تعذّر على Gate حفظ بياناته',
   'diag_fail_VPN_GATE_FAILED': 'تعذّر تحديث قائمة خوادم VPN Gate',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'تعذّر على Gate حفظ حزمة التشخيص',
+  'diag_fail_DIAGNOSTICS_NOT_STARTED': 'لا يوجد تشخيص قيد التشغيل',
+  'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'لم يعد هذا التشخيص هو التشغيل الحالي',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'التحديث الذي تم تنزيله لا يطابق الحزمة المنشورة',
   'diag_fail_ENGINE_UNAVAILABLE': 'خدمة الاتصال غير متاحة',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'تعذّر تحديث عناوين نقاط النهاية المحفوظة',
@@ -659,6 +662,7 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fix_allow_install_permission': 'اسمح لـ Gate بتثبيت التطبيقات غير المعروفة في إعدادات Android، ثم أعد المحاولة.',
   'diag_fix_check_app_data': 'تحقق مما إذا كان برنامج مكافحة الفيروسات أو سياسة أمان يمنع Gate من الكتابة في مجلد المستخدم، ثم افتح Gate مرة أخرى.',
     'diag_fix_choose_chain_file': 'اختر ملف إعدادات سلسلة وكلاء صادرًا عن Gate. وإذا كان الملف صادرًا عن أداة أخرى، فأعِد تصديره منها.',
+  'diag_fix_export_bundle': 'اختر مجلدًا يستطيع Gate الكتابة فيه، ثم أعد تصدير حزمة التشخيص.',
   'diag_fix_default':
       'حاول مجددًا. إذا استمرت المشكلة، فافتح التشخيص وصدّر حزمة تشخيص لمشاركتها مع الدعم.',
   'diag_event_attempt_started': 'بدأت محاولة الاتصال',

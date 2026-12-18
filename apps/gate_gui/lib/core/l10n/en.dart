@@ -582,6 +582,9 @@ const Map<String, String> kEnCatalog = <String, String>{
   'diag_fail_GEO_RULES_FAILED': 'Gate could not apply the bypass rules',
   'diag_fail_PERSISTENCE_FAILED': 'Gate could not save its data',
   'diag_fail_VPN_GATE_FAILED': 'The VPN Gate server list could not be refreshed',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate could not save the diagnostic bundle',
+  'diag_fail_DIAGNOSTICS_NOT_STARTED': 'No diagnostic run is in progress',
+  'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'That diagnostic run is no longer current',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'The downloaded update did not match the published package',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate connection service unavailable',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'The saved endpoint addresses could not be refreshed',
@@ -669,6 +672,7 @@ const Map<String, String> kEnCatalog = <String, String>{
   'diag_fix_allow_install_permission': 'Allow Gate to install unknown apps in Android settings, then try again.',
   'diag_fix_check_app_data': 'Check whether antivirus or a security policy is blocking Gate from writing to your user folder, then open Gate again.',
     'diag_fix_choose_chain_file': 'Choose a chain profile file that Gate exported. If it came from another tool, export it again from that tool.',
+  'diag_fix_export_bundle': 'Choose a folder Gate can write to, then export the diagnostic bundle again.',
   'diag_fix_default':
       'Try again. If the problem persists, open Diagnostics and export a diagnostic bundle for support.',
   'diag_event_attempt_started': 'Connection attempt started',

@@ -603,6 +603,9 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fail_GEO_RULES_FAILED': 'Gate n’a pas pu appliquer les règles de contournement',
   'diag_fail_PERSISTENCE_FAILED': 'Gate n’a pas pu enregistrer ses données',
   'diag_fail_VPN_GATE_FAILED': 'La liste des serveurs VPN Gate n’a pas pu être actualisée',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate n’a pas pu enregistrer l’archive de diagnostic',
+  'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Aucun diagnostic n’est en cours',
+  'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Ce diagnostic n’est plus celui en cours',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'La mise à jour téléchargée ne correspond pas au paquet publié',
   'diag_fail_ENGINE_UNAVAILABLE': 'Service de connexion Gate indisponible',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Les adresses d’extrémité enregistrées n’ont pas pu être actualisées',
@@ -694,6 +697,7 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fix_allow_install_permission': 'Autorisez Gate à installer des applications inconnues dans les paramètres Android, puis réessayez.',
   'diag_fix_check_app_data': 'Vérifiez si un antivirus ou une stratégie de sécurité empêche Gate d’écrire dans votre dossier utilisateur, puis rouvrez Gate.',
     'diag_fix_choose_chain_file': 'Choisissez un fichier de profil de chaîne exporté par Gate. S\'il vient d\'un autre outil, exportez-le à nouveau depuis cet outil.',
+  'diag_fix_export_bundle': 'Choisissez un dossier dans lequel Gate peut écrire, puis exportez à nouveau l’archive de diagnostic.',
   'diag_fix_default':
       'Réessayez. Si le problème persiste, ouvrez Diagnostics et exportez une archive de diagnostic pour obtenir de l’aide.',
   'diag_event_attempt_started': 'Tentative de connexion démarrée',

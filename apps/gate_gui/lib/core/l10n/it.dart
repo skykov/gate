@@ -601,6 +601,9 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_GEO_RULES_FAILED': 'Gate non è riuscito ad applicare le regole di bypass',
   'diag_fail_PERSISTENCE_FAILED': 'Gate non è riuscito a salvare i dati',
   'diag_fail_VPN_GATE_FAILED': 'Non è stato possibile aggiornare l’elenco dei server VPN Gate',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate non è riuscito a salvare il pacchetto diagnostico',
+  'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Nessuna diagnostica in esecuzione',
+  'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Quella diagnostica non è più quella attuale',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'L\'aggiornamento scaricato non corrisponde al pacchetto pubblicato',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Servizio di connessione Gate non disponibile',
@@ -694,6 +697,7 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fix_allow_install_permission': 'Consenti a Gate di installare app sconosciute nelle impostazioni di Android, quindi riprova.',
   'diag_fix_check_app_data': 'Verifica se l\'antivirus o un criterio di sicurezza impedisce a Gate di scrivere nella cartella utente, quindi riapri Gate.',
     'diag_fix_choose_chain_file': 'Scegli un file di profilo concatenato esportato da Gate. Se proviene da un altro strumento, esportalo di nuovo da lì.',
+  'diag_fix_export_bundle': 'Scegli una cartella in cui Gate possa scrivere, poi esporta di nuovo il pacchetto diagnostico.',
   'diag_fix_default':
       'Riprova. Se il problema persiste, apri Diagnostica ed esporta un pacchetto diagnostico per chiedere assistenza.',
   'diag_event_attempt_started': 'Tentativo di connessione avviato',

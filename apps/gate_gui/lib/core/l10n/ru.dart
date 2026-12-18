@@ -588,6 +588,9 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_fail_GEO_RULES_FAILED': 'Gate не удалось применить правила обхода',
   'diag_fail_PERSISTENCE_FAILED': 'Gate не удалось сохранить данные',
   'diag_fail_VPN_GATE_FAILED': 'Не удалось обновить список серверов VPN Gate',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate не удалось сохранить диагностический пакет',
+  'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Диагностика сейчас не выполняется',
+  'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Этот запуск диагностики уже не текущий',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'Скачанное обновление не совпадает с опубликованным пакетом',
   'diag_fail_ENGINE_UNAVAILABLE': 'Служба подключения Gate недоступна',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Не удалось обновить IP-адрес сервера, сохранённый клиентом Gate',
@@ -677,6 +680,7 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_fix_allow_install_permission': 'Разрешите Gate устанавливать неизвестные приложения в настройках Android и повторите попытку.',
   'diag_fix_check_app_data': 'Проверьте, не блокирует ли антивирус или политика безопасности запись в вашу папку пользователя, и откройте Gate снова.',
     'diag_fix_choose_chain_file': 'Выберите файл настроек цепочек прокси, экспортированный из Gate. Если файл создан в другой программе, экспортируйте его заново в этой программе.',
+  'diag_fix_export_bundle': 'Выберите папку, в которую Gate может записывать, и экспортируйте диагностический пакет снова.',
   'diag_fix_default':
       'Повторите попытку. Если проблема остаётся, откройте Диагностику и экспортируйте диагностический пакет для поддержки.',
   'diag_event_attempt_started': 'Попытка соединения начата',
