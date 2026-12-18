@@ -1602,3 +1602,44 @@ active. Older releases stayed valid: 1.0.54 (notes 3,386 B; zip 29,940,681 B;
 apk 20,882,744 B; setup 21,316,146 B), 1.0.53, 1.0.52, 1.0.51, 1.0.50,
 1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every backup from
 1.0.33 through 1.0.55 remains under `/srv/gate-backups/`.
+
+## 1.0.56 - a failed recents switch is stated once on Settings
+
+- `apps/gate_gui/lib/screens/settings_screen.dart`: the top error banner no
+  longer repeats a failed "hide from recent apps" switch. The Android tile
+  already shows the same failure in its subtitle with the Retry button right
+  below it, so the banner called one failure two separate problems. The banner
+  still shows every other `lastError`, and the tile keeps its own message and
+  Retry.
+- `apps/gate_gui/test/recents_visibility_test.dart`: `failed write reads back
+  native state and exposes a retry` now also expects the failure text to be on
+  screen exactly once.
+- `.github/workflows/gate-build.yml`: the recents visibility regression file is
+  now part of the Flutter regression test list (its 12 cases run in CI, 210
+  tests total, up from 198), so the assertion above is enforced on every push.
+
+Release evidence (2026-12-18): commit `46e5ca6` (fix), `ce6bf9e` (CI test
+list), `4ecf78b` (bump 1.0.56, pubspec `1.0.56+56`); verify run `50177536042`
+success before the CI change and `50180697999` success after it (210 tests,
+`recents_visibility_test.dart` included, analyze clean); build run
+`50184050991` success on all four jobs. GitHub release id `487200758`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.56) holds five assets.
+Packages: `Gate-1.0.56-windows-x64.zip` 29,939,912 B sha256
+`cf805878bc3e5e90c7bd29f863a6698d60c8557c6dd80c08b8a7846d650d4d3e`,
+`gate-1.0.56-android-arm64-v8a.apk` 20,883,280 B sha256
+`4a859ce0aefb2f9d25f7dc739ce0ecac59989f0431f7f4f14733af8dc37eaa1a`,
+`Gate-Setup-1.0.56-x64.exe` 21,312,596 B sha256
+`ae99f64d68cf6375582aebb72a4de930e54916eaf1c5070defed323ff3afd09d`,
+`latest.json` 792 B sha256
+`9dad8141c6843a079dd4352860fd67ade0b5ae607a0a23c1eeee603e28961cb8`,
+`notes-1.0.56.html` 3,386 B sha256
+`723abc1e5c6cf6f95d5441fa03c20a9d3a1c3281281dca2856a167f34b2c9801`.
+Deployed from `/tmp/gate-final-50184050991` with backup
+`/srv/gate-backups/gate-1.0.56-before-50184050991`. Public read-back: zip and
+apk HTTP 200 with sha matched the host, 792 B no-store manifest, notes
+`/notes/1.0.56/` 3,386 B, pool 200 (512 servers, commit `53cb39b0`,
+generated 2026-12-18T00:10:14Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+active. Older releases stayed valid: 1.0.55 (notes 3,386 B; zip 29,940,326 B;
+apk 20,882,780 B; setup 21,315,943 B), 1.0.54, 1.0.53, 1.0.52, 1.0.51, 1.0.50,
+1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every backup from 1.0.33
+through 1.0.56 remains under `/srv/gate-backups/`.
