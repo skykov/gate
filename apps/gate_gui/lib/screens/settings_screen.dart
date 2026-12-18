@@ -13,6 +13,7 @@ import '../widgets/macos_service_section.dart';
 import '../widgets/gate_dialog.dart';
 import 'about_screen.dart';
 import 'advanced_settings_screen.dart';
+import 'backup_screen.dart';
 import 'diagnostics_screen.dart';
 import 'geo_direct_settings_screen.dart';
 import 'network_quality_screen.dart';
@@ -352,6 +353,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         _UpdateActions(controller: controller),
                       ],
                     ),
+                    if (controller.backupSupported)
+                      LinkRow(
+                        key: const ValueKey('settings-backup'),
+                        icon: LucideIcons.archiveRestore,
+                        title: strings.get('backup_title'),
+                        onTap: () => _open(
+                          context,
+                          BackupScreen(controller: controller),
+                        ),
+                      ),
                     LinkRow(
                       key: const ValueKey('settings-about'),
                       icon: LucideIcons.info,

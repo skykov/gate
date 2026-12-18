@@ -875,6 +875,28 @@ void main() {
       expect(crash, isNot(strings.get('engine_config_rejected')));
     }
   });
+
+  test('backup failures name the file to pick or the step to retry', () {
+    const remedies = {
+      'BACKUP_INVALID': 'diag_fix_choose_backup_file',
+      'BACKUP_NOT_STAGED': 'diag_fix_choose_backup_file',
+      'BACKUP_FAILED': 'diag_fix_retry',
+      'BACKUP_BUSY': 'diag_fix_retry',
+      'BACKUP_UNAVAILABLE': 'diag_fix_retry',
+    };
+    for (final entry in kCatalogs.entries) {
+      final strings = _catalogStrings(entry.key);
+      for (final item in remedies.entries) {
+        final text = userFacingFailure(strings, code: item.key);
+        expect(
+          text,
+          '${strings.get('diag_fail_${item.key}')}\n${strings.get(item.value)}',
+          reason: '${entry.key}/${item.key}',
+        );
+        expect(text, isNot(strings.get('operation_failed')));
+      }
+    }
+  });
 }
 
 AppStrings _catalogStrings(String id) {

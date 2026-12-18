@@ -485,6 +485,27 @@ abstract interface class EndpointSubscriptionClient {
   );
 }
 
+/// A validated Android backup waiting for the user to confirm a restore.
+class BackupPreview {
+  const BackupPreview({
+    required this.configFiles,
+    required this.policyFiles,
+    required this.identities,
+  });
+
+  final int configFiles;
+  final int policyFiles;
+  final int identities;
+}
+
+/// Whole-app data backup. Only the Android engine implements it.
+abstract interface class BackupClient {
+  Future<String?> exportBackup();
+  Future<BackupPreview?> importBackup();
+  Future<BackupPreview> restoreBackup();
+  Future<String?> takeBackupRestoreResult();
+}
+
 /// A document read once by the platform picker. Never contains a path or URI.
 class ChainConfigurationFile {
   const ChainConfigurationFile({
@@ -581,7 +602,8 @@ class MethodChannelEngineClient
         IdentityConfigurationClient,
         OnboardingPermissionsClient,
         ControlOperationClient,
-        AdsRulesClient {
+        AdsRulesClient,
+        BackupClient {
   bool _continuousConnection = false;
 
   @override
@@ -1407,6 +1429,31 @@ class MethodChannelEngineClient
       _invoke<void>('clearAllData', <String, Object>{'confirmed': confirmed});
 
   @override
+  Future<String?> exportBackup() => _invoke<String>('exportBackup');
+
+  @override
+  Future<BackupPreview?> importBackup() async {
+    final summary = await _invoke<Map<Object?, Object?>>('importBackup');
+    return summary == null ? null : _backupPreviewFromMap(summary);
+  }
+
+  @override
+  Future<BackupPreview> restoreBackup() async {
+    final summary = await _invoke<Map<Object?, Object?>>('restoreBackup');
+    if (summary == null) {
+      throw const EngineException(
+        'BACKUP_FAILED',
+        'The restore returned no result.',
+      );
+    }
+    return _backupPreviewFromMap(summary);
+  }
+
+  @override
+  Future<String?> takeBackupRestoreResult() =>
+      _invoke<String>('takeBackupRestoreResult');
+
+  @override
   void dispose() {}
 
   Future<T?> _invoke<T>(String method, [Object? arguments]) async {
@@ -1425,6 +1472,12 @@ class MethodChannelEngineClient
     }
   }
 }
+
+BackupPreview _backupPreviewFromMap(Map<Object?, Object?> map) => BackupPreview(
+  configFiles: (map['config_files'] as num?)?.toInt() ?? 0,
+  policyFiles: (map['policy_files'] as num?)?.toInt() ?? 0,
+  identities: (map['identities'] as num?)?.toInt() ?? 0,
+);
 
 GeoRulesList _geoRulesListFromMap(Map<Object?, Object?> map) {
   final entries = (map['entries'] as List?)

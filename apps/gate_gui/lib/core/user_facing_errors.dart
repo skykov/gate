@@ -300,6 +300,13 @@ String userFacingFailure(
         // or a file the user picked (config.json): only a free clipboard or
         // a folder Gate can write to clears it.
         'SENSITIVE_OUTPUT_FAILED' => 'diag_fix_copy_or_save_secret',
+        // A backup that is unreadable, not a Gate backup, or no longer staged
+        // needs another file picked; the remaining failures are worth a retry.
+        'BACKUP_INVALID' ||
+        'BACKUP_NOT_STAGED' => 'diag_fix_choose_backup_file',
+        'BACKUP_FAILED' ||
+        'BACKUP_BUSY' ||
+        'BACKUP_UNAVAILABLE' => 'diag_fix_retry',
         _ => 'diag_fix_default',
       };
       return '$title\n${strings.get(remediation)}';

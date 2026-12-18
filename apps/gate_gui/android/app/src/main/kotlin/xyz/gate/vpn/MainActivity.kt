@@ -2,6 +2,8 @@ package xyz.gate.vpn
 
 import android.Manifest
 import android.app.Activity
+import android.app.AlarmManager
+import android.app.PendingIntent
 import android.app.StatusBarManager
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -178,6 +180,8 @@ class MainActivity : FlutterFragmentActivity() {
     private var pendingDiagnosticsPayload: AndroidEngineMethodHandler.DiagnosticExportPayload? = null
     private var pendingWarpSecretResult: MethodChannel.Result? = null
     private var pendingWarpSecretProfileId: String? = null
+    private var pendingBackupExportResult: MethodChannel.Result? = null
+    private var pendingBackupImportResult: MethodChannel.Result? = null
     private var pendingUpdateResult: MethodChannel.Result? = null
     private var pendingUpdateRequest: AndroidUpdateInstaller.Request? = null
     private var pendingUpdateToken: Long? = null
@@ -198,6 +202,16 @@ class MainActivity : FlutterFragmentActivity() {
     private val warpSecretDestinationLauncher =
         registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { destination ->
             finishWarpSecretExport(destination)
+        }
+
+    private val backupExportLauncher =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { destination ->
+            finishBackupExport(destination)
+        }
+
+    private val backupImportLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            finishBackupImport(uri)
         }
 
     private val notificationPermissionLauncher =
@@ -371,6 +385,9 @@ class MainActivity : FlutterFragmentActivity() {
         }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        // A staged backup must land before ensureEngineComponents reads any
+        // profile, policy or identity for this process.
+        AndroidBackup.applyPendingRestoreOnce(applicationContext)
         permissionCoordinator.restoreOutstandingDialog(savedInstanceState?.getString("gate_permission_dialog"))
         val originalFactory = supportFragmentManager.fragmentFactory
         supportFragmentManager.fragmentFactory =
@@ -552,6 +569,14 @@ class MainActivity : FlutterFragmentActivity() {
                 }
             } else if (call.method == "updatePlatformLocale") {
                 updatePlatformLocale(call.argument<String>("catalog_id"), result)
+            } else if (call.method == "exportBackup") {
+                selectBackupExportDestination(result)
+            } else if (call.method == "importBackup") {
+                selectBackupImportSource(result)
+            } else if (call.method == "restoreBackup") {
+                restoreStagedBackup(result)
+            } else if (call.method == "takeBackupRestoreResult") {
+                result.success(AndroidBackup.consumeRestoreResult(applicationContext))
             } else {
                 methodHandler.handle(call, result)
             }
@@ -1079,6 +1104,186 @@ class MainActivity : FlutterFragmentActivity() {
                 document?.fill(0)
             }
         }
+    }
+
+    private fun selectBackupExportDestination(result: MethodChannel.Result) {
+        if (pendingBackupExportResult != null || pendingBackupImportResult != null) {
+            result.error("BACKUP_BUSY", "Another backup action is already waiting for a file.", null)
+            return
+        }
+        pendingBackupExportResult = result
+        try {
+            backupExportLauncher.launch(AndroidBackup.defaultFileName())
+        } catch (error: Exception) {
+            pendingBackupExportResult = null
+            result.error(
+                "BACKUP_UNAVAILABLE",
+                "No Android document provider is available.",
+                error.javaClass.simpleName,
+            )
+        }
+    }
+
+    private fun finishBackupExport(destination: android.net.Uri?) {
+        val result = pendingBackupExportResult ?: return
+        pendingBackupExportResult = null
+        if (destination == null) {
+            result.success(null)
+            return
+        }
+        try {
+            identityExecutor.execute {
+                var document: ByteArray? = null
+                try {
+                    val versionName =
+                        packageManager.getPackageInfo(packageName, 0).versionName ?: "unknown"
+                    document = AndroidBackup.export(applicationContext, identityStore, versionName)
+                    checkNotNull(contentResolver.openOutputStream(destination, "wt")) {
+                        "The document provider returned no output stream"
+                    }.use { output ->
+                        output.write(document)
+                        output.flush()
+                    }
+                    runOnUiThread { result.success(destination.toString()) }
+                } catch (error: Exception) {
+                    runOnUiThread {
+                        result.error(
+                            "BACKUP_FAILED",
+                            "Android could not write the backup file.",
+                            error.javaClass.simpleName,
+                        )
+                    }
+                } finally {
+                    document?.fill(0)
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            result.error("BACKUP_FAILED", "The backup could not start.", null)
+        }
+    }
+
+    private fun selectBackupImportSource(result: MethodChannel.Result) {
+        if (pendingBackupExportResult != null || pendingBackupImportResult != null) {
+            result.error("BACKUP_BUSY", "Another backup action is already waiting for a file.", null)
+            return
+        }
+        pendingBackupImportResult = result
+        try {
+            backupImportLauncher.launch(arrayOf("application/json", "text/plain", "*/*"))
+        } catch (error: Exception) {
+            pendingBackupImportResult = null
+            result.error(
+                "BACKUP_UNAVAILABLE",
+                "No Android document provider is available.",
+                error.javaClass.simpleName,
+            )
+        }
+    }
+
+    private fun finishBackupImport(uri: android.net.Uri?) {
+        val result = pendingBackupImportResult ?: return
+        pendingBackupImportResult = null
+        if (uri == null) {
+            result.success(null)
+            return
+        }
+        try {
+            identityExecutor.execute {
+                try {
+                    val bytes =
+                        checkNotNull(contentResolver.openInputStream(uri)) {
+                            "The document provider returned no input stream"
+                        }.use { input ->
+                            val buffer = java.io.ByteArrayOutputStream()
+                            val chunk = ByteArray(64 * 1024)
+                            var total = 0
+                            while (true) {
+                                val read = input.read(chunk)
+                                if (read < 0) break
+                                total += read
+                                if (total > BackupArchiveCodec.MAX_BYTES) {
+                                    throw BackupInvalidException("The backup file is too large")
+                                }
+                                buffer.write(chunk, 0, read)
+                            }
+                            chunk.fill(0)
+                            buffer.toByteArray()
+                        }
+                    try {
+                        val summary = AndroidBackup.stageRestore(applicationContext, bytes)
+                        runOnUiThread { result.success(summary) }
+                    } finally {
+                        bytes.fill(0)
+                    }
+                } catch (_: BackupInvalidException) {
+                    runOnUiThread {
+                        result.error("BACKUP_INVALID", "The selected file is not a valid Gate backup.", null)
+                    }
+                } catch (error: Exception) {
+                    runOnUiThread {
+                        result.error(
+                            "BACKUP_FAILED",
+                            "Android could not read the backup file.",
+                            error.javaClass.simpleName,
+                        )
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            result.error("BACKUP_FAILED", "The backup could not start.", null)
+        }
+    }
+
+    private fun restoreStagedBackup(result: MethodChannel.Result) {
+        if (!AndroidBackup.hasPendingRestore(applicationContext)) {
+            result.error("BACKUP_NOT_STAGED", "No backup is waiting to be restored.", null)
+            return
+        }
+        try {
+            identityExecutor.execute {
+                val summary = AndroidBackup.restoreNow(applicationContext)
+                runOnUiThread {
+                    if (summary == null) {
+                        result.error("BACKUP_FAILED", "Android could not restore the backup.", null)
+                    } else {
+                        result.success(summary)
+                        scheduleRestartAfterRestore()
+                    }
+                }
+            }
+        } catch (_: RejectedExecutionException) {
+            result.error("BACKUP_FAILED", "The restore could not start.", null)
+        }
+    }
+
+    private fun scheduleRestartAfterRestore() {
+        // The engine still holds the replaced configuration in memory, so the
+        // restored files only become live in a fresh process.
+        val restart =
+            Intent(applicationContext, MainActivity::class.java).apply {
+                action = Intent.ACTION_MAIN
+                addCategory(Intent.CATEGORY_LAUNCHER)
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK)
+            }
+        val pendingIntent =
+            PendingIntent.getActivity(
+                applicationContext,
+                0,
+                restart,
+                PendingIntent.FLAG_CANCEL_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+        getSystemService(AlarmManager::class.java)?.set(
+            AlarmManager.RTC,
+            System.currentTimeMillis() + 400L,
+            pendingIntent,
+        )
+        android.os.Handler(mainLooper).postDelayed(
+            {
+                finishAndRemoveTask()
+                android.os.Process.killProcess(android.os.Process.myPid())
+            },
+            200L,
+        )
     }
 
     private fun connectWithPermission(

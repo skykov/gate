@@ -3610,6 +3610,65 @@ class AppController extends ChangeNotifier {
     _notifyListeners();
   }
 
+  BackupClient? get _backupClient {
+    final engine = _engine;
+    return engine is BackupClient ? engine : null;
+  }
+
+  bool get backupSupported => _backupClient != null;
+
+  Future<String?> exportAppBackup() async {
+    final client = _backupClient;
+    if (client == null) {
+      throw const EngineException(
+        'BACKUP_UNAVAILABLE',
+        'This platform has no in-app backup yet.',
+      );
+    }
+    return client.exportBackup();
+  }
+
+  Future<BackupPreview?> pickAppBackup() async {
+    final client = _backupClient;
+    if (client == null) {
+      throw const EngineException(
+        'BACKUP_UNAVAILABLE',
+        'This platform has no in-app backup yet.',
+      );
+    }
+    return client.importBackup();
+  }
+
+  Future<BackupPreview> restoreAppBackup() async {
+    final client = _backupClient;
+    if (client == null) {
+      throw const EngineException(
+        'BACKUP_UNAVAILABLE',
+        'This platform has no in-app backup yet.',
+      );
+    }
+    if (snapshot.isConnected ||
+        snapshot.isTransitional ||
+        hasPendingConnectionStart) {
+      await disconnect();
+      if (snapshot.isConnected ||
+          snapshot.isTransitional ||
+          hasPendingConnectionStart) {
+        throw const EngineException(
+          'BACKUP_FAILED',
+          'The connection is still closing.',
+        );
+      }
+    }
+    return client.restoreBackup();
+  }
+
+  Future<String?> takeBackupRestoreResult() async {
+    final client = _backupClient;
+    if (client == null) return null;
+    return client.takeBackupRestoreResult();
+  }
+
   Future<void> setTheme(ThemePreference value) async {
     themePreference = value;
     _notifyListeners();
