@@ -109,6 +109,33 @@ class AndroidBackupContract(unittest.TestCase):
         screen = BACKUP_DART.read_text(encoding="utf-8")
         self.assertIn("controller.discardAppBackup()", screen)
 
+    def test_startup_reports_the_last_restore_outcome(self):
+        controller = (ROOT / "apps" / "gate_gui" / "lib" / "state" / "app_controller.dart").read_text(
+            encoding="utf-8"
+        )
+        # The restore finishes across a cold start, so startup itself has to
+        # read the stored outcome; otherwise Home never says what happened.
+        start = controller.index("Future<void> _initializeOnce()")
+        body = controller[start:controller.index("Future<void> _finishBootstrap()", start)]
+        self.assertLess(
+            body.index("_consumeBackupRestoreResult()"),
+            body.index("initialized = true;"),
+        )
+        consume = controller[
+            controller.index("Future<void> _consumeBackupRestoreResult()") :
+        ]
+        for anchor in ("takeBackupRestoreResult()", "'backup_restored'", "'backup_restore_failed'"):
+            self.assertIn(anchor, consume)
+        # A failure already shown by the screen must not come back next start.
+        restore = controller.index("Future<BackupPreview> restoreAppBackup()")
+        restore_body = controller[restore:controller.index("Future<void> discardAppBackup()", restore)]
+        self.assertIn("client.takeBackupRestoreResult()", restore_body)
+        tests = (ROOT / "apps" / "gate_gui" / "test" / "backup_test.dart").read_text(
+            encoding="utf-8"
+        )
+        self.assertIn("'a finished restore reports success on the next start'", tests)
+        self.assertIn("'a failed restore says so on the next start'", tests)
+
 
 if __name__ == "__main__":
     unittest.main()

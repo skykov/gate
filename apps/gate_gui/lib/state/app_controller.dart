@@ -1343,6 +1343,8 @@ class AppController extends ChangeNotifier {
       unawaited(_subscribeToSnapshotEvents());
     }
     if (_disposed || dataGeneration != _dataGeneration) return;
+    await _consumeBackupRestoreResult();
+    if (_disposed || dataGeneration != _dataGeneration) return;
     initialized = true;
     markStartupStage(7);
     _notifyListeners();
@@ -3660,7 +3662,18 @@ class AppController extends ChangeNotifier {
         );
       }
     }
-    return client.restoreBackup();
+    try {
+      return await client.restoreBackup();
+    } on Object {
+      // The screen reports this failure now; drop the stored failed outcome
+      // so the next start does not raise it a second time.
+      try {
+        await client.takeBackupRestoreResult();
+      } on Object {
+        // No stored outcome to drop.
+      }
+      rethrow;
+    }
   }
 
   /// Drops a backup that was picked but not confirmed so it can never be
@@ -3679,6 +3692,27 @@ class AppController extends ChangeNotifier {
     final client = _backupClient;
     if (client == null) return null;
     return client.takeBackupRestoreResult();
+  }
+
+  /// A restore finishes across a cold start, so the first start after it reads
+  /// the stored outcome once and turns it into the Home banner. Without this
+  /// the user lands on a fresh Home with no word about whether the restore
+  /// replaced their data or failed.
+  Future<void> _consumeBackupRestoreResult() async {
+    final client = _backupClient;
+    if (client == null) return;
+    final String? result;
+    try {
+      result = await client.takeBackupRestoreResult();
+    } on Object {
+      return;
+    }
+    if (_disposed || result == null) return;
+    if (result == 'ok') {
+      lastNotice = strings.get('backup_restored');
+    } else {
+      lastError = strings.get('backup_restore_failed');
+    }
   }
 
   Future<void> setTheme(ThemePreference value) async {

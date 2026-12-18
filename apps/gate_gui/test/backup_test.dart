@@ -5,7 +5,9 @@ import 'package:gate/models/app_models.dart';
 import 'package:gate/screens/backup_screen.dart';
 import 'package:gate/services/engine_client.dart';
 import 'package:gate/state/app_controller.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
+import 'app_test.dart' show FakeEngineClient;
 import 'diagnostics_controller_test.dart' show DiagnosticsEngineStub;
 
 class _BackupEngine extends DiagnosticsEngineStub implements BackupClient {
@@ -47,6 +49,32 @@ class _BackupEngine extends DiagnosticsEngineStub implements BackupClient {
   Future<String?> takeBackupRestoreResult() async => restoreNotice;
 }
 
+class _StartupBackupEngine extends FakeEngineClient implements BackupClient {
+  String? restoreResult;
+  int takeRestoreCalls = 0;
+
+  @override
+  Future<String?> exportBackup() async => null;
+
+  @override
+  Future<BackupPreview?> importBackup() async => null;
+
+  @override
+  Future<BackupPreview> restoreBackup() async =>
+      const BackupPreview(configFiles: 1, policyFiles: 1, identities: 1);
+
+  @override
+  Future<void> discardBackup() async {}
+
+  @override
+  Future<String?> takeBackupRestoreResult() async {
+    takeRestoreCalls += 1;
+    final result = restoreResult;
+    restoreResult = null;
+    return result;
+  }
+}
+
 Widget _host(Widget home) => MaterialApp(
   theme: GateTheme.light(),
   builder: (context, child) => MediaQuery(
@@ -67,6 +95,8 @@ Future<AppController> _open(WidgetTester tester, _BackupEngine engine) async {
 }
 
 void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+
   testWidgets('an exported backup says it was saved', (tester) async {
     final engine = _BackupEngine()..exportPath = '/storage/backup.json';
     final app = await _open(tester, engine);
@@ -134,5 +164,33 @@ void main() {
     expect(find.textContaining(s.get('diag_fix_choose_backup_file')), findsOneWidget);
     expect(engine.restoreCalls, 0);
     expect(tester.takeException(), isNull);
+  });
+
+  test('a finished restore reports success on the next start', () async {
+    SharedPreferences.setMockInitialValues({
+      'onboarding_complete': true,
+      'update_checks_enabled': false,
+    });
+    final engine = _StartupBackupEngine()..restoreResult = 'ok';
+    final app = AppController(engine)..localePreference = LocalePreference.english;
+    addTearDown(app.dispose);
+    await app.initialize();
+    expect(engine.takeRestoreCalls, 1);
+    expect(app.lastNotice, app.strings.get('backup_restored'));
+    expect(app.lastError, isNull);
+  });
+
+  test('a failed restore says so on the next start', () async {
+    SharedPreferences.setMockInitialValues({
+      'onboarding_complete': true,
+      'update_checks_enabled': false,
+    });
+    final engine = _StartupBackupEngine()..restoreResult = 'failed';
+    final app = AppController(engine)..localePreference = LocalePreference.english;
+    addTearDown(app.dispose);
+    await app.initialize();
+    expect(engine.takeRestoreCalls, 1);
+    expect(app.lastError, app.strings.get('backup_restore_failed'));
+    expect(app.lastNotice, isNull);
   });
 }
