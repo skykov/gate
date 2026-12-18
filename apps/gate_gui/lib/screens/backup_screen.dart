@@ -31,7 +31,9 @@ class _BackupScreenState extends State<BackupScreen> {
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addPostFrameCallback((_) => _consumeRestoreResult());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _consumeRestoreResult();
+    });
   }
 
   Future<void> _consumeRestoreResult() async {
