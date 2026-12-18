@@ -1834,6 +1834,69 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.65 - device storage failures name the data instead of Operation failed
+
+- Goal round (2026-12-19): audit every error code the Dart UI and the Android
+  shell can show and report.
+  - Audit scripts `_tmp/audit_unhandled.py`, `_tmp/en_keys.py`: Dart 80 codes
+    with 36 that had no catalogue entry or alias; Kotlin 61 codes with 32
+    unhandled. Most are internal (SUBSCRIPTION_* and SCENARIO_* already route
+    through `subscriptionErrorLabel` / `scenarioErrorKey`; CHAIN_IMPORT_UNCERTAIN
+    is caught in `chain_batch_import.dart`), so this round closed the device
+    storage family that users actually hit.
+- Copy added in all 21 locale catalogues (`apps/gate_gui/lib/core/l10n/*.dart`)
+  for six engine names:
+  `diag_fail_CLEAR_ALL_FAILED` ('Gate could not clear all local data'),
+  `diag_fail_LOCAL_PREFERENCES_FAILED` ('Gate could not save this setting on
+  this device'), `diag_fail_PROFILE_STORE_FAILED` ('Gate could not save or load
+  the account list'), `diag_fail_PER_APP_STORE_FAILED` ('Gate could not save
+  the per-app proxy rules'), `diag_fail_PER_APP_CATALOG_FAILED` ('Gate could
+  not list the apps installed on this device'), `diag_fail_CHAIN_FILE_READ_FAILED`
+  ('Gate could not read that chain profile file').
+- `apps/gate_gui/lib/core/user_facing_errors.dart` remediation:
+  CLEAR_ALL_FAILED and PER_APP_CATALOG_FAILED -> `diag_fix_retry`;
+  LOCAL_PREFERENCES_FAILED, PROFILE_STORE_FAILED, PER_APP_STORE_FAILED ->
+  `diag_fix_check_app_data`; CHAIN_FILE_READ_FAILED -> `diag_fix_choose_chain_file`.
+- `apps/gate_gui/lib/core/engine_code_aliases.dart` maps four Android shell
+  spellings onto names that already have copy: `RECENTS_SETTINGS_FAILED` and
+  `PLATFORM_LOCALE_SAVE_FAILED` -> `LOCAL_PREFERENCES_FAILED`,
+  `ENGINE_IPC_CLOSED` -> `ENGINE_IPC_UNAVAILABLE`, `ENGINE_IPC_TIMEOUT` ->
+  `ENGINE_REQUEST_TIMEOUT`.
+- Tests: `apps/gate_gui/test/user_facing_errors_test.dart` adds 'device storage
+  failures name the data that could not be saved'; guard
+  `tool/tests/test_gate_storage_failures.py` asserts every one of the 21
+  catalogues carries each `diag_fail_*` key with copy, each remediation arm is
+  present, the aliases and the Android spellings they map exist, and the Flutter
+  test pins them. A workflow step "Storage failure copy" runs it in Regression
+  checks (needed by `test_gate_ci_covers_every_guard`). Local guards: 23 tests
+  OK across the seven guard modules touched.
+- Release: commits `7d5aa56` (fix), `a9ef2f9` (version 1.0.65). Verify run
+  50397531051 (Regression 2m23s) passed before the bump. Full build
+  50398377934 passed all four jobs (Android 12m14s, Windows 21m11s, Regression
+  2m16s, Collect 10s).
+  Artifacts: zip 29,974,718 B
+  `caf138e8ac57c21b77c34394798ecc0acf1f22148b4a476e0613ebeccedf0ce3`,
+  apk 20,922,408 B
+  `f3adec06181f86d183ccba46fd6fff05a33216a11ec871184558b1efb59bcd1b`,
+  setup 21,333,225 B
+  `cf8b325ccb729d26e6fdf409c852c6a5b62d02c3a585e7ce80a3a6075da6d24d`,
+  latest.json 792 B
+  `b65504ec9310e73ceb458444fa3a5df2b7c4ce57071aa880030b28fb6a719141`,
+  notes 3,386 B
+  `6539767f0fe6e3e485ddd04caf0b6d86879668965048a39d29bbe6be78e650cd`.
+  GitHub release 488551051 (v1.0.65) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50398377934` with backup
+  `/srv/gate-backups/gate-1.0.65-before-50398377934`. Public read-back:
+  manifest 1.0.65 with 2 artifacts listing the GitHub release URLs, zip and apk
+  HTTP 200 with server-side sha matched the host, 792 B no-store manifest,
+  notes `/notes/1.0.65/` 3,386 B, pool 200 (503 servers, commit
+  `034bda355f284c85551e0e8cb602320a2aa8e384`, generated
+  2026-12-18T22:40:58.597Z), `/geo/cn.dat` 238,553 B, gate-dist.service active.
+  Older releases stayed valid through 1.0.64, 1.0.63, 1.0.62, 1.0.61, 1.0.60,
+  1.0.59, 1.0.58, 1.0.57, 1.0.56, 1.0.55, 1.0.54, 1.0.53, 1.0.52, 1.0.51,
+  1.0.50, 1.0.45, 1.0.36 and 1.0.10 (all HTTP 200); backups kept for
+  1.0.58..1.0.65.
+
 ## 1.0.64 - a cancelled Android restore never runs and geo cache stays out of backups
 
 - Found while re-reading the 1.0.63 Android backup code the same night it
