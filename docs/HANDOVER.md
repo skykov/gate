@@ -1790,3 +1790,46 @@ apk 20,884,700 B; setup 21,313,485 B), 1.0.57 (3,386 B; 29,941,510 B;
 1.0.51, 1.0.50, 1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every
 backup from 1.0.33 through 1.0.59 (27 in total) remains under
 `/srv/gate-backups/`.
+
+## 1.0.60 - a refused secret copy or export names the clipboard and the folder
+
+- `apps/gate_gui/lib/core/user_facing_errors.dart`: the engine reports both a
+  clipboard copy of the WARP license key that the system refused and a
+  config.json export whose destination could not be written as
+  `SENSITIVE_OUTPUT_FAILED`. With no `diag_fail_*` entry that code fell back
+  to "Operation failed". It now resolves to a dedicated title and the new
+  `diag_fix_copy_or_save_secret` advice in all 21 UI locales.
+- `apps/gate_gui/lib/core/l10n/<locale>.dart` (21 files): new
+  `diag_fail_SENSITIVE_OUTPUT_FAILED` ("Gate could not copy the license key
+  or save config.json" and equivalents) and `diag_fix_copy_or_save_secret`
+  ("Close apps that are using the clipboard, or choose a folder Gate can
+  write to, then try again.") keys.
+- `apps/gate_gui/test/user_facing_errors_test.dart`: new case "a secret that
+  could not leave Gate names its exit" checks the code across every locale
+  catalog.
+
+Release evidence (2026-12-18): commit `003a6b5` (fix), `ba9c6fe` (bump
+1.0.60, pubspec `1.0.60+60`); verify run `50236883613` green (229 tests,
+analyze clean, 23 items); build run `50237586884` success on all four jobs.
+GitHub release id `487481750`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.60) holds five assets.
+Packages: `Gate-1.0.60-windows-x64.zip` 29,948,037 B sha256
+`f8c351af6d29160e20d35196604c1a8a24ccabab82a35a842067a1b32770f30c`,
+`gate-1.0.60-android-arm64-v8a.apk` 20,888,116 B sha256
+`2252a4c591da2b50f9df03c187cfa1d8a04d2adee2efb363108cdba944e48ba0`,
+`Gate-Setup-1.0.60-x64.exe` 21,322,757 B sha256
+`a9c041dac026863c2201a032181687711a3acd80719d821b9f933b7f12c4b0a1`,
+`latest.json` 792 B sha256
+`9beeff8f41890deb567580a14552e5957af5cae182ea99c456ed090e02e994f3`,
+`notes-1.0.60.html` 3,386 B sha256
+`5c3244d4b5662d8039692d5bbbd15926c753b6bfe93d4ab37a049161e3e0f15f`.
+Deployed from `/tmp/gate-final-50237586884` with backup
+`/srv/gate-backups/gate-1.0.60-before-50237586884`. Public read-back: zip and
+apk HTTP 200 with sha matched the host, 792 B no-store manifest, notes
+`/notes/1.0.60/` 3,386 B, pool 200 (555 servers, commit `f8572bbe`,
+generated 2026-12-18T06:40:29Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+active. Older releases stayed valid: 1.0.59 (notes 3,386 B; zip 29,945,352 B;
+apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
+1.0.54, 1.0.53, 1.0.52, 1.0.51, 1.0.50, 1.0.45, 1.0.36 and 1.0.10 all
+answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
+remains under `/srv/gate-backups/`.
