@@ -31,10 +31,24 @@ class AndroidBackupContract(unittest.TestCase):
 
     def test_restore_is_staged_then_applied_before_engine_start(self):
         backup = BACKUP_KT.read_text(encoding="utf-8")
-        for anchor in ("stageRestore(", "applyPendingRestoreOnce(", "restoreNow(", "snapshot.clear()"):
+        for anchor in (
+            "stageRestore(",
+            "applyPendingRestoreOnce(",
+            "restoreNow(",
+            "snapshot.clear()",
+            'STAGED_FILE = "backup-restore-staged.json"',
+            "discardStagedRestore(",
+            "promoteStagedRestore(",
+        ):
             self.assertIn(anchor, backup)
         activity = ACTIVITY_KT.read_text(encoding="utf-8")
-        for method in ('"exportBackup"', '"importBackup"', '"restoreBackup"', '"takeBackupRestoreResult"'):
+        for method in (
+            '"exportBackup"',
+            '"importBackup"',
+            '"restoreBackup"',
+            '"discardBackup"',
+            '"takeBackupRestoreResult"',
+        ):
             self.assertIn(method, activity)
         self.assertIn("AndroidBackup.applyPendingRestoreOnce(applicationContext)", activity)
         create_start = activity.index("override fun onCreate(")
@@ -52,6 +66,7 @@ class AndroidBackupContract(unittest.TestCase):
             "Future<String?> exportBackup();",
             "Future<BackupPreview?> importBackup();",
             "Future<BackupPreview> restoreBackup();",
+            "Future<void> discardBackup();",
             "Future<String?> takeBackupRestoreResult();",
         ):
             self.assertIn(anchor, client)
@@ -64,6 +79,35 @@ class AndroidBackupContract(unittest.TestCase):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn('--tests "xyz.gate.vpn.AndroidBackupTest"', workflow)
         self.assertIn('--tests "xyz.gate.vpn.AndroidUpdateCheckTest"', workflow)
+
+    def test_a_cancelled_restore_is_dropped_and_geo_cache_stays_on_the_device(self):
+        backup = BACKUP_KT.read_text(encoding="utf-8")
+        for anchor in (
+            'CACHE_TOP_DIRECTORIES = setOf("geo")',
+            "skipTopDirectories",
+            "keepTopDirectories",
+        ):
+            self.assertIn(anchor, backup)
+        # Startup must drop a staged file that was never confirmed, before it
+        # considers applying a pending (confirmed) one.
+        start = backup.index("fun applyPendingRestoreOnce(")
+        body = backup[start:backup.index("fun restoreNow(", start)]
+        self.assertLess(
+            body.index("discardStagedRestore(context)"),
+            body.index("applyPendingRestore(context)"),
+        )
+        # Only an explicit restore promotes staged bytes to pending.
+        restore = backup.index("fun restoreNow(")
+        restore_body = backup[restore:backup.index("private fun promoteStagedRestore(", restore)]
+        self.assertIn("promoteStagedRestore(context.applicationContext)", restore_body)
+        activity = ACTIVITY_KT.read_text(encoding="utf-8")
+        self.assertIn("hasStagedRestore(applicationContext)", activity)
+        self.assertIn(
+            "AndroidBackup.discardStagedRestore(applicationContext)",
+            activity,
+        )
+        screen = BACKUP_DART.read_text(encoding="utf-8")
+        self.assertIn("controller.discardAppBackup()", screen)
 
 
 if __name__ == "__main__":

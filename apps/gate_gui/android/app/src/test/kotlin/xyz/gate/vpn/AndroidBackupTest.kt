@@ -135,4 +135,37 @@ class AndroidBackupTest {
             root.deleteRecursively()
         }
     }
+
+    @Test
+    fun downloadedGeoDatabasesStayOutOfTheBackupAndSurviveARestore() {
+        val root = Files.createTempDirectory("gate-backup-geo").toFile()
+        try {
+            val geoFile = File(root, "geo/geoip/geoip.dat")
+            geoFile.parentFile.mkdirs()
+            val huge = ByteArray(BackupFiles.MAX_FILE_BYTES + 1) { 7 }
+            geoFile.writeBytes(huge)
+            File(root, "profiles-v2.json").writeBytes(profiles("p1"))
+
+            val read = BackupFiles.readDirectory(
+                root,
+                allowNested = true,
+                skipTopDirectories = BackupFiles.CACHE_TOP_DIRECTORIES,
+            )
+            assertEquals(setOf("profiles-v2.json"), read.keys)
+
+            BackupFiles.replaceDirectory(
+                root,
+                mapOf("profiles-v2.json" to profiles("p2")),
+                allowNested = true,
+                keepTopDirectories = BackupFiles.CACHE_TOP_DIRECTORIES,
+            )
+            assertTrue(geoFile.isFile)
+            assertEquals(huge.size.toLong(), geoFile.length())
+            assertEquals("p2", BackupArchiveCodec.profileIds(
+                mapOf("profiles-v2.json" to File(root, "profiles-v2.json").readBytes()),
+            ).single())
+        } finally {
+            root.deleteRecursively()
+        }
+    }
 }

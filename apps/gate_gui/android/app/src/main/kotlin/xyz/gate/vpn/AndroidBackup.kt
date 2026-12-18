@@ -30,6 +30,10 @@ internal data class BackupSnapshot(
 internal object BackupFiles {
     const val MAX_FILE_BYTES = 8 * 1024 * 1024
     const val MAX_TOTAL_BYTES = 16 * 1024 * 1024
+    // Downloaded geo databases live inside the config folder; they are
+    // re-downloadable cache, can be tens of megabytes, and stay on the device
+    // when a backup is restored.
+    val CACHE_TOP_DIRECTORIES = setOf("geo")
     private const val MAX_DEPTH = 4
 
     private fun isTemporary(name: String): Boolean = name.endsWith(".tmp") || name.endsWith(".lock")
@@ -49,13 +53,18 @@ internal object BackupFiles {
         }
     }
 
-    fun readDirectory(root: File, allowNested: Boolean): Map<String, ByteArray> {
+    fun readDirectory(
+        root: File,
+        allowNested: Boolean,
+        skipTopDirectories: Set<String> = emptySet(),
+    ): Map<String, ByteArray> {
         if (!root.isDirectory) return emptyMap()
         val collected = sortedMapOf<String, ByteArray>()
         var total = 0L
         root.walkTopDown().forEach { file ->
             if (!file.isFile) return@forEach
             val relative = file.relativeTo(root).invariantSeparatorsPath
+            if (relative.substringBefore('/') in skipTopDirectories) return@forEach
             if (!validRelativePath(relative, allowNested) || isTemporary(relative)) return@forEach
             if (file.length() > MAX_FILE_BYTES) throw IOException("Config file is too large: $relative")
             val bytes = file.readBytes()
@@ -70,7 +79,12 @@ internal object BackupFiles {
         return collected
     }
 
-    fun replaceDirectory(root: File, files: Map<String, ByteArray>, allowNested: Boolean) {
+    fun replaceDirectory(
+        root: File,
+        files: Map<String, ByteArray>,
+        allowNested: Boolean,
+        keepTopDirectories: Set<String> = emptySet(),
+    ) {
         if (!root.isDirectory && !root.mkdirs() && !root.isDirectory) {
             throw IOException("Could not create the configuration directory")
         }
@@ -86,6 +100,7 @@ internal object BackupFiles {
             }
         }
         rootPath.listFiles()?.forEach { entry ->
+            if (entry.name in keepTopDirectories) return@forEach
             if (!entry.deleteRecursively()) throw IOException("Could not clear ${entry.name}")
         }
         for ((relative, bytes) in files) {
@@ -321,6 +336,7 @@ internal object BackupArchiveCodec {
 }
 
 internal object AndroidBackup {
+    const val STAGED_FILE = "backup-restore-staged.json"
     const val PENDING_FILE = "backup-restore-pending.json"
     const val STATE_PREFERENCES = "gate_backup_state"
     const val RESULT_OK = "ok"
@@ -338,6 +354,9 @@ internal object AndroidBackup {
     private fun pendingFile(context: Context): File =
         File(context.applicationContext.filesDir, PENDING_FILE)
 
+    private fun stagedFile(context: Context): File =
+        File(context.applicationContext.filesDir, STAGED_FILE)
+
     private fun timestamp(): String {
         val format = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.US)
         format.timeZone = TimeZone.getTimeZone("UTC")
@@ -352,7 +371,11 @@ internal object AndroidBackup {
 
     fun export(context: Context, identityStore: SecureIdentityStore, appVersion: String): ByteArray {
         val app = context.applicationContext
-        val configFiles = BackupFiles.readDirectory(configDirectory(app), allowNested = true)
+        val configFiles = BackupFiles.readDirectory(
+            configDirectory(app),
+            allowNested = true,
+            skipTopDirectories = BackupFiles.CACHE_TOP_DIRECTORIES,
+        )
         val policyFiles = BackupFiles.readDirectory(policyDirectory(app), allowNested = false)
         try {
             if (!configFiles.containsKey("profiles-v2.json")) {
@@ -397,14 +420,14 @@ internal object AndroidBackup {
         val app = context.applicationContext
         val snapshot = BackupArchiveCodec.decode(bytes)
         try {
-            val pending = pendingFile(app)
-            val temp = File(pending.parentFile, "$PENDING_FILE.tmp")
+            val staged = stagedFile(app)
+            val temp = File(staged.parentFile, "$STAGED_FILE.tmp")
             temp.writeBytes(bytes)
-            if (pending.exists() && !pending.delete()) {
+            if (staged.exists() && !staged.delete()) {
                 temp.delete()
-                throw IOException("Could not replace the pending restore")
+                throw IOException("Could not replace the staged restore")
             }
-            if (!temp.renameTo(pending)) {
+            if (!temp.renameTo(staged)) {
                 temp.delete()
                 throw IOException("Could not stage the backup restore")
             }
@@ -422,6 +445,19 @@ internal object AndroidBackup {
 
     fun hasPendingRestore(context: Context): Boolean = pendingFile(context).isFile
 
+    fun hasStagedRestore(context: Context): Boolean = stagedFile(context).isFile
+
+    /**
+     * Drops a backup the user picked but did not confirm. Staged files are
+     * never applied on their own; only a confirmed restore becomes pending.
+     */
+    fun discardStagedRestore(context: Context) {
+        val staged = stagedFile(context)
+        if (staged.isFile) staged.delete()
+        val temp = File(staged.parentFile, "$STAGED_FILE.tmp")
+        if (temp.isFile) temp.delete()
+    }
+
     /**
      * A staged backup is applied on the first Activity creation of a fresh
      * process. Later activities in the same process must not overwrite live
@@ -431,6 +467,8 @@ internal object AndroidBackup {
         synchronized(lock) {
             if (appliedInThisProcess) return false
             appliedInThisProcess = true
+            // A staged file left by an earlier process was never confirmed.
+            discardStagedRestore(context)
             return applyPendingRestore(context) != null
         }
     }
@@ -443,7 +481,29 @@ internal object AndroidBackup {
     fun restoreNow(context: Context): Map<String, Any?>? {
         synchronized(lock) {
             appliedInThisProcess = true
+            try {
+                promoteStagedRestore(context.applicationContext)
+            } catch (_: IOException) {
+                discardStagedRestore(context)
+                return null
+            }
             return applyPendingRestore(context)
+        }
+    }
+
+    /**
+     * Promotes a confirmed staged backup to pending before restoring, so a
+     * crash halfway through is finished from the same bytes on next launch.
+     */
+    private fun promoteStagedRestore(app: Context) {
+        val staged = stagedFile(app)
+        if (!staged.isFile) return
+        val pending = pendingFile(app)
+        if (pending.exists() && !pending.delete()) {
+            throw IOException("Could not replace the pending restore")
+        }
+        if (!staged.renameTo(pending)) {
+            throw IOException("Could not confirm the staged restore")
         }
     }
 
@@ -482,9 +542,7 @@ internal object AndroidBackup {
     private fun restoreSnapshot(app: Context, snapshot: BackupSnapshot): Map<String, Any?> {
         val configDir = configDirectory(app)
         val policyDir = policyDirectory(app)
-        val previousIds = BackupArchiveCodec.profileIds(
-            BackupFiles.readDirectory(configDir, allowNested = true),
-        )
+        val previousIds = previousProfileIds(configDir)
         // Preferences first: identity writes remove their legacy preference keys.
         for ((name, values) in snapshot.preferences) {
             val preferences = app.getSharedPreferences(name, Context.MODE_PRIVATE)
@@ -500,7 +558,12 @@ internal object AndroidBackup {
             }
             if (!editor.commit()) throw IOException("Could not restore preferences")
         }
-        BackupFiles.replaceDirectory(configDir, snapshot.configFiles, allowNested = true)
+        BackupFiles.replaceDirectory(
+            configDir,
+            snapshot.configFiles,
+            allowNested = true,
+            keepTopDirectories = BackupFiles.CACHE_TOP_DIRECTORIES,
+        )
         BackupFiles.replaceDirectory(policyDir, snapshot.policyFiles, allowNested = false)
         val store = SecureIdentityStore(app)
         val restoredIds = snapshot.identities.keys
@@ -525,5 +588,16 @@ internal object AndroidBackup {
             "policy_files" to snapshot.policyFiles.size,
             "identities" to identityCount,
         )
+    }
+
+    private fun previousProfileIds(configDir: File): List<String> {
+        val file = File(configDir, "profiles-v2.json")
+        if (!file.isFile || file.length() > BackupFiles.MAX_FILE_BYTES) return emptyList()
+        val bytes = file.readBytes()
+        return try {
+            BackupArchiveCodec.profileIds(mapOf("profiles-v2.json" to bytes))
+        } finally {
+            bytes.fill(0)
+        }
     }
 }

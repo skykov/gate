@@ -503,6 +503,7 @@ abstract interface class BackupClient {
   Future<String?> exportBackup();
   Future<BackupPreview?> importBackup();
   Future<BackupPreview> restoreBackup();
+  Future<void> discardBackup();
   Future<String?> takeBackupRestoreResult();
 }
 
@@ -1448,6 +1449,9 @@ class MethodChannelEngineClient
     }
     return _backupPreviewFromMap(summary);
   }
+
+  @override
+  Future<void> discardBackup() => _invoke<void>('discardBackup');
 
   @override
   Future<String?> takeBackupRestoreResult() =>

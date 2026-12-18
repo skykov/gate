@@ -142,7 +142,13 @@ class _BackupScreenState extends State<BackupScreen> {
         ],
       ),
     );
-    if (confirmed != true || !mounted) return;
+    if (confirmed != true) {
+      // The picked file was only staged; drop it so it can never be applied
+      // later without the user confirming again.
+      await controller.discardAppBackup();
+      return;
+    }
+    if (!mounted) return;
     setState(() {
       _busy = true;
       _failure = null;
@@ -155,6 +161,7 @@ class _BackupScreenState extends State<BackupScreen> {
         _status = controller.strings.get('backup_restoring');
       });
     } on Object catch (error) {
+      await controller.discardAppBackup();
       if (!mounted) return;
       setState(() {
         _busy = false;

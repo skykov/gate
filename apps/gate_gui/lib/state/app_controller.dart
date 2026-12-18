@@ -3663,6 +3663,18 @@ class AppController extends ChangeNotifier {
     return client.restoreBackup();
   }
 
+  /// Drops a backup that was picked but not confirmed so it can never be
+  /// applied later without the user asking for it again.
+  Future<void> discardAppBackup() async {
+    final client = _backupClient;
+    if (client == null) return;
+    try {
+      await client.discardBackup();
+    } on Object {
+      // A stale staged file is also discarded when the app starts again.
+    }
+  }
+
   Future<String?> takeBackupRestoreResult() async {
     final client = _backupClient;
     if (client == null) return null;

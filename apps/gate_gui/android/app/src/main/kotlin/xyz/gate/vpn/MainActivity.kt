@@ -575,6 +575,9 @@ class MainActivity : FlutterFragmentActivity() {
                 selectBackupImportSource(result)
             } else if (call.method == "restoreBackup") {
                 restoreStagedBackup(result)
+            } else if (call.method == "discardBackup") {
+                AndroidBackup.discardStagedRestore(applicationContext)
+                result.success(null)
             } else if (call.method == "takeBackupRestoreResult") {
                 result.success(AndroidBackup.consumeRestoreResult(applicationContext))
             } else {
@@ -1235,7 +1238,9 @@ class MainActivity : FlutterFragmentActivity() {
     }
 
     private fun restoreStagedBackup(result: MethodChannel.Result) {
-        if (!AndroidBackup.hasPendingRestore(applicationContext)) {
+        if (!AndroidBackup.hasPendingRestore(applicationContext) &&
+            !AndroidBackup.hasStagedRestore(applicationContext)
+        ) {
             result.error("BACKUP_NOT_STAGED", "No backup is waiting to be restored.", null)
             return
         }

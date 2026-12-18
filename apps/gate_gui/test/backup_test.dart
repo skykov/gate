@@ -15,6 +15,7 @@ class _BackupEngine extends DiagnosticsEngineStub implements BackupClient {
   int exportCalls = 0;
   int importCalls = 0;
   int restoreCalls = 0;
+  int discardCalls = 0;
   String? restoreNotice;
 
   @override
@@ -35,6 +36,11 @@ class _BackupEngine extends DiagnosticsEngineStub implements BackupClient {
   Future<BackupPreview> restoreBackup() async {
     restoreCalls += 1;
     return const BackupPreview(configFiles: 1, policyFiles: 1, identities: 1);
+  }
+
+  @override
+  Future<void> discardBackup() async {
+    discardCalls += 1;
   }
 
   @override
@@ -99,11 +105,15 @@ void main() {
     await tester.tap(find.text(s.get('cancel')));
     await tester.pumpAndSettle();
     expect(engine.restoreCalls, 0);
+    // A cancelled preview must not leave a staged file that could be applied
+    // by a later start.
+    expect(engine.discardCalls, 1);
     await tester.tap(find.byKey(const ValueKey('backup-restore')));
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('backup-confirm-restore')));
     await tester.pumpAndSettle();
     expect(engine.restoreCalls, 1);
+    expect(engine.discardCalls, 1);
     expect(find.text(s.get('backup_restoring')), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
