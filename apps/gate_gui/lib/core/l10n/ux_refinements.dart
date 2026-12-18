@@ -29,6 +29,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Next, review system permissions and the Cloudflare terms, then set up your WARP account.',
     'diag_conclusion_issues': '{count} need attention',
     'diag_conclusion_clear': 'No problems found',
+    'diag_conclusion_skipped': 'No failures, but {count} checks were skipped',
     'nq_attention_hint': 'Run diagnostics to find the cause.',
   },
   'zh_CN': {
@@ -53,6 +54,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'welcome_body': '接下来确认系统权限和 Cloudflare 条款，然后设置 WARP 账号。',
     'diag_conclusion_issues': '{count} 项需要处理',
     'diag_conclusion_clear': '未发现问题',
+    'diag_conclusion_skipped': '没有失败项，但有 {count} 项检查被跳过',
     'nq_attention_hint': '运行诊断以定位原因。',
   },
   'zh_TW': {
@@ -77,6 +79,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'welcome_body': '接下來確認系統權限和 Cloudflare 條款，然後設定 WARP 帳號。',
     'diag_conclusion_issues': '{count} 項需要處理',
     'diag_conclusion_clear': '未發現問題',
+    'diag_conclusion_skipped': '沒有失敗項，但有 {count} 項檢查被跳過',
     'nq_attention_hint': '執行診斷以找出原因。',
   },
   'zh_HK': {
@@ -101,6 +104,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'welcome_body': '接下來確認系統權限和 Cloudflare 條款，然後設定 WARP 帳戶。',
     'diag_conclusion_issues': '{count} 項需要處理',
     'diag_conclusion_clear': '未發現問題',
+    'diag_conclusion_skipped': '沒有失敗項，但有 {count} 項檢查被略過',
     'nq_attention_hint': '執行診斷以找出原因。',
   },
   'ja': {
@@ -126,6 +130,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'welcome_body': '次にシステム権限と Cloudflare の規約を確認し、WARP アカウントを設定します。',
     'diag_conclusion_issues': '対応が必要な項目: {count}',
     'diag_conclusion_clear': '問題は見つかりませんでした',
+    'diag_conclusion_skipped': '失敗はありませんが、{count} 件のチェックがスキップされました',
     'nq_attention_hint': '診断を実行して原因を調べます。',
   },
   'ko': {
@@ -151,6 +156,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'welcome_body': '다음으로 시스템 권한과 Cloudflare 약관을 확인한 뒤 WARP 계정을 설정합니다.',
     'diag_conclusion_issues': '조치 필요 {count}개',
     'diag_conclusion_clear': '문제가 발견되지 않았습니다',
+    'diag_conclusion_skipped': '실패는 없지만 검사 {count}개가 건너뛰어졌습니다',
     'nq_attention_hint': '진단을 실행해 원인을 찾으세요.',
   },
   'es': {
@@ -181,6 +187,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'A continuación, revisa los permisos del sistema y los términos de Cloudflare, y configura tu cuenta WARP.',
     'diag_conclusion_issues': '{count} requieren acción',
     'diag_conclusion_clear': 'No se encontraron problemas',
+    'diag_conclusion_skipped': 'No hubo fallos, pero se omitieron {count} comprobaciones',
     'nq_attention_hint': 'Ejecuta el diagnóstico para encontrar la causa.',
   },
   'pt': {
@@ -211,6 +218,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Em seguida, revise as permissões do sistema e os termos da Cloudflare e configure sua conta WARP.',
     'diag_conclusion_issues': '{count} precisam de ação',
     'diag_conclusion_clear': 'Nenhum problema encontrado',
+    'diag_conclusion_skipped': 'Nenhuma falha, mas {count} verificações foram ignoradas',
     'nq_attention_hint': 'Execute o diagnóstico para encontrar a causa.',
   },
   'fr': {
@@ -242,6 +250,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Vérifiez ensuite les autorisations système et les conditions de Cloudflare, puis configurez votre compte WARP.',
     'diag_conclusion_issues': '{count} à traiter',
     'diag_conclusion_clear': 'Aucun problème détecté',
+    'diag_conclusion_skipped': 'Aucun échec, mais {count} vérifications ont été ignorées',
     'nq_attention_hint': 'Lancez le diagnostic pour en trouver la cause.',
   },
   'de': {
@@ -273,6 +282,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Prüfe als Nächstes die Systemberechtigungen und die Cloudflare-Bedingungen und richte dann dein WARP-Konto ein.',
     'diag_conclusion_issues': '{count} erfordern Handeln',
     'diag_conclusion_clear': 'Keine Probleme gefunden',
+    'diag_conclusion_skipped': 'Keine Fehler, aber {count} Prüfungen wurden übersprungen',
     'nq_attention_hint': 'Starte die Diagnose, um die Ursache zu finden.',
   },
   'nl': {
@@ -303,6 +313,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Controleer vervolgens de systeemrechten en de voorwaarden van Cloudflare en stel daarna je WARP-account in.',
     'diag_conclusion_issues': '{count} vragen actie',
     'diag_conclusion_clear': 'Geen problemen gevonden',
+    'diag_conclusion_skipped': 'Geen fouten, maar {count} controles zijn overgeslagen',
     'nq_attention_hint': 'Voer de diagnose uit om de oorzaak te vinden.',
   },
   'it': {
@@ -333,6 +344,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Ora controlla i permessi di sistema e i termini di Cloudflare, poi configura il tuo account WARP.',
     'diag_conclusion_issues': '{count} da risolvere',
     'diag_conclusion_clear': 'Nessun problema rilevato',
+    'diag_conclusion_skipped': 'Nessun errore, ma {count} controlli sono stati saltati',
     'nq_attention_hint': 'Esegui la diagnostica per trovare la causa.',
   },
   'ru': {
@@ -363,6 +375,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Далее проверьте системные разрешения и условия Cloudflare, затем настройте аккаунт WARP.',
     'diag_conclusion_issues': 'Требуют действий: {count}',
     'diag_conclusion_clear': 'Проблем не найдено',
+    'diag_conclusion_skipped': 'Ошибок нет, но пропущено проверок: {count}',
     'nq_attention_hint': 'Запустите диагностику, чтобы найти причину.',
   },
   'uk': {
@@ -393,6 +406,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Далі перевірте системні дозволи та умови Cloudflare, а потім налаштуйте обліковий запис WARP.',
     'diag_conclusion_issues': 'Потребують дій: {count}',
     'diag_conclusion_clear': 'Проблем не знайдено',
+    'diag_conclusion_skipped': 'Помилок немає, але пропущено перевірок: {count}',
     'nq_attention_hint': 'Запустіть діагностику, щоб знайти причину.',
   },
   'pl': {
@@ -423,6 +437,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Następnie sprawdź uprawnienia systemowe i warunki Cloudflare, a potem skonfiguruj konto WARP.',
     'diag_conclusion_issues': 'Wymaga działania: {count}',
     'diag_conclusion_clear': 'Nie znaleziono problemów',
+    'diag_conclusion_skipped': 'Brak błędów, ale pominięto sprawdzeń: {count}',
     'nq_attention_hint': 'Uruchom diagnostykę, aby znaleźć przyczynę.',
   },
   'fa': {
@@ -453,6 +468,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'در ادامه مجوزهای سیستم و شرایط Cloudflare را بررسی کنید و سپس حساب WARP خود را راه‌اندازی کنید.',
     'diag_conclusion_issues': '{count} مورد نیاز به رسیدگی دارد',
     'diag_conclusion_clear': 'مشکلی پیدا نشد',
+    'diag_conclusion_skipped': 'خطایی نبود، اما بررسی‌های اجرانشده: {count}',
     'nq_attention_hint': 'برای یافتن علت، عیب‌یابی را اجرا کنید.',
   },
   'ar': {
@@ -483,6 +499,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'بعد ذلك، راجع أذونات النظام وشروط Cloudflare، ثم أعدّ حساب WARP.',
     'diag_conclusion_issues': '{count} تحتاج إلى معالجة',
     'diag_conclusion_clear': 'لم يُعثر على مشكلات',
+    'diag_conclusion_skipped': 'لا توجد أخطاء، لكن الفحوصات المتخطاة: {count}',
     'nq_attention_hint': 'شغّل التشخيص لمعرفة السبب.',
   },
   'id': {
@@ -513,6 +530,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Selanjutnya, tinjau izin sistem dan ketentuan Cloudflare, lalu siapkan akun WARP Anda.',
     'diag_conclusion_issues': '{count} perlu ditangani',
     'diag_conclusion_clear': 'Tidak ada masalah ditemukan',
+    'diag_conclusion_skipped': 'Tidak ada kegagalan, tetapi {count} pemeriksaan dilewati',
     'nq_attention_hint': 'Jalankan diagnostik untuk menemukan penyebabnya.',
   },
   'vi': {
@@ -543,6 +561,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Tiếp theo, xem lại quyền hệ thống và điều khoản của Cloudflare, sau đó thiết lập tài khoản WARP.',
     'diag_conclusion_issues': '{count} mục cần xử lý',
     'diag_conclusion_clear': 'Không phát hiện sự cố',
+    'diag_conclusion_skipped': 'Không có lỗi, nhưng đã bỏ qua {count} mục kiểm tra',
     'nq_attention_hint': 'Chạy chẩn đoán để tìm nguyên nhân.',
   },
   'tr': {
@@ -573,6 +592,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Ardından sistem izinlerini ve Cloudflare koşullarını gözden geçirip WARP hesabınızı kurun.',
     'diag_conclusion_issues': '{count} öğe işlem gerektiriyor',
     'diag_conclusion_clear': 'Sorun bulunamadı',
+    'diag_conclusion_skipped': 'Hata yok, ancak {count} denetim atlandı',
     'nq_attention_hint': 'Nedeni bulmak için tanılamayı çalıştırın.',
   },
   'th': {
@@ -603,6 +623,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'ถัดไป ตรวจสอบสิทธิ์ของระบบและข้อกำหนดของ Cloudflare จากนั้นตั้งค่าบัญชี WARP',
     'diag_conclusion_issues': 'ต้องแก้ไข {count} รายการ',
     'diag_conclusion_clear': 'ไม่พบปัญหา',
+    'diag_conclusion_skipped': 'ไม่มีความล้มเหลว แต่ข้ามการตรวจสอบ {count} รายการ',
     'nq_attention_hint': 'เรียกใช้การวินิจฉัยเพื่อหาสาเหตุ',
   },
 };

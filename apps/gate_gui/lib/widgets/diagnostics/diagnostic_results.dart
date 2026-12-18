@@ -168,6 +168,10 @@ class DiagnosticSessionPanel extends StatelessWidget {
   );
 }
 
+/// A run that skipped this many checks has not tested enough to call the
+/// connection clean; it matches the `only_skips_remain` diagnostic rule.
+const int _inconclusiveSkippedChecks = 3;
+
 /// What the completed run found: either a clean result, or the count of
 /// problems with the two most severe and their advice.
 class _Conclusion extends StatelessWidget {
@@ -186,6 +190,17 @@ class _Conclusion extends StatelessWidget {
     final tokens = GateTokens.of(context);
     final problems = diagnosticProblems(findings);
     if (problems.isEmpty) {
+      final skipped = findings
+          .where((finding) => finding.status == DiagnosticCheckStatus.skipped)
+          .length;
+      if (skipped >= _inconclusiveSkippedChecks) {
+        return InlineStatus(
+          label: strings
+              .get('diag_conclusion_skipped')
+              .replaceAll('{count}', '$skipped'),
+          tone: StatusTone.neutral,
+        );
+      }
       return InlineStatus(
         label: strings.get('diag_conclusion_clear'),
         tone: StatusTone.success,

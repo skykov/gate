@@ -28,6 +28,7 @@ void main() {
     'technical_details',
     'diag_conclusion_issues',
     'diag_conclusion_clear',
+    'diag_conclusion_skipped',
     'nq_attention_hint',
   ];
 
@@ -41,7 +42,11 @@ void main() {
         expect(value.trim(), isNotEmpty, reason: '${strings.catalogId}.$key');
       }
       expect(strings.chain('rename'), isNot('rename'));
-      for (final counted in ['nq_attention_count', 'diag_conclusion_issues']) {
+      for (final counted in [
+        'nq_attention_count',
+        'diag_conclusion_issues',
+        'diag_conclusion_skipped',
+      ]) {
         expect(
           strings.get(counted),
           contains('{count}'),
