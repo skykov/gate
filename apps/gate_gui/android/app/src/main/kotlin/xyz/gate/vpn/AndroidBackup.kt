@@ -174,8 +174,7 @@ internal object BackupArchiveCodec {
         is Boolean -> JSONObject().put("type", "bool").put("value", value)
         is Long -> JSONObject().put("type", "long").put("value", value)
         is Int -> JSONObject().put("type", "long").put("value", value.toLong())
-        is Double -> JSONObject().put("type", "double").put("value", value)
-        is Float -> JSONObject().put("type", "double").put("value", value.toDouble())
+        is Float -> JSONObject().put("type", "float").put("value", value.toDouble())
         is Set<*> -> {
             val array = JSONArray()
             for (item in value) {
@@ -297,7 +296,7 @@ internal object BackupArchiveCodec {
         "string" -> entry.optString("value", "")
         "bool" -> entry.optBoolean("value")
         "long" -> entry.optLong("value")
-        "double" -> entry.optDouble("value")
+        "float" -> entry.optDouble("value").toFloat()
         "string_set" -> {
             val array = entry.optJSONArray("value") ?: return null
             val set = linkedSetOf<String>()
@@ -495,7 +494,7 @@ internal object AndroidBackup {
                     is String -> editor.putString(key, value)
                     is Boolean -> editor.putBoolean(key, value)
                     is Long -> editor.putLong(key, value)
-                    is Double -> editor.putDouble(key, value)
+                    is Float -> editor.putFloat(key, value)
                     is Set<*> -> editor.putStringSet(key, value.filterIsInstance<String>().toSet())
                 }
             }

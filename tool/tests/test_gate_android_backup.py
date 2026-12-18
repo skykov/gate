@@ -11,6 +11,8 @@ BACKUP_KT = ANDROID / "AndroidBackup.kt"
 ACTIVITY_KT = ANDROID / "MainActivity.kt"
 ENGINE_DART = ROOT / "apps" / "gate_gui" / "lib" / "services" / "engine_client.dart"
 BACKUP_DART = ROOT / "apps" / "gate_gui" / "lib" / "screens" / "backup_screen.dart"
+BACKUP_TEST = ANDROID.parents[4] / "test" / "kotlin" / "xyz" / "gate" / "vpn" / "AndroidBackupTest.kt"
+WORKFLOW = ROOT / ".github" / "workflows" / "gate-build.yml"
 
 
 class AndroidBackupContract(unittest.TestCase):
@@ -56,6 +58,12 @@ class AndroidBackupContract(unittest.TestCase):
         screen = BACKUP_DART.read_text(encoding="utf-8")
         for key in ("backup_confirm_body", "backup_restore", "backup_export_done"):
             self.assertIn(f"'{key}'", screen)
+
+    def test_android_unit_tests_run_in_the_release_build(self):
+        self.assertTrue(BACKUP_TEST.is_file())
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn('--tests "xyz.gate.vpn.AndroidBackupTest"', workflow)
+        self.assertIn('--tests "xyz.gate.vpn.AndroidUpdateCheckTest"', workflow)
 
 
 if __name__ == "__main__":
