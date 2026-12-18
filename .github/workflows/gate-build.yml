@@ -77,6 +77,8 @@ jobs:
           python3 -m unittest tool.tests.test_gate_pool_origin
       - name: Android artefact repositories
         run: python3 -m unittest tool.tests.test_gate_android_repositories
+      - name: Android release signing identity
+        run: python3 -m unittest tool.tests.test_gate_android_signing
       - name: Localised strings
         run: python3 -m unittest tool.tests.test_l10n_duplicate_words
       - name: Localised keys resolve
@@ -420,27 +422,21 @@ jobs:
 
       # A stable key is the difference between an APK that installs over the
       # previous one and an APK that forces the user to uninstall (losing the
-      # profiles) first. When the repository holds GATE_KEYSTORE_BASE64 the
-      # build reuses it; otherwise it falls back to a throwaway identity and
-      # says so, instead of pretending the result is upgradeable.
+      # profiles) first. Every release must use the repository keystore; a
+      # missing secret fails the build instead of producing a throwaway key.
       - name: Prepare the signing identity
         env:
           GATE_KEYSTORE_BASE64: ${{ secrets.GATE_KEYSTORE_BASE64 }}
-          GATE_KEYSTORE_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
-          GATE_KEY_ALIAS: ${{ secrets.GATE_KEY_ALIAS || 'gate-build-only' }}
+          GATE_KEYSTORE_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD }}
+          GATE_KEY_ALIAS: ${{ secrets.GATE_KEY_ALIAS }}
         run: |
           set -euo pipefail
-          if [ -n "${GATE_KEYSTORE_BASE64:-}" ]; then
-            printf '%s' "$GATE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/gate-build.jks"
-            echo "Using the repository release keystore: this APK installs over the previous build."
-          else
-            keytool -genkeypair \
-              -keystore "$RUNNER_TEMP/gate-build.jks" \
-              -storepass "$GATE_KEYSTORE_PASSWORD" -keypass "$GATE_KEYSTORE_PASSWORD" \
-              -alias "$GATE_KEY_ALIAS" -keyalg RSA -keysize 3072 -validity 10000 \
-              -dname "CN=Gate CI Build, O=Gate, C=XX"
-            echo "::warning::No GATE_KEYSTORE_BASE64 secret: this APK carries a new signing key and needs an uninstall before it installs."
+          if [ -z "${GATE_KEYSTORE_BASE64:-}" ] || [ -z "${GATE_KEYSTORE_PASSWORD:-}" ] || [ -z "${GATE_KEY_ALIAS:-}" ]; then
+            echo "::error::The release signing secrets are missing. A throwaway key would force every user to uninstall Gate; refusing to build."
+            exit 1
           fi
+          printf '%s' "$GATE_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/gate-build.jks"
+          echo "Using the repository release keystore: this APK installs over the previous build."
 
       # The retry budget above still costs minutes when a repository throttles
       # us; a hit on this cache means the artefacts never leave the runner.
@@ -459,9 +455,9 @@ jobs:
         env:
           GATE_ANDROID_ABI: arm64-v8a
           GATE_ANDROID_KEYSTORE: ${{ runner.temp }}/gate-build.jks
-          GATE_ANDROID_STORE_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
-          GATE_ANDROID_KEY_ALIAS: ${{ secrets.GATE_KEY_ALIAS || 'gate-build-only' }}
-          GATE_ANDROID_KEY_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD || 'gate-build-only' }}
+          GATE_ANDROID_STORE_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD }}
+          GATE_ANDROID_KEY_ALIAS: ${{ secrets.GATE_KEY_ALIAS }}
+          GATE_ANDROID_KEY_PASSWORD: ${{ secrets.GATE_KEYSTORE_PASSWORD }}
           # A single 429 from a public repository used to fail the whole APK
           # job; Gradle retries these itself once told how hard to try.
           GRADLE_OPTS: >-

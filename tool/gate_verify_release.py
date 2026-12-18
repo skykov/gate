@@ -29,6 +29,10 @@ from cryptography.hazmat.primitives.asymmetric import padding
 
 APK_SIGNATURE_BLOCK_ID = 0x7109871A
 RSA_PKCS1_SHA256 = 0x0103
+# The permanent release certificate (SHA-256 of the DER certificate). Every
+# published APK must carry it so Android can install the next version over the
+# previous one without an uninstall that wipes the profiles.
+ANDROID_SIGNING_CERT_SHA256 = "d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3"
 ANDROID_REQUIRED = [
     "AndroidManifest.xml",
     "classes.dex",
@@ -111,6 +115,10 @@ def verify_apk(path: pathlib.Path) -> dict:
     assert signed_data[position:] in (b"", b"\0\0\0\0"), "unexpected signed-data trailer"
 
     certificate = x509.load_der_x509_certificate(next(iter(sequence(certificates))))
+    certificate_sha256 = certificate.fingerprint(hashes.SHA256()).hex()
+    assert certificate_sha256 == ANDROID_SIGNING_CERT_SHA256, (
+        f"APK is signed by an unexpected certificate: {certificate_sha256}"
+    )
     key = certificate.public_key()
     assert (
         key.public_bytes(
@@ -167,7 +175,7 @@ def verify_apk(path: pathlib.Path) -> dict:
         "cryptographic_signature": "verified",
         "chunked_content_digest": "verified",
         "certificate_subject": certificate.subject.rfc4514_string(),
-        "certificate_sha256": certificate.fingerprint(hashes.SHA256()).hex(),
+        "certificate_sha256": certificate_sha256,
         "zip_crc": "verified",
         "runnable_app_abi": "arm64-v8a",
     }
