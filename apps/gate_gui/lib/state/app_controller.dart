@@ -3611,7 +3611,7 @@ class AppController extends ChangeNotifier {
   }
 
   BackupClient? get _backupClient {
-    final Object? engine = _engine;
+    final Object engine = _engine;
     return engine is BackupClient ? engine : null;
   }
 
