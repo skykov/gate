@@ -141,7 +141,7 @@ class AndroidBackupTest {
         val root = Files.createTempDirectory("gate-backup-geo").toFile()
         try {
             val geoFile = File(root, "geo/geoip/geoip.dat")
-            geoFile.parentFile.mkdirs()
+            geoFile.parentFile?.mkdirs()
             val huge = ByteArray(BackupFiles.MAX_FILE_BYTES + 1) { 7 }
             geoFile.writeBytes(huge)
             File(root, "profiles-v2.json").writeBytes(profiles("p1"))
