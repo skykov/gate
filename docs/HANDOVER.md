@@ -1833,3 +1833,69 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 1.0.54, 1.0.53, 1.0.52, 1.0.51, 1.0.50, 1.0.45, 1.0.36 and 1.0.10 all
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
+
+## 1.0.61 - the Android update check accepts the release mirror URL
+
+- Symptom: on Android 1.0.58, "Check for updates" always failed with
+  "检查更新失败。请重试。" (`update_check_failed`, code `UPDATE_CHECK_FAILED`),
+  so the phone could not move to 1.0.59/1.0.60. Windows was not affected.
+- Root cause: the manifest written since commit `e6fc46f` (the GitHub
+  release mirror) lists every package under
+  `https://github.com/skykov/gate-dist/releases/download/v<version>/<name>`.
+  `AndroidMaintenance.parseUpdateResult`
+  (`apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidMaintenance.kt`)
+  still required `download_url == "https://dl.903333.xyz/files/<name>"` (the
+  self-hosted prefix) and threw
+  `IOException("The Rust update checker returned an invalid Android package.")`.
+  `updateCheckErrorCode` maps unknown failures to `UPDATE_CHECK_FAILED`, which
+  the GUI shows as "检查更新失败。请重试。". The failure only appears when the
+  server has a newer version (`available: true`); 1.0.58 therefore never saw
+  a 1.0.59/1.0.60 package. The shared Dart downloader already accepts both
+  hosts and falls back to `dl.903333.xyz/files/<name>`, so Windows (which
+  downloads through Dart) was always fine.
+- Fix: `AndroidMaintenance.kt` adds `RELEASE_MIRROR_PREFIX =
+  "https://github.com/skykov/gate-dist/releases/download/"` and compares
+  `download_url` against both `"$RELEASE_DOWNLOAD_PREFIX$name"` and
+  `"$RELEASE_MIRROR_PREFIX" + "v$version/$name"` (`downloadUrl !in
+  expectedUrls`).
+- Guards: new Kotlin unit test
+  `apps/gate_gui/android/app/src/test/kotlin/xyz/gate/vpn/AndroidUpdateCheckTest.kt`
+  (mirror URL accepted, self-hosted URL accepted, current-version manifest,
+  foreign host rejected, wrong-version mirror rejected); new CI guard class
+  `AndroidUpdateManifestTest` in `tool/tests/test_gate_update_proxy_bypass.py`
+  holds the Kotlin constant, the workflow's `--mirror-base` shape
+  (`.../download/v${GATE_VERSION#v}`) and the both-URLs comparison together.
+
+Release evidence (2026-12-18): commit `6f2ecc2` (fix), `9259ecc` (bump
+1.0.61, pubspec `1.0.61+61`); verify run `50251675937` green (Regression
+checks), build run `50252627449` success on all four jobs (Android job
+compiled the changed Kotlin). GitHub release id `487602433`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.61) holds five assets.
+Packages: `Gate-1.0.61-windows-x64.zip` 29,950,684 B sha256
+`1d598e0cfefeae4035f6a43b9f569f7856d23e3c46d111bd8115e5a40090b729`,
+`gate-1.0.61-android-arm64-v8a.apk` 20,887,384 B sha256
+`fe6fcb8be45e7aaef1bc60801a2ea7f8bd7eb7cc9a5367ecae3c101f30669839`,
+`Gate-Setup-1.0.61-x64.exe` 21,320,699 B sha256
+`f53157ed057135f8bc3ae4ed8dcc580e01ef34e46d4b7cfbda2dbe97f2d396d9`,
+`latest.json` 792 B sha256
+`0c0c0c928610a0be1a3ed2c7402af996fe2f7a27767f65cb7340af23d828668e`,
+`notes-1.0.61.html` 3,386 B sha256
+`1b06fdc283765d8daa1867290833542665037ccae91ec3a4bf83fc0e342ed050`.
+Deployed from `/tmp/gate-final-50252627449` with backup
+`/srv/gate-backups/gate-1.0.61-before-50252627449`. Public read-back: manifest
+1.0.61 with 2 artifacts listing the GitHub release URLs, zip and apk HTTP 200
+with server-side sha matched the host, 792 B no-store manifest, notes
+`/notes/1.0.61/` 3,386 B, pool 200 (504 servers, commit `3527c2ac`,
+generated 2026-12-18T08:50:48Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+active. Older releases stayed valid through 1.0.60, 1.0.59, 1.0.58, 1.0.57,
+1.0.56, 1.0.55, 1.0.54, 1.0.53, 1.0.52, 1.0.51, 1.0.50, 1.0.45, 1.0.36 and
+1.0.10 (all HTTP 200).
+- Cleanup (user asked to delete old files on 2026-12-18): local `_artifacts`
+  old run dirs (45 dirs, freed 3.1 GB) and `_release` 1.0.15-1.0.39 (24 dirs,
+  freed 1.6 GB) were removed, leaving `_artifacts/50237586884` plus the
+  current run and `_release/gate-1.0.40` through `gate-1.0.61`; VPS
+  `/srv/gate-backups` was pruned from 28 backups (1.0.33-1.0.60, ~4.5 GB) to
+  four (`gate-1.0.58-before-50217694288`, `-1.0.59-before-50228117892`,
+  `-1.0.60-before-50237586884`, `-1.0.61-before-50252627449`) and old
+  `/tmp/gate-final-*` stage dirs were removed; the origin host now has 32 GB
+  free.
