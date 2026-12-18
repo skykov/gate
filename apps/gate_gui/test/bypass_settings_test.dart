@@ -356,6 +356,46 @@ void main() {
   );
 
   testWidgets(
+    'a refused Geo save states its reason once beside the save button',
+    (tester) async {
+      final engine = FormEngine()
+        ..storedGeoRules = const GeoRulesList(
+          entries: [GeoRulesEntry(countryCode: 'US', hasGeoip: true)],
+        );
+      final app = appFor(engine);
+      await app.initialize();
+      await tester.pumpAndSettle();
+      // An engine that cannot take the profile's automatic endpoint answers
+      // the save with its own refusal.
+      app.engineCapabilities = const EngineCapabilities(
+        tlsFingerprints: TlsFingerprint.values,
+        networkSettingsApplication: true,
+        routingRules: true,
+      );
+      await tester.pumpWidget(
+        workflowHost(app, home: GeoDirectSettingsScreen(controller: app)),
+      );
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('bypass-country-search')),
+        'US',
+      );
+      await tester.pumpAndSettle();
+      final us = find.byKey(const ValueKey('routing-country-US'));
+      await Scrollable.ensureVisible(tester.element(us));
+      await tester.pumpAndSettle();
+      await tester.tap(us);
+      await tester.pumpAndSettle();
+      tester.widget<SaveChangesBar>(find.byType(SaveChangesBar)).onSave!();
+      await tester.pumpAndSettle();
+      final refusal = app.strings.get('endpoint_unsupported');
+      expect(app.lastError, refusal);
+      expect(find.text(refusal), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
     'authoritative IDNA conflict is visible and retains both draft rows',
     (tester) async {
       final app = appFor(ConflictRuleEngine());

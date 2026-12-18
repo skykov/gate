@@ -212,6 +212,14 @@ class _GeoDirectSettingsScreenState extends State<GeoDirectSettingsScreen> {
       final onRefresh = controller.networkSettings.canRefresh
           ? () => controller.networkSettings.refresh(requireRuntime: true)
           : null;
+      // The action bar already states why the save was refused; a banner
+      // repeating the same sentence above the form only says it twice.
+      final lastError = controller.lastError;
+      final errorInBar =
+          lastError != null &&
+          _error == lastError &&
+          validationError == null &&
+          statusLabel == null;
       return UnsavedChangesGuard(
         strings: strings,
         dirty: _dirty,
@@ -251,11 +259,11 @@ class _GeoDirectSettingsScreenState extends State<GeoDirectSettingsScreen> {
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               BannerSlot(
-                child: controller.lastError == null
+                child: lastError == null || errorInBar
                     ? null
                     : WarningBanner(
                         title: strings.get('error_generic'),
-                        message: controller.lastError!,
+                        message: lastError,
                         danger: true,
                         onDismiss: controller.clearError,
                       ),
