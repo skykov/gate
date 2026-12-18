@@ -22,6 +22,10 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 UPDATE = ROOT / "crates/gate-core/src/update.rs"
 VPNGATE_DOWNLOAD = ROOT / "crates/gate-core/src/vpngate/download.rs"
+ANDROID_MAINTENANCE = (
+    ROOT / "apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidMaintenance.kt"
+)
+WORKFLOW = ROOT / ".github/workflows/gate-build.yml"
 
 NEW_BODY = re.compile(r"pub fn new\(\) -> Result<Self, UpdateError> \{(?P<body>.*?)\n    \}", re.S)
 BUILDER = re.compile(r"Client::builder\(\)(?P<tail>.*?)\.build\(\)", re.S)
@@ -110,6 +114,51 @@ class UpdateCheckerProxyTest(unittest.TestCase):
             body.count("fetch_bounded("),
             2,
             "a failed TLS handshake to the distribution edge should get one more attempt",
+        )
+
+
+class AndroidUpdateManifestTest(unittest.TestCase):
+    """The Android updater validates the manifest's package URL itself before
+    handing it to the shared downloader.
+
+    Since the release workflow writes `--mirror-base` pointing at the GitHub
+    release assets, a validator that only accepts the self-hosted
+    `dl.903333.xyz/files/` address turns every newer manifest into
+    `UPDATE_CHECK_FAILED` -- the user only ever sees "the update check failed".
+    """
+
+    def test_android_accepts_the_release_mirror_url_the_workflow_writes(self) -> None:
+        source = ANDROID_MAINTENANCE.read_text(encoding="utf-8")
+        prefix = re.search(
+            r'RELEASE_MIRROR_PREFIX\s*=\s*"([^"]+)"',
+            source,
+        )
+        self.assertIsNotNone(prefix, "RELEASE_MIRROR_PREFIX is missing from AndroidMaintenance.kt")
+        mirror = prefix.group(1)
+        self.assertEqual(
+            "https://github.com/skykov/gate-dist/releases/download/",
+            mirror,
+        )
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        self.assertIn(
+            mirror + "v${GATE_VERSION#v}",
+            workflow,
+            "the workflow no longer builds mirror URLs the Android updater accepts",
+        )
+        self.assertIn(
+            '"$RELEASE_DOWNLOAD_PREFIX$name"',
+            source,
+            "the self-hosted URL must keep working for older manifests",
+        )
+        self.assertIn(
+            '"$RELEASE_MIRROR_PREFIX" + "v$version/$name"',
+            source,
+            "the Android validator no longer accepts the pinned release mirror URL",
+        )
+        self.assertIn(
+            "downloadUrl !in expectedUrls",
+            source,
+            "parseUpdateResult must compare the URL against every accepted form",
         )
 
 
