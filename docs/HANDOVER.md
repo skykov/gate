@@ -1643,3 +1643,50 @@ active. Older releases stayed valid: 1.0.55 (notes 3,386 B; zip 29,940,326 B;
 apk 20,882,780 B; setup 21,315,943 B), 1.0.54, 1.0.53, 1.0.52, 1.0.51, 1.0.50,
 1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every backup from 1.0.33
 through 1.0.56 remains under `/srv/gate-backups/`.
+
+## 1.0.57 - a refused Geo save is stated once beside the save button
+
+- `apps/gate_gui/lib/screens/geo_direct_settings_screen.dart`: when
+  `saveNetwork` refuses a routing save (an engine capability gate such as an
+  endpoint the installed engine does not support) it writes the reason to
+  `controller.lastError`, and the screen copied that same sentence into the
+  `SaveChangesBar` while the page-top banner showed it too. The screen now
+  keeps the reason in one place: when the action bar already displays the
+  `lastError` text (no validation or status message taking precedence), the
+  top banner stays hidden; every other banner case is unchanged. Import order
+  fixed for `directives_ordering`.
+- `apps/gate_gui/test/bypass_settings_test.dart`: new case `a refused Geo save
+  states its reason once beside the save button` (engine without automatic
+  endpoints, US GeoIP-only bypass rule, save via the bar) asserts
+  `lastError == endpoint_unsupported` and that the sentence is on screen
+  exactly once.
+- `.github/workflows/gate-build.yml`: `test/bypass_settings_test.dart` added to
+  the Flutter regression test list and
+  `lib/screens/geo_direct_settings_screen.dart` added to `flutter analyze`
+  (22 items).
+
+Release evidence (2026-12-18): commit `3834cd7` (fix), `6ac573c` (import
+order), `76be932` (bump 1.0.57, pubspec `1.0.57+57`); verify run `50204081926`
+ran 225 tests green but failed analysis on import order, and `50204786205`
+was green (225 tests, analyze clean); build run `50205980519` success on all
+four jobs. GitHub release id `487304070`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.57) holds five assets.
+Packages: `Gate-1.0.57-windows-x64.zip` 29,941,510 B sha256
+`de94086ea25032bc8bb994168e3e0e8ceba345b2510f4467660e43f05a2bb469`,
+`gate-1.0.57-android-arm64-v8a.apk` 20,883,220 B sha256
+`28400a8ae38ea4885ae1d16b2d8643f6b40d7cd7ea1fb9a1c2abd524dcf26e21`,
+`Gate-Setup-1.0.57-x64.exe` 21,316,522 B sha256
+`e25a4b4588b51a6174cc27f749a67f92330ef402f3269e2ba779e2e492574d4a`,
+`latest.json` 792 B sha256
+`19a20b5b700e0de74ebee5b73e0e81c0bb82ac78ffab854ed9b499d661bb04f3`,
+`notes-1.0.57.html` 3,386 B sha256
+`5c864ffea7ca72f6250b2f6ebfa88630fc6f6dba6012c127a5608c0898082901`.
+Deployed from `/tmp/gate-final-50205980519` with backup
+`/srv/gate-backups/gate-1.0.57-before-50205980519`. Public read-back: zip and
+apk HTTP 200 with sha matched the host, 792 B no-store manifest, notes
+`/notes/1.0.57/` 3,386 B, pool 200 (539 servers, commit `5059ff71`,
+generated 2026-12-18T02:30:32Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+active. Older releases stayed valid: 1.0.56 (notes 3,386 B; zip 29,939,912 B;
+apk 20,883,280 B; setup 21,312,596 B), 1.0.55, 1.0.54, 1.0.53, 1.0.52, 1.0.51,
+1.0.50, 1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every backup from
+1.0.33 through 1.0.57 (25 in total) remains under `/srv/gate-backups/`.
