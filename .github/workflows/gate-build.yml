@@ -478,6 +478,17 @@ jobs:
           cd ../../dist
           sha256sum *.apk | tee gate-android.sha256
 
+      # The release APK build only compiles the Kotlin sources. Run the
+      # update-check contract test here as well, so a change to the manifest
+      # contract fails the build instead of the phone.
+      - name: Android update-check unit tests
+        working-directory: apps/gate_gui/android
+        run: |
+          set -euo pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon :app:testDebugUnitTest \
+            --tests "xyz.gate.vpn.AndroidUpdateCheckTest"
+
       - name: Upload the Android build
         uses: actions/upload-artifact@v4
         with:

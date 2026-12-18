@@ -18,6 +18,7 @@ from __future__ import annotations
 import pathlib
 import re
 import unittest
+import urllib.parse
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 UPDATE = ROOT / "crates/gate-core/src/update.rs"
@@ -25,6 +26,7 @@ VPNGATE_DOWNLOAD = ROOT / "crates/gate-core/src/vpngate/download.rs"
 ANDROID_MAINTENANCE = (
     ROOT / "apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidMaintenance.kt"
 )
+DOWNLOADER = ROOT / "apps/gate_gui/lib/services/update_downloader.dart"
 WORKFLOW = ROOT / ".github/workflows/gate-build.yml"
 
 NEW_BODY = re.compile(r"pub fn new\(\) -> Result<Self, UpdateError> \{(?P<body>.*?)\n    \}", re.S)
@@ -118,47 +120,78 @@ class UpdateCheckerProxyTest(unittest.TestCase):
 
 
 class AndroidUpdateManifestTest(unittest.TestCase):
-    """The Android updater validates the manifest's package URL itself before
-    handing it to the shared downloader.
+    """The manifest's download URL is validated in exactly one place: the
+    shared Dart downloader that actually fetches the file.
 
-    Since the release workflow writes `--mirror-base` pointing at the GitHub
-    release assets, a validator that only accepts the self-hosted
-    `dl.903333.xyz/files/` address turns every newer manifest into
-    `UPDATE_CHECK_FAILED` -- the user only ever sees "the update check failed".
+    Android's check step used to compare the URL against a hard-coded host (and
+    then a hard-coded mirror prefix), so every time the publisher moved the
+    package URL the Android check failed with UPDATE_CHECK_FAILED while the
+    desktop downloader kept working. `parseUpdateResult` now checks only the
+    shape it needs itself -- an HTTPS URL ending in the declared APK name --
+    and leaves the host policy to `UpdateDownloader.acceptsAsset`, whose tests
+    run in CI.
     """
 
-    def test_android_accepts_the_release_mirror_url_the_workflow_writes(self) -> None:
+    def test_android_leaves_the_download_host_to_the_shared_downloader(self) -> None:
         source = ANDROID_MAINTENANCE.read_text(encoding="utf-8")
-        prefix = re.search(
-            r'RELEASE_MIRROR_PREFIX\s*=\s*"([^"]+)"',
-            source,
-        )
-        self.assertIsNotNone(prefix, "RELEASE_MIRROR_PREFIX is missing from AndroidMaintenance.kt")
-        mirror = prefix.group(1)
-        self.assertEqual(
-            "https://github.com/skykov/gate-dist/releases/download/",
-            mirror,
-        )
+        for host_lock in (
+            "RELEASE_MIRROR_PREFIX",
+            "RELEASE_DOWNLOAD_PREFIX",
+            "RELEASE_URL_PREFIX",
+            "expectedUrls",
+            "github.com/skykov/gate-dist",
+            "dl.903333.xyz/files",
+        ):
+            self.assertNotIn(
+                host_lock,
+                source,
+                "AndroidMaintenance.kt must not pin a download host or mirror",
+            )
+        self.assertIn('private const val HTTPS_PREFIX = "https://"', source)
+        for shape in (
+            "name != expectedName",
+            'downloadUrl.length !in 1..512',
+            "!downloadUrl.startsWith(HTTPS_PREFIX)",
+            '!downloadUrl.endsWith("/$name")',
+        ):
+            self.assertIn(
+                shape,
+                source,
+                "parseUpdateResult must keep checking the download URL shape",
+            )
+
+        downloader = DOWNLOADER.read_text(encoding="utf-8")
+        for anchor in (
+            "'dl.903333.xyz'",
+            "segments.length == 2",
+            "segments[0] == 'files'",
+            "segments[1] == package.name",
+            "uri.host.toLowerCase() == 'github.com'",
+            "segments.length == 6",
+            "segments[2] == 'releases'",
+            "segments[5] == package.name",
+        ):
+            self.assertIn(
+                anchor,
+                downloader,
+                "the shared downloader must keep the single URL policy",
+            )
+
         workflow = WORKFLOW.read_text(encoding="utf-8")
+        match = re.search(r'--mirror-base "\$\{GATE_MIRROR_BASE:-([^"]+)\}"', workflow)
+        self.assertIsNotNone(match, "the workflow no longer sets --mirror-base")
+        template = match.group(1).replace("${GATE_VERSION#v}", "1.0.60")
+        sample_name = "gate-1.0.60-android-arm64-v8a.apk"
+        parsed = urllib.parse.urlparse(f"{template}/{sample_name}")
+        segments = [part for part in parsed.path.split("/") if part]
+        self.assertEqual("github.com", parsed.hostname)
+        self.assertEqual(6, len(segments))
+        self.assertEqual("releases", segments[2])
+        self.assertEqual(sample_name, segments[5])
         self.assertIn(
-            mirror + "v${GATE_VERSION#v}",
+            "test/update_downloader_test.dart",
             workflow,
-            "the workflow no longer builds mirror URLs the Android updater accepts",
-        )
-        self.assertIn(
-            '"$RELEASE_DOWNLOAD_PREFIX$name"',
-            source,
-            "the self-hosted URL must keep working for older manifests",
-        )
-        self.assertIn(
-            '"$RELEASE_MIRROR_PREFIX" + "v$version/$name"',
-            source,
-            "the Android validator no longer accepts the pinned release mirror URL",
-        )
-        self.assertIn(
-            "downloadUrl !in expectedUrls",
-            source,
-            "parseUpdateResult must compare the URL against every accepted form",
+            "the Flutter run must keep covering the single URL policy",
         )
 
 

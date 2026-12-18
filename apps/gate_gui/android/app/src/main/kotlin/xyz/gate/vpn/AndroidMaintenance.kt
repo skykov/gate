@@ -17,12 +17,7 @@ internal object AndroidMaintenance {
     private const val UPDATE_PREFERENCES = "gate_update_state_v1"
     private const val MAX_UPDATE_RESULT_BYTES = 16 * 1024
     private const val MAX_DIAGNOSTIC_BUNDLE_BYTES = 8 * 1024 * 1024
-    private const val RELEASE_URL_PREFIX =
-        "https://dl.903333.xyz/notes/"
-    private const val RELEASE_DOWNLOAD_PREFIX =
-        "https://dl.903333.xyz/files/"
-    private const val RELEASE_MIRROR_PREFIX =
-        "https://github.com/skykov/gate-dist/releases/download/"
+    private const val HTTPS_PREFIX = "https://"
     private const val MAX_UPDATE_PACKAGE_BYTES = 512L * 1024L * 1024L
     private val UPDATE_SHA256 = Regex("^[0-9a-f]{64}$")
     private val UPDATE_VARIANTS = setOf("arm64-v8a")
@@ -323,7 +318,7 @@ internal object AndroidMaintenance {
         val releaseUrl =
             value
                 .optString("release_url")
-                .takeIf { it.length <= 512 && it.startsWith(RELEASE_URL_PREFIX) }
+                .takeIf { it.length <= 512 && it.startsWith(HTTPS_PREFIX) }
         if (available && (version == null || releaseUrl == null)) {
             throw IOException("The Rust update checker returned an invalid release.")
         }
@@ -335,20 +330,23 @@ internal object AndroidMaintenance {
                 val sha256 = packageValue.optString("sha256").lowercase()
                 val platform = packageValue.optString("platform")
                 val variant = packageValue.optString("variant")
-                val expectedUrls =
-                    setOf(
-                        "$RELEASE_DOWNLOAD_PREFIX$name",
-                        "$RELEASE_MIRROR_PREFIX" + "v$version/$name",
-                    )
+                // The download host policy lives in the shared Dart
+                // UpdateDownloader, which is the code that fetches the file
+                // and whose tests run in CI. Pinning a host or mirror prefix
+                // here as well turned every publisher URL move into a failed
+                // check on older Android builds, so only the shape this map
+                // is built from is checked: an HTTPS URL for the declared APK.
+                val expectedName = "gate-$version-android-$variant.apk"
                 if (
-                    name.isEmpty() ||
+                    name != expectedName ||
                     name.length > 160 ||
-                    downloadUrl !in expectedUrls ||
+                    downloadUrl.length !in 1..512 ||
+                    !downloadUrl.startsWith(HTTPS_PREFIX) ||
+                    !downloadUrl.endsWith("/$name") ||
                     size !in 1..MAX_UPDATE_PACKAGE_BYTES ||
                     !UPDATE_SHA256.matches(sha256) ||
                     platform != "android" ||
-                    variant !in UPDATE_VARIANTS ||
-                    name != "gate-$version-android-$variant.apk"
+                    variant !in UPDATE_VARIANTS
                 ) {
                     throw IOException("The Rust update checker returned an invalid Android package.")
                 }
