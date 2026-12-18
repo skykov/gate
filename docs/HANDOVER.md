@@ -1834,6 +1834,72 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.62 - one permanent Android signing key and one download host policy
+
+- Symptom (two reports on 2026-12-18): Android "Check for updates" still
+  failed with "检查更新失败。请重试。" after 1.0.61; and installing 1.0.61 over
+  1.0.58 required uninstalling first, which wiped the local profiles - every
+  earlier Android release had the same problem.
+- Root causes: (1) `AndroidMaintenance.parseUpdateResult` kept its own
+  download-host allowlist, which drifted away from the GitHub release mirror
+  manifest; 1.0.61 only added the second URL and left two allowlists in place.
+  (2) `.github/workflows/gate-build.yml` ran `keytool -genkeypair` for every
+  build when the `GATE_KEYSTORE_BASE64` secret was missing, so each APK
+  carried a fresh certificate and Android refused in-place updates. Measured
+  certificate SHA-256 of 1.0.55..1.0.61: `150f8008...`, `20421fea...`,
+  `62ca8063...`, `55f47a9b...`, `ec9731df...`, `a49bf850...`, `404b2b8a...` -
+  seven releases, seven keys (all `CN=Gate CI Build,O=Gate,C=XX`).
+- Fixes: commit `b7b94e5` removed the host allowlist from
+  `AndroidMaintenance.parseUpdateResult`; it now requires only an https URL
+  whose path ends with the versioned APK name, while the download-host policy
+  lives only in `apps/gate_gui/lib/services/update_downloader.dart` (covered
+  by `test/update_downloader_test.dart`). `tool/tests/test_gate_update_proxy_bypass.py`
+  pins that division and the Android job runs `:app:testDebugUnitTest` for
+  `AndroidUpdateCheckTest` with `GATE_ANDROID_ABI=arm64-v8a` and
+  `-x buildRustAndroidDebug` (commit `d456f55`). Commit `bccaffa` stores a
+  permanent PKCS12 release keystore in the repository secrets
+  `GATE_KEYSTORE_BASE64`, `GATE_KEYSTORE_PASSWORD`, `GATE_KEY_ALIAS`
+  (`gate-release`; local copy `D:\DSH_Desktop_Work\_keys\gate-android-release.p12`,
+  never committed), removes the throwaway-key fallback so the workflow fails
+  closed without those secrets, pins the certificate SHA-256
+  `d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3`
+  (subject `C=CN,O=Gate,CN=Gate Release`) in `tool/gate_verify_release.py`, and
+  adds the guard `tool/tests/test_gate_android_signing.py` to the Regression
+  checks job.
+- Transition: the private keys of every APK before 1.0.62 were discarded with
+  the runner, so moving from 1.0.61 (or earlier) to 1.0.62 still requires one
+  last uninstall. From 1.0.62 on every release shares this certificate and
+  installs over the previous one, keeping app data.
+- Release evidence (2026-12-18): commits `b7b94e5` (fix), `b5d2d7d` (bump
+  1.0.62, pubspec `1.0.62+62`), `bccaffa` (signing), `d456f55` (CI). Cancelled
+  run `50264996877` (old throwaway-key build); failed run `50269072594`
+  (Gradle test tried to rebuild Rust for every ABI); build run `50272256721`
+  success on all four jobs (Regression checks incl. the signing guard,
+  Android incl. the Kotlin update test, Windows, Collect artefacts).
+  `gate_verify_release.py` failures 0; APK certificate `d2606caf...` matches
+  the pin. GitHub release id `487727853`
+  (https://github.com/skykov/gate-dist/releases/tag/v1.0.62) holds five assets.
+  Packages: `Gate-1.0.62-windows-x64.zip` 29,949,653 B sha256
+  `3b46ea7949046480849306530adbb8b8995d93bcf41d6ebb9580aec534443f01`,
+  `gate-1.0.62-android-arm64-v8a.apk` 20,887,916 B sha256
+  `08b3a3276a9a1aa8461b8d3f0a159b76e9c43aa6795b5475b8aaf870558180f8`,
+  `Gate-Setup-1.0.62-x64.exe` 21,318,375 B sha256
+  `fc7eace76524e5c4ec0d1b9b462d3011ffb8b89073ad53664d5bd051c56a43b8`,
+  `latest.json` 792 B sha256
+  `2be1465203d82e7e85b56b7514650d3fd07707a556415a2a86a00c39cf9e4aca`,
+  `notes-1.0.62.html` 3,386 B sha256
+  `e1dc45e27087578f0b1e7c4604dd7444518a2e4538d5cb663573777116e21533`.
+  Deployed from `/tmp/gate-final-50272256721` with backup
+  `/srv/gate-backups/gate-1.0.62-before-50272256721`. Public read-back:
+  manifest 1.0.62 with 2 artifacts listing the GitHub release URLs, zip and
+  apk HTTP 200 with server-side sha matched the host, 792 B no-store manifest,
+  notes `/notes/1.0.62/` 3,386 B, pool 200 (490 servers, commit
+  `74a67b9484bcd676efdb3d63f5934e541aa55243`, generated
+  2026-12-18T10:41:11Z), `/geo/cn.dat` 238,553 B, gate-dist.service active.
+  Older releases stayed valid through 1.0.61, 1.0.60, 1.0.59, 1.0.58, 1.0.57,
+  1.0.56, 1.0.55, 1.0.54, 1.0.53, 1.0.52, 1.0.51, 1.0.50, 1.0.45, 1.0.36 and
+  1.0.10 (all HTTP 200); backups kept for 1.0.58..1.0.62.
+
 ## 1.0.61 - the Android update check accepts the release mirror URL
 
 - Symptom: on Android 1.0.58, "Check for updates" always failed with
