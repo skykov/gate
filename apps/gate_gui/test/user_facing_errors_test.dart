@@ -605,6 +605,30 @@ void main() {
     }
   });
 
+  test('a secret that could not leave Gate names its exit', () {
+    // Copying the license key and exporting config.json both hand a secret
+    // out of Gate; when the clipboard is busy or the folder refuses the
+    // write, the engine reports SENSITIVE_OUTPUT_FAILED for either.
+    const remedies = <String, String>{
+      'SENSITIVE_OUTPUT_FAILED': 'diag_fix_copy_or_save_secret',
+    };
+    for (final id in kCatalogs.keys) {
+      final parts = id.split('_');
+      final strings = AppStrings(
+        LocalePreference.system,
+        systemLocale: Locale(parts.first, parts.length > 1 ? parts[1] : null),
+      );
+      for (final entry in remedies.entries) {
+        expect(
+          userFacingFailure(strings, code: entry.key),
+          '${strings.get('diag_fail_${entry.key}')}\n'
+          '${strings.get(entry.value)}',
+          reason: '$id/${entry.key}',
+        );
+      }
+    }
+  });
+
   test('a broken update names its own repair, never a retry', () {
     // Retrying from inside Gate cannot fix any of these: the package is
     // already on disk, and the install shape or the helper is what failed.

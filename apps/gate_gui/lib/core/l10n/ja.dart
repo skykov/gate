@@ -549,6 +549,8 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate は診断バンドルを保存できませんでした',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': '実行中の診断はありません',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'その診断は現在の実行ではありません',
+  'diag_fail_SENSITIVE_OUTPUT_FAILED':
+      'Gate はライセンスキーをコピーできず、config.json も保存できませんでした',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'ダウンロードした更新が公開されたパッケージと一致しません',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate の接続サービスを利用できません',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Gate が保存したサーバーの IP アドレスを更新できませんでした',
@@ -629,6 +631,8 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diag_fix_check_app_data': 'ウイルス対策ソフトやセキュリティポリシーが Gate のユーザーフォルダーへの書き込みを妨げていないか確認し、Gate を開き直してください。',
     'diag_fix_choose_chain_file': 'Gate からエクスポートしたチェーンプロキシ設定ファイルを選び直してください。他のツールで作成した場合は、そのツールで再度エクスポートしてください。',
   'diag_fix_export_bundle': 'Gate が書き込めるフォルダーを選び、診断バンドルを再度エクスポートしてください。',
+  'diag_fix_copy_or_save_secret':
+      'クリップボードを使用中のアプリを閉じるか、Gate が書き込めるフォルダーを選択してから、もう一度お試しください。',
   'diag_fix_default': '再試行してください。解決しない場合は「診断」で診断バンドルをエクスポートし、サポートに相談してください。',
   'diag_event_attempt_started': '接続の試行を開始しました',
   'diag_event_endpoint_resolved': 'エンドポイントアドレスを解決しました',

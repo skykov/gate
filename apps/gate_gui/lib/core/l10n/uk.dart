@@ -590,6 +590,8 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate не вдалося зберегти діагностичний пакет',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Діагностика зараз не виконується',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Цей запуск діагностики вже не поточний',
+  'diag_fail_SENSITIVE_OUTPUT_FAILED':
+      'Gate не зміг скопіювати ліцензійний ключ або зберегти config.json',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'Завантажене оновлення не збігається з опублікованим пакетом',
   'diag_fail_ENGINE_UNAVAILABLE': 'Служба з’єднання Gate недоступна',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Не вдалося оновити збережені адреси',
@@ -681,6 +683,8 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fix_check_app_data': 'Перевірте, чи не блокує антивірус або політика безпеки запис у вашу теку користувача, і відкрийте Gate знову.',
     'diag_fix_choose_chain_file': 'Виберіть файл профілю ланцюжка, експортований із Gate. Якщо він з іншого інструмента, експортуйте його там заново.',
   'diag_fix_export_bundle': 'Виберіть папку, до якої Gate може писати, і експортуйте діагностичний пакет знову.',
+  'diag_fix_copy_or_save_secret':
+      'Закрийте програми, що використовують буфер обміну, або виберіть теку, до якої Gate має доступ на запис, і повторіть спробу.',
   'diag_fix_default':
       'Спробуйте ще раз. Якщо проблема залишиться, відкрийте Діагностику й експортуйте діагностичний пакет для служби підтримки.',
   'diag_event_attempt_started': 'Спробу з’єднання розпочато',

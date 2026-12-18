@@ -548,6 +548,8 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate가 진단 번들을 저장하지 못했습니다',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': '진행 중인 진단이 없습니다',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': '이 진단은 더 이상 현재 실행이 아닙니다',
+  'diag_fail_SENSITIVE_OUTPUT_FAILED':
+      'Gate에서 라이선스 키를 복사하거나 config.json을 저장하지 못했습니다',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': '다운로드한 업데이트가 게시된 패키지와 일치하지 않습니다',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate 연결 서비스를 사용할 수 없습니다',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Gate가 저장한 서버 IP 주소를 업데이트하지 못했습니다',
@@ -627,6 +629,8 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diag_fix_check_app_data': '백신 프로그램이나 보안 정책이 Gate의 사용자 폴더 쓰기를 막고 있는지 확인한 뒤 Gate를 다시 여세요.',
     'diag_fix_choose_chain_file': 'Gate에서 내보낸 체인 프록시 설정 파일을 다시 선택하세요. 다른 도구에서 만든 파일이라면 그 도구에서 다시 내보내세요.',
   'diag_fix_export_bundle': 'Gate가 쓸 수 있는 폴더를 선택한 뒤 진단 번들을 다시 내보내세요.',
+  'diag_fix_copy_or_save_secret':
+      '클립보드를 사용 중인 앱을 닫거나 Gate가 쓸 수 있는 폴더를 선택한 다음 다시 시도하세요.',
   'diag_fix_default': '다시 시도하세요. 문제가 계속되면 진단에서 진단 번들을 내보내 지원을 요청하세요.',
   'diag_event_attempt_started': '연결 시도 시작',
   'diag_event_endpoint_resolved': '엔드포인트 주소 확인 완료',

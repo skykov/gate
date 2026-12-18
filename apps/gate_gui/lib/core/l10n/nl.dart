@@ -593,6 +593,8 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate kon de diagnostische bundel niet opslaan',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Er loopt geen diagnostiek',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Die diagnostiek is niet meer actueel',
+  'diag_fail_SENSITIVE_OUTPUT_FAILED':
+      'Gate kon de licentiesleutel niet kopiëren of config.json niet opslaan',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'De gedownloade update komt niet overeen met het gepubliceerde pakket',
   'diag_fail_ENGINE_UNAVAILABLE':
       'Verbindingsdienst van Gate niet beschikbaar',
@@ -686,6 +688,8 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fix_check_app_data': 'Controleer of antivirus of een beveiligingsbeleid verhindert dat Gate in je gebruikersmap schrijft en open Gate opnieuw.',
     'diag_fix_choose_chain_file': 'Kies een chainprofielbestand dat Gate heeft geëxporteerd. Komt het uit een ander programma, exporteer het daar opnieuw.',
   'diag_fix_export_bundle': 'Kies een map waarin Gate mag schrijven en exporteer de diagnostische bundel opnieuw.',
+  'diag_fix_copy_or_save_secret':
+      'Sluit apps die het klembord gebruiken of kies een map waarin Gate mag schrijven en probeer het opnieuw.',
   'diag_fix_default':
       'Probeer het opnieuw. Open bij aanhoudende problemen Diagnostiek en exporteer een diagnostisch pakket voor ondersteuning.',
   'diag_event_attempt_started': 'Verbindingspoging gestart',

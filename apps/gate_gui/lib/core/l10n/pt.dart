@@ -595,6 +595,8 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'O Gate não conseguiu salvar o pacote de diagnóstico',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Não há nenhum diagnóstico em execução',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Esse diagnóstico não é mais o atual',
+  'diag_fail_SENSITIVE_OUTPUT_FAILED':
+      'O Gate não conseguiu copiar a chave de licença nem salvar config.json',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'A atualização baixada não corresponde ao pacote publicado',
   'diag_fail_ENGINE_UNAVAILABLE': 'Serviço de conexão do Gate indisponível',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Não foi possível atualizar os endereços guardados',
@@ -686,6 +688,8 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diag_fix_check_app_data': 'Verifique se o antivírus ou uma política de segurança impede o Gate de gravar na sua pasta de usuário e abra o Gate novamente.',
     'diag_fix_choose_chain_file': 'Escolha um arquivo de perfil de cadeia exportado pelo Gate. Se veio de outra ferramenta, exporte novamente por ela.',
   'diag_fix_export_bundle': 'Escolha uma pasta em que o Gate possa gravar e exporte o pacote de diagnóstico novamente.',
+  'diag_fix_copy_or_save_secret':
+      'Feche os aplicativos que estão usando a área de transferência ou escolha uma pasta em que o Gate possa escrever e tente novamente.',
   'diag_fix_default':
       'Tente novamente. Se o problema persistir, abra Diagnósticos e exporte um pacote de diagnóstico para pedir ajuda.',
   'diag_event_attempt_started': 'Tentativa de conexão iniciada',

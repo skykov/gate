@@ -600,6 +600,8 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate konnte das Diagnosepaket nicht speichern',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Es läuft keine Diagnose',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Diese Diagnose ist nicht mehr aktuell',
+  'diag_fail_SENSITIVE_OUTPUT_FAILED':
+      'Gate konnte den Lizenzschlüssel nicht kopieren oder config.json nicht speichern',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'Das heruntergeladene Update stimmt nicht mit dem veröffentlichten Paket überein',
   'diag_fail_ENGINE_UNAVAILABLE': 'Gate-Verbindungsdienst nicht verfügbar',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Aktualisierung der gespeicherten Server-IP-Adresse fehlgeschlagen',
@@ -691,6 +693,8 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fix_check_app_data': 'Prüfen Sie, ob Antivirus oder eine Sicherheitsrichtlinie verhindert, dass Gate in Ihren Benutzerordner schreibt, und öffnen Sie Gate erneut.',
     'diag_fix_choose_chain_file': 'Wählen Sie eine von Gate exportierte Proxy-Kettendatei aus. Wenn sie aus einem anderen Tool stammt, exportieren Sie sie dort erneut.',
   'diag_fix_export_bundle': 'Wählen Sie einen Ordner, in den Gate schreiben kann, und exportieren Sie das Diagnosepaket erneut.',
+  'diag_fix_copy_or_save_secret':
+      'Schließe Apps, welche die Zwischenablage verwenden, oder wähle einen Ordner, in den Gate schreiben darf, und versuche es erneut.',
   'diag_fix_default':
       'Versuche es erneut. Besteht das Problem weiter, öffne Diagnose und exportiere ein Diagnosepaket für den Support.',
   'diag_event_attempt_started': 'Verbindungsversuch gestartet',

@@ -580,6 +580,8 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate บันทึกชุดข้อมูลวินิจฉัยไม่สำเร็จ',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': 'ไม่มีการวินิจฉัยที่กำลังทำงานอยู่',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'การวินิจฉัยนั้นไม่ใช่การทำงานปัจจุบันอีกต่อไป',
+  'diag_fail_SENSITIVE_OUTPUT_FAILED':
+      'Gate ไม่สามารถคัดลอกคีย์ใบอนุญาตหรือบันทึก config.json ได้',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'การอัปเดตที่ดาวน์โหลดไม่ตรงกับแพ็กเกจที่เผยแพร่',
   'diag_fail_ENGINE_UNAVAILABLE': 'บริการเชื่อมต่อไม่พร้อมใช้งาน',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'ไม่สามารถรีเฟรชที่อยู่เอนด์พอยต์ที่บันทึกไว้ได้',
@@ -667,6 +669,8 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_fix_check_app_data': 'ตรวจสอบว่าโปรแกรมป้องกันไวรัสหรือนโยบายความปลอดภัยบล็อกการเขียนในโฟลเดอร์ผู้ใช้หรือไม่ แล้วเปิด Gate อีกครั้ง',
     'diag_fix_choose_chain_file': 'เลือกไฟล์โปรไฟล์เชนที่ Gate ส่งออก หากมาจากเครื่องมืออื่น ให้ส่งออกใหม่จากเครื่องมือนั้น',
   'diag_fix_export_bundle': 'เลือกโฟลเดอร์ที่ Gate เขียนได้ แล้วส่งออกชุดข้อมูลวินิจฉัยอีกครั้ง',
+  'diag_fix_copy_or_save_secret':
+      'ปิดแอปที่กำลังใช้คลิปบอร์ด หรือเลือกโฟลเดอร์ที่ Gate เขียนได้ แล้วลองอีกครั้ง',
   'diag_fix_default':
       'ลองอีกครั้ง หากยังมีปัญหา ให้เปิด “การวินิจฉัย” แล้วส่งออกชุดข้อมูลวินิจฉัยเพื่อส่งให้ฝ่ายสนับสนุน',
   'diag_event_attempt_started': 'เริ่มพยายามเชื่อมต่อแล้ว',

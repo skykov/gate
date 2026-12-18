@@ -593,6 +593,8 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate tanılama paketini kaydedemedi',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Çalışan bir tanılama yok',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Bu tanılama artık güncel değil',
+  'diag_fail_SENSITIVE_OUTPUT_FAILED':
+      'Gate lisans anahtarını kopyalayamadı veya config.json dosyasını kaydedemedi',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'İndirilen güncelleme yayımlanan paketle eşleşmiyor',
   'diag_fail_ENGINE_UNAVAILABLE': 'Bağlantı hizmeti kullanılamıyor',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Kaydedilen uç nokta adresleri yenilenemedi',
@@ -681,6 +683,8 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_fix_check_app_data': 'Antivirüs veya bir güvenlik ilkesinin Gate\'in kullanıcı klasörüne yazmasını engelleyip engellemediğini denetleyin ve Gate\'i yeniden açın.',
     'diag_fix_choose_chain_file': 'Gate\'in dışa aktardığı bir zincir profili dosyası seçin. Başka bir araçtan geldiyse oradan yeniden dışa aktarın.',
   'diag_fix_export_bundle': 'Gate\'in yazabileceği bir klasör seçin, ardından tanılama paketini yeniden dışa aktarın.',
+  'diag_fix_copy_or_save_secret':
+      'Panoyu kullanan uygulamaları kapatın veya Gate\'in yazabileceği bir klasör seçin, ardından yeniden deneyin.',
   'diag_fix_default':
       'Yeniden deneyin. Sorun sürerse Tanılama’yı açıp destek için bir tanılama paketi dışa aktarın.',
   'diag_event_attempt_started': 'Bağlantı denemesi başladı',

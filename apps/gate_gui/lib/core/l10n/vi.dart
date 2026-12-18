@@ -585,6 +585,8 @@ const Map<String, String> kViCatalog = <String, String>{
   'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate không thể lưu gói chẩn đoán',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Không có chẩn đoán nào đang chạy',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Lần chẩn đoán đó không còn là lần đang chạy',
+  'diag_fail_SENSITIVE_OUTPUT_FAILED':
+      'Gate không thể sao chép khóa giấy phép hoặc lưu config.json',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'Bản cập nhật đã tải không khớp với gói đã phát hành',
   'diag_fail_ENGINE_UNAVAILABLE': 'Dịch vụ kết nối không khả dụng',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'Không thể làm mới địa chỉ endpoint đã lưu',
@@ -674,6 +676,8 @@ const Map<String, String> kViCatalog = <String, String>{
   'diag_fix_check_app_data': 'Hãy kiểm tra xem phần mềm diệt vi-rút hoặc chính sách bảo mật có chặn Gate ghi vào thư mục người dùng không, rồi mở lại Gate.',
     'diag_fix_choose_chain_file': 'Hãy chọn tệp hồ sơ chuỗi do Gate xuất ra. Nếu tệp đến từ công cụ khác, hãy xuất lại từ công cụ đó.',
   'diag_fix_export_bundle': 'Chọn một thư mục mà Gate có thể ghi, rồi xuất lại gói chẩn đoán.',
+  'diag_fix_copy_or_save_secret':
+      'Hãy đóng các ứng dụng đang dùng bảng nhớ tạm, hoặc chọn thư mục mà Gate có thể ghi, rồi thử lại.',
   'diag_fix_default':
       'Thử lại. Nếu vẫn gặp lỗi, hãy mở Chẩn đoán và xuất gói chẩn đoán để gửi cho bộ phận hỗ trợ.',
   'diag_event_attempt_started': 'Đã bắt đầu thử kết nối',

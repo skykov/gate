@@ -296,6 +296,10 @@ String userFacingFailure(
         // screen re-reads the current session by itself.
         'DIAGNOSTICS_NOT_STARTED' ||
         'DIAGNOSTIC_SESSION_MISMATCH' => 'diag_fix_none',
+        // The secret leaves Gate either through the clipboard (license key)
+        // or a file the user picked (config.json): only a free clipboard or
+        // a folder Gate can write to clears it.
+        'SENSITIVE_OUTPUT_FAILED' => 'diag_fix_copy_or_save_secret',
         _ => 'diag_fix_default',
       };
       return '$title\n${strings.get(remediation)}';

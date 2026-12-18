@@ -525,6 +525,8 @@ const Map<String, String> kZhHkCatalog = <String, String>{
   'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate 未能儲存診斷套件',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': '目前沒有正在執行的診斷',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': '該診斷已不是目前執行中的診斷',
+  'diag_fail_SENSITIVE_OUTPUT_FAILED':
+      'Gate 未能複製授權金鑰或儲存 config.json',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': '下載的更新檔案與已發佈的安裝包不一致',
   'diag_fail_ENGINE_UNAVAILABLE': '連接服務無法使用',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': '無法重新整理已儲存的節點位址',
@@ -602,6 +604,8 @@ const Map<String, String> kZhHkCatalog = <String, String>{
   'diag_fix_check_app_data': '請檢查防毒軟件或安全策略是否阻止 Gate 寫入使用者目錄，然後重新開啟 Gate。',
     'diag_fix_choose_chain_file': '請改選一個由 Gate 匯出的鏈式代理設定檔；若它來自其他工具，請先在該工具重新匯出。',
   'diag_fix_export_bundle': '請選擇一個 Gate 可寫入的資料夾，然後重新匯出診斷套件。',
+  'diag_fix_copy_or_save_secret':
+      '請關閉佔用剪貼簿的程式，或選擇 Gate 可寫入的資料夾，然後重試。',
   'diag_fix_default': '請再試一次。若問題持續，請開啟「診斷」並匯出診斷套件，以便尋求支援。',
   'diag_event_attempt_started': '開始連線嘗試',
   'diag_event_endpoint_resolved': '端點地址解析完成',
