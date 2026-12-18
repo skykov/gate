@@ -1690,3 +1690,54 @@ active. Older releases stayed valid: 1.0.56 (notes 3,386 B; zip 29,939,912 B;
 apk 20,883,280 B; setup 21,312,596 B), 1.0.55, 1.0.54, 1.0.53, 1.0.52, 1.0.51,
 1.0.50, 1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every backup from
 1.0.33 through 1.0.57 (25 in total) remains under `/srv/gate-backups/`.
+
+## 1.0.58 - a diagnostic run that skipped most checks stops calling itself clean
+
+- `apps/gate_gui/lib/widgets/diagnostics/diagnostic_results.dart`: the
+  completed-run conclusion only asked whether there were failed or warning
+  findings, so a run whose checks were largely skipped printed the green
+  "No problems found" line even though the diagnostics verdict already calls
+  such a run inconclusive (`only_skips_remain`: three or more skipped checks,
+  nothing failed or warned). The conclusion now counts skipped findings; when
+  nothing failed or warned but at least three checks were skipped, it shows a
+  neutral line that names the skipped count instead of the green success
+  line.
+- `apps/gate_gui/lib/core/l10n/ux_refinements.dart`: new
+  `diag_conclusion_skipped` key in all 21 UI locales ("No failures, but
+  {count} checks were skipped" and equivalents), kept beside
+  `diag_conclusion_clear` in every refinement map.
+- `apps/gate_gui/test/diagnostic_conclusion_test.dart`: new widget regression
+  with two cases: two passed and three skipped checks produce the neutral
+  skipped line and no "No problems found"; a clean run with only two skipped
+  checks still reads as clear. `ux_refinements_strings_test.dart` covers the
+  new key and its `{count}` placeholder.
+- `.github/workflows/gate-build.yml`: `test/diagnostic_conclusion_test.dart`
+  added to the Flutter regression test list and
+  `lib/widgets/diagnostics/diagnostic_results.dart` added to `flutter analyze`
+  (23 items).
+
+Release evidence (2026-12-18): commit `dcd664e` (fix), `a184cbc` (bump
+1.0.58, pubspec `1.0.58+58`); verify run `50216945959` green (227 tests,
+analyze clean, both new diagnostic conclusion cases listed as passing); build
+run `50217694288` success on all four jobs. GitHub release id `487369326`
+(https://github.com/skykov/gate-dist/releases/tag/v1.0.58) holds five assets.
+Packages: `Gate-1.0.58-windows-x64.zip` 29,941,188 B sha256
+`42b2d5276b178a63d3d09e07342861f27a9f85ff941ba7ec47c504da304773f2`,
+`gate-1.0.58-android-arm64-v8a.apk` 20,884,700 B sha256
+`afbfc647b2b8d8d98d3457460f1050a68f84d97e48374396f32c2b337c9aea4c`,
+`Gate-Setup-1.0.58-x64.exe` 21,313,485 B sha256
+`9bf344090f0b916bdbabe632d808ff86fd617b2584391d2f2607b56115e4ff73`,
+`latest.json` 792 B sha256
+`fe3b44f20192b29a2abb3ae0b698be6995b20c2268b54be27cf666ad79e7a89e`,
+`notes-1.0.58.html` 3,386 B sha256
+`472eef4b0d5c2e098b4f9598c4cd62b040bef342fb0f50f551452b0cc5dbe400`.
+Deployed from `/tmp/gate-final-50217694288` with backup
+`/srv/gate-backups/gate-1.0.58-before-50217694288`. Public read-back: zip and
+apk HTTP 200 with sha matched the host, 792 B no-store manifest, notes
+`/notes/1.0.58/` 3,386 B, pool 200 (596 servers, commit `382bcc1e`,
+generated 2026-12-18T04:00:42Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+active. Older releases stayed valid: 1.0.57 (notes 3,386 B; zip 29,941,510 B;
+apk 20,883,220 B; setup 21,316,522 B), 1.0.56, 1.0.55, 1.0.54, 1.0.53, 1.0.52,
+1.0.51, 1.0.50, 1.0.45, 1.0.36 and 1.0.10 all answered HTTP 200, and every
+backup from 1.0.33 through 1.0.58 (26 in total) remains under
+`/srv/gate-backups/`.
