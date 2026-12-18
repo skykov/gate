@@ -1834,6 +1834,105 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.63 - back up and restore every Android account, scene and setting
+
+- Request (2026-12-18): "一定做好优化，我提出的意见，要看到结果" after the
+  1.0.62 signing transition still asked Android users for one last uninstall;
+  the owner wanted app data to survive reinstalls and phone changes.
+- Feature: Settings > Backup & restore (Android only, shown when the engine
+  implements `BackupClient`) exports one JSON file through the system file
+  picker and restores it through the system document picker.
+  - `apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/AndroidBackup.kt`
+    (530 lines): `BackupArchiveCodec` writes format `gate-backup` version 1
+    with `config` (`noBackupFilesDir/gate_config`, including
+    `profiles-v2.json` with profiles, scenarios, scenario selection and
+    subscriptions), `policy` (`filesDir/policy-v2`), `identities` (every
+    `SecureIdentityStore.Record` per profile, from
+    `noBackupFilesDir/gate_identity_v1`, encrypted at rest by Android
+    KeyStore), and the two preferences files `FlutterSharedPreferences` and
+    `gate_identity_v1`. Logs, IPC handoff files, update state and permission
+    flags stay out. Limits: 24 MB archive, 8 MB per file, 16 MB per folder,
+    128 KB per identity value; paths, profile ids and record keys are
+    validated on decode; `profiles-v2.json` must be present.
+  - `AndroidBackup.stageRestore` only validates and writes
+    `filesDir/backup-restore-pending.json`; `MainActivity` then offers
+    "Restart now", which schedules an `AlarmManager` relaunch of
+    `MainActivity` (NEW_TASK|CLEAR_TASK, 600 ms) and exits the process;
+    `applyPendingRestoreOnce` runs at the start of `onCreate` before
+    `ensureEngineComponents()` and `super.onCreate`: preferences are cleared
+    and rewritten, both folders replaced atomically, identities re-encrypted
+    through `SecureIdentityStore.put`, identities absent from the backup
+    deleted, then the pending file is removed and the outcome recorded in
+    `gate_backup_state`. A failed apply still removes the pending file so
+    the app cannot loop.
+  - `MainActivity.kt` adds channel methods `exportBackup`, `importBackup`
+    (requires `confirmed: true`, otherwise `CONFIRMATION_REQUIRED`) and
+    `restartForRestore`, plus `CreateDocument("application/json")` and
+    `OpenDocument` launchers; errors `BACKUP_IN_PROGRESS`,
+    `BACKUP_EXPORT_FAILED`, `BACKUP_IMPORT_FAILED`, `BACKUP_FILE_INVALID`,
+    `BACKUP_RESTORE_MISSING`. Writes run on `identityExecutor`, the document
+    bytes are zeroed after use.
+  - `apps/gate_gui/lib/services/engine_client.dart`: new optional
+    `BackupClient` interface implemented by `MethodChannelEngineClient` only,
+    so other platforms and `FakeEngineClient` stay untouched.
+  - `apps/gate_gui/lib/state/app_controller.dart`: `backupSupported`,
+    `exportBackup()`, `importBackup(confirmed: ...)` (refuses while the VPN
+    is not disconnected with `backup_disconnect_first`) and
+    `restartForBackupRestore()`.
+  - `apps/gate_gui/lib/screens/backup_screen.dart` (227 lines) and the
+    `settings-backup` row in `settings_screen.dart`: export confirmation
+    warns the file holds account secrets; import confirmation warns that the
+    current data will be replaced; after a successful export a snackbar
+    shows `backup_exported`; after staging, a dialog says a restart is
+    needed with a "Restart now" button.
+  - All 21 l10n catalogs gained the same 18 UI keys (`backup_*`) and the error
+    catalog gained `diag_fail_BACKUP_*` codes and the remediation keys
+    `diag_fix_backup_storage` and `diag_fix_choose_backup`
+    (`user_facing_errors.dart`).
+- Tests and guards: new Flutter `apps/gate_gui/test/backup_test.dart`
+  (export/import/restart flows, disconnect-first refusal, settings entry on
+  Android), new Kotlin `apps/gate_gui/android/app/src/test/kotlin/xyz/gate/vpn/AndroidBackupTest.kt`
+  (8 tests: archive round trip, non-backup JSON, future version, path
+  traversal, invalid profile id, unknown identity record, missing
+  profiles-v2.json, folder replacement with nested paths), new Python guard
+  `tool/tests/test_gate_android_backup.py` pinning the channel contract,
+  l10n keys and that the Android job runs both Kotlin test classes
+  (`AndroidUpdateCheckTest` and `AndroidBackupTest`) with
+  `-x buildRustAndroidDebug` and `GATE_ANDROID_ABI=arm64-v8a`. CI run
+  50305656374 failed on `putDouble` (SharedPreferences has no such method);
+  commit `c1d1587` switched float preferences to `putFloat` and added the
+  Kotlin codec tests; the Android job then passed in build run 50308327036.
+- Release evidence (2026-12-18): commits `eebb64d` (feature), `adc3ffd` and
+  `0b6dc83` (Dart type fixes found by `flutter analyze`), `0b2b04a` (bump
+  1.0.63, pubspec `1.0.63+63`), `c1d1587` (float prefs + Kotlin tests).
+  Build run `50308327036` green on all four jobs (Regression checks incl. 233
+  Flutter tests and analyze; Android incl. `AndroidUpdateCheckTest` and
+  `AndroidBackupTest`; Windows; Collect artefacts). `gate_verify_release.py`
+  passed with 0 failures; APK certificate still pinned to
+  `d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3`.
+  GitHub release id `488010248`
+  (https://github.com/skykov/gate-dist/releases/tag/v1.0.63) holds five
+  assets. Packages: `Gate-1.0.63-windows-x64.zip` 29,969,074 B sha256
+  `7ddd1182db3eb077dee6626f61045e76cb9c03c46260b16937cee5931cc5aa20`,
+  `gate-1.0.63-android-arm64-v8a.apk` 20,919,412 B sha256
+  `b5fe03af66c1e80bcc37cea3bf47dbeaae2daacc03a14dd19aee874e8ed16f4a`,
+  `Gate-Setup-1.0.63-x64.exe` 21,330,113 B sha256
+  `2c21ae166b412bbb44cb6df9574584b32d654c1088fb89c5e78914780a01c31e`,
+  `latest.json` 792 B sha256
+  `20ec13d0b19e52ca9d8326c8c27eb84cd3bca65c6fcff8f6ca805da373be3e0d`,
+  `notes-1.0.63.html` 3,386 B sha256
+  `0251a817163938ec97641dfe6ba8058637c48670e7ca7b3ee4f92083a8d89e4e`.
+  Deployed from `/tmp/gate-final-50308327036` with backup
+  `/srv/gate-backups/gate-1.0.63-before-50308327036`. Public read-back:
+  manifest 1.0.63 with 2 artifacts listing the GitHub release URLs, zip and
+  apk HTTP 200 with server-side sha matched the host, 792 B no-store
+  manifest, notes `/notes/1.0.63/` 3,386 B, pool 200 (448 servers, commit
+  `c2859eb334159d3949484324bb7a4b5947ec1331`, generated
+  2026-12-18T14:30:40Z), `/geo/cn.dat` 238,553 B, gate-dist.service active.
+  Older releases stayed valid through 1.0.62, 1.0.61, 1.0.60, 1.0.59, 1.0.58,
+  1.0.57, 1.0.56, 1.0.55, 1.0.54, 1.0.53, 1.0.52, 1.0.51, 1.0.50, 1.0.45,
+  1.0.36 and 1.0.10 (all HTTP 200); backups kept for 1.0.58..1.0.63.
+
 ## 1.0.62 - one permanent Android signing key and one download host policy
 
 - Symptom (two reports on 2026-12-18): Android "Check for updates" still
