@@ -692,6 +692,12 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diag_fix_export_bundle': 'Wybierz folder, w którym Gate może zapisywać, i ponownie wyeksportuj pakiet diagnostyczny.',
   'diag_fix_copy_or_save_secret':
       'Zamknij aplikacje korzystające ze schowka lub wybierz folder, do którego Gate może zapisywać, i spróbuj ponownie.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate nie mógł usunąć wszystkich danych lokalnych',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate nie mógł zapisać tego ustawienia na tym urządzeniu',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate nie mógł zapisać ani wczytać listy kont',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate nie mógł zapisać reguł proxy dla aplikacji',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate nie mógł wyświetlić listy aplikacji zainstalowanych na tym urządzeniu',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate nie mógł odczytać tego pliku profilu łańcucha',
   'diag_fix_default':
       'Spróbuj ponownie. Jeśli problem pozostanie, otwórz Diagnostykę i wyeksportuj pakiet diagnostyczny, aby uzyskać pomoc.',
   'diag_event_attempt_started': 'Rozpoczęto próbę połączenia',

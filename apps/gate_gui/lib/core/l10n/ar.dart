@@ -667,6 +667,12 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fix_export_bundle': 'اختر مجلدًا يستطيع Gate الكتابة فيه، ثم أعد تصدير حزمة التشخيص.',
   'diag_fix_copy_or_save_secret':
       'أغلق التطبيقات التي تستخدم الحافظة، أو اختر مجلدًا يمكن لـ Gate الكتابة فيه، ثم أعد المحاولة.',
+  'diag_fail_CLEAR_ALL_FAILED': 'تعذر على Gate مسح جميع البيانات المحلية',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'تعذر على Gate حفظ هذا الإعداد على هذا الجهاز',
+  'diag_fail_PROFILE_STORE_FAILED': 'تعذر على Gate حفظ قائمة الحسابات أو تحميلها',
+  'diag_fail_PER_APP_STORE_FAILED': 'تعذر على Gate حفظ قواعد الوكيل لكل تطبيق',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'تعذر على Gate سرد التطبيقات المثبتة على هذا الجهاز',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'تعذر على Gate قراءة ملف تعريف السلسلة هذا',
   'diag_fix_default':
       'حاول مجددًا. إذا استمرت المشكلة، فافتح التشخيص وصدّر حزمة تشخيص لمشاركتها مع الدعم.',
   'diag_event_attempt_started': 'بدأت محاولة الاتصال',

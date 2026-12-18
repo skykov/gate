@@ -677,6 +677,12 @@ const Map<String, String> kEnCatalog = <String, String>{
   'diag_fix_export_bundle': 'Choose a folder Gate can write to, then export the diagnostic bundle again.',
   'diag_fix_copy_or_save_secret':
       'Close apps that are using the clipboard, or choose a folder Gate can write to, then try again.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate could not clear all local data',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate could not save this setting on this device',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate could not save or load the account list',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate could not save the per-app proxy rules',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate could not list the apps installed on this device',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate could not read that chain profile file',
   'diag_fix_default':
       'Try again. If the problem persists, open Diagnostics and export a diagnostic bundle for support.',
   'diag_event_attempt_started': 'Connection attempt started',

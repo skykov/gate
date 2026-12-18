@@ -702,6 +702,12 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fix_export_bundle': 'Choisissez un dossier dans lequel Gate peut écrire, puis exportez à nouveau l’archive de diagnostic.',
   'diag_fix_copy_or_save_secret':
       'Fermez les applications qui utilisent le presse-papiers, ou choisissez un dossier dans lequel Gate peut écrire, puis réessayez.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate n\'a pas pu effacer toutes les données locales',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate n\'a pas pu enregistrer ce réglage sur cet appareil',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate n\'a pas pu enregistrer ou charger la liste des comptes',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate n\'a pas pu enregistrer les règles de proxy par application',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate n\'a pas pu lister les applications installées sur cet appareil',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate n\'a pas pu lire ce fichier de profil de chaîne',
   'diag_fix_default':
       'Réessayez. Si le problème persiste, ouvrez Diagnostics et exportez une archive de diagnostic pour obtenir de l’aide.',
   'diag_event_attempt_started': 'Tentative de connexion démarrée',

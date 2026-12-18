@@ -678,6 +678,12 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fix_export_bundle': 'پوشه‌ای را انتخاب کنید که Gate بتواند در آن بنویسد، سپس بستهٔ تشخیص را دوباره صادر کنید.',
   'diag_fix_copy_or_save_secret':
       'برنامه‌هایی را که از کلیپ‌بورد استفاده می‌کنند ببندید، یا پوشه‌ای را انتخاب کنید که Gate بتواند در آن بنویسد، سپس دوباره امتحان کنید.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate نتوانست همه داده‌های محلی را پاک کند',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate نتوانست این تنظیم را روی این دستگاه ذخیره کند',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate نتوانست فهرست حساب‌ها را ذخیره یا بارگذاری کند',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate نتوانست قواعد پراکسی هر برنامه را ذخیره کند',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate نتوانست برنامه‌های نصب‌شده روی این دستگاه را فهرست کند',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate نتوانست آن پرونده نمایه زنجیره را بخواند',
   'diag_fix_default':
       'دوباره تلاش کنید. اگر مشکل ادامه داشت، عیب‌یابی را باز کنید و بستهٔ عیب‌یابی را برای پشتیبانی صادر کنید.',
   'diag_event_attempt_started': 'تلاش اتصال آغاز شد',

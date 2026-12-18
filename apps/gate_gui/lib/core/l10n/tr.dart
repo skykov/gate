@@ -685,6 +685,12 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_fix_export_bundle': 'Gate\'in yazabileceği bir klasör seçin, ardından tanılama paketini yeniden dışa aktarın.',
   'diag_fix_copy_or_save_secret':
       'Panoyu kullanan uygulamaları kapatın veya Gate\'in yazabileceği bir klasör seçin, ardından yeniden deneyin.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate yerel verilerin tümünü temizleyemedi',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate bu ayarı bu cihaza kaydedemedi',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate hesap listesini kaydedemedi veya yükleyemedi',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate uygulama başına proxy kurallarını kaydedemedi',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate bu cihazda yüklü uygulamaları listeleyemedi',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate bu zincir profili dosyasını okuyamadı',
   'diag_fix_default':
       'Yeniden deneyin. Sorun sürerse Tanılama’yı açıp destek için bir tanılama paketi dışa aktarın.',
   'diag_event_attempt_started': 'Bağlantı denemesi başladı',

@@ -307,6 +307,14 @@ String userFacingFailure(
         'BACKUP_FAILED' ||
         'BACKUP_BUSY' ||
         'BACKUP_UNAVAILABLE' => 'diag_fix_retry',
+        // Data on this device that Gate could not write: clearing is worth
+        // another attempt, a setting or account list needs the storage free.
+        'CLEAR_ALL_FAILED' ||
+        'PER_APP_CATALOG_FAILED' => 'diag_fix_retry',
+        'LOCAL_PREFERENCES_FAILED' ||
+        'PROFILE_STORE_FAILED' ||
+        'PER_APP_STORE_FAILED' => 'diag_fix_check_app_data',
+        'CHAIN_FILE_READ_FAILED' => 'diag_fix_choose_chain_file',
         _ => 'diag_fix_default',
       };
       return '$title\n${strings.get(remediation)}';

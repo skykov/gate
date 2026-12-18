@@ -671,6 +671,12 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_fix_export_bundle': 'เลือกโฟลเดอร์ที่ Gate เขียนได้ แล้วส่งออกชุดข้อมูลวินิจฉัยอีกครั้ง',
   'diag_fix_copy_or_save_secret':
       'ปิดแอปที่กำลังใช้คลิปบอร์ด หรือเลือกโฟลเดอร์ที่ Gate เขียนได้ แล้วลองอีกครั้ง',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate ไม่สามารถล้างข้อมูลในเครื่องทั้งหมดได้',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate ไม่สามารถบันทึกการตั้งค่านี้บนอุปกรณ์นี้ได้',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate ไม่สามารถบันทึกหรือโหลดรายการบัญชีได้',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate ไม่สามารถบันทึกกฎพร็อกซี่รายแอปได้',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate ไม่สามารถแสดงรายการแอปที่ติดตั้งบนอุปกรณ์นี้ได้',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate ไม่สามารถอ่านไฟล์โปรไฟล์เชนนั้นได้',
   'diag_fix_default':
       'ลองอีกครั้ง หากยังมีปัญหา ให้เปิด “การวินิจฉัย” แล้วส่งออกชุดข้อมูลวินิจฉัยเพื่อส่งให้ฝ่ายสนับสนุน',
   'diag_event_attempt_started': 'เริ่มพยายามเชื่อมต่อแล้ว',

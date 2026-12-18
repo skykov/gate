@@ -690,6 +690,12 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diag_fix_export_bundle': 'Escolha uma pasta em que o Gate possa gravar e exporte o pacote de diagnóstico novamente.',
   'diag_fix_copy_or_save_secret':
       'Feche os aplicativos que estão usando a área de transferência ou escolha uma pasta em que o Gate possa escrever e tente novamente.',
+  'diag_fail_CLEAR_ALL_FAILED': 'O Gate não conseguiu apagar todos os dados locais',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'O Gate não conseguiu salvar esta configuração neste dispositivo',
+  'diag_fail_PROFILE_STORE_FAILED': 'O Gate não conseguiu salvar ou carregar a lista de contas',
+  'diag_fail_PER_APP_STORE_FAILED': 'O Gate não conseguiu salvar as regras de proxy por aplicativo',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'O Gate não conseguiu listar os aplicativos instalados neste dispositivo',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'O Gate não conseguiu ler esse arquivo de perfil de cadeia',
   'diag_fix_default':
       'Tente novamente. Se o problema persistir, abra Diagnósticos e exporte um pacote de diagnóstico para pedir ajuda.',
   'diag_event_attempt_started': 'Tentativa de conexão iniciada',

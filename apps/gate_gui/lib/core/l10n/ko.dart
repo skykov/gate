@@ -631,6 +631,12 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diag_fix_export_bundle': 'Gate가 쓸 수 있는 폴더를 선택한 뒤 진단 번들을 다시 내보내세요.',
   'diag_fix_copy_or_save_secret':
       '클립보드를 사용 중인 앱을 닫거나 Gate가 쓸 수 있는 폴더를 선택한 다음 다시 시도하세요.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate가 로컬 데이터를 모두 지우지 못했습니다',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate가 이 기기에서 이 설정을 저장하지 못했습니다',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate가 계정 목록을 저장하거나 불러오지 못했습니다',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate가 앱별 프록시 규칙을 저장하지 못했습니다',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate가 이 기기에 설치된 앱 목록을 가져오지 못했습니다',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate가 해당 체인 프로필 파일을 읽지 못했습니다',
   'diag_fix_default': '다시 시도하세요. 문제가 계속되면 진단에서 진단 번들을 내보내 지원을 요청하세요.',
   'diag_event_attempt_started': '연결 시도 시작',
   'diag_event_endpoint_resolved': '엔드포인트 주소 확인 완료',

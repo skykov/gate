@@ -685,6 +685,12 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fix_export_bundle': 'Виберіть папку, до якої Gate може писати, і експортуйте діагностичний пакет знову.',
   'diag_fix_copy_or_save_secret':
       'Закрийте програми, що використовують буфер обміну, або виберіть теку, до якої Gate має доступ на запис, і повторіть спробу.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate не вдалося очистити всі локальні дані',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate не вдалося зберегти це налаштування на цьому пристрої',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate не вдалося зберегти або завантажити список облікових записів',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate не вдалося зберегти правила проксі для застосунків',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate не вдалося отримати список встановлених застосунків',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate не вдалося прочитати цей файл ланцюгового профілю',
   'diag_fix_default':
       'Спробуйте ще раз. Якщо проблема залишиться, відкрийте Діагностику й експортуйте діагностичний пакет для служби підтримки.',
   'diag_event_attempt_started': 'Спробу з’єднання розпочато',

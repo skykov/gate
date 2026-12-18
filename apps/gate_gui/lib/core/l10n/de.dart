@@ -695,6 +695,12 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fix_export_bundle': 'Wählen Sie einen Ordner, in den Gate schreiben kann, und exportieren Sie das Diagnosepaket erneut.',
   'diag_fix_copy_or_save_secret':
       'Schließe Apps, welche die Zwischenablage verwenden, oder wähle einen Ordner, in den Gate schreiben darf, und versuche es erneut.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate konnte nicht alle lokalen Daten löschen',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate konnte diese Einstellung auf diesem Gerät nicht speichern',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate konnte die Kontenliste nicht speichern oder laden',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate konnte die App-spezifischen Proxyregeln nicht speichern',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate konnte die installierten Apps auf diesem Gerät nicht auflisten',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate konnte diese Kettenprofil-Datei nicht lesen',
   'diag_fix_default':
       'Versuche es erneut. Besteht das Problem weiter, öffne Diagnose und exportiere ein Diagnosepaket für den Support.',
   'diag_event_attempt_started': 'Verbindungsversuch gestartet',

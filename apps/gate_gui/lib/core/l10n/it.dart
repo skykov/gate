@@ -702,6 +702,12 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fix_export_bundle': 'Scegli una cartella in cui Gate possa scrivere, poi esporta di nuovo il pacchetto diagnostico.',
   'diag_fix_copy_or_save_secret':
       'Chiudi le app che stanno usando gli appunti o scegli una cartella in cui Gate possa scrivere, poi riprova.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate non ha potuto cancellare tutti i dati locali',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate non ha potuto salvare questa impostazione su questo dispositivo',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate non ha potuto salvare o caricare l\'elenco degli account',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate non ha potuto salvare le regole proxy per app',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate non ha potuto elencare le app installate su questo dispositivo',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate non ha potuto leggere quel file di profilo della catena',
   'diag_fix_default':
       'Riprova. Se il problema persiste, apri Diagnostica ed esporta un pacchetto diagnostico per chiedere assistenza.',
   'diag_event_attempt_started': 'Tentativo di connessione avviato',

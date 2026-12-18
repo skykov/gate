@@ -690,6 +690,12 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fix_export_bundle': 'Kies een map waarin Gate mag schrijven en exporteer de diagnostische bundel opnieuw.',
   'diag_fix_copy_or_save_secret':
       'Sluit apps die het klembord gebruiken of kies een map waarin Gate mag schrijven en probeer het opnieuw.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate kon niet alle lokale gegevens wissen',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate kon deze instelling niet opslaan op dit apparaat',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate kon de accountlijst niet opslaan of laden',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate kon de proxyregels per app niet opslaan',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate kon de apps op dit apparaat niet weergeven',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate kon dat ketenprofielbestand niet lezen',
   'diag_fix_default':
       'Probeer het opnieuw. Open bij aanhoudende problemen Diagnostiek en exporteer een diagnostisch pakket voor ondersteuning.',
   'diag_event_attempt_started': 'Verbindingspoging gestart',

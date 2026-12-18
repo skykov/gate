@@ -685,6 +685,12 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_fix_export_bundle': 'Выберите папку, в которую Gate может записывать, и экспортируйте диагностический пакет снова.',
   'diag_fix_copy_or_save_secret':
       'Закройте программы, использующие буфер обмена, или выберите папку, доступную Gate для записи, и повторите попытку.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate не удалось очистить все локальные данные',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate не удалось сохранить этот параметр на этом устройстве',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate не удалось сохранить или загрузить список аккаунтов',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate не удалось сохранить правила прокси для приложений',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate не удалось получить список установленных приложений',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate не удалось прочитать этот файл цепочечного профиля',
   'diag_fix_default':
       'Повторите попытку. Если проблема остаётся, откройте Диагностику и экспортируйте диагностический пакет для поддержки.',
   'diag_event_attempt_started': 'Попытка соединения начата',

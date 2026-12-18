@@ -33,6 +33,15 @@ const Map<String, String> _engineCodeAliases = {
   'PLATFORMSETUPFAILED': 'PLATFORM_SETUP_FAILED',
   'PLATFORMPERMISSIONDENIED': 'PLATFORM_PERMISSION_DENIED',
   'ENDPOINTUNREACHABLE': 'ENDPOINT_UNREACHABLE',
+  // The Android shell names storage conditions after the screen that hit them.
+  // They are the same failure the desktop engine reports, so they share one
+  // title and remediation instead of falling back to "operation failed".
+  'RECENTS_SETTINGS_FAILED': 'LOCAL_PREFERENCES_FAILED',
+  'PLATFORM_LOCALE_SAVE_FAILED': 'LOCAL_PREFERENCES_FAILED',
+  // An IPC pipe that closed or went quiet is the engine being unreachable:
+  // the catalogue already names both conditions.
+  'ENGINE_IPC_CLOSED': 'ENGINE_IPC_UNAVAILABLE',
+  'ENGINE_IPC_TIMEOUT': 'ENGINE_REQUEST_TIMEOUT',
 };
 
 /// Names the catalogue entry for a configuration the engine refused to boot

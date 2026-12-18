@@ -81,6 +81,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_android_signing
       - name: Android backup contract
         run: python3 -m unittest tool.tests.test_gate_android_backup
+      - name: Storage failure copy
+        run: python3 -m unittest tool.tests.test_gate_storage_failures
       - name: Localised strings
         run: python3 -m unittest tool.tests.test_l10n_duplicate_words
       - name: Localised keys resolve

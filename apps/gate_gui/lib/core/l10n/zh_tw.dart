@@ -606,6 +606,12 @@ const Map<String, String> kZhTwCatalog = <String, String>{
   'diag_fix_export_bundle': '請選擇一個 Gate 可寫入的資料夾，然後重新匯出診斷套件。',
   'diag_fix_copy_or_save_secret':
       '請關閉佔用剪貼簿的程式，或選擇 Gate 可寫入的資料夾，然後重試。',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate 未能清除全部本機資料',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate 未能在此裝置上儲存此設定',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate 未能儲存或讀取帳號列表',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate 未能儲存分應用程式代理規則',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate 未能列出此裝置上已安裝的應用程式',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate 未能讀取該鏈式代理設定檔',
   'diag_fix_default': '請再試一次。若問題持續，請開啟「診斷」並匯出診斷套件，以便尋求支援。',
   'diag_event_attempt_started': '開始連線嘗試',
   'diag_event_endpoint_resolved': '端點位址解析完成',

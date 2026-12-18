@@ -678,6 +678,12 @@ const Map<String, String> kViCatalog = <String, String>{
   'diag_fix_export_bundle': 'Chọn một thư mục mà Gate có thể ghi, rồi xuất lại gói chẩn đoán.',
   'diag_fix_copy_or_save_secret':
       'Hãy đóng các ứng dụng đang dùng bảng nhớ tạm, hoặc chọn thư mục mà Gate có thể ghi, rồi thử lại.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate không thể xóa toàn bộ dữ liệu cục bộ',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate không thể lưu cài đặt này trên thiết bị này',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate không thể lưu hoặc tải danh sách tài khoản',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate không thể lưu quy tắc proxy theo ứng dụng',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate không thể liệt kê các ứng dụng đã cài đặt trên thiết bị này',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate không thể đọc tệp hồ sơ chuỗi đó',
   'diag_fix_default':
       'Thử lại. Nếu vẫn gặp lỗi, hãy mở Chẩn đoán và xuất gói chẩn đoán để gửi cho bộ phận hỗ trợ.',
   'diag_event_attempt_started': 'Đã bắt đầu thử kết nối',

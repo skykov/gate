@@ -679,6 +679,12 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fix_export_bundle': 'Pilih folder yang dapat ditulis oleh Gate, lalu ekspor bundel diagnostik lagi.',
   'diag_fix_copy_or_save_secret':
       'Tutup aplikasi yang sedang menggunakan papan klip, atau pilih folder yang dapat ditulis oleh Gate, lalu coba lagi.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate tidak dapat menghapus semua data lokal',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate tidak dapat menyimpan pengaturan ini di perangkat ini',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate tidak dapat menyimpan atau memuat daftar akun',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate tidak dapat menyimpan aturan proxy per aplikasi',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate tidak dapat mencantumkan aplikasi yang terpasang di perangkat ini',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate tidak dapat membaca berkas profil rantai tersebut',
   'diag_fix_default':
       'Coba lagi. Jika masalah berlanjut, buka Diagnostik dan ekspor bundel diagnostik untuk meminta bantuan.',
   'diag_event_attempt_started': 'Percobaan koneksi dimulai',

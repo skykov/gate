@@ -603,6 +603,12 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   'diag_fix_export_bundle': '请选择一个 Gate 可写入的文件夹，然后重新导出诊断包。',
   'diag_fix_copy_or_save_secret':
       '请关闭占用剪贴板的程序，或选择 Gate 可写入的文件夹，然后重试。',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate 未能清除全部本地数据',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate 未能在此设备上保存此设置',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate 未能保存或读取账户列表',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate 未能保存分应用代理规则',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate 未能列出此设备上已安装的应用',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate 未能读取该链式代理配置文件',
   'diag_fix_default': '请重试。若问题持续，请打开“诊断”并导出诊断包寻求帮助。',
   'diag_event_attempt_started': '开始连接尝试',
   'diag_event_endpoint_resolved': '端点地址解析完成',

@@ -897,6 +897,42 @@ void main() {
       }
     }
   });
+
+  test('device storage failures name the data that could not be saved', () {
+    const remedies = {
+      'CLEAR_ALL_FAILED': 'diag_fix_retry',
+      'LOCAL_PREFERENCES_FAILED': 'diag_fix_check_app_data',
+      'PROFILE_STORE_FAILED': 'diag_fix_check_app_data',
+      'PER_APP_STORE_FAILED': 'diag_fix_check_app_data',
+      'PER_APP_CATALOG_FAILED': 'diag_fix_retry',
+      'CHAIN_FILE_READ_FAILED': 'diag_fix_choose_chain_file',
+    };
+    const aliases = {
+      'RECENTS_SETTINGS_FAILED': 'diag_fail_LOCAL_PREFERENCES_FAILED',
+      'PLATFORM_LOCALE_SAVE_FAILED': 'diag_fail_LOCAL_PREFERENCES_FAILED',
+      'ENGINE_IPC_CLOSED': 'diag_fail_ENGINE_IPC_UNAVAILABLE',
+      'ENGINE_IPC_TIMEOUT': 'diag_fail_ENGINE_REQUEST_TIMEOUT',
+    };
+    for (final entry in kCatalogs.entries) {
+      final strings = _catalogStrings(entry.key);
+      for (final item in remedies.entries) {
+        final text = userFacingFailure(strings, code: item.key);
+        expect(
+          text,
+          '${strings.get('diag_fail_${item.key}')}\n${strings.get(item.value)}',
+          reason: '${entry.key}/${item.key}',
+        );
+        expect(text, isNot(strings.get('operation_failed')));
+      }
+      for (final alias in aliases.entries) {
+        expect(
+          userFacingFailure(strings, code: alias.key),
+          contains(strings.get(alias.value)),
+          reason: '${entry.key}/${alias.key}',
+        );
+      }
+    }
+  });
 }
 
 AppStrings _catalogStrings(String id) {

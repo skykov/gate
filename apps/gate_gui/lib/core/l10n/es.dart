@@ -699,6 +699,12 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fix_export_bundle': 'Elige una carpeta en la que Gate pueda escribir y vuelve a exportar el paquete de diagnóstico.',
   'diag_fix_copy_or_save_secret':
       'Cierra las aplicaciones que estén usando el portapapeles o elige una carpeta en la que Gate pueda escribir y vuelve a intentarlo.',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate no pudo borrar todos los datos locales',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate no pudo guardar este ajuste en este dispositivo',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate no pudo guardar ni cargar la lista de cuentas',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate no pudo guardar las reglas de proxy por aplicación',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate no pudo listar las aplicaciones instaladas en este dispositivo',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate no pudo leer ese archivo de perfil de cadena',
   'diag_fix_default':
       'Inténtalo de nuevo. Si el problema persiste, abre Diagnóstico y exporta un paquete de diagnóstico para solicitar ayuda.',
   'diag_event_attempt_started': 'Intento de conexión iniciado',

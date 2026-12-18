@@ -633,6 +633,12 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diag_fix_export_bundle': 'Gate が書き込めるフォルダーを選び、診断バンドルを再度エクスポートしてください。',
   'diag_fix_copy_or_save_secret':
       'クリップボードを使用中のアプリを閉じるか、Gate が書き込めるフォルダーを選択してから、もう一度お試しください。',
+  'diag_fail_CLEAR_ALL_FAILED': 'Gate はローカルデータをすべて消去できませんでした',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate はこのデバイスにこの設定を保存できませんでした',
+  'diag_fail_PROFILE_STORE_FAILED': 'Gate はアカウント一覧を保存または読み込みできませんでした',
+  'diag_fail_PER_APP_STORE_FAILED': 'Gate はアプリ別プロキシルールを保存できませんでした',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate はこのデバイスにインストールされたアプリを一覧できませんでした',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate はそのチェーンプロファイルを読み込めませんでした',
   'diag_fix_default': '再試行してください。解決しない場合は「診断」で診断バンドルをエクスポートし、サポートに相談してください。',
   'diag_event_attempt_started': '接続の試行を開始しました',
   'diag_event_endpoint_resolved': 'エンドポイントアドレスを解決しました',
