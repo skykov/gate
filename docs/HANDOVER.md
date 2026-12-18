@@ -1834,6 +1834,72 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.64 - a cancelled Android restore never runs and geo cache stays out of backups
+
+- Found while re-reading the 1.0.63 Android backup code the same night it
+  shipped; no report from the owner. Two defects:
+  1. `importBackup` staged the picked file as `backup-restore-pending.json`
+     before the Dart confirmation dialog. Cancelling (or dismissing) the
+     dialog left that file in place; on the next cold start
+     `applyPendingRestoreOnce` would wipe and replace every account without
+     the user confirming. Fix: `AndroidBackup.STAGED_FILE`
+     (`backup-restore-staged.json`) is only a validated copy. Startup drops
+     any stale staged file and only ever applies `PENDING_FILE`
+     (`backup-restore-pending.json`) left by a confirmed restore.
+     `restoreNow` promotes staged to pending (atomic rename, so a crash
+     during restore is resumed from the same bytes). Channel `discardBackup`
+     plus `BackupClient.discardBackup()` and
+     `AppController.discardAppBackup()`; the screen calls it when the
+     confirmation is declined and when the restore call fails. Dart test
+     `apps/gate_gui/test/backup_test.dart` asserts `discardCalls == 1` after
+     cancelling.
+  2. `noBackupFilesDir/gate_config/geo/` holds downloaded geo databases
+     (`geoip.dat` 23 MB, `dlc.dat` 2.4 MB, `cn.dat` 238 KB). The recursive
+     config read hit the 8 MB per-file limit, so any device that ever
+     downloaded geo rules could not export a backup (and a 24 MB archive
+     limit would also be exceeded). Fix:
+     `BackupFiles.CACHE_TOP_DIRECTORIES = setOf("geo")`;
+     `readDirectory(..., skipTopDirectories = ...)` skips the top-level
+     `geo` folder on export, and `replaceDirectory(..., keepTopDirectories
+     = ...)` keeps it on restore. `restoreSnapshot` now reads only
+     `profiles-v2.json` to find old profile ids (`previousProfileIds`)
+     instead of loading the whole config folder. Kotlin unit test
+     `AndroidBackupTest.downloadedGeoDatabasesStayOutOfTheBackupAndSurviveARestore`.
+- Guard `tool/tests/test_gate_android_backup.py` asserts the staged/pending
+  split, that startup discards staged before considering pending, that only
+  `restoreNow` promotes staged, the `discardBackup` channel/Dart surface and
+  the `geo` cache exclusion. Local guards: 37 tests OK; verify run
+  50379495124 success. First full build 50380176940 failed in the Android
+  job because the new test called `geoFile.parentFile.mkdirs()`; fixed in
+  `f894691` (`?.mkdirs()`) and the second build 50385293605 passed all four
+  jobs (Android unit tests green).
+- Release: commits `7525275`, `f894691`, `2ae9ed5` (version 1.0.64);
+  artifacts zip 29,968,529 B
+  `cf22927ae5c250383e693e4473c6af97795b939aba587702435cf1f327959760`,
+  apk 20,919,844 B
+  `48972794369a5fe05160f565d620827d3805cf27d26958ff5fc6b6d23440b939`,
+  setup 21,332,275 B
+  `0092cf360d20ef4b7ce30c56ef7fdbe5e7c11d8abcfaf3b88add3d589380bebc`,
+  latest.json 792 B
+  `785703288a179d0f1ed84bdd782f0093405428fd7517a0c26ccfce205f816672`,
+  notes 3,386 B
+  `fcbf79c9ae9c784f48b347454d765deca6de255f6b6067562f5f071b00e777ea`.
+  GitHub release 488484447 (v1.0.64) in skykov/gate-dist.
+  Deployed from `/tmp/gate-final-50385293605` with backup
+  `/srv/gate-backups/gate-1.0.64-before-50385293605`. Public read-back:
+  manifest 1.0.64 with 2 artifacts listing the GitHub release URLs, zip and
+  apk HTTP 200 with server-side sha matched the host, 792 B no-store
+  manifest, notes `/notes/1.0.64/` 3,386 B, pool 200 (511 servers, commit
+  `543446e96087efe14a43f4cc974d6dba4d5dfcdf`, generated
+  2026-12-18T21:30:52Z), `/geo/cn.dat` 238,553 B, gate-dist.service active.
+  Older releases stayed valid through 1.0.63, 1.0.62, 1.0.61, 1.0.60, 1.0.59,
+  1.0.58, 1.0.57, 1.0.56, 1.0.55, 1.0.54, 1.0.53, 1.0.52, 1.0.51, 1.0.50,
+  1.0.45, 1.0.36 and 1.0.10 (all HTTP 200); backups kept for 1.0.58..1.0.64.
+- Note: a first deploy attempt used a stage script still pointing at the
+  cancelled run folder 50380176940; it stopped before touching /srv/gate-dist
+  and left an incomplete backup directory that was removed by hand before the
+  correct deploy. No published file was changed by the failed attempt.
+
 ## 1.0.63 - back up and restore every Android account, scene and setting
 
 - Request (2026-12-18): "一定做好优化，我提出的意见，要看到结果" after the
