@@ -51,7 +51,7 @@ const Map<String, String> kTrCatalog = <String, String>{
   'home': 'Ana sayfa',
   'profiles': 'Profiller',
   'profiles_subtitle': 'Senaryoları kaydedin ve hesapları yönetin.',
-  'proxy': 'Proxy',
+  'proxy': 'Yerel proxy',
   'proxy_subtitle':
       'Paylaşılan proxy dinleme adreslerini ve kimlik doğrulamasını yapılandırın.',
   'settings': 'Ayarlar',
@@ -59,7 +59,7 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diagnostics': 'Tanılama',
   'nav_home': 'Ana sayfa',
   'nav_profiles': 'Profiller',
-  'nav_proxy': 'Proxy',
+  'nav_proxy': 'Yerel proxy',
   'nav_settings': 'Ayarlar',
   'status_stream_degraded': 'Durum güncellemeleri gecikiyor',
   'status_stream_degraded_body':
@@ -324,10 +324,10 @@ const Map<String, String> kTrCatalog = <String, String>{
   'always_on_vpn': '“Her zaman açık VPN” ayarlarını aç',
   'always_on_vpn_help':
       'Uygulama sonlandırıldıktan sonra sızıntı koruması için “Her zaman açık VPN” ve “VPN\'si olmayan bağlantıları engelle” seçeneklerini etkinleştirin.',
-  'per_app_proxy': 'Uygulama başına proxy',
+  'per_app_proxy': 'Uygulama başına VPN',
   'per_app_proxy_off': 'Tüm uygulamalar VPN kullanır',
-  'per_app_proxy_on': '{count} uygulama proxy’leniyor',
-  'per_app_proxy_enable': 'Yalnızca seçilen uygulamaları proxy’le',
+  'per_app_proxy_on': '{count} uygulamada VPN',
+  'per_app_proxy_enable': 'VPN yalnızca seçili uygulamalarda',
   'per_app_proxy_help':
       'Yalnızca işaretli uygulamalar VPN kullanır. Yeni yüklenen uygulamaların VPN kullanabilmesi için işaretlenmesi gerekir.',
   'per_app_proxy_lockdown_help':

@@ -50,14 +50,14 @@ const Map<String, String> kIdCatalog = <String, String>{
   'home': 'Beranda',
   'profiles': 'Profil',
   'profiles_subtitle': 'Simpan skenario dan kelola akun.',
-  'proxy': 'Proksi',
+  'proxy': 'Proksi lokal',
   'proxy_subtitle': 'Atur alamat pendengar dan autentikasi proksi bersama.',
   'settings': 'Pengaturan',
   'settings_subtitle': 'Pengaturan koneksi, proksi, dan aplikasi.',
   'diagnostics': 'Diagnostik',
   'nav_home': 'Beranda',
   'nav_profiles': 'Profil',
-  'nav_proxy': 'Proksi',
+  'nav_proxy': 'Proksi lokal',
   'nav_settings': 'Setelan',
   'status_stream_degraded': 'Pembaruan status tertunda',
   'status_stream_degraded_body':
@@ -321,10 +321,10 @@ const Map<String, String> kIdCatalog = <String, String>{
   'always_on_vpn': 'Buka pengaturan “VPN selalu aktif”',
   'always_on_vpn_help':
       'Aktifkan “VPN selalu aktif” dan “Memblokir koneksi tanpa VPN” untuk perlindungan kebocoran setelah aplikasi dihentikan.',
-  'per_app_proxy': 'Proksi per aplikasi',
+  'per_app_proxy': 'VPN per aplikasi',
   'per_app_proxy_off': 'Semua aplikasi menggunakan VPN',
-  'per_app_proxy_on': 'Memproksi {count} aplikasi',
-  'per_app_proxy_enable': 'Proksi hanya aplikasi yang dipilih',
+  'per_app_proxy_on': 'VPN di {count} aplikasi',
+  'per_app_proxy_enable': 'VPN hanya di aplikasi yang dipilih',
   'per_app_proxy_help':
       'Hanya aplikasi yang dicentang yang menggunakan VPN. Aplikasi yang baru diinstal harus dicentang agar dapat menggunakannya.',
   'per_app_proxy_lockdown_help':

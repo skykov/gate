@@ -50,7 +50,7 @@ const Map<String, String> kPlCatalog = <String, String>{
   'home': 'Główna',
   'profiles': 'Profile',
   'profiles_subtitle': 'Zapisuj scenariusze i zarządzaj kontami.',
-  'proxy': 'Proxy',
+  'proxy': 'Lokalny proxy',
   'proxy_subtitle':
       'Skonfiguruj wspólne adresy nasłuchiwania i uwierzytelnianie proxy.',
   'settings': 'Ustawienia',
@@ -58,7 +58,7 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diagnostics': 'Diagnostyka',
   'nav_home': 'Główna',
   'nav_profiles': 'Profile',
-  'nav_proxy': 'Proxy',
+  'nav_proxy': 'Lokalny proxy',
   'nav_settings': 'Opcje',
   'status_stream_degraded': 'Aktualizacje stanu są opóźnione',
   'status_stream_degraded_body':
@@ -326,10 +326,10 @@ const Map<String, String> kPlCatalog = <String, String>{
   'always_on_vpn': 'Otwórz ustawienia „Stały VPN”',
   'always_on_vpn_help':
       'Włącz „Stały VPN” i „Blokuj połączenia bez VPN”, aby chronić przed wyciekami po wymuszonym zamknięciu aplikacji.',
-  'per_app_proxy': 'Proxy według aplikacji',
+  'per_app_proxy': 'VPN według aplikacji',
   'per_app_proxy_off': 'Wszystkie aplikacje korzystają z VPN',
-  'per_app_proxy_on': 'Proxy dla {count} aplikacji',
-  'per_app_proxy_enable': 'Proxy tylko dla wybranych aplikacji',
+  'per_app_proxy_on': 'VPN w {count} aplikacjach',
+  'per_app_proxy_enable': 'VPN tylko w wybranych aplikacjach',
   'per_app_proxy_help':
       'Tylko zaznaczone aplikacje korzystają z VPN. Nowo zainstalowane aplikacje trzeba zaznaczyć, zanim zaczną z niego korzystać.',
   'per_app_proxy_lockdown_help':

@@ -50,7 +50,7 @@ const Map<String, String> kUkCatalog = <String, String>{
   'home': 'Головна',
   'profiles': 'Профілі',
   'profiles_subtitle': 'Зберігайте сценарії та керуйте обліковими записами.',
-  'proxy': 'Проксі',
+  'proxy': 'Локальний проксі',
   'proxy_subtitle':
       'Налаштуйте спільні адреси прослуховування та автентифікацію проксі.',
   'settings': 'Налаштування',
@@ -58,7 +58,7 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diagnostics': 'Діагностика',
   'nav_home': 'Головна',
   'nav_profiles': 'Профілі',
-  'nav_proxy': 'Проксі',
+  'nav_proxy': 'Локальний проксі',
   'nav_settings': 'Опції',
   'status_stream_degraded': 'Оновлення стану затримуються',
   'status_stream_degraded_body':
@@ -322,10 +322,10 @@ const Map<String, String> kUkCatalog = <String, String>{
   'always_on_vpn': 'Відкрити налаштування «Постійна мережа VPN»',
   'always_on_vpn_help':
       'Увімкніть «Постійна мережа VPN» і «Блокувати підключення не через VPN» для захисту від витоків після завершення програми.',
-  'per_app_proxy': 'Проксі для окремих програм',
+  'per_app_proxy': 'VPN для окремих програм',
   'per_app_proxy_off': 'Усі програми використовують VPN',
-  'per_app_proxy_on': 'Проксі для {count} програм',
-  'per_app_proxy_enable': 'Проксі лише для вибраних програм',
+  'per_app_proxy_on': 'VPN у {count} програмах',
+  'per_app_proxy_enable': 'VPN лише у вибраних програмах',
   'per_app_proxy_help':
       'VPN використовують лише позначені програми. Нововстановлені програми почнуть використовувати VPN, щойно ви їх позначите.',
   'per_app_proxy_lockdown_help':

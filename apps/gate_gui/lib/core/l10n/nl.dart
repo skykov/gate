@@ -51,14 +51,14 @@ const Map<String, String> kNlCatalog = <String, String>{
   'home': 'Start',
   'profiles': 'Profielen',
   'profiles_subtitle': 'Sla scenario’s op en beheer accounts.',
-  'proxy': 'Proxy',
+  'proxy': 'Lokale proxy',
   'proxy_subtitle': 'Stel gedeelde proxy-luisteradressen en authenticatie in.',
   'settings': 'Instellingen',
   'settings_subtitle': 'Verbindings-, proxy- en applicatie-instellingen.',
   'diagnostics': 'Diagnostiek',
   'nav_home': 'Start',
   'nav_profiles': 'Profielen',
-  'nav_proxy': 'Proxy',
+  'nav_proxy': 'Lokale proxy',
   'nav_settings': 'Opties',
   'status_stream_degraded': 'Statusupdates zijn vertraagd',
   'status_stream_degraded_body':
@@ -325,10 +325,10 @@ const Map<String, String> kNlCatalog = <String, String>{
   'always_on_vpn': 'Instellingen voor “Always-on VPN” openen',
   'always_on_vpn_help':
       'Schakel “Always-on VPN” en “Verbindingen zonder VPN blokkeren” in voor lekbescherming nadat de app is beëindigd.',
-  'per_app_proxy': 'Proxy per app',
+  'per_app_proxy': 'VPN per app',
   'per_app_proxy_off': 'Alle apps gebruiken de VPN',
-  'per_app_proxy_on': 'Proxy voor {count} apps',
-  'per_app_proxy_enable': 'Alleen geselecteerde apps via proxy',
+  'per_app_proxy_on': 'VPN in {count} apps',
+  'per_app_proxy_enable': 'VPN alleen in geselecteerde apps',
   'per_app_proxy_help':
       'Alleen aangevinkte apps gebruiken de VPN. Nieuw geïnstalleerde apps moet je eerst aanvinken voordat ze de VPN gebruiken.',
   'per_app_proxy_lockdown_help':

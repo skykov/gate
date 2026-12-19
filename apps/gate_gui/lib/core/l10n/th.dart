@@ -50,7 +50,7 @@ const Map<String, String> kThCatalog = <String, String>{
   'home': 'หน้าหลัก',
   'profiles': 'โปรไฟล์',
   'profiles_subtitle': 'บันทึกสถานการณ์และจัดการบัญชี',
-  'proxy': 'พร็อกซี',
+  'proxy': 'พร็อกซีในเครื่อง',
   'proxy_subtitle':
       'ตั้งค่าที่อยู่รับฟังและการยืนยันตัวตนของพร็อกซีที่ใช้ร่วมกัน',
   'settings': 'การตั้งค่า',
@@ -58,7 +58,7 @@ const Map<String, String> kThCatalog = <String, String>{
   'diagnostics': 'การวินิจฉัย',
   'nav_home': 'หน้าหลัก',
   'nav_profiles': 'โปรไฟล์',
-  'nav_proxy': 'พร็อกซี',
+  'nav_proxy': 'พร็อกซีในเครื่อง',
   'nav_settings': 'การตั้งค่า',
   'status_stream_degraded': 'การอัปเดตสถานะล่าช้า',
   'status_stream_degraded_body':
@@ -318,10 +318,10 @@ const Map<String, String> kThCatalog = <String, String>{
   'always_on_vpn': 'เปิดการตั้งค่า “การเชื่อมต่อ VPN ตลอดเวลา”',
   'always_on_vpn_help':
       'เปิด “การเชื่อมต่อ VPN ตลอดเวลา” และ “บล็อกการเชื่อมต่อโดยไม่ใช้ VPN” เพื่อป้องกันการรั่วไหลหลังแอปถูกปิด',
-  'per_app_proxy': 'พร็อกซีรายแอป',
+  'per_app_proxy': 'VPN รายแอป',
   'per_app_proxy_off': 'ทุกแอปใช้ VPN',
-  'per_app_proxy_on': 'พร็อกซี {count} แอป',
-  'per_app_proxy_enable': 'พร็อกซีเฉพาะแอปที่เลือก',
+  'per_app_proxy_on': 'VPN ใน {count} แอป',
+  'per_app_proxy_enable': 'VPN เฉพาะในแอปที่เลือก',
   'per_app_proxy_help':
       'เฉพาะแอปที่เลือกจึงใช้ VPN แอปที่ติดตั้งใหม่ต้องเลือกก่อนจึงจะใช้ได้',
   'per_app_proxy_lockdown_help':

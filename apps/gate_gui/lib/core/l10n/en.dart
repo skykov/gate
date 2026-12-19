@@ -50,14 +50,14 @@ const Map<String, String> kEnCatalog = <String, String>{
   'home': 'Home',
   'profiles': 'Profiles',
   'profiles_subtitle': 'Save scenes and manage accounts.',
-  'proxy': 'Proxy',
+  'proxy': 'Local proxy',
   'proxy_subtitle': 'Configure shared proxy listeners and authentication.',
   'settings': 'Settings',
   'settings_subtitle': 'Connection, proxy and application settings.',
   'diagnostics': 'Diagnostics',
   'nav_home': 'Home',
   'nav_profiles': 'Profiles',
-  'nav_proxy': 'Proxy',
+  'nav_proxy': 'Local proxy',
   'nav_settings': 'Settings',
   'status_stream_degraded': 'Status updates are delayed',
   'status_stream_degraded_body':
@@ -318,10 +318,10 @@ const Map<String, String> kEnCatalog = <String, String>{
   'always_on_vpn': 'Open Always-on VPN settings',
   'always_on_vpn_help':
       'Enable Always-on VPN and Block connections without VPN for leak protection after the app is killed.',
-  'per_app_proxy': 'Per-app proxy',
+  'per_app_proxy': 'Per-app VPN',
   'per_app_proxy_off': 'All apps use the VPN',
-  'per_app_proxy_on': 'Proxying {count} apps',
-  'per_app_proxy_enable': 'Proxy only selected apps',
+  'per_app_proxy_on': 'VPN in {count} apps',
+  'per_app_proxy_enable': 'VPN only in selected apps',
   'per_app_proxy_help':
       'Only checked apps use the VPN. Newly installed apps must be checked before they use it.',
   'per_app_proxy_lockdown_help':

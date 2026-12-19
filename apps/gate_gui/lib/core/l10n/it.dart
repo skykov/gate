@@ -53,7 +53,7 @@ const Map<String, String> kItCatalog = <String, String>{
   'home': 'Inizio',
   'profiles': 'Profili',
   'profiles_subtitle': 'Salva gli scenari e gestisci gli account.',
-  'proxy': 'Proxy',
+  'proxy': 'Proxy locale',
   'proxy_subtitle':
       'Configura gli indirizzi di ascolto e l’autenticazione condivisi del proxy.',
   'settings': 'Impostazioni',
@@ -61,7 +61,7 @@ const Map<String, String> kItCatalog = <String, String>{
   'diagnostics': 'Diagnostica',
   'nav_home': 'Inizio',
   'nav_profiles': 'Profili',
-  'nav_proxy': 'Proxy',
+  'nav_proxy': 'Proxy locale',
   'nav_settings': 'Opzioni',
   'status_stream_degraded': 'Gli aggiornamenti di stato sono in ritardo',
   'status_stream_degraded_body':
@@ -330,10 +330,10 @@ const Map<String, String> kItCatalog = <String, String>{
   'always_on_vpn': 'Apri le impostazioni “VPN sempre attiva”',
   'always_on_vpn_help':
       'Attiva “VPN sempre attiva” e “Blocca connessioni senza VPN” per proteggerti dalle fughe di dati dopo la chiusura forzata dell’app.',
-  'per_app_proxy': 'Proxy per app',
+  'per_app_proxy': 'VPN per app',
   'per_app_proxy_off': 'Tutte le app usano la VPN',
-  'per_app_proxy_on': 'Proxy di {count} app',
-  'per_app_proxy_enable': 'Usa il proxy solo per le app selezionate',
+  'per_app_proxy_on': 'VPN in {count} app',
+  'per_app_proxy_enable': 'VPN solo nelle app selezionate',
   'per_app_proxy_help':
       'Solo le app selezionate usano la VPN. Le app appena installate devono essere selezionate per usarla.',
   'per_app_proxy_lockdown_help':

@@ -103,6 +103,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_chain_hint_copy
       - name: Orphan failure copy
         run: python3 -m unittest tool.tests.test_gate_orphan_copy
+      - name: Proxy names
+        run: python3 -m unittest tool.tests.test_gate_proxy_name
       - name: Localised strings
         run: python3 -m unittest tool.tests.test_l10n_duplicate_words
       - name: Localised keys resolve

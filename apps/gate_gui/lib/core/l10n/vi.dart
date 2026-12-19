@@ -50,14 +50,14 @@ const Map<String, String> kViCatalog = <String, String>{
   'home': 'Trang chủ',
   'profiles': 'Hồ sơ',
   'profiles_subtitle': 'Lưu kịch bản và quản lý tài khoản.',
-  'proxy': 'Proxy',
+  'proxy': 'Proxy cục bộ',
   'proxy_subtitle': 'Thiết lập địa chỉ lắng nghe và xác thực proxy dùng chung.',
   'settings': 'Cài đặt',
   'settings_subtitle': 'Cài đặt kết nối, proxy và ứng dụng.',
   'diagnostics': 'Chẩn đoán',
   'nav_home': 'Trang chủ',
   'nav_profiles': 'Hồ sơ',
-  'nav_proxy': 'Proxy',
+  'nav_proxy': 'Proxy cục bộ',
   'nav_settings': 'Cài đặt',
   'status_stream_degraded': 'Cập nhật trạng thái bị chậm',
   'status_stream_degraded_body':
@@ -318,10 +318,10 @@ const Map<String, String> kViCatalog = <String, String>{
   'always_on_vpn': 'Mở cài đặt “VPN luôn bật”',
   'always_on_vpn_help':
       'Bật “VPN luôn bật” và “Chặn các đường kết nối không qua VPN” để chống rò rỉ sau khi ứng dụng bị buộc dừng.',
-  'per_app_proxy': 'Proxy theo ứng dụng',
+  'per_app_proxy': 'VPN theo ứng dụng',
   'per_app_proxy_off': 'Mọi ứng dụng dùng VPN',
-  'per_app_proxy_on': 'Đang proxy {count} ứng dụng',
-  'per_app_proxy_enable': 'Chỉ proxy các ứng dụng đã chọn',
+  'per_app_proxy_on': 'VPN trong {count} ứng dụng',
+  'per_app_proxy_enable': 'VPN chỉ trong các ứng dụng đã chọn',
   'per_app_proxy_help':
       'Chỉ ứng dụng được đánh dấu mới dùng VPN. Ứng dụng mới cài cần được đánh dấu thì mới dùng VPN.',
   'per_app_proxy_lockdown_help':

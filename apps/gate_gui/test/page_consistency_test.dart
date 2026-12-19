@@ -176,7 +176,7 @@ void main() {
     final lefts = <double>[];
     for (final (section, title) in [
       (AppSection.profiles, 'Profiles'),
-      (AppSection.proxy, 'Proxy'),
+      (AppSection.proxy, 'Local proxy'),
       (AppSection.settings, 'Settings'),
     ]) {
       app.selectSection(section);

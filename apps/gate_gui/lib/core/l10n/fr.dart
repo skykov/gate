@@ -53,7 +53,7 @@ const Map<String, String> kFrCatalog = <String, String>{
   'home': 'Accueil',
   'profiles': 'Profils',
   'profiles_subtitle': 'Enregistrez des scénarios et gérez les comptes.',
-  'proxy': 'Proxy',
+  'proxy': 'Proxy local',
   'proxy_subtitle':
       'Configurez les adresses d’écoute et l’authentification partagées du proxy.',
   'settings': 'Paramètres',
@@ -61,7 +61,7 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diagnostics': 'Diagnostics',
   'nav_home': 'Accueil',
   'nav_profiles': 'Profils',
-  'nav_proxy': 'Proxy',
+  'nav_proxy': 'Proxy local',
   'nav_settings': 'Réglages',
   'status_stream_degraded': 'La mise à jour de l’état est retardée',
   'status_stream_degraded_body':
@@ -332,11 +332,11 @@ const Map<String, String> kFrCatalog = <String, String>{
   'always_on_vpn': 'Ouvrir les paramètres « VPN permanent »',
   'always_on_vpn_help':
       'Activez « VPN permanent » et « Bloquer les connexions sans VPN » pour une protection contre les fuites après l’arrêt forcé de l’application.',
-  'per_app_proxy': 'Proxy par application',
+  'per_app_proxy': 'VPN par application',
   'per_app_proxy_off': 'Toutes les applications utilisent le VPN',
-  'per_app_proxy_on': 'Proxy de {count} applications',
+  'per_app_proxy_on': 'VPN dans {count} applications',
   'per_app_proxy_enable':
-      'Proxy uniquement pour les applications sélectionnées',
+      'VPN uniquement dans les applications sélectionnées',
   'per_app_proxy_help':
       'Seules les applications cochées utilisent le VPN. Les applications nouvellement installées doivent être cochées pour l’utiliser.',
   'per_app_proxy_lockdown_help':

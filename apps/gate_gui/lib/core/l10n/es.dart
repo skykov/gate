@@ -52,7 +52,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'home': 'Inicio',
   'profiles': 'Perfiles',
   'profiles_subtitle': 'Guarda escenarios y gestiona cuentas.',
-  'proxy': 'Proxy',
+  'proxy': 'Proxy local',
   'proxy_subtitle':
       'Configura las direcciones de escucha y la autenticación del proxy compartidas.',
   'settings': 'Ajustes',
@@ -60,7 +60,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diagnostics': 'Diagnóstico',
   'nav_home': 'Inicio',
   'nav_profiles': 'Perfiles',
-  'nav_proxy': 'Proxy',
+  'nav_proxy': 'Proxy local',
   'nav_settings': 'Ajustes',
   'status_stream_degraded': 'La actualización del estado se está retrasando',
   'status_stream_degraded_body':
@@ -329,10 +329,10 @@ const Map<String, String> kEsCatalog = <String, String>{
   'always_on_vpn': 'Abrir ajustes de “VPN siempre activada”',
   'always_on_vpn_help':
       'Activa “VPN siempre activada” y “Bloquear conexiones sin VPN” para protegerte de fugas si se fuerza la detención de la aplicación.',
-  'per_app_proxy': 'Proxy por aplicación',
+  'per_app_proxy': 'VPN por aplicación',
   'per_app_proxy_off': 'Todas las aplicaciones usan la VPN',
-  'per_app_proxy_on': 'Proxy de {count} aplicaciones',
-  'per_app_proxy_enable': 'Usar proxy solo en las aplicaciones seleccionadas',
+  'per_app_proxy_on': 'VPN en {count} aplicaciones',
+  'per_app_proxy_enable': 'VPN solo en las aplicaciones seleccionadas',
   'per_app_proxy_help':
       'Solo las aplicaciones marcadas usan la VPN. Las aplicaciones recién instaladas deben marcarse para usarla.',
   'per_app_proxy_lockdown_help':

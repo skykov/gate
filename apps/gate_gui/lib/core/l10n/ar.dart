@@ -49,14 +49,14 @@ const Map<String, String> kArCatalog = <String, String>{
   'home': 'الرئيسية',
   'profiles': 'ملفات التعريف',
   'profiles_subtitle': 'احفظ المشاهد وأدِر الحسابات.',
-  'proxy': 'الوكيل',
+  'proxy': 'وكيل محلي',
   'proxy_subtitle': 'اضبط عناوين الاستماع والمصادقة المشتركة للوكيل.',
   'settings': 'الإعدادات',
   'settings_subtitle': 'إعدادات الاتصال والوكيل والتطبيق.',
   'diagnostics': 'التشخيص',
   'nav_home': 'رئيسية',
   'nav_profiles': 'ملفات التعريف',
-  'nav_proxy': 'وكيل',
+  'nav_proxy': 'وكيل محلي',
   'nav_settings': 'إعدادات',
   'status_stream_degraded': 'تحديثات الحالة متأخرة',
   'status_stream_degraded_body':
@@ -314,10 +314,10 @@ const Map<String, String> kArCatalog = <String, String>{
   'always_on_vpn': 'فتح إعدادات «شبكة VPN قيد التشغيل دائمًا»',
   'always_on_vpn_help':
       'فعّل «شبكة VPN قيد التشغيل دائمًا» و«حظر أي اتصالات بدون شبكة VPN» للحماية من التسريب بعد إنهاء التطبيق.',
-  'per_app_proxy': 'وكيل لكل تطبيق',
+  'per_app_proxy': 'VPN لكل تطبيق',
   'per_app_proxy_off': 'جميع التطبيقات تستخدم VPN',
-  'per_app_proxy_on': 'عدد التطبيقات عبر الوكيل: {count}',
-  'per_app_proxy_enable': 'توكيل التطبيقات المحددة فقط',
+  'per_app_proxy_on': 'عدد التطبيقات التي تستخدم VPN: {count}',
+  'per_app_proxy_enable': 'VPN في التطبيقات المحددة فقط',
   'per_app_proxy_help':
       'التطبيقات المحدَّدة فقط تستخدم VPN. يجب تحديد التطبيقات المثبتة حديثًا قبل أن تستخدمه.',
   'per_app_proxy_lockdown_help':

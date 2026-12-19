@@ -52,7 +52,7 @@ const Map<String, String> kDeCatalog = <String, String>{
   'home': 'Start',
   'profiles': 'Profile',
   'profiles_subtitle': 'Szenarien speichern und Konten verwalten.',
-  'proxy': 'Proxy',
+  'proxy': 'Lokaler Proxy',
   'proxy_subtitle':
       'Gemeinsame Proxy-Lauschadressen und Authentifizierung konfigurieren.',
   'settings': 'Einstellungen',
@@ -60,7 +60,7 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diagnostics': 'Diagnose',
   'nav_home': 'Start',
   'nav_profiles': 'Profile',
-  'nav_proxy': 'Proxy',
+  'nav_proxy': 'Lokaler Proxy',
   'nav_settings': 'Optionen',
   'status_stream_degraded': 'Statusaktualisierungen sind verzögert',
   'status_stream_degraded_body':
@@ -329,10 +329,10 @@ const Map<String, String> kDeCatalog = <String, String>{
   'always_on_vpn': 'Einstellungen für „Durchgehend aktives VPN“ öffnen',
   'always_on_vpn_help':
       'Aktiviere „Durchgehend aktives VPN“ und „Verbindungen ohne VPN blockieren“, um Datenlecks zu verhindern, nachdem die App beendet wurde.',
-  'per_app_proxy': 'Proxy pro App',
+  'per_app_proxy': 'VPN pro App',
   'per_app_proxy_off': 'Alle Apps nutzen das VPN',
-  'per_app_proxy_on': 'Proxy für {count} Apps',
-  'per_app_proxy_enable': 'Nur ausgewählte Apps über Proxy',
+  'per_app_proxy_on': 'VPN in {count} Apps',
+  'per_app_proxy_enable': 'VPN nur in ausgewählten Apps',
   'per_app_proxy_help':
       'Nur markierte Apps nutzen das VPN. Neu installierte Apps müssen erst markiert werden, bevor sie es nutzen.',
   'per_app_proxy_lockdown_help':

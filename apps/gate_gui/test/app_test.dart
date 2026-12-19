@@ -1641,7 +1641,7 @@ void main() {
       AppStrings(LocalePreference.arabic).get('nav_profiles'),
       'ملفات التعريف',
     );
-    expect(AppStrings(LocalePreference.arabic).get('nav_proxy'), 'وكيل');
+    expect(AppStrings(LocalePreference.arabic).get('nav_proxy'), 'وكيل محلي');
     expect(AppStrings(LocalePreference.arabic).get('nav_settings'), 'إعدادات');
     expect(AppStrings(LocalePreference.german).get('nav_settings'), 'Optionen');
     expect(AppStrings(LocalePreference.french).get('nav_settings'), 'Réglages');
@@ -3690,7 +3690,7 @@ void main() {
         bar.destinations.cast<NavigationDestination>().map(
           (destination) => destination.label,
         ),
-        <String>['Home', 'Profiles', 'Proxy', 'Settings'],
+        <String>['Home', 'Profiles', 'Local proxy', 'Settings'],
       );
 
       final homeLabel = find.descendant(
@@ -3859,7 +3859,7 @@ void main() {
       rail.destinations.map(
         (destination) => (destination.label as Tooltip).message,
       ),
-      <String>['Home', 'Profiles', 'Proxy', 'Settings'],
+      <String>['Home', 'Profiles', 'Local proxy', 'Settings'],
     );
     final homeLabel = find.descendant(
       of: railFinder,
@@ -4021,7 +4021,7 @@ void main() {
       for (final row in [
         'Add Quick Settings Tile',
         'Open Always-on VPN settings',
-        'Per-app proxy',
+        'Per-app VPN',
       ]) {
         expect(find.widgetWithText(LinkRow, row), findsOneWidget, reason: row);
       }
@@ -4062,7 +4062,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.byType(SettingsScreen), findsOneWidget);
-      expect(find.text('Per-app proxy'), findsNothing);
+      expect(find.text('Per-app VPN'), findsNothing);
     } finally {
       debugDefaultTargetPlatformOverride = null;
     }
@@ -4565,7 +4565,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Proxy only selected apps'));
+      await tester.tap(find.text('VPN only selected apps'));
       await tester.pumpAndSettle();
       expect(find.text('Browser'), findsOneWidget);
       expect(find.text('Mail'), findsOneWidget);
@@ -4845,8 +4845,8 @@ void main() {
     await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
     expect(find.byType(HomeScreen), findsOneWidget);
-    expect(find.textContaining('Per-app proxy'), findsNothing);
-    expect(find.textContaining('分应用代理'), findsNothing);
+    expect(find.textContaining('Per-app VPN'), findsNothing);
+    expect(find.textContaining('分应用 VPN'), findsNothing);
   });
 
   test('kill switch status key follows profile flag and live state', () {
@@ -5255,7 +5255,7 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byType(NavigationRail),
-          matching: find.text('Proxy'),
+          matching: find.text('Local proxy'),
         ),
       );
       await tester.pumpAndSettle();
@@ -5302,7 +5302,7 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byType(NavigationRail),
-          matching: find.text('Proxy'),
+          matching: find.text('Local proxy'),
         ),
       );
       await tester.pumpAndSettle();

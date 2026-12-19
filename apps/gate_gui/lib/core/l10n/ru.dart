@@ -50,7 +50,7 @@ const Map<String, String> kRuCatalog = <String, String>{
   'home': 'Главная',
   'profiles': 'Профили',
   'profiles_subtitle': 'Сохраняйте сценарии и управляйте аккаунтами.',
-  'proxy': 'Прокси',
+  'proxy': 'Локальный прокси',
   'proxy_subtitle':
       'Настройте общие адреса прослушивания и аутентификацию прокси.',
   'settings': 'Настройки',
@@ -58,7 +58,7 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diagnostics': 'Диагностика',
   'nav_home': 'Главная',
   'nav_profiles': 'Профили',
-  'nav_proxy': 'Прокси',
+  'nav_proxy': 'Локальный прокси',
   'nav_settings': 'Опции',
   'status_stream_degraded': 'Обновление статуса задерживается',
   'status_stream_degraded_body':
@@ -323,10 +323,10 @@ const Map<String, String> kRuCatalog = <String, String>{
   'always_on_vpn': 'Открыть настройки «Постоянная VPN»',
   'always_on_vpn_help':
       'Включите «Постоянная VPN» и «Блокировать соединения без VPN» для защиты от утечек после принудительного завершения приложения.',
-  'per_app_proxy': 'Прокси по приложениям',
+  'per_app_proxy': 'VPN по приложениям',
   'per_app_proxy_off': 'Все приложения используют VPN',
-  'per_app_proxy_on': 'Через прокси: {count} приложений',
-  'per_app_proxy_enable': 'Проксировать только выбранные приложения',
+  'per_app_proxy_on': 'VPN в {count} приложениях',
+  'per_app_proxy_enable': 'VPN только в выбранных приложениях',
   'per_app_proxy_help':
       'VPN используют только отмеченные приложения. Новые приложения начнут использовать VPN, только когда вы их отметите.',
   'per_app_proxy_lockdown_help':

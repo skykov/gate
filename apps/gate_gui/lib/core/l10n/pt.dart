@@ -51,7 +51,7 @@ const Map<String, String> kPtCatalog = <String, String>{
   'home': 'Início',
   'profiles': 'Perfis',
   'profiles_subtitle': 'Salve cenários e gerencie contas.',
-  'proxy': 'Proxy',
+  'proxy': 'Proxy local',
   'proxy_subtitle':
       'Configure os endereços de escuta e a autenticação compartilhados do proxy.',
   'settings': 'Configurações',
@@ -59,7 +59,7 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diagnostics': 'Diagnósticos',
   'nav_home': 'Início',
   'nav_profiles': 'Perfis',
-  'nav_proxy': 'Proxy',
+  'nav_proxy': 'Proxy local',
   'nav_settings': 'Ajustes',
   'status_stream_degraded': 'A atualização do status está atrasada',
   'status_stream_degraded_body':
@@ -326,10 +326,10 @@ const Map<String, String> kPtCatalog = <String, String>{
   'always_on_vpn': 'Abrir configurações de “VPN sempre ativa”',
   'always_on_vpn_help':
       'Ative “VPN sempre ativa” e “Bloquear conexões sem VPN” para se proteger contra vazamentos depois que o aplicativo for encerrado.',
-  'per_app_proxy': 'Proxy por aplicativo',
+  'per_app_proxy': 'VPN por aplicativo',
   'per_app_proxy_off': 'Todos os aplicativos usam a VPN',
-  'per_app_proxy_on': 'Aplicando proxy a {count} aplicativos',
-  'per_app_proxy_enable': 'Aplicar proxy somente aos aplicativos selecionados',
+  'per_app_proxy_on': 'VPN em {count} aplicativos',
+  'per_app_proxy_enable': 'VPN somente nos aplicativos selecionados',
   'per_app_proxy_help':
       'Somente os aplicativos marcados usam a VPN. Aplicativos recém-instalados precisam ser marcados para usá-la.',
   'per_app_proxy_lockdown_help':

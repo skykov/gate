@@ -51,14 +51,14 @@ const Map<String, String> kFaCatalog = <String, String>{
   'home': 'خانه',
   'profiles': 'نمایه‌ها',
   'profiles_subtitle': 'سناریوها را ذخیره و حساب‌ها را مدیریت کنید.',
-  'proxy': 'پروکسی',
+  'proxy': 'پروکسی محلی',
   'proxy_subtitle': 'نشانی‌های شنود و احراز هویت مشترک پروکسی را تنظیم کنید.',
   'settings': 'تنظیمات',
   'settings_subtitle': 'تنظیمات اتصال، پروکسی و برنامه.',
   'diagnostics': 'عیب‌یابی',
   'nav_home': 'خانه',
   'nav_profiles': 'نمایه‌ها',
-  'nav_proxy': 'پروکسی',
+  'nav_proxy': 'پروکسی محلی',
   'nav_settings': 'تنظیمات',
   'status_stream_degraded': 'به‌روزرسانی وضعیت با تأخیر انجام می‌شود',
   'status_stream_degraded_body':
@@ -320,10 +320,10 @@ const Map<String, String> kFaCatalog = <String, String>{
   'always_on_vpn': 'باز کردن تنظیمات «VPN همیشه روشن»',
   'always_on_vpn_help':
       'برای جلوگیری از نشت پس از بسته شدن برنامه، «VPN همیشه روشن» و «اتصالات مسدود‌شده بدون VPN» را فعال کنید.',
-  'per_app_proxy': 'پروکسی به‌ازای برنامه',
+  'per_app_proxy': 'VPN به‌ازای برنامه',
   'per_app_proxy_off': 'همهٔ برنامه‌ها از VPN استفاده می‌کنند',
-  'per_app_proxy_on': 'تعداد برنامه‌های عبوری از پروکسی: {count}',
-  'per_app_proxy_enable': 'پروکسی فقط برای برنامه‌های انتخاب‌شده',
+  'per_app_proxy_on': 'VPN در {count} برنامه',
+  'per_app_proxy_enable': 'VPN فقط در برنامه‌های انتخاب‌شده',
   'per_app_proxy_help':
       'فقط برنامه‌های علامت‌خورده از VPN استفاده می‌کنند. برنامه‌های تازه‌نصب تا علامت نخورند از آن استفاده نمی‌کنند.',
   'per_app_proxy_lockdown_help':
