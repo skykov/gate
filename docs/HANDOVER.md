@@ -1834,6 +1834,47 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.76 - the navigation calls the local proxy and per-app VPN by their own names
+
+- The UX review found the word "Proxy" doing three jobs in one rail: the
+  Android per-app VPN row, the local HTTP/SOCKS listener page, and the route
+  action that sends an app through Gate. `apps/gate_gui/lib/core/l10n/*.dart`
+  now names the local listener "Local proxy" (zh_CN "本机代理", zh_HK/zh_TW
+  "本機代理", ja "ローカルプロキシ", ko "로컬 프록시", ru "Локальный прокси",
+  uk "Локальний проксі"; all 21 catalogues) for both `nav_proxy` and `proxy`,
+  and the Android per-app screen "Per-app VPN" (zh_CN "分应用 VPN", zh_HK
+  "按應用程式 VPN", zh_TW "個別應用程式 VPN") for `per_app_proxy`, with
+  `per_app_proxy_on` becoming "VPN in {count} apps" (zh_CN "{count} 个应用使用
+  VPN") and `per_app_proxy_enable` "VPN only in selected apps" (zh_CN "仅让选中
+  的应用使用 VPN"). `apps/gate_gui/lib/core/ux_refinements.dart` changes the
+  three Chinese route actions from "代理" to "经 Gate". Tests updated to the
+  new words: `app_test.dart`, `page_consistency_test.dart`. Guard
+  `tool/tests/test_gate_proxy_name.py` (workflow step "Proxy names") pins the
+  21 catalogues, the navigation title parity, the Chinese route action and the
+  widget expectations. Commit `fa9b160`, verify run 50552402155 passed.
+- Release: commits `fa9b160`, `3831f74` (version 1.0.76). Full build
+  50553301891 passed all four jobs (Android, Windows, Regression, Collect).
+  Artifacts: zip 30,035,449 B
+  `068b0aef7073dc80d0c9328b751917945a2454fe621a6ec4510a0ab59bab7585`,
+  apk 20,981,172 B
+  `c011343ecccf78fbdca6a0f17d6361655d083de25620d8ebf4bea848b9d64128`,
+  setup 21,364,389 B
+  `ce6bc18799fe473a49d7cca1172073405458b4067b05ffbc6197a1d7de8595d9`,
+  latest.json 792 B
+  `a3b2ee54772ad4c4b1cbed041e2e304bf8806e1d3d193653224f2c510645d3f9`,
+  notes 3,386 B
+  `7c39a2558fddce38ba58340c62449104bff5e15e87d8599ee837ba0921c0b156`.
+  GitHub release 489551298 (v1.0.76) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50553301891` with backup
+  `/srv/gate-backups/gate-1.0.76-before-50553301891`. Public read-back
+  (`_release/gate-1.0.76/public-verification.txt`, 101 lines): manifest 1.0.76
+  with 2 artifacts, zip and apk HTTP 200 with server-side sha matched the
+  host, notes `/notes/1.0.76/` 3,386 B, pool 200 (589 servers, commit
+  `680e19366adff45a04ebbad2fd6330d57b8732f8`, generated
+  2026-12-19T23:51:02.625Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Releases 1.0.46..1.0.75 stayed valid (all HTTP 200) plus anchors
+  1.0.45, 1.0.36, 1.0.10; backups kept for 1.0.58..1.0.76.
+
 ## 1.0.75 - the home chain switch explains itself and the last Android refusals get their own words
 
 - The UX review found that switching the chain on from the home page without an
