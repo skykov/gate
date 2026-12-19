@@ -1834,6 +1834,54 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.66 - a successful restore reports on the next start and the Android tests resolve Flutter artefacts
+
+- Goal round (2026-12-19): after a backup restore Gate restarts, so the screen
+  that started the restore is gone before it can say whether the restore
+  worked. `AppController.initialize` now calls `_consumeBackupRestoreResult()`
+  once (`apps/gate_gui/lib/state/app_controller.dart`), which reads the stored
+  outcome through `takeBackupRestoreResult()` and turns it into the Home
+  notice (`backup_restored`) or error (`backup_restore_failed`).
+  `restoreAppBackup` drops a stored failed outcome after reporting it so the
+  next start does not raise it twice. Tests in
+  `apps/gate_gui/test/backup_test.dart` pin both paths; guard
+  `tool/tests/test_gate_android_backup.py` pins the controller hook.
+- Build fix: the new Android unit tests (`AndroidUpdateCheckTest`,
+  `AndroidBackupTest`) resolved Flutter engine debug artefacts
+  (`io.flutter:armeabi_v7a_debug:1.0.0-69c8c61792f04cc809dfef0c910414fb9afc06cd`)
+  from Maven Central, which answered HTTP 429. Android settings now ask
+  `https://storage.googleapis.com/download.flutter.io` before the Maven mirror
+  (`apps/gate_gui/android/build.gradle.kts`); guard
+  `tool/tests/test_gate_android_repositories.py` checks the order.
+- Release: commits `6cdfb53` (fix), `ff2f773` (version 1.0.66), `25bbe89`
+  (build fix). Verify run 50410743209 passed before the bump. Full build
+  50415318018 passed all four jobs (Android 12m, Windows 21m, Regression 2m,
+  Collect). The earlier build 50411651675 was cancelled after the Android
+  unit test step failed on the Maven 429.
+  Artifacts: zip 29,975,330 B
+  `4761016b64ec6664497fcd469c221405846f8cad6f78969946eb65753f40e855`,
+  apk 20,922,684 B
+  `a9b3c45a872a9314d81521debc7e108a219fe9edbe25b958bf2df7e0ce19093e`,
+  setup 21,334,183 B
+  `b6af75466633aedde6f2020463215281a20ca012b23996c596d23de7099d18e3`,
+  latest.json 792 B
+  `8f62a6a8856cd0c16339dbed6b2a86ce3574b45b380f0807589b6b85c85c9a52`,
+  notes 3,386 B
+  `2251dd6a88364e81195e011c635c75c3969f5d3691cbe3d4cdb3312bbbf4742d`.
+  APK certificate `d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3`
+  (`C=CN,O=Gate,CN=Gate Release`). GitHub release 488639136 (v1.0.66) in
+  skykov/gate-dist. Deployed from `/tmp/gate-final-50415318018` with backup
+  `/srv/gate-backups/gate-1.0.66-before-50415318018`. Public read-back
+  (`_release/gate-1.0.66/public-verification.txt`, 19,462 B): manifest 1.0.66
+  with 2 artifacts, zip and apk HTTP 200 with server-side sha matched the
+  host, notes `/notes/1.0.66/` 3,386 B, pool 200 (566 servers, commit
+  `024dc613948f08846a8bb9d09106642735332e1c`, generated
+  2026-12-19T00:40:48.210Z), `/geo/cn.dat` 238,553 B, gate-dist.service active.
+  Older releases stayed valid through 1.0.65, 1.0.64, 1.0.63, 1.0.62, 1.0.61,
+  1.0.60, 1.0.59, 1.0.58, 1.0.57, 1.0.56, 1.0.55, 1.0.54, 1.0.53, 1.0.52,
+  1.0.51, 1.0.50, 1.0.46, 1.0.45, 1.0.36 and 1.0.10 (all HTTP 200); backups
+  kept for 1.0.58..1.0.66.
+
 ## 1.0.65 - device storage failures name the data instead of Operation failed
 
 - Goal round (2026-12-19): audit every error code the Dart UI and the Android
