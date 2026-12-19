@@ -1834,6 +1834,69 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.72 - the in-app user guide reads as a document instead of settings rows
+
+- User request (2026-12-19 evening, after the seventh round closed): "继续优化，
+  你把使用文档里的排版做好". The in-app manual
+  (`apps/gate_gui/lib/screens/user_guide_screen.dart`) was drawn with the
+  settings-list grammar. Every section went through `ContentGroup` /
+  `ContentList` (`apps/gate_gui/lib/widgets/common.dart:484-568`), so headings
+  were 13 px grey `titleSmall` captions, a hairline `Divider` sat between every
+  paragraph, list and note, body copy was 13 px, bullets were 4 px dots, step
+  numbers were plain `1.` text in a 22 px box, the definition label column was
+  a fixed 96 px (so "远端 VPN 验证" and "用当前设置更新" wrapped), and notes were
+  12 px text on a colour wash.
+- New layout: the page keeps the shared `SubPage` chrome but narrows the
+  reading column to `_guideWidth = 880` (`contentWidth: _guideWidth`) and puts
+  `GateSpace.xl` (32) between sections in a `PanelStack`. `_SectionView` renders
+  the title in `theme.textTheme.headlineSmall` (19 px display face, w600)
+  inside `Semantics(header: true)`, 12 px above the first block, and 12 px
+  between blocks. `_GuideBlock` dispatches the same sealed `_Block` data to
+  `_Para` (`bodyLarge` 14.5 px with `height: 1.7`), `_BulletsBlock` (5 px
+  primary dots, 10 px gutter, 8 px between items), `_StepsBlock` (22 px circle
+  badge with a primary 12% fill and w700 `labelMedium` number, 12 px gutter,
+  10 px between items), `_TermsBlock` and `_NoteBlock` (tone foreground
+  `tokens.caution` for warnings else `primary`, 8% fill, 22% border,
+  `GateRadii.control`, 16 px `LucideIcons.triangleAlert` / `info` icon,
+  `bodyMedium` at `height: 1.6`). `_TermsBlock` uses a `LayoutBuilder`: at
+  width below `_stackBelow = 560` the label sits over its description, above
+  it the label column is `(maxWidth * 0.24).clamp(120.0, 184.0)` with 16 px
+  gutter and w600 labels, so long labels stop wrapping on desktop. No dividers
+  remain in the manual.
+- Tests: new widget test `apps/gate_gui/test/user_guide_test.dart` (four
+  cases: headings are 19 px w600 and no `Divider` is drawn; definition rows
+  align two-column at 900 px; rows stack without overflow at 390 px; notes
+  carry the info and alert icons). New guard
+  `tool/tests/test_gate_user_guide_layout.py` (workflow step "User guide
+  reading layout") pins the width, heading face, absence of
+  `ContentGroup`/`ContentList`/`ContentSection`, the clamped label column and
+  the reading leading; `test/user_guide_test.dart` joined the Flutter
+  regression test list. Local guards 17 tests OK; l10n parity OK.
+- Release: commits `2002bca` (guide reading page), `236e31f` (version 1.0.72).
+  Verify run 50487956264 passed; full build 50488395628 passed all four jobs
+  (Regression checks, Android arm64-v8a, Windows x64, Collect artefacts).
+  Artifacts: zip 30,019,840 B
+  `6e0eb4914ff1387e25b3c3726634f71eaa548a4a0f970c5617208f9bc5759362`,
+  apk 20,967,396 B
+  `812c45c58da71f7baea5a4c03d11602e6a5963ad06973a33d9a89d004be49c61`,
+  setup 21,358,036 B
+  `697d663bac9b28e61c0e3393a0cbe693f4d6a1ab695724671575cc387d87cc7c`,
+  latest.json 792 B
+  `f569597043d07f1948b961f0951f7a7bfbb74038441194fdd5ec0ca0fa8bebe8`,
+  notes 3,386 B
+  `21f7ab6bfa7772ae6dd4a8f5d61359bb61a1545081c6f393b1a77c936c3d28ed`.
+  APK certificate `d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3`
+  (`C=CN,O=Gate,CN=Gate Release`). GitHub release 489094798 (v1.0.72) in
+  skykov/gate-dist. Deployed from `/tmp/gate-final-50488395628` with backup
+  `/srv/gate-backups/gate-1.0.72-before-50488395628`. Public read-back
+  (`_release/gate-1.0.72/public-verification.txt`, 13,024 B, 284 lines):
+  manifest 1.0.72 with 2 artifacts, zip and apk HTTP 200 with server-side sha
+  matched the host, notes `/notes/1.0.72/` 3,386 B, pool 200 (556 servers,
+  commit `cefe3ffff333eb1cb4bf4a381ea22c62d7aec81f`, generated
+  2026-12-19T13:21:02.314Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Older releases stayed valid through 1.0.71 and 1.0.70 down to
+  1.0.45, 1.0.36 and 1.0.10 (all HTTP 200); backups kept for 1.0.58..1.0.72.
+
 ## 1.0.71 - Android control requests that overlap or end mid-flight name their cause
 
 - Goal round (2026-12-19, seventh round): the Android shell rejects a second
