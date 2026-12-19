@@ -6,7 +6,9 @@ use std::{
     os::windows::ffi::OsStrExt,
     path::{Path, PathBuf},
     process::{Child, Command, Stdio},
-    ptr, thread,
+    ptr,
+    sync::atomic::{AtomicU64, Ordering},
+    thread,
     time::{Duration, SystemTime, UNIX_EPOCH},
 };
 
@@ -79,6 +81,8 @@ fn legacy_helper_names() -> [String; 3] {
 const COPY_RETRY_DELAY: Duration = Duration::from_millis(250);
 const COPY_ATTEMPTS: u32 = 120;
 const MAX_INSTALL_DEPTH: u32 = 8;
+const TEMP_DIRECTORY_ATTEMPTS: u32 = 16;
+static TEMP_DIRECTORY_SEQUENCE: AtomicU64 = AtomicU64::new(0);
 
 #[derive(Debug, Clone, Copy, ValueEnum)]
 enum Variant {
@@ -291,12 +295,7 @@ fn begin_install(
     })?;
     verify_package(helper, &arguments.package, expected, false)?;
     cleanup_stale_helpers();
-    let unique = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap_or_default()
-        .as_millis();
-    let directory = std::env::temp_dir().join(format!("GateUpdate-{parent_pid}-{unique}"));
-    fs::create_dir(&directory)?;
+    let directory = create_temp_directory(&format!("GateUpdate-{parent_pid}"))?;
     let copied_helper = directory.join("gate-update.exe");
     fs::copy(helper, &copied_helper)?;
     verify_signer_if_signed(helper, &copied_helper)?;
@@ -585,15 +584,36 @@ fn wide_string(value: &str) -> Vec<u16> {
     value.encode_utf16().chain(std::iter::once(0)).collect()
 }
 
+/// Creates a fresh private directory under the system temp folder. The name
+/// mixes the process, the clock and a counter, and a name that is already taken
+/// is skipped rather than reused: two helpers starting in the same clock tick,
+/// or a directory a crashed run left behind, must never share staging.
+fn create_temp_directory(prefix: &str) -> io::Result<PathBuf> {
+    for _ in 0..TEMP_DIRECTORY_ATTEMPTS {
+        let sequence = TEMP_DIRECTORY_SEQUENCE.fetch_add(1, Ordering::Relaxed);
+        let unique = SystemTime::now()
+            .duration_since(UNIX_EPOCH)
+            .unwrap_or_default()
+            .as_nanos();
+        let directory = std::env::temp_dir().join(format!(
+            "{prefix}-{}-{unique}-{sequence}",
+            std::process::id()
+        ));
+        match fs::create_dir(&directory) {
+            Ok(()) => return Ok(directory),
+            Err(error) if error.kind() == io::ErrorKind::AlreadyExists => continue,
+            Err(error) => return Err(error),
+        }
+    }
+    Err(io::Error::new(
+        io::ErrorKind::AlreadyExists,
+        "could not create a private temporary directory",
+    ))
+}
+
 fn install_portable(package: &Path, install_dir: &Path) -> Result<(), UpdateError> {
     let install_dir = install_dir.canonicalize()?;
-    let unique = SystemTime::now()
-        .duration_since(UNIX_EPOCH)
-        .unwrap_or_default()
-        .as_nanos();
-    let staging =
-        std::env::temp_dir().join(format!("GatePortable-{}-{unique}", std::process::id()));
-    fs::create_dir(&staging)?;
+    let staging = create_temp_directory("GatePortable")?;
     let result = install_portable_staged(package, &install_dir, &staging);
     let _ = fs::remove_dir_all(&staging);
     result
@@ -1692,13 +1712,7 @@ mod tests {
     }
 
     fn scratch_directory(name: &str) -> PathBuf {
-        let unique = SystemTime::now()
-            .duration_since(UNIX_EPOCH)
-            .unwrap_or_default()
-            .as_nanos();
-        let path = std::env::temp_dir().join(format!("{name}-{}-{unique}", std::process::id()));
-        fs::create_dir_all(&path).expect("create scratch directory");
-        path
+        create_temp_directory(name).expect("create scratch directory")
     }
 
     #[test]
@@ -1774,6 +1788,48 @@ mod tests {
 
         assert_eq!(fs::read(install.join("Gate.exe")).unwrap(), b"new-gui");
         let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn portable_installs_running_at_once_never_share_their_staging() {
+        // The test binary runs its cases on parallel threads; each portable
+        // install needs its own staging directory even when the calls land in
+        // the same clock tick.
+        let root = scratch_directory("gate-portable-concurrent");
+        let package = root.join("archive.zip");
+        write_archive(&package, &[("Gate.exe", b"new-gui")]);
+        let installs: Vec<_> = (0..8)
+            .map(|index| {
+                let install = root.join(format!("install-{index}"));
+                fs::create_dir_all(&install).expect("create install");
+                let package = package.clone();
+                thread::spawn(move || {
+                    install_portable(&package, &install).expect("install portable archive");
+                    assert_eq!(fs::read(install.join("Gate.exe")).unwrap(), b"new-gui");
+                })
+            })
+            .collect();
+        for install in installs {
+            install.join().expect("install thread");
+        }
+        let _ = fs::remove_dir_all(root);
+    }
+
+    #[test]
+    fn a_leftover_staging_directory_does_not_block_the_next_install() {
+        let first = create_temp_directory("GatePortable").expect("first staging");
+        let second = create_temp_directory("GatePortable").expect("second staging");
+        assert_ne!(first, second);
+        assert_eq!(fs::read_dir(&second).unwrap().count(), 0);
+        // Leaving the earlier directory in place must not stop a fresh one.
+        fs::write(first.join("leftover.txt"), b"old").expect("write leftover");
+        let third = create_temp_directory("GatePortable").expect("third staging");
+        assert_ne!(third, first);
+        assert_ne!(third, second);
+        assert_eq!(fs::read_dir(&third).unwrap().count(), 0);
+        for directory in [first, second, third] {
+            let _ = fs::remove_dir_all(directory);
+        }
     }
 
     #[test]
