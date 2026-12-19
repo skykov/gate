@@ -805,4 +805,6 @@ const Map<String, String> kEnCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'The Android UI closed before the license key was saved',
   'guide_title': 'User guide',
   'guide_subtitle': 'How each feature works and how to troubleshoot',
+  'home_chain_needs_exit': 'Choose an exit server first, then switch the chain on.',
+  'home_chain_source_unavailable': 'This chain source is not available here. Pick another one first.',
 };

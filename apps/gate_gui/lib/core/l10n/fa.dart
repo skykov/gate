@@ -806,4 +806,6 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'رابط Android پیش از ذخیره شدن کلید مجوز بسته شد',
   'guide_title': 'راهنمای کاربر',
   'guide_subtitle': 'نحوه کار هر قابلیت و رفع اشکال',
+  'home_chain_needs_exit': 'ابتدا یک سرور خروجی انتخاب کنید، سپس زنجیره را روشن کنید.',
+  'home_chain_source_unavailable': 'این منبع زنجیره در اینجا در دسترس نیست. ابتدا منبع دیگری انتخاب کنید.',
 };

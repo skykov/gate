@@ -754,4 +754,6 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': '라이선스 키를 저장하기 전에 Android UI가 닫혔습니다',
   'guide_title': '사용 설명서',
   'guide_subtitle': '기능별 사용 방법과 문제 해결',
+  'home_chain_needs_exit': '먼저 출구 서버를 선택한 다음 체인을 켜세요.',
+  'home_chain_source_unavailable': '이 환경에서는 이 체인 소스를 사용할 수 없습니다. 먼저 다른 소스를 선택하세요.',
 };

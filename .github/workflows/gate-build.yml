@@ -99,6 +99,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_connect_dial_color
       - name: Underlay reconnect grace
         run: python3 -m unittest tool.tests.test_gate_vpngate_underlay
+      - name: Chain hint copy
+        run: python3 -m unittest tool.tests.test_gate_chain_hint_copy
       - name: Localised strings
         run: python3 -m unittest tool.tests.test_l10n_duplicate_words
       - name: Localised keys resolve

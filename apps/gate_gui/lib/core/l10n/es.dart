@@ -828,4 +828,6 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'La interfaz de Android se cerró antes de guardar la clave de licencia',
   'guide_title': 'Manual de usuario',
   'guide_subtitle': 'Cómo funciona cada función y cómo resolver problemas',
+  'home_chain_needs_exit': 'Elige primero un servidor de salida y luego activa la cadena.',
+  'home_chain_source_unavailable': 'Esta fuente de cadena no está disponible aquí. Elige otra primero.',
 };

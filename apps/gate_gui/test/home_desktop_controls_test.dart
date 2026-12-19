@@ -624,4 +624,32 @@ void main() {
     },
     variant: TargetPlatformVariant.only(TargetPlatform.windows),
   );
+
+  testWidgets(
+    'turning the chain on without an exit explains why the chain page opens',
+    (tester) async {
+      var opened = 0;
+      final engine = _ControlsEngine();
+      final app = await _app(tester, engine, onOpen: () => opened++);
+      expect(app.activeProfile.chainEnabled, isFalse);
+      await tester.ensureVisible(_toggle('chain-proxy'));
+      await tester.tap(_toggle('chain-proxy'));
+      await tester.pumpAndSettle();
+      expect(opened, 1);
+      expect(engine.edits, isEmpty);
+      expect(
+        find.byKey(const ValueKey('home-controls-error')),
+        findsOneWidget,
+      );
+      expect(
+        find.text(app.strings.get('home_chain_needs_exit')),
+        findsOneWidget,
+      );
+      expect(
+        app.strings.get('home_chain_source_unavailable'),
+        isNotEmpty,
+      );
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.windows),
+  );
 }

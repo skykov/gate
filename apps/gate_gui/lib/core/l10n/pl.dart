@@ -820,4 +820,6 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Interfejs Androida zamknął się przed zapisaniem klucza licencyjnego',
   'guide_title': 'Podręcznik użytkownika',
   'guide_subtitle': 'Jak działa każda funkcja i jak rozwiązywać problemy',
+  'home_chain_needs_exit': 'Najpierw wybierz serwer wyjściowy, a potem włącz łańcuch.',
+  'home_chain_source_unavailable': 'To źródło łańcucha jest tu niedostępne. Najpierw wybierz inne.',
 };

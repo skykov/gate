@@ -816,4 +816,6 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Інтерфейс Android закрився до збереження ліцензійного ключа',
   'guide_title': 'Посібник користувача',
   'guide_subtitle': 'Як працює кожна функція та як усувати неполадки',
+  'home_chain_needs_exit': 'Спершу виберіть сервер виходу, потім увімкніть ланцюжок.',
+  'home_chain_source_unavailable': 'Це джерело ланцюжка тут недоступне. Спершу виберіть інше.',
 };

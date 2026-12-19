@@ -814,4 +814,6 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Интерфейс Android закрылся до сохранения ключа лицензии',
   'guide_title': 'Руководство пользователя',
   'guide_subtitle': 'Как работает каждая функция и как устранять неполадки',
+  'home_chain_needs_exit': 'Сначала выберите сервер выхода, затем включите цепочку.',
+  'home_chain_source_unavailable': 'Этот источник цепочки здесь недоступен. Сначала выберите другой.',
 };

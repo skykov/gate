@@ -805,4 +805,6 @@ const Map<String, String> kViCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Giao diện Android đã đóng trước khi khóa giấy phép được lưu',
   'guide_title': 'Hướng dẫn sử dụng',
   'guide_subtitle': 'Cách hoạt động của từng tính năng và cách khắc phục sự cố',
+  'home_chain_needs_exit': 'Hãy chọn máy chủ đầu ra trước, rồi bật chuỗi.',
+  'home_chain_source_unavailable': 'Nguồn chuỗi này không khả dụng ở đây. Hãy chọn nguồn khác trước.',
 };

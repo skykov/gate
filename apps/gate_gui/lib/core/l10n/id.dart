@@ -809,4 +809,6 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Antarmuka Android ditutup sebelum kunci lisensi disimpan',
   'guide_title': 'Panduan pengguna',
   'guide_subtitle': 'Cara setiap fitur bekerja dan cara mengatasinya',
+  'home_chain_needs_exit': 'Pilih server keluar terlebih dahulu, lalu aktifkan rantai.',
+  'home_chain_source_unavailable': 'Sumber rantai ini tidak tersedia di sini. Pilih sumber lain terlebih dahulu.',
 };

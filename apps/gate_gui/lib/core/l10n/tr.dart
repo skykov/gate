@@ -813,4 +813,6 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Lisans anahtarı kaydedilmeden önce Android arayüzü kapandı',
   'guide_title': 'Kullanım kılavuzu',
   'guide_subtitle': 'Her özelliğin nasıl çalıştığı ve sorunların nasıl giderileceği',
+  'home_chain_needs_exit': 'Önce bir çıkış sunucusu seçin, ardından zinciri açın.',
+  'home_chain_source_unavailable': 'Bu zincir kaynağı burada kullanılamıyor. Önce başka bir kaynak seçin.',
 };

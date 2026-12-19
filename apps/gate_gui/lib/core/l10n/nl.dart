@@ -819,4 +819,6 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'De Android-interface sloot voordat de licentiesleutel was opgeslagen',
   'guide_title': 'Gebruikershandleiding',
   'guide_subtitle': 'Hoe elke functie werkt en hoe je problemen oplost',
+  'home_chain_needs_exit': 'Kies eerst een uitgangsserver en schakel daarna de keten in.',
+  'home_chain_source_unavailable': 'Deze ketenbron is hier niet beschikbaar. Kies eerst een andere.',
 };

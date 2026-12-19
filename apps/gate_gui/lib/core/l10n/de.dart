@@ -827,4 +827,6 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Die Android-Oberfläche wurde geschlossen, bevor der Lizenzschlüssel gespeichert wurde',
   'guide_title': 'Benutzerhandbuch',
   'guide_subtitle': 'Wie jede Funktion funktioniert und wie Sie Probleme beheben',
+  'home_chain_needs_exit': 'Waehle zuerst einen Ausgangsserver und schalte dann die Kette ein.',
+  'home_chain_source_unavailable': 'Diese Kettenquelle ist hier nicht verfuegbar. Waehle zuerst eine andere.',
 };

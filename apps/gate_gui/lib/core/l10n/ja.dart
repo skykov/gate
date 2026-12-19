@@ -756,4 +756,6 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'ライセンスキーを保存する前に Android の UI が閉じました',
   'guide_title': '使い方ガイド',
   'guide_subtitle': '各機能の操作方法とトラブルシューティング',
+  'home_chain_needs_exit': '先に出口サーバーを選んでから、チェーンをオンにしてください。',
+  'home_chain_source_unavailable': 'この環境ではこのチェーン接続元を利用できません。先に別の接続元を選んでください。',
 };

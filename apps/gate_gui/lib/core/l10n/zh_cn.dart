@@ -721,4 +721,6 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Android 界面已关闭，许可证密钥尚未保存',
   'guide_title': '使用文档',
   'guide_subtitle': '每个功能的操作方式与排障思路',
+  'home_chain_needs_exit': '请先选择出口服务器，再打开链式代理。',
+  'home_chain_source_unavailable': '当前环境不支持这个链式代理来源，请先更换来源。',
 };

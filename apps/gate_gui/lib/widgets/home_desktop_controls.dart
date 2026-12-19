@@ -205,6 +205,14 @@ class _HomeDesktopControlsState extends State<HomeDesktopControls> {
     if (enabled &&
         (!selected ||
             !ChainSourcePicker.available(app.engineCapabilities, source))) {
+      // Say why the shortcut is sending the user to the chain page instead of
+      // leaving a silent jump.
+      setState(() {
+        _saveFailure = app.strings.get(
+          selected ? 'home_chain_source_unavailable' : 'home_chain_needs_exit',
+        );
+        _fallbackSettingsState = app.networkSettings.state;
+      });
       widget.onOpenChainProxy();
       return;
     }

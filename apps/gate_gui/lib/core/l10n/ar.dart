@@ -792,4 +792,6 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'أُغلقت واجهة Android قبل حفظ مفتاح الترخيص',
   'guide_title': 'دليل المستخدم',
   'guide_subtitle': 'كيفية عمل كل ميزة وكيفية استكشاف المشكلات',
+  'home_chain_needs_exit': 'اختر خادم خروج أولاً، ثم شغّل السلسلة.',
+  'home_chain_source_unavailable': 'مصدر السلسلة هذا غير متاح هنا. اختر مصدراً آخر أولاً.',
 };

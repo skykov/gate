@@ -829,4 +829,6 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'L’interfaccia Android si è chiusa prima del salvataggio della chiave di licenza',
   'guide_title': 'Guida utente',
   'guide_subtitle': 'Come funziona ogni funzione e come risolvere i problemi',
+  'home_chain_needs_exit': 'Scegli prima un server di uscita, poi attiva la catena.',
+  'home_chain_source_unavailable': 'Questa sorgente della catena non è disponibile qui. Scegline un\'altra prima.',
 };

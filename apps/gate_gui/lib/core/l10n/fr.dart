@@ -830,4 +830,6 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'L’interface Android s’est fermée avant l’enregistrement de la clé de licence',
   'guide_title': 'Guide d’utilisation',
   'guide_subtitle': 'Comment fonctionne chaque fonction et comment dépanner',
+  'home_chain_needs_exit': 'Choisissez d\'abord un serveur de sortie, puis activez le chaînage.',
+  'home_chain_source_unavailable': 'Cette source de chaînage n\'est pas disponible ici. Choisissez-en une autre d\'abord.',
 };

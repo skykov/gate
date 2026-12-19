@@ -798,4 +798,6 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'อินเทอร์เฟซ Android ปิดก่อนที่คีย์ไลเซนส์จะถูกบันทึก',
   'guide_title': 'คู่มือผู้ใช้',
   'guide_subtitle': 'วิธีใช้งานแต่ละฟีเจอร์และการแก้ไขปัญหา',
+  'home_chain_needs_exit': 'เลือกเซิร์ฟเวอร์ทางออกก่อน แล้วจึงเปิดใช้เชน',
+  'home_chain_source_unavailable': 'แหล่งเชนนี้ใช้ไม่ได้ในสภาพแวดล้อมนี้ กรุณาเลือกแหล่งอื่นก่อน',
 };
