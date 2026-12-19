@@ -1834,6 +1834,65 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.67 - an Android backup can be sealed with a password
+
+- Goal round (2026-12-19, third round): an Android backup is a plain JSON file
+  holding every profile, policy file and protected identity, so a copy kept in
+  cloud storage or on a shared drive was readable by anyone. Export now offers
+  an optional password: a backup saved with one is sealed with
+  PBKDF2-HMAC-SHA256 (210,000 iterations, 16-byte salt) and AES-256-GCM
+  (12-byte IV, AAD `gate-backup-encrypted|1|pbkdf2-hmac-sha256|<iterations>`)
+  into a `gate-backup-encrypted` v1 envelope
+  (`apps/gate_gui/android/app/src/main/kotlin/xyz/gate/vpn/BackupCipher.kt`).
+  Passwords must be 8-128 characters; the plain archive buffer is zeroed
+  after sealing (`AndroidBackup.export` rejects a weak password before the
+  save dialog opens). A backup saved without a password keeps the 1.0.63
+  format, so older builds still read it.
+- Importing a sealed file asks for its password without picking the file
+  again: `MainActivity.finishBackupImport` keeps the picked bytes in
+  `pendingEncryptedBackup` and answers `BACKUP_PASSWORD_REQUIRED`;
+  `pickBackupOrUnlock` retries the staged password against those bytes. A
+  wrong password answers `BACKUP_PASSWORD_WRONG` and keeps the dialog open;
+  cancelling drops the picked file through `discardBackup`. Dart mirrors this
+  with `BackupClient.exportBackup({String? password})` and
+  `BackupClient.importBackup({String? password})`, an export password dialog
+  and an unlock dialog in `apps/gate_gui/lib/screens/backup_screen.dart`.
+  Three new codes (`BACKUP_PASSWORD_REQUIRED`, `BACKUP_PASSWORD_WRONG`,
+  `BACKUP_PASSWORD_WEAK`) have `diag_fail_*` copy, remediation keys and
+  translations in all 21 locales.
+- Tests: five new JVM tests in `AndroidBackupTest.kt` (round trip, wrong
+  password, missing password, KDF header authentication, unknown cipher,
+  short password, length bounds); four Flutter widget tests in
+  `apps/gate_gui/test/backup_test.dart`; guard
+  `tool/tests/test_gate_android_backup.py` pins the cipher constants, the
+  channel flow and the copy. Local guards 30 tests OK.
+- Release: commits `083b4be` (feature), `db7eb7a` (version 1.0.67). Verify run
+  50427674607 passed. Full build 50428334706 passed all four jobs (Regression
+  2m24s, Android arm64-v8a 8m37s, Windows x64 32m17s, Collect 14s). Artifacts: zip
+  29,989,219 B
+  `7dadfb65bb37cccfe24477babee97fc361392fda27811cb8d5457f13e29b3d3d`,
+  apk 20,939,508 B
+  `41964fed5a578845751d7ec0a972da92708def7cf376b14951845eda707c50d1`,
+  setup 21,344,516 B
+  `4e8424b9a557acfee303c67fa7fd3369bc1825771002375600a18576265d9cd6`,
+  latest.json 792 B
+  `f9265704a85a575a7b15a5ce8995377df6c88fd0e9b298c9c8cabe866ef07b7c`,
+  notes 3,386 B
+  `a69e2956243607245622647d054fa133c6a96b6d0a61daddd9e8627afee5591a`.
+  APK certificate `d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3`
+  (`C=CN,O=Gate,CN=Gate Release`). GitHub release 488707158 (v1.0.67) in
+  skykov/gate-dist. Deployed from `/tmp/gate-final-50428334706` with backup
+  `/srv/gate-backups/gate-1.0.67-before-50428334706`. Public read-back
+  (`_release/gate-1.0.67/public-verification.txt`, 10,313 B, 216 lines):
+  manifest 1.0.67 with 2 artifacts, zip and apk HTTP 200 with server-side sha
+  matched the host, notes `/notes/1.0.67/` 3,386 B, pool 200 (565 servers,
+  commit `1af5dc4233243af874599dd3779e1719c2c9d29c`, generated
+  2026-12-19T02:40:58.326Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Older releases stayed valid through 1.0.66, 1.0.65, 1.0.64, 1.0.63,
+  1.0.62, 1.0.61, 1.0.60, 1.0.59, 1.0.58, 1.0.57, 1.0.56, 1.0.55, 1.0.54,
+  1.0.53, 1.0.52, 1.0.51, 1.0.50, 1.0.46, 1.0.45, 1.0.36 and 1.0.10 (all HTTP
+  200); backups kept for 1.0.58..1.0.67.
+
 ## 1.0.66 - a successful restore reports on the next start and the Android tests resolve Flutter artefacts
 
 - Goal round (2026-12-19): after a backup restore Gate restarts, so the screen
