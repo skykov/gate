@@ -808,4 +808,10 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Використовуйте пароль щонайменше з 8 символів або збережіть копію без пароля.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate не вдалося вибрати місце для збереження діагностичного пакета',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Інший експорт діагностичного пакета вже очікує на місце збереження',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Від’єднання вже виконується',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Зміна налаштувань уже застосовується',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'Очищення всіх локальних даних уже виконується',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'Інтерфейс Android закрився до очищення локальних даних',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Інший експорт ліцензійного ключа вже очікує місце збереження',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Інтерфейс Android закрився до збереження ліцензійного ключа',
 };

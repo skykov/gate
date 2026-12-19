@@ -812,4 +812,10 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Użyj hasła z co najmniej 8 znakami albo zapisz kopię bez hasła.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate nie zdołał wybrać miejsca zapisania pakietu diagnostycznego',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Inny eksport diagnostyczny już czeka na miejsce docelowe',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Rozłączanie już trwa',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Zmiana ustawień już trwa',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'Usuwanie wszystkich danych lokalnych już trwa',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'Interfejs Androida zamknął się przed usunięciem danych lokalnych',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Inny eksport klucza licencyjnego już czeka na miejsce docelowe',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Interfejs Androida zamknął się przed zapisaniem klucza licencyjnego',
 };

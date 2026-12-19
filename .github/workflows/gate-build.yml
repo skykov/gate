@@ -89,6 +89,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_subscription_copy
       - name: Scene failure copy
         run: python3 -m unittest tool.tests.test_gate_scenario_copy
+      - name: Control request copy
+        run: python3 -m unittest tool.tests.test_gate_control_copy
       - name: Update staging directories
         run: python3 -m unittest tool.tests.test_gate_update_staging
       - name: Localised strings

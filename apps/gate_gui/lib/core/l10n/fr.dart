@@ -822,4 +822,10 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Utilisez un mot de passe d’au moins 8 caractères, ou enregistrez la sauvegarde sans mot de passe.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate n’a pas pu choisir où enregistrer l’archive de diagnostic',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Une autre exportation de l’archive de diagnostic attend déjà une destination',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Une déconnexion est déjà en cours',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Une modification des paramètres est déjà en cours',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'L’effacement de toutes les données locales est déjà en cours',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'L’interface Android s’est fermée avant l’effacement des données locales',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Une autre exportation de la clé de licence attend déjà une destination',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'L’interface Android s’est fermée avant l’enregistrement de la clé de licence',
 };

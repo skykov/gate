@@ -746,4 +746,10 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diag_fix_choose_backup_password': '8자 이상의 비밀번호를 사용하거나 비밀번호 없이 백업을 저장하세요.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate가 진단 번들의 저장 위치를 고르지 못했습니다',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': '다른 진단 내보내기가 이미 저장 위치를 기다리고 있습니다',
+  'diag_fail_DISCONNECT_IN_PROGRESS': '이미 연결을 끊는 중입니다',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': '이미 설정 변경을 적용하는 중입니다',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': '이미 모든 로컬 데이터를 지우는 중입니다',
+  'diag_fail_CLEAR_ALL_CANCELLED': '로컬 데이터를 지우기 전에 Android UI가 닫혔습니다',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': '다른 라이선스 키 내보내기가 이미 저장 위치를 기다리고 있습니다',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': '라이선스 키를 저장하기 전에 Android UI가 닫혔습니다',
 };

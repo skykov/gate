@@ -821,4 +821,10 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Usa una password di almeno 8 caratteri oppure salva il backup senza password.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate non è riuscito a scegliere dove salvare il pacchetto diagnostico',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Un’altra esportazione del pacchetto diagnostico è già in attesa di una destinazione',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Una disconnessione è già in corso',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Una modifica delle impostazioni è già in corso',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'La cancellazione di tutti i dati locali è già in corso',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'L’interfaccia Android si è chiusa prima della cancellazione dei dati locali',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Un’altra esportazione della chiave di licenza è già in attesa di una destinazione',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'L’interfaccia Android si è chiusa prima del salvataggio della chiave di licenza',
 };

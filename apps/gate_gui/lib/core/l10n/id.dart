@@ -801,4 +801,10 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Gunakan kata sandi minimal 8 karakter, atau simpan cadangan tanpa kata sandi.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate tidak dapat memilih tempat menyimpan bundel diagnostik',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Ekspor diagnostik lain sudah menunggu tujuan',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Pemutusan sambungan sudah berlangsung',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Perubahan setelan sudah diterapkan',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'Penghapusan semua data lokal sudah berlangsung',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'Antarmuka Android ditutup sebelum data lokal dihapus',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Ekspor kunci lisensi lain sudah menunggu tujuan',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Antarmuka Android ditutup sebelum kunci lisensi disimpan',
 };

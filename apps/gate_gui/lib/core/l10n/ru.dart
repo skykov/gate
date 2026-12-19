@@ -806,4 +806,10 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Используйте пароль не короче 8 символов или сохраните копию без пароля.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate не удалось выбрать место для сохранения диагностического пакета',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Другой экспорт диагностического пакета уже ожидает место сохранения',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Отключение уже выполняется',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Изменение настроек уже применяется',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'Очистка всех локальных данных уже выполняется',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'Интерфейс Android закрылся до очистки локальных данных',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Другой экспорт ключа лицензии уже ожидает место сохранения',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Интерфейс Android закрылся до сохранения ключа лицензии',
 };

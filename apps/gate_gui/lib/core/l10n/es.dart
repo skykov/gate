@@ -820,4 +820,10 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Usa una contraseña de al menos 8 caracteres o guarda la copia sin contraseña.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate no pudo elegir dónde guardar el paquete de diagnóstico',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Otra exportación del paquete de diagnóstico ya está esperando un destino',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Ya se está desconectando',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Ya se está aplicando un cambio de configuración',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'Ya se están borrando todos los datos locales',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'La interfaz de Android se cerró antes de borrar los datos locales',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Otra exportación de la clave de licencia ya está esperando un destino',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'La interfaz de Android se cerró antes de guardar la clave de licencia',
 };

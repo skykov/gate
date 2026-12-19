@@ -748,4 +748,10 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diag_fix_choose_backup_password': '8 文字以上のパスワードを使うか、パスワードなしでバックアップを保存してください。',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate は診断バンドルの保存先を選べませんでした',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': '別の診断エクスポートがすでに保存先を待っています',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'すでに切断処理中です',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'すでに設定変更を適用中です',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'すでにすべてのローカルデータを消去中です',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'ローカルデータを消去する前に Android の UI が閉じました',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': '別のライセンスキーのエクスポートがすでに保存先を待っています',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'ライセンスキーを保存する前に Android の UI が閉じました',
 };

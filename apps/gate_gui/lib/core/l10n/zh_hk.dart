@@ -716,4 +716,10 @@ const Map<String, String> kZhHkCatalog = <String, String>{
   'diag_fix_choose_backup_password': '請使用至少 8 個字元的密碼，或不設密碼儲存備份。',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate 未能選定診斷套件的儲存位置',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': '另一個診斷匯出正在等待儲存位置',
+  'diag_fail_DISCONNECT_IN_PROGRESS': '已在中斷連線',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': '已在套用設定變更',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': '已在清除全部本機資料',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'Android 介面已關閉，本機資料尚未清除',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': '另一個授權金鑰匯出正在等待儲存位置',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Android 介面已關閉，授權金鑰尚未儲存',
 };

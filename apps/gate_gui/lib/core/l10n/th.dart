@@ -790,4 +790,10 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'ใช้รหัสผ่านที่มีอย่างน้อย 8 ตัวอักษร หรือบันทึกไฟล์สำรองโดยไม่ตั้งรหัสผ่าน',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate เลือกตำแหน่งที่จะบันทึกชุดข้อมูลวินิจฉัยไม่ได้',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'มีการส่งออกชุดข้อมูลวินิจฉัยอีกรายการกำลังรอตำแหน่งบันทึกอยู่แล้ว',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'กำลังตัดการเชื่อมต่ออยู่แล้ว',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'กำลังใช้การเปลี่ยนแปลงการตั้งค่าอยู่แล้ว',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'กำลังล้างข้อมูลในเครื่องทั้งหมดอยู่แล้ว',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'อินเทอร์เฟซ Android ปิดก่อนที่ข้อมูลในเครื่องจะถูกล้าง',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'การส่งออกคีย์ไลเซนส์อีกรายการกำลังรอปลายทางอยู่แล้ว',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'อินเทอร์เฟซ Android ปิดก่อนที่คีย์ไลเซนส์จะถูกบันทึก',
 };

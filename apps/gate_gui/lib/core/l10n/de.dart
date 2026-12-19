@@ -819,4 +819,10 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Verwende ein Passwort mit mindestens 8 Zeichen oder speichere die Sicherung ohne Passwort.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate konnte nicht wählen, wohin das Diagnosepaket gespeichert wird',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Ein weiterer Diagnoseexport wartet bereits auf ein Ziel',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Eine Trennung läuft bereits',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Eine Einstellungsänderung läuft bereits',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'Das Löschen aller lokalen Daten läuft bereits',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'Die Android-Oberfläche wurde geschlossen, bevor die lokalen Daten gelöscht wurden',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Ein weiterer Lizenzschlüssel-Export wartet bereits auf ein Ziel',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Die Android-Oberfläche wurde geschlossen, bevor der Lizenzschlüssel gespeichert wurde',
 };

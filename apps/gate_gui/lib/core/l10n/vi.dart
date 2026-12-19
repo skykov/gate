@@ -797,4 +797,10 @@ const Map<String, String> kViCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Dùng mật khẩu có ít nhất 8 ký tự, hoặc lưu bản sao lưu không có mật khẩu.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate không chọn được nơi lưu gói chẩn đoán',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Một lần xuất gói chẩn đoán khác đang chờ nơi lưu',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Đang ngắt kết nối',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Đang áp dụng thay đổi cài đặt',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'Đang xóa toàn bộ dữ liệu cục bộ',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'Giao diện Android đã đóng trước khi dữ liệu cục bộ được xóa',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Một lần xuất khóa giấy phép khác đang chờ vị trí lưu',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Giao diện Android đã đóng trước khi khóa giấy phép được lưu',
 };

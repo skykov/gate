@@ -784,4 +784,10 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'استخدم كلمة مرور من 8 أحرف على الأقل، أو احفظ النسخة بدون كلمة مرور.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'تعذّر على Gate اختيار مكان لحفظ حزمة التشخيص',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'هناك تصدير تشخيصي آخر ينتظر وجهة بالفعل',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'يجري بالفعل فصل الاتصال',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'يجري بالفعل تطبيق تغيير الإعدادات',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'يجري بالفعل مسح جميع البيانات المحلية',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'أُغلقت واجهة Android قبل مسح البيانات المحلية',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'هناك تصدير آخر لمفتاح الترخيص ينتظر وجهة بالفعل',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'أُغلقت واجهة Android قبل حفظ مفتاح الترخيص',
 };

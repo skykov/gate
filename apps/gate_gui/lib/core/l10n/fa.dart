@@ -798,4 +798,10 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'از گذرواژه‌ای با حداقل 8 نویسه استفاده کنید یا پشتیبان را بدون گذرواژه ذخیره کنید.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate نتوانست مکانی برای ذخیرهٔ بستهٔ تشخیص انتخاب کند',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'یک خروجی تشخیصی دیگر از پیش در انتظار مقصد است',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'قطع اتصال از پیش در حال انجام است',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'تغییر تنظیمات از پیش در حال اعمال است',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'پاک‌سازی همهٔ داده‌های محلی از پیش در حال انجام است',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'رابط Android پیش از پاک شدن داده‌های محلی بسته شد',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'خروجی دیگر کلید مجوز از پیش در انتظار مقصد است',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'رابط Android پیش از ذخیره شدن کلید مجوز بسته شد',
 };

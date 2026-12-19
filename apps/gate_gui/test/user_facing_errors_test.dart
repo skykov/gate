@@ -976,6 +976,39 @@ void main() {
     }
   });
 
+  test('Android control requests that overlap or close say so', () {
+    // The Android shell rejects a second control request while one is still
+    // running and reports a UI that closed mid-request. Without catalogue
+    // titles all of these reached the banner as operation_failed.
+    const remedies = <String, String>{
+      'DISCONNECT_IN_PROGRESS': 'diag_fix_retry',
+      'RECONFIGURE_IN_PROGRESS': 'diag_fix_retry',
+      'CLEAR_ALL_IN_PROGRESS': 'diag_fix_retry',
+      'CLEAR_ALL_CANCELLED': 'diag_fix_retry',
+      'SENSITIVE_OUTPUT_IN_PROGRESS': 'diag_fix_retry',
+      'SENSITIVE_OUTPUT_CANCELLED': 'diag_fix_retry',
+    };
+    for (final id in kCatalogs.keys) {
+      final strings = _catalogStrings(id);
+      for (final entry in remedies.entries) {
+        expect(
+          userFacingFailure(strings, code: entry.key),
+          '${strings.get('diag_fail_${entry.key}')}\n'
+          '${strings.get(entry.value)}',
+          reason: '$id/${entry.key}',
+        );
+      }
+      // Android's diagnostics coordinator sends the plural spelling while the
+      // catalogue entry is singular.
+      expect(
+        userFacingFailure(strings, code: 'DIAGNOSTICS_CANCELLED'),
+        '${strings.get('diag_fail_DIAGNOSTIC_CANCELLED')}\n'
+        '${strings.get('diag_fix_none')}',
+        reason: '$id/DIAGNOSTICS_CANCELLED',
+      );
+    }
+  });
+
   test('scene failures name a busy store, a stale scene and a lost one', () {
     const labels = <String, String>{
       'SCENARIO_BUSY': 'scenario_busy',

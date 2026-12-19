@@ -324,6 +324,15 @@ String userFacingFailure(
         'PROFILE_STORE_FAILED' ||
         'PER_APP_STORE_FAILED' => 'diag_fix_check_app_data',
         'CHAIN_FILE_READ_FAILED' => 'diag_fix_choose_chain_file',
+        // The Android shell rejected one control request because another was
+        // still running, or its UI closed before the request finished: none of
+        // these need anything beyond trying again.
+        'DISCONNECT_IN_PROGRESS' ||
+        'RECONFIGURE_IN_PROGRESS' ||
+        'CLEAR_ALL_IN_PROGRESS' ||
+        'CLEAR_ALL_CANCELLED' ||
+        'SENSITIVE_OUTPUT_IN_PROGRESS' ||
+        'SENSITIVE_OUTPUT_CANCELLED' => 'diag_fix_retry',
         _ => 'diag_fix_default',
       };
       return '$title\n${strings.get(remediation)}';

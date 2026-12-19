@@ -812,4 +812,10 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Use uma senha com pelo menos 8 caracteres ou guarde a cópia sem senha.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'O Gate não conseguiu escolher onde salvar o pacote de diagnóstico',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Outra exportação do pacote de diagnóstico já está à espera de um destino',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Já está a desligar',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Já está a aplicar uma alteração de definições',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'Já está a apagar todos os dados locais',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'A interface do Android fechou antes de os dados locais serem apagados',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Outra exportação da chave de licença já está à espera de um destino',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'A interface do Android fechou antes de a chave de licença ser guardada',
 };

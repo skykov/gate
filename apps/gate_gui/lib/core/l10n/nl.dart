@@ -811,4 +811,10 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Gebruik een wachtwoord van minstens 8 tekens, of sla de back-up op zonder wachtwoord.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate kon niet kiezen waar de diagnostische bundel wordt opgeslagen',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Een andere diagnostische export wacht al op een bestemming',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Er wordt al een verbinding verbroken',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Er wordt al een instellingswijziging toegepast',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'Alle lokale gegevens worden al gewist',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'De Android-interface sloot voordat de lokale gegevens waren gewist',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Een andere export van de licentiesleutel wacht al op een bestemming',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'De Android-interface sloot voordat de licentiesleutel was opgeslagen',
 };

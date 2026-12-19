@@ -805,4 +805,10 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'En az 8 karakterli bir parola kullanın ya da yedeği parolasız kaydedin.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate tanılama paketinin kaydedileceği yeri seçemedi',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Başka bir tanılama dışa aktarımı zaten bir hedef bekliyor',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'Zaten bir bağlantı kesme işlemi sürüyor',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'Zaten bir ayar değişikliği uygulanıyor',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'Zaten tüm yerel veriler temizleniyor',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'Yerel veriler temizlenmeden önce Android arayüzü kapandı',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Başka bir lisans anahtarı dışa aktarımı zaten bir hedef bekliyor',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Lisans anahtarı kaydedilmeden önce Android arayüzü kapandı',
 };

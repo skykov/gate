@@ -45,6 +45,9 @@ const Map<String, String> _engineCodeAliases = {
   // The Android diagnostics coordinator sends the plural spelling while the
   // catalogue entry is singular. Both name one expired diagnostic session.
   'DIAGNOSTICS_SESSION_MISMATCH': 'DIAGNOSTIC_SESSION_MISMATCH',
+  // The Android shell reports a UI that closed mid-export with the plural
+  // spelling while the catalogue entry is singular.
+  'DIAGNOSTICS_CANCELLED': 'DIAGNOSTIC_CANCELLED',
 };
 
 /// Names the catalogue entry for a configuration the engine refused to boot

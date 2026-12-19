@@ -797,4 +797,10 @@ const Map<String, String> kEnCatalog = <String, String>{
   'diag_fix_choose_backup_password': 'Use a password with at least 8 characters, or save the backup without a password.',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate could not choose where to save the diagnostic bundle',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Another diagnostic export is already waiting for a destination',
+  'diag_fail_DISCONNECT_IN_PROGRESS': 'A disconnect is already in progress',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': 'A settings change is already in progress',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': 'Clearing all local data is already in progress',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'The Android UI closed before local data was cleared',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Another license-key export is already waiting for a destination',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'The Android UI closed before the license key was saved',
 };

@@ -713,4 +713,10 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   'diag_fix_choose_backup_password': '请使用至少 8 个字符的密码，或不设密码保存备份。',
   'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate 未能选定诊断包的保存位置',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': '另一个诊断导出正在等待保存位置',
+  'diag_fail_DISCONNECT_IN_PROGRESS': '已在断开连接',
+  'diag_fail_RECONFIGURE_IN_PROGRESS': '已在应用设置更改',
+  'diag_fail_CLEAR_ALL_IN_PROGRESS': '已在清除全部本地数据',
+  'diag_fail_CLEAR_ALL_CANCELLED': 'Android 界面已关闭，本地数据尚未清除',
+  'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': '另一个许可证密钥导出正在等待保存位置',
+  'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Android 界面已关闭，许可证密钥尚未保存',
 };
