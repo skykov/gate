@@ -104,6 +104,14 @@ const kScenarioEn = <String, String>{
   'scenario_saving': 'Saving scene…',
   'scenario_discard_title': 'Discard unsaved scene changes?',
   'scenario_discard_body': 'Unsaved changes to this scene will be lost.',
+  'scenario_busy': "Another scene change is still being saved. Try again shortly.",
+  'scenario_stale_revision': "This scene changed before your edit was saved. Refresh Scenes and try again.",
+  'scenario_preview_stale': "The scene changed after this preview was opened. Review it again before applying.",
+  'scenario_not_found': "This scene no longer exists. Refresh the list.",
+  'scenario_storage_failed': "Gate could not save your scenes on this device.",
+  'scenario_operation_reused': "That scene change was already submitted. Refresh Scenes before trying again.",
+  'scenario_restore_unavailable': "The previous settings could not be restored. Review the scene and apply it again.",
+  'scenario_query_failed': "Gate could not load your scenes. Try again shortly.",
 };
 
 const kScenarioZhCn = <String, String>{
@@ -189,6 +197,14 @@ const kScenarioZhCn = <String, String>{
   'scenario_saving': '正在保存场景…',
   'scenario_discard_title': '放弃未保存的场景修改？',
   'scenario_discard_body': '此场景尚未保存的修改将丢失。',
+  'scenario_busy': "另一项场景更改仍在保存中，请稍后再试。",
+  'scenario_stale_revision': "保存前该场景已被修改，请刷新场景后重试。",
+  'scenario_preview_stale': "打开此预览后场景已发生变化，请重新查看后再应用。",
+  'scenario_not_found': "该场景已不存在，请刷新列表。",
+  'scenario_storage_failed': "Gate 未能在此设备上保存场景。",
+  'scenario_operation_reused': "该场景更改已提交，请先刷新场景再重试。",
+  'scenario_restore_unavailable': "未能恢复之前的设置，请重新查看并应用该场景。",
+  'scenario_query_failed': "Gate 未能加载场景，请稍后再试。",
 };
 
 const kScenarioCatalogs = <String, Map<String, String>>{

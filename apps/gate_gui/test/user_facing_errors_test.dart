@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:gate/core/app_strings.dart';
 import 'package:gate/core/engine_code_aliases.dart';
 import 'package:gate/core/l10n/catalogs.dart';
+import 'package:gate/core/scenario_errors.dart';
 import 'package:gate/core/user_facing_errors.dart';
 import 'package:gate/models/app_models.dart';
 import 'package:gate/screens/proxy_screen.dart';
@@ -960,7 +961,11 @@ void main() {
       final unavailable = strings.get('sub_err_unavailable');
       for (final item in labels.entries) {
         final label = strings.subscriptionErrorLabel(item.key);
-        expect(label, strings.get(item.value), reason: '${entry.key}/${item.key}');
+        expect(
+          label,
+          strings.get(item.value),
+          reason: '${entry.key}/${item.key}',
+        );
         expect(label, isNot(unavailable), reason: '${entry.key}/${item.key}');
       }
       expect(
@@ -968,6 +973,34 @@ void main() {
         unavailable,
         reason: entry.key,
       );
+    }
+  });
+
+  test('scene failures name a busy store, a stale scene and a lost one', () {
+    const labels = <String, String>{
+      'SCENARIO_BUSY': 'scenario_busy',
+      'SCENARIO_STALE_REVISION': 'scenario_stale_revision',
+      'SCENARIO_PREVIEW_STALE': 'scenario_preview_stale',
+      'SCENARIO_NOT_FOUND': 'scenario_not_found',
+      'SCENARIO_STORAGE_UNAVAILABLE': 'scenario_storage_failed',
+      'SCENARIO_SAVE_FAILED': 'scenario_storage_failed',
+      'SCENARIO_OPERATION_REUSED': 'scenario_operation_reused',
+      'SCENARIO_RESTORE_UNAVAILABLE': 'scenario_restore_unavailable',
+      'SCENARIO_QUERY_FAILED': 'scenario_query_failed',
+      'SCENARIO_INVALID_NAME': 'scenario_validation_name',
+    };
+    for (final entry in kCatalogs.entries) {
+      final strings = _catalogStrings(entry.key);
+      final fallback = strings.get('scenario_save_failed');
+      for (final item in labels.entries) {
+        final label = strings.get(scenarioErrorKey(item.key));
+        expect(
+          label,
+          strings.get(item.value),
+          reason: '${entry.key}/${item.key}',
+        );
+        expect(label, isNot(fallback), reason: '${entry.key}/${item.key}');
+      }
     }
   });
 }

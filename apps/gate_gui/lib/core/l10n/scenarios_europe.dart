@@ -86,6 +86,14 @@ const kScenarioJa = <String, String>{
   'scenario_saving': 'シーンを保存しています…',
   'scenario_discard_title': 'シーンの未保存の変更を破棄しますか？',
   'scenario_discard_body': 'このシーンの未保存の変更は失われます。',
+  'scenario_busy': "別のシーン変更を保存中です。しばらくしてからもう一度お試しください。",
+  'scenario_stale_revision': "編集内容が保存される前にこのシーンは変更されました。シーンを更新してからもう一度お試しください。",
+  'scenario_preview_stale': "このプレビューを開いた後にシーンが変更されました。適用する前に再度確認してください。",
+  'scenario_not_found': "このシーンは存在しません。リストを更新してください。",
+  'scenario_storage_failed': "Gate はこの端末にシーンを保存できませんでした。",
+  'scenario_operation_reused': "そのシーン変更はすでに送信されています。シーンを更新してからもう一度お試しください。",
+  'scenario_restore_unavailable': "前の設定に戻せませんでした。シーンを確認してからもう一度適用してください。",
+  'scenario_query_failed': "Gate はシーンを読み込めませんでした。しばらくしてからもう一度お試しください。",
 };
 
 const kScenarioKo = <String, String>{
@@ -177,6 +185,14 @@ const kScenarioKo = <String, String>{
   'scenario_saving': '시나리오 저장 중…',
   'scenario_discard_title': '저장하지 않은 시나리오 변경 사항을 취소할까요?',
   'scenario_discard_body': '이 시나리오의 저장하지 않은 변경 사항은 사라집니다.',
+  'scenario_busy': "다른 시나리오 변경 사항을 저장하는 중입니다. 잠시 후 다시 시도하세요.",
+  'scenario_stale_revision': "편집 내용이 저장되기 전에 이 시나리오가 변경되었습니다. 시나리오를 새로 고친 뒤 다시 시도하세요.",
+  'scenario_preview_stale': "이 미리 보기를 연 뒤 시나리오가 변경되었습니다. 적용하기 전에 다시 검토하세요.",
+  'scenario_not_found': "이 시나리오는 더 이상 없습니다. 목록을 새로 고치세요.",
+  'scenario_storage_failed': "Gate가 이 기기에 시나리오를 저장하지 못했습니다.",
+  'scenario_operation_reused': "해당 시나리오 변경이 이미 제출되었습니다. 다시 시도하기 전에 시나리오를 새로 고치세요.",
+  'scenario_restore_unavailable': "이전 설정을 복원하지 못했습니다. 시나리오를 검토하고 다시 적용하세요.",
+  'scenario_query_failed': "Gate가 시나리오를 불러오지 못했습니다. 잠시 후 다시 시도하세요.",
 };
 
 const kScenarioEs = <String, String>{
@@ -285,6 +301,14 @@ const kScenarioEs = <String, String>{
   'scenario_discard_title': '¿Descartar los cambios del escenario sin guardar?',
   'scenario_discard_body':
       'Se perderán los cambios sin guardar de este escenario.',
+  'scenario_busy': "Otro cambio de escenario aún se está guardando. Inténtalo de nuevo en un momento.",
+  'scenario_stale_revision': "Este escenario cambió antes de que se guardara tu edición. Actualiza Escenarios e inténtalo de nuevo.",
+  'scenario_preview_stale': "El escenario cambió después de abrir esta vista previa. Revísalo de nuevo antes de aplicarlo.",
+  'scenario_not_found': "Este escenario ya no existe. Actualiza la lista.",
+  'scenario_storage_failed': "Gate no pudo guardar tus escenarios en este dispositivo.",
+  'scenario_operation_reused': "Ese cambio de escenario ya se envió. Actualiza Escenarios antes de intentarlo de nuevo.",
+  'scenario_restore_unavailable': "No se pudo restaurar la configuración anterior. Revisa el escenario y vuelve a aplicarlo.",
+  'scenario_query_failed': "Gate no pudo cargar tus escenarios. Inténtalo de nuevo en un momento.",
 };
 
 const kScenarioPt = <String, String>{
@@ -392,6 +416,14 @@ const kScenarioPt = <String, String>{
   'scenario_discard_title': 'Descartar alterações não salvas do cenário?',
   'scenario_discard_body':
       'As alterações não salvas deste cenário serão perdidas.',
+  'scenario_busy': "Outra alteração de cenário ainda está a ser guardada. Tente novamente daqui a pouco.",
+  'scenario_stale_revision': "Este cenário foi alterado antes de a sua edição ser guardada. Atualize Cenários e tente novamente.",
+  'scenario_preview_stale': "O cenário foi alterado depois de abrir esta pré-visualização. Reveja-o antes de aplicar.",
+  'scenario_not_found': "Este cenário já não existe. Atualize a lista.",
+  'scenario_storage_failed': "O Gate não conseguiu guardar os seus cenários neste dispositivo.",
+  'scenario_operation_reused': "Essa alteração de cenário já foi enviada. Atualize Cenários antes de tentar novamente.",
+  'scenario_restore_unavailable': "Não foi possível restaurar as definições anteriores. Reveja o cenário e aplique-o novamente.",
+  'scenario_query_failed': "O Gate não conseguiu carregar os seus cenários. Tente novamente daqui a pouco.",
 };
 
 const kScenarioFr = <String, String>{
@@ -501,6 +533,14 @@ const kScenarioFr = <String, String>{
       'Abandonner les modifications non enregistrées du scénario ?',
   'scenario_discard_body':
       'Les modifications non enregistrées de ce scénario seront perdues.',
+  'scenario_busy': "Une autre modification de scénario est encore en cours d’enregistrement. Réessayez dans un instant.",
+  'scenario_stale_revision': "Ce scénario a changé avant l’enregistrement de votre modification. Actualisez Scénarios et réessayez.",
+  'scenario_preview_stale': "Le scénario a changé après l’ouverture de cet aperçu. Vérifiez-le à nouveau avant de l’appliquer.",
+  'scenario_not_found': "Ce scénario n’existe plus. Actualisez la liste.",
+  'scenario_storage_failed': "Gate n’a pas pu enregistrer vos scénarios sur cet appareil.",
+  'scenario_operation_reused': "Cette modification de scénario a déjà été envoyée. Actualisez Scénarios avant de réessayer.",
+  'scenario_restore_unavailable': "Les paramètres précédents n’ont pas pu être restaurés. Vérifiez le scénario et appliquez-le à nouveau.",
+  'scenario_query_failed': "Gate n’a pas pu charger vos scénarios. Réessayez dans un instant.",
 };
 
 const kScenarioNl = <String, String>{
@@ -609,6 +649,14 @@ const kScenarioNl = <String, String>{
   'scenario_discard_title': 'Niet-opgeslagen scenariowijzigingen verwerpen?',
   'scenario_discard_body':
       'Niet-opgeslagen wijzigingen in dit scenario gaan verloren.',
+  'scenario_busy': "Een andere scenariowijziging wordt nog opgeslagen. Probeer het zo opnieuw.",
+  'scenario_stale_revision': "Dit scenario is gewijzigd voordat je bewerking werd opgeslagen. Vernieuw Scenario's en probeer het opnieuw.",
+  'scenario_preview_stale': "Het scenario is gewijzigd nadat deze voorvertoning werd geopend. Controleer het opnieuw voordat je het toepast.",
+  'scenario_not_found': "Dit scenario bestaat niet meer. Vernieuw de lijst.",
+  'scenario_storage_failed': "Gate kon je scenario's op dit apparaat niet opslaan.",
+  'scenario_operation_reused': "Die scenariowijziging is al verzonden. Vernieuw Scenario's voordat je het opnieuw probeert.",
+  'scenario_restore_unavailable': "De vorige instellingen konden niet worden hersteld. Controleer het scenario en pas het opnieuw toe.",
+  'scenario_query_failed': "Gate kon je scenario's niet laden. Probeer het zo opnieuw.",
 };
 
 const kScenarioTr = <String, String>{
@@ -714,6 +762,14 @@ const kScenarioTr = <String, String>{
   'scenario_discard_title': 'Kaydedilmemiş senaryo değişiklikleri atılsın mı?',
   'scenario_discard_body':
       'Bu senaryonun kaydedilmemiş değişiklikleri kaybolacak.',
+  'scenario_busy': "Başka bir senaryo değişikliği hâlâ kaydediliyor. Biraz sonra tekrar deneyin.",
+  'scenario_stale_revision': "Düzenlemeniz kaydedilmeden önce bu senaryo değişti. Senaryolar sayfasını yenileyip tekrar deneyin.",
+  'scenario_preview_stale': "Bu önizleme açıldıktan sonra senaryo değişti. Uygulamadan önce yeniden gözden geçirin.",
+  'scenario_not_found': "Bu senaryo artık mevcut değil. Listeyi yenileyin.",
+  'scenario_storage_failed': "Gate senaryolarınızı bu cihazda kaydedemedi.",
+  'scenario_operation_reused': "Bu senaryo değişikliği zaten gönderildi. Tekrar denemeden önce Senaryolar sayfasını yenileyin.",
+  'scenario_restore_unavailable': "Önceki ayarlar geri yüklenemedi. Senaryoyu gözden geçirip yeniden uygulayın.",
+  'scenario_query_failed': "Gate senaryolarınızı yükleyemedi. Biraz sonra tekrar deneyin.",
 };
 
 const kScenarioRu = <String, String>{
@@ -822,6 +878,14 @@ const kScenarioRu = <String, String>{
   'scenario_discard_title': 'Отменить несохранённые изменения сценария?',
   'scenario_discard_body':
       'Несохранённые изменения этого сценария будут потеряны.',
+  'scenario_busy': "Другое изменение сценария ещё сохраняется. Повторите попытку чуть позже.",
+  'scenario_stale_revision': "Этот сценарий изменился до сохранения вашей правки. Обновите сценарии и повторите попытку.",
+  'scenario_preview_stale': "Сценарий изменился после открытия этого предпросмотра. Проверьте его снова перед применением.",
+  'scenario_not_found': "Этот сценарий больше не существует. Обновите список.",
+  'scenario_storage_failed': "Gate не удалось сохранить ваши сценарии на этом устройстве.",
+  'scenario_operation_reused': "Это изменение сценария уже отправлено. Обновите сценарии, прежде чем повторить попытку.",
+  'scenario_restore_unavailable': "Не удалось восстановить предыдущие настройки. Проверьте сценарий и примените его снова.",
+  'scenario_query_failed': "Gate не удалось загрузить ваши сценарии. Повторите попытку чуть позже.",
 };
 
 const kScenarioDe = <String, String>{
@@ -931,6 +995,14 @@ const kScenarioDe = <String, String>{
   'scenario_discard_title': 'Nicht gespeicherte Szenarioänderungen verwerfen?',
   'scenario_discard_body':
       'Nicht gespeicherte Änderungen an diesem Szenario gehen verloren.',
+  'scenario_busy': "Eine andere Szenarioänderung wird noch gespeichert. Versuche es gleich noch einmal.",
+  'scenario_stale_revision': "Dieses Szenario wurde geändert, bevor deine Bearbeitung gespeichert wurde. Aktualisiere Szenarien und versuche es erneut.",
+  'scenario_preview_stale': "Das Szenario wurde geändert, nachdem diese Vorschau geöffnet wurde. Prüfe es erneut, bevor du es anwendest.",
+  'scenario_not_found': "Dieses Szenario existiert nicht mehr. Aktualisiere die Liste.",
+  'scenario_storage_failed': "Gate konnte deine Szenarien auf diesem Gerät nicht speichern.",
+  'scenario_operation_reused': "Diese Szenarioänderung wurde bereits übermittelt. Aktualisiere Szenarien, bevor du es erneut versuchst.",
+  'scenario_restore_unavailable': "Die vorherigen Einstellungen konnten nicht wiederhergestellt werden. Prüfe das Szenario und wende es erneut an.",
+  'scenario_query_failed': "Gate konnte deine Szenarien nicht laden. Versuche es gleich noch einmal.",
 };
 
 const kScenarioIt = <String, String>{
@@ -1037,6 +1109,14 @@ const kScenarioIt = <String, String>{
   'scenario_discard_title': 'Ignorare le modifiche non salvate dello scenario?',
   'scenario_discard_body':
       'Le modifiche non salvate di questo scenario andranno perse.',
+  'scenario_busy': "Un’altra modifica dello scenario è ancora in fase di salvataggio. Riprova tra poco.",
+  'scenario_stale_revision': "Questo scenario è cambiato prima del salvataggio della modifica. Aggiorna Scenari e riprova.",
+  'scenario_preview_stale': "Lo scenario è cambiato dopo l’apertura di questa anteprima. Rivedilo prima di applicarlo.",
+  'scenario_not_found': "Questo scenario non esiste più. Aggiorna l’elenco.",
+  'scenario_storage_failed': "Gate non è riuscito a salvare i tuoi scenari su questo dispositivo.",
+  'scenario_operation_reused': "Quella modifica dello scenario è già stata inviata. Aggiorna Scenari prima di riprovare.",
+  'scenario_restore_unavailable': "Non è stato possibile ripristinare le impostazioni precedenti. Rivedi lo scenario e applicalo di nuovo.",
+  'scenario_query_failed': "Gate non è riuscito a caricare i tuoi scenari. Riprova tra poco.",
 };
 
 const kScenarioPl = <String, String>{
@@ -1145,4 +1225,12 @@ const kScenarioPl = <String, String>{
   'scenario_discard_title': 'Odrzucić niezapisane zmiany scenariusza?',
   'scenario_discard_body':
       'Niezapisane zmiany tego scenariusza zostaną utracone.',
+  'scenario_busy': "Inna zmiana scenariusza jest jeszcze zapisywana. Spróbuj ponownie za chwilę.",
+  'scenario_stale_revision': "Ten scenariusz zmienił się przed zapisaniem twojej edycji. Odśwież Scenariusze i spróbuj ponownie.",
+  'scenario_preview_stale': "Scenariusz zmienił się po otwarciu tego podglądu. Sprawdź go ponownie przed zastosowaniem.",
+  'scenario_not_found': "Ten scenariusz już nie istnieje. Odśwież listę.",
+  'scenario_storage_failed': "Gate nie mógł zapisać twoich scenariuszy na tym urządzeniu.",
+  'scenario_operation_reused': "Ta zmiana scenariusza została już wysłana. Odśwież Scenariusze przed ponowną próbą.",
+  'scenario_restore_unavailable': "Nie udało się przywrócić poprzednich ustawień. Sprawdź scenariusz i zastosuj go ponownie.",
+  'scenario_query_failed': "Gate nie mógł wczytać twoich scenariuszy. Spróbuj ponownie za chwilę.",
 };

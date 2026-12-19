@@ -82,6 +82,14 @@ const kScenarioZhTw = <String, String>{
   'scenario_saving': '正在儲存情境…',
   'scenario_discard_title': '捨棄未儲存的情境變更？',
   'scenario_discard_body': '此情境尚未儲存的變更將會遺失。',
+  'scenario_busy': "另一項情境變更仍在儲存中，請稍後再試。",
+  'scenario_stale_revision': "儲存前此情境已被修改，請重新整理情境後再試。",
+  'scenario_preview_stale': "開啟此預覽後情境已變更，請重新檢視後再套用。",
+  'scenario_not_found': "此情境已不存在，請重新整理清單。",
+  'scenario_storage_failed': "Gate 未能在此裝置上儲存情境。",
+  'scenario_operation_reused': "此情境變更已送出，請先重新整理情境再試。",
+  'scenario_restore_unavailable': "未能還原先前的設定，請重新檢視並套用此情境。",
+  'scenario_query_failed': "Gate 未能載入情境，請稍後再試。",
 };
 
 const kScenarioAr = <String, String>{
@@ -183,6 +191,14 @@ const kScenarioAr = <String, String>{
   'scenario_saving': 'جارٍ حفظ المشهد…',
   'scenario_discard_title': 'تجاهل تغييرات المشهد غير المحفوظة؟',
   'scenario_discard_body': 'ستُفقد التغييرات غير المحفوظة في هذا المشهد.',
+  'scenario_busy': "لا يزال تغيير مشهد آخر قيد الحفظ. أعد المحاولة بعد قليل.",
+  'scenario_stale_revision': "تغيّر هذا المشهد قبل حفظ تعديلك. حدّث المشاهد وأعد المحاولة.",
+  'scenario_preview_stale': "تغيّر المشهد بعد فتح هذه المعاينة. راجعه مرة أخرى قبل التطبيق.",
+  'scenario_not_found': "لم يعد هذا المشهد موجودًا. حدّث القائمة.",
+  'scenario_storage_failed': "تعذّر على Gate حفظ مشاهدك على هذا الجهاز.",
+  'scenario_operation_reused': "سبق إرسال هذا التغيير في المشهد. حدّث المشاهد قبل المحاولة مجددًا.",
+  'scenario_restore_unavailable': "تعذّر استعادة الإعدادات السابقة. راجع المشهد وطبّقه مرة أخرى.",
+  'scenario_query_failed': "تعذّر على Gate تحميل مشاهدك. أعد المحاولة بعد قليل.",
 };
 
 const kScenarioFa = <String, String>{
@@ -289,6 +305,14 @@ const kScenarioFa = <String, String>{
   'scenario_saving': 'در حال ذخیرهٔ سناریو…',
   'scenario_discard_title': 'تغییرات ذخیره‌نشدهٔ سناریو کنار گذاشته شود؟',
   'scenario_discard_body': 'تغییرات ذخیره‌نشدهٔ این سناریو از بین می‌روند.',
+  'scenario_busy': "تغییر سناریوی دیگری در حال ذخیره است. کمی بعد دوباره امتحان کنید.",
+  'scenario_stale_revision': "این سناریو پیش از ذخیره‌ی ویرایش شما تغییر کرده است. سناریوها را تازه‌سازی و دوباره تلاش کنید.",
+  'scenario_preview_stale': "پس از باز شدن این پیش‌نمایش، سناریو تغییر کرده است. پیش از اعمال، دوباره آن را بررسی کنید.",
+  'scenario_not_found': "این سناریو دیگر وجود ندارد. فهرست را تازه‌سازی کنید.",
+  'scenario_storage_failed': "Gate نتوانست سناریوهای شما را روی این دستگاه ذخیره کند.",
+  'scenario_operation_reused': "آن تغییر سناریو قبلاً ارسال شده است. پیش از تلاش دوباره سناریوها را تازه‌سازی کنید.",
+  'scenario_restore_unavailable': "تنظیمات قبلی بازیابی نشد. سناریو را بررسی و دوباره اعمال کنید.",
+  'scenario_query_failed': "Gate نتوانست سناریوهای شما را بارگذاری کند. کمی بعد دوباره امتحان کنید.",
 };
 
 const kScenarioId = <String, String>{
@@ -397,6 +421,14 @@ const kScenarioId = <String, String>{
   'scenario_discard_title': 'Buang perubahan skenario yang belum disimpan?',
   'scenario_discard_body':
       'Perubahan yang belum disimpan pada skenario ini akan hilang.',
+  'scenario_busy': "Perubahan skenario lain masih disimpan. Coba lagi sebentar lagi.",
+  'scenario_stale_revision': "Skenario ini berubah sebelum suntingan Anda tersimpan. Muat ulang Skenario lalu coba lagi.",
+  'scenario_preview_stale': "Skenario berubah setelah pratinjau ini dibuka. Tinjau lagi sebelum menerapkan.",
+  'scenario_not_found': "Skenario ini sudah tidak ada. Muat ulang daftarnya.",
+  'scenario_storage_failed': "Gate tidak dapat menyimpan skenario Anda di perangkat ini.",
+  'scenario_operation_reused': "Perubahan skenario itu sudah dikirim. Muat ulang Skenario sebelum mencoba lagi.",
+  'scenario_restore_unavailable': "Pengaturan sebelumnya tidak dapat dipulihkan. Tinjau skenario dan terapkan lagi.",
+  'scenario_query_failed': "Gate tidak dapat memuat skenario Anda. Coba lagi sebentar lagi.",
 };
 
 const kScenarioTh = <String, String>{
@@ -502,6 +534,14 @@ const kScenarioTh = <String, String>{
       'ละทิ้งการเปลี่ยนแปลงสถานการณ์ที่ยังไม่ได้บันทึกหรือไม่?',
   'scenario_discard_body':
       'การเปลี่ยนแปลงที่ยังไม่ได้บันทึกของสถานการณ์นี้จะหายไป',
+  'scenario_busy': "มีการเปลี่ยนแปลงสถานการณ์อื่นกำลังบันทึกอยู่ ลองอีกครั้งในอีกสักครู่",
+  'scenario_stale_revision': "สถานการณ์นี้เปลี่ยนไปก่อนการแก้ไขของคุณจะถูกบันทึก รีเฟรชหน้าสถานการณ์แล้วลองอีกครั้ง",
+  'scenario_preview_stale': "สถานการณ์เปลี่ยนไปหลังจากเปิดตัวอย่างนี้ ตรวจสอบอีกครั้งก่อนนำไปใช้",
+  'scenario_not_found': "ไม่มีสถานการณ์นี้แล้ว รีเฟรชรายการ",
+  'scenario_storage_failed': "Gate บันทึกสถานการณ์ของคุณบนอุปกรณ์นี้ไม่ได้",
+  'scenario_operation_reused': "มีการส่งการเปลี่ยนแปลงสถานการณ์นั้นไปแล้ว รีเฟรชหน้าสถานการณ์ก่อนลองอีกครั้ง",
+  'scenario_restore_unavailable': "คืนค่าการตั้งค่าก่อนหน้าไม่ได้ ตรวจสอบสถานการณ์แล้วนำไปใช้อีกครั้ง",
+  'scenario_query_failed': "Gate โหลดสถานการณ์ของคุณไม่ได้ ลองอีกครั้งในอีกสักครู่",
 };
 
 const kScenarioUk = <String, String>{
@@ -610,6 +650,14 @@ const kScenarioUk = <String, String>{
   'scenario_saving': 'Збереження сценарію…',
   'scenario_discard_title': 'Відкинути незбережені зміни сценарію?',
   'scenario_discard_body': 'Незбережені зміни цього сценарію буде втрачено.',
+  'scenario_busy': "Інша зміна сценарію ще зберігається. Спробуйте ще раз трохи пізніше.",
+  'scenario_stale_revision': "Цей сценарій змінився до збереження вашого редагування. Оновіть сценарії й спробуйте ще раз.",
+  'scenario_preview_stale': "Сценарій змінився після відкриття цього попереднього перегляду. Перегляньте його знову перед застосуванням.",
+  'scenario_not_found': "Цього сценарію більше немає. Оновіть список.",
+  'scenario_storage_failed': "Gate не вдалося зберегти ваші сценарії на цьому пристрої.",
+  'scenario_operation_reused': "Цю зміну сценарію вже надіслано. Оновіть сценарії, перш ніж повторити спробу.",
+  'scenario_restore_unavailable': "Не вдалося відновити попередні налаштування. Перегляньте сценарій і застосуйте його знову.",
+  'scenario_query_failed': "Gate не вдалося завантажити ваші сценарії. Спробуйте ще раз трохи пізніше.",
 };
 
 const kScenarioVi = <String, String>{
@@ -715,6 +763,14 @@ const kScenarioVi = <String, String>{
   'scenario_saving': 'Đang lưu kịch bản…',
   'scenario_discard_title': 'Bỏ các thay đổi kịch bản chưa lưu?',
   'scenario_discard_body': 'Các thay đổi chưa lưu của kịch bản này sẽ bị mất.',
+  'scenario_busy': "Một thay đổi kịch bản khác vẫn đang được lưu. Hãy thử lại sau ít phút.",
+  'scenario_stale_revision': "Kịch bản này đã thay đổi trước khi chỉnh sửa của bạn được lưu. Làm mới mục Kịch bản rồi thử lại.",
+  'scenario_preview_stale': "Kịch bản đã thay đổi sau khi mở bản xem trước này. Hãy xem lại trước khi áp dụng.",
+  'scenario_not_found': "Kịch bản này không còn tồn tại. Hãy làm mới danh sách.",
+  'scenario_storage_failed': "Gate không thể lưu kịch bản của bạn trên thiết bị này.",
+  'scenario_operation_reused': "Thay đổi kịch bản đó đã được gửi trước đó. Hãy làm mới mục Kịch bản trước khi thử lại.",
+  'scenario_restore_unavailable': "Không thể khôi phục cài đặt trước đó. Hãy xem lại kịch bản và áp dụng lại.",
+  'scenario_query_failed': "Gate không thể tải kịch bản của bạn. Hãy thử lại sau ít phút.",
 };
 
 const kScenarioZhHk = <String, String>{
@@ -800,4 +856,12 @@ const kScenarioZhHk = <String, String>{
   'scenario_saving': '正在儲存情境…',
   'scenario_discard_title': '放棄未儲存的情境修改？',
   'scenario_discard_body': '此情境尚未儲存的修改將會遺失。',
+  'scenario_busy': "另一項情境變更仍在儲存中，請稍後再試。",
+  'scenario_stale_revision': "儲存前該情境已被修改，請重新載入情境後再試。",
+  'scenario_preview_stale': "開啟此預覽後情境已變更，請重新檢視後再套用。",
+  'scenario_not_found': "該情境已不存在，請重新載入清單。",
+  'scenario_storage_failed': "Gate 未能在此裝置上儲存情境。",
+  'scenario_operation_reused': "該情境變更已提交，請先重新載入情境再試。",
+  'scenario_restore_unavailable': "未能還原先前的設定，請重新檢視並套用該情境。",
+  'scenario_query_failed': "Gate 未能載入情境，請稍後再試。",
 };

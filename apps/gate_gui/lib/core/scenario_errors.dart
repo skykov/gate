@@ -19,5 +19,17 @@ String scenarioErrorKey(String? code) => switch (code) {
   'SCENARIO_PROTECTION_UNAVAILABLE' => 'protection_handoff_unavailable',
   'SCENARIO_LIMIT' => 'scenario_limit',
   'SCENARIOS_UNSUPPORTED' => 'scenario_unsupported',
+  'SCENARIO_INVALID_NAME' => 'scenario_validation_name',
+  // A refusal or an unfinished write is not the same as an unconfirmed
+  // result, so each keeps its own sentence.
+  'SCENARIO_BUSY' => 'scenario_busy',
+  'SCENARIO_STALE_REVISION' => 'scenario_stale_revision',
+  'SCENARIO_PREVIEW_STALE' => 'scenario_preview_stale',
+  'SCENARIO_NOT_FOUND' => 'scenario_not_found',
+  'SCENARIO_STORAGE_UNAVAILABLE' ||
+  'SCENARIO_SAVE_FAILED' => 'scenario_storage_failed',
+  'SCENARIO_OPERATION_REUSED' => 'scenario_operation_reused',
+  'SCENARIO_RESTORE_UNAVAILABLE' => 'scenario_restore_unavailable',
+  'SCENARIO_QUERY_FAILED' => 'scenario_query_failed',
   _ => 'scenario_save_failed',
 };
