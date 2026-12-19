@@ -818,4 +818,6 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'A interface do Android fechou antes de os dados locais serem apagados',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Outra exportação da chave de licença já está à espera de um destino',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'A interface do Android fechou antes de a chave de licença ser guardada',
+  'guide_title': 'Manual do usuário',
+  'guide_subtitle': 'Como cada recurso funciona e como solucionar problemas',
 };

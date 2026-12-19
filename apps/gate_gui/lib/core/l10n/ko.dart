@@ -752,4 +752,6 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': '로컬 데이터를 지우기 전에 Android UI가 닫혔습니다',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': '다른 라이선스 키 내보내기가 이미 저장 위치를 기다리고 있습니다',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': '라이선스 키를 저장하기 전에 Android UI가 닫혔습니다',
+  'guide_title': '사용 설명서',
+  'guide_subtitle': '기능별 사용 방법과 문제 해결',
 };

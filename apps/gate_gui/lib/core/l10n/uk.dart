@@ -814,4 +814,6 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'Інтерфейс Android закрився до очищення локальних даних',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Інший експорт ліцензійного ключа вже очікує місце збереження',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Інтерфейс Android закрився до збереження ліцензійного ключа',
+  'guide_title': 'Посібник користувача',
+  'guide_subtitle': 'Як працює кожна функція та як усувати неполадки',
 };

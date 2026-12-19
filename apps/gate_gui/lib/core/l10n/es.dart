@@ -826,4 +826,6 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'La interfaz de Android se cerró antes de borrar los datos locales',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Otra exportación de la clave de licencia ya está esperando un destino',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'La interfaz de Android se cerró antes de guardar la clave de licencia',
+  'guide_title': 'Manual de usuario',
+  'guide_subtitle': 'Cómo funciona cada función y cómo resolver problemas',
 };

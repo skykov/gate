@@ -804,4 +804,6 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'رابط Android پیش از پاک شدن داده‌های محلی بسته شد',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'خروجی دیگر کلید مجوز از پیش در انتظار مقصد است',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'رابط Android پیش از ذخیره شدن کلید مجوز بسته شد',
+  'guide_title': 'راهنمای کاربر',
+  'guide_subtitle': 'نحوه کار هر قابلیت و رفع اشکال',
 };

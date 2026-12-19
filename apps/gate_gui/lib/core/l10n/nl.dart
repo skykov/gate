@@ -817,4 +817,6 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'De Android-interface sloot voordat de lokale gegevens waren gewist',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Een andere export van de licentiesleutel wacht al op een bestemming',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'De Android-interface sloot voordat de licentiesleutel was opgeslagen',
+  'guide_title': 'Gebruikershandleiding',
+  'guide_subtitle': 'Hoe elke functie werkt en hoe je problemen oplost',
 };

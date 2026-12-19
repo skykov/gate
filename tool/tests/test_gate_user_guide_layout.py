@@ -49,6 +49,18 @@ class UserGuideLayoutTest(unittest.TestCase):
         self.assertIn("LucideIcons.triangleAlert", self.screen)
         self.assertIn("shape: BoxShape.circle", self.screen)
 
+    def test_the_settings_entry_is_localised(self) -> None:
+        screen = (ROOT / "apps/gate_gui/lib/screens/settings_screen.dart").read_text(
+            encoding="utf-8"
+        )
+        catalog = (
+            ROOT / "apps/gate_gui/lib/core/l10n/en.dart"
+        ).read_text(encoding="utf-8")
+        self.assertIn("title: strings.get('guide_title')", screen)
+        self.assertIn("subtitle: strings.get('guide_subtitle')", screen)
+        self.assertIn("'guide_title': 'User guide'", catalog)
+        self.assertIn("'guide_subtitle'", catalog)
+
     def test_the_widget_tests_pin_the_reading_layout(self) -> None:
         for needle in (
             "the manual reads as titled sections, not settings rows",

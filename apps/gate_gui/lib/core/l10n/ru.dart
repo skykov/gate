@@ -812,4 +812,6 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'Интерфейс Android закрылся до очистки локальных данных',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Другой экспорт ключа лицензии уже ожидает место сохранения',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Интерфейс Android закрылся до сохранения ключа лицензии',
+  'guide_title': 'Руководство пользователя',
+  'guide_subtitle': 'Как работает каждая функция и как устранять неполадки',
 };

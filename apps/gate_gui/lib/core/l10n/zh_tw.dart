@@ -722,4 +722,6 @@ const Map<String, String> kZhTwCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'Android 介面已關閉，本機資料尚未清除',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': '另一個授權金鑰匯出正在等待儲存位置',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Android 介面已關閉，授權金鑰尚未儲存',
+  'guide_title': '使用手冊',
+  'guide_subtitle': '每個功能的操作方式與排障思路',
 };

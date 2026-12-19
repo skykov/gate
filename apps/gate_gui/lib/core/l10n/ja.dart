@@ -754,4 +754,6 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'ローカルデータを消去する前に Android の UI が閉じました',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': '別のライセンスキーのエクスポートがすでに保存先を待っています',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'ライセンスキーを保存する前に Android の UI が閉じました',
+  'guide_title': '使い方ガイド',
+  'guide_subtitle': '各機能の操作方法とトラブルシューティング',
 };

@@ -790,4 +790,6 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'أُغلقت واجهة Android قبل مسح البيانات المحلية',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'هناك تصدير آخر لمفتاح الترخيص ينتظر وجهة بالفعل',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'أُغلقت واجهة Android قبل حفظ مفتاح الترخيص',
+  'guide_title': 'دليل المستخدم',
+  'guide_subtitle': 'كيفية عمل كل ميزة وكيفية استكشاف المشكلات',
 };

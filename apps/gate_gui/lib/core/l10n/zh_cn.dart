@@ -719,4 +719,6 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'Android 界面已关闭，本地数据尚未清除',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': '另一个许可证密钥导出正在等待保存位置',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Android 界面已关闭，许可证密钥尚未保存',
+  'guide_title': '使用文档',
+  'guide_subtitle': '每个功能的操作方式与排障思路',
 };

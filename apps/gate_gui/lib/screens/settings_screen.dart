@@ -200,8 +200,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   children: [
                     LinkRow(
                       icon: LucideIcons.fileText,
-                      title: '使用文档',
-                      subtitle: '每个功能的操作方式与排障思路',
+                      title: strings.get('guide_title'),
+                      subtitle: strings.get('guide_subtitle'),
                       onTap: () => _open(
                         context,
                         UserGuideScreen(controller: controller),

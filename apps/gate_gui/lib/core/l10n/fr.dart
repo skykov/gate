@@ -828,4 +828,6 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'L’interface Android s’est fermée avant l’effacement des données locales',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Une autre exportation de la clé de licence attend déjà une destination',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'L’interface Android s’est fermée avant l’enregistrement de la clé de licence',
+  'guide_title': 'Guide d’utilisation',
+  'guide_subtitle': 'Comment fonctionne chaque fonction et comment dépanner',
 };

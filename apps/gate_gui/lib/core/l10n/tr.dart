@@ -811,4 +811,6 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'Yerel veriler temizlenmeden önce Android arayüzü kapandı',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Başka bir lisans anahtarı dışa aktarımı zaten bir hedef bekliyor',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Lisans anahtarı kaydedilmeden önce Android arayüzü kapandı',
+  'guide_title': 'Kullanım kılavuzu',
+  'guide_subtitle': 'Her özelliğin nasıl çalıştığı ve sorunların nasıl giderileceği',
 };

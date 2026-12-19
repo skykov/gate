@@ -807,4 +807,6 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'Antarmuka Android ditutup sebelum data lokal dihapus',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Ekspor kunci lisensi lain sudah menunggu tujuan',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Antarmuka Android ditutup sebelum kunci lisensi disimpan',
+  'guide_title': 'Panduan pengguna',
+  'guide_subtitle': 'Cara setiap fitur bekerja dan cara mengatasinya',
 };

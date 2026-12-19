@@ -818,4 +818,6 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'Interfejs Androida zamknął się przed usunięciem danych lokalnych',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Inny eksport klucza licencyjnego już czeka na miejsce docelowe',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Interfejs Androida zamknął się przed zapisaniem klucza licencyjnego',
+  'guide_title': 'Podręcznik użytkownika',
+  'guide_subtitle': 'Jak działa każda funkcja i jak rozwiązywać problemy',
 };

@@ -825,4 +825,6 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'Die Android-Oberfläche wurde geschlossen, bevor die lokalen Daten gelöscht wurden',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Ein weiterer Lizenzschlüssel-Export wartet bereits auf ein Ziel',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'Die Android-Oberfläche wurde geschlossen, bevor der Lizenzschlüssel gespeichert wurde',
+  'guide_title': 'Benutzerhandbuch',
+  'guide_subtitle': 'Wie jede Funktion funktioniert und wie Sie Probleme beheben',
 };

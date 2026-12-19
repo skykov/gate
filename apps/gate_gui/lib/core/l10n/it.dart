@@ -827,4 +827,6 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'L’interfaccia Android si è chiusa prima della cancellazione dei dati locali',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Un’altra esportazione della chiave di licenza è già in attesa di una destinazione',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'L’interfaccia Android si è chiusa prima del salvataggio della chiave di licenza',
+  'guide_title': 'Guida utente',
+  'guide_subtitle': 'Come funziona ogni funzione e come risolvere i problemi',
 };

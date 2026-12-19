@@ -803,4 +803,6 @@ const Map<String, String> kEnCatalog = <String, String>{
   'diag_fail_CLEAR_ALL_CANCELLED': 'The Android UI closed before local data was cleared',
   'diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS': 'Another license-key export is already waiting for a destination',
   'diag_fail_SENSITIVE_OUTPUT_CANCELLED': 'The Android UI closed before the license key was saved',
+  'guide_title': 'User guide',
+  'guide_subtitle': 'How each feature works and how to troubleshoot',
 };
