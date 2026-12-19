@@ -1834,6 +1834,62 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.73 - a lighter connect dial and a localised user guide entry
+
+- Night request from the owner (2026-12-20 03:35): the home connect dial's
+  green is too deep, make it lighter; also start a full day of expert-guided
+  optimisation. The version that was current then, 1.0.72, was copied to
+  `_backup/gate-1.0.72-20261220-0335` and tagged `v1.0.72-backup` before any
+  change.
+- Connect dial: the idle dial was painted with the light-theme primary green
+  (`GateColors.ember`, 0xFF0B8042), the same deep green used for text links
+  and focus rings. `apps/gate_gui/lib/core/gate_theme.dart` now carries a
+  dedicated pair on `GateColors`: `action = Color(0xFF22B573)` and
+  `onAction = Color(0xFF06331A)`, exposed as `GateTokens.actionFill` /
+  `actionOn` (light: `actionFill = GateColors.action`; dark: `actionFill =
+  GateColors.emberLight`; `actionOn = GateColors.onAction` in both). The
+  light fill sits at 5.30:1 contrast with its ink and is brighter than the
+  primary; the dark fill sits at 8.71:1. `apps/gate_gui/lib/widgets/
+  connection_ring.dart:213-218` paints the idle dial with `tokens.actionFill`
+  / `tokens.actionOn`; an engaged dial keeps `surfaceContainerHigh` and the
+  focus ring keeps `colorScheme.primary`. New widget test
+  `apps/gate_gui/test/connect_dial_color_test.dart` pins both token sets and
+  the painted `Material` colour; guard `tool/tests/
+  test_gate_connect_dial_color.py` (workflow step "Connect dial colour")
+  keeps the stronger primary on text and focus and the test in the Flutter
+  regression list.
+- Settings guide entry: the "User guide" row in settings was two hard-coded
+  Simplified Chinese (garbled) literals in `apps/gate_gui/lib/screens/
+  settings_screen.dart`; it now reads `strings.get('guide_title')` and
+  `strings.get('guide_subtitle')`, with translations added to all 21 locale
+  catalogues (en "User guide" / "How each feature works and how to
+  troubleshoot", zh_CN "使用文档" / "每个功能的操作方式与排障思路"). Guard
+  `test_the_settings_entry_is_localised` in `tool/tests/
+  test_gate_user_guide_layout.py` pins the lookup and the English copy.
+- Release: commits `a5b034e` (connect dial), `49c6c98` (guide entry),
+  `2b4202d` (version 1.0.73). Verify run 50533884808 passed; full build
+  50536399797 passed all four jobs. Artifacts: zip 30,022,752 B
+  `aa8e553091d9e5bc4d0d16758cdf0d9df722609e954db6ffeda2b402f3d6b025`,
+  apk 20,969,024 B
+  `9a4a38d7ca60ba4c8b14c9195e616a6dc931ea835a7e2692e81084425d982c03`,
+  setup 21,358,903 B
+  `af8cba18b99e4dea6034301c309f781af7ee7d24f32d3cb8b72ab352ac926fe4`,
+  latest.json 792 B
+  `9dff4ac974fca4b711c70ba48458e6b2241d276211ec25b66265f62b77eb63f2`,
+  notes 3,386 B
+  `d3b7e620df3a540bfba9de94d4ded5d927416ea4e1a19a5ad0d9bded27f72dbd`.
+  APK certificate `d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3`
+  (`C=CN,O=Gate,CN=Gate Release`). GitHub release 489451152 (v1.0.73) in
+  skykov/gate-dist. Deployed from `/tmp/gate-final-50536399797` with backup
+  `/srv/gate-backups/gate-1.0.73-before-50536399797`. Public read-back
+  (`_release/gate-1.0.73/public-verification.txt`, 5,321 B, 92 lines):
+  manifest 1.0.73 with 2 artifacts, zip and apk HTTP 200 with server-side sha
+  matched the host, notes `/notes/1.0.73/` 3,386 B, pool 200 (554 servers,
+  commit `aa26cbfbcffcbfc4676b049a8c20b82d5aaaf60d`, generated
+  2026-12-19T21:11:00.526Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Releases 1.0.46..1.0.72 stayed valid (all HTTP 200) plus anchors
+  1.0.45, 1.0.36, 1.0.10; backups kept for 1.0.58..1.0.73.
+
 ## 1.0.72 - the in-app user guide reads as a document instead of settings rows
 
 - User request (2026-12-19 evening, after the seventh round closed): "继续优化，
