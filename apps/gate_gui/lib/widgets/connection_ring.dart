@@ -212,10 +212,10 @@ class _PowerButtonState extends State<_PowerButton> {
     final bool enabled = widget.onPressed != null;
     final Color background = widget.engaged
         ? theme.colorScheme.surfaceContainerHigh
-        : theme.colorScheme.primary;
+        : tokens.actionFill;
     final Color foreground = widget.engaged
         ? theme.colorScheme.onSurface
-        : theme.colorScheme.onPrimary;
+        : tokens.actionOn;
 
     // D-pad and keyboard focus gets a detached halo: an outline flush with a
     // primary fill would vanish, so a gap of page colour separates them. The

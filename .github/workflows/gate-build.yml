@@ -95,6 +95,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_update_staging
       - name: User guide reading layout
         run: python3 -m unittest tool.tests.test_gate_user_guide_layout
+      - name: Connect dial colour
+        run: python3 -m unittest tool.tests.test_gate_connect_dial_color
       - name: Localised strings
         run: python3 -m unittest tool.tests.test_l10n_duplicate_words
       - name: Localised keys resolve
@@ -133,7 +135,7 @@ jobs:
             test/profiles_notice_banner_test.dart \
             test/recents_visibility_test.dart test/bypass_settings_test.dart \
             test/diagnostic_conclusion_test.dart test/backup_test.dart \
-            test/user_guide_test.dart
+            test/user_guide_test.dart test/connect_dial_color_test.dart
           flutter --suppress-analytics analyze --no-pub \
             lib/services/vpn_gate_live_probe.dart lib/widgets/vpn_gate_server_row.dart \
             lib/screens/vpn_gate_chain_editor.dart lib/models/vpngate_models.dart \

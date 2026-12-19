@@ -94,6 +94,15 @@ class GateColors {
   /// and charts only. 7.42:1 on the dark canvas, 2.38:1 on paper — never label.
   static const Color glow = Color(0xFF12B76A);
 
+  /// Fill behind the large Connect dial, light theme. A brighter green than
+  /// [ember] because the dial carries [onAction] ink rather than white text;
+  /// the two clear 5.30:1 without darkening the button.
+  static const Color action = Color(0xFF22B573);
+
+  /// Foreground on [action]: 5.30:1 on the light dial and 8.71:1 on the
+  /// dark dial, for the label and the power glyph alike.
+  static const Color onAction = Color(0xFF06331A);
+
   static const Color ink = Color(0xFF1C1B18);
   static const Color canvas = Color(0xFFF5F4F1);
   static const Color canvasDark = Color(0xFF0E0E10);
@@ -130,6 +139,8 @@ class GateTokens extends ThemeExtension<GateTokens> {
     required this.hairlineStrong,
     required this.brand,
     required this.brandSoft,
+    required this.actionFill,
+    required this.actionOn,
     required this.success,
     required this.caution,
     required this.danger,
@@ -153,6 +164,13 @@ class GateTokens extends ThemeExtension<GateTokens> {
 
   /// Brand wash for decorative fills.
   final Color brandSoft;
+
+  /// Fill behind the large Connect control before a tunnel is up. Kept apart
+  /// from [brand] so the dial can read lighter than text and focus accents.
+  final Color actionFill;
+
+  /// Ink carried by [actionFill].
+  final Color actionOn;
 
   final Color success;
   final Color caution;
@@ -186,6 +204,8 @@ class GateTokens extends ThemeExtension<GateTokens> {
     Color? hairlineStrong,
     Color? brand,
     Color? brandSoft,
+    Color? actionFill,
+    Color? actionOn,
     Color? success,
     Color? caution,
     Color? danger,
@@ -200,6 +220,8 @@ class GateTokens extends ThemeExtension<GateTokens> {
       hairlineStrong: hairlineStrong ?? this.hairlineStrong,
       brand: brand ?? this.brand,
       brandSoft: brandSoft ?? this.brandSoft,
+      actionFill: actionFill ?? this.actionFill,
+      actionOn: actionOn ?? this.actionOn,
       success: success ?? this.success,
       caution: caution ?? this.caution,
       danger: danger ?? this.danger,
@@ -219,6 +241,8 @@ class GateTokens extends ThemeExtension<GateTokens> {
       hairlineStrong: Color.lerp(hairlineStrong, other.hairlineStrong, t)!,
       brand: Color.lerp(brand, other.brand, t)!,
       brandSoft: Color.lerp(brandSoft, other.brandSoft, t)!,
+      actionFill: Color.lerp(actionFill, other.actionFill, t)!,
+      actionOn: Color.lerp(actionOn, other.actionOn, t)!,
       success: Color.lerp(success, other.success, t)!,
       caution: Color.lerp(caution, other.caution, t)!,
       danger: Color.lerp(danger, other.danger, t)!,
@@ -235,6 +259,8 @@ class GateTokens extends ThemeExtension<GateTokens> {
     hairlineStrong: Color(0xFFCFCABF),
     brand: GateColors.ember,
     brandSoft: Color(0xFFDFF2E4),
+    actionFill: GateColors.action,
+    actionOn: GateColors.onAction,
     success: GateColors.success,
     caution: GateColors.caution,
     danger: GateColors.danger,
@@ -250,6 +276,8 @@ class GateTokens extends ThemeExtension<GateTokens> {
     hairlineStrong: Color(0xFF3C3C43),
     brand: GateColors.emberLight,
     brandSoft: Color(0xFF16281C),
+    actionFill: GateColors.emberLight,
+    actionOn: GateColors.onAction,
     success: GateColors.successLight,
     caution: GateColors.cautionLight,
     danger: GateColors.dangerLight,
