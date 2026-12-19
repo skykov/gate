@@ -97,6 +97,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_http': 'The subscription server returned an error response.',
     'sub_err_unavailable':
         'Endpoint subscriptions are unavailable in this state.',
+    'sub_err_busy':
+        'Another subscription change is still being saved. Try again shortly.',
+    'sub_err_storage':
+        'Gate could not read or save your endpoint subscriptions on this device.',
+    'sub_err_invalid_request':
+        'Gate could not complete that subscription change. Try again.',
+    'sub_err_probe_unavailable':
+        'Endpoint probing is unavailable in this state.',
+    'sub_err_result_unknown':
+        'Gate could not confirm whether the subscription change was applied. Refresh before trying again.',
     'endpoint_subscription_mode': 'Subscription',
     'endpoint_subscription_field': 'Endpoint subscription',
   },
@@ -179,6 +189,11 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': '订阅内容超过 512 KiB 大小限制。',
     'sub_err_http': '订阅服务器返回错误状态。',
     'sub_err_unavailable': '当前状态下无法操作端点订阅。',
+    'sub_err_busy': '另一项订阅更改仍在保存中，请稍后再试。',
+    'sub_err_storage': 'Gate 未能在此设备上读取或保存端点订阅。',
+    'sub_err_invalid_request': 'Gate 未能完成该订阅更改，请重试。',
+    'sub_err_probe_unavailable': '当前状态下无法探测端点。',
+    'sub_err_result_unknown': 'Gate 未能确认该订阅更改是否生效，请先刷新再重试。',
     'endpoint_subscription_mode': '端点订阅',
     'endpoint_subscription_field': '端点订阅',
   },
@@ -261,6 +276,11 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': '訂閱回應超過 512 KiB 大小上限。',
     'sub_err_http': '訂閱伺服器傳回錯誤回應。',
     'sub_err_unavailable': '目前狀態下無法使用端點訂閱。',
+    'sub_err_busy': '另一項訂閱變更仍在儲存中，請稍後再試。',
+    'sub_err_storage': 'Gate 未能在此裝置上讀取或儲存端點訂閱。',
+    'sub_err_invalid_request': 'Gate 未能完成該訂閱變更，請重試。',
+    'sub_err_probe_unavailable': '目前狀態下無法探測端點。',
+    'sub_err_result_unknown': 'Gate 未能確認該訂閱變更是否生效，請先重新整理再重試。',
     'endpoint_subscription_mode': '端點訂閱',
     'endpoint_subscription_field': '端點訂閱',
   },
@@ -343,6 +363,11 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': '訂閱回應超過 512 KiB 大小上限。',
     'sub_err_http': '訂閱伺服器傳回錯誤回應。',
     'sub_err_unavailable': '目前狀態下無法操作端點訂閱。',
+    'sub_err_busy': '另一項訂閱變更仍在儲存中，請稍後再試。',
+    'sub_err_storage': 'Gate 未能在此裝置上讀取或儲存端點訂閱。',
+    'sub_err_invalid_request': 'Gate 未能完成該訂閱變更，請重試。',
+    'sub_err_probe_unavailable': '目前狀態下無法探測端點。',
+    'sub_err_result_unknown': 'Gate 未能確認該訂閱變更是否生效，請先重新整理再重試。',
     'endpoint_subscription_mode': '端點訂閱',
     'endpoint_subscription_field': '端點訂閱',
   },
@@ -426,6 +451,12 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': '応答が 512 KiB の上限を超えています。',
     'sub_err_http': 'サブスクリプションサーバーがエラーを返しました。',
     'sub_err_unavailable': '現在の状態ではエンドポイントサブスクリプションを利用できません。',
+    'sub_err_busy': '別のサブスクリプション変更を保存中です。しばらくしてからもう一度お試しください。',
+    'sub_err_storage': 'このデバイスでエンドポイントサブスクリプションを読み書きできませんでした。',
+    'sub_err_invalid_request': 'サブスクリプションの変更を完了できませんでした。もう一度お試しください。',
+    'sub_err_probe_unavailable': '現在の状態ではエンドポイントをプローブできません。',
+    'sub_err_result_unknown':
+        'サブスクリプションの変更が反映されたか確認できませんでした。更新してからもう一度お試しください。',
     'endpoint_subscription_mode': 'サブスクリプション',
     'endpoint_subscription_field': 'エンドポイントサブスクリプション',
   },
@@ -510,6 +541,11 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': '구독 응답이 512 KiB 제한을 초과했습니다.',
     'sub_err_http': '구독 서버가 오류 응답을 반환했습니다.',
     'sub_err_unavailable': '현재 상태에서는 엔드포인트 구독을 사용할 수 없습니다.',
+    'sub_err_busy': '다른 구독 변경 사항을 저장하는 중입니다. 잠시 후 다시 시도하세요.',
+    'sub_err_storage': '이 기기에서 엔드포인트 구독을 읽거나 저장하지 못했습니다.',
+    'sub_err_invalid_request': '구독 변경을 완료하지 못했습니다. 다시 시도하세요.',
+    'sub_err_probe_unavailable': '현재 상태에서는 엔드포인트를 프로브할 수 없습니다.',
+    'sub_err_result_unknown': '구독 변경이 적용되었는지 확인하지 못했습니다. 새로 고친 후 다시 시도하세요.',
     'endpoint_subscription_mode': '구독',
     'endpoint_subscription_field': '엔드포인트 구독',
   },
@@ -606,6 +642,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_http': 'El servidor devolvió un error HTTP.',
     'sub_err_unavailable':
         'Las suscripciones de endpoints no están disponibles en este estado.',
+    'sub_err_busy':
+        'Otro cambio de suscripción aún se está guardando. Inténtalo de nuevo en breve.',
+    'sub_err_storage':
+        'Gate no pudo leer ni guardar tus suscripciones de endpoints en este dispositivo.',
+    'sub_err_invalid_request':
+        'Gate no pudo completar ese cambio de suscripción. Inténtalo de nuevo.',
+    'sub_err_probe_unavailable':
+        'El sondeo de endpoints no está disponible en este estado.',
+    'sub_err_result_unknown':
+        'Gate no pudo confirmar si el cambio de suscripción se aplicó. Actualiza antes de intentarlo de nuevo.',
     'endpoint_subscription_mode': 'Suscripción',
     'endpoint_subscription_field': 'Suscripción de endpoints',
   },
@@ -701,6 +747,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_http': 'O servidor retornou um erro HTTP.',
     'sub_err_unavailable':
         'Assinaturas de endpoints indisponíveis neste estado.',
+    'sub_err_busy':
+        'Outra alteração de assinatura ainda está a ser guardada. Tente novamente dentro de momentos.',
+    'sub_err_storage':
+        'O Gate não conseguiu ler ou guardar as suas assinaturas de endpoints neste dispositivo.',
+    'sub_err_invalid_request':
+        'O Gate não conseguiu concluir essa alteração de assinatura. Tente novamente.',
+    'sub_err_probe_unavailable':
+        'A sondagem de endpoints não está disponível neste estado.',
+    'sub_err_result_unknown':
+        'O Gate não conseguiu confirmar se a alteração de assinatura foi aplicada. Atualize antes de tentar novamente.',
     'endpoint_subscription_mode': 'Assinatura',
     'endpoint_subscription_field': 'Assinatura de endpoints',
   },
@@ -796,6 +852,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': 'La réponse dépasse la limite de 512 Kio.',
     'sub_err_http': 'Le serveur a renvoyé une erreur.',
     'sub_err_unavailable': 'Les abonnements sont indisponibles dans cet état.',
+    'sub_err_busy':
+        'Une autre modification d’abonnement est en cours d’enregistrement. Réessayez dans un instant.',
+    'sub_err_storage':
+        'Gate n’a pas pu lire ni enregistrer vos abonnements sur cet appareil.',
+    'sub_err_invalid_request':
+        'Gate n’a pas pu terminer cette modification d’abonnement. Réessayez.',
+    'sub_err_probe_unavailable':
+        'Le test des points de terminaison est indisponible dans cet état.',
+    'sub_err_result_unknown':
+        'Gate n’a pas pu confirmer si la modification d’abonnement a été appliquée. Actualisez avant de réessayer.',
     'endpoint_subscription_mode': 'Abonnement',
     'endpoint_subscription_field': 'Abonnement d’endpoints',
   },
@@ -889,6 +955,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': 'De reactie overschrijdt de limiet van 512 KiB.',
     'sub_err_http': 'De server gaf een foutmelding terug.',
     'sub_err_unavailable': 'Abonnementen zijn in deze staat niet beschikbaar.',
+    'sub_err_busy':
+        'Een andere abonnementswijziging wordt nog opgeslagen. Probeer het over een moment opnieuw.',
+    'sub_err_storage':
+        'Gate kon je endpointabonnementen op dit apparaat niet lezen of opslaan.',
+    'sub_err_invalid_request':
+        'Gate kon die abonnementswijziging niet voltooien. Probeer het opnieuw.',
+    'sub_err_probe_unavailable':
+        'Endpoints testen is in deze staat niet beschikbaar.',
+    'sub_err_result_unknown':
+        'Gate kon niet bevestigen of de abonnementswijziging is toegepast. Vernieuw voordat je het opnieuw probeert.',
     'endpoint_subscription_mode': 'Abonnement',
     'endpoint_subscription_field': 'Eindpunt-abonnement',
   },
@@ -983,6 +1059,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': 'Yanıt 512 KiB boyut sınırını aşıyor.',
     'sub_err_http': 'Abonelik sunucusu hata döndürdü.',
     'sub_err_unavailable': 'Bu durumda uç nokta abonelikleri kullanılamıyor.',
+    'sub_err_busy':
+        'Başka bir abonelik değişikliği hâlâ kaydediliyor. Kısa süre sonra tekrar deneyin.',
+    'sub_err_storage':
+        'Gate bu cihazda uç nokta aboneliklerinizi okuyamadı veya kaydedemedi.',
+    'sub_err_invalid_request':
+        'Gate bu abonelik değişikliğini tamamlayamadı. Tekrar deneyin.',
+    'sub_err_probe_unavailable':
+        'Bu durumda uç nokta yoklaması kullanılamıyor.',
+    'sub_err_result_unknown':
+        'Gate abonelik değişikliğinin uygulanıp uygulanmadığını doğrulayamadı. Tekrar denemeden önce yenileyin.',
     'endpoint_subscription_mode': 'Abonelik',
     'endpoint_subscription_field': 'Uç nokta aboneliği',
   },
@@ -1075,6 +1161,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': 'Размер ответа превышает предел 512 КиБ.',
     'sub_err_http': 'Сервер подписки вернул ошибку.',
     'sub_err_unavailable': 'Подписки недоступны в текущем состоянии.',
+    'sub_err_busy':
+        'Другое изменение подписки ещё сохраняется. Повторите попытку чуть позже.',
+    'sub_err_storage':
+        'Gate не удалось прочитать или сохранить подписки на этом устройстве.',
+    'sub_err_invalid_request':
+        'Gate не удалось завершить это изменение подписки. Повторите попытку.',
+    'sub_err_probe_unavailable':
+        'Проверка точек подключения недоступна в этом состоянии.',
+    'sub_err_result_unknown':
+        'Gate не удалось подтвердить, применено ли изменение подписки. Обновите данные перед повтором.',
     'endpoint_subscription_mode': 'Подписка',
     'endpoint_subscription_field': 'Подписка конечных точек',
   },
@@ -1169,6 +1265,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_http': 'سرور اشتراک خطا برگرداند.',
     'sub_err_unavailable':
         'اشتراک‌های نقطه پایانی در این وضعیت در دسترس نیستند.',
+    'sub_err_busy':
+        'تغییر اشتراک دیگری هنوز در حال ذخیره است. کمی بعد دوباره امتحان کنید.',
+    'sub_err_storage':
+        'Gate نتوانست اشتراک‌های نقطه پایانی شما را روی این دستگاه بخواند یا ذخیره کند.',
+    'sub_err_invalid_request':
+        'Gate نتوانست آن تغییر اشتراک را کامل کند. دوباره امتحان کنید.',
+    'sub_err_probe_unavailable':
+        'آزمایش نقطه پایانی در این وضعیت در دسترس نیست.',
+    'sub_err_result_unknown':
+        'Gate نتوانست تأیید کند که تغییر اشتراک اعمال شده است. پیش از تلاش دوباره، تازه‌سازی کنید.',
     'endpoint_subscription_mode': 'اشتراک',
     'endpoint_subscription_field': 'اشتراک نقطه پایانی',
   },
@@ -1260,6 +1366,15 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': 'يتجاوز حجم الاستجابة حد ٥١٢ كيلوبايت.',
     'sub_err_http': 'أرجع خادم الاشتراك خطأً.',
     'sub_err_unavailable': 'اشتراكات نقاط النهاية غير متاحة في هذه الحالة.',
+    'sub_err_busy':
+        'لا يزال هناك تغيير آخر في الاشتراك قيد الحفظ. أعد المحاولة بعد قليل.',
+    'sub_err_storage':
+        'تعذّر على Gate قراءة اشتراكات نقاط النهاية أو حفظها على هذا الجهاز.',
+    'sub_err_invalid_request':
+        'تعذّر على Gate إكمال تغيير الاشتراك هذا. أعد المحاولة.',
+    'sub_err_probe_unavailable': 'فحص نقاط النهاية غير متاح في هذه الحالة.',
+    'sub_err_result_unknown':
+        'تعذّر على Gate تأكيد ما إذا تم تطبيق تغيير الاشتراك. حدّث البيانات قبل إعادة المحاولة.',
     'endpoint_subscription_mode': 'الاشتراك',
     'endpoint_subscription_field': 'اشتراك نقطة النهاية',
   },
@@ -1355,6 +1470,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_http': 'Der Abonnement-Server meldete einen Fehler.',
     'sub_err_unavailable':
         'Endpunkt-Abonnements sind in diesem Zustand nicht verfügbar.',
+    'sub_err_busy':
+        'Eine andere Abonnementänderung wird noch gespeichert. Versuche es gleich noch einmal.',
+    'sub_err_storage':
+        'Gate konnte deine Endpunkt-Abonnements auf diesem Gerät weder lesen noch speichern.',
+    'sub_err_invalid_request':
+        'Gate konnte diese Abonnementänderung nicht abschließen. Versuche es erneut.',
+    'sub_err_probe_unavailable':
+        'Endpunkt-Tests sind in diesem Zustand nicht verfügbar.',
+    'sub_err_result_unknown':
+        'Gate konnte nicht bestätigen, ob die Abonnementänderung übernommen wurde. Aktualisiere, bevor du es erneut versuchst.',
     'endpoint_subscription_mode': 'Abonnement',
     'endpoint_subscription_field': 'Endpunkt-Abonnement',
   },
@@ -1450,6 +1575,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_http': 'Server langganan mengembalikan galat.',
     'sub_err_unavailable':
         'Langganan endpoint tidak tersedia dalam kondisi ini.',
+    'sub_err_busy':
+        'Perubahan langganan lain masih disimpan. Coba lagi sebentar lagi.',
+    'sub_err_storage':
+        'Gate tidak dapat membaca atau menyimpan langganan endpoint Anda di perangkat ini.',
+    'sub_err_invalid_request':
+        'Gate tidak dapat menyelesaikan perubahan langganan tersebut. Coba lagi.',
+    'sub_err_probe_unavailable':
+        'Pengujian endpoint tidak tersedia dalam kondisi ini.',
+    'sub_err_result_unknown':
+        'Gate tidak dapat memastikan apakah perubahan langganan telah diterapkan. Muat ulang sebelum mencoba lagi.',
     'endpoint_subscription_mode': 'Langganan',
     'endpoint_subscription_field': 'Langganan endpoint',
   },
@@ -1544,6 +1679,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_http': 'Il server ha restituito un errore HTTP.',
     'sub_err_unavailable':
         'Gli abbonamenti non sono disponibili in questo stato.',
+    'sub_err_busy':
+        'Un’altra modifica all’abbonamento è ancora in fase di salvataggio. Riprova tra poco.',
+    'sub_err_storage':
+        'Gate non è riuscito a leggere o salvare gli abbonamenti sul dispositivo.',
+    'sub_err_invalid_request':
+        'Gate non è riuscito a completare la modifica dell’abbonamento. Riprova.',
+    'sub_err_probe_unavailable':
+        'Il test degli endpoint non è disponibile in questo stato.',
+    'sub_err_result_unknown':
+        'Gate non è riuscito a confermare se la modifica è stata applicata. Aggiorna prima di riprovare.',
     'endpoint_subscription_mode': 'Abbonamento',
     'endpoint_subscription_field': 'Abbonamento endpoint',
   },
@@ -1638,6 +1783,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': 'Odpowiedź przekracza limit 512 KiB.',
     'sub_err_http': 'Serwer subskrypcji zwrócił błąd.',
     'sub_err_unavailable': 'Subskrypcje są niedostępne w tym stanie.',
+    'sub_err_busy':
+        'Trwa zapisywanie innej zmiany subskrypcji. Spróbuj ponownie za chwilę.',
+    'sub_err_storage':
+        'Gate nie mógł odczytać ani zapisać subskrypcji na tym urządzeniu.',
+    'sub_err_invalid_request':
+        'Gate nie mógł zakończyć tej zmiany subskrypcji. Spróbuj ponownie.',
+    'sub_err_probe_unavailable':
+        'Testowanie punktów końcowych jest niedostępne w tym stanie.',
+    'sub_err_result_unknown':
+        'Gate nie mógł potwierdzić, czy zmiana subskrypcji została zastosowana. Odśwież przed ponowną próbą.',
     'endpoint_subscription_mode': 'Subskrypcja',
     'endpoint_subscription_field': 'Subskrypcja punktów',
   },
@@ -1730,6 +1885,15 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': 'ขนาดข้อมูลเกินขีดจำกัด 512 KiB',
     'sub_err_http': 'เซิร์ฟเวอร์รายการสมัครส่งคืนข้อผิดพลาด',
     'sub_err_unavailable': 'ไม่สามารถใช้งานรายการสมัครปลายทางในสถานะนี้',
+    'sub_err_busy':
+        'ยังมีการเปลี่ยนแปลงรายการสมัครอื่นที่กำลังบันทึกอยู่ โปรดลองอีกครั้งในภายหลัง',
+    'sub_err_storage':
+        'Gate ไม่สามารถอ่านหรือบันทึกรายการสมัครปลายทางบนอุปกรณ์นี้ได้',
+    'sub_err_invalid_request':
+        'Gate ไม่สามารถทำการเปลี่ยนแปลงรายการสมัครนั้นให้เสร็จได้ โปรดลองอีกครั้ง',
+    'sub_err_probe_unavailable': 'ไม่สามารถทดสอบปลายทางในสถานะนี้ได้',
+    'sub_err_result_unknown':
+        'Gate ไม่สามารถยืนยันได้ว่าการเปลี่ยนแปลงรายการสมัครถูกนำไปใช้แล้วหรือไม่ โปรดรีเฟรชก่อนลองอีกครั้ง',
     'endpoint_subscription_mode': 'รายการสมัคร',
     'endpoint_subscription_field': 'รายการสมัครปลายทาง',
   },
@@ -1821,6 +1985,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_too_large': 'Відповідь перевищує обмеження 512 КіБ.',
     'sub_err_http': 'Сервер підписки повернув помилку.',
     'sub_err_unavailable': 'Підписки недоступні у поточному стані.',
+    'sub_err_busy':
+        'Інша зміна підписки ще зберігається. Спробуйте ще раз трохи згодом.',
+    'sub_err_storage':
+        'Gate не вдалося прочитати або зберегти підписки на цьому пристрої.',
+    'sub_err_invalid_request':
+        'Gate не вдалося завершити цю зміну підписки. Спробуйте ще раз.',
+    'sub_err_probe_unavailable':
+        'Перевірка точок підключення недоступна в цьому стані.',
+    'sub_err_result_unknown':
+        'Gate не вдалося підтвердити, чи зміну підписки застосовано. Оновіть дані перед повторною спробою.',
     'endpoint_subscription_mode': 'Підписка',
     'endpoint_subscription_field': 'Підписка кінцевих точок',
   },
@@ -1916,6 +2090,16 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_http': 'Máy chủ đăng ký trả về phản hồi lỗi.',
     'sub_err_unavailable':
         'Đăng ký điểm cuối hiện không khả dụng ở trạng thái này.',
+    'sub_err_busy':
+        'Một thay đổi gói đăng ký khác vẫn đang được lưu. Hãy thử lại sau giây lát.',
+    'sub_err_storage':
+        'Gate không thể đọc hoặc lưu các gói đăng ký điểm cuối trên thiết bị này.',
+    'sub_err_invalid_request':
+        'Gate không thể hoàn tất thay đổi gói đăng ký đó. Hãy thử lại.',
+    'sub_err_probe_unavailable':
+        'Tính năng dò điểm cuối không khả dụng ở trạng thái này.',
+    'sub_err_result_unknown':
+        'Gate không thể xác nhận liệu thay đổi gói đăng ký đã được áp dụng hay chưa. Hãy làm mới trước khi thử lại.',
     'endpoint_subscription_mode': 'Đăng ký',
     'endpoint_subscription_field': 'Đăng ký điểm cuối',
   },

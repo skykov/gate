@@ -85,6 +85,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_storage_failures
       - name: Diagnostics export copy
         run: python3 -m unittest tool.tests.test_gate_diagnostics_copy
+      - name: Subscription failure copy
+        run: python3 -m unittest tool.tests.test_gate_subscription_copy
       - name: Localised strings
         run: python3 -m unittest tool.tests.test_l10n_duplicate_words
       - name: Localised keys resolve

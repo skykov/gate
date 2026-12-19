@@ -946,6 +946,30 @@ void main() {
       }
     }
   });
+
+  test('subscription failures name a busy store, a failed save and an unconfirmed result', () {
+    const labels = <String, String>{
+      'SUBSCRIPTION_BUSY': 'sub_err_busy',
+      'SUBSCRIPTION_STORAGE_UNAVAILABLE': 'sub_err_storage',
+      'SUBSCRIPTION_INVALID_REQUEST': 'sub_err_invalid_request',
+      'SUBSCRIPTION_PROBE_UNAVAILABLE': 'sub_err_probe_unavailable',
+      'SUBSCRIPTION_RESULT_UNKNOWN': 'sub_err_result_unknown',
+    };
+    for (final entry in kCatalogs.entries) {
+      final strings = _catalogStrings(entry.key);
+      final unavailable = strings.get('sub_err_unavailable');
+      for (final item in labels.entries) {
+        final label = strings.subscriptionErrorLabel(item.key);
+        expect(label, strings.get(item.value), reason: '${entry.key}/${item.key}');
+        expect(label, isNot(unavailable), reason: '${entry.key}/${item.key}');
+      }
+      expect(
+        strings.subscriptionErrorLabel('SUBSCRIPTION_UNAVAILABLE'),
+        unavailable,
+        reason: entry.key,
+      );
+    }
+  });
 }
 
 AppStrings _catalogStrings(String id) {

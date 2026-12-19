@@ -163,6 +163,13 @@ class AppStrings {
     // Downloads and probes never leave the tunnel or Kill Switch; in this
     // state they are unavailable rather than failing on the network.
     'SUBSCRIPTION_PROTECTED_PATH_UNAVAILABLE' => get('sub_err_unavailable'),
+    // These used to fall through to "unavailable in this state", which hid a
+    // busy store, a failed read or write, and an unconfirmed result.
+    'SUBSCRIPTION_BUSY' => get('sub_err_busy'),
+    'SUBSCRIPTION_STORAGE_UNAVAILABLE' => get('sub_err_storage'),
+    'SUBSCRIPTION_INVALID_REQUEST' => get('sub_err_invalid_request'),
+    'SUBSCRIPTION_PROBE_UNAVAILABLE' => get('sub_err_probe_unavailable'),
+    'SUBSCRIPTION_RESULT_UNKNOWN' => get('sub_err_result_unknown'),
     _ => get('sub_err_unavailable'),
   };
 
