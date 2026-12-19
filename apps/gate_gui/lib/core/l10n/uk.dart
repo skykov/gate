@@ -806,4 +806,6 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'Пароль копії має містити щонайменше 8 символів',
   'diag_fix_enter_backup_password': 'Виберіть зашифровану копію ще раз і введіть пароль, з яким її експортовано.',
   'diag_fix_choose_backup_password': 'Використовуйте пароль щонайменше з 8 символів або збережіть копію без пароля.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate не вдалося вибрати місце для збереження діагностичного пакета',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Інший експорт діагностичного пакета вже очікує на місце збереження',
 };

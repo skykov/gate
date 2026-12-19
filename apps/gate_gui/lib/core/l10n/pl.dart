@@ -810,4 +810,6 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'Hasło kopii musi mieć co najmniej 8 znaków',
   'diag_fix_enter_backup_password': 'Wybierz ponownie zaszyfrowaną kopię i wpisz hasło, z którym ją wyeksportowano.',
   'diag_fix_choose_backup_password': 'Użyj hasła z co najmniej 8 znakami albo zapisz kopię bez hasła.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate nie zdołał wybrać miejsca zapisania pakietu diagnostycznego',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Inny eksport diagnostyczny już czeka na miejsce docelowe',
 };

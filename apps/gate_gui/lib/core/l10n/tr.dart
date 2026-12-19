@@ -803,4 +803,6 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'Yedek parolası en az 8 karakter olmalı',
   'diag_fix_enter_backup_password': 'Şifreli yedeği yeniden seçin ve dışa aktarılırken kullanılan parolayı girin.',
   'diag_fix_choose_backup_password': 'En az 8 karakterli bir parola kullanın ya da yedeği parolasız kaydedin.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate tanılama paketinin kaydedileceği yeri seçemedi',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Başka bir tanılama dışa aktarımı zaten bir hedef bekliyor',
 };

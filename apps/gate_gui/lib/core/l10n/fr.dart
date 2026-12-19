@@ -820,4 +820,6 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'Le mot de passe de la sauvegarde doit contenir au moins 8 caractères',
   'diag_fix_enter_backup_password': 'Choisissez à nouveau la sauvegarde chiffrée et saisissez le mot de passe utilisé lors de son export.',
   'diag_fix_choose_backup_password': 'Utilisez un mot de passe d’au moins 8 caractères, ou enregistrez la sauvegarde sans mot de passe.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate n’a pas pu choisir où enregistrer l’archive de diagnostic',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Une autre exportation de l’archive de diagnostic attend déjà une destination',
 };

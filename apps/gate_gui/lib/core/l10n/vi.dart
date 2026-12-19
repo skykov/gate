@@ -795,4 +795,6 @@ const Map<String, String> kViCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'Mật khẩu bản sao lưu phải có ít nhất 8 ký tự',
   'diag_fix_enter_backup_password': 'Chọn lại bản sao lưu đã mã hóa và nhập mật khẩu đã dùng khi xuất.',
   'diag_fix_choose_backup_password': 'Dùng mật khẩu có ít nhất 8 ký tự, hoặc lưu bản sao lưu không có mật khẩu.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate không chọn được nơi lưu gói chẩn đoán',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Một lần xuất gói chẩn đoán khác đang chờ nơi lưu',
 };

@@ -804,4 +804,6 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'Пароль копии должен быть не короче 8 символов',
   'diag_fix_enter_backup_password': 'Выберите зашифрованную копию ещё раз и введите пароль, с которым она была экспортирована.',
   'diag_fix_choose_backup_password': 'Используйте пароль не короче 8 символов или сохраните копию без пароля.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate не удалось выбрать место для сохранения диагностического пакета',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Другой экспорт диагностического пакета уже ожидает место сохранения',
 };

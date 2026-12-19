@@ -711,4 +711,6 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': '备份密码至少需要 8 个字符',
   'diag_fix_enter_backup_password': '请重新选择加密备份，并输入导出时设置的密码。',
   'diag_fix_choose_backup_password': '请使用至少 8 个字符的密码，或不设密码保存备份。',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate 未能选定诊断包的保存位置',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': '另一个诊断导出正在等待保存位置',
 };

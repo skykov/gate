@@ -796,4 +796,6 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'گذرواژهٔ پشتیبان باید حداقل 8 نویسه باشد',
   'diag_fix_enter_backup_password': 'پشتیبان رمزگذاری‌شده را دوباره انتخاب کنید و گذرواژهٔ زمان برون‌بری را وارد کنید.',
   'diag_fix_choose_backup_password': 'از گذرواژه‌ای با حداقل 8 نویسه استفاده کنید یا پشتیبان را بدون گذرواژه ذخیره کنید.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate نتوانست مکانی برای ذخیرهٔ بستهٔ تشخیص انتخاب کند',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'یک خروجی تشخیصی دیگر از پیش در انتظار مقصد است',
 };

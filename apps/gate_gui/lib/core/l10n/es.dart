@@ -818,4 +818,6 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'La contraseña de la copia debe tener al menos 8 caracteres',
   'diag_fix_enter_backup_password': 'Vuelve a elegir la copia cifrada e introduce la contraseña con la que se exportó.',
   'diag_fix_choose_backup_password': 'Usa una contraseña de al menos 8 caracteres o guarda la copia sin contraseña.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate no pudo elegir dónde guardar el paquete de diagnóstico',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Otra exportación del paquete de diagnóstico ya está esperando un destino',
 };

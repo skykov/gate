@@ -585,6 +585,8 @@ void main() {
     // their own these three reached the diagnostics banner as operation_failed.
     const remedies = <String, String>{
       'DIAGNOSTICS_EXPORT_FAILED': 'diag_fix_export_bundle',
+      'DIAGNOSTICS_DESTINATION_FAILED': 'diag_fix_export_bundle',
+      'DIAGNOSTICS_IN_PROGRESS': 'diag_fix_retry',
       'DIAGNOSTICS_NOT_STARTED': 'diag_fix_none',
       'DIAGNOSTIC_SESSION_MISMATCH': 'diag_fix_none',
     };
@@ -602,6 +604,14 @@ void main() {
           reason: '$id/${entry.key}',
         );
       }
+      // Android's diagnostics coordinator spells the expired-session code with
+      // a plural prefix while the catalogue entry is singular.
+      expect(
+        userFacingFailure(strings, code: 'DIAGNOSTICS_SESSION_MISMATCH'),
+        '${strings.get('diag_fail_DIAGNOSTIC_SESSION_MISMATCH')}\n'
+        '${strings.get('diag_fix_none')}',
+        reason: '$id/DIAGNOSTICS_SESSION_MISMATCH',
+      );
     }
   });
 

@@ -744,4 +744,6 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': '백업 비밀번호는 8자 이상이어야 합니다',
   'diag_fix_enter_backup_password': '암호화된 백업을 다시 선택하고 내보낼 때 설정한 비밀번호를 입력하세요.',
   'diag_fix_choose_backup_password': '8자 이상의 비밀번호를 사용하거나 비밀번호 없이 백업을 저장하세요.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate가 진단 번들의 저장 위치를 고르지 못했습니다',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': '다른 진단 내보내기가 이미 저장 위치를 기다리고 있습니다',
 };

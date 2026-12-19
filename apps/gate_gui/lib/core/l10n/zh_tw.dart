@@ -714,4 +714,6 @@ const Map<String, String> kZhTwCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': '備份密碼至少需要 8 個字元',
   'diag_fix_enter_backup_password': '請重新選擇加密備份，並輸入匯出時設定的密碼。',
   'diag_fix_choose_backup_password': '請使用至少 8 個字元的密碼，或不設密碼儲存備份。',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate 未能選定診斷套件的儲存位置',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': '另一個診斷匯出正在等待儲存位置',
 };

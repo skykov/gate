@@ -291,7 +291,11 @@ String userFacingFailure(
         'DIAGNOSTIC_CANCELLED' => 'diag_fix_none',
         // The bundle is written by the engine into the folder chosen in the
         // save dialog: only another folder or its write permission helps.
-        'DIAGNOSTICS_EXPORT_FAILED' => 'diag_fix_export_bundle',
+        'DIAGNOSTICS_EXPORT_FAILED' ||
+        'DIAGNOSTICS_DESTINATION_FAILED' => 'diag_fix_export_bundle',
+        // The document picker is already open for another export: only the
+        // user can finish or dismiss that one before retrying.
+        'DIAGNOSTICS_IN_PROGRESS' => 'diag_fix_retry',
         // Cancelling a run that just ended is not an error to act on; the
         // screen re-reads the current session by itself.
         'DIAGNOSTICS_NOT_STARTED' ||

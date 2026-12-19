@@ -57,13 +57,32 @@ void main() {
     (tester) async {
       final engine = ExportFailureEngine();
       final controller = DiagnosticsController(engine);
+      final strings = AppStrings(LocalePreference.english);
+      controller.resolveStrings = () => strings;
       addTearDown(controller.dispose);
+      // Localized title and remedy the banner must show for each native code.
+      const expected = <String, List<String>>{
+        'DIAGNOSTICS_DESTINATION_FAILED': [
+          'diag_fail_DIAGNOSTICS_DESTINATION_FAILED',
+          'diag_fix_export_bundle',
+        ],
+        'DIAGNOSTICS_IN_PROGRESS': [
+          'diag_fail_DIAGNOSTICS_IN_PROGRESS',
+          'diag_fix_retry',
+        ],
+        'DIAGNOSTICS_SESSION_MISMATCH': [
+          'diag_fail_DIAGNOSTIC_SESSION_MISMATCH',
+          'diag_fix_none',
+        ],
+      };
       for (final error in <Object>[
         PlatformException(
           code: 'DIAGNOSTICS_DESTINATION_FAILED',
           message: 'private path',
         ),
         const EngineException('DIAGNOSTICS_DESTINATION_FAILED', 'private path'),
+        const EngineException('DIAGNOSTICS_IN_PROGRESS', 'private path'),
+        const EngineException('DIAGNOSTICS_SESSION_MISMATCH', 'private path'),
         const FormatException('private path'),
       ]) {
         engine.failure = error;
@@ -71,6 +90,13 @@ void main() {
         expect(controller.exporting, isFalse);
         expect(controller.lastError, isNotNull);
         expect(controller.lastError, isNot(contains('private')));
+        final texts = error is EngineException ? expected[error.code] : null;
+        if (texts != null) {
+          expect(
+            controller.lastError,
+            '${strings.get(texts[0])}\n${strings.get(texts[1])}',
+          );
+        }
       }
       engine.failure = null;
       expect(await controller.export(), isNull);

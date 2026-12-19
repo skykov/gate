@@ -788,4 +788,6 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'รหัสผ่านของไฟล์สำรองต้องมีอย่างน้อย 8 ตัวอักษร',
   'diag_fix_enter_backup_password': 'เลือกไฟล์สำรองที่เข้ารหัสอีกครั้งแล้วกรอกรหัสผ่านที่ใช้ตอนส่งออก',
   'diag_fix_choose_backup_password': 'ใช้รหัสผ่านที่มีอย่างน้อย 8 ตัวอักษร หรือบันทึกไฟล์สำรองโดยไม่ตั้งรหัสผ่าน',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate เลือกตำแหน่งที่จะบันทึกชุดข้อมูลวินิจฉัยไม่ได้',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'มีการส่งออกชุดข้อมูลวินิจฉัยอีกรายการกำลังรอตำแหน่งบันทึกอยู่แล้ว',
 };

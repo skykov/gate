@@ -817,4 +817,6 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'Das Passwort der Sicherung muss mindestens 8 Zeichen lang sein',
   'diag_fix_enter_backup_password': 'Waehle die verschluesselte Sicherung erneut und gib das Passwort ein, mit dem sie exportiert wurde.',
   'diag_fix_choose_backup_password': 'Verwende ein Passwort mit mindestens 8 Zeichen oder speichere die Sicherung ohne Passwort.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate konnte nicht wählen, wohin das Diagnosepaket gespeichert wird',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Ein weiterer Diagnoseexport wartet bereits auf ein Ziel',
 };

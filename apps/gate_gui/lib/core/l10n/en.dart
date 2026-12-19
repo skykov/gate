@@ -795,4 +795,6 @@ const Map<String, String> kEnCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'The backup password needs at least 8 characters',
   'diag_fix_enter_backup_password': 'Choose the encrypted backup again and enter the password it was exported with.',
   'diag_fix_choose_backup_password': 'Use a password with at least 8 characters, or save the backup without a password.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate could not choose where to save the diagnostic bundle',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Another diagnostic export is already waiting for a destination',
 };

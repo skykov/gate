@@ -819,4 +819,6 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'La password del backup deve avere almeno 8 caratteri',
   'diag_fix_enter_backup_password': 'Scegli di nuovo il backup cifrato e inserisci la password con cui è stato esportato.',
   'diag_fix_choose_backup_password': 'Usa una password di almeno 8 caratteri oppure salva il backup senza password.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate non è riuscito a scegliere dove salvare il pacchetto diagnostico',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Un’altra esportazione del pacchetto diagnostico è già in attesa di una destinazione',
 };

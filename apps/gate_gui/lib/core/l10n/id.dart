@@ -799,4 +799,6 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'Kata sandi cadangan harus minimal 8 karakter',
   'diag_fix_enter_backup_password': 'Pilih lagi cadangan terenkripsi dan masukkan kata sandi yang dipakai saat mengekspornya.',
   'diag_fix_choose_backup_password': 'Gunakan kata sandi minimal 8 karakter, atau simpan cadangan tanpa kata sandi.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate tidak dapat memilih tempat menyimpan bundel diagnostik',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Ekspor diagnostik lain sudah menunggu tujuan',
 };

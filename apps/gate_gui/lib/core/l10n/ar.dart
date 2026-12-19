@@ -782,4 +782,6 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'كلمة مرور النسخة الاحتياطية يجب أن تكون 8 أحرف على الأقل',
   'diag_fix_enter_backup_password': 'اختر النسخة الاحتياطية المشفرة مرة أخرى وأدخل كلمة المرور التي صُدّرت بها.',
   'diag_fix_choose_backup_password': 'استخدم كلمة مرور من 8 أحرف على الأقل، أو احفظ النسخة بدون كلمة مرور.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'تعذّر على Gate اختيار مكان لحفظ حزمة التشخيص',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'هناك تصدير تشخيصي آخر ينتظر وجهة بالفعل',
 };

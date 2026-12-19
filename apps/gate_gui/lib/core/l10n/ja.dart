@@ -746,4 +746,6 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'バックアップのパスワードは 8 文字以上にしてください',
   'diag_fix_enter_backup_password': '暗号化されたバックアップを選び直し、書き出したときに設定したパスワードを入力してください。',
   'diag_fix_choose_backup_password': '8 文字以上のパスワードを使うか、パスワードなしでバックアップを保存してください。',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate は診断バンドルの保存先を選べませんでした',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': '別の診断エクスポートがすでに保存先を待っています',
 };

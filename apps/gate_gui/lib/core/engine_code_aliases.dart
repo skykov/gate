@@ -42,6 +42,9 @@ const Map<String, String> _engineCodeAliases = {
   // the catalogue already names both conditions.
   'ENGINE_IPC_CLOSED': 'ENGINE_IPC_UNAVAILABLE',
   'ENGINE_IPC_TIMEOUT': 'ENGINE_REQUEST_TIMEOUT',
+  // The Android diagnostics coordinator sends the plural spelling while the
+  // catalogue entry is singular. Both name one expired diagnostic session.
+  'DIAGNOSTICS_SESSION_MISMATCH': 'DIAGNOSTIC_SESSION_MISMATCH',
 };
 
 /// Names the catalogue entry for a configuration the engine refused to boot

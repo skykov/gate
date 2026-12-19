@@ -809,4 +809,6 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'Het wachtwoord van de back-up moet minstens 8 tekens hebben',
   'diag_fix_enter_backup_password': 'Kies de versleutelde back-up opnieuw en voer het wachtwoord in waarmee hij is geëxporteerd.',
   'diag_fix_choose_backup_password': 'Gebruik een wachtwoord van minstens 8 tekens, of sla de back-up op zonder wachtwoord.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate kon niet kiezen waar de diagnostische bundel wordt opgeslagen',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Een andere diagnostische export wacht al op een bestemming',
 };

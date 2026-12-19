@@ -810,4 +810,6 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'A senha da cópia precisa ter pelo menos 8 caracteres',
   'diag_fix_enter_backup_password': 'Escolha novamente a cópia criptografada e digite a senha usada ao exportá-la.',
   'diag_fix_choose_backup_password': 'Use uma senha com pelo menos 8 caracteres ou guarde a cópia sem senha.',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'O Gate não conseguiu escolher onde salvar o pacote de diagnóstico',
+  'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Outra exportação do pacote de diagnóstico já está à espera de um destino',
 };
