@@ -723,4 +723,11 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   'guide_subtitle': '每个功能的操作方式与排障思路',
   'home_chain_needs_exit': '请先选择出口服务器，再打开链式代理。',
   'home_chain_source_unavailable': '当前环境不支持这个链式代理来源，请先更换来源。',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate 需要你的确认才能继续',
+  'diag_fail_INVALID_PROFILE': 'Gate 未能使用这个配置档案',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate 未能确认 Proton VPN 的结果',
+  'diag_fail_TERMS_NOT_ACCEPTED': '请先接受 Cloudflare 条款再注册',
+  'diag_fail_WARP_IDENTITY_REQUIRED': '请先在本设备上设置 WARP 身份',
+  'diag_fix_confirm_action': '请在 Gate 的提示中确认此操作，然后重试。',
+  'diag_fix_accept_terms': '请在 WARP 注册步骤中接受 Cloudflare 条款，然后重试。',
 };

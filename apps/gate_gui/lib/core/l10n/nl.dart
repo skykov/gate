@@ -821,4 +821,11 @@ const Map<String, String> kNlCatalog = <String, String>{
   'guide_subtitle': 'Hoe elke functie werkt en hoe je problemen oplost',
   'home_chain_needs_exit': 'Kies eerst een uitgangsserver en schakel daarna de keten in.',
   'home_chain_source_unavailable': 'Deze ketenbron is hier niet beschikbaar. Kies eerst een andere.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate heeft uw bevestiging nodig om door te gaan',
+  'diag_fail_INVALID_PROFILE': 'Gate kon dit profiel niet gebruiken',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate kon het Proton VPN-resultaat niet bevestigen',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Accepteer de voorwaarden van Cloudflare voordat u zich registreert',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Stel eerst een WARP-identiteit op dit apparaat in',
+  'diag_fix_confirm_action': 'Bevestig de actie in de melding van Gate en probeer het opnieuw.',
+  'diag_fix_accept_terms': 'Accepteer de voorwaarden van Cloudflare bij de WARP-registratie en probeer het opnieuw.',
 };

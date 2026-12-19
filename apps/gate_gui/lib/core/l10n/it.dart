@@ -831,4 +831,11 @@ const Map<String, String> kItCatalog = <String, String>{
   'guide_subtitle': 'Come funziona ogni funzione e come risolvere i problemi',
   'home_chain_needs_exit': 'Scegli prima un server di uscita, poi attiva la catena.',
   'home_chain_source_unavailable': 'Questa sorgente della catena non è disponibile qui. Scegline un\'altra prima.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate ha bisogno della tua conferma per continuare',
+  'diag_fail_INVALID_PROFILE': 'Gate non ha potuto usare questo profilo',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate non ha potuto confermare il risultato di Proton VPN',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Accetta i termini di Cloudflare prima di registrarti',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Configura prima una identita WARP su questo dispositivo',
+  'diag_fix_confirm_action': 'Conferma l\'azione nella richiesta di Gate, poi riprova.',
+  'diag_fix_accept_terms': 'Accetta i termini di Cloudflare nel passaggio di registrazione WARP, poi riprova.',
 };

@@ -808,4 +808,11 @@ const Map<String, String> kFaCatalog = <String, String>{
   'guide_subtitle': 'نحوه کار هر قابلیت و رفع اشکال',
   'home_chain_needs_exit': 'ابتدا یک سرور خروجی انتخاب کنید، سپس زنجیره را روشن کنید.',
   'home_chain_source_unavailable': 'این منبع زنجیره در اینجا در دسترس نیست. ابتدا منبع دیگری انتخاب کنید.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate برای ادامه به تأیید شما نیاز دارد',
+  'diag_fail_INVALID_PROFILE': 'Gate نتوانست از این پروفایل استفاده کند',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate نتوانست نتیجه Proton VPN را تأیید کند',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'پیش از ثبت‌نام، شرایط Cloudflare را بپذیرید',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'ابتدا یک هویت WARP روی این دستگاه تنظیم کنید',
+  'diag_fix_confirm_action': 'اقدام را در پیام Gate تأیید کنید، سپس دوباره تلاش کنید.',
+  'diag_fix_accept_terms': 'در مرحله ثبت‌نام WARP شرایط Cloudflare را بپذیرید، سپس دوباره تلاش کنید.',
 };

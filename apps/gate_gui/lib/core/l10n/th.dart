@@ -800,4 +800,11 @@ const Map<String, String> kThCatalog = <String, String>{
   'guide_subtitle': 'วิธีใช้งานแต่ละฟีเจอร์และการแก้ไขปัญหา',
   'home_chain_needs_exit': 'เลือกเซิร์ฟเวอร์ทางออกก่อน แล้วจึงเปิดใช้เชน',
   'home_chain_source_unavailable': 'แหล่งเชนนี้ใช้ไม่ได้ในสภาพแวดล้อมนี้ กรุณาเลือกแหล่งอื่นก่อน',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate ต้องได้รับการยืนยันจากคุณก่อนดำเนินการต่อ',
+  'diag_fail_INVALID_PROFILE': 'Gate ใช้โปรไฟล์นี้ไม่ได้',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate ยืนยันผลลัพธ์ Proton VPN ไม่ได้',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'ยอมรับข้อกำหนดของ Cloudflare ก่อนลงทะเบียน',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'ตั้งค่าตัวตน WARP บนอุปกรณ์นี้ก่อน',
+  'diag_fix_confirm_action': 'ยืนยันการกระทำในกล่องข้อความของ Gate แล้วลองอีกครั้ง',
+  'diag_fix_accept_terms': 'ยอมรับข้อกำหนดของ Cloudflare ในขั้นตอนลงทะเบียน WARP แล้วลองอีกครั้ง',
 };

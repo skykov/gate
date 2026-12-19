@@ -807,4 +807,11 @@ const Map<String, String> kViCatalog = <String, String>{
   'guide_subtitle': 'Cách hoạt động của từng tính năng và cách khắc phục sự cố',
   'home_chain_needs_exit': 'Hãy chọn máy chủ đầu ra trước, rồi bật chuỗi.',
   'home_chain_source_unavailable': 'Nguồn chuỗi này không khả dụng ở đây. Hãy chọn nguồn khác trước.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate cần bạn xác nhận để tiếp tục',
+  'diag_fail_INVALID_PROFILE': 'Gate không thể dùng hồ sơ này',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate không thể xác nhận kết quả Proton VPN',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Hãy chấp nhận điều khoản Cloudflare trước khi đăng ký',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Trước tiên hãy thiết lập danh tính WARP trên thiết bị này',
+  'diag_fix_confirm_action': 'Xác nhận thao tác trong hộp thoại của Gate, rồi thử lại.',
+  'diag_fix_accept_terms': 'Chấp nhận điều khoản Cloudflare ở bước đăng ký WARP, rồi thử lại.',
 };

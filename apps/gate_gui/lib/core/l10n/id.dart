@@ -811,4 +811,11 @@ const Map<String, String> kIdCatalog = <String, String>{
   'guide_subtitle': 'Cara setiap fitur bekerja dan cara mengatasinya',
   'home_chain_needs_exit': 'Pilih server keluar terlebih dahulu, lalu aktifkan rantai.',
   'home_chain_source_unavailable': 'Sumber rantai ini tidak tersedia di sini. Pilih sumber lain terlebih dahulu.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate memerlukan konfirmasi Anda untuk melanjutkan',
+  'diag_fail_INVALID_PROFILE': 'Gate tidak dapat menggunakan profil ini',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate tidak dapat mengonfirmasi hasil Proton VPN',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Terima ketentuan Cloudflare sebelum mendaftar',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Siapkan identitas WARP di perangkat ini terlebih dahulu',
+  'diag_fix_confirm_action': 'Konfirmasi tindakan di perintah Gate, lalu coba lagi.',
+  'diag_fix_accept_terms': 'Terima ketentuan Cloudflare di langkah pendaftaran WARP, lalu coba lagi.',
 };

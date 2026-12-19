@@ -640,6 +640,40 @@ void main() {
     }
   });
 
+  test('Android refusals that never reach a prompt still name their cause', () {
+    // These codes leave the Android shell without a Gate prompt in front of
+    // them: a skipped confirmation, an unusable profile, an unconfirmed Proton
+    // result, unaccepted Cloudflare terms or a missing WARP identity.
+    const remedies = <String, String>{
+      'CONFIRMATION_REQUIRED': 'diag_fix_confirm_action',
+      'INVALID_PROFILE': 'diag_fix_default',
+      'PROTON_RESULT_UNCONFIRMED': 'diag_fix_retry',
+      'TERMS_NOT_ACCEPTED': 'diag_fix_accept_terms',
+      'WARP_IDENTITY_REQUIRED': 'diag_fix_refresh_or_replace_identity',
+    };
+    for (final id in kCatalogs.keys) {
+      final parts = id.split('_');
+      final strings = AppStrings(
+        LocalePreference.system,
+        systemLocale: Locale(parts.first, parts.length > 1 ? parts[1] : null),
+      );
+      for (final entry in remedies.entries) {
+        final message = userFacingFailure(strings, code: entry.key);
+        expect(
+          message,
+          '${strings.get('diag_fail_${entry.key}')}\n'
+          '${strings.get(entry.value)}',
+          reason: '$id/${entry.key}',
+        );
+        expect(
+          message,
+          isNot(strings.get('operation_failed')),
+          reason: '$id/${entry.key}',
+        );
+      }
+    }
+  });
+
   test('a broken update names its own repair, never a retry', () {
     // Retrying from inside Gate cannot fix any of these: the package is
     // already on disk, and the install shape or the helper is what failed.

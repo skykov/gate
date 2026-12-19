@@ -756,4 +756,11 @@ const Map<String, String> kKoCatalog = <String, String>{
   'guide_subtitle': '기능별 사용 방법과 문제 해결',
   'home_chain_needs_exit': '먼저 출구 서버를 선택한 다음 체인을 켜세요.',
   'home_chain_source_unavailable': '이 환경에서는 이 체인 소스를 사용할 수 없습니다. 먼저 다른 소스를 선택하세요.',
+  'diag_fail_CONFIRMATION_REQUIRED': '계속하려면 Gate에서 확인해야 합니다',
+  'diag_fail_INVALID_PROFILE': '이 프로필을 사용할 수 없습니다',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Proton VPN 결과를 확인하지 못했습니다',
+  'diag_fail_TERMS_NOT_ACCEPTED': '등록하기 전에 Cloudflare 약관에 동의하세요',
+  'diag_fail_WARP_IDENTITY_REQUIRED': '먼저 이 기기에서 WARP ID를 설정하세요',
+  'diag_fix_confirm_action': 'Gate의 확인 창에서 작업을 확인한 뒤 다시 시도하세요.',
+  'diag_fix_accept_terms': 'WARP 등록 단계에서 Cloudflare 약관에 동의한 뒤 다시 시도하세요.',
 };

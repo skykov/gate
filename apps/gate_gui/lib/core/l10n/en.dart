@@ -807,4 +807,11 @@ const Map<String, String> kEnCatalog = <String, String>{
   'guide_subtitle': 'How each feature works and how to troubleshoot',
   'home_chain_needs_exit': 'Choose an exit server first, then switch the chain on.',
   'home_chain_source_unavailable': 'This chain source is not available here. Pick another one first.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate needs your confirmation before it continues',
+  'diag_fail_INVALID_PROFILE': 'Gate could not use this profile',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate could not confirm the Proton VPN result',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Accept the Cloudflare terms before registering',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Set up a WARP identity on this device first',
+  'diag_fix_confirm_action': 'Confirm the action in the Gate prompt, then try again.',
+  'diag_fix_accept_terms': 'Accept Cloudflare\'s terms in the WARP registration step, then try again.',
 };

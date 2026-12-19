@@ -758,4 +758,11 @@ const Map<String, String> kJaCatalog = <String, String>{
   'guide_subtitle': '各機能の操作方法とトラブルシューティング',
   'home_chain_needs_exit': '先に出口サーバーを選んでから、チェーンをオンにしてください。',
   'home_chain_source_unavailable': 'この環境ではこのチェーン接続元を利用できません。先に別の接続元を選んでください。',
+  'diag_fail_CONFIRMATION_REQUIRED': '続行するには Gate での確認が必要です',
+  'diag_fail_INVALID_PROFILE': 'このプロファイルは使用できません',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Proton VPN の結果を確認できませんでした',
+  'diag_fail_TERMS_NOT_ACCEPTED': '登録する前に Cloudflare の規約に同意してください',
+  'diag_fail_WARP_IDENTITY_REQUIRED': '先にこのデバイスで WARP の ID を設定してください',
+  'diag_fix_confirm_action': 'Gate の確認ダイアログで操作を確認してから、もう一度お試しください。',
+  'diag_fix_accept_terms': 'WARP の登録手順で Cloudflare の規約に同意してから、もう一度お試しください。',
 };

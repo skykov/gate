@@ -816,4 +816,11 @@ const Map<String, String> kRuCatalog = <String, String>{
   'guide_subtitle': 'Как работает каждая функция и как устранять неполадки',
   'home_chain_needs_exit': 'Сначала выберите сервер выхода, затем включите цепочку.',
   'home_chain_source_unavailable': 'Этот источник цепочки здесь недоступен. Сначала выберите другой.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate нужно ваше подтверждение, чтобы продолжить',
+  'diag_fail_INVALID_PROFILE': 'Gate не удалось использовать этот профиль',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate не удалось подтвердить результат Proton VPN',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Примите условия Cloudflare перед регистрацией',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Сначала создайте идентификатор WARP на этом устройстве',
+  'diag_fix_confirm_action': 'Подтвердите действие в запросе Gate и повторите попытку.',
+  'diag_fix_accept_terms': 'Примите условия Cloudflare на шаге регистрации WARP и повторите попытку.',
 };

@@ -794,4 +794,11 @@ const Map<String, String> kArCatalog = <String, String>{
   'guide_subtitle': 'كيفية عمل كل ميزة وكيفية استكشاف المشكلات',
   'home_chain_needs_exit': 'اختر خادم خروج أولاً، ثم شغّل السلسلة.',
   'home_chain_source_unavailable': 'مصدر السلسلة هذا غير متاح هنا. اختر مصدراً آخر أولاً.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'يحتاج Gate إلى تأكيدك للمتابعة',
+  'diag_fail_INVALID_PROFILE': 'تعذّر على Gate استخدام هذا الملف الشخصي',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'تعذّر على Gate تأكيد نتيجة Proton VPN',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'اقبل شروط Cloudflare قبل التسجيل',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'أنشئ هوية WARP على هذا الجهاز أولاً',
+  'diag_fix_confirm_action': 'أكّد الإجراء في مطالبة Gate ثم أعد المحاولة.',
+  'diag_fix_accept_terms': 'اقبل شروط Cloudflare في خطوة تسجيل WARP ثم أعد المحاولة.',
 };

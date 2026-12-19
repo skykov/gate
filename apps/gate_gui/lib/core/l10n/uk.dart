@@ -818,4 +818,11 @@ const Map<String, String> kUkCatalog = <String, String>{
   'guide_subtitle': 'Як працює кожна функція та як усувати неполадки',
   'home_chain_needs_exit': 'Спершу виберіть сервер виходу, потім увімкніть ланцюжок.',
   'home_chain_source_unavailable': 'Це джерело ланцюжка тут недоступне. Спершу виберіть інше.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate потрібне ваше підтвердження, щоб продовжити',
+  'diag_fail_INVALID_PROFILE': 'Gate не вдалося використати цей профіль',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate не вдалося підтвердити результат Proton VPN',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Прийміть умови Cloudflare перед реєстрацією',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Спочатку налаштуйте ідентичність WARP на цьому пристрої',
+  'diag_fix_confirm_action': 'Підтвердьте дію в запиті Gate і спробуйте ще раз.',
+  'diag_fix_accept_terms': 'Прийміть умови Cloudflare на кроці реєстрації WARP і спробуйте ще раз.',
 };

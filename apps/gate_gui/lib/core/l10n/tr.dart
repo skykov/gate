@@ -815,4 +815,11 @@ const Map<String, String> kTrCatalog = <String, String>{
   'guide_subtitle': 'Her özelliğin nasıl çalıştığı ve sorunların nasıl giderileceği',
   'home_chain_needs_exit': 'Önce bir çıkış sunucusu seçin, ardından zinciri açın.',
   'home_chain_source_unavailable': 'Bu zincir kaynağı burada kullanılamıyor. Önce başka bir kaynak seçin.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Devam etmek icin Gate onayiniza ihtiyac duyuyor',
+  'diag_fail_INVALID_PROFILE': 'Gate bu profili kullanamadi',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate Proton VPN sonucunu dogrulayamadi',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Kaydolmadan once Cloudflare sartlarini kabul edin',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Once bu cihazda bir WARP kimligi ayarlayin',
+  'diag_fix_confirm_action': 'Islemi Gate isteminde onaylayin, sonra yeniden deneyin.',
+  'diag_fix_accept_terms': 'WARP kayit adiminda Cloudflare sartlarini kabul edin, sonra yeniden deneyin.',
 };

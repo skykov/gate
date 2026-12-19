@@ -829,4 +829,11 @@ const Map<String, String> kDeCatalog = <String, String>{
   'guide_subtitle': 'Wie jede Funktion funktioniert und wie Sie Probleme beheben',
   'home_chain_needs_exit': 'Waehle zuerst einen Ausgangsserver und schalte dann die Kette ein.',
   'home_chain_source_unavailable': 'Diese Kettenquelle ist hier nicht verfuegbar. Waehle zuerst eine andere.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate benoetigt Ihre Bestaetigung, um fortzufahren',
+  'diag_fail_INVALID_PROFILE': 'Gate konnte dieses Profil nicht verwenden',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate konnte das Proton VPN-Ergebnis nicht bestaetigen',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Akzeptieren Sie die Cloudflare-Bedingungen vor der Registrierung',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Richten Sie zuerst eine WARP-Identitaet auf diesem Geraet ein',
+  'diag_fix_confirm_action': 'Bestaetigen Sie die Aktion im Gate-Hinweis und versuchen Sie es erneut.',
+  'diag_fix_accept_terms': 'Akzeptieren Sie die Cloudflare-Bedingungen im WARP-Registrierungsschritt und versuchen Sie es erneut.',
 };

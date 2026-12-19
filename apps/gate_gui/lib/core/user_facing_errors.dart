@@ -333,6 +333,13 @@ String userFacingFailure(
         'CLEAR_ALL_CANCELLED' ||
         'SENSITIVE_OUTPUT_IN_PROGRESS' ||
         'SENSITIVE_OUTPUT_CANCELLED' => 'diag_fix_retry',
+        // The Android shell only asks for confirmation when a request skipped
+        // the Gate prompt, and Cloudflare registration needs its terms accepted
+        // or an identity set up on this device before anything can continue.
+        'CONFIRMATION_REQUIRED' => 'diag_fix_confirm_action',
+        'TERMS_NOT_ACCEPTED' => 'diag_fix_accept_terms',
+        'PROTON_RESULT_UNCONFIRMED' => 'diag_fix_retry',
+        'WARP_IDENTITY_REQUIRED' => 'diag_fix_refresh_or_replace_identity',
         _ => 'diag_fix_default',
       };
       return '$title\n${strings.get(remediation)}';

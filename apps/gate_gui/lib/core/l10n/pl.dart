@@ -822,4 +822,11 @@ const Map<String, String> kPlCatalog = <String, String>{
   'guide_subtitle': 'Jak działa każda funkcja i jak rozwiązywać problemy',
   'home_chain_needs_exit': 'Najpierw wybierz serwer wyjściowy, a potem włącz łańcuch.',
   'home_chain_source_unavailable': 'To źródło łańcucha jest tu niedostępne. Najpierw wybierz inne.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate potrzebuje twojego potwierdzenia, aby kontynuowac',
+  'diag_fail_INVALID_PROFILE': 'Gate nie mogl uzyc tego profilu',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate nie mogl potwierdzic wyniku Proton VPN',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Zaakceptuj warunki Cloudflare przed rejestracja',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Najpierw skonfiguruj tozsamosc WARP na tym urzadzeniu',
+  'diag_fix_confirm_action': 'Potwierdz dzialanie w monicie Gate, a potem sprobuj ponownie.',
+  'diag_fix_accept_terms': 'Zaakceptuj warunki Cloudflare na etapie rejestracji WARP, a potem sprobuj ponownie.',
 };

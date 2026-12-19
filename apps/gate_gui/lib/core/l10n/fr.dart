@@ -832,4 +832,11 @@ const Map<String, String> kFrCatalog = <String, String>{
   'guide_subtitle': 'Comment fonctionne chaque fonction et comment dépanner',
   'home_chain_needs_exit': 'Choisissez d\'abord un serveur de sortie, puis activez le chaînage.',
   'home_chain_source_unavailable': 'Cette source de chaînage n\'est pas disponible ici. Choisissez-en une autre d\'abord.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate a besoin de votre confirmation pour continuer',
+  'diag_fail_INVALID_PROFILE': 'Gate n\'a pas pu utiliser ce profil',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate n\'a pas pu confirmer le résultat de Proton VPN',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Acceptez les conditions de Cloudflare avant de vous inscrire',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Configurez d\'abord une identité WARP sur cet appareil',
+  'diag_fix_confirm_action': 'Confirmez l\'action dans l\'invite de Gate, puis réessayez.',
+  'diag_fix_accept_terms': 'Acceptez les conditions de Cloudflare à l\'étape d\'inscription WARP, puis réessayez.',
 };

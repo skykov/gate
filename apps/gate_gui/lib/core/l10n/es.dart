@@ -830,4 +830,11 @@ const Map<String, String> kEsCatalog = <String, String>{
   'guide_subtitle': 'Cómo funciona cada función y cómo resolver problemas',
   'home_chain_needs_exit': 'Elige primero un servidor de salida y luego activa la cadena.',
   'home_chain_source_unavailable': 'Esta fuente de cadena no está disponible aquí. Elige otra primero.',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Gate necesita tu confirmación para continuar',
+  'diag_fail_INVALID_PROFILE': 'Gate no pudo usar este perfil',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate no pudo confirmar el resultado de Proton VPN',
+  'diag_fail_TERMS_NOT_ACCEPTED': 'Acepta las condiciones de Cloudflare antes de registrarte',
+  'diag_fail_WARP_IDENTITY_REQUIRED': 'Configura primero una identidad WARP en este dispositivo',
+  'diag_fix_confirm_action': 'Confirma la acción en el aviso de Gate y vuelve a intentarlo.',
+  'diag_fix_accept_terms': 'Acepta las condiciones de Cloudflare en el paso de registro de WARP y vuelve a intentarlo.',
 };
