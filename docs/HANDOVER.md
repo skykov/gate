@@ -1834,6 +1834,71 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.70 - scene failures name a busy store, a stale scene and a lost one
+
+- Goal round (2026-12-19, sixth round): `scenarioErrorKey` in
+  `apps/gate_gui/lib/core/scenario_errors.dart` mapped only eight codes and
+  sent everything else to `scenario_save_failed`, so a busy scene store
+  (`SCENARIO_BUSY`), a stale revision (`SCENARIO_STALE_REVISION`,
+  `SCENARIO_PREVIEW_STALE`), a deleted scene (`SCENARIO_NOT_FOUND`), a
+  storage refusal (`SCENARIO_STORAGE_UNAVAILABLE`, `SCENARIO_SAVE_FAILED`), a
+  reused operation (`SCENARIO_OPERATION_REUSED`), a failed restore
+  (`SCENARIO_RESTORE_UNAVAILABLE`), a failed list load (`SCENARIO_QUERY_FAILED`)
+  and an invalid name (`SCENARIO_INVALID_NAME`) all read as one generic save
+  failure.
+- Fix: `scenarioErrorKey` maps those codes to eight new keys
+  (`scenario_busy`, `scenario_stale_revision`, `scenario_preview_stale`,
+  `scenario_not_found`, `scenario_storage_failed`,
+  `scenario_operation_reused`, `scenario_restore_unavailable`,
+  `scenario_query_failed`; `SCENARIO_INVALID_NAME` reuses the existing
+  `scenario_validation_name`), added in all 21 locales of
+  `apps/gate_gui/lib/core/l10n/scenarios.dart`, `scenarios_asia.dart` and
+  `scenarios_europe.dart`. The Flutter test
+  `apps/gate_gui/test/user_facing_errors_test.dart` ("scene failures name a
+  busy store, a stale scene and a lost one") pins each mapped label against
+  `scenario_save_failed` in every locale, and the new guard
+  `tool/tests/test_gate_scenario_copy.py` (workflow step "Scene failure
+  copy") pins the copy, the switch arms and the Flutter assertions.
+- CI resilience: the full build run 50451706873 failed the Windows x64 job in
+  `Update helper regression tests`: `windows::tests::portable_install_keeps_the_launcher_when_its_case_changes`
+  panicked at `crates/gate-update/src/windows.rs:1773` with
+  `install portable archive: Io(Os { code: 183, kind: AlreadyExists, message: "Cannot create a file when that file already exists." })`.
+  `install_portable` and `begin_install` built their temporary directory
+  names from the pid plus a millisecond or nanosecond clock stamp, so parallel
+  callers in the same clock tick collided. Fix: `windows.rs` adds
+  `TEMP_DIRECTORY_SEQUENCE` (`AtomicU64`) and `create_temp_directory(prefix)`,
+  which retries `fs::create_dir` with a fresh sequence number up to
+  `TEMP_DIRECTORY_ATTEMPTS = 16` times on `AlreadyExists`; both callers and
+  the test helper `scratch_directory` now use it. Two new Windows tests pin
+  it (`portable_installs_running_at_once_never_share_their_staging`,
+  `a_leftover_staging_directory_does_not_block_the_next_install`), plus the
+  new guard `tool/tests/test_gate_update_staging.py` (workflow step "Update
+  staging directories"). Local guards 13 tests OK.
+- Release: commits `67ffb85` (scene copy), `8bf49b5` (version 1.0.70),
+  `ff57b09` (staging directories). Verify run 50451258775 passed; full build
+  50454492485 passed all four jobs (Regression checks, Android arm64-v8a,
+  Windows x64, Collect artefacts). Artifacts: zip 30,009,314 B
+  `429f6dc3d45c26fa1feb74c4b22708cad72aa4411d9cdba9e4261cbf7cf3f080`,
+  apk 20,958,220 B
+  `18a248d47c68b831ba56d85dd49f2901ac5f5de5bd7bb0e0b111323ce79a26ed`,
+  setup 21,351,242 B
+  `c54c1738ac5b932672a12142fc9e5e96258aeba50c570c09752e4cb682044b33`,
+  latest.json 792 B
+  `26564f5282699ef956ff307aae561ed5b475f34d9b216c8d2cae5f16c5b2844b`,
+  notes 3,386 B
+  `c1b61d9614c30de1cd001e0e228ffc921a134952117c0f68c6d36f2abbfc3543`.
+  APK certificate `d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3`
+  (`C=CN,O=Gate,CN=Gate Release`). GitHub release 488854980 (v1.0.70) in
+  skykov/gate-dist. Deployed from `/tmp/gate-final-50454492485` with backup
+  `/srv/gate-backups/gate-1.0.70-before-50454492485`. Public read-back
+  (`_release/gate-1.0.70/public-verification.txt`, 12,014 B, 259 lines):
+  manifest 1.0.70 with 2 artifacts, zip and apk HTTP 200 with server-side sha
+  matched the host, notes `/notes/1.0.70/` 3,386 B, pool 200 (509 servers,
+  commit `56d72a99135e44af56ee1646bb1ad3fd90b6a7b5`, generated
+  2026-12-19T07:10:35.191Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Older releases stayed valid through 1.0.69 down to 1.0.45, 1.0.36
+  and 1.0.10 (all HTTP 200); backups kept for 1.0.58..1.0.70.
+
 ## 1.0.69 - subscription failures name a busy store, a failed save and an unconfirmed result
 
 - Goal round (2026-12-19, fifth round): `subscriptionErrorLabel` mapped only
