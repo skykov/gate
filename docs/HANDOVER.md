@@ -1834,6 +1834,64 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.75 - the home chain switch explains itself and the last Android refusals get their own words
+
+- The UX review found that switching the chain on from the home page without an
+  exit selected jumped to the chain page without a word
+  (`apps/gate_gui/lib/widgets/home_desktop_controls.dart` `_chain`). It now
+  sets the controls error first: `home_chain_needs_exit` ("Choose an exit
+  server first, then switch the chain on.") when no exit is picked and
+  `home_chain_source_unavailable` when this device does not offer the chosen
+  chain source, then opens the chain page as before. Both keys are in all 21
+  catalogues; `home_desktop_controls_test.dart` covers the tap, and guard
+  `tool/tests/test_gate_chain_hint_copy.py` (workflow step "Chain hint copy")
+  pins the order and the copy. Commit `6e1e57b`, verify run 50544028252 passed.
+- Five Android refusals that never reached a Gate prompt had no words of their
+  own (`CONFIRMATION_REQUIRED`, `INVALID_PROFILE`,
+  `PROTON_RESULT_UNCONFIRMED`, `TERMS_NOT_ACCEPTED`,
+  `WARP_IDENTITY_REQUIRED`). `apps/gate_gui/lib/core/user_facing_errors.dart`
+  maps `CONFIRMATION_REQUIRED` to the new `diag_fix_confirm_action`,
+  `TERMS_NOT_ACCEPTED` to the new `diag_fix_accept_terms`,
+  `PROTON_RESULT_UNCONFIRMED` to `diag_fix_retry` and
+  `WARP_IDENTITY_REQUIRED` to `diag_fix_refresh_or_replace_identity`;
+  `INVALID_PROFILE` keeps the default remedy because every emitter points at
+  a payload the user cannot correct. Each `diag_fail_*` message and both new
+  remedy lines are in all 21 catalogues. `user_facing_errors_test.dart` covers
+  all five codes, and guard `tool/tests/test_gate_orphan_copy.py` (workflow
+  step "Orphan failure copy") pins the catalogues, the mapping and that the
+  Kotlin emitters still send those codes. Commit `b9d1055`, verify run
+  50548014745 passed.
+- Release: commits `6e1e57b`, `b9d1055`, `18ce137` (version 1.0.75). Full
+  build 50548518462 passed all four jobs (Android, Windows, Regression,
+  Collect). Artifacts: zip 30,032,925 B
+  `450f9ddeef0b6d652047eb804a7f4ec1a660cb23b61321689b4c78ad62e764d7`,
+  apk 20,981,024 B
+  `22740bd7b188e6a9eca55aba65e723c69a6d387d79f4384db254efce18ca18ed`,
+  setup 21,367,001 B
+  `fdae3ae31dc928644d8512b83c8a1e67a49708fb543f1661380f3ee0b5eb8018`,
+  latest.json 792 B
+  `92b5f745987337e031f84714e7191dee577b98437dadeebfc832a894552976d6`,
+  notes 3,386 B
+  `1e6d1ef96e6fcf0b4d479374b51f3da50552ad5030e361728f5918a56e561667`.
+  GitHub release 489531116 (v1.0.75) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50548518462` with backup
+  `/srv/gate-backups/gate-1.0.75-before-50548518462`. Public read-back
+  (`_release/gate-1.0.75/public-verification.txt`, 98 lines): manifest 1.0.75
+  with 2 artifacts, zip and apk HTTP 200 with server-side sha matched the
+  host, notes `/notes/1.0.75/` 3,386 B, pool 200 (588 servers, commit
+  `378fdaf45dbedc1ddfeab49c3cdb8b11d5425fb1`, generated
+  2026-12-19T23:10:54.193Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Releases 1.0.46..1.0.74 stayed valid (all HTTP 200) plus anchors
+  1.0.45, 1.0.36, 1.0.10; backups kept for 1.0.58..1.0.75.
+- Next round already committed on top of this release: `fa9b160 fix(gate):
+  call the local proxy and per-app VPN by their own names` renames the
+  navigation entry and page title from "Proxy" to "Local proxy" (zh_CN
+  "本机代理", all 21 catalogues), the per-app screen from "Per-app proxy" to
+  "Per-app VPN" (zh_CN "分应用 VPN") with its on/enable lines, and the
+  Chinese "Through Gate" route action from "代理" to "经 Gate"; guard
+  `tool/tests/test_gate_proxy_name.py` (workflow step "Proxy names") pins the
+  separation and the updated widget expectations.
+
 ## 1.0.74 - a VPN Gate tunnel holds across a brief underlay reconnect
 
 - Reported by the owner (2026-12-20 03:35): with a chain enabled, a VPN Gate
