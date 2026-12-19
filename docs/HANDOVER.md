@@ -1834,6 +1834,58 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.74 - a VPN Gate tunnel holds across a brief underlay reconnect
+
+- Reported by the owner (2026-12-20 03:35): with a chain enabled, a VPN Gate
+  node that is online still drops. Root cause found by the chain-stability
+  review: `crates/gate-transport/src/vpngate.rs` treated any underlay health
+  change that was not `Connected` (for example WARP re-pathing for a moment)
+  as a fatal transport failure and tore down the established OpenVPN session
+  for a full VPN Gate redial.
+- `crates/gate-transport/src/vpngate.rs` now holds an established session for
+  `UNDERLAY_RECONNECT_GRACE` (12 s): a `Reconnecting` (or other non-failed)
+  underlay change with `self.connected` set arms a grace deadline and calls
+  the existing `publish_connected()`, which withholds packet admission while
+  the underlay is not connected; when the underlay returns to `Connected`
+  within the grace the deadline is cleared and the same session is resumed.
+  When the grace expires with the session still connected, the tunnel is
+  torn down and redialled as before; a `Failed` underlay stays fatal at
+  once. The `Connected` and expiry branches only act while `self.connected`
+  so the initial setup stage is not overwritten and a stale deadline cannot
+  tear down a redial. Guard `tool/tests/test_gate_vpngate_underlay.py`
+  (workflow step "Underlay reconnect grace") pins the grace constant, the
+  hold branch and the expiry teardown, and that the old immediate teardown
+  is gone.
+- Release: commits `e741458` (underlay grace), `ec44d18` (version 1.0.74).
+  Verify run 50541957619 passed; full build 50542514874 passed all four jobs
+  (Android, Windows, Regression, Collect), confirming the Rust change builds.
+  Artifacts: zip 30,023,240 B
+  `4ff15ebec6fcfc598176de579d8962960a6d25f15ee7c8a766e23f38b10875dc`,
+  apk 20,970,336 B
+  `6283dd5b40b50898a1cf65cb53c5c2366626cb1e6a10a29b7b45ee484e0e093d`,
+  setup 21,360,350 B
+  `a6a01c8dfb70bcbbabc501ed1c558c8e6b4a7d2e4b6d08ca4b5dbe2f604f00bf`,
+  latest.json 792 B
+  `a6ce1bab90efbf41a4a30bf1e27a2ddb423a67e874542b9182eef9b645f35436`,
+  notes 3,386 B
+  `4ada830bfe57d0d8d8d44cd9beb2c45fec6aa7771c8f42b334b01b62b0487a0f`.
+  APK certificate `d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3`
+  (`C=CN,O=Gate,CN=Gate Release`). GitHub release 489483040 (v1.0.74) in
+  skykov/gate-dist. Deployed from `/tmp/gate-final-50542514874` with backup
+  `/srv/gate-backups/gate-1.0.74-before-50542514874`. Public read-back
+  (`_release/gate-1.0.74/public-verification.txt`, 5,469 B, 95 lines):
+  manifest 1.0.74 with 2 artifacts, zip and apk HTTP 200 with server-side sha
+  matched the host, notes `/notes/1.0.74/` 3,386 B, pool 200 (553 servers,
+  commit `723496a62f1cc45e7f3c10f8cc70e2117a703058`, generated
+  2026-12-19T22:00:45.406Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Releases 1.0.46..1.0.73 stayed valid (all HTTP 200) plus anchors
+  1.0.45, 1.0.36, 1.0.10; backups kept for 1.0.58..1.0.74.
+- Next round already committed on top of this release: `6e1e57b fix(gate):
+  say why the home chain switch opens the chain page` (verify run 50544028252
+  passed) adds `home_chain_needs_exit` / `home_chain_source_unavailable` to
+  all 21 catalogues so the home shortcut explains the jump instead of moving
+  silently.
+
 ## 1.0.73 - a lighter connect dial and a localised user guide entry
 
 - Night request from the owner (2026-12-20 03:35): the home connect dial's
