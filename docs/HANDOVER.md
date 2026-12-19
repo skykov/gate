@@ -1834,6 +1834,65 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.69 - subscription failures name a busy store, a failed save and an unconfirmed result
+
+- Goal round (2026-12-19, fifth round): `subscriptionErrorLabel` mapped only
+  the validation and probe codes and sent everything else to
+  `sub_err_unavailable` ("Endpoint subscriptions are unavailable in this
+  state."). The engine emits `SUBSCRIPTION_BUSY` when another settings change
+  is still being written (`GateVpnService.kt:2770`),
+  `SUBSCRIPTION_STORAGE_UNAVAILABLE` when the profile store could not be read
+  or written (`GateVpnService.kt:2731`, `:2834`, `VpnControlClient.kt:537`,
+  `:575`, `:600`, `:1842`, `AndroidEngineMethodHandler.kt:1961`),
+  `SUBSCRIPTION_INVALID_REQUEST` (`GateVpnService.kt:2752`,
+  `AndroidEngineMethodHandler.kt:495`), and
+  `SUBSCRIPTION_RESULT_UNKNOWN` when the 25 s control reply timed out or the
+  result could not be read back (`VpnControlClient.kt:537`,
+  `engine_client.dart:796`), so the user was told the feature was unavailable
+  instead of what actually happened.
+- Fix: all 21 locale maps in
+  `apps/gate_gui/lib/core/l10n/endpoint_subscriptions.dart` gain
+  `sub_err_busy`, `sub_err_storage`, `sub_err_invalid_request`,
+  `sub_err_probe_unavailable` and `sub_err_result_unknown`;
+  `subscriptionErrorLabel` in `apps/gate_gui/lib/core/app_strings.dart` maps
+  `SUBSCRIPTION_BUSY`, `SUBSCRIPTION_STORAGE_UNAVAILABLE`,
+  `SUBSCRIPTION_INVALID_REQUEST`, `SUBSCRIPTION_PROBE_UNAVAILABLE` and
+  `SUBSCRIPTION_RESULT_UNKNOWN` to those five keys. The Flutter test
+  `apps/gate_gui/test/user_facing_errors_test.dart` ("subscription failures
+  name a busy store, a failed save and an unconfirmed result") pins the five
+  labels against `sub_err_unavailable` in every locale, and the new guard
+  `tool/tests/test_gate_subscription_copy.py` (workflow step "Subscription
+  failure copy") pins the copy, the switch arms, the Android/Dart emitters and
+  the Flutter assertions. Local guards 30 tests OK; `check_l10n_parity.py`
+  reports parity OK.
+- Release: commits `a56ac0d` (fix), `fbd8588` (version 1.0.69). Verify run
+  50446133326 passed. Full build 50446470726 passed all four jobs (Regression
+  checks, Android arm64-v8a, Windows x64, Collect artefacts). Artifacts: zip
+  30,000,857 B
+  `14e2ba0175b4e83284587b2f0cc42e45539dc4e98a210d86a6d78d0ef2d39dcd`,
+  apk 20,951,360 B
+  `30b1073d85cbe40ac139d3f8ad76a47042278065f311e6065da21fdda30ddd92`,
+  setup 21,348,488 B
+  `8b94905a39b1465e4f59ff66e698bceb20413f6497479ad1a4b4caf345a32004`,
+  latest.json 792 B
+  `317bbc29feb4e22620c350048eee33cb3d7acf00f14e701ce958f9dca90650f8`,
+  notes 3,386 B
+  `f60327745ebc70ebf0f9669bf9e9e25fa0eb87735ecb04fa1b48e6299d310b14`.
+  APK certificate `d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3`
+  (`C=CN,O=Gate,CN=Gate Release`). GitHub release 488806693 (v1.0.69) in
+  skykov/gate-dist. Deployed from `/tmp/gate-final-50446470726` with backup
+  `/srv/gate-backups/gate-1.0.69-before-50446470726`. Public read-back
+  (`_release/gate-1.0.69/public-verification.txt`, 22,834 B, 244 lines):
+  manifest 1.0.69 with 2 artifacts, zip and apk HTTP 200 with server-side sha
+  matched the host, notes `/notes/1.0.69/` 3,386 B, pool 200 (528 servers,
+  commit `6506d90db499be9e5b8e60994ad82e1e9561da83`, generated
+  2026-12-19T05:41:19.513Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Older releases stayed valid through 1.0.68, 1.0.67, 1.0.66, 1.0.65,
+  1.0.64, 1.0.63, 1.0.62, 1.0.61, 1.0.60, 1.0.59, 1.0.58, 1.0.57, 1.0.56,
+  1.0.55, 1.0.54, 1.0.53, 1.0.52, 1.0.51, 1.0.50, 1.0.49, 1.0.48, 1.0.47,
+  1.0.46, 1.0.45, 1.0.36 and 1.0.10 (all HTTP 200); backups kept for
+  1.0.58..1.0.69.
+
 ## 1.0.68 - Android diagnostics export failures name their cause
 
 - Goal round (2026-12-19, fourth round): the Android diagnostics coordinator
