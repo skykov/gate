@@ -1,7 +1,9 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:lucide_icons_flutter/lucide_icons.dart';
 
+import '../core/gate_theme.dart';
 import '../services/remote_content.dart';
 import '../state/app_controller.dart';
 import '../widgets/common.dart';
@@ -44,139 +46,272 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
     return SubPage(
       title: RemoteContent.instance.string('guide.title') ?? '使用文档',
       backLabel: widget.controller.strings.get('back'),
       subtitle:
           RemoteContent.instance.string('guide.subtitle') ??
           'Gate 全部功能的操作说明与排障思路',
+      contentWidth: _guideWidth,
       child: PanelStack(
+        spacing: GateSpace.xl,
         children: <Widget>[
           for (final section in _sections)
-            ContentGroup(
-              title: section.title,
-              children: <Widget>[
-                for (final block in section.blocks)
-                  _block(theme, block),
-              ],
-            ),
+            _SectionView(section: section),
         ],
       ),
     );
   }
+}
 
-  Widget _block(ThemeData theme, _Block block) => switch (block) {
-    _Para(:final text) => ContentSection(
-      child: Text(text, style: theme.textTheme.bodyMedium),
-    ),
-    _Bullets(:final items) => ContentSection(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          for (final item in items)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 6),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Padding(
-                    padding: const EdgeInsets.only(top: 7, right: 8),
-                    child: Container(
-                      width: 4,
-                      height: 4,
-                      decoration: BoxDecoration(
-                        color: theme.colorScheme.primary,
-                        shape: BoxShape.circle,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(item, style: theme.textTheme.bodyMedium),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    ),
-    _Steps(:final items) => ContentSection(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          for (var i = 0; i < items.length; i++)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  SizedBox(
-                    width: 22,
-                    child: Text(
-                      '${i + 1}.',
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        color: theme.colorScheme.primary,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(items[i], style: theme.textTheme.bodyMedium),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    ),
-    _Terms(:final rows) => ContentSection(
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: <Widget>[
-          for (final row in rows)
-            Padding(
-              padding: const EdgeInsets.only(bottom: 8),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  SizedBox(
-                    width: 96,
-                    child: Text(
-                      row.$1,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  Expanded(
-                    child: Text(row.$2, style: theme.textTheme.bodyMedium),
-                  ),
-                ],
-              ),
-            ),
-        ],
-      ),
-    ),
-    _Note(:final text, :final warn) => ContentSection(
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
-        decoration: BoxDecoration(
-          color: warn
-              ? theme.colorScheme.errorContainer.withValues(alpha: 0.45)
-              : theme.colorScheme.primaryContainer.withValues(alpha: 0.45),
-          borderRadius: BorderRadius.circular(10),
+/// A manual is read, not scanned as settings rows: headings take the display
+/// face, blocks breathe between each other and the text column is narrowed so
+/// a paragraph keeps a comfortable line length on a wide desktop window.
+const double _guideWidth = 880;
+
+TextStyle? _reading(ThemeData theme) =>
+    theme.textTheme.bodyLarge?.copyWith(height: 1.7);
+
+class _SectionView extends StatelessWidget {
+  const _SectionView({required this.section});
+
+  final _Section section;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: <Widget>[
+        Semantics(
+          header: true,
+          child: Text(section.title, style: theme.textTheme.headlineSmall),
         ),
-        child: Text(
-          text,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: warn
-                ? theme.colorScheme.onErrorContainer
-                : theme.colorScheme.onPrimaryContainer,
+        const SizedBox(height: GateSpace.s),
+        for (var index = 0; index < section.blocks.length; index++) ...[
+          if (index > 0) const SizedBox(height: GateSpace.s),
+          _GuideBlock(block: section.blocks[index]),
+        ],
+      ],
+    );
+  }
+}
+
+class _GuideBlock extends StatelessWidget {
+  const _GuideBlock({required this.block});
+
+  final _Block block;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return switch (block) {
+      _Para(:final text) => Text(text, style: _reading(theme)),
+      _Bullets(:final items) => _BulletsBlock(items: items),
+      _Steps(:final items) => _StepsBlock(items: items),
+      _Terms(:final rows) => _TermsBlock(rows: rows),
+      _Note(:final text, :final warn) => _NoteBlock(text: text, warn: warn),
+    };
+  }
+}
+
+class _BulletsBlock extends StatelessWidget {
+  const _BulletsBlock({required this.items});
+
+  final List<String> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        for (var index = 0; index < items.length; index++)
+          Padding(
+            padding: EdgeInsets.only(
+              bottom: index == items.length - 1 ? 0 : GateSpace.xs,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.only(left: 2, top: 10),
+                  child: Container(
+                    width: 5,
+                    height: 5,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primary,
+                      shape: BoxShape.circle,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Expanded(child: Text(items[index], style: _reading(theme))),
+              ],
+            ),
           ),
+      ],
+    );
+  }
+}
+
+class _StepsBlock extends StatelessWidget {
+  const _StepsBlock({required this.items});
+
+  final List<String> items;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: <Widget>[
+        for (var index = 0; index < items.length; index++)
+          Padding(
+            padding: EdgeInsets.only(
+              bottom: index == items.length - 1 ? 0 : 10,
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Padding(
+                  padding: const EdgeInsets.only(top: 1),
+                  child: Container(
+                    width: 22,
+                    height: 22,
+                    alignment: Alignment.center,
+                    decoration: BoxDecoration(
+                      color: theme.colorScheme.primary.withValues(alpha: 0.12),
+                      shape: BoxShape.circle,
+                    ),
+                    child: Text(
+                      '${index + 1}',
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: theme.colorScheme.primary,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(child: Text(items[index], style: _reading(theme))),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Definition rows: a measured label column on wide screens, and stacked
+/// label-over-description when the column is too narrow for two of them.
+class _TermsBlock extends StatelessWidget {
+  const _TermsBlock({required this.rows});
+
+  final List<(String, String)> rows;
+
+  static const double _stackBelow = 560;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final label = _reading(theme)?.copyWith(fontWeight: FontWeight.w600);
+    final body = _reading(theme);
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        if (constraints.maxWidth < _stackBelow) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              for (var index = 0; index < rows.length; index++)
+                Padding(
+                  padding: EdgeInsets.only(
+                    bottom: index == rows.length - 1 ? 0 : GateSpace.s,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: <Widget>[
+                      Text(rows[index].$1, style: label),
+                      const SizedBox(height: 2),
+                      Text(rows[index].$2, style: body),
+                    ],
+                  ),
+                ),
+            ],
+          );
+        }
+        final labelWidth = (constraints.maxWidth * 0.24)
+            .clamp(120.0, 184.0)
+            .toDouble();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            for (var index = 0; index < rows.length; index++)
+              Padding(
+                padding: EdgeInsets.only(
+                  bottom: index == rows.length - 1 ? 0 : GateSpace.s,
+                ),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: <Widget>[
+                    SizedBox(
+                      width: labelWidth,
+                      child: Text(rows[index].$1, style: label),
+                    ),
+                    const SizedBox(width: GateSpace.m),
+                    Expanded(child: Text(rows[index].$2, style: body)),
+                  ],
+                ),
+              ),
+          ],
+        );
+      },
+    );
+  }
+}
+
+class _NoteBlock extends StatelessWidget {
+  const _NoteBlock({required this.text, required this.warn});
+
+  final String text;
+  final bool warn;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final tokens = GateTokens.of(context);
+    final foreground = warn ? tokens.caution : theme.colorScheme.primary;
+    return DecoratedBox(
+      decoration: BoxDecoration(
+        color: foreground.withValues(alpha: 0.08),
+        border: Border.all(color: foreground.withValues(alpha: 0.22)),
+        borderRadius: BorderRadius.circular(GateRadii.control),
+      ),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 11, 14, 11),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: <Widget>[
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Icon(
+                warn ? LucideIcons.triangleAlert : LucideIcons.info,
+                size: 16,
+                color: foreground,
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                text,
+                style: theme.textTheme.bodyMedium?.copyWith(height: 1.6),
+              ),
+            ),
+          ],
         ),
       ),
-    ),
-  };
+    );
+  }
 }
 
 sealed class _Block {
