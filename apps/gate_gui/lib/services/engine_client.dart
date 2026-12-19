@@ -500,8 +500,14 @@ class BackupPreview {
 
 /// Whole-app data backup. Only the Android engine implements it.
 abstract interface class BackupClient {
-  Future<String?> exportBackup();
-  Future<BackupPreview?> importBackup();
+  /// Exports every profile, rule file and identity. A non-null [password]
+  /// seals the file so it only opens with that password.
+  Future<String?> exportBackup({String? password});
+
+  /// Picks a backup file and stages it. An encrypted file throws
+  /// `BACKUP_PASSWORD_REQUIRED` first; calling again with [password] opens the
+  /// already picked file without asking for it a second time.
+  Future<BackupPreview?> importBackup({String? password});
   Future<BackupPreview> restoreBackup();
   Future<void> discardBackup();
   Future<String?> takeBackupRestoreResult();
@@ -1430,11 +1436,17 @@ class MethodChannelEngineClient
       _invoke<void>('clearAllData', <String, Object>{'confirmed': confirmed});
 
   @override
-  Future<String?> exportBackup() => _invoke<String>('exportBackup');
+  Future<String?> exportBackup({String? password}) => _invoke<String>(
+    'exportBackup',
+    password == null ? null : <String, Object?>{'password': password},
+  );
 
   @override
-  Future<BackupPreview?> importBackup() async {
-    final summary = await _invoke<Map<Object?, Object?>>('importBackup');
+  Future<BackupPreview?> importBackup({String? password}) async {
+    final summary = await _invoke<Map<Object?, Object?>>(
+      'importBackup',
+      password == null ? null : <String, Object?>{'password': password},
+    );
     return summary == null ? null : _backupPreviewFromMap(summary);
   }
 

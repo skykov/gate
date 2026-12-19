@@ -369,7 +369,12 @@ internal object AndroidBackup {
         return "gate-backup-${format.format(Date())}.json"
     }
 
-    fun export(context: Context, identityStore: SecureIdentityStore, appVersion: String): ByteArray {
+    fun export(
+        context: Context,
+        identityStore: SecureIdentityStore,
+        appVersion: String,
+        password: CharArray? = null,
+    ): ByteArray {
         val app = context.applicationContext
         val configFiles = BackupFiles.readDirectory(
             configDirectory(app),
@@ -405,7 +410,16 @@ internal object AndroidBackup {
             }
             val snapshot = BackupSnapshot(configFiles, policyFiles, identities, preferences)
             return try {
-                BackupArchiveCodec.encode(snapshot, appVersion, timestamp())
+                val plain = BackupArchiveCodec.encode(snapshot, appVersion, timestamp())
+                if (password == null) {
+                    plain
+                } else {
+                    try {
+                        BackupCipher.encrypt(plain, password)
+                    } finally {
+                        plain.fill(0)
+                    }
+                }
             } finally {
                 snapshot.clear()
             }
@@ -416,31 +430,51 @@ internal object AndroidBackup {
         }
     }
 
-    fun stageRestore(context: Context, bytes: ByteArray): Map<String, Any?> {
+    /**
+     * Decodes a picked backup and stages it for the confirm step. An encrypted
+     * backup opens only with its password; without one the caller is told to
+     * ask for it. A plain archive ignores any password supplied by mistake.
+     */
+    fun stageRestore(
+        context: Context,
+        bytes: ByteArray,
+        password: CharArray? = null,
+    ): Map<String, Any?> {
         val app = context.applicationContext
-        val snapshot = BackupArchiveCodec.decode(bytes)
+        val plain = openArchive(bytes, password)
         try {
-            val staged = stagedFile(app)
-            val temp = File(staged.parentFile, "$STAGED_FILE.tmp")
-            temp.writeBytes(bytes)
-            if (staged.exists() && !staged.delete()) {
-                temp.delete()
-                throw IOException("Could not replace the staged restore")
+            val snapshot = BackupArchiveCodec.decode(plain)
+            try {
+                val staged = stagedFile(app)
+                val temp = File(staged.parentFile, "$STAGED_FILE.tmp")
+                temp.writeBytes(plain)
+                if (staged.exists() && !staged.delete()) {
+                    temp.delete()
+                    throw IOException("Could not replace the staged restore")
+                }
+                if (!temp.renameTo(staged)) {
+                    temp.delete()
+                    throw IOException("Could not stage the backup restore")
+                }
+                var identityCount = 0
+                for (records in snapshot.identities.values) identityCount += records.size
+                return mapOf(
+                    "config_files" to snapshot.configFiles.size,
+                    "policy_files" to snapshot.policyFiles.size,
+                    "identities" to identityCount,
+                )
+            } finally {
+                snapshot.clear()
             }
-            if (!temp.renameTo(staged)) {
-                temp.delete()
-                throw IOException("Could not stage the backup restore")
-            }
-            var identityCount = 0
-            for (records in snapshot.identities.values) identityCount += records.size
-            return mapOf(
-                "config_files" to snapshot.configFiles.size,
-                "policy_files" to snapshot.policyFiles.size,
-                "identities" to identityCount,
-            )
         } finally {
-            snapshot.clear()
+            if (plain !== bytes) plain.fill(0)
         }
+    }
+
+    private fun openArchive(bytes: ByteArray, password: CharArray?): ByteArray {
+        if (!BackupCipher.isEncrypted(bytes)) return bytes
+        if (password == null || password.isEmpty()) throw BackupPasswordRequiredException()
+        return BackupCipher.decrypt(bytes, password)
     }
 
     fun hasPendingRestore(context: Context): Boolean = pendingFile(context).isFile

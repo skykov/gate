@@ -182,6 +182,8 @@ class MainActivity : FlutterFragmentActivity() {
     private var pendingWarpSecretProfileId: String? = null
     private var pendingBackupExportResult: MethodChannel.Result? = null
     private var pendingBackupImportResult: MethodChannel.Result? = null
+    private var pendingBackupExportPassword: CharArray? = null
+    private var pendingEncryptedBackup: ByteArray? = null
     private var pendingUpdateResult: MethodChannel.Result? = null
     private var pendingUpdateRequest: AndroidUpdateInstaller.Request? = null
     private var pendingUpdateToken: Long? = null
@@ -570,12 +572,15 @@ class MainActivity : FlutterFragmentActivity() {
             } else if (call.method == "updatePlatformLocale") {
                 updatePlatformLocale(call.argument<String>("catalog_id"), result)
             } else if (call.method == "exportBackup") {
-                selectBackupExportDestination(result)
+                val password = call.argument<String>("password")?.toCharArray()
+                selectBackupExportDestination(result, password)
             } else if (call.method == "importBackup") {
-                selectBackupImportSource(result)
+                val password = call.argument<String>("password")?.toCharArray()
+                pickBackupOrUnlock(result, password)
             } else if (call.method == "restoreBackup") {
                 restoreStagedBackup(result)
             } else if (call.method == "discardBackup") {
+                pendingEncryptedBackup = null
                 AndroidBackup.discardStagedRestore(applicationContext)
                 result.success(null)
             } else if (call.method == "takeBackupRestoreResult") {
@@ -1109,16 +1114,33 @@ class MainActivity : FlutterFragmentActivity() {
         }
     }
 
-    private fun selectBackupExportDestination(result: MethodChannel.Result) {
+    private fun clearPendingEncryptedBackup() {
+        pendingEncryptedBackup = null
+    }
+
+    private fun selectBackupExportDestination(result: MethodChannel.Result, password: CharArray?) {
         if (pendingBackupExportResult != null || pendingBackupImportResult != null) {
+            password?.fill('\u0000')
             result.error("BACKUP_BUSY", "Another backup action is already waiting for a file.", null)
             return
         }
+        if (password != null && !BackupCipher.validPassword(password)) {
+            password.fill('\u0000')
+            result.error(
+                "BACKUP_PASSWORD_WEAK",
+                "The backup password needs at least 8 characters.",
+                null,
+            )
+            return
+        }
         pendingBackupExportResult = result
+        pendingBackupExportPassword = password
         try {
             backupExportLauncher.launch(AndroidBackup.defaultFileName())
         } catch (error: Exception) {
             pendingBackupExportResult = null
+            pendingBackupExportPassword?.fill('\u0000')
+            pendingBackupExportPassword = null
             result.error(
                 "BACKUP_UNAVAILABLE",
                 "No Android document provider is available.",
@@ -1130,7 +1152,10 @@ class MainActivity : FlutterFragmentActivity() {
     private fun finishBackupExport(destination: android.net.Uri?) {
         val result = pendingBackupExportResult ?: return
         pendingBackupExportResult = null
+        val password = pendingBackupExportPassword
+        pendingBackupExportPassword = null
         if (destination == null) {
+            password?.fill('\u0000')
             result.success(null)
             return
         }
@@ -1140,7 +1165,8 @@ class MainActivity : FlutterFragmentActivity() {
                 try {
                     val versionName =
                         packageManager.getPackageInfo(packageName, 0).versionName ?: "unknown"
-                    document = AndroidBackup.export(applicationContext, identityStore, versionName)
+                    document =
+                        AndroidBackup.export(applicationContext, identityStore, versionName, password)
                     checkNotNull(contentResolver.openOutputStream(destination, "wt")) {
                         "The document provider returned no output stream"
                     }.use { output ->
@@ -1148,6 +1174,14 @@ class MainActivity : FlutterFragmentActivity() {
                         output.flush()
                     }
                     runOnUiThread { result.success(destination.toString()) }
+                } catch (_: BackupInvalidException) {
+                    runOnUiThread {
+                        result.error(
+                            "BACKUP_PASSWORD_WEAK",
+                            "The backup password needs at least 8 characters.",
+                            null,
+                        )
+                    }
                 } catch (error: Exception) {
                     runOnUiThread {
                         result.error(
@@ -1158,11 +1192,78 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                 } finally {
                     document?.fill(0)
+                    password?.fill('\u0000')
                 }
             }
         } catch (_: RejectedExecutionException) {
+            password?.fill('\u0000')
             result.error("BACKUP_FAILED", "The backup could not start.", null)
         }
+    }
+
+    /**
+     * A first call opens the document picker. When the picked file is
+     * encrypted the picker result reports BACKUP_PASSWORD_REQUIRED and the
+     * file stays in memory, so the follow-up call with a password opens it
+     * without asking for the file again.
+     */
+    private fun pickBackupOrUnlock(result: MethodChannel.Result, password: CharArray?) {
+        val pending = pendingEncryptedBackup
+        if (pending != null && password != null) {
+            try {
+                identityExecutor.execute {
+                    try {
+                        val summary =
+                            AndroidBackup.stageRestore(applicationContext, pending, password)
+                        pendingEncryptedBackup = null
+                        runOnUiThread { result.success(summary) }
+                    } catch (_: BackupPasswordException) {
+                        runOnUiThread {
+                            result.error(
+                                "BACKUP_PASSWORD_WRONG",
+                                "The backup password is wrong.",
+                                null,
+                            )
+                        }
+                    } catch (_: BackupPasswordRequiredException) {
+                        runOnUiThread {
+                            result.error(
+                                "BACKUP_PASSWORD_REQUIRED",
+                                "The backup is protected by a password.",
+                                null,
+                            )
+                        }
+                    } catch (_: BackupInvalidException) {
+                        pendingEncryptedBackup = null
+                        runOnUiThread {
+                            result.error(
+                                "BACKUP_INVALID",
+                                "The selected file is not a valid Gate backup.",
+                                null,
+                            )
+                        }
+                    } catch (error: Exception) {
+                        pendingEncryptedBackup = null
+                        runOnUiThread {
+                            result.error(
+                                "BACKUP_FAILED",
+                                "Android could not read the backup file.",
+                                error.javaClass.simpleName,
+                            )
+                        }
+                    } finally {
+                        password.fill('\u0000')
+                    }
+                }
+            } catch (_: RejectedExecutionException) {
+                password.fill('\u0000')
+                result.error("BACKUP_FAILED", "The backup could not start.", null)
+            }
+            return
+        }
+        password?.fill('\u0000')
+        clearPendingEncryptedBackup()
+        selectBackupImportSource(result)
     }
 
     private fun selectBackupImportSource(result: MethodChannel.Result) {
@@ -1192,8 +1293,9 @@ class MainActivity : FlutterFragmentActivity() {
         }
         try {
             identityExecutor.execute {
+                var bytes: ByteArray? = null
                 try {
-                    val bytes =
+                    val picked =
                         checkNotNull(contentResolver.openInputStream(uri)) {
                             "The document provider returned no input stream"
                         }.use { input ->
@@ -1204,7 +1306,7 @@ class MainActivity : FlutterFragmentActivity() {
                                 val read = input.read(chunk)
                                 if (read < 0) break
                                 total += read
-                                if (total > BackupArchiveCodec.MAX_BYTES) {
+                                if (total > BackupCipher.MAX_ENVELOPE_BYTES) {
                                     throw BackupInvalidException("The backup file is too large")
                                 }
                                 buffer.write(chunk, 0, read)
@@ -1212,11 +1314,46 @@ class MainActivity : FlutterFragmentActivity() {
                             chunk.fill(0)
                             buffer.toByteArray()
                         }
+                    bytes = picked
                     try {
-                        val summary = AndroidBackup.stageRestore(applicationContext, bytes)
+                        val summary = AndroidBackup.stageRestore(applicationContext, picked, null)
                         runOnUiThread { result.success(summary) }
-                    } finally {
-                        bytes.fill(0)
+                    } catch (_: BackupPasswordRequiredException) {
+                        // Keep the picked file so the password prompt can open
+                        // it without making the user choose it again.
+                        pendingEncryptedBackup = picked
+                        bytes = null
+                        runOnUiThread {
+                            result.error(
+                                "BACKUP_PASSWORD_REQUIRED",
+                                "The backup is protected by a password.",
+                                null,
+                            )
+                        }
+                    } catch (_: BackupPasswordException) {
+                        runOnUiThread {
+                            result.error(
+                                "BACKUP_PASSWORD_WRONG",
+                                "The backup password is wrong.",
+                                null,
+                            )
+                        }
+                    } catch (_: BackupInvalidException) {
+                        runOnUiThread {
+                            result.error(
+                                "BACKUP_INVALID",
+                                "The selected file is not a valid Gate backup.",
+                                null,
+                            )
+                        }
+                    } catch (error: Exception) {
+                        runOnUiThread {
+                            result.error(
+                                "BACKUP_FAILED",
+                                "Android could not read the backup file.",
+                                error.javaClass.simpleName,
+                            )
+                        }
                     }
                 } catch (_: BackupInvalidException) {
                     runOnUiThread {
@@ -1230,6 +1367,8 @@ class MainActivity : FlutterFragmentActivity() {
                             error.javaClass.simpleName,
                         )
                     }
+                } finally {
+                    bytes?.fill(0)
                 }
             }
         } catch (_: RejectedExecutionException) {

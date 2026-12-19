@@ -3619,7 +3619,7 @@ class AppController extends ChangeNotifier {
 
   bool get backupSupported => _backupClient != null;
 
-  Future<String?> exportAppBackup() async {
+  Future<String?> exportAppBackup({String? password}) async {
     final client = _backupClient;
     if (client == null) {
       throw const EngineException(
@@ -3627,10 +3627,10 @@ class AppController extends ChangeNotifier {
         'This platform has no in-app backup yet.',
       );
     }
-    return client.exportBackup();
+    return client.exportBackup(password: password);
   }
 
-  Future<BackupPreview?> pickAppBackup() async {
+  Future<BackupPreview?> pickAppBackup({String? password}) async {
     final client = _backupClient;
     if (client == null) {
       throw const EngineException(
@@ -3638,7 +3638,7 @@ class AppController extends ChangeNotifier {
         'This platform has no in-app backup yet.',
       );
     }
-    return client.importBackup();
+    return client.importBackup(password: password);
   }
 
   Future<BackupPreview> restoreAppBackup() async {

@@ -63,16 +63,94 @@ class AndroidBackupContract(unittest.TestCase):
         client = ENGINE_DART.read_text(encoding="utf-8")
         for anchor in (
             "abstract interface class BackupClient",
-            "Future<String?> exportBackup();",
-            "Future<BackupPreview?> importBackup();",
+            "Future<String?> exportBackup({String? password});",
+            "Future<BackupPreview?> importBackup({String? password});",
             "Future<BackupPreview> restoreBackup();",
             "Future<void> discardBackup();",
             "Future<String?> takeBackupRestoreResult();",
         ):
             self.assertIn(anchor, client)
         screen = BACKUP_DART.read_text(encoding="utf-8")
-        for key in ("backup_confirm_body", "backup_restore", "backup_export_done"):
-            self.assertIn(f"'{key}'", screen)
+        for key in (
+            "backup_confirm_body",
+            "backup_restore",
+            "backup_export_done",
+            "backup_export_password_title",
+            "backup_unlock_title",
+            "backup-unlock-password",
+        ):
+            self.assertIn(key, screen)
+
+    def test_a_password_sealed_backup_never_writes_the_plain_archive(self):
+        cipher = (ANDROID / "BackupCipher.kt").read_text(encoding="utf-8")
+        for anchor in (
+            'FORMAT = "gate-backup-encrypted"',
+            'KDF = "pbkdf2-hmac-sha256"',
+            'CIPHER = "aes-256-gcm"',
+            "PBKDF2WithHmacSHA256",
+            "AES/GCM/NoPadding",
+            "updateAAD(",
+            "AEADBadTagException",
+            "MIN_PASSWORD_LENGTH = 8",
+            "MAX_ENVELOPE_BYTES",
+        ):
+            self.assertIn(anchor, cipher)
+        backup = BACKUP_KT.read_text(encoding="utf-8")
+        for anchor in (
+            "BackupCipher.encrypt(plain, password)",
+            "BackupCipher.isEncrypted(bytes)",
+            "BackupPasswordRequiredException",
+            "plain.fill(0)",
+        ):
+            self.assertIn(anchor, backup)
+        activity = ACTIVITY_KT.read_text(encoding="utf-8")
+        for anchor in (
+            "BACKUP_PASSWORD_REQUIRED",
+            "BACKUP_PASSWORD_WRONG",
+            "BACKUP_PASSWORD_WEAK",
+            "pickBackupOrUnlock(",
+            "BackupCipher.MAX_ENVELOPE_BYTES",
+            "pendingEncryptedBackup",
+        ):
+            self.assertIn(anchor, activity)
+        controller = (ROOT / "apps" / "gate_gui" / "lib" / "state" / "app_controller.dart").read_text(
+            encoding="utf-8"
+        )
+        for anchor in (
+            "Future<String?> exportAppBackup({String? password})",
+            "Future<BackupPreview?> pickAppBackup({String? password})",
+        ):
+            self.assertIn(anchor, controller)
+        errors = (ROOT / "apps" / "gate_gui" / "lib" / "core" / "user_facing_errors.dart").read_text(
+            encoding="utf-8"
+        )
+        for anchor in (
+            "'BACKUP_PASSWORD_REQUIRED'",
+            "'BACKUP_PASSWORD_WRONG'",
+            "'diag_fix_enter_backup_password'",
+            "'BACKUP_PASSWORD_WEAK' => 'diag_fix_choose_backup_password'",
+        ):
+            self.assertIn(anchor, errors)
+        locale = (ROOT / "apps" / "gate_gui" / "lib" / "core" / "l10n" / "en.dart").read_text(
+            encoding="utf-8"
+        )
+        for key in (
+            "backup_export_password_title",
+            "backup_unlock_title",
+            "backup_password_wrong",
+            "diag_fail_BACKUP_PASSWORD_REQUIRED",
+            "diag_fail_BACKUP_PASSWORD_WRONG",
+            "diag_fail_BACKUP_PASSWORD_WEAK",
+        ):
+            self.assertIn(f"'{key}'", locale)
+        tests = BACKUP_TEST.read_text(encoding="utf-8")
+        for name in (
+            "encryptedArchiveOpensOnlyWithItsPassword",
+            "encryptedArchiveRejectsTheWrongPassword",
+            "encryptedArchiveNeedsAPassword",
+            "encryptedArchiveAuthenticatesItsKeySettings",
+        ):
+            self.assertIn(name, tests)
 
     def test_android_unit_tests_run_in_the_release_build(self):
         self.assertTrue(BACKUP_TEST.is_file())

@@ -883,6 +883,9 @@ void main() {
       'BACKUP_FAILED': 'diag_fix_retry',
       'BACKUP_BUSY': 'diag_fix_retry',
       'BACKUP_UNAVAILABLE': 'diag_fix_retry',
+      'BACKUP_PASSWORD_REQUIRED': 'diag_fix_enter_backup_password',
+      'BACKUP_PASSWORD_WRONG': 'diag_fix_enter_backup_password',
+      'BACKUP_PASSWORD_WEAK': 'diag_fix_choose_backup_password',
     };
     for (final entry in kCatalogs.entries) {
       final strings = _catalogStrings(entry.key);

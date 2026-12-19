@@ -14,23 +14,43 @@ class _BackupEngine extends DiagnosticsEngineStub implements BackupClient {
   String? exportPath;
   BackupPreview? importPreview;
   Object? importError;
+  String? importSecret;
   int exportCalls = 0;
   int importCalls = 0;
   int restoreCalls = 0;
   int discardCalls = 0;
   String? restoreNotice;
+  final List<String?> exportPasswords = <String?>[];
+  final List<String?> importPasswords = <String?>[];
 
   @override
-  Future<String?> exportBackup() async {
+  Future<String?> exportBackup({String? password}) async {
     exportCalls += 1;
+    exportPasswords.add(password);
     return exportPath;
   }
 
   @override
-  Future<BackupPreview?> importBackup() async {
+  Future<BackupPreview?> importBackup({String? password}) async {
     importCalls += 1;
+    importPasswords.add(password);
     final error = importError;
     if (error != null) throw error;
+    final secret = importSecret;
+    if (secret != null) {
+      if (password == null) {
+        throw const EngineException(
+          'BACKUP_PASSWORD_REQUIRED',
+          'The backup is protected by a password.',
+        );
+      }
+      if (password != secret) {
+        throw const EngineException(
+          'BACKUP_PASSWORD_WRONG',
+          'The backup password is wrong.',
+        );
+      }
+    }
     return importPreview;
   }
 
@@ -54,10 +74,10 @@ class _StartupBackupEngine extends FakeEngineClient implements BackupClient {
   int takeRestoreCalls = 0;
 
   @override
-  Future<String?> exportBackup() async => null;
+  Future<String?> exportBackup({String? password}) async => null;
 
   @override
-  Future<BackupPreview?> importBackup() async => null;
+  Future<BackupPreview?> importBackup({String? password}) async => null;
 
   @override
   Future<BackupPreview> restoreBackup() async =>
@@ -100,10 +120,128 @@ void main() {
   testWidgets('an exported backup says it was saved', (tester) async {
     final engine = _BackupEngine()..exportPath = '/storage/backup.json';
     final app = await _open(tester, engine);
+    final s = app.strings;
     await tester.tap(find.byKey(const ValueKey('backup-export')));
     await tester.pumpAndSettle();
+    expect(find.text(s.get('backup_export_password_title')), findsOneWidget);
+    expect(engine.exportCalls, 0);
+    await tester.tap(find.byKey(const ValueKey('backup-export-confirm')));
+    await tester.pumpAndSettle();
     expect(engine.exportCalls, 1);
-    expect(find.text(app.strings.get('backup_export_done')), findsOneWidget);
+    expect(engine.exportPasswords, <String?>[null]);
+    expect(find.text(s.get('backup_export_done')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('an exported backup can be sealed with a password', (
+    tester,
+  ) async {
+    final engine = _BackupEngine()..exportPath = '/storage/backup.json';
+    final app = await _open(tester, engine);
+    final s = app.strings;
+    await tester.tap(find.byKey(const ValueKey('backup-export')));
+    await tester.pumpAndSettle();
+    await tester.enterText(
+      find.byKey(const ValueKey('backup-password')),
+      'short',
+    );
+    await tester.tap(find.byKey(const ValueKey('backup-export-confirm')));
+    await tester.pumpAndSettle();
+    expect(find.text(s.get('backup_password_too_short')), findsOneWidget);
+    expect(engine.exportCalls, 0);
+    await tester.enterText(
+      find.byKey(const ValueKey('backup-password')),
+      'correct horse',
+    );
+    await tester.enterText(
+      find.byKey(const ValueKey('backup-password-confirm')),
+      'correct horse ',
+    );
+    await tester.tap(find.byKey(const ValueKey('backup-export-confirm')));
+    await tester.pumpAndSettle();
+    expect(find.text(s.get('backup_password_mismatch')), findsOneWidget);
+    expect(engine.exportCalls, 0);
+    await tester.enterText(
+      find.byKey(const ValueKey('backup-password-confirm')),
+      'correct horse',
+    );
+    await tester.tap(find.byKey(const ValueKey('backup-export-confirm')));
+    await tester.pumpAndSettle();
+    expect(engine.exportCalls, 1);
+    expect(engine.exportPasswords, <String?>['correct horse']);
+    expect(find.text(s.get('backup_export_done')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('a password-protected backup asks for its password before previewing', (
+    tester,
+  ) async {
+    final engine = _BackupEngine()
+      ..importSecret = 'correct horse'
+      ..importPreview = const BackupPreview(
+        configFiles: 2,
+        policyFiles: 1,
+        identities: 3,
+      );
+    final app = await _open(tester, engine);
+    final s = app.strings;
+    await tester.tap(find.byKey(const ValueKey('backup-restore')));
+    await tester.pumpAndSettle();
+    expect(engine.importCalls, 1);
+    expect(engine.importPasswords, <String?>[null]);
+    expect(find.text(s.get('backup_unlock_title')), findsOneWidget);
+    expect(find.text(s.get('backup_confirm_title')), findsNothing);
+    await tester.tap(find.byKey(const ValueKey('backup-unlock-submit')));
+    await tester.pumpAndSettle();
+    expect(find.text(s.get('backup_password_required')), findsOneWidget);
+    expect(engine.importCalls, 1);
+    await tester.enterText(
+      find.byKey(const ValueKey('backup-unlock-password')),
+      'wrong horse',
+    );
+    await tester.tap(find.byKey(const ValueKey('backup-unlock-submit')));
+    await tester.pumpAndSettle();
+    expect(find.text(s.get('backup_password_wrong')), findsOneWidget);
+    expect(engine.importCalls, 2);
+    expect(find.text(s.get('backup_unlock_title')), findsOneWidget);
+    await tester.enterText(
+      find.byKey(const ValueKey('backup-unlock-password')),
+      'correct horse',
+    );
+    await tester.tap(find.byKey(const ValueKey('backup-unlock-submit')));
+    await tester.pumpAndSettle();
+    expect(engine.importCalls, 3);
+    expect(engine.importPasswords, <String?>[
+      null,
+      'wrong horse',
+      'correct horse',
+    ]);
+    expect(find.text(s.get('backup_confirm_title')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('backup-confirm-restore')));
+    await tester.pumpAndSettle();
+    expect(engine.restoreCalls, 1);
+    expect(find.text(s.get('backup_restoring')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('giving up on the password drops the picked file', (tester) async {
+    final engine = _BackupEngine()
+      ..importSecret = 'correct horse'
+      ..importPreview = const BackupPreview(
+        configFiles: 2,
+        policyFiles: 1,
+        identities: 3,
+      );
+    final app = await _open(tester, engine);
+    final s = app.strings;
+    await tester.tap(find.byKey(const ValueKey('backup-restore')));
+    await tester.pumpAndSettle();
+    expect(find.text(s.get('backup_unlock_title')), findsOneWidget);
+    await tester.tap(find.byKey(const ValueKey('backup-unlock-cancel')));
+    await tester.pumpAndSettle();
+    expect(engine.discardCalls, 1);
+    expect(engine.restoreCalls, 0);
+    expect(find.text(s.get('backup_confirm_title')), findsNothing);
     expect(tester.takeException(), isNull);
   });
 

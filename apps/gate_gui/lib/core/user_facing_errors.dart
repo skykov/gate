@@ -307,6 +307,11 @@ String userFacingFailure(
         'BACKUP_FAILED' ||
         'BACKUP_BUSY' ||
         'BACKUP_UNAVAILABLE' => 'diag_fix_retry',
+        // An encrypted backup needs the password it was exported with; a
+        // password Gate rejects for its length needs a longer one or none.
+        'BACKUP_PASSWORD_REQUIRED' ||
+        'BACKUP_PASSWORD_WRONG' => 'diag_fix_enter_backup_password',
+        'BACKUP_PASSWORD_WEAK' => 'diag_fix_choose_backup_password',
         // Data on this device that Gate could not write: clearing is worth
         // another attempt, a setting or account list needs the storage free.
         'CLEAR_ALL_FAILED' ||

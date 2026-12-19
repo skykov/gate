@@ -168,4 +168,64 @@ class AndroidBackupTest {
             root.deleteRecursively()
         }
     }
+
+    private fun sealedArchive(password: String): ByteArray {
+        val plain = BackupArchiveCodec.encode(snapshot(), "1.0.67", "2026-12-19T01:00:00Z")
+        return BackupCipher.encrypt(plain, password.toCharArray())
+    }
+
+    @Test
+    fun encryptedArchiveOpensOnlyWithItsPassword() {
+        val plain = BackupArchiveCodec.encode(snapshot(), "1.0.67", "2026-12-19T01:00:00Z")
+        val sealed = BackupCipher.encrypt(plain, "correct horse".toCharArray())
+        assertFalse(BackupCipher.isEncrypted(plain))
+        assertTrue(BackupCipher.isEncrypted(sealed))
+        val envelope = String(sealed, Charsets.UTF_8)
+        assertTrue(envelope.contains("\"format\":\"gate-backup-encrypted\""))
+        assertFalse(envelope.contains("profiles-v2"))
+        assertArrayEquals(plain, BackupCipher.decrypt(sealed, "correct horse".toCharArray()))
+    }
+
+    @Test(expected = BackupPasswordException::class)
+    fun encryptedArchiveRejectsTheWrongPassword() {
+        val sealed = sealedArchive("correct horse")
+        BackupCipher.decrypt(sealed, "wrong horse".toCharArray())
+    }
+
+    @Test(expected = BackupPasswordRequiredException::class)
+    fun encryptedArchiveNeedsAPassword() {
+        val sealed = sealedArchive("correct horse")
+        BackupCipher.decrypt(sealed, CharArray(0))
+    }
+
+    @Test(expected = BackupPasswordException::class)
+    fun encryptedArchiveAuthenticatesItsKeySettings() {
+        val sealed = sealedArchive("correct horse")
+        val root = JSONObject(String(sealed, Charsets.UTF_8))
+        root.put("iterations", BackupCipher.ITERATIONS + 1)
+        BackupCipher.decrypt(root.toString().toByteArray(Charsets.UTF_8), "correct horse".toCharArray())
+    }
+
+    @Test(expected = BackupInvalidException::class)
+    fun encryptedArchiveRejectsAnUnknownCipher() {
+        val sealed = sealedArchive("correct horse")
+        val root = JSONObject(String(sealed, Charsets.UTF_8))
+        root.put("cipher", "rot13")
+        BackupCipher.decrypt(root.toString().toByteArray(Charsets.UTF_8), "correct horse".toCharArray())
+    }
+
+    @Test(expected = BackupInvalidException::class)
+    fun encryptedArchiveRefusesAShortPassword() {
+        val plain = BackupArchiveCodec.encode(snapshot(), "1.0.67", "2026-12-19T01:00:00Z")
+        BackupCipher.encrypt(plain, "short".toCharArray())
+    }
+
+    @Test
+    fun backupPasswordLengthIsBounded() {
+        assertFalse(BackupCipher.validPassword(CharArray(0)))
+        assertFalse(BackupCipher.validPassword("1234567".toCharArray()))
+        assertTrue(BackupCipher.validPassword("12345678".toCharArray()))
+        assertTrue(BackupCipher.validPassword(CharArray(BackupCipher.MAX_PASSWORD_LENGTH) { 'a' }))
+        assertFalse(BackupCipher.validPassword(CharArray(BackupCipher.MAX_PASSWORD_LENGTH + 1) { 'a' }))
+    }
 }
