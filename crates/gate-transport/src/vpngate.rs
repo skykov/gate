@@ -31,6 +31,9 @@ mod wireguard_startup_tests;
 static NEXT_GENERATION: std::sync::atomic::AtomicU64 = std::sync::atomic::AtomicU64::new(1);
 const AUTHENTICATION_RETRIES: u8 = 1;
 const WARP_WIREGUARD_TIMEOUTS: [u64; 6] = [3, 4, 5, 5, 5, 5];
+/// How long an established VPN Gate session is held while its underlay
+/// reconnects, before the tunnel is torn down and redialled.
+const UNDERLAY_RECONNECT_GRACE: Duration = Duration::from_secs(12);
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum StartupAttempt {
@@ -776,6 +779,7 @@ impl Actor {
     }
 
     async fn drive(&mut self) -> Result<(), GateFailure> {
+        let mut underlay_grace: Option<Instant> = None;
         loop {
             let channel_cancel = self
                 .channels
@@ -825,10 +829,39 @@ impl Actor {
                 })?).await?,
                 changed = self.underlay_health.changed() => {
                     if changed.is_err() { return Err(GateFailure::Transport); }
-                    if matches!(*self.underlay_health.borrow(), RuntimeHealth::Failed { .. }) {
-                        return Err(GateFailure::Transport);
+                    let underlay = (*self.underlay_health.borrow()).clone();
+                    match underlay {
+                        RuntimeHealth::Failed { .. } => return Err(GateFailure::Transport),
+                        RuntimeHealth::Connected { .. } => {
+                            if self.connected {
+                                underlay_grace = None;
+                                self.publish_connected();
+                            }
+                        }
+                        // A chained exit keeps its OpenVPN session inside the
+                        // underlay network (for example WARP). When that
+                        // underlay re-paths for a moment, hold the established
+                        // session with packet admission withheld instead of
+                        // tearing it down into a full VPN Gate redial.
+                        _ if self.connected => {
+                            underlay_grace = Some(Instant::now() + UNDERLAY_RECONNECT_GRACE);
+                            self.publish_connected();
+                        }
+                        _ => {
+                            self.reconnecting();
+                            if let Some(connection) = self.connection.take() { connection.shutdown().await; }
+                            let _ = self.native.input().transport_failed(self.generation).await;
+                        }
                     }
-                    if !matches!(*self.underlay_health.borrow(), RuntimeHealth::Connected { .. }) {
+                }
+                _ = async {
+                    match underlay_grace {
+                        Some(deadline) => tokio::time::sleep_until(deadline).await,
+                        None => std::future::pending::<()>().await,
+                    }
+                } => {
+                    underlay_grace = None;
+                    if self.connected {
                         self.reconnecting();
                         if let Some(connection) = self.connection.take() { connection.shutdown().await; }
                         let _ = self.native.input().transport_failed(self.generation).await;
