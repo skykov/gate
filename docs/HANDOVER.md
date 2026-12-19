@@ -1834,6 +1834,57 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.68 - Android diagnostics export failures name their cause
+
+- Goal round (2026-12-19, fourth round): the Android diagnostics coordinator
+  sends `DIAGNOSTICS_SESSION_MISMATCH` (plural) for an expired diagnostic
+  session, while the catalogue entry is singular
+  (`DIAGNOSTIC_SESSION_MISMATCH`); `DIAGNOSTICS_DESTINATION_FAILED` (the
+  document picker returned no destination or could not be opened) and
+  `DIAGNOSTICS_IN_PROGRESS` (another export is already waiting for a
+  destination) had no `diag_fail_*` entry at all. All three reached the
+  diagnostics banner as the generic "Operation failed" instead of the
+  localized title and remedy.
+- Fix: `apps/gate_gui/lib/core/engine_code_aliases.dart` maps
+  `DIAGNOSTICS_SESSION_MISMATCH` onto `DIAGNOSTIC_SESSION_MISMATCH`; all 21
+  locale files gain `diag_fail_DIAGNOSTICS_DESTINATION_FAILED` and
+  `diag_fail_DIAGNOSTICS_IN_PROGRESS`;
+  `apps/gate_gui/lib/core/user_facing_errors.dart` adds
+  `DIAGNOSTICS_DESTINATION_FAILED` to the `diag_fix_export_bundle` arm and
+  `DIAGNOSTICS_IN_PROGRESS` to `diag_fix_retry`. The Flutter tests
+  (`apps/gate_gui/test/user_facing_errors_test.dart`,
+  `apps/gate_gui/test/audit_platform_feedback_test.dart`) pin the exact
+  localized text for all three codes, and the new guard
+  `tool/tests/test_gate_diagnostics_copy.py` (workflow step "Diagnostics
+  export copy") pins the copy in every locale, the remediation arms, the
+  Android spellings and the Flutter assertions. Local guards 45 tests OK.
+- Release: commits `1769b39` (fix), `62e3fe1` (version 1.0.68). Verify run
+  50439646636 passed. Full build 50440049423 passed all four jobs (Regression
+  checks, Android arm64-v8a, Windows x64, Collect artefacts). Artifacts: zip
+  29,992,953 B
+  `f0979b6f6111abdbf09a2563af8f424ecf85b61a09545d29e9906c14cd7911e2`,
+  apk 20,943,808 B
+  `e099c643bfdd6fd12606d5b710048259cd250f17ce6503bb87d9c0271173514a`,
+  setup 21,346,203 B
+  `dd32e9922338e083de8c7251837bcfb3f4c11800b1b633d64a8f2f70ff62d97f`,
+  latest.json 792 B
+  `c6b77573610f785f739e4331378879f9a2629e64238e724a058a464e6a0555d7`,
+  notes 3,386 B
+  `7477cd54224533cb0e3df6290a8b536b2eb75fa59d8f9eb5f8d4ddca27976d6e`.
+  APK certificate `d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3`
+  (`C=CN,O=Gate,CN=Gate Release`). GitHub release 488769404 (v1.0.68) in
+  skykov/gate-dist. Deployed from `/tmp/gate-final-50440049423` with backup
+  `/srv/gate-backups/gate-1.0.68-before-50440049423`. Public read-back
+  (`_release/gate-1.0.68/public-verification.txt`, 10,866 B, 230 lines):
+  manifest 1.0.68 with 2 artifacts, zip and apk HTTP 200 with server-side sha
+  matched the host, notes `/notes/1.0.68/` 3,386 B, pool 200 (549 servers,
+  commit `e1faafd30b6a997930d7afe9674441ccc2db4444`, generated
+  2026-12-19T04:30:35.322Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Older releases stayed valid through 1.0.67, 1.0.66, 1.0.65, 1.0.64,
+  1.0.63, 1.0.62, 1.0.61, 1.0.60, 1.0.59, 1.0.58, 1.0.57, 1.0.56, 1.0.55,
+  1.0.54, 1.0.53, 1.0.52, 1.0.51, 1.0.50, 1.0.46, 1.0.45, 1.0.36 and 1.0.10
+  (all HTTP 200); backups kept for 1.0.58..1.0.68.
+
 ## 1.0.67 - an Android backup can be sealed with a password
 
 - Goal round (2026-12-19, third round): an Android backup is a plain JSON file
