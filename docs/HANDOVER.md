@@ -1834,6 +1834,57 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.71 - Android control requests that overlap or end mid-flight name their cause
+
+- Goal round (2026-12-19, seventh round): the Android shell rejects a second
+  control request while one is still running and reports a UI that closed
+  mid-request. None of those codes had a catalogue entry in the 21 locales or
+  an alias, so `userFacingFailure` fell through to `operation_failed`:
+  `DISCONNECT_IN_PROGRESS` and `RECONFIGURE_IN_PROGRESS`
+  (`VpnControlClient.kt:1695`, `:1611`), `CLEAR_ALL_IN_PROGRESS` (`:1762`),
+  `CLEAR_ALL_CANCELLED` (`:1749`, `:1846`, `:1887`, `:1896`),
+  `SENSITIVE_OUTPUT_IN_PROGRESS` (`MainActivity.kt:1053`),
+  `SENSITIVE_OUTPUT_CANCELLED` (`MainActivity.kt:676`) and
+  `DIAGNOSTICS_CANCELLED` (`MainActivity.kt:669`).
+- Fix: six new `diag_fail_*` titles added to all 21 locale catalogues
+  (`diag_fail_DISCONNECT_IN_PROGRESS`, `diag_fail_RECONFIGURE_IN_PROGRESS`,
+  `diag_fail_CLEAR_ALL_IN_PROGRESS`, `diag_fail_CLEAR_ALL_CANCELLED`,
+  `diag_fail_SENSITIVE_OUTPUT_IN_PROGRESS`,
+  `diag_fail_SENSITIVE_OUTPUT_CANCELLED`); `engine_code_aliases.dart` maps
+  `DIAGNOSTICS_CANCELLED` to the existing `DIAGNOSTIC_CANCELLED` entry;
+  `user_facing_errors.dart` adds the six codes to the `diag_fix_retry`
+  remediation arm. The Flutter test
+  `apps/gate_gui/test/user_facing_errors_test.dart` ("Android control requests
+  that overlap or close say so") checks the title and remedy in every locale,
+  and the new guard `tool/tests/test_gate_control_copy.py` (workflow step
+  "Control request copy") pins the copy, the remedy arm, the Android senders,
+  the alias and the Flutter assertions. Local guards 29 tests OK; l10n parity
+  OK.
+- Release: commits `e8d7c20` (control copy), `1b2e6e3` (version 1.0.71).
+  Verify run 50461368945 passed; full build 50461688553 passed all four jobs
+  (Regression checks, Android arm64-v8a, Windows x64, Collect artefacts).
+  Artifacts: zip 30,017,434 B
+  `2314d123950633364cfc0165e1bda4cc0d48520e0ef2187dd22f50940eacddad`,
+  apk 20,961,864 B
+  `26e3a596000df21780155a3b4c3a41eaa9bb5a62ac2d590196ba77a6e7eb043b`,
+  setup 21,355,841 B
+  `6653071e1beccbcaeba2daf90001e5e0aa3fb5b49eb71634c39efa6463224c2f`,
+  latest.json 792 B
+  `acaca4b5179873758810ff676af5fe54fdbc1845160f4b48ea34ea6ad7f6cd5c`,
+  notes 3,386 B
+  `5dbacdbedb28188bb1cdfcfd33b9902381d2de15942f0700ce7688ebe6950863`.
+  APK certificate `d2606caff2deda41204ea15d41432b41159e1e2531c10f5c5f899c62c48c77f3`
+  (`C=CN,O=Gate,CN=Gate Release`). GitHub release 488902296 (v1.0.71) in
+  skykov/gate-dist. Deployed from `/tmp/gate-final-50461688553` with backup
+  `/srv/gate-backups/gate-1.0.71-before-50461688553`. Public read-back
+  (`_release/gate-1.0.71/public-verification.txt`, 12,498 B, 271 lines):
+  manifest 1.0.71 with 2 artifacts, zip and apk HTTP 200 with server-side sha
+  matched the host, notes `/notes/1.0.71/` 3,386 B, pool 200 (540 servers,
+  commit `df3fc7406ef3e8f04e6ff044e5de5d5ad9c49253`, generated
+  2026-12-19T08:30:40.010Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Older releases stayed valid through 1.0.70 down to 1.0.45, 1.0.36
+  and 1.0.10 (all HTTP 200); backups kept for 1.0.58..1.0.71.
+
 ## 1.0.70 - scene failures name a busy store, a stale scene and a lost one
 
 - Goal round (2026-12-19, sixth round): `scenarioErrorKey` in
