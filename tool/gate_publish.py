@@ -8,8 +8,8 @@ trusted, so this script is the single place where those three values are
 produced.
 
 Usage:
-    python tool/gate_publish.py --dist dist --version 1.0.72
-    python tool/gate_publish.py --dist dist --version 1.0.72 --base-url https://dl.903333.xyz
+    python tool/gate_publish.py --dist dist --version 1.0.73
+    python tool/gate_publish.py --dist dist --version 1.0.73 --base-url https://dl.903333.xyz
 """
 
 from __future__ import annotations
@@ -89,7 +89,7 @@ def digest(path: pathlib.Path) -> tuple[int, str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description="Generate the Gate latest.json manifest.")
     parser.add_argument("--dist", default="dist", help="directory holding the built packages")
-    parser.add_argument("--version", required=True, help="release version, e.g. 1.0.72")
+    parser.add_argument("--version", required=True, help="release version, e.g. 1.0.73")
     parser.add_argument("--base-url", default=DEFAULT_BASE_URL, help="public base url for downloads")
     parser.add_argument("--files-path", default="files", help="path segment holding the packages")
     parser.add_argument(

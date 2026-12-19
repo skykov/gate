@@ -1,7 +1,7 @@
 name: gate
 description: "A native, unofficial Consumer WARP client powered by Rust."
 publish_to: 'none'
-version: 1.0.72+72
+version: 1.0.73+73
 
 environment:
   sdk: ^3.12.2
