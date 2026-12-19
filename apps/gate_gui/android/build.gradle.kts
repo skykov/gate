@@ -3,6 +3,11 @@ import com.android.build.api.variant.LibraryAndroidComponentsExtension
 allprojects {
     repositories {
         google()
+        // Flutter's engine artefacts (io.flutter:*_debug, flutter_embedding_*)
+        // live on Flutter's own Maven repository. Maven Central only mirrors
+        // them and answers 429 under CI bursts, which once left the Android
+        // unit tests without a debug engine. Ask Flutter's repository first.
+        maven("https://storage.googleapis.com/download.flutter.io")
         maven("https://maven-central.storage-download.googleapis.com/maven2")
         mavenCentral()
     }

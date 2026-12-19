@@ -1,8 +1,10 @@
 """The Android build must survive a throttled artefact repository.
 
 CI has already lost a full APK job twice to ``Received status code 429 from
-server: Too Many Requests`` while resolving the Kotlin Gradle plugin. Both
-mitigations are cheap and independent, so the build carries both: a second
+server: Too Many Requests`` while resolving the Kotlin Gradle plugin, and once
+more to the same answer for ``io.flutter:*_debug`` while running the Android
+unit tests. The mitigations are cheap and independent, so the build carries
+all of them: Flutter's own Maven repository for its engine artefacts, a second
 mirror of Maven Central and Gradle's own retry budget.
 """
 
@@ -17,6 +19,7 @@ BUILD = ROOT / "apps/gate_gui/android/build.gradle.kts"
 WORKFLOW = ROOT / ".github/workflows/gate-build.yml"
 
 MIRROR = "https://maven-central.storage-download.googleapis.com/maven2"
+FLUTTER_REPO = "https://storage.googleapis.com/download.flutter.io"
 
 
 def _text(path: pathlib.Path) -> str:
@@ -39,6 +42,18 @@ class AndroidRepositoryResilienceTest(unittest.TestCase):
         text = _text(BUILD)
         self.assertIn(f'maven("{MIRROR}")', text)
         self.assertLess(text.index(MIRROR), text.index("mavenCentral()"))
+
+    def test_the_project_repositories_ask_flutter_before_maven_central(self) -> None:
+        # io.flutter:armeabi_v7a_debug and friends are served by Flutter's own
+        # Maven repository; Maven Central only mirrors them and throttles CI.
+        text = _text(BUILD)
+        self.assertIn(f'maven("{FLUTTER_REPO}")', text)
+        self.assertIn("allprojects", text)
+        self.assertLess(
+            text.index(FLUTTER_REPO),
+            text.index(MIRROR),
+            "Flutter's repository answers first, then the Maven Central mirror",
+        )
 
     def test_the_apk_step_gives_gradle_a_retry_budget(self) -> None:
         text = _text(WORKFLOW)
