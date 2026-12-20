@@ -1834,6 +1834,46 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.77 - Ctrl+Enter on Home flips the connection, and the rail tooltips name their shortcuts
+
+- `apps/gate_gui/lib/widgets/home/home_hero.dart` now wraps the hero in
+  `PageShortcut(activator: primaryDesktopShortcut(LogicalKeyboardKey.enter),
+  onInvoke: _activate(context, view), ...)`, and the dial's `onPressed` calls
+  the same `_activate`, so Ctrl+Enter (Cmd+Enter on macOS) starts, cancels,
+  retries and connects exactly like pressing the dial; Android and TV ignore
+  it. `apps/gate_gui/lib/screens/shell_screen.dart` builds its navigation
+  tooltips from a `tips` list that appends the shortcut the rail already
+  listens for ("Home · Ctrl+1" ... "Settings · Ctrl+4", "⌘1" on macOS) while
+  touch platforms keep plain labels. Widget test
+  `apps/gate_gui/test/home_connect_shortcut_test.dart` (3 cases: shortcut
+  drives connect and disconnect, desktop tooltips name the keys, Android keeps
+  plain labels) and guard `tool/tests/test_gate_home_shortcut.py` (workflow
+  step "Home connect shortcut"). Commits `612d9b5` (feature), `b737676`
+  (reset the platform override inside each widget test), `78bb252` (version
+  1.0.77). Verify run 50558863191 passed.
+- Release: commits `612d9b5`, `b737676`, `78bb252`. Full build 50559519864
+  passed all four jobs (Android, Windows, Regression, Collect). Artifacts:
+  zip 30,036,259 B
+  `146eeb01e0ed5107bf3999da3048689972a70aefddd78228b94463c2f8ed1c7f`,
+  apk 20,981,188 B
+  `e33a24a1e059db4d6b0a064b587e02f16cbf091ac87faa0f44bee1aa6064ceef`,
+  setup 21,369,398 B
+  `0f136b59ebef8f79340cb434f19c2675af6a5ce7088bd4ff824a391e0928179f`,
+  latest.json 792 B
+  `abd4477b78a0fe181d81d58046840c4f1c2ef722d19d7cdcab4fa14b6fff4065`,
+  notes 3,386 B
+  `d6d377f8263efd6dbbac414697b38eb3c7c13dc727989bc75f645a44a7c3a108`.
+  GitHub release 489592574 (v1.0.77) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50559519864` with backup
+  `/srv/gate-backups/gate-1.0.77-before-50559519864`. Public read-back
+  (`_release/gate-1.0.77/public-verification.txt`, 104 lines): manifest 1.0.77
+  with 2 artifacts, zip and apk HTTP 200 with server-side sha matched the
+  host, notes `/notes/1.0.77/` 3,386 B, pool 200 (553 servers, commit
+  `7fc9d1fc145391f1f762938ad5a22cf74f095f46`, generated
+  2026-12-20T01:00:33.717Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Releases 1.0.46..1.0.76 stayed valid (all HTTP 200) plus anchors
+  1.0.45, 1.0.36, 1.0.10; backups kept for 1.0.58..1.0.77.
+
 ## 1.0.76 - the navigation calls the local proxy and per-app VPN by their own names
 
 - The UX review found the word "Proxy" doing three jobs in one rail: the
