@@ -864,7 +864,19 @@ class _ManagedAccountRow extends StatelessWidget {
                   ),
                   const SizedBox(width: 14),
                   Expanded(child: details),
-                  const SizedBox(width: 12),
+                  // A row that switches the active account on tap shows the
+                  // chevron that marks an opener; the selected row is not one.
+                  if (!selected) ...<Widget>[
+                    const SizedBox(width: GateSpace.xs),
+                    ExcludeSemantics(
+                      child: Icon(
+                        LucideIcons.chevronRightDir,
+                        size: 16,
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ],
+                  const SizedBox(width: GateSpace.xs),
                   menu,
                 ],
               );
