@@ -8,6 +8,7 @@ import '../../core/connection_presentation.dart';
 import '../../core/gate_motion.dart';
 import '../../core/gate_theme.dart';
 import '../../models/app_models.dart';
+import '../../models/network_quality_models.dart';
 import '../../state/app_controller.dart';
 import '../common.dart';
 import '../connection_ring.dart';
@@ -456,8 +457,22 @@ _SessionView _sessionView(AppController app) {
       profile: app.activeProfile,
       snapshot: snapshot,
     ),
-    alwaysOn: snapshot.alwaysOn,
-    lockdown: snapshot.platformLockdown,
+  alwaysOn: snapshot.alwaysOn,
+  lockdown: snapshot.platformLockdown,
+);
+}
+
+/// Latest round-trip reading from the quality samples, null until the engine
+/// reports an available measurement.
+typedef _LatencyReading = ({int? milliseconds});
+
+_LatencyReading _latencyReading(AppController app) {
+  final metrics = app.quality.latest?.metrics;
+  return (
+    milliseconds: availableMetric(
+      metrics?.latestRttMilliseconds,
+      metrics?.latestRttAvailability ?? MetricAvailability.unknown,
+    ),
   );
 }
 
@@ -526,6 +541,18 @@ class _DesktopSessionReadout extends StatelessWidget {
                 LiveDuration(
                   since: view.since,
                   style: GateTheme.readout(context, size: 15),
+                ),
+              ),
+              // Round-trip time follows the quality samples on its own; the
+              // metric keeps its place with a dash until one arrives.
+              ListenableSelector<_LatencyReading>(
+                listenables: [controller, controller.quality],
+                selector: () => _latencyReading(controller),
+                builder: (context, latency) => metric(
+                  strings.get('nq_rtt'),
+                  latency.milliseconds == null
+                      ? const EmptyValue(label: '—')
+                      : reading('${latency.milliseconds} ms'),
                 ),
               ),
             ],
@@ -696,6 +723,41 @@ class _CompactSessionLine extends StatelessWidget {
               ),
             ),
           ],
+          // The phone line only carries a latency when one is available;
+          // a missing sample leaves the exit and clock uncluttered.
+          ListenableSelector<_LatencyReading>(
+            listenables: [controller, controller.quality],
+            selector: () => _latencyReading(controller),
+            builder: (context, latency) {
+              final milliseconds = latency.milliseconds;
+              if (milliseconds == null) return const SizedBox.shrink();
+              return Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  ExcludeSemantics(
+                    child: Text(
+                      '·',
+                      style: theme.textTheme.bodyMedium?.copyWith(
+                        color: muted,
+                      ),
+                    ),
+                  ),
+                  const SizedBox(width: GateSpace.xs),
+                  Semantics(
+                    label: strings.get('nq_rtt'),
+                    child: Text(
+                      '$milliseconds ms',
+                      style: GateTheme.readout(
+                        context,
+                        size: 14,
+                        color: muted,
+                      ),
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
         ],
       );
     },
