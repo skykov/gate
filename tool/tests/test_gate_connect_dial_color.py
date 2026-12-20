@@ -1,10 +1,11 @@
-"""Guards the lighter fill behind the home Connect dial.
+"""Guards the fill behind the home Connect dial.
 
 The idle Connect button was painted with the light-theme primary green
 (0xFF0B8042), the same deep green used for text links and focus rings, which
-read as heavy in the middle of the home page. The dial now carries a dedicated
-pair of tokens: a brighter fill (0xFF22B573) with dark ink (0xFF06331A). Text
-and focus accents keep the deeper primary. `test/connect_dial_color_test.dart`
+read as heavy in the middle of the home page. The dial now borrows the green
+of a switched-on toggle track (0xFF83E2BA), so the button and the local proxy
+SOCKS5 switch read as one family, with dark ink (0xFF06331A) on top. Text and
+focus accents keep the deeper primary. `test/connect_dial_color_test.dart`
 pins the contrast and the painted widget colour.
 """
 
@@ -28,11 +29,12 @@ class ConnectDialColorTest(unittest.TestCase):
         self.workflow = WORKFLOW.read_text(encoding="utf-8")
 
     def test_the_dial_fill_is_a_brighter_green_with_dark_ink(self) -> None:
-        self.assertIn("static const Color action = Color(0xFF22B573);", self.theme)
+        self.assertIn("static const Color toggleOn = Color(0xFF83E2BA);", self.theme)
         self.assertIn("static const Color onAction = Color(0xFF06331A);", self.theme)
-        self.assertIn("actionFill: GateColors.action,", self.theme)
+        self.assertEqual(self.theme.count("actionFill: GateColors.toggleOn,"), 2)
         self.assertIn("actionOn: GateColors.onAction,", self.theme)
-        self.assertIn("actionFill: GateColors.emberLight,", self.theme)
+        self.assertNotIn("actionFill: GateColors.action,", self.theme)
+        self.assertNotIn("actionFill: GateColors.emberLight,", self.theme)
 
     def test_the_deeper_primary_stays_on_text_and_focus(self) -> None:
         self.assertIn("primary: GateColors.ember,", self.theme)
@@ -44,7 +46,9 @@ class ConnectDialColorTest(unittest.TestCase):
 
     def test_the_widget_test_pins_the_contrast_and_painted_colours(self) -> None:
         for needle in (
-            "tokens.actionFill, GateColors.action",
+            "tokens.actionFill, GateColors.toggleOn",
+            "theme.switchTheme.trackColor?.resolve({",
+            "expect(track, tokens.actionFill);",
             "greaterThan(scheme.primary.computeLuminance())",
             "greaterThan(4.5)",
             "_powerButtonMaterial(tester).color, tokens.actionFill",

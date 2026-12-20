@@ -94,13 +94,8 @@ class GateColors {
   /// and charts only. 7.42:1 on the dark canvas, 2.38:1 on paper — never label.
   static const Color glow = Color(0xFF12B76A);
 
-  /// Fill behind the large Connect dial, light theme. A brighter green than
-  /// [ember] because the dial carries [onAction] ink rather than white text;
-  /// the two clear 5.30:1 without darkening the button.
-  static const Color action = Color(0xFF22B573);
-
-  /// Foreground on [action]: 5.30:1 on the light dial and 8.71:1 on the
-  /// dark dial, for the label and the power glyph alike.
+  /// Foreground on the connect dial ([toggleOn]): 9.06:1, for the label and
+  /// the power glyph alike.
   static const Color onAction = Color(0xFF06331A);
 
   static const Color ink = Color(0xFF1C1B18);
@@ -109,9 +104,10 @@ class GateColors {
 
   static const Color success = Color(0xFF128257);
   static const Color successLight = Color(0xFF4ADE9C);
-  /// The filled track of a switched-on control. A step paler than
-  /// [successLight]: at full saturation the track read as a warning block
-  /// beside the softer surfaces it sits on.
+  /// The filled track of a switched-on control, and the fill behind the
+  /// large Connect dial. A step paler than [successLight]: at full
+  /// saturation the track read as a warning block beside the softer
+  /// surfaces it sits on.
   static const Color toggleOn = Color(0xFF83E2BA);
   static const Color caution = Color(0xFFA15C00);
   static const Color cautionLight = Color(0xFFF2B24C);
@@ -165,8 +161,9 @@ class GateTokens extends ThemeExtension<GateTokens> {
   /// Brand wash for decorative fills.
   final Color brandSoft;
 
-  /// Fill behind the large Connect control before a tunnel is up. Kept apart
-  /// from [brand] so the dial can read lighter than text and focus accents.
+  /// Fill behind the large Connect control before a tunnel is up: the same
+  /// green as a switched-on toggle track ([GateColors.toggleOn]), kept apart
+  /// from [brand] so the dial stays lighter than text and focus accents.
   final Color actionFill;
 
   /// Ink carried by [actionFill].
@@ -259,7 +256,7 @@ class GateTokens extends ThemeExtension<GateTokens> {
     hairlineStrong: Color(0xFFCFCABF),
     brand: GateColors.ember,
     brandSoft: Color(0xFFDFF2E4),
-    actionFill: GateColors.action,
+    actionFill: GateColors.toggleOn,
     actionOn: GateColors.onAction,
     success: GateColors.success,
     caution: GateColors.caution,
@@ -276,7 +273,7 @@ class GateTokens extends ThemeExtension<GateTokens> {
     hairlineStrong: Color(0xFF3C3C43),
     brand: GateColors.emberLight,
     brandSoft: Color(0xFF16281C),
-    actionFill: GateColors.emberLight,
+    actionFill: GateColors.toggleOn,
     actionOn: GateColors.onAction,
     success: GateColors.successLight,
     caution: GateColors.cautionLight,

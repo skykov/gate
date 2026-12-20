@@ -21,11 +21,11 @@ Material _powerButtonMaterial(WidgetTester tester) {
 }
 
 void main() {
-  test('the light connect dial reads lighter than the primary accent', () {
+  test('the light connect dial uses the switched-on switch green', () {
     final GateTokens tokens = GateTheme.light().extension<GateTokens>()!;
     final ColorScheme scheme = GateTheme.light().colorScheme;
 
-    expect(tokens.actionFill, GateColors.action);
+    expect(tokens.actionFill, GateColors.toggleOn);
     expect(tokens.actionOn, GateColors.onAction);
     expect(
       tokens.actionFill.computeLuminance(),
@@ -35,12 +35,23 @@ void main() {
     expect(_contrast(tokens.actionFill, tokens.actionOn), greaterThan(4.5));
   });
 
-  test('the dark connect dial keeps its bright fill and dark ink', () {
+  test('the dark connect dial uses the switched-on switch green', () {
     final GateTokens tokens = GateTheme.dark().extension<GateTokens>()!;
 
-    expect(tokens.actionFill, GateColors.emberLight);
+    expect(tokens.actionFill, GateColors.toggleOn);
     expect(tokens.actionOn, GateColors.onAction);
     expect(_contrast(tokens.actionFill, tokens.actionOn), greaterThan(4.5));
+  });
+
+  test('a switched-on toggle and the connect dial share one green', () {
+    for (final ThemeData theme in [GateTheme.light(), GateTheme.dark()]) {
+      final GateTokens tokens = theme.extension<GateTokens>()!;
+      final Color? track = theme.switchTheme.trackColor?.resolve({
+        WidgetState.selected,
+      });
+      expect(track, tokens.actionFill);
+      expect(tokens.actionFill, GateColors.toggleOn);
+    }
   });
 
   testWidgets('the idle power button is painted with the action fill', (
