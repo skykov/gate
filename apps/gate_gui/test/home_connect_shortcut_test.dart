@@ -48,6 +48,13 @@ void main() {
           find.byType(ConnectionRing),
         );
         expect(ring.onPressed, isNotNull);
+        expect(
+          find.byWidgetPredicate(
+            (widget) =>
+                widget is Tooltip && widget.message == 'Connect · Ctrl+Enter',
+          ),
+          findsOneWidget,
+        );
 
         await _pressToggle(tester);
         expect(engine.calls.where((call) => call == 'connect'), hasLength(1));
@@ -111,6 +118,14 @@ void main() {
           (destination) => (destination.label as Tooltip).message,
         ),
         <String>['Home', 'Profiles', 'Local proxy', 'Settings'],
+      );
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Tooltip &&
+              (widget.message ?? '').contains('Ctrl+'),
+        ),
+        findsNothing,
       );
     } finally {
       debugDefaultTargetPlatformOverride = null;

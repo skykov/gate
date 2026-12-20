@@ -7,6 +7,7 @@ import '../core/connection_presentation.dart';
 import '../core/gate_motion.dart';
 import '../core/gate_theme.dart';
 import '../models/app_models.dart';
+import 'desktop_shortcuts.dart';
 
 /// The connection instrument.
 ///
@@ -223,7 +224,7 @@ class _PowerButtonState extends State<_PowerButton> {
     final bool focused = enabled && _focused;
     final double focusScale = math.max(1, widget.contentScale);
 
-    return AnimatedScale(
+    final Widget dial = AnimatedScale(
       scale: _pressed
           ? 0.97
           : focused
@@ -331,6 +332,13 @@ class _PowerButtonState extends State<_PowerButton> {
           ),
         ],
       ),
+    );
+    // Desktop hover names the shortcut that runs the same toggle.
+    final String? modifier = desktopShortcutModifier;
+    if (modifier == null || widget.label.isEmpty) return dial;
+    return Tooltip(
+      message: '${widget.label} · ${modifier}Enter',
+      child: dial,
     );
   }
 }

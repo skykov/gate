@@ -9,6 +9,13 @@ bool get desktopShortcutsSupported =>
     defaultTargetPlatform == TargetPlatform.linux ||
     defaultTargetPlatform == TargetPlatform.macOS;
 
+/// The modifier prefix that shortcut hints print, or null where
+/// keyboard shortcuts do not apply.
+String? get desktopShortcutModifier {
+  if (!desktopShortcutsSupported) return null;
+  return defaultTargetPlatform == TargetPlatform.macOS ? '⌘' : 'Ctrl+';
+}
+
 SingleActivator primaryDesktopShortcut(LogicalKeyboardKey key) =>
     SingleActivator(
       key,

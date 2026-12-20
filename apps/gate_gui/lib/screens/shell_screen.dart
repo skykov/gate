@@ -519,11 +519,7 @@ class _ShellScreenState extends State<ShellScreen> {
           strings.get('settings'),
         ];
         // Desktop tooltips name the shortcut the rail already listens for.
-        final shortcutPrefix = desktopShortcutsSupported
-            ? (Theme.of(context).platform == TargetPlatform.macOS
-                  ? '⌘'
-                  : 'Ctrl+')
-            : null;
+        final shortcutPrefix = desktopShortcutModifier;
         final tips = <String>[
           for (var index = 0; index < fullLabels.length; index++)
             shortcutPrefix == null || index >= _sectionKeys.length

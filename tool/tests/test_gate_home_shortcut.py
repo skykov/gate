@@ -35,14 +35,23 @@ class HomeConnectShortcut(unittest.TestCase):
 
     def test_navigation_tooltips_name_the_working_shortcut(self) -> None:
         source = SHELL.read_text(encoding="utf-8")
-        self.assertIn("final shortcutPrefix = desktopShortcutsSupported", source)
-        self.assertIn("TargetPlatform.macOS", source)
+        self.assertIn("final shortcutPrefix = desktopShortcutModifier;", source)
         self.assertIn("'${fullLabels[index]} · $shortcutPrefix${index + 1}',", source)
         self.assertIn("message: tips[index],", source)
         self.assertEqual(source.count("message: tips[index],"), 3)
         self.assertNotIn("message: fullLabels[index],", source)
         rail = source.index("LogicalKeyboardKey.digit")
         self.assertGreater(rail, 0)
+        helper = (ROOT / "apps" / "gate_gui" / "lib" / "widgets" / "desktop_shortcuts.dart").read_text(encoding="utf-8")
+        self.assertIn("String? get desktopShortcutModifier {", helper)
+        self.assertIn("defaultTargetPlatform == TargetPlatform.macOS ? '⌘' : 'Ctrl+'", helper)
+
+    def test_the_dial_tooltip_names_the_same_toggle(self) -> None:
+        source = (ROOT / "apps" / "gate_gui" / "lib" / "widgets" / "connection_ring.dart").read_text(encoding="utf-8")
+        self.assertIn("import 'desktop_shortcuts.dart';", source)
+        self.assertIn("final String? modifier = desktopShortcutModifier;", source)
+        self.assertIn("if (modifier == null || widget.label.isEmpty) return dial;", source)
+        self.assertIn("message: '${widget.label} · ${modifier}Enter',", source)
 
     def test_the_widget_test_covers_desktop_and_touch(self) -> None:
         source = TEST.read_text(encoding="utf-8")
@@ -51,6 +60,7 @@ class HomeConnectShortcut(unittest.TestCase):
         self.assertIn("Android and TV keep plain navigation tooltips", source)
         self.assertIn("'Home · Ctrl+1',", source)
         self.assertIn("LogicalKeyboardKey.controlLeft", source)
+        self.assertIn("'Connect · Ctrl+Enter'", source)
 
     def test_ci_runs_the_test_and_the_guard(self) -> None:
         workflow = WORKFLOW.read_text(encoding="utf-8")
