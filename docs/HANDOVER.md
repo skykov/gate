@@ -1834,6 +1834,43 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.82 - Home marks its clickable readouts with chevrons
+
+- `apps/gate_gui/lib/widgets/home/home_hero.dart` `_AccountEyebrow` adds a
+  trailing `const SizedBox(width: GateSpace.xxs), Icon(LucideIcons.chevronDown,
+  size: 16, color: muted),`; `apps/gate_gui/lib/widgets/home/home_scenario.dart`
+  and `home_endpoint_subscription.dart` desktop rows end with
+  `ExcludeSemantics(child: Icon(LucideIcons.chevronRightDir, size: 16, color:
+  muted))`. New `apps/gate_gui/test/home_affordance_test.dart` (desktop shows the
+  down chevron on the account opener and the right chevron on the scene opener;
+  phone keeps plain readouts); guard `tool/tests/test_gate_home_affordance.py`
+  (4 cases); workflow step "Home readout affordance" plus
+  `test/home_affordance_test.dart` in the Flutter test list. Commits `0836f3f`
+  (feature), `d542de5` (widget test settles the 150 ms scene refresh timer that
+  `apps/gate_gui/lib/state/scenarios_controller.dart:101` schedules), `86dc72e`
+  (version 1.0.82). Verify run 50600422599 failed first (desktop test ended with
+  a pending `Timer`), run 50600923549 passed.
+- Release: full build 50601326129 passed all four jobs (Render README artwork
+  skipped as before). Artifacts: zip 30,034,751 B
+  `51aa7f07938068f6e9fe32cc3a06f59a1de7a23208e323d422ee73835d9dca0a`,
+  apk 20,982,780 B
+  `339a1fa043cdfa666263fc3aac9b8c9e8693962b2edae46dcea125a44f6bd8ad`,
+  setup 21,367,973 B
+  `ce578dc1170fb9953ce819982b729febdefcf5b460c7e4c35fab9481e94f8ffb`,
+  latest.json 792 B
+  `8c6a6a56b2ac824dc873e310833740aa9bff53c6fd9a5234861c77a0bab61bed`,
+  notes 3,386 B
+  `ceb697c284bebacf8df896766b19ac190fac8bfbf27559839f275f8b15189ba2`.
+  GitHub release 489845349 (v1.0.82) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50601326129` with backup
+  `/srv/gate-backups/gate-1.0.82-before-50601326129`. Public read-back
+  (`_release/gate-1.0.82/public-verification.txt`, 119 lines): manifest 1.0.82
+  with 2 artifacts, zip and apk HTTP 200 with server-side sha matched the
+  host, notes `/notes/1.0.82/` 3,386 B, pool 200 (538 servers, commit
+  `08dd896b5116d7b3aed7add05f7c35d5582e3020`, generated
+  2026-12-20T08:50:41.114Z), cn.dat 238,553 B, gate-dist.service active and
+  host files matched the declared sha.
+
 ## 1.0.81 - a manual update check reports inside the update card
 
 - `apps/gate_gui/lib/state/app_controller.dart` adds `String? updateCheckSummary;`
