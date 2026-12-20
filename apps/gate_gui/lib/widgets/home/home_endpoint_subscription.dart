@@ -105,6 +105,14 @@ class EndpointSubscriptionHomeLink extends StatelessWidget {
                     ),
                     const SizedBox(width: GateSpace.xs - 2),
                     Flexible(child: value),
+                    const SizedBox(width: GateSpace.xxs),
+                    ExcludeSemantics(
+                      child: Icon(
+                        LucideIcons.chevronRightDir,
+                        size: 16,
+                        color: muted,
+                      ),
+                    ),
                   ],
                 ),
         ),

@@ -153,6 +153,14 @@ class ScenarioHomeLink extends StatelessWidget {
                         ],
                       ),
                     ),
+                    const SizedBox(width: GateSpace.xxs),
+                    ExcludeSemantics(
+                      child: Icon(
+                        LucideIcons.chevronRightDir,
+                        size: 16,
+                        color: muted,
+                      ),
+                    ),
                   ],
                 ),
         ),

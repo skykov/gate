@@ -418,6 +418,8 @@ class _AccountEyebrow extends StatelessWidget {
                   ),
                 ),
               ),
+              const SizedBox(width: GateSpace.xxs),
+              Icon(LucideIcons.chevronDown, size: 16, color: muted),
             ],
           ),
         ),
