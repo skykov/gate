@@ -1834,6 +1834,44 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.80 - Home shows the session round-trip time
+
+- `apps/gate_gui/lib/widgets/home/home_hero.dart` imports
+  `../../models/network_quality_models.dart` and `../listenable_selector.dart`,
+  adds `_LatencyReading` / `_latencyReading(AppController app)` reading
+  `app.quality.latest?.metrics` (`latestRttMilliseconds` /
+  `latestRttAvailability` via `availableMetric`), and renders the `nq_rtt`
+  metric in `_DesktopSessionReadout` plus a compact segment in
+  `_CompactSessionLine` through `ListenableSelector<_LatencyReading>` listening
+  to `[controller, controller.quality]`. Tests in
+  `apps/gate_gui/test/home_latency_test.dart` (desktop and phone); guard
+  `tool/tests/test_gate_home_latency.py` (5 cases); workflow step
+  "Home latency readout". Commits `e77c58c` (feature), `94e84ff` (missing
+  import fix), `225e4dd` (version 1.0.80). Verify run 50574375241 passed after
+  the first verify run 50573392394 failed on the missing ListenableSelector
+  import.
+- Release: full build 50574829231 passed all four jobs. Artifacts: zip
+  30,035,862 B
+  `5b69a4fbe7c04b0c4f744b6d4e5ae8ae298e5dfdd6e47196db4e0bfcffc7e2ff`,
+  apk 20,982,812 B
+  `fc3886c3ac112b44265bc93a1f114229a1b5d642b2c3030ff048f2ae5319a5df`,
+  setup 21,366,035 B
+  `b80fc1ee5c3b38e0cf6ddc22cbef1ebe6473ba318c34a3a4d8962d9801655a21`,
+  latest.json 792 B
+  `6b0d961e230ac1800fa6ee26cea6b5c73dd552c7a77f920b4453fe78fc15957f`,
+  notes 3,386 B
+  `1973ab27a4137b79a46149eb1fbd055cffc22ea110ae51a10b13ff5aa199f29c`.
+  GitHub release 489682712 (v1.0.80) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50574829231` with backup
+  `/srv/gate-backups/gate-1.0.80-before-50574829231`. Public read-back
+  (`_release/gate-1.0.80/public-verification.txt`, 113 lines, 6,357 B):
+  manifest 1.0.80 with 2 artifacts, zip and apk HTTP 200 with server-side sha
+  matched the host, notes `/notes/1.0.80/` 3,386 B, pool 200 (507 servers,
+  commit `c7e8260f59e507a7dfbd92854e9b3130f35de953`, generated
+  2026-12-20T04:01:05.582Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Releases 1.0.46..1.0.79 stayed valid plus anchors 1.0.45, 1.0.36,
+  1.0.10; backups kept for 1.0.58..1.0.80.
+
 ## 1.0.79 - the save bar tooltip names Ctrl+S on desktop
 
 - `apps/gate_gui/lib/widgets/save_changes_bar.dart` now builds the primary
