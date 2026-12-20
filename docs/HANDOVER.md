@@ -1834,6 +1834,40 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.79 - the save bar tooltip names Ctrl+S on desktop
+
+- `apps/gate_gui/lib/widgets/save_changes_bar.dart` now builds the primary
+  save button from a single `saveText`, wraps it in
+  `Tooltip(message: '$saveText · ${modifier}S')` when
+  `desktopShortcutModifier` is set and no save is running (Windows/Linux
+  "Ctrl+S", macOS "⌘S"), leaving Android and TV with the plain button. Widget tests
+  in `apps/gate_gui/test/home_connect_shortcut_test.dart` cover the Windows
+  tooltip and the Android plain button; guard
+  `tool/tests/test_gate_home_shortcut.py` extended to 6 cases. Commit
+  `8ee7a0d` (feature), `b47f478` (version 1.0.79). Verify run 50564963413
+  passed.
+- Release: full build 50566654941 passed all four jobs (Android, Windows,
+  Regression, Collect). Artifacts: zip 30,031,127 B
+  `4db10a2f7e5f6f4e84271226d1158b129cc5dbfd16f892c3b2e0abaf1af36576`,
+  apk 20,981,228 B
+  `640196c2fc916eedae250cf8b0ab773e3dead5afc1492b68e9980ff5967ca1ac`,
+  setup 21,370,785 B
+  `c776c0670f3c78013c430bb54eb386e083d8abf762749b913fa8414c35263f10`,
+  latest.json 792 B
+  `a0dd7b7cdf48b7fec215ed8f5c207104e3aa2b3d730046a8dd35d1d58e5b6b99`,
+  notes 3,386 B
+  `9ea9cd958bb532815c533a8a0b93be4d9ddc7922c1331a66d9fb94a615cf29c5`.
+  GitHub release 489636068 (v1.0.79) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50566654941` with backup
+  `/srv/gate-backups/gate-1.0.79-before-50566654941`. Public read-back
+  (`_release/gate-1.0.79/public-verification.txt`, 110 lines): manifest 1.0.79
+  with 2 artifacts, zip and apk HTTP 200 with server-side sha matched the
+  host, notes `/notes/1.0.79/` 3,386 B, pool 200 (568 servers, commit
+  `f00643604650f0d3d7938a372171fbe097d7a4c2`, generated
+  2026-12-20T02:20:54.121Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Releases 1.0.46..1.0.78 stayed valid (all HTTP 200) plus anchors
+  1.0.45, 1.0.36, 1.0.10; backups kept for 1.0.58..1.0.79.
+
 ## 1.0.78 - the dial tooltip names the connect shortcut on desktop
 
 - `apps/gate_gui/lib/widgets/desktop_shortcuts.dart` gained
