@@ -441,7 +441,7 @@ class _Backdrop extends CustomPainter {
         Paint()
           ..color = dark
               ? GateColors.ember.withValues(alpha: 0.11 * strength)
-              : Color.lerp(Colors.white, const Color(0xFFFFE3CC), strength)!,
+              : Color.lerp(Colors.white, const Color(0xFFD3F3E2), strength)!,
       );
     }
   }
