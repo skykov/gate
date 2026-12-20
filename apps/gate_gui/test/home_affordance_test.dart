@@ -18,6 +18,9 @@ void main() {
       app.engineCapabilities = await engine.getCapabilities();
       await app.scenarios.refresh();
       await tester.pumpAndSettle();
+      // Let the scene refresh timer that network settings schedule fire.
+      await tester.pump(const Duration(milliseconds: 200));
+      await tester.pumpAndSettle();
 
       expect(
         find.descendant(
@@ -52,6 +55,9 @@ void main() {
       );
       app.engineCapabilities = await engine.getCapabilities();
       await app.scenarios.refresh();
+      await tester.pumpAndSettle();
+      // Let the scene refresh timer that network settings schedule fire.
+      await tester.pump(const Duration(milliseconds: 200));
       await tester.pumpAndSettle();
 
       expect(find.byKey(const ValueKey('home-active-account')), findsNothing);
