@@ -16,6 +16,7 @@ class HomeLatencyReadout(unittest.TestCase):
     def test_the_hero_reads_the_latest_available_round_trip(self) -> None:
         source = HERO.read_text(encoding="utf-8")
         self.assertIn("import '../../models/network_quality_models.dart';", source)
+        self.assertIn("import '../listenable_selector.dart';", source)
         self.assertIn("_LatencyReading _latencyReading(AppController app) {", source)
         self.assertIn("final metrics = app.quality.latest?.metrics;", source)
         self.assertIn("availableMetric(", source)
