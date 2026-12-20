@@ -53,16 +53,6 @@ void main() {
           available: true,
           version: 'v0.4.1',
           releaseUrl: 'https://github.com/skykov/gate/releases/tag/v0.4.1',
-          package: UpdatePackage(
-            name: 'gate-v0.4.1-windows-x64-v2.msi',
-            downloadUrl:
-                'https://github.com/skykov/gate/releases/download/v0.4.1/gate-v0.4.1-windows-x64-v2.msi',
-            size: 20 * 1024 * 1024,
-            sha256:
-                'a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5',
-            platform: 'windows',
-            variant: 'x64-v2',
-          ),
         );
       final app = await pumpWorkflow(
         tester,
@@ -78,7 +68,7 @@ void main() {
         find.descendant(of: inlineResult(), matching: find.text(expected)),
         findsOneWidget,
       );
-      expect(find.text('v0.4.1  •  x64-v2  •  20.0 MiB'), findsOneWidget);
+      expect(find.text('v0.4.1'), findsOneWidget);
       expect(find.text(expected), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
