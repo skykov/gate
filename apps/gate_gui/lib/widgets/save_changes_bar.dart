@@ -152,6 +152,9 @@ class SaveChangesBar extends StatelessWidget {
                               ],
                             ],
                           );
+                    final saveText = saving
+                        ? savingLabel ?? strings.get('saving_changes')
+                        : saveLabel ?? strings.get('save_changes');
                     final saveButton = FilledButton.icon(
                       key: saveButtonKey,
                       onPressed: onSaveEnabled,
@@ -161,17 +164,21 @@ class SaveChangesBar extends StatelessWidget {
                               child: CircularProgressIndicator(strokeWidth: 2),
                             )
                           : const Icon(LucideIcons.check, size: 18),
-                      label: Text(
-                        saving
-                            ? savingLabel ?? strings.get('saving_changes')
-                            : saveLabel ?? strings.get('save_changes'),
-                      ),
+                      label: Text(saveText),
                     );
+                    // Desktop hover names the chord that runs the same save.
+                    final String? modifier = desktopShortcutModifier;
+                    final saveControl = modifier == null || saving
+                        ? saveButton
+                        : Tooltip(
+                            message: '$saveText · ${modifier}S',
+                            child: saveButton,
+                          );
                     final save =
                         onReconnect == null &&
                             onRefresh == null &&
                             secondaryAction == null
-                        ? saveButton
+                        ? saveControl
                         : Wrap(
                             spacing: 8,
                             runSpacing: 8,
@@ -190,7 +197,7 @@ class SaveChangesBar extends StatelessWidget {
                                   ),
                                 ),
                               ?secondaryAction,
-                              saveButton,
+                              saveControl,
                             ],
                           );
                     Widget withActivity(Widget controls) => activity == null

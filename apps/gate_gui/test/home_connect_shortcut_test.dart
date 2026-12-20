@@ -9,6 +9,7 @@ import 'package:gate/screens/home_screen.dart';
 import 'package:gate/screens/shell_screen.dart';
 import 'package:gate/state/app_controller.dart';
 import 'package:gate/widgets/connection_ring.dart';
+import 'package:gate/widgets/save_changes_bar.dart';
 
 import 'app_test.dart' show FakeEngineClient;
 import 'ui_workflow_test.dart' show workflowHost;
@@ -119,6 +120,64 @@ void main() {
         ),
         <String>['Home', 'Profiles', 'Local proxy', 'Settings'],
       );
+      expect(
+        find.byWidgetPredicate(
+          (widget) =>
+              widget is Tooltip &&
+              (widget.message ?? '').contains('Ctrl+'),
+        ),
+        findsNothing,
+      );
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  testWidgets('the save bar tooltip names the apply shortcut on desktop', (
+    tester,
+  ) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.windows;
+    try {
+      final (app, _) = await _start(tester);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: GateTheme.light(),
+          home: Scaffold(
+            body: SaveChangesBar(
+              strings: app.strings,
+              dirty: true,
+              saving: false,
+              onSave: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final label = app.strings.get('save_changes');
+      expect(find.byTooltip('$label · Ctrl+S'), findsOneWidget);
+    } finally {
+      debugDefaultTargetPlatformOverride = null;
+    }
+  });
+
+  testWidgets('Android keeps a plain save button', (tester) async {
+    debugDefaultTargetPlatformOverride = TargetPlatform.android;
+    try {
+      final (app, _) = await _start(tester);
+      await tester.pumpWidget(
+        MaterialApp(
+          theme: GateTheme.light(),
+          home: Scaffold(
+            body: SaveChangesBar(
+              strings: app.strings,
+              dirty: true,
+              saving: false,
+              onSave: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
       expect(
         find.byWidgetPredicate(
           (widget) =>

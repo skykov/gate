@@ -62,6 +62,20 @@ class HomeConnectShortcut(unittest.TestCase):
         self.assertIn("LogicalKeyboardKey.controlLeft", source)
         self.assertIn("'Connect · Ctrl+Enter'", source)
 
+    def test_the_save_bar_tooltip_names_the_apply_shortcut(self) -> None:
+        source = (ROOT / "apps" / "gate_gui" / "lib" / "widgets" / "save_changes_bar.dart").read_text(encoding="utf-8")
+        self.assertIn("final saveText = saving", source)
+        self.assertIn("final String? modifier = desktopShortcutModifier;", source)
+        self.assertIn("final saveControl = modifier == null || saving", source)
+        self.assertIn("message: '$saveText · ${modifier}S',", source)
+        self.assertIn("? saveControl", source)
+        self.assertIn("?secondaryAction,\n                              saveControl,", source)
+        widget = TEST.read_text(encoding="utf-8")
+        self.assertIn("the save bar tooltip names the apply shortcut on desktop", widget)
+        self.assertIn("expect(find.byTooltip('$label · Ctrl+S'), findsOneWidget);", widget)
+        self.assertIn("Android keeps a plain save button", widget)
+        self.assertIn("package:gate/widgets/save_changes_bar.dart", widget)
+
     def test_ci_runs_the_test_and_the_guard(self) -> None:
         workflow = WORKFLOW.read_text(encoding="utf-8")
         self.assertIn("test/home_connect_shortcut_test.dart", workflow)
