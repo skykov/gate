@@ -1834,6 +1834,41 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.84 - the connect dial borrows the switched-on switch green
+
+- `apps/gate_gui/lib/core/gate_theme.dart` drops the separate `action` fill
+  (0xFF22B573) and points both `GateTokens._light` and `GateTokens._dark`
+  `actionFill` at `GateColors.toggleOn` (0xFF83E2BA), the exact green of a
+  switched-on switch track such as the local proxy SOCKS5 switch. The dark
+  ink `onAction` (0xFF06331A) stays and now reads at 9.06:1 on the dial; the
+  `toggleOn` doc notes it fills the Connect dial too.
+- `apps/gate_gui/test/connect_dial_color_test.dart` pins
+  `tokens.actionFill == GateColors.toggleOn` in both themes and adds a case
+  asserting the resolved selected switch track equals `tokens.actionFill`;
+  `tool/tests/test_gate_connect_dial_color.py` checks both `actionFill`
+  lines, the removed old fills and the new switch-track assertion. Commits
+  `c4ce0cb` (feature), `7cccebf` (version 1.0.84). Verify run 50617439511
+  passed.
+- Release: full build 50618037849 passed all four jobs (Render README artwork
+  skipped as before). Artifacts: zip 30,037,559 B
+  `502ea3522c1cafa036041dd805c6f21b90520930393a96b77812acd45b3dea60`,
+  apk 20,983,056 B
+  `44a5b150dd812dc82c0f1285efede783be5c0d1736b36a74f4e7e7e11a548cc2`,
+  setup 21,367,325 B
+  `a740387c7131111172f6e38cd676c6cceafb116ba35a86ffcda42c6446718012`,
+  latest.json 792 B
+  `f002dfd2e4f48d7ece0e35705e1bc869a5b5edbea6f3b8c9cce2520c9722f0f0`,
+  notes 3,386 B
+  `81a6ecceafd2dff850429f2e900991e60f28085a36ef1a12c3ed02ffee2c2456`.
+  GitHub release 489973874 (v1.0.84) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50618037849` with backup
+  `/srv/gate-backups/gate-1.0.84-before-50618037849`. Public read-back
+  (`_release/gate-1.0.84/public-verification.txt`, 125 lines): manifest
+  1.0.84 with 2 artifacts, zip and apk HTTP 200 with server-side sha matched
+  the host, notes `/notes/1.0.84/` 3,386 B, pool 200 (541 servers,
+  commit `99e17de2f007f1e895d53f1e50ba2f95bc9a2ace`, generated 2026-12-20T12:00:41.134Z), cn.dat 238,553 B,
+  gate-dist.service active and host files matched the declared sha.
+
 ## 1.0.83 - account rows that can be made active show a chevron
 
 - `apps/gate_gui/lib/screens/profiles_screen.dart` in `_ManagedAccountRow`
