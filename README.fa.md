@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/branding/gate-readme-banner-dark.png">
-    <img src="assets/branding/gate-readme-banner.png" alt="Gate — کلاینت غیررسمی سازگار با خدمات Cloudflare® WARP®" width="100%">
+    <img src="assets/branding/gate-readme-banner.png" alt="Gate — کلاینت بومی WARP با موتور MASQUE نوشته‌شده با Rust و خروج زنجیره‌ای" width="100%">
   </picture>
 </p>
 
@@ -24,18 +24,18 @@
 </p>
 
 <p align="center">
-  کلاینت غیررسمی سازگار با خدمات Cloudflare® WARP® برای Windows، macOS، Linux و Android / Android TV،<br>
-  با رابط بومی Flutter و موتور MASQUE نوشته‌شده با Rust.
+  Gate یک کلاینت مستقل Cloudflare® WARP® برای Windows، macOS، Linux و Android / Android TV است،<br>
+  ساخته‌شده بر موتور MASQUE با Rust و رابط Flutter، همراه با VPN سیستمی، پروکسی‌های محلی و خروج زنجیره‌ای.
 </p>
 
 <p align="center">
-  <a href="https://github.com/skykov/gate/releases/latest"><img alt="دانلود آخرین نسخه" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases/latest"><img alt="دانلود آخرین نسخه" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=0B8042"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/skykov/gate/releases"><img alt="مجموع دانلودها" src="https://img.shields.io/github/downloads/skykov/gate/total?color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases"><img alt="مجموع دانلودها" src="https://img.shields.io/github/downloads/skykov/gate/total?color=0B8042"></a>
   <img alt="سکوها: Windows، macOS، Linux، Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
-  <a href="LICENSE.md"><img alt="مجوز MIT" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
+  <a href="LICENSE.md"><img alt="مجوز MIT" src="https://img.shields.io/badge/license-MIT-0B8042.svg"></a>
 </p>
 
 
@@ -135,7 +135,7 @@ flowchart LR
   warp -.-> chain -.-> net
   gate -.->|"قاعده‌های مستقیم"| local -.-> net
 
-  classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
+  classDef brand fill:#0B8042,stroke:#0B8042,color:#ffffff
   class gate brand
 ```
 

@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/branding/gate-readme-banner-dark.png">
-    <img src="assets/branding/gate-readme-banner.png" alt="Gate — Cloudflare® WARP® 서비스와 호환되는 비공식 클라이언트" width="100%">
+    <img src="assets/branding/gate-readme-banner.png" alt="Gate — Rust MASQUE 엔진과 체인 출구를 갖춘 네이티브 WARP 클라이언트" width="100%">
   </picture>
 </p>
 
@@ -24,18 +24,18 @@
 </p>
 
 <p align="center">
-  Windows, macOS, Linux 및 Android / Android TV에서 Cloudflare® WARP® 서비스와 호환되는 비공식 클라이언트입니다.<br>
-  네이티브 Flutter 인터페이스와 Rust로 구현한 MASQUE 엔진으로 동작합니다.
+  Gate는 Windows, macOS, Linux, Android / Android TV를 위한 독립형 Cloudflare® WARP® 클라이언트입니다.<br>
+  Rust MASQUE 엔진과 네이티브 Flutter 인터페이스 위에 시스템 VPN, 로컬 프록시, 체인 출구를 제공합니다.
 </p>
 
 <p align="center">
-  <a href="https://github.com/skykov/gate/releases/latest"><img alt="최신 버전 다운로드" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases/latest"><img alt="최신 버전 다운로드" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=0B8042"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/skykov/gate/releases"><img alt="총 다운로드 수" src="https://img.shields.io/github/downloads/skykov/gate/total?color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases"><img alt="총 다운로드 수" src="https://img.shields.io/github/downloads/skykov/gate/total?color=0B8042"></a>
   <img alt="지원 플랫폼: Windows, macOS, Linux, Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
-  <a href="LICENSE.md"><img alt="MIT 라이선스" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
+  <a href="LICENSE.md"><img alt="MIT 라이선스" src="https://img.shields.io/badge/license-MIT-0B8042.svg"></a>
 </p>
 
 
@@ -135,7 +135,7 @@ flowchart LR
   warp -.-> chain -.-> net
   gate -.->|"직접 연결 규칙"| local -.-> net
 
-  classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
+  classDef brand fill:#0B8042,stroke:#0B8042,color:#ffffff
   class gate brand
 ```
 

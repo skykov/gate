@@ -485,7 +485,7 @@ class _Chip extends StatelessWidget {
   }
 }
 
-/// README banner: brand mark, wordmark and language-neutral output names.
+/// README banner: the Gate mark, wordmark and one line about what Gate adds.
 class _Banner extends StatelessWidget {
   const _Banner({required this.dark});
 
@@ -506,49 +506,48 @@ class _Banner extends StatelessWidget {
           ],
         ),
         child: Center(
-          child: Row(
+          child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              // 128 logical pixels at 2x is the bundled logo's native size.
-              const GateLogo(size: 128),
-              const SizedBox(width: 48),
-              Column(
+              Row(
                 mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
+                  const GateLogo(size: 76),
+                  const SizedBox(width: 24),
                   Text(
                     'Gate',
                     style: TextStyle(
                       fontFamily: GateFonts.display,
                       fontWeight: FontWeight.w700,
-                      fontSize: 84,
+                      fontSize: 64,
                       height: 1,
-                      letterSpacing: -1.5,
+                      letterSpacing: -1.2,
                       color: tokens.brand,
                     ),
                   ),
-                  const SizedBox(height: 20),
-                  const Row(
-                    children: [
-                      _Chip('VPN', fontSize: 15),
-                      SizedBox(width: 10),
-                      _Chip('SOCKS5', fontSize: 15),
-                      SizedBox(width: 10),
-                      _Chip('HTTP', fontSize: 15),
-                    ],
-                  ),
-                  const SizedBox(height: 16),
-                  Text(
-                    _platforms,
-                    style: TextStyle(
-                      fontFamily: GateFonts.body,
-                      fontWeight: FontWeight.w600,
-                      fontSize: 17,
-                      letterSpacing: 0.2,
-                      color: muted,
-                    ),
-                  ),
                 ],
+              ),
+              const SizedBox(height: 16),
+              Text(
+                'A native WARP client with a Rust MASQUE engine',
+                style: TextStyle(
+                  fontFamily: GateFonts.body,
+                  fontWeight: FontWeight.w700,
+                  fontSize: 21,
+                  height: 1.2,
+                  color: tokens.brand,
+                ),
+              ),
+              const SizedBox(height: 8),
+              Text(
+                'System VPN · local proxies · chain exits · $_platforms',
+                style: TextStyle(
+                  fontFamily: GateFonts.body,
+                  fontWeight: FontWeight.w500,
+                  fontSize: 15,
+                  letterSpacing: 0.1,
+                  color: muted,
+                ),
               ),
             ],
           ),
@@ -634,8 +633,7 @@ class _SocialPreview extends StatelessWidget {
                   ),
                   const SizedBox(height: 30),
                   Text(
-                    'Unofficial client compatible with '
-                    'Cloudflare® WARP® services',
+                    'A WARP client with a Rust MASQUE engine',
                     style: body(32, FontWeight.w700, scheme.onSurface),
                   ),
                   const SizedBox(height: 22),
@@ -644,9 +642,9 @@ class _SocialPreview extends StatelessWidget {
                     runSpacing: 10,
                     children: [
                       _Chip('System VPN', fontSize: 17),
-                      _Chip('SOCKS5', fontSize: 17),
-                      _Chip('HTTP proxy', fontSize: 17),
-                      _Chip('Chain proxy', fontSize: 17),
+                      _Chip('Local proxies', fontSize: 17),
+                      _Chip('Chain exits', fontSize: 17),
+                      _Chip('Scenes', fontSize: 17),
                     ],
                   ),
                   const SizedBox(height: 20),

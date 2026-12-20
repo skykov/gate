@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/branding/gate-readme-banner-dark.png">
-    <img src="assets/branding/gate-readme-banner.png" alt="Gate — неофициальный клиент, совместимый с сервисами Cloudflare® WARP®" width="100%">
+    <img src="assets/branding/gate-readme-banner.png" alt="Gate — нативный клиент WARP с движком MASQUE на Rust и цепочками выхода" width="100%">
   </picture>
 </p>
 
@@ -24,18 +24,18 @@
 </p>
 
 <p align="center">
-  Неофициальный клиент, совместимый с сервисами Cloudflare® WARP®, для Windows, macOS, Linux и Android / Android TV,<br>
-  с нативным интерфейсом Flutter и движком MASQUE на Rust.
+  Gate — независимый клиент Cloudflare® WARP® для Windows, macOS, Linux и Android / Android TV,<br>
+  построенный на движке MASQUE на Rust с интерфейсом Flutter, системным VPN, локальными прокси и цепочками выхода.
 </p>
 
 <p align="center">
-  <a href="https://github.com/skykov/gate/releases/latest"><img alt="Скачать последний выпуск" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases/latest"><img alt="Скачать последний выпуск" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=0B8042"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/skykov/gate/releases"><img alt="Всего загрузок" src="https://img.shields.io/github/downloads/skykov/gate/total?color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases"><img alt="Всего загрузок" src="https://img.shields.io/github/downloads/skykov/gate/total?color=0B8042"></a>
   <img alt="Платформы: Windows, macOS, Linux, Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
-  <a href="LICENSE.md"><img alt="Лицензия MIT" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
+  <a href="LICENSE.md"><img alt="Лицензия MIT" src="https://img.shields.io/badge/license-MIT-0B8042.svg"></a>
 </p>
 
 
@@ -135,7 +135,7 @@ flowchart LR
   warp -.-> chain -.-> net
   gate -.->|"Правила прямого доступа"| local -.-> net
 
-  classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
+  classDef brand fill:#0B8042,stroke:#0B8042,color:#ffffff
   class gate brand
 ```
 

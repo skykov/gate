@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/branding/gate-readme-banner-dark.png">
-    <img src="assets/branding/gate-readme-banner.png" alt="Gate — Unofficial client compatible with Cloudflare® WARP® services" width="100%">
+    <img src="assets/branding/gate-readme-banner.png" alt="Gate — a native WARP client with a Rust MASQUE engine and chain exits" width="100%">
   </picture>
 </p>
 
@@ -24,18 +24,18 @@
 </p>
 
 <p align="center">
-  An unofficial client compatible with Cloudflare® WARP® services for Windows, macOS, Linux and Android / Android TV,<br>
-  with a native Flutter interface and a Rust MASQUE engine.
+  Gate is an independent Cloudflare® WARP® client for Windows, macOS, Linux and Android / Android TV,<br>
+  built on a Rust MASQUE engine and a native Flutter interface, with system VPN, local proxies and chain exits.
 </p>
 
 <p align="center">
-  <a href="https://github.com/skykov/gate/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases/latest"><img alt="Download the latest release" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=0B8042"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/skykov/gate/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/skykov/gate/total?color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases"><img alt="Total downloads" src="https://img.shields.io/github/downloads/skykov/gate/total?color=0B8042"></a>
   <img alt="Platforms: Windows, macOS, Linux, Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
-  <a href="LICENSE.md"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
+  <a href="LICENSE.md"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-0B8042.svg"></a>
 </p>
 
 
@@ -135,7 +135,7 @@ flowchart LR
   warp -.-> chain -.-> net
   gate -.->|"DIRECT rules"| local -.-> net
 
-  classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
+  classDef brand fill:#0B8042,stroke:#0B8042,color:#ffffff
   class gate brand
 ```
 

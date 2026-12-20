@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/branding/gate-readme-banner-dark.png">
-    <img src="assets/branding/gate-readme-banner.png" alt="Gate — 相容 Cloudflare® WARP® 服務的非官方用戶端" width="100%">
+    <img src="assets/branding/gate-readme-banner.png" alt="Gate — 以 Rust MASQUE 引擎打造、具鏈式出口的原生 WARP 用戶端" width="100%">
   </picture>
 </p>
 
@@ -24,18 +24,18 @@
 </p>
 
 <p align="center">
-  相容 Cloudflare® WARP® 服務的非官方用戶端，支援 Windows、macOS、Linux 與 Android / Android TV，<br>
-  採用原生 Flutter 介面與 Rust MASQUE 引擎。
+  Gate 是一款獨立的 Cloudflare® WARP® 用戶端，支援 Windows、macOS、Linux 與 Android / Android TV，<br>
+  採用 Rust MASQUE 引擎與原生 Flutter 介面，內建系統 VPN、本機代理與鏈式出口。
 </p>
 
 <p align="center">
-  <a href="https://github.com/skykov/gate/releases/latest"><img alt="下載最新版本" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases/latest"><img alt="下載最新版本" src="https://img.shields.io/github/v/release/skykov/gate?style=for-the-badge&label=Download&color=0B8042"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/skykov/gate/releases"><img alt="總下載量" src="https://img.shields.io/github/downloads/skykov/gate/total?color=C2500C"></a>
+  <a href="https://github.com/skykov/gate/releases"><img alt="總下載量" src="https://img.shields.io/github/downloads/skykov/gate/total?color=0B8042"></a>
   <img alt="平台：Windows、macOS、Linux、Android" src="https://img.shields.io/badge/platforms-Windows%20%7C%20macOS%20%7C%20Linux%20%7C%20Android-555555">
-  <a href="LICENSE.md"><img alt="MIT 授權" src="https://img.shields.io/badge/license-MIT-C2500C.svg"></a>
+  <a href="LICENSE.md"><img alt="MIT 授權" src="https://img.shields.io/badge/license-MIT-0B8042.svg"></a>
 </p>
 
 
@@ -135,7 +135,7 @@ flowchart LR
   warp -.-> chain -.-> net
   gate -.->|"直連規則"| local -.-> net
 
-  classDef brand fill:#C2500C,stroke:#C2500C,color:#ffffff
+  classDef brand fill:#0B8042,stroke:#0B8042,color:#ffffff
   class gate brand
 ```
 

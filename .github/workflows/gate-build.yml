@@ -27,6 +27,7 @@ on:
           - windows
           - android
           - verify
+          - readme-assets
   push:
     tags:
       - "v*"
@@ -44,6 +45,7 @@ env:
 jobs:
   verify:
     name: Regression checks
+    if: ${{ inputs.only != 'readme-assets' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -172,7 +174,7 @@ jobs:
 
   windows:
     name: Windows x64
-    if: ${{ inputs.only != 'android' && inputs.only != 'verify' }}
+    if: ${{ inputs.only != 'android' && inputs.only != 'verify' && inputs.only != 'readme-assets' }}
     runs-on: windows-2025
     timeout-minutes: 240
     env:
@@ -395,7 +397,7 @@ jobs:
 
   android:
     name: Android arm64-v8a
-    if: ${{ inputs.only != 'windows' && inputs.only != 'verify' }}
+    if: ${{ inputs.only != 'windows' && inputs.only != 'verify' && inputs.only != 'readme-assets' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 240
     steps:
@@ -531,6 +533,61 @@ jobs:
             dist/gate-android.sha256
           if-no-files-found: error
           retention-days: 30
+
+  # Re-renders the README artwork from the current Gate interface on the same
+  # Linux font fixtures `tool/dev.sh readme-assets` uses. Dispatch with
+  # `only=readme-assets`, download the `gate-readme-assets` artifact, and commit
+  # the files it carries.
+  readme_assets:
+    name: Render README artwork
+    if: ${{ inputs.only == 'readme-assets' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Install pinned Flutter
+        run: |
+          git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          test "$(git -C "$RUNNER_TEMP/flutter" rev-parse HEAD)" = "$FLUTTER_COMMIT"
+          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+
+      - name: Render README artwork
+        working-directory: apps/gate_gui
+        env:
+          GATE_README_ASSETS: ${{ github.workspace }}
+          GATE_README_FRAMES: ${{ runner.temp }}/readme-frames
+        run: |
+          flutter --suppress-analytics pub get --enforce-lockfile
+          flutter --suppress-analytics test --no-pub --tags readme-assets test/readme_assets_test.dart
+
+      - name: Encode the connect animations
+        run: |
+          set -euo pipefail
+          for theme in light dark; do
+            suffix=""
+            if [ "$theme" = dark ]; then suffix="-dark"; fi
+            ffmpeg -hide_banner -loglevel error -y -framerate 15 \
+              -i "${RUNNER_TEMP}/readme-frames/connect-${theme}/frame_%04d.png" \
+              -vf "tpad=stop_mode=clone:stop_duration=2,split[a][b];[a]palettegen=max_colors=128:stats_mode=full[p];[b][p]paletteuse=dither=sierra2_4a" \
+              -loop 0 "assets/screenshots/gate-android-connect${suffix}.gif"
+          done
+
+      - name: Upload README artwork
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-readme-assets
+          path: |
+            assets/branding/gate-readme-banner.png
+            assets/branding/gate-readme-banner-dark.png
+            assets/branding/gate-social-preview.png
+            assets/screenshots/gate-*.png
+            assets/screenshots/gate-*.gif
+          if-no-files-found: error
+          retention-days: 14
 
   # One place to grab both artefacts, and the exact shape the self-hosted
   # `latest.json` expects (see tool/gate_publish.py).
