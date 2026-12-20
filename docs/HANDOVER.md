@@ -1834,6 +1834,40 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.83 - account rows that can be made active show a chevron
+
+- `apps/gate_gui/lib/screens/profiles_screen.dart` in `_ManagedAccountRow`
+  adds, before the row menu and only when `!selected`, `const SizedBox(width:
+  GateSpace.xs)`, `ExcludeSemantics(child: Icon(LucideIcons.chevronRightDir,
+  size: 16, color: theme.colorScheme.onSurfaceVariant))` so rows that switch
+  the active account on tap read as openers; the selected row stays plain.
+  New `apps/gate_gui/test/profile_row_chevron_test.dart` (checks the arrow
+  sits inside `profile-activate-work` and that the accounts page shows one
+  arrow in total; settles the 150 ms scene refresh timer before finishing);
+  guard `tool/tests/test_gate_profile_row_chevron.py` (3 cases); workflow step
+  "Profile row chevron" plus `test/profile_row_chevron_test.dart` in the
+  Flutter test list. Commits `cadb904` (feature), `bf293a1` (version 1.0.83).
+  Verify run 50602692312 passed (the only try after the guard landed).
+- Release: full build 50603328244 passed all four jobs (Render README artwork
+  skipped as before). Artifacts: zip 30,034,212 B
+  `5d29360b7a5e0ad753ea776c8e39df647c3faef1b8f4bac681ebfdc38d5e294e`,
+  apk 20,983,036 B
+  `48c86927175e3e1a012b54e202d0eef5d9cf6e4a4bdcaf05b72a93e59fd2f521`,
+  setup 21,368,081 B
+  `1fddec4b61d7f0fec03ca74b530e0eda9d1b98efd248e85b8ff8a68440186659`,
+  latest.json 792 B
+  `83bfcee9da516db0df6e78142ce046df3d2049c37b177aa1b9851752445de366`,
+  notes 3,386 B
+  `050462635ed3d1d687cf9458c304cdb240777217100976a48af02988002231e4`.
+  GitHub release 489866997 (v1.0.83) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50603328244` with backup
+  `/srv/gate-backups/gate-1.0.83-before-50603328244`. Public read-back
+  (`_release/gate-1.0.83/public-verification.txt`, 122 lines): manifest
+  1.0.83 with 2 artifacts, zip and apk HTTP 200 with server-side sha matched
+  the host, notes `/notes/1.0.83/` 3,386 B, pool 200 (539 servers,
+  commit `929aa16581b721de785ea894a4de931548f83001`, generated 2026-12-20T09:20:25.194Z), cn.dat 238,553 B,
+  gate-dist.service active and host files matched the declared sha.
+
 ## 1.0.82 - Home marks its clickable readouts with chevrons
 
 - `apps/gate_gui/lib/widgets/home/home_hero.dart` `_AccountEyebrow` adds a
