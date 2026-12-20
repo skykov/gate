@@ -564,6 +564,9 @@ jobs:
           flutter --suppress-analytics pub get --enforce-lockfile
           flutter --suppress-analytics test --no-pub --tags readme-assets test/readme_assets_test.dart
 
+      - name: Install ffmpeg
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
       - name: Encode the connect animations
         run: |
           set -euo pipefail
