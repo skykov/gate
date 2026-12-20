@@ -1834,6 +1834,41 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.78 - the dial tooltip names the connect shortcut on desktop
+
+- `apps/gate_gui/lib/widgets/desktop_shortcuts.dart` gained
+  `String? get desktopShortcutModifier` (null on touch platforms, "Ctrl+" on
+  Windows and Linux, "⌘" on macOS). `apps/gate_gui/lib/screens/shell_screen.dart`
+  now uses it for the rail tooltip prefix, and
+  `apps/gate_gui/lib/widgets/connection_ring.dart` wraps the dial in a
+  `Tooltip(message: '${widget.label} · ${modifier}Enter')` on desktops (the
+  label stays "Connect"/"Disconnect" while Android and TV keep no tooltip).
+  `apps/gate_gui/test/home_connect_shortcut_test.dart` asserts the tooltip
+  text "Connect · Ctrl+Enter" on Windows; guard `tool/tests/test_gate_home_shortcut.py`
+  extended to 5 cases. Commit `941cef7` (feature), `a8e207a` (version 1.0.78).
+  Verify run 50563483433 passed.
+- Release: full build 50563817496 passed all four jobs (Android, Windows,
+  Regression, Collect). Artifacts: zip 30,033,665 B
+  `db7e0c91f9346b66238402dd73e124b90bdad64dd0408e15ae0befeaa7e260ac`,
+  apk 20,981,260 B
+  `edf39fea88ccf80e6d67499102b85547edb837bf9cbbf3eb0ab6f900f19934e6`,
+  setup 21,367,825 B
+  `e788b11a03597bb8c6e1711e9957b8195fb27719a5e50b13681f2fbc5e806dfe`,
+  latest.json 792 B
+  `985befd1e8275580acd5de53604b90d37a515979cf1890b5758c60bee44dd6b8`,
+  notes 3,386 B
+  `d560f6fdbc476de2ae5ec885319a1732db5be7e4f79f1a0424466ddb0f24802c`.
+  GitHub release 489626445 (v1.0.78) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50563817496` with backup
+  `/srv/gate-backups/gate-1.0.78-before-50563817496`. Public read-back
+  (`_release/gate-1.0.78/public-verification.txt`, 107 lines): manifest 1.0.78
+  with 2 artifacts, zip and apk HTTP 200 with server-side sha matched the
+  host, notes `/notes/1.0.78/` 3,386 B, pool 200 (567 servers, commit
+  `40383558552ce5fa5f8a7783bcd5a7417d65c3c8`, generated
+  2026-12-20T02:11:11.089Z), `/geo/cn.dat` 238,553 B, gate-dist.service
+  active. Releases 1.0.46..1.0.77 stayed valid (all HTTP 200) plus anchors
+  1.0.45, 1.0.36, 1.0.10; backups kept for 1.0.58..1.0.78.
+
 ## 1.0.77 - Ctrl+Enter on Home flips the connection, and the rail tooltips name their shortcuts
 
 - `apps/gate_gui/lib/widgets/home/home_hero.dart` now wraps the hero in
