@@ -518,6 +518,18 @@ class _ShellScreenState extends State<ShellScreen> {
           strings.get('proxy'),
           strings.get('settings'),
         ];
+        // Desktop tooltips name the shortcut the rail already listens for.
+        final shortcutPrefix = desktopShortcutsSupported
+            ? (Theme.of(context).platform == TargetPlatform.macOS
+                  ? '⌘'
+                  : 'Ctrl+')
+            : null;
+        final tips = <String>[
+          for (var index = 0; index < fullLabels.length; index++)
+            shortcutPrefix == null || index >= _sectionKeys.length
+                ? fullLabels[index]
+                : '${fullLabels[index]} · $shortcutPrefix${index + 1}',
+        ];
         final pages = <Widget>[
           // Home subscribes per block, so it takes the controller directly.
           HomeScreen(
@@ -649,18 +661,18 @@ class _ShellScreenState extends State<ShellScreen> {
                                 labels.length,
                                 (index) => NavigationRailDestination(
                                   icon: Tooltip(
-                                    message: fullLabels[index],
+                                    message: tips[index],
                                     excludeFromSemantics: true,
                                     child: Icon(_icons[sections[index]]),
                                   ),
                                   selectedIcon: Tooltip(
-                                    message: fullLabels[index],
+                                    message: tips[index],
                                     excludeFromSemantics: true,
                                     child: Icon(_icons[sections[index]]),
                                   ),
                                   label: Tooltip(
                                     key: _destinationKeys[sections[index]],
-                                    message: fullLabels[index],
+                                    message: tips[index],
                                     excludeFromSemantics: true,
                                     child: Text(labels[index]),
                                   ),

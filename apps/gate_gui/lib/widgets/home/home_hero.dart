@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/app_strings.dart';
@@ -12,6 +13,7 @@ import '../common.dart';
 import '../connection_ring.dart';
 import '../controller_selector.dart';
 import '../country_flag.dart';
+import '../desktop_shortcuts.dart';
 import '../live_duration.dart';
 import '../profile_identity_dialog.dart';
 import '../setup_handoff.dart';
@@ -93,7 +95,11 @@ class HomeConnectionHero extends StatelessWidget {
     controller: controller,
     active: (controller) => controller.section == AppSection.home,
     selector: _heroView,
-    builder: (context, view) => _buildHero(context, view),
+    builder: (context, view) => PageShortcut(
+      activator: primaryDesktopShortcut(LogicalKeyboardKey.enter),
+      onInvoke: _activate(context, view),
+      child: _buildHero(context, view),
+    ),
   );
 
   Widget _buildHero(BuildContext context, _HeroView view) {
@@ -145,13 +151,7 @@ class HomeConnectionHero extends StatelessWidget {
         semanticLabel: '${strings.get('connection_status')}: $status',
         size: size,
         compactControl: compact,
-        onPressed: !canAct
-            ? null
-            : pendingStart || retryCleanup
-            ? controller.disconnect
-            : primaryRetry
-            ? controller.retry
-            : () => _connectOrRepairIdentity(context),
+        onPressed: _activate(context, view),
       ),
     );
     final headline = _StatusHeadline(
@@ -274,6 +274,20 @@ class HomeConnectionHero extends StatelessWidget {
         ],
       ],
     );
+  }
+
+  /// What the dial does when pressed; Ctrl+Enter on Home runs the same move.
+  VoidCallback? _activate(BuildContext context, _HeroView view) {
+    if (!view.canAct) return null;
+    final pendingStart = view.pendingConnectionStart;
+    final error = view.phase == ConnectionPhase.error && !pendingStart;
+    final recoveryBlocked =
+        error && view.errorCode == 'WINDOWS_RECOVERY_BLOCKED';
+    final primaryRetry = error && !recoveryBlocked && view.identityReady;
+    final retryCleanup = error && view.needsDisconnectCleanup;
+    if (pendingStart || retryCleanup) return controller.disconnect;
+    if (primaryRetry) return controller.retry;
+    return () => _connectOrRepairIdentity(context);
   }
 
   Future<void> _connectOrRepairIdentity(BuildContext context) async {
