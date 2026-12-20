@@ -18,6 +18,8 @@
 *.icns binary
 *.zip binary
 *.pdf binary
+*.ttf binary
+*.otf binary
 
 # Preserve upstream BoringSSL whitespace verbatim. Its generated assembly,
 # historical licenses, and patch fixtures intentionally contain whitespace
