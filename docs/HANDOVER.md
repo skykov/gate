@@ -1834,6 +1834,46 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.81 - a manual update check reports inside the update card
+
+- `apps/gate_gui/lib/state/app_controller.dart` adds `String? updateCheckSummary;`
+  (cleared at the start and end of every update check) and `apps/gate_gui/lib/
+  screens/settings_screen.dart` renders the outcome inside `_UpdateActions` as
+  `ValueKey('update-check-result')` while the top banner is skipped for that
+  same text; `apps/gate_gui/lib/screens/settings_screen.dart` imports are sorted
+  (`gate_dialog.dart` before the linux/macos service sections). Tests in
+  `apps/gate_gui/test/settings_update_result_test.dart` (up to date, available
+  release, failed check); guard `tool/tests/test_gate_update_result.py`
+  (4 cases); workflow step "Update check result" plus
+  `test/settings_update_result_test.dart` in the Flutter test list and
+  `lib/screens/settings_screen.dart` in the analyze list. Commits `f5fc96f`
+  (feature), `a1c8472` (test keeps the available case off cached package IO),
+  `c1e5c27` (sorted settings imports), `6ea0cf9` (version 1.0.81). Verify runs
+  50592592001 and 50593218837 failed first (available test waited on real
+  `cachedPackage` file IO inside FakeAsync; then `directives_ordering` info at
+  settings_screen.dart:13); run 50593948901 passed.
+- Release: full build 50596583984 passed all four jobs (Render README artwork
+  skipped as before). Artifacts: zip 30,037,434 B
+  `182c25f7792983cc57083c1fd58b0f0a4da1d9697131c5782c694db0685cd3d3`,
+  apk 20,983,328 B
+  `6c86a90d26520aeb0a1f48491d395c36612c9a0ce144d087406378e6d74b5cf5`,
+  setup 21,369,036 B
+  `4c55651d968524d7d3947c2cb44cbcdc6f6f4f8ddd321ea07f9f6ec2a19f5273`,
+  latest.json 792 B
+  `5dd90837bbe9d81ccd463fe5c1a8aba3fd444fac0141b6d6d278dd33b4644bce`,
+  notes 3,386 B
+  `c4b8976ab04f44cd7491814c1252499289d7c65a51def27631870b663d9354d9`.
+  GitHub release 489814955 (v1.0.81) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50596583984` with backup
+  `/srv/gate-backups/gate-1.0.81-before-50596583984`. Public read-back
+  (`_release/gate-1.0.81/public-verification.txt`, 116 lines): manifest 1.0.81
+  with 2 artifacts, zip and apk HTTP 200 with server-side sha matched the
+  host, notes `/notes/1.0.81/` 3,386 B, pool 200 (542 servers, commit
+  `b32c432c62eb8fdd976a2a02182516d253661a18`, generated
+  2026-12-20T08:00:44.925Z), gate-dist.service active. Releases 1.0.46..1.0.80
+  stayed valid plus anchors 1.0.45, 1.0.36, 1.0.10; backups kept for
+  1.0.58..1.0.81.
+
 ## 1.0.80 - Home shows the session round-trip time
 
 - `apps/gate_gui/lib/widgets/home/home_hero.dart` imports
