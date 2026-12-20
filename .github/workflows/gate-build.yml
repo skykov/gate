@@ -111,6 +111,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_home_shortcut
       - name: Home latency readout
         run: python3 -m unittest tool.tests.test_gate_home_latency
+      - name: Update check result
+        run: python3 -m unittest tool.tests.test_gate_update_result
       - name: Localised strings
         run: python3 -m unittest tool.tests.test_l10n_duplicate_words
       - name: Localised keys resolve
@@ -150,13 +152,15 @@ jobs:
             test/recents_visibility_test.dart test/bypass_settings_test.dart \
             test/diagnostic_conclusion_test.dart test/backup_test.dart \
             test/user_guide_test.dart test/connect_dial_color_test.dart \
-            test/home_connect_shortcut_test.dart test/home_latency_test.dart
+            test/home_connect_shortcut_test.dart test/home_latency_test.dart \
+            test/settings_update_result_test.dart
           flutter --suppress-analytics analyze --no-pub \
             lib/services/vpn_gate_live_probe.dart lib/widgets/vpn_gate_server_row.dart \
             lib/screens/vpn_gate_chain_editor.dart lib/models/vpngate_models.dart \
             lib/core/l10n/gate_live.dart lib/core/app_strings.dart \
             lib/screens/user_guide_screen.dart lib/services/update_downloader.dart \
             lib/core/gui_log.dart lib/core/windows_paths.dart lib/state/app_controller.dart \
+            lib/screens/settings_screen.dart \
             lib/core/user_facing_errors.dart lib/core/scenario_errors.dart \
             lib/core/diagnostic_facts.dart \
             lib/core/diagnostic_reasoner.dart lib/widgets/diagnostics/diagnostic_verdict_panel.dart \

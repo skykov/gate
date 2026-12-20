@@ -925,6 +925,9 @@ class AppController extends ChangeNotifier {
   int updateDownloadedBytes = 0;
   int updateTotalBytes = 0;
   String? updateError;
+  /// The outcome of the last manual update check, so the update card can
+  /// report it next to the button that started it.
+  String? updateCheckSummary;
   String? downloadedUpdatePath;
   GeoRulesList geoRules = const GeoRulesList();
   GeoRulesProgress? geoProgress;
@@ -3281,6 +3284,7 @@ class AppController extends ChangeNotifier {
           updateDownloadedBytes = 0;
           updateTotalBytes = 0;
           updateError = null;
+          updateCheckSummary = null;
           downloadedUpdatePath = null;
           _updateCancellation = null;
           perAppProxy = const PerAppProxySettings();
@@ -3330,6 +3334,7 @@ class AppController extends ChangeNotifier {
     final generation = ++_updateOperationGeneration;
     updatePhase = UpdateOperationPhase.checking;
     updateError = null;
+    updateCheckSummary = null;
     // A manual check owns the outcome: clear the notice an earlier check (or
     // another action) left, so a stale "already up to date" cannot sit above
     // a check that just failed.
@@ -3395,6 +3400,7 @@ class AppController extends ChangeNotifier {
     lastNotice = checked.available
         ? '${strings.get('update_available')} ${checked.version ?? ''}'.trim()
         : strings.get('already_latest');
+    updateCheckSummary = lastNotice;
     _notifyListeners();
   }
 

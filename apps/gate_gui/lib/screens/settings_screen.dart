@@ -78,7 +78,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                   ),
           ),
           BannerSlot(
-            child: controller.visibleNotice == null
+            child:
+                controller.visibleNotice == null ||
+                    controller.visibleNotice == controller.updateCheckSummary
                 ? null
                 : WarningBanner(
                     title: strings.get('notice'),
@@ -565,6 +567,30 @@ class _UpdateActions extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
+        ],
+        if (controller.updateCheckSummary case final summary?) ...<Widget>[
+          Row(
+            key: const ValueKey('update-check-result'),
+            children: <Widget>[
+              Icon(
+                update?.available == true
+                    ? LucideIcons.packageCheck
+                    : LucideIcons.circleCheck,
+                size: 16,
+                color: Theme.of(context).colorScheme.primary,
+              ),
+              const SizedBox(width: 6),
+              Expanded(
+                child: Text(
+                  summary,
+                  style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                ),
+              ),
+            ],
+          ),
+          const SizedBox(height: 12),
         ],
         if (showProgress) ...<Widget>[
           Semantics(
