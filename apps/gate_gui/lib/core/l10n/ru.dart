@@ -33,7 +33,7 @@ const Map<String, String> kRuCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'Сбой DNS-запроса L4',
   'window_minimize': 'Свернуть',
   'window_maximize': 'Развернуть',
-  'window_restore': 'Восстановить размер окна',
+  'window_restore': 'Восстановить окно',
   'window_close': 'Закрыть',
   'tray_open': 'Открыть Gate',
   'tray_connect_profile': 'Подключить текущий аккаунт',

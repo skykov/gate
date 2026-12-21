@@ -33,7 +33,7 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'การสอบถาม DNS ของ L4 ล้มเหลว',
   'window_minimize': 'ย่อเล็กสุด',
   'window_maximize': 'ขยายใหญ่สุด',
-  'window_restore': 'คืนขนาดหน้าต่าง',
+  'window_restore': 'คืนค่าหน้าต่าง',
   'window_close': 'ปิด',
   'tray_open': 'เปิด Gate',
   'tray_connect_profile': 'เชื่อมต่อบัญชีปัจจุบัน',

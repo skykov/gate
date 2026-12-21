@@ -36,7 +36,7 @@ const Map<String, String> kItCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'Query DNS L4 non riuscita',
   'window_minimize': 'Riduci a icona',
   'window_maximize': 'Ingrandisci',
-  'window_restore': 'Ripristina dimensioni della finestra',
+  'window_restore': 'Ripristina finestra',
   'window_close': 'Chiudi',
   'tray_open': 'Apri Gate',
   'tray_connect_profile': 'Connetti l’account attuale',

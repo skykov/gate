@@ -33,7 +33,7 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'L4 DNS 쿼리 실패',
   'window_minimize': '최소화',
   'window_maximize': '최대화',
-  'window_restore': '창 크기 복원',
+  'window_restore': '창 복원',
   'window_close': '닫기',
   'tray_open': 'Gate 열기',
   'tray_connect_profile': '현재 계정 연결',

@@ -33,7 +33,7 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'فشل استعلام DNS عبر L4',
   'window_minimize': 'تصغير',
   'window_maximize': 'تكبير',
-  'window_restore': 'استعادة الحجم',
+  'window_restore': 'استعادة النافذة',
   'window_close': 'إغلاق',
   'tray_open': 'فتح Gate',
   'tray_connect_profile': 'توصيل الحساب الحالي',

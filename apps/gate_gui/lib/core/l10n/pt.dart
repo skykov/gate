@@ -34,7 +34,7 @@ const Map<String, String> kPtCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'Falha na consulta DNS L4',
   'window_minimize': 'Minimizar',
   'window_maximize': 'Maximizar',
-  'window_restore': 'Restaurar tamanho da janela',
+  'window_restore': 'Restaurar janela',
   'window_close': 'Fechar',
   'tray_open': 'Abrir o Gate',
   'tray_connect_profile': 'Conectar a conta atual',

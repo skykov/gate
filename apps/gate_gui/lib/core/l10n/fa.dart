@@ -34,7 +34,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'پرس‌وجوی DNS در L4 ناموفق بود',
   'window_minimize': 'کوچک‌کردن',
   'window_maximize': 'بزرگ‌کردن',
-  'window_restore': 'بازگرداندن اندازهٔ پنجره',
+  'window_restore': 'بازگرداندن پنجره',
   'window_close': 'بستن',
   'tray_open': 'باز کردن Gate',
   'tray_connect_profile': 'اتصال حساب فعلی',

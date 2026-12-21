@@ -33,7 +33,7 @@ const Map<String, String> kUkCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'Помилка DNS-запиту L4',
   'window_minimize': 'Згорнути',
   'window_maximize': 'Розгорнути',
-  'window_restore': 'Відновити розмір вікна',
+  'window_restore': 'Відновити вікно',
   'window_close': 'Закрити',
   'tray_open': 'Відкрити Gate',
   'tray_connect_profile': 'Зʼєднати поточний обліковий запис',

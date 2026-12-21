@@ -33,7 +33,7 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'Kueri DNS L4 gagal',
   'window_minimize': 'Perkecil',
   'window_maximize': 'Perbesar',
-  'window_restore': 'Pulihkan ukuran jendela',
+  'window_restore': 'Pulihkan jendela',
   'window_close': 'Tutup',
   'tray_open': 'Buka Gate',
   'tray_connect_profile': 'Sambungkan akun saat ini',

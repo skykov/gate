@@ -35,7 +35,7 @@ const Map<String, String> kDeCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'L4-DNS-Abfrage fehlgeschlagen',
   'window_minimize': 'Minimieren',
   'window_maximize': 'Maximieren',
-  'window_restore': 'Fenstergröße wiederherstellen',
+  'window_restore': 'Fenster wiederherstellen',
   'window_close': 'Schließen',
   'tray_open': 'Gate öffnen',
   'tray_connect_profile': 'Aktuelles Konto verbinden',

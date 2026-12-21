@@ -33,7 +33,7 @@ const Map<String, String> kPlCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'Zapytanie DNS L4 nie powiodło się',
   'window_minimize': 'Minimalizuj',
   'window_maximize': 'Maksymalizuj',
-  'window_restore': 'Przywróć rozmiar okna',
+  'window_restore': 'Przywróć okno',
   'window_close': 'Zamknij',
   'tray_open': 'Otwórz Gate',
   'tray_connect_profile': 'Połącz bieżące konto',

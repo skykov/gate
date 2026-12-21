@@ -32,7 +32,7 @@ const Map<String, String> kZhHkCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'L4 DNS 查詢失敗',
   'window_minimize': '最小化',
   'window_maximize': '最大化',
-  'window_restore': '還原視窗大小',
+  'window_restore': '還原視窗',
   'window_close': '關閉',
   'tray_open': '開啟 Gate',
   'tray_connect_profile': '連線目前帳戶',

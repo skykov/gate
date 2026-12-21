@@ -34,7 +34,7 @@ const Map<String, String> kTrCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'L4 DNS sorgusu başarısız',
   'window_minimize': 'Küçült',
   'window_maximize': 'Ekranı kapla',
-  'window_restore': 'Pencere boyutunu geri yükle',
+  'window_restore': 'Pencereyi geri yükle',
   'window_close': 'Kapat',
   'tray_open': 'Gate’yi aç',
   'tray_connect_profile': 'Geçerli hesabı bağla',

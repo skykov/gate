@@ -32,7 +32,7 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'L4 DNS 查询失败',
   'window_minimize': '最小化',
   'window_maximize': '最大化',
-  'window_restore': '恢复窗口大小',
+  'window_restore': '还原窗口',
   'window_close': '关闭窗口',
   'tray_open': '打开 Gate',
   'tray_connect_profile': '连接当前账号',

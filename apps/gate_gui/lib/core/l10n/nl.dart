@@ -34,7 +34,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'L4-DNS-query mislukt',
   'window_minimize': 'Minimaliseren',
   'window_maximize': 'Maximaliseren',
-  'window_restore': 'Venstergrootte herstellen',
+  'window_restore': 'Venster herstellen',
   'window_close': 'Sluiten',
   'tray_open': 'Gate openen',
   'tray_connect_profile': 'Huidig account verbinden',

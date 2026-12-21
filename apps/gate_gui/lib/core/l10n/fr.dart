@@ -36,7 +36,7 @@ const Map<String, String> kFrCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'Échec de la requête DNS L4',
   'window_minimize': 'Réduire',
   'window_maximize': 'Agrandir',
-  'window_restore': 'Restaurer la taille de la fenêtre',
+  'window_restore': 'Restaurer la fenêtre',
   'window_close': 'Fermer',
   'tray_open': 'Ouvrir Gate',
   'tray_connect_profile': 'Connecter le compte actuel',

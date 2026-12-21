@@ -35,7 +35,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'Consulta DNS L4 fallida',
   'window_minimize': 'Minimizar',
   'window_maximize': 'Maximizar',
-  'window_restore': 'Restaurar tamaño de ventana',
+  'window_restore': 'Restaurar ventana',
   'window_close': 'Cerrar',
   'tray_open': 'Abrir Gate',
   'tray_connect_profile': 'Conectar la cuenta actual',

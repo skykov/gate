@@ -33,7 +33,7 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'L4 DNS クエリが失敗しました',
   'window_minimize': '最小化',
   'window_maximize': '最大化',
-  'window_restore': 'ウィンドウサイズを元に戻す',
+  'window_restore': 'ウィンドウを元に戻す',
   'window_close': '閉じる',
   'tray_open': 'Gate を開く',
   'tray_connect_profile': '現在のアカウントに接続',

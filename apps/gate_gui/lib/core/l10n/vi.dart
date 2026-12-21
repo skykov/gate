@@ -33,7 +33,7 @@ const Map<String, String> kViCatalog = <String, String>{
   'diag_fail_L4_DNS_FAILED': 'Truy vấn DNS L4 thất bại',
   'window_minimize': 'Thu nhỏ',
   'window_maximize': 'Phóng to',
-  'window_restore': 'Khôi phục kích thước cửa sổ',
+  'window_restore': 'Khôi phục cửa sổ',
   'window_close': 'Đóng',
   'tray_open': 'Mở Gate',
   'tray_connect_profile': 'Kết nối tài khoản hiện tại',
