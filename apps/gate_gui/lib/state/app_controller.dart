@@ -4176,6 +4176,10 @@ class AppController extends ChangeNotifier {
     List<String>? changedFields,
   }) async {
     if (!profileWritesAllowed || updated.id != activeProfileId) return false;
+    // Capture the data generation before any await below: a capability check
+    // or rule preparation can yield while the user switches account or data
+    // is cleared, and the stale edit must not reach the engine afterwards.
+    final generation = _dataGeneration;
     if (identityStatus(updated.id).provider == IdentityProvider.zeroTrust &&
         (changedFields ?? networkSettingsChangedFields(activeProfile, updated))
             .any(
@@ -4244,21 +4248,21 @@ class AppController extends ChangeNotifier {
     }
     final fields =
         changedFields ?? networkSettingsChangedFields(activeProfile, updated);
-    final generation = _dataGeneration;
     if (fields.contains('routing') &&
         updated.routing.adsEnabled &&
         supportsLiveAds) {
       await updateAdsRules(prepare: true);
-      if (_disposed ||
-          _clearing ||
-          generation != _dataGeneration ||
-          updated.id != activeProfileId) {
-        return false;
-      }
     }
     // Capability checks and rule preparation may have awaited while Quit
-    // closed admission. No prepared save may enter the queue after its drain.
-    if (!profileWritesAllowed) return false;
+    // closed admission, the active account changed, or the data was cleared.
+    // No prepared save may enter the queue after any of those.
+    if (!profileWritesAllowed ||
+        _disposed ||
+        _clearing ||
+        generation != _dataGeneration ||
+        updated.id != activeProfileId) {
+      return false;
+    }
     final saved = await networkSettings.save(updated, fields);
     if (saved && !_disposed && generation == _dataGeneration) {
       if (activeProfile.routing.adsEnabled) {
