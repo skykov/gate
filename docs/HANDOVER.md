@@ -1834,6 +1834,45 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.85 - the chained VPN Gate handshake gets a bounded grace window
+
+- `crates/gate-transport/src/vpngate.rs` replaces the bare
+  `underlay_grace: Option<Instant>` with an `UnderlayGrace` deadline that is
+  opened once by the first non-connected underlay report after a session is
+  established and never pushed out by later reports. While the window is
+  open the driver keeps publishing CONNECTED with packet admission withheld
+  instead of tearing the tunnel down, and `event(..., underlay_held)` keeps
+  the session alive through events observed inside the window. When the
+  12-second deadline expires the actor closes the window, calls
+  `reconnecting()`, shuts the connection down and reports
+  `transport_failed`, so a persistently broken underlay still fails closed.
+- `tool/tests/test_gate_vpngate_underlay.py` gains cases covering the
+  single-open deadline and the CONNECTED hold; `.github/workflows/gate-build.yml`
+  adds a `VPN Gate underlay grace tests` step to the Windows job
+  (`cargo +1.97.1 test --locked --release -p gate-transport --lib
+  vpngate::tests::underlay_grace --target x86_64-pc-windows-msvc`) so a
+  regression fails the build in minutes. Commit `9a0b0c7` (feature),
+  `de7ecef` (version 1.0.85). Verify run 50905907727 passed.
+- Release: full build 50906776006 passed all four jobs (Render README artwork
+  skipped as before). Artifacts: zip 30,035,126 B
+  `8b07f3783438cfc32c3e5fd7d67c524d2da3b7cf390ac275b93e734123721a6d`,
+  apk 20,983,084 B
+  `3b9f6486cc6626a149bbf321a80454147136f4f113bed2a14a5b3a5ab6e092d5`,
+  setup 21,365,636 B
+  `abbf8c381cfdf89f3d8c9e8dfe20b407e0215187cd4edb5ed8df0fe58e19092b`,
+  latest.json 792 B
+  `f087fb7f17838841b2508334494b1ec28d667c4b9b3371a6d100fffe626acf93`,
+  notes 3,386 B
+  `887d57eb38e14851a39a6ff1dffa42b165daa42be3f1a0a07b35890de73c138d`.
+  GitHub release 491952517 (v1.0.85) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50906776006` with backup
+  `/srv/gate-backups/gate-1.0.85-before-50906776006`. Public read-back
+  (`_release/gate-1.0.85/public-verification.txt`, 128 lines): manifest
+  1.0.85 with 2 artifacts, zip and apk HTTP 200 with server-side sha matched
+  the host, notes `/notes/1.0.85/` 3,386 B, pool 200 (675 servers,
+  commit `d98533364f64f52b9f17751dc194c19f7f41fccb`, generated 2026-12-21T23:00:37.989Z), cn.dat 238,553 B,
+  gate-dist.service active and host files matched the declared sha.
+
 ## 1.0.84 - the connect dial borrows the switched-on switch green
 
 - `apps/gate_gui/lib/core/gate_theme.dart` drops the separate `action` fill
