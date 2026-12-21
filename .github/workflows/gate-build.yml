@@ -256,6 +256,17 @@ jobs:
           rustup target add x86_64-pc-windows-msvc
           cargo +1.97.1 test --locked -p gate-update --target x86_64-pc-windows-msvc
 
+      # The underlay grace window lives in the transport driver. Its unit test
+      # runs here, ahead of the release build, so a regression fails the run in
+      # minutes instead of shipping a chained exit that drops on every blip.
+      - name: VPN Gate underlay grace tests
+        shell: pwsh
+        run: |
+          rustup toolchain install 1.97.1 --profile minimal
+          rustup default 1.97.1
+          rustup target add x86_64-pc-windows-msvc
+          cargo +1.97.1 test --locked --release -p gate-transport --lib vpngate::tests::underlay_grace --target x86_64-pc-windows-msvc
+
       - name: Install Rust and build the engine binaries
         shell: pwsh
         run: |

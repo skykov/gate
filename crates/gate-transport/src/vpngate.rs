@@ -35,6 +35,38 @@ const WARP_WIREGUARD_TIMEOUTS: [u64; 6] = [3, 4, 5, 5, 5, 5];
 /// reconnects, before the tunnel is torn down and redialled.
 const UNDERLAY_RECONNECT_GRACE: Duration = Duration::from_secs(12);
 
+/// Tracks the grace window that holds an established session while its
+/// underlay re-paths.
+///
+/// The first non-connected report opens the window. Later reports (retry
+/// counters, repeated in-protocol reconnects) must not push the deadline
+/// out, or a persistently broken underlay would keep the tunnel suspended
+/// forever.
+#[derive(Default)]
+struct UnderlayGrace {
+    deadline: Option<Instant>,
+}
+
+impl UnderlayGrace {
+    fn open(&mut self, now: Instant) {
+        if self.deadline.is_none() {
+            self.deadline = Some(now + UNDERLAY_RECONNECT_GRACE);
+        }
+    }
+
+    fn close(&mut self) {
+        self.deadline = None;
+    }
+
+    fn is_open(&self) -> bool {
+        self.deadline.is_some()
+    }
+
+    fn deadline(&self) -> Option<Instant> {
+        self.deadline
+    }
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 enum StartupAttempt {
     Once,
@@ -779,12 +811,13 @@ impl Actor {
     }
 
     async fn drive(&mut self) -> Result<(), GateFailure> {
-        let mut underlay_grace: Option<Instant> = None;
+        let mut underlay_grace = UnderlayGrace::default();
         loop {
             let channel_cancel = self
                 .channels
                 .as_ref()
                 .map(|channels| channels.cancellation.clone());
+            let grace_deadline = underlay_grace.deadline();
             tokio::select! {
                 biased;
                 _ = self.cancellation.cancelled() => return Ok(()),
@@ -823,10 +856,13 @@ impl Actor {
                     if let Some(cancel) = &channel_cancel { cancel.cancelled().await }
                     else { std::future::pending().await }
                 } => return Ok(()),
-                event = self.native.next_event() => self.event(event.map_err(|error| {
-                    tracing::warn!(gate_event = "NATIVE_EVENT_FAILED", failure_kind = ?error, "VPN Gate native event could not be decoded");
-                    GateFailure::Transport
-                })?).await?,
+                event = self.native.next_event() => {
+                    let underlay_held = underlay_grace.is_open();
+                    self.event(event.map_err(|error| {
+                        tracing::warn!(gate_event = "NATIVE_EVENT_FAILED", failure_kind = ?error, "VPN Gate native event could not be decoded");
+                        GateFailure::Transport
+                    })?, underlay_held).await?
+                }
                 changed = self.underlay_health.changed() => {
                     if changed.is_err() { return Err(GateFailure::Transport); }
                     let underlay = (*self.underlay_health.borrow()).clone();
@@ -834,7 +870,7 @@ impl Actor {
                         RuntimeHealth::Failed { .. } => return Err(GateFailure::Transport),
                         RuntimeHealth::Connected { .. } => {
                             if self.connected {
-                                underlay_grace = None;
+                                underlay_grace.close();
                                 self.publish_connected();
                             }
                         }
@@ -843,8 +879,10 @@ impl Actor {
                         // underlay re-paths for a moment, hold the established
                         // session with packet admission withheld instead of
                         // tearing it down into a full VPN Gate redial.
-                        _ if self.connected => {
-                            underlay_grace = Some(Instant::now() + UNDERLAY_RECONNECT_GRACE);
+                        _ if self.connected || underlay_grace.is_open() => {
+                            if self.connected {
+                                underlay_grace.open(Instant::now());
+                            }
                             self.publish_connected();
                         }
                         _ => {
@@ -854,18 +892,16 @@ impl Actor {
                         }
                     }
                 }
-                _ = async {
-                    match underlay_grace {
+                _ = async move {
+                    match grace_deadline {
                         Some(deadline) => tokio::time::sleep_until(deadline).await,
                         None => std::future::pending::<()>().await,
                     }
                 } => {
-                    underlay_grace = None;
-                    if self.connected {
-                        self.reconnecting();
-                        if let Some(connection) = self.connection.take() { connection.shutdown().await; }
-                        let _ = self.native.input().transport_failed(self.generation).await;
-                    }
+                    underlay_grace.close();
+                    self.reconnecting();
+                    if let Some(connection) = self.connection.take() { connection.shutdown().await; }
+                    let _ = self.native.input().transport_failed(self.generation).await;
                 }
                 changed = self.admitted.changed() => {
                     if changed.is_err() { return Ok(()); }
@@ -876,7 +912,7 @@ impl Actor {
         }
     }
 
-    async fn event(&mut self, event: Event) -> Result<(), GateFailure> {
+    async fn event(&mut self, event: Event, underlay_held: bool) -> Result<(), GateFailure> {
         match event {
             Event::Dial { generation } => {
                 self.reconnecting();
@@ -943,6 +979,16 @@ impl Actor {
                         *self.underlay_health.borrow(),
                         RuntimeHealth::Connected { .. }
                     ) {
+                        if underlay_held {
+                            // The protocol can re-announce CONNECTED while
+                            // the underlay is still inside its grace window
+                            // (for example after a renegotiation). Keep the
+                            // session: admission waits for the underlay and
+                            // the grace deadline decides when to give up.
+                            self.connected = true;
+                            self.publish_connected();
+                            return Ok(());
+                        }
                         self.reconnecting();
                         if let Some(connection) = self.connection.take() {
                             connection.shutdown().await;
@@ -1902,5 +1948,30 @@ mod tests {
         })
         .unwrap();
         assert_eq!(network.dns_servers, vec![private, public]);
+    }
+    #[tokio::test(start_paused = true)]
+    async fn underlay_grace_keeps_its_first_deadline() {
+        let start = Instant::now();
+        let mut grace = UnderlayGrace::default();
+        assert!(!grace.is_open());
+        assert_eq!(grace.deadline(), None);
+
+        grace.open(start);
+        let first = grace.deadline().expect("grace opens on the first report");
+        assert_eq!(first, start + UNDERLAY_RECONNECT_GRACE);
+        assert!(grace.is_open());
+
+        // Repeated health changes and retry counters must not extend the window.
+        grace.open(start + Duration::from_secs(5));
+        grace.open(start + Duration::from_secs(9));
+        assert_eq!(grace.deadline(), Some(first));
+
+        grace.close();
+        assert!(!grace.is_open());
+        assert_eq!(grace.deadline(), None);
+
+        let reopened = start + Duration::from_secs(20);
+        grace.open(reopened);
+        assert_eq!(grace.deadline(), Some(reopened + UNDERLAY_RECONNECT_GRACE));
     }
 }
