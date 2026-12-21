@@ -42,13 +42,13 @@ inline constexpr Tokens kLightTokens{
   0x00525a5d,  // muted
   0x00dae1e4,  // hairline
   0x00bfcacf,  // hairline_strong
-  0x000c50c2,  // primary
+  0x0042800b,  // primary
   0x00ffffff,  // on_primary
   0x00005ca1,  // caution
   0x001e26b3,  // danger
   0x00ffffff,  // on_danger
   0x00578212,  // success
-  0x000b48af,  // primary_pressed
+  0x003b730a,  // primary_pressed
   0x001b22a1,  // danger_pressed
   0x00dfe6da,  // success_soft
   0x00d4e2eb,  // caution_soft
@@ -70,13 +70,13 @@ inline constexpr Tokens kDarkTokens{
   0x009ba2a5,  // muted
   0x002f2a2a,  // hairline
   0x00433c3c,  // hairline_strong
-  0x005ca4ff,  // primary
-  0x00001844,  // on_primary
+  0x009be366,  // primary
+  0x001a3306,  // on_primary
   0x004cb2f2,  // caution
   0x00abb4ff,  // danger
   0x00050069,  // on_danger
   0x009cde4a,  // success
-  0x005394e6,  // primary_pressed
+  0x008ccc5c,  // primary_pressed
   0x009aa2e6,  // danger_pressed
   0x00262f18,  // success_soft
   0x001a2832,  // caution_soft

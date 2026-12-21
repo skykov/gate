@@ -18,19 +18,19 @@ int main(int argc, char** argv) {
   const auto check = [&failures](bool condition, const char* label) {
     if (!condition) { std::fprintf(stderr, "FAILED: %s\n", label); ++failures; }
   };
-  check(ThemeTokens(false).primary == RGB(194, 80, 12), "light brand accent");
-  check(ThemeTokens(true).primary == RGB(255, 164, 92), "dark brand accent");
+  check(ThemeTokens(false).primary == RGB(11, 128, 66), "light brand accent");
+  check(ThemeTokens(true).primary == RGB(102, 227, 155), "dark brand accent");
   check(ThemeTokens(false).on_primary == RGB(255, 255, 255), "light accent text");
-  check(ThemeTokens(true).on_primary == RGB(68, 24, 0), "dark accent text");
-  check(ThemeTokens(false).primary_pressed == RGB(175, 72, 11), "light pressed accent");
-  check(ThemeTokens(true).primary_pressed == RGB(230, 148, 83), "dark pressed accent");
+  check(ThemeTokens(true).on_primary == RGB(6, 51, 26), "dark accent text");
+  check(ThemeTokens(false).primary_pressed == RGB(10, 115, 59), "light pressed accent");
+  check(ThemeTokens(true).primary_pressed == RGB(92, 204, 140), "dark pressed accent");
   check(ThemeTokens(false).canvas == RGB(245, 244, 241) && ThemeTokens(true).canvas == RGB(14, 14, 16),
         "canvas matches the Flutter theme");
   {
     using namespace paint;
     const Rgb background = Rgb::FromColorref(kLightTokens.canvas), track = Rgb::FromColorref(kLightTokens.hairline);
     const Rgb fill = Rgb::FromColorref(kLightTokens.primary), halted = Rgb::FromColorref(kLightTokens.caution);
-    check(fill.r == 0xC2 && fill.g == 0x50 && fill.b == 0x0C && fill.Dib() == 0x00C2500CU, "COLORREF to DIB order");
+    check(fill.r == 0x0B && fill.g == 0x80 && fill.b == 0x42 && fill.Dib() == 0x0042800BU, "COLORREF to DIB order");
     Canvas rounded(40, 20, background);
     rounded.FillRounded({0, 0, 40, 20}, 10, fill);
     const Rgb edge = rounded.Pixel(2, 3);

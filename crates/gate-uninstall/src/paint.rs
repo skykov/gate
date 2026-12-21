@@ -547,7 +547,7 @@ mod tests {
 
     const BACKGROUND: Rgb = Rgb::from_colorref(0x00f1f4f5);
     const TRACK: Rgb = Rgb::from_colorref(0x00dae1e4);
-    const FILL: Rgb = Rgb::from_colorref(0x000c50c2);
+    const FILL: Rgb = Rgb::from_colorref(0x000b8042);
     const HALTED: Rgb = Rgb::from_colorref(0x00005ca1);
     const COLORS: BarColors = BarColors {
         background: BACKGROUND,
@@ -559,9 +559,9 @@ mod tests {
 
     #[test]
     fn colors_round_trip_between_colorref_and_dib_order() {
-        let color = Rgb::from_colorref(0x000c50c2);
-        assert_eq!((color.r, color.g, color.b), (0xc2, 0x50, 0x0c));
-        assert_eq!(color.dib(), 0x00c2_500c);
+        let color = Rgb::from_colorref(0x000b8042);
+        assert_eq!((color.r, color.g, color.b), (0x0b, 0x80, 0x42));
+        assert_eq!(color.dib(), 0x0042_800b);
         assert_eq!(FILL.over(BACKGROUND, 1.0), FILL);
         assert_eq!(FILL.over(BACKGROUND, 0.0), BACKGROUND);
     }

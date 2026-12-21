@@ -2018,12 +2018,12 @@ mod tests {
 
     #[test]
     fn brand_palette_matches_flutter_in_colorref_byte_order() {
-        assert_eq!(brand_accent(false), 0x000c50c2);
-        assert_eq!(brand_accent(true), 0x005ca4ff);
+        assert_eq!(brand_accent(false), 0x0042800b);
+        assert_eq!(brand_accent(true), 0x009be366);
         assert_eq!(brand_on_accent(false), 0x00ffffff);
-        assert_eq!(brand_on_accent(true), 0x00001844);
-        assert_eq!(brand_pressed(false), 0x000b48af);
-        assert_eq!(brand_pressed(true), 0x005394e6);
+        assert_eq!(brand_on_accent(true), 0x001a3306);
+        assert_eq!(brand_pressed(false), 0x003b730a);
+        assert_eq!(brand_pressed(true), 0x008ccc5c);
     }
 
     #[test]
