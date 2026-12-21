@@ -141,7 +141,7 @@ flowchart LR
 
 ## Download
 
-Version **v0.4.0** enables system-wide VPN (TUN) on macOS, adds WARP endpoint subscriptions and `config.json` import/export, expands Android per-app VPN and searchable routing lists (up to 4,096 rules per kind), adds VPN Gate UDP nodes and tunnel-test sorting, and improves uplink throughput. For an installed version, follow its release notes and the documentation at its tag.
+See [GitHub Releases](https://github.com/skykov/gate/releases) for the latest version with its release notes and checksums. For an installed version, follow its release notes and the documentation at its tag.
 
 | Platform | Minimum system | Package |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ Windows x64 requires a CPU supporting **x86-64-v2**; ARM64 Windows uses the nati
 >
 > **Verify before installing.** Compare the package SHA-256 with `SHA256SUMS` and GitHub's asset digest, then verify the signer fingerprint published in the release notes. On Linux, also verify the Ed25519 manifest. Stop if any value differs.
 >
-> **Never bypass a warning.** Pre-1.0 Windows, macOS and Android packages use fixed, project-controlled self-signed certificates: Windows may show an unknown-publisher warning, macOS DMGs are not notarized by Apple, and Android packages are installed outside Google Play. Do not disable antivirus, Gatekeeper or the firewall, or import certificates from unofficial packages, to bypass a warning.
+> **Never bypass a warning.** Current Windows, macOS and Android packages use fixed, project-controlled self-signed certificates: Windows may show an unknown-publisher warning, macOS DMGs are not notarized by Apple, and Android packages are installed outside Google Play. Do not disable antivirus, Gatekeeper or the firewall, or import certificates from unofficial packages, to bypass a warning.
 
 - **Upgrades migrate configuration one way.** v0.3.2 and v0.3.3 use configuration schema 26 (migrated from schema 24 in v0.3.1), v0.3.4 migrates to schema 27, v0.3.5 migrates to schema 28, and v0.3.6-beta.1 / v0.4.0 migrate through schema 29 to schema 30 (which v0.3.5 and older clients cannot read). Reinstalling an older package does not reverse a migration, so review [configuration compatibility](docs/INSTALLATION.md#configuration-compatibility-when-upgrading) and back up your settings before upgrading.
 - **Linux:** the first AppImage VPN setup installs a background service with administrator authorization, and credentials require an unlocked Secret Service keyring. The [Linux desktop guide](docs/LINUX_DESKTOP.md) covers GNOME/KDE, X11/Wayland, recovery and the tested coverage.
@@ -192,7 +192,7 @@ VPN/TUN (on Windows, Linux, Android, and macOS once its background service is in
 ### Scenes and accounts
 
 - **[Local connection scenes](docs/SCENARIOS.md)** in **Profiles** save account binding, chain proxy, endpoints, endpoint IP preference and transport. Review changes before use and restore the latest switch; the TUN/VPN and proxy switches, routing and DNS stay global. Saving a scene does not change the running connection, and saved and applied states remain distinct. Accounts are under **Manage accounts → Accounts**.
-- **config.json import and export:** move Consumer WARP® and experimental Zero Trust accounts to and from the same `config.json` that the upstream [the archived Go client](oracle/go) command line reads and writes. Import adds an account or repairs a missing or invalid one without replacing working login information: Consumer imports save non-default file endpoints as an unselected scene bound to that account instead of overwriting shared endpoints, while Zero Trust imports apply the account's registered endpoints. Export asks for confirmation first and writes credentials as plain text. See [config.json import and export](docs/CONFIG_IMPORT_EXPORT.md).
+- **config.json import and export:** move Consumer WARP® and experimental Zero Trust accounts to and from the same `config.json` that the [archived Go client](oracle/go) command line reads and writes. Import adds an account or repairs a missing or invalid one without replacing working login information: Consumer imports save non-default file endpoints as an unselected scene bound to that account instead of overwriting shared endpoints, while Zero Trust imports apply the account's registered endpoints. Export asks for confirmation first and writes credentials as plain text. See [config.json import and export](docs/CONFIG_IMPORT_EXPORT.md).
 
 ### Chain proxy
 

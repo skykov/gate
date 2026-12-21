@@ -141,7 +141,7 @@ flowchart LR
 
 ## 下載
 
-**v0.4.0** 在 macOS 開放系統層級 VPN（TUN），新增 WARP 端點訂閱與 `config.json` 匯入匯出，擴充 Android 個別應用程式 VPN 與可搜尋的自訂分流清單（每類最多 4,096 條），新增 VPN Gate UDP 節點與隧道測試排序，並提升上行吞吐效能。安裝的版本請以對應的發行說明和版本標籤下的文件為準。
+最新版本、發行說明與校驗值見 [GitHub Releases](https://github.com/skykov/gate/releases)。已安裝的版本請以其發行說明和對應版本標籤下的文件為準。
 
 | 平台 | 最低系統 | 安裝套件 |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ Windows x64 需要支援 **x86-64-v2** 的 CPU；ARM64 Windows 使用原生 ARM6
 >
 > **安裝前先驗證。** 將套件 SHA-256 與 `SHA256SUMS` 及 GitHub 顯示的檔案校驗值比對，再驗證發行說明中的簽署者指紋；Linux 還需驗證 Ed25519 簽章清單。任何一項不一致都應停止安裝。
 >
-> **不要繞過安全警告。** 1.0 之前的 Windows、macOS 和 Android 安裝套件均使用專案自行管理的固定自我簽署憑證：Windows 可能顯示「未知發佈者」警告，macOS DMG 未經 Apple 公證，Android 安裝套件亦不經 Google Play 發佈。請勿透過關閉防毒軟體、Gatekeeper、防火牆或匯入非官方安裝套件憑證來繞過警告。
+> **不要繞過安全警告。** 目前 Windows、macOS 和 Android 安裝套件均使用專案自行管理的固定自我簽署憑證：Windows 可能顯示「未知發佈者」警告，macOS DMG 未經 Apple 公證，Android 安裝套件亦不經 Google Play 發佈。請勿透過關閉防毒軟體、Gatekeeper、防火牆或匯入非官方安裝套件憑證來繞過警告。
 
 - **升級會單向遷移設定。** v0.3.2 和 v0.3.3 使用設定 schema 26（由 v0.3.1 的 schema 24 遷移而來），v0.3.4 遷移至 schema 27，v0.3.5 遷移至 schema 28，v0.3.6-beta.1 / v0.4.0 經 schema 29 遷移至 schema 30（v0.3.5 及更早用戶端無法讀取）。重新安裝舊版不會逆轉遷移，升級前請先查看[設定相容性](docs/INSTALLATION.md#configuration-compatibility-when-upgrading)並備份設定。
 - **Linux：** AppImage 首次使用 VPN 時需要管理員授權安裝背景服務；認證資料依賴已解鎖的 Secret Service 鑰匙串。[Linux 桌面指南](docs/LINUX_DESKTOP.md) 說明 GNOME/KDE、X11/Wayland、復原流程與已測試範圍。
@@ -192,7 +192,7 @@ Windows、Linux、Android（以及安裝背景服務後的 macOS）預設開啟 
 ### 情境與帳戶
 
 - **[本機網路情境](docs/SCENARIOS.md)**在 **設定檔** 頁儲存帳戶綁定、鏈式代理、端點、端點 IP 偏好與傳輸協定。可預覽後使用，並還原切換前的設定；虛擬網卡與代理開關、分流與 DNS 沿用全域設定。儲存情境不改變目前連線，頁面明確區分已儲存和已套用。帳戶在 **帳戶管理 → 帳戶** 中管理。
-- **匯入與匯出 config.json：** 個人版 WARP® 與實驗性 Zero Trust 帳戶都可以匯入、匯出為與上游 [the archived Go client](oracle/go) 命令列相同格式的 `config.json`。匯入用於新增帳戶或修復缺失、無效的登入資訊，不會取代仍可使用的登入資訊：個人版匯入會將檔案中的非預設端點另存為繫結該帳戶的未選取情境（不直接覆蓋共用端點），Zero Trust 匯入則寫入該帳戶登記的端點。匯出需先確認，認證資料以明文寫入檔案。詳見[匯入與匯出 config.json](docs/CONFIG_IMPORT_EXPORT.md)。
+- **匯入與匯出 config.json：** 個人版 WARP® 與實驗性 Zero Trust 帳戶都可以匯入、匯出為與上游 [已封存的 Go 用戶端](oracle/go) 命令列相同格式的 `config.json`。匯入用於新增帳戶或修復缺失、無效的登入資訊，不會取代仍可使用的登入資訊：個人版匯入會將檔案中的非預設端點另存為繫結該帳戶的未選取情境（不直接覆蓋共用端點），Zero Trust 匯入則寫入該帳戶登記的端點。匯出需先確認，認證資料以明文寫入檔案。詳見[匯入與匯出 config.json](docs/CONFIG_IMPORT_EXPORT.md)。
 
 ### 鏈式代理
 
@@ -307,7 +307,7 @@ Zero Trust 端點初始使用註冊位址。在進階網路設定中選擇 **編
 
 ## 上游與授權
 
-協定與行為參考 [the archived Go client](oracle/go)。本倉庫在 `oracle/go` 中儲存一份快照，供互通測試使用。Flutter 介面與 Rust 引擎為本專案自行實作。上游版權聲明見授權條款。
+協定與行為參考 [已封存的 Go 用戶端](oracle/go)。本倉庫在 `oracle/go` 中儲存一份快照，供互通測試使用。Flutter 介面與 Rust 引擎為本專案自行實作。上游版權聲明見授權條款。
 
 第一方原始碼採用 [MIT License](LICENSE.md)，第三方元件保留各自授權條款。可選的[鏈式代理](docs/CHAIN_PROXY.md)內嵌 OpenVPN 3 Core（MPL-2.0）和 Mbed TLS（Apache-2.0）。對應原始碼、修補程式和授權文字儲存在 `third_party`；應用程式中的 VPN Gate 頁面可查看原生相依元件的授權聲明。WireGuard 使用 BoringTun 0.7.1（BSD-3-Clause），本機 SVG 圖示使用 flutter_svg 2.5.1（MIT）；相應聲明已納入應用程式授權條款清單。
 

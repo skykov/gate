@@ -141,7 +141,7 @@ flowchart LR
 
 ## İndirme
 
-**v0.4.0** sürümü macOS'ta sistem genelinde VPN (TUN) desteğini açar, WARP uç nokta abonelikleri ve `config.json` içe/dışa aktarma ekler, Android uygulama başına VPN ve aranabilir yönlendirme listelerini (tür başına 4.096 kurala kadar) genişletir, VPN Gate UDP düğümleri ile tünel testi sıralaması ekler ve yükleme aktarım hızını artırır. Kurulu bir sürüm için sürüm notlarını ve ilgili etiketteki belgeleri takip edin.
+En son sürüm, sürüm notları ve sağlama toplamları için [GitHub Releases](https://github.com/skykov/gate/releases) sayfasına bakın. Kurulu bir sürüm için sürüm notlarını ve ilgili etiketteki belgeleri izleyin.
 
 | Platform | Minimum sistem | Paket |
 | --- | --- | --- |
@@ -157,7 +157,7 @@ Windows x64, **x86-64-v2** destekleyen bir CPU gerektirir; ARM64 Windows yerel A
 >
 > **Kurmadan önce doğrulayın.** Paket SHA-256 değerini `SHA256SUMS` ve GitHub'daki dosya özetiyle karşılaştırın, ardından sürüm notlarında yayımlanan imzalayıcı parmak izini doğrulayın. Linux'ta Ed25519 manifestini de doğrulayın. Herhangi bir değer farklıysa kurulumu durdurun.
 >
-> **Bir uyarıyı asla atlamayın.** 1.0 öncesi Windows, macOS ve Android paketleri sabit, proje kontrollü kendinden imzalı sertifikalar kullanır: Windows bilinmeyen yayıncı uyarısı gösterebilir, macOS DMG paketleri Apple tarafından onaylanmamıştır (notarized değildir) ve Android paketleri Google Play dışından kurulur. Bir uyarıyı atlamak için antivirüsü, Gatekeeper'ı veya güvenlik duvarını devre dışı bırakmayın ya da resmi olmayan paketlerden sertifika içe aktarmayın.
+> **Bir uyarıyı asla atlamayın.** Güncel Windows, macOS ve Android paketleri sabit, proje kontrollü kendinden imzalı sertifikalar kullanır: Windows bilinmeyen yayıncı uyarısı gösterebilir, macOS DMG paketleri Apple tarafından onaylanmamıştır (notarized değildir) ve Android paketleri Google Play dışından kurulur. Bir uyarıyı atlamak için antivirüsü, Gatekeeper'ı veya güvenlik duvarını devre dışı bırakmayın ya da resmi olmayan paketlerden sertifika içe aktarmayın.
 
 - **Yükseltmeler yapılandırmayı tek yönlü geçirir.** v0.3.2 ve v0.3.3 yapılandırma şeması 26'yı kullanır (v0.3.1'deki şema 24'ten geçirilmiştir), v0.3.4 şema 27'ye, v0.3.5 şema 28'e, v0.3.6-beta.1 / v0.4.0 ise şema 29 üzerinden şema 30'a geçer (v0.3.5 ve daha eski istemciler bunu okuyamaz). Eski bir paketi yeniden kurmak geçişi geri almaz; bu nedenle yükseltmeden önce [yapılandırma uyumluluğunu](docs/INSTALLATION.md#configuration-compatibility-when-upgrading) inceleyin ve ayarlarınızı yedekleyin.
 - **Linux:** ilk AppImage VPN kurulumu yönetici yetkilendirmesiyle bir arka plan servisi kurar ve kimlik bilgileri kilidi açılmış bir Secret Service anahtarlığı gerektirir. [Linux masaüstü kılavuzu](docs/LINUX_DESKTOP.md) GNOME/KDE, X11/Wayland, kurtarma ve test edilen kapsamı ele alır.
@@ -192,7 +192,7 @@ VPN/TUN (Windows, Linux, Android ve arka plan servisi kurulduktan sonra macOS'ta
 ### Senaryolar ve hesaplar
 
 - **Profiller** içindeki **[Yerel bağlantı senaryoları](docs/SCENARIOS.md)** hesap bağlamayı, zincir proxy'yi, uç noktaları, uç nokta IP tercihini ve aktarımı kaydeder. Kullanmadan önce değişiklikleri inceleyin ve gerekirse son geçişi geri alın; TUN/VPN ve proxy anahtarları, yönlendirme ve DNS genel kalır. Bir senaryoyu kaydetmek çalışan bağlantıyı değiştirmez; kaydedilen ve uygulanan durumlar ayrı kalır. Hesaplar **Hesapları yönet → Hesaplar** altındadır.
-- **config.json içe ve dışa aktarma:** Consumer WARP® ve deneysel Zero Trust hesapları, upstream [the archived Go client](oracle/go) komut satırının okuduğu ve yazdığı `config.json` biçimiyle içe ve dışa aktarılabilir. İçe aktarma yeni bir hesap ekler veya eksik ya da geçersiz giriş bilgilerini onarır; çalışan giriş bilgilerinin yerini hiçbir zaman almaz. Consumer içe aktarmalarında dosyadaki özel uç noktalar paylaşılan uç noktaların üzerine yazılmaz, hesaba bağlı seçili olmayan bir senaryo olarak kaydedilir; Zero Trust içe aktarmaları ise hesabın kayıtlı uç noktalarını uygular. Dışa aktarma onaydan sonra yapılır ve kimlik bilgileri düz metin olarak yazılır. Ayrıntılar için [config.json içe ve dışa aktarma](docs/CONFIG_IMPORT_EXPORT.md) belgesine bakın.
+- **config.json içe ve dışa aktarma:** Consumer WARP® ve deneysel Zero Trust hesapları, upstream [arşivlenmiş Go istemcisi](oracle/go) komut satırının okuduğu ve yazdığı `config.json` biçimiyle içe ve dışa aktarılabilir. İçe aktarma yeni bir hesap ekler veya eksik ya da geçersiz giriş bilgilerini onarır; çalışan giriş bilgilerinin yerini hiçbir zaman almaz. Consumer içe aktarmalarında dosyadaki özel uç noktalar paylaşılan uç noktaların üzerine yazılmaz, hesaba bağlı seçili olmayan bir senaryo olarak kaydedilir; Zero Trust içe aktarmaları ise hesabın kayıtlı uç noktalarını uygular. Dışa aktarma onaydan sonra yapılır ve kimlik bilgileri düz metin olarak yazılır. Ayrıntılar için [config.json içe ve dışa aktarma](docs/CONFIG_IMPORT_EXPORT.md) belgesine bakın.
 
 ### Zincir proxy
 
@@ -305,7 +305,7 @@ Katkı kılavuzundaki sabitlenmiş araç sürümlerini ve değişiklik kapsamın
 
 ## Upstream ve lisans
 
-Protokol davranışı [the archived Go client](oracle/go) projesini izler. Bu depo, birlikte çalışabilirlik testleri için o istemcinin bir anlık görüntüsünü `oracle/go` içinde tutar. Flutter arayüzü ve Rust motoru yeni koddur. Upstream telif hakkı lisansta korunur.
+Protokol davranışı [arşivlenmiş Go istemcisi](oracle/go) projesini izler. Bu depo, birlikte çalışabilirlik testleri için o istemcinin bir anlık görüntüsünü `oracle/go` içinde tutar. Flutter arayüzü ve Rust motoru yeni koddur. Upstream telif hakkı lisansta korunur.
 
 Birinci taraf kaynak [MIT](LICENSE.md) lisanslıdır. Üçüncü taraf bileşenler kendi lisanslarını korur. İsteğe bağlı [zincir proxy](docs/CHAIN_PROXY.md), MPL-2.0 altında OpenVPN 3 Core ve Apache-2.0 altında Mbed TLS gömer. İlgili kaynak, incelenmiş yamalar ve lisans metinleri `third_party` içine dahildir; uygulama bildirimleri VPN Gate sayfasından gösterir. WireGuard BoringTun 0.7.1 (BSD-3-Clause), yerel SVG simgeler ise flutter_svg 2.5.1 (MIT) kullanır; bildirimleri uygulamanın lisans kaydındadır.
 
