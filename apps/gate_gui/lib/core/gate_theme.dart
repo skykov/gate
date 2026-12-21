@@ -705,7 +705,9 @@ class GateTheme {
       switchTheme: SwitchThemeData(
         thumbColor: WidgetStateProperty.resolveWith(
           (states) => states.contains(WidgetState.selected)
-              ? Colors.white
+              // The dark dial ink reads at 9.06:1 on the luminous track; a
+              // white knob on the same green only reaches 1.55:1.
+              ? GateColors.onAction
               : null,
         ),
         // The track carries no text, so it may use the luminous brand green.

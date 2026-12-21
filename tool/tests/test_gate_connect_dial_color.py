@@ -49,6 +49,9 @@ class ConnectDialColorTest(unittest.TestCase):
             "tokens.actionFill, GateColors.toggleOn",
             "theme.switchTheme.trackColor?.resolve({",
             "expect(track, tokens.actionFill);",
+            "theme.switchTheme.thumbColor?.resolve({",
+            "expect(thumb, tokens.actionOn);",
+            "_contrast(thumb!, track!), greaterThan(3)",
             "greaterThan(scheme.primary.computeLuminance())",
             "greaterThan(4.5)",
             "_powerButtonMaterial(tester).color, tokens.actionFill",
@@ -56,6 +59,13 @@ class ConnectDialColorTest(unittest.TestCase):
         ):
             self.assertIn(needle, self.test)
         self.assertIn("test/connect_dial_color_test.dart", self.workflow)
+
+    def test_the_switched_on_thumb_uses_the_dark_ink(self) -> None:
+        self.assertIn(
+            "? GateColors.onAction\n              : null,",
+            self.theme,
+        )
+        self.assertNotIn("? Colors.white\n              : null,", self.theme)
 
 
 if __name__ == "__main__":

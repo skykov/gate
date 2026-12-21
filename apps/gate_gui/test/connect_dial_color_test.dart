@@ -49,8 +49,13 @@ void main() {
       final Color? track = theme.switchTheme.trackColor?.resolve({
         WidgetState.selected,
       });
+      final Color? thumb = theme.switchTheme.thumbColor?.resolve({
+        WidgetState.selected,
+      });
       expect(track, tokens.actionFill);
       expect(tokens.actionFill, GateColors.toggleOn);
+      expect(thumb, tokens.actionOn);
+      expect(_contrast(thumb!, track!), greaterThan(3));
     }
   });
 

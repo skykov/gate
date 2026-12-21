@@ -71,6 +71,21 @@ class UserGuideLayoutTest(unittest.TestCase):
         ):
             self.assertIn(needle, self.test)
 
+    def test_navigation_names_match_the_current_shell(self) -> None:
+        nav = (
+            ROOT / "apps/gate_gui/lib/core/l10n/zh_cn.dart"
+        ).read_text(encoding="utf-8")
+        self.assertIn("'nav_proxy': '本机代理',", nav)
+        self.assertIn("'nav_profiles': '配置',", nav)
+        self.assertNotIn("「代理 → 链式代理」", self.screen)
+        self.assertNotIn("「代理」页", self.screen)
+        self.assertIn("「本机代理 → 链式代理」", self.screen)
+        self.assertIn("「本机代理」页", self.screen)
+        self.assertNotIn("两个标签页，管的是", self.screen)
+        self.assertIn("页头「管理账号」进入账号页", self.screen)
+        self.assertNotIn("不走 GitHub", self.screen)
+        self.assertIn("gate-dist", self.screen)
+
 
 if __name__ == "__main__":
     unittest.main()
