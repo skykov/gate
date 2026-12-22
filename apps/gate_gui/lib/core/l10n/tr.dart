@@ -764,7 +764,7 @@ const Map<String, String> kTrCatalog = <String, String>{
     'diag_fail_ENDPOINT_UNREACHABLE':
       'Tünel uç noktası yanıt vermedi',
   'engine_config_system_proxy_needs_http':
-      'Sistem vekil sunucusu HTTP vekil sunucusuna ihtiyac duyar: HTTP vekil sunucusunu yeniden acin veya once sistem vekil sunucusunu kapatin.',
+      'Sistem vekil sunucusu HTTP vekil sunucusuna ihtiyaç duyar: HTTP vekil sunucusunu yeniden açın veya önce sistem vekil sunucusunu kapatın.',
   'engine_config_rejected':
       'Gate bu ag ayarlariyla baslamiyor. Az once degistirdiginiz secenegi geri alip yeniden deneyin.',
   'backup_title': 'Yedekleme ve geri yükleme',
@@ -815,11 +815,11 @@ const Map<String, String> kTrCatalog = <String, String>{
   'guide_subtitle': 'Her özelliğin nasıl çalıştığı ve sorunların nasıl giderileceği',
   'home_chain_needs_exit': 'Önce bir çıkış sunucusu seçin, ardından zinciri açın.',
   'home_chain_source_unavailable': 'Bu zincir kaynağı burada kullanılamıyor. Önce başka bir kaynak seçin.',
-  'diag_fail_CONFIRMATION_REQUIRED': 'Devam etmek icin Gate onayiniza ihtiyac duyuyor',
+  'diag_fail_CONFIRMATION_REQUIRED': 'Devam etmek için Gate onayınıza ihtiyaç duyuyor',
   'diag_fail_INVALID_PROFILE': 'Gate bu profili kullanamadi',
   'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate Proton VPN sonucunu dogrulayamadi',
   'diag_fail_TERMS_NOT_ACCEPTED': 'Kaydolmadan once Cloudflare sartlarini kabul edin',
   'diag_fail_WARP_IDENTITY_REQUIRED': 'Once bu cihazda bir WARP kimligi ayarlayin',
-  'diag_fix_confirm_action': 'Islemi Gate isteminde onaylayin, sonra yeniden deneyin.',
+  'diag_fix_confirm_action': 'İşlemi Gate isteminde onaylayın, sonra yeniden deneyin.',
   'diag_fix_accept_terms': 'WARP kayit adiminda Cloudflare sartlarini kabul edin, sonra yeniden deneyin.',
 };
