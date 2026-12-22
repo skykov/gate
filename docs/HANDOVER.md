@@ -1834,6 +1834,40 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.87 - saving network settings stays with the account that asked
+
+- `AppController.saveNetwork` could write a settings change into whichever
+  profile was active when the engine call returned: the capability refresh and
+  the settings-state read both await, so switching accounts in between let the
+  edit land on the new profile. `saveNetwork` now captures the data
+  generation before the first await and re-checks the generation, the active
+  account and quit admission after rule preparation, dropping the write when
+  any of them moved. Commit `ac31d3d`.
+- `apps/gate_gui/test/network_save_generation_test.dart` holds the engine
+  capabilities behind a gate and switches accounts while the save is parked;
+  `tool/tests/test_gate_network_save_guard.py` guards the re-checks and the
+  workflow runs both. The held-capabilities engine now advertises the full
+  capable set so the saving account keeps its TLS fingerprint. Commits
+  `6960b0e` and `b05c840`. Commit `5f00eed` bumps the version to 1.0.87.
+- Release: full build 50940080935 passed. Artifacts: zip 30,033,791 B
+  `be0ed8bb9eac1e7eaaaac75463a91e764b3981b47afd10a559b08d6a8888c2e2`,
+  apk 20,983,252 B
+  `989c190372c883ceed41def984955f6759fb3dfb6b95823c7082b9de1c654499`,
+  setup 21,367,956 B
+  `1c8b67bcd5263975a6c1bb97f116ff68ad2c52c7b49abd4f66b5d5136e134d3c`,
+  latest.json 792 B
+  `3190190a5f6c3d01751b9cc1a3a39d725f3880b0a57efee1798243dcc45fc8ee`,
+  notes 3,386 B
+  `941c833f4d2da44cdf902c9db57d2f2a400e590b078e4df6643c9ef3c4bbfe9e`.
+  GitHub release 492111126 (v1.0.87) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50940080935` with backup
+  `/srv/gate-backups/gate-1.0.87-before-50940080935`. Public read-back
+  (`_release/gate-1.0.87/public-verification.txt`, 135 lines): manifest
+  1.0.87 with 2 artifacts, zip and apk HTTP 200 with server-side sha matched
+  the host, notes `/notes/1.0.87/` 3,386 B, pool 200 (617 servers,
+  commit `ef9756def4d867ef269d47ea8570446f28b595f8`, generated 2026-12-22T01:40:52.206Z), cn.dat 238,553 B,
+  gate-dist.service active and host files matched the declared sha.
+
 ## 1.0.86 - the setup and uninstall windows follow the Gate green
 
 - `packaging/windows/setup/tokens.json` carried the retired orange palette
