@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../../core/gate_theme.dart';
@@ -99,12 +100,35 @@ class DiagnosticExportPanel extends StatelessWidget {
         subtitle: strings.get('diag_logs_subtitle'),
         children: <Widget>[
           if (view.path case final path?) ...<Widget>[
-            SelectableText(
-              path,
-              style: Theme.of(context).textTheme.bodySmall?.copyWith(
-                fontFamily: GateFonts.mono,
-                fontFamilyFallback: GateFonts.monoFallback,
-              ),
+            Row(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: <Widget>[
+                Expanded(
+                  child: SelectableText(
+                    path,
+                    style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                      fontFamily: GateFonts.mono,
+                      fontFamilyFallback: GateFonts.monoFallback,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Tooltip(
+                  message: strings.get('copy_path'),
+                  child: IconButton(
+                    key: const ValueKey('diagnostics-copy-path'),
+                    onPressed: () async {
+                      await Clipboard.setData(ClipboardData(text: path));
+                      if (!context.mounted) return;
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(content: Text(strings.get('path_copied'))),
+                      );
+                    },
+                    icon: const Icon(LucideIcons.copy, size: 18),
+                    visualDensity: VisualDensity.compact,
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 12),
           ],

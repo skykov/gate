@@ -31,6 +31,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'No problems found',
     'diag_conclusion_skipped': 'No failures, but {count} checks were skipped',
     'nq_attention_hint': 'Run diagnostics to find the cause.',
+    'copy_path': 'Copy path',
+    'path_copied': 'Path copied',
   },
   'zh_CN': {
     'vpn_permission_request_failed': 'Android 无法打开或确认 VPN 权限请求。请再试一次。',
@@ -56,6 +58,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': '未发现问题',
     'diag_conclusion_skipped': '没有失败项，但有 {count} 项检查被跳过',
     'nq_attention_hint': '运行诊断以定位原因。',
+    'copy_path': '复制路径',
+    'path_copied': '路径已复制',
   },
   'zh_TW': {
     'vpn_permission_request_failed': 'Android 無法開啟或確認 VPN 權限要求。請再試一次。',
@@ -81,6 +85,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': '未發現問題',
     'diag_conclusion_skipped': '沒有失敗項，但有 {count} 項檢查被跳過',
     'nq_attention_hint': '執行診斷以找出原因。',
+    'copy_path': '複製路徑',
+    'path_copied': '路徑已複製',
   },
   'zh_HK': {
     'vpn_permission_request_failed': 'Android 未能開啟或確認 VPN 權限要求。請再試一次。',
@@ -106,6 +112,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': '未發現問題',
     'diag_conclusion_skipped': '沒有失敗項，但有 {count} 項檢查被略過',
     'nq_attention_hint': '執行診斷以找出原因。',
+    'copy_path': '複製路徑',
+    'path_copied': '路徑已複製',
   },
   'ja': {
     'vpn_permission_request_failed':
@@ -132,6 +140,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': '問題は見つかりませんでした',
     'diag_conclusion_skipped': '失敗はありませんが、{count} 件のチェックがスキップされました',
     'nq_attention_hint': '診断を実行して原因を調べます。',
+    'copy_path': 'パスをコピー',
+    'path_copied': 'パスをコピーしました',
   },
   'ko': {
     'vpn_permission_request_failed':
@@ -158,6 +168,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': '문제가 발견되지 않았습니다',
     'diag_conclusion_skipped': '실패는 없지만 검사 {count}개가 건너뛰어졌습니다',
     'nq_attention_hint': '진단을 실행해 원인을 찾으세요.',
+    'copy_path': '경로 복사',
+    'path_copied': '경로를 복사했습니다',
   },
   'es': {
     'vpn_permission_request_failed':
@@ -189,6 +201,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'No se encontraron problemas',
     'diag_conclusion_skipped': 'No hubo fallos, pero se omitieron {count} comprobaciones',
     'nq_attention_hint': 'Ejecuta el diagnóstico para encontrar la causa.',
+    'copy_path': 'Copiar ruta',
+    'path_copied': 'Ruta copiada',
   },
   'pt': {
     'vpn_permission_request_failed':
@@ -220,6 +234,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'Nenhum problema encontrado',
     'diag_conclusion_skipped': 'Nenhuma falha, mas {count} verificações foram ignoradas',
     'nq_attention_hint': 'Execute o diagnóstico para encontrar a causa.',
+    'copy_path': 'Copiar caminho',
+    'path_copied': 'Caminho copiado',
   },
   'fr': {
     'vpn_permission_request_failed':
@@ -252,6 +268,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'Aucun problème détecté',
     'diag_conclusion_skipped': 'Aucun échec, mais {count} vérifications ont été ignorées',
     'nq_attention_hint': 'Lancez le diagnostic pour en trouver la cause.',
+    'copy_path': 'Copier le chemin',
+    'path_copied': 'Chemin copié',
   },
   'de': {
     'vpn_permission_request_failed':
@@ -284,6 +302,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'Keine Probleme gefunden',
     'diag_conclusion_skipped': 'Keine Fehler, aber {count} Prüfungen wurden übersprungen',
     'nq_attention_hint': 'Starte die Diagnose, um die Ursache zu finden.',
+    'copy_path': 'Pfad kopieren',
+    'path_copied': 'Pfad kopiert',
   },
   'nl': {
     'vpn_permission_request_failed':
@@ -315,6 +335,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'Geen problemen gevonden',
     'diag_conclusion_skipped': 'Geen fouten, maar {count} controles zijn overgeslagen',
     'nq_attention_hint': 'Voer de diagnose uit om de oorzaak te vinden.',
+    'copy_path': 'Pad kopiëren',
+    'path_copied': 'Pad gekopieerd',
   },
   'it': {
     'vpn_permission_request_failed':
@@ -346,6 +368,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'Nessun problema rilevato',
     'diag_conclusion_skipped': 'Nessun errore, ma {count} controlli sono stati saltati',
     'nq_attention_hint': 'Esegui la diagnostica per trovare la causa.',
+    'copy_path': 'Copia percorso',
+    'path_copied': 'Percorso copiato',
   },
   'ru': {
     'vpn_permission_request_failed':
@@ -377,6 +401,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'Проблем не найдено',
     'diag_conclusion_skipped': 'Ошибок нет, но пропущено проверок: {count}',
     'nq_attention_hint': 'Запустите диагностику, чтобы найти причину.',
+    'copy_path': 'Скопировать путь',
+    'path_copied': 'Путь скопирован',
   },
   'uk': {
     'vpn_permission_request_failed':
@@ -408,6 +434,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'Проблем не знайдено',
     'diag_conclusion_skipped': 'Помилок немає, але пропущено перевірок: {count}',
     'nq_attention_hint': 'Запустіть діагностику, щоб знайти причину.',
+    'copy_path': 'Скопіювати шлях',
+    'path_copied': 'Шлях скопійовано',
   },
   'pl': {
     'vpn_permission_request_failed':
@@ -439,6 +467,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'Nie znaleziono problemów',
     'diag_conclusion_skipped': 'Brak błędów, ale pominięto sprawdzeń: {count}',
     'nq_attention_hint': 'Uruchom diagnostykę, aby znaleźć przyczynę.',
+    'copy_path': 'Kopiuj ścieżkę',
+    'path_copied': 'Skopiowano ścieżkę',
   },
   'fa': {
     'vpn_permission_request_failed':
@@ -470,6 +500,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'مشکلی پیدا نشد',
     'diag_conclusion_skipped': 'خطایی نبود، اما بررسی‌های اجرانشده: {count}',
     'nq_attention_hint': 'برای یافتن علت، عیب‌یابی را اجرا کنید.',
+    'copy_path': 'کپی مسیر',
+    'path_copied': 'مسیر کپی شد',
   },
   'ar': {
     'vpn_permission_request_failed':
@@ -501,6 +533,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'لم يُعثر على مشكلات',
     'diag_conclusion_skipped': 'لا توجد أخطاء، لكن الفحوصات المتخطاة: {count}',
     'nq_attention_hint': 'شغّل التشخيص لمعرفة السبب.',
+    'copy_path': 'نسخ المسار',
+    'path_copied': 'تم نسخ المسار',
   },
   'id': {
     'vpn_permission_request_failed':
@@ -532,6 +566,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'Tidak ada masalah ditemukan',
     'diag_conclusion_skipped': 'Tidak ada kegagalan, tetapi {count} pemeriksaan dilewati',
     'nq_attention_hint': 'Jalankan diagnostik untuk menemukan penyebabnya.',
+    'copy_path': 'Salin jalur',
+    'path_copied': 'Jalur disalin',
   },
   'vi': {
     'vpn_permission_request_failed':
@@ -563,6 +599,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'Không phát hiện sự cố',
     'diag_conclusion_skipped': 'Không có lỗi, nhưng đã bỏ qua {count} mục kiểm tra',
     'nq_attention_hint': 'Chạy chẩn đoán để tìm nguyên nhân.',
+    'copy_path': 'Sao chép đường dẫn',
+    'path_copied': 'Đã sao chép đường dẫn',
   },
   'tr': {
     'vpn_permission_request_failed':
@@ -594,6 +632,8 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'Sorun bulunamadı',
     'diag_conclusion_skipped': 'Hata yok, ancak {count} denetim atlandı',
     'nq_attention_hint': 'Nedeni bulmak için tanılamayı çalıştırın.',
+    'copy_path': 'Yolu kopyala',
+    'path_copied': 'Yol kopyalandı',
   },
   'th': {
     'vpn_permission_request_failed':
@@ -625,5 +665,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'diag_conclusion_clear': 'ไม่พบปัญหา',
     'diag_conclusion_skipped': 'ไม่มีความล้มเหลว แต่ข้ามการตรวจสอบ {count} รายการ',
     'nq_attention_hint': 'เรียกใช้การวินิจฉัยเพื่อหาสาเหตุ',
+    'copy_path': 'คัดลอกพาธ',
+    'path_copied': 'คัดลอกพาธแล้ว',
   },
 };

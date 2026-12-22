@@ -136,6 +136,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_window_restore_copy
       - name: Network save generation
         run: python3 -m unittest tool.tests.test_gate_network_save_guard
+      - name: Diagnostic copy path
+        run: python3 -m unittest tool.tests.test_gate_diagnostic_copy_path
       - name: Localised strings
         run: python3 -m unittest tool.tests.test_l10n_duplicate_words
       - name: Localised keys resolve
@@ -178,7 +180,7 @@ jobs:
             test/home_connect_shortcut_test.dart test/home_latency_test.dart \
           test/settings_update_result_test.dart \
           test/home_affordance_test.dart test/profile_row_chevron_test.dart \
-          test/network_save_generation_test.dart
+          test/network_save_generation_test.dart test/diagnostics_copy_path_test.dart
           flutter --suppress-analytics analyze --no-pub \
             lib/services/vpn_gate_live_probe.dart lib/widgets/vpn_gate_server_row.dart \
             lib/screens/vpn_gate_chain_editor.dart lib/models/vpngate_models.dart \
@@ -195,6 +197,8 @@ jobs:
             lib/widgets/profiles_status.dart lib/screens/geo_direct_settings_screen.dart \
             lib/widgets/diagnostics/diagnostic_results.dart \
             lib/services/engine_client.dart lib/screens/backup_screen.dart \
+            lib/widgets/diagnostics/diagnostic_export_panel.dart \
+            lib/core/l10n/ux_refinements.dart \
       - name: Core VPN Gate regression tests
         run: |
           rustup toolchain install 1.97.1 --profile minimal
