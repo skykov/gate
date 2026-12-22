@@ -1834,6 +1834,45 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.88 - the update card drops its check result when the update moves on
+
+- The inline result of a manual update check could outlive the check it
+  described: `AppController.updateCheckSummary` survived starting a download,
+  installing an update, the install finishing, dismissing the notice and a
+  result that arrived too late. It is now cleared in `downloadUpdate`,
+  `installDownloadedUpdate`, `noteUpdateInstallFinished` and `clearNotice`, and
+  `settings_screen.dart` hides the inline row while `updateOperationActive` is
+  set or an `updateError` is showing, so the card never claims "already up to
+  date" while a download or an error is on screen. `settings_update_result_test.dart`
+  adds `dismissing the notice also drops the inline check result` and
+  `tool/tests/test_gate_update_result.py` guards the new clears. Commit
+  `35f061e`.
+- Every README now states where Gate connects and when: a `### Network
+  destinations` section ahead of the limits lists `dl.903333.xyz`, the `ip.sb`
+  exit-IP probe, `vpngate.net`, `raw.githubusercontent.com`,
+  `cdn.jsdelivr.net`, subscription and custom endpoints, and the current
+  network's DNS servers, plus how account and chain secrets are stored and
+  which files hold plain-text credentials. `tool/tests/test_gate_privacy_disclosures.py`
+  guards all eight READMEs and the workflow runs it. Commit `cb531ba`.
+- Release: full build 50952972892 passed. Artifacts: zip 30,035,509 B
+  `4d34336b8d38b44ba69908d9207f980a1224aca0312619796050606861924c3b`,
+  apk 20,983,528 B
+  `0b55276db411ddff0076fc55fe7a071f11eda5be33ab07258d923dd085ba8879`,
+  setup 21,367,277 B
+  `7576618a938837c34fb5b79d712770fc997f0e6b822db7d550977328ccbdcc14`,
+  latest.json 792 B
+  `81b1fd54548aa9842388dd7a21d159fb039b5232597be201bc622affde6ed45e`,
+  notes 3,386 B
+  `71dd242edb3431a31748d8caa5937fd8f6078bbc2aa8a1647578c850e2b5a467`.
+  GitHub release 492246458 (v1.0.88) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50952972892` with backup
+  `/srv/gate-backups/gate-1.0.88-before-50952972892`. Public read-back
+  (`_release/gate-1.0.88/public-verification.txt`, 137 lines): manifest
+  1.0.88 with 2 artifacts, zip and apk HTTP 200 with server-side sha matched
+  the host, notes `/notes/1.0.88/` 3,386 B, pool 200 (654 servers,
+  commit `37d0bfc789eff0e881b07490cec1d7c28df063b4`, generated 2026-12-22T04:30:40.190Z), cn.dat 238,553 B,
+  gate-dist.service active and host files matched the declared sha.
+
 ## 1.0.87 - saving network settings stays with the account that asked
 
 - `AppController.saveNetwork` could write a settings change into whichever
