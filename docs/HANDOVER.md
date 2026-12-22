@@ -1834,6 +1834,44 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.89 - the tool contracts run in CI and the German and Turkish copy gets its letters back
+
+- The verifier now runs the reliability catalogues and five repository
+  contracts on every build: `Reliability catalogues` runs
+  `tool/test_reliability_catalogs.py` and `Repository contracts` runs
+  `test_release_contract.py`, `test_diagnostics_contract.py`,
+  `test_check_repository_policy.py`, `test_android_symbol_reuse.py` and
+  `test_archive_flutter_symbols.py`. The catalogue assertion said the Chinese
+  `diag_fail_*` titles equalled the 69 Rust transport failure codes, but the
+  Chinese table also titles client-side operation failures (backup, update,
+  engine controls), so it now asserts the Rust set is a subset (69 codes
+  against 124 Chinese titles). Commit `a30b498`.
+- German and Turkish copy had drifted back to ASCII transliterations: 26
+  German strings such as `Waehle`, `Bestaetigung` and `zurueck` became
+  `Wähle`, `Bestätigung` and `zurück`, and three Turkish strings got their
+  dotted/dotless letters and `ı`/`İ` back (44 replacements over 25 lines in
+  `de.dart`, three lines in `tr.dart`). `tool/tests/test_gate_l10n_orthography.py`
+  guards every word on the list and the workflow runs it as `L10n orthography`.
+  Commit `589f3e2`.
+- Release: full build 50974479360 passed. Artifacts: zip 30,034,127 B
+  `01a01d690c1849dd671dabd6e3e66679173a9278ea350137bfea84ee0bcba597`,
+  apk 20,983,384 B
+  `e8351f15fa00b93b6cee2435aa19031dd59513ce219aaf4eb3493f62014dcbc6`,
+  setup 21,364,577 B
+  `42e9af2524f97cf37346f7eb97553be7368a219b3b37cf18286747fdf3b2ea91`,
+  latest.json 792 B
+  `0362dcc36226372e0669e9885f7446738e544bf8c34e05e0b7150dfedde0cf71`,
+  notes 3,386 B
+  `1b21fde00bd40db072f9f73cf0b09290ab647f6944c85f5008d418739492b207`.
+  GitHub release 492307177 (v1.0.89) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50974479360` with backup
+  `/srv/gate-backups/gate-1.0.89-before-50974479360`. Public read-back
+  (`_release/gate-1.0.89/public-verification.txt`, 140 lines): manifest
+  1.0.89 with 2 artifacts, zip and apk HTTP 200 with server-side sha matched
+  the host, notes `/notes/1.0.89/` 3,386 B, pool 200 (603 servers,
+  commit `20e5bcc5a0e467918d075eac6eac0e5a806b3de3`, generated 2026-12-22T06:20:33.281Z), cn.dat 238,553 B,
+  gate-dist.service active and host files matched the declared sha.
+
 ## 1.0.88 - the update card drops its check result when the update moves on
 
 - The inline result of a manual update check could outlive the check it
