@@ -49,6 +49,10 @@ class NetworkSaveGeneration(unittest.TestCase):
         self.assertIn("class _HeldCapabilitiesEngine extends FakeEngineClient", source)
         self.assertIn("final Completer<void> capabilitiesGate = Completer<void>();", source)
         self.assertIn(
+            "const EngineCapabilities(\n      networkSettingsApplication: true,",
+            source,
+        )
+        self.assertIn(
             "a network save held on capabilities does not land on the next account",
             source,
         )

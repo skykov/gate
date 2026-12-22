@@ -16,7 +16,10 @@ class _HeldCapabilitiesEngine extends FakeEngineClient {
   @override
   Future<EngineCapabilities?> getCapabilities() async {
     await capabilitiesGate.future;
-    return const EngineCapabilities(automaticEndpoints: true);
+    return const EngineCapabilities(
+      networkSettingsApplication: true,
+      automaticEndpoints: true,
+    );
   }
 }
 
