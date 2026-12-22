@@ -5,8 +5,8 @@ import 'package:lucide_icons_flutter/lucide_icons.dart';
 import '../../core/gate_theme.dart';
 import '../../state/app_controller.dart';
 import '../common.dart';
-import '../listenable_selector.dart';
 import '../gate_dialog.dart';
+import '../listenable_selector.dart';
 
 /// States what the bundle contains and excludes before writing it, then
 /// reports where it was saved. Nothing is uploaded.
