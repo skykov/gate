@@ -119,6 +119,8 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_profile_row_chevron
       - name: Native setup tokens
         run: python3 -m unittest discover -s tool -p "test_windows_setup_tokens.py"
+      - name: Privacy disclosures
+        run: python3 -m unittest tool.tests.test_gate_privacy_disclosures
       - name: Window restore copy
         run: python3 -m unittest tool.tests.test_gate_window_restore_copy
       - name: Network save generation

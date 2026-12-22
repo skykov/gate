@@ -226,6 +226,20 @@ VPN/TUN (Windows, Linux, Android ve arka plan servisi kurulduktan sonra macOS'ta
 - **Yerel proxy'ler.** Proxy'ler varsayılan olarak geri döngü (loopback) adresinde dinler. SOCKS5 ve HTTP isteğe bağlı kullanıcı adı/parola kimlik doğrulamasını destekler; yapılandırılmış kimlik bilgileri olmadan kimlik doğrulaması gerektirmezler. Yalnızca proxy modu sistem genelinde bir VPN Kill Switch sağlamaz.
 - **Analitik yok.** Tanılamalar yerel olarak oluşturulur ve hassas veriler gizlenir. Kullanım analitiği veya otomatik yükleme yoktur ve kalite geçmişi bellekte kalır. Günlükler varsayılan olarak INFO düzeyindedir ve 7 gün veya 20 MiB ile sınırlıdır. Herkese açık Issue'larda kimlik bilgilerini veya ham tanılama paketlerini paylaşmayın; güvenlik açıklarını [SECURITY.md](SECURITY.md) üzerinden bildirin.
 
+### Ağ hedefleri
+
+Gate yalnızca özelliklerinin ihtiyaç duyduğu hedeflerle iletişim kurar. Bu isteklerin hiçbiri kurulum kimliği, reklam kimliği veya hesap adı taşımaz; güncelleme denetimi ve kullanım kılavuzu istekleri yalnızca `Gate/<sürüm>` biçiminde bir User-Agent gönderir.
+
+| Hedef | Ne zaman | Gönderilen |
+| --- | --- | --- |
+| `dl.903333.xyz` | Güncelleme denetimi (varsayılan olarak açık, Ayarlar'dan kapatılabilir), uygulama içi kullanım kılavuzu ve içerik bildirimi | IP adresiniz ve genel User-Agent; sunucu cihaz kimliğini görmez |
+| `ip.sb` (`api.ip.sb`, `api-ipv4.ip.sb`, `api-ipv6.ip.sb`) | Bağlantı başarılı olduktan sonra geçerli çıkış IP'sini ve bölgesini göstermek için | Çıkış IP adresiniz ve aynı genel User-Agent; hizmet çıkış IP'sini ve bağlandığınız zamanı görür |
+| `vpngate.net`, `raw.githubusercontent.com`, `cdn.jsdelivr.net` | VPN Gate düğüm listesini ve GeoIP verilerini yüklerken | IP adresiniz ve genel User-Agent |
+| Abonelik URL'leri, özel uç noktalar, DoH/DoT sunucuları, Cloudflare WARP®/Zero Trust ve Proton VPN | Yalnızca siz yapılandırdıktan veya oturum açtıktan sonra | Yalnızca bu özelliklerin seçtiğiniz hizmete gönderdiği veriler |
+| Geçerli ağınızın DNS sunucuları | Doğrudan kural "Geçerli ağ DNS'i"ni kullandığında (varsayılan düz UDP/53) | Çözümlenen alan adları; şifrelemek için DoH veya DoT seçin |
+
+Hesap sırları sistem kasasında (Windows Kimlik Bilgileri Yöneticisi, macOS Anahtar Zinciri, Linux Secret Service, Android Keystore) saklanır; zincir proxy sırları her kayıt için ayrı şifrelenir (Windows'ta DPAPI, macOS'ta Anahtar Zinciri, Linux'ta Secret Service, Android'de Keystore). Yapılandırma dizinindeki yapılandırma, sahneler ve abonelik URL'leri düz JSON'dur; dışa aktarılan yedekler ve `config.json` dosyaları siz şifrelemedikçe kimlik bilgilerini düz metin olarak içerir ve parolası boş bırakılan Android yedeği hiç şifrelenmez.
+
 ### Sınırlar
 
 - Android'in uygulama içi Kill Switch'i, VPN işlemi sonlandıktan sonra trafiği koruyamaz. Kurtarılamayan VPN Gate hataları da bağlantıyı sonlandırır. VPN bittikten sonra da uygulamaları engelli tutmak için hem sistem **Her zaman açık VPN** hem de **VPN'si olmayan bağlantıları engelle** seçeneklerini etkinleştirin. Bkz. [Android kurulumu](docs/INSTALLATION.md#android-and-android-tv).

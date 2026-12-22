@@ -226,6 +226,20 @@ Windows、Linux、Android（以及安裝背景服務後的 macOS）預設開啟 
 - **本機代理。** 代理預設僅供本機使用。SOCKS5 和 HTTP 支援可選的使用者名稱、密碼認證；未設定認證資料時不要求認證。僅使用代理不能提供系統級 VPN 斷網保護。
 - **不做統計。** 診斷在本機產生並移除敏感資訊，不進行使用者行為統計，也不自動上傳。網路品質歷史只保留在記憶體中。記錄預設為 INFO，最多保留 7 天或 20 MiB。不要將認證資料或原始診斷包放入公開 Issue；漏洞請透過 [SECURITY.md](SECURITY.md) 私下回報。
 
+### 連網去向
+
+Gate 只存取功能所需的目標。這些請求都不攜帶安裝 ID、廣告 ID 或帳號名稱；更新檢查與使用手冊請求只送出 `Gate/<版本>` 形式的 User-Agent。
+
+| 目標 | 觸發時機 | 送出內容 |
+| --- | --- | --- |
+| `dl.903333.xyz` | 檢查更新（預設開啟，可在設定中關閉）、應用程式內使用手冊與遠端內容清單 | 你的 IP 位址與該通用 User-Agent；伺服器看不到裝置識別碼 |
+| `ip.sb`（`api.ip.sb`、`api-ipv4.ip.sb`、`api-ipv6.ip.sb`） | 連線成功後，用於顯示目前出口 IP 與地區 | 你的出口 IP 位址與同一通用 User-Agent；該服務可看到出口 IP 與連線發生的時間 |
+| `vpngate.net`、`raw.githubusercontent.com`、`cdn.jsdelivr.net` | 載入 VPN Gate 節點清單與 GeoIP 資料 | 你的 IP 位址與通用 User-Agent |
+| 訂閱 URL、自訂端點、DoH/DoT 伺服器、Cloudflare WARP®/Zero Trust 與 Proton VPN | 僅在你設定或登入之後 | 僅限這些功能送往你所選服務的內容 |
+| 目前網路的 DNS 伺服器 | 直連規則使用「目前網路 DNS」時（預設為明文 UDP/53） | 被解析的網域名稱；可改用 DoH 或 DoT 加密 |
+
+帳號憑證保存在系統安全儲存中（Windows 認證管理員、macOS 鑰匙圈、Linux Secret Service、Android Keystore），鏈式代理設定密鑰逐筆加密（Windows 為目前使用者 DPAPI、macOS 為鑰匙圈、Linux 為 Secret Service、Android 為 Keystore）。設定目錄中的設定、情境與訂閱 URL 為明文 JSON；匯出的備份或 `config.json` 檔案在未自行加密時包含明文憑證，Android 備份留空密碼匯出時不做任何加密。
+
 ### 限制
 
 - Android 應用程式內的斷網保護無法在 VPN 處理程序結束後繼續工作。VPN Gate 無法繼續連線時，也會中斷 VPN。如果需要在 VPN 結束後繼續阻止應用程式連線至網路，請同時開啟系統的「一律啟用 VPN」和「封鎖未使用 VPN 的連線」。操作方法見 [Android 安裝說明](docs/INSTALLATION.md#android-and-android-tv)。

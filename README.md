@@ -226,6 +226,28 @@ VPN/TUN (on Windows, Linux, Android, and macOS once its background service is in
 - **Local proxies.** Proxies listen on loopback by default. SOCKS5 and HTTP support optional username/password authentication; without configured credentials they require no authentication. Proxy-only mode does not provide a system-wide VPN Kill Switch.
 - **No analytics.** Diagnostics are generated locally and redacted. There is no usage analytics or automatic upload, and quality history stays in memory. Logs default to INFO and are limited to 7 days or 20 MiB. Do not post credentials or raw diagnostic bundles in public Issues; report vulnerabilities through [SECURITY.md](SECURITY.md).
 
+### Network destinations
+
+Gate contacts only the destinations its features need. None of these requests
+carries an installation ID, advertising ID or account name; update and guide
+requests send only a `Gate/<version>` User-Agent.
+
+| Destination | When | What is sent |
+| --- | --- | --- |
+| `dl.903333.xyz` | Update checks (on by default, can be turned off in Settings), the in-app user guide and the content manifest | Your IP address and the generic User-Agent; the server sees no device identifier |
+| `ip.sb` (`api.ip.sb`, `api-ipv4.ip.sb`, `api-ipv6.ip.sb`) | After a connection succeeds, to show the current exit IP and region | Your exit IP address and the same generic User-Agent; the service sees the exit IP and when you connected |
+| `vpngate.net`, `raw.githubusercontent.com`, `cdn.jsdelivr.net` | Loading the VPN Gate node list and GeoIP data | Your IP address and a generic User-Agent |
+| Subscription URLs, custom endpoints, DoH/DoT servers, Cloudflare WARP®/Zero Trust and Proton VPN | Only after you configure or sign in to them | Only what those features send to the service you chose |
+| Your current network's DNS servers | When a direct rule uses Current network DNS (plain UDP/53 by default) | The domain names being resolved; choose DoH or DoT to encrypt them |
+
+Account secrets stay in the system vault (Windows Credential Manager, macOS
+Keychain, Linux Secret Service, Android Keystore) and chain proxy secrets are
+sealed per entry (DPAPI on Windows, Keychain on macOS, Secret Service on Linux,
+Keystore on Android). Configuration, scenes and subscription URLs in the
+configuration directory are plain JSON, and exported backups or `config.json`
+files contain credentials in plain text unless you encrypt them; an Android
+backup exported without a password is not encrypted at all.
+
 ### Limits
 
 - Android's in-app Kill Switch cannot protect traffic after the VPN process dies. VPN Gate terminal failures also end the connection. To keep apps blocked after the VPN ends, enable both system **Always-on VPN** and **Block connections without VPN**. See [Android setup](docs/INSTALLATION.md#android-and-android-tv).

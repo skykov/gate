@@ -226,6 +226,20 @@ Windows、Linux、Android（以及安装后台服务后的 macOS）默认开启 
 - **本机代理。** 代理默认仅供本机使用。SOCKS5 和 HTTP 支持可选的用户名、密码认证；未配置凭据时不要求认证。仅使用代理不能提供系统级 VPN 断网保护。
 - **不做统计。** 诊断在本地生成并脱敏，不进行用户行为统计，也不自动上传。网络质量历史只保留在内存中。日志默认为 INFO，最多保留 7 天或 20 MiB。不要将凭据或原始诊断包放入公开 Issue；漏洞请通过 [SECURITY.md](SECURITY.md) 私密报告。
 
+### 联网去向
+
+Gate 只访问功能所需的目标。这些请求都不携带安装 ID、广告 ID 或账号名；更新检查和用户手册请求只发送 `Gate/<版本>` 形式的 User-Agent。
+
+| 目标 | 触发时机 | 发送内容 |
+| --- | --- | --- |
+| `dl.903333.xyz` | 检查更新（默认开启，可在设置中关闭）、应用内使用手册与远程内容清单 | 你的 IP 地址与该通用 User-Agent；服务端看不到设备标识 |
+| `ip.sb`（`api.ip.sb`、`api-ipv4.ip.sb`、`api-ipv6.ip.sb`） | 连接成功后，用于显示当前出口 IP 与归属地 | 你的出口 IP 地址与同一通用 User-Agent；该服务可看到出口 IP 和连接发生的时间 |
+| `vpngate.net`、`raw.githubusercontent.com`、`cdn.jsdelivr.net` | 加载 VPN Gate 节点列表与 GeoIP 数据 | 你的 IP 地址与通用 User-Agent |
+| 订阅 URL、自定义端点、DoH/DoT 服务器、Cloudflare WARP®/Zero Trust 与 Proton VPN | 仅在你配置或登录之后 | 仅限这些功能发往你所选服务的内容 |
+| 当前网络的 DNS 服务器 | 直连规则使用“当前网络 DNS”时（默认明文 UDP/53） | 被解析的域名；可改用 DoH 或 DoT 加密 |
+
+账号凭据保存在系统安全存储中（Windows 凭据管理器、macOS 钥匙串、Linux Secret Service、Android Keystore），链式代理配置密钥逐条加密（Windows 为当前用户 DPAPI、macOS 为钥匙串、Linux 为 Secret Service、Android 为 Keystore）。配置目录中的配置、场景与订阅 URL 为明文 JSON；导出的备份或 `config.json` 文件在未自行加密时包含明文凭据，Android 备份留空密码导出时不做任何加密。
+
 ### 限制
 
 - Android 应用内的断网保护无法在 VPN 进程结束后继续工作。VPN Gate 无法继续连接时，也会断开 VPN。如果需要在 VPN 结束后继续阻止应用联网，请同时开启系统的“始终开启的 VPN”和“屏蔽未使用 VPN 的所有连接”。操作方法见 [Android 安装说明](docs/INSTALLATION.md#android-and-android-tv)。

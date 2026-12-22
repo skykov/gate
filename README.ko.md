@@ -226,6 +226,20 @@ VPN/TUN(Windows, Linux, Android 및 백그라운드 서비스가 설치된 macOS
 - **로컬 프록시.** 프록시는 기본적으로 루프백 주소에서만 수신 대기합니다. SOCKS5와 HTTP는 선택적인 사용자 이름·비밀번호 인증을 지원하며, 인증 정보를 설정하지 않으면 인증을 요구하지 않습니다. 프록시 전용 모드는 시스템 전체의 VPN Kill Switch를 제공하지 않습니다.
 - **분석 없음.** 진단은 로컬에서 생성하고 민감한 정보를 제거합니다. 사용 분석이나 자동 업로드는 없으며, 품질 기록은 메모리에만 보관합니다. 기본 로그 수준은 INFO이고, 보관 한도는 7일 또는 20 MiB입니다. 인증 정보나 원본 진단 묶음을 공개 Issue에 올리지 마세요. 취약점은 [SECURITY.md](SECURITY.md)의 절차에 따라 비공개로 신고하세요.
 
+### 통신 대상
+
+Gate는 기능에 필요한 대상과만 통신합니다. 이러한 요청에는 설치 ID, 광고 ID 또는 계정 이름이 포함되지 않으며, 업데이트 확인과 사용 안내 요청은 `Gate/<버전>` 형식의 User-Agent만 보냅니다.
+
+| 대상 | 시점 | 전송 내용 |
+| --- | --- | --- |
+| `dl.903333.xyz` | 업데이트 확인(기본 켜짐, 설정에서 끌 수 있음), 앱 내 사용 안내, 콘텐츠 매니페스트 | IP 주소와 일반 User-Agent. 서버는 기기 식별자를 보지 못합니다 |
+| `ip.sb`(`api.ip.sb`, `api-ipv4.ip.sb`, `api-ipv6.ip.sb`) | 연결 성공 후 현재 출구 IP와 지역을 표시할 때 | 출구 IP 주소와 같은 일반 User-Agent. 이 서비스는 출구 IP와 연결 시각을 볼 수 있습니다 |
+| `vpngate.net`, `raw.githubusercontent.com`, `cdn.jsdelivr.net` | VPN Gate 노드 목록과 GeoIP 데이터를 불러올 때 | IP 주소와 일반 User-Agent |
+| 구독 URL, 사용자 지정 엔드포인트, DoH/DoT 서버, Cloudflare WARP®/Zero Trust, Proton VPN | 직접 구성하거나 로그인한 뒤에만 | 해당 기능이 선택한 서비스로 보내는 내용만 |
+| 현재 네트워크의 DNS 서버 | 직접 규칙이 "현재 네트워크 DNS"를 사용할 때(기본은 평문 UDP/53) | 확인하는 도메인 이름. DoH 또는 DoT를 선택하면 암호화됩니다 |
+
+계정 비밀은 시스템 보관소(Windows 자격 증명 관리자, macOS 키체인, Linux Secret Service, Android Keystore)에, 체인 프록시 비밀은 항목별로 암호화되어 저장됩니다(Windows DPAPI, macOS 키체인, Linux Secret Service, Android Keystore). 설정 디렉터리의 설정, 시나리오, 구독 URL은 평문 JSON이며, 내보낸 백업이나 `config.json`은 직접 암호화하지 않으면 평문 자격 증명을 포함합니다. 비밀번호를 비운 Android 백업은 암호화되지 않습니다.
+
 ### 제한 사항
 
 - Android의 앱 내 Kill Switch는 VPN 프로세스가 종료된 뒤에는 트래픽을 보호할 수 없습니다. VPN Gate의 종료를 유발하는 오류도 연결을 끝냅니다. VPN이 끝난 뒤에도 앱 연결을 차단하려면 시스템의 **연결 유지 VPN**과 **VPN 없는 연결 차단**을 모두 켜세요. [Android 설정](docs/INSTALLATION.md#android-and-android-tv)을 참고하세요.
