@@ -1834,6 +1834,37 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.90 - the diagnostic bundle path copies in one tap
+
+- The diagnostics export panel showed the bundle path in a read-only
+  selectable field, so Windows users had to drag-select the whole path before
+  they could paste it anywhere. The panel now has a `Copy path` action next to
+  the exported path and confirms with `Path copied`, with the two new strings
+  (`copy_path`, `path_copied`) translated in all 21 catalogues through
+  `ux_refinements.dart`. A widget test (`diagnostics_copy_path_test.dart`)
+  covers the tap and the confirmation, and `tool/tests/test_gate_diagnostic_copy_path.py`
+  guards the panel, the strings and the workflow wiring. Commit `be45107`;
+  commit `c5412cf` sorts the panel's imports so the analyzer stays clean.
+- Release: full build 50989189938 passed. Artifacts: zip 30,035,808 B
+  `d158bb08dd75a22e5b13597298fe64eed9aa0ac614328aefc2019ad978310f95`,
+  apk 20,983,972 B
+  `a896de6b38cc194812068a4fc33d3f3814fae8a74ac8e22641fb77578eaf01bf`,
+  setup 21,365,636 B
+  `7cf41cb03c938ef794ca59094ec2b7b8e9711cef0599d25d7d841d95cd09c182`,
+  latest.json 792 B
+  `d274baec98d189e54547f3d98f846350c799efaa51da2274da0e1a920dd1e152`,
+  notes 3,386 B
+  `87f2d51bde8a29bf75b19a94891fa3a81e72d91bfa38ffbffe85feb988ff7661`.
+  GitHub release 492397888 (v1.0.90) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50989189938` with backup
+  `/srv/gate-backups/gate-1.0.90-before-50989189938`. Public read-back
+  (`_release/gate-1.0.90/public-verification.txt`, 143 lines): manifest
+  1.0.90 with 2 artifacts, zip and apk HTTP 200 with server-side sha matched
+  the host, notes `/notes/1.0.90/` 3,386 B, pool 200 (635 servers,
+  commit `b26eeb6757a50dec0201a81ce8a4dfb8e79023ad`, generated 2026-12-22T07:31:08.924Z), cn.dat 238,553 B,
+  gate-dist.service active and host files matched the declared sha.
+- Commit `4ad7fcb` bumps the version to 1.0.90.
+
 ## 1.0.89 - the tool contracts run in CI and the German and Turkish copy gets its letters back
 
 - The verifier now runs the reliability catalogues and five repository
