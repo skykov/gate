@@ -52,6 +52,7 @@ class NetworkSaveGeneration(unittest.TestCase):
             "const EngineCapabilities(\n      networkSettingsApplication: true,",
             source,
         )
+        self.assertIn("tlsFingerprints: TlsFingerprint.values,", source)
         self.assertIn(
             "a network save held on capabilities does not land on the next account",
             source,

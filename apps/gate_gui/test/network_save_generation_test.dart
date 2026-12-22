@@ -18,6 +18,9 @@ class _HeldCapabilitiesEngine extends FakeEngineClient {
     await capabilitiesGate.future;
     return const EngineCapabilities(
       networkSettingsApplication: true,
+      maxMasqueConnections: 8,
+      l4MasqueConnections: true,
+      tlsFingerprints: TlsFingerprint.values,
       automaticEndpoints: true,
     );
   }
