@@ -1834,6 +1834,41 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.86 - the setup and uninstall windows follow the Gate green
+
+- `packaging/windows/setup/tokens.json` carried the retired orange palette
+  (primary `#C2500C`), so the native bootstrapper and uninstaller still
+  painted orange while the Flutter app used the Gate green. The tokens now
+  derive from the app palette, `packaging/windows/bootstrapper/setup_tokens.h`
+  and `crates/gate-uninstall/src/tokens_generated.rs` were regenerated with
+  `tool/generate_windows_setup_tokens.py`, and
+  `tool/test_windows_setup_tokens.py` asserts the Gate colors, and
+  `.github/workflows/gate-build.yml` runs it in the verify job. Commit `5aa043e`.
+- Every README language drops the v0.4.0 download note and the stale
+  self-signed signing wording (commit `131ea88`); the titlebar restore
+  button in the 20 translations now says restoring the window instead of
+  restoring the app (commit `0dc2f52`). Commit `e4f87b9` bumps the version
+  to 1.0.86.
+- Release: full build 50922932763 passed all four jobs (Render README
+  artwork skipped as before). Artifacts: zip 30,034,979 B
+  `3b84373ed58b9cc65a64c68b532411c2db1eb05130be0aa70f918ce7d6a6d90d`,
+  apk 20,982,776 B
+  `c9f9b80490db61bd930abd19c0b2139f77457581c00e1e0fbf5cb86ed79c83e0`,
+  setup 21,366,051 B
+  `049c3ed7471003fd234bd7049c91858db2739204b62929f5815f77397c6c8717`,
+  latest.json 792 B
+  `730452ec2ee2b41343f1c637326d35f6eebe208b65ea9be3db2e1aa81fb8d2b8`,
+  notes 3,386 B
+  `30b9f345741af4d596dfbc824ba61abbbf557c7246bd5ae8727e16a492766878`.
+  GitHub release 492035029 (v1.0.86) in skykov/gate-dist. Deployed from
+  `/tmp/gate-final-50922932763` with backup
+  `/srv/gate-backups/gate-1.0.86-before-50922932763`. Public read-back
+  (`_release/gate-1.0.86/public-verification.txt`, 131 lines): manifest
+  1.0.86 with 2 artifacts, zip and apk HTTP 200 with server-side sha matched
+  the host, notes `/notes/1.0.86/` 3,386 B, pool 200 (678 servers,
+  commit `b949e23613c296264ef1cd4d0cfff80d9ec18f64`, generated 2026-12-22T00:10:33.792Z), cn.dat 238,553 B,
+  gate-dist.service active and host files matched the declared sha.
+
 ## 1.0.85 - the chained VPN Gate handshake gets a bounded grace window
 
 - `crates/gate-transport/src/vpngate.rs` replaces the bare
