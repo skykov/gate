@@ -2733,6 +2733,7 @@ class AppController extends ChangeNotifier {
     updateDownloadedBytes = 0;
     updateTotalBytes = package.size;
     updateError = null;
+    updateCheckSummary = null;
     lastError = null;
     _notifyListeners();
     downloadedUpdatePath = null;
@@ -2835,6 +2836,7 @@ class AppController extends ChangeNotifier {
     final generation = _updateOperationGeneration;
     updatePhase = UpdateOperationPhase.installing;
     updateError = null;
+    updateCheckSummary = null;
     _notifyListeners();
     var disconnectFailed = false;
     var installFailureCode = '';
@@ -2901,6 +2903,7 @@ class AppController extends ChangeNotifier {
       }
       downloadedUpdatePath = null;
       updateDownloadedBytes = 0;
+      updateTotalBytes = 0;
       updatePhase = UpdateOperationPhase.available;
       _notifyListeners();
     }
@@ -2910,6 +2913,8 @@ class AppController extends ChangeNotifier {
     if (success) return;
     downloadedUpdatePath = null;
     updateDownloadedBytes = 0;
+    updateTotalBytes = 0;
+    updateCheckSummary = null;
     updatePhase = updateResult?.available == true
         ? UpdateOperationPhase.available
         : UpdateOperationPhase.idle;
@@ -3419,7 +3424,12 @@ class AppController extends ChangeNotifier {
       } on Object catch (error) {
         cleanupError = userFacingError(strings, error);
       }
-      if (_disposed || generation != _updateOperationGeneration) return;
+      if (_disposed || generation != _updateOperationGeneration) {
+        downloadedUpdatePath = null;
+        updateDownloadedBytes = 0;
+        updateTotalBytes = 0;
+        return;
+      }
       downloadedUpdatePath = null;
       updateDownloadedBytes = 0;
       updateTotalBytes = 0;
@@ -3615,6 +3625,7 @@ class AppController extends ChangeNotifier {
 
   void clearNotice() {
     lastNotice = null;
+    updateCheckSummary = null;
     _notifyListeners();
   }
 

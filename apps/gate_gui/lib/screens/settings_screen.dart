@@ -568,7 +568,8 @@ class _UpdateActions extends StatelessWidget {
           ),
           const SizedBox(height: 8),
         ],
-        if (controller.updateCheckSummary case final summary?) ...<Widget>[
+        if (!controller.updateOperationActive && controller.updateError == null)
+          if (controller.updateCheckSummary case final summary?) ...<Widget>[
           Row(
             key: const ValueKey('update-check-result'),
             children: <Widget>[

@@ -16,8 +16,26 @@ class UpdateCheckResultInCard(unittest.TestCase):
     def test_the_controller_keeps_the_last_manual_check_outcome(self) -> None:
         source = CONTROLLER.read_text(encoding="utf-8")
         self.assertIn("String? updateCheckSummary;", source)
-        self.assertEqual(source.count("updateCheckSummary = null;"), 2)
+        self.assertEqual(source.count("updateCheckSummary = null;"), 6)
         self.assertIn("updateCheckSummary = lastNotice;", source)
+        # Downloading, installing, finishing an install and dismissing the
+        # notice each retire the earlier check outcome.
+        self.assertIn(
+            "    updateError = null;\n    updateCheckSummary = null;\n"
+            "    lastError = null;",
+            source,
+        )
+        self.assertIn(
+            "  void clearNotice() {\n    lastNotice = null;\n"
+            "    updateCheckSummary = null;",
+            source,
+        )
+        self.assertIn(
+            "    if (success) return;\n    downloadedUpdatePath = null;\n"
+            "    updateDownloadedBytes = 0;\n    updateTotalBytes = 0;\n"
+            "    updateCheckSummary = null;",
+            source,
+        )
         self.assertLess(
             source.index("updatePhase = UpdateOperationPhase.checking;\n"
                          "    updateError = null;\n    updateCheckSummary = null;"),
@@ -31,7 +49,10 @@ class UpdateCheckResultInCard(unittest.TestCase):
             source,
         )
         self.assertIn(
-            "if (controller.updateCheckSummary case final summary?) ...<Widget>[",
+            "if (!controller.updateOperationActive && "
+            "controller.updateError == null)\n"
+            "          if (controller.updateCheckSummary case final summary?) "
+            "...<Widget>[",
             source,
         )
         self.assertIn("key: const ValueKey('update-check-result'),", source)
@@ -52,6 +73,11 @@ class UpdateCheckResultInCard(unittest.TestCase):
             "a failed check clears the earlier inline result and shows the error",
             source,
         )
+        self.assertIn(
+            "dismissing the notice also drops the inline check result",
+            source,
+        )
+        self.assertIn("app.clearNotice();", source)
         self.assertIn("const ValueKey('update-check-result')", source)
         self.assertIn("engine.updateCheckError = const EngineException(", source)
         self.assertIn("section: AppSection.settings,", source)

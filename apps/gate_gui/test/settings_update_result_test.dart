@@ -102,4 +102,28 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'dismissing the notice also drops the inline check result',
+    (tester) async {
+      final app = await pumpWorkflow(
+        tester,
+        WorkflowEngine(),
+        section: AppSection.settings,
+      );
+
+      await tapCheckNow(tester, app);
+      expect(inlineResult(), findsOneWidget);
+
+      app.clearNotice();
+      await tester.pumpAndSettle();
+
+      expect(inlineResult(), findsNothing);
+      expect(
+        find.text(app.strings.get('already_latest')),
+        findsNothing,
+      );
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
