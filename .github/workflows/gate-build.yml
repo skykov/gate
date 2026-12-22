@@ -119,6 +119,15 @@ jobs:
         run: python3 -m unittest tool.tests.test_gate_profile_row_chevron
       - name: Native setup tokens
         run: python3 -m unittest discover -s tool -p "test_windows_setup_tokens.py"
+      - name: Reliability catalogues
+        run: python3 -m unittest discover -s tool -p "test_reliability_catalogs.py"
+      - name: Repository contracts
+        run: |
+          python3 -m unittest discover -s tool -p "test_release_contract.py"
+          python3 -m unittest discover -s tool -p "test_diagnostics_contract.py"
+          python3 -m unittest discover -s tool -p "test_check_repository_policy.py"
+          python3 -m unittest discover -s tool -p "test_android_symbol_reuse.py"
+          python3 -m unittest discover -s tool -p "test_archive_flutter_symbols.py"
       - name: Privacy disclosures
         run: python3 -m unittest tool.tests.test_gate_privacy_disclosures
       - name: L10n orthography

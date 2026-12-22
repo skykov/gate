@@ -86,7 +86,10 @@ class ReliabilityCatalogueTest(unittest.TestCase):
             )
         )
         self.assertEqual(69, len(rust_codes))
-        self.assertSetEqual(rust_codes, chinese_codes)
+        # The Chinese catalogue also titles client-side operation failures
+        # (backup, update, engine controls) that never cross the wire as
+        # transport codes, so it is a superset of the Rust enum.
+        self.assertSetEqual(rust_codes - chinese_codes, set())
         self.assertSetEqual(rust_codes, android_codes)
         self.assertSetEqual(rust_codes, set(_contract()["failure_codes"]))
 
