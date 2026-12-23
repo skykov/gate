@@ -85,10 +85,12 @@
 | 6 | Rust 格式检查 | `cargo fmt --all --check`（仓库根目录） | 未启动 | — | **NOT RUN** | 本机 `cargo`/`rustc` MISSING；未安装 Rust 1.97.1。 |
 | 7 | Rust Clippy | `cargo clippy --workspace --all-targets --locked --offline -- -D warnings`（仓库根目录） | 未启动 | — | **NOT RUN** | 本机无 Cargo/Rust；未尝试联网下载依赖。 |
 | 8 | Rust 测试 | `cargo test --workspace --all-targets --locked --offline`（仓库根目录） | 未启动 | — | **NOT RUN** | 本机无 Cargo/Rust；CI 中的 interop/third_party 测试同样未运行。 |
-| 9 | 各平台 CI 工作流（Linux/Windows/macOS/Android） | 未触发 | 未启动 | — | **NOT RUN** | 无提交/推送/工作流触发授权；本轮按计划不做发布或远端操作。 |
+| 9 | Gate build CI `verify` 全量回归（临时分支） | `gh workflow run gate-build.yml --ref ci/gate-update-race-20261223 -f only=verify -f version=auto` | 2026-12-23 20:46–20:49 +08:00（UTC 12:46–12:49） | 0 | **PASS** | run [51335783874](https://github.com/skykov/gate/actions/runs/51335783874)，提交 `da678c0`，`Regression checks` success：Flutter 276 tests passed、`flutter analyze` No issues、Rust 核心回归 45 passed + 1 update redirect passed、Python 守卫通过。`only=verify` 跳过平台构建与发布；`ci.yml` 仍 disabled。 |
 | 10 | 真实平台冒烟与恢复流程 | 未执行 | 未启动 | — | **BLOCKED** | 需要用户另行确认平台/设备/VM、安装包、账户/凭据、网络与系统级操作；不在本轮自动执行范围（计划 Task 5）。 |
 
 > 说明：PowerShell 将 Python unittest 写向 stderr 的进度点呈现为 `NativeCommandError` 文本，但进程退出码（保存日志的 `cmd /c` 运行）为 `0`，日志结尾为 `Ran 201 tests in 5.623s`、`OK`。不要把 PowerShell 的错误流展示误判为测试失败；上面的退出码来自实际进程/`$LASTEXITCODE`。
+>
+> 远端 CI 通过后，本机 Python 全量守卫复跑为 204 tests OK；本机 Flutter/Rust 工具链缺失的记录仍只适用于“本机”，不代表远端 CI 未执行。CI 构建与发布作业未执行。
 
 ## Python 全量守卫覆盖摘要
 
@@ -104,9 +106,14 @@
 
 ## 缺陷记录
 
-本轮**没有确认的 FAIL 缺陷**，因此没有可复现缺陷条目。以下只作为待调查/覆盖边界，不登记为已确认缺陷：
+首次远端 CI 暴露并已修复两个问题：
 
-- Flutter UI/控制器测试未在本机执行，不能确认新增的“清除数据按钮提示安装中”及原有更新/退出清理回归在 Flutter 运行时通过；需有固定 SDK 的 CI 或环境执行。
+1. `clear_data_panel.dart` / `clear_data_panel_test.dart` 缺少 `UpdateOperationPhase` / `app_models.dart` 导入，Flutter 编译失败；补齐导入后通过。
+2. 退出清理取消进行中的更新下载时 `updatePhase` 仍停在 `verifying`，`quit cancels an in-flight update download before engine disconnect` 失败；在 `_disconnectForExit()` 将 `downloading`/`verifying` 复位为 `idle` 后通过。
+
+以下仍只是未验证覆盖边界，不登记为已确认缺陷：
+
+- 平台打包构建/安装包与 `ci.yml` 独立矩阵未执行；Flutter/Rust 测试通过仅覆盖 `gate-build.yml` 的 `verify` 作业内容。
 - 真实 Windows 安装、更新、卸载、系统代理/TUN 行为没有实机证据；当前只验证了源码合约。
 - macOS/Linux/Android 平台行为、签名/权限/服务、真实网络访问（VPN Gate、订阅、Proton、WARP）均未在本机验证。
 
