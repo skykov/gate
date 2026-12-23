@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:lucide_icons_flutter/lucide_icons.dart';
 
 import '../core/gate_theme.dart';
+import '../models/app_models.dart';
 import '../state/app_controller.dart';
 import 'common.dart';
 import 'controller_selector.dart';
@@ -55,10 +56,11 @@ class _ClearDataPanelState extends State<ClearDataPanel> {
     setState(() => _failure = null);
     final cleared = await controller.clearAllData();
     if (!cleared && mounted) {
-      setState(
-        () => _failure =
-            controller.lastError ?? controller.strings.get('operation_failed'),
-      );
+      final failure =
+          controller.updatePhase == UpdateOperationPhase.installing
+          ? controller.strings.get('diag_fail_UPDATE_INSTALL_IN_PROGRESS')
+          : controller.lastError ?? controller.strings.get('operation_failed');
+      setState(() => _failure = failure);
     }
     // A reset returns to onboarding, so leave every subpage above it.
     if (cleared && !controller.onboardingComplete && context.mounted) {

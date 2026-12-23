@@ -1070,6 +1070,24 @@ void main() {
       }
     }
   });
+  test('a Windows system proxy failure names the proxy, not the generic retry', () {
+    // The Windows agent reports SYSTEM_PROXY_APPLY_FAILED when it cannot set
+    // the system proxy; without a catalogue title and a repair the banner said
+    // only "Operation failed".
+    for (final id in kCatalogs.keys) {
+      final strings = _catalogStrings(id);
+      final text = userFacingFailure(strings, code: 'SYSTEM_PROXY_APPLY_FAILED');
+      expect(
+        text,
+        '${strings.get('diag_fail_SYSTEM_PROXY_APPLY_FAILED')}\n'
+        '${strings.get('diag_fix_restore_platform_state')}',
+        reason: id,
+      );
+      expect(text, isNot(strings.get('operation_failed')), reason: id);
+      expect(text, isNot(contains('SYSTEM_PROXY_APPLY_FAILED')));
+    }
+  });
+
 }
 
 AppStrings _catalogStrings(String id) {

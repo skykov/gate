@@ -630,6 +630,7 @@ const Map<String, String> kViCatalog = <String, String>{
       'Trạng thái proxy hệ thống không khớp',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Khôi phục tuyến chưa đủ',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'Khôi phục DNS chưa đủ',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate không thể áp dụng proxy hệ thống Windows',
   'diag_fail_SYSTEM_PROXY_STALE':
       'Trạng thái proxy hệ thống của Gate chưa được dọn',
   'diag_fail_PLATFORM_RECOVERY_PENDING': 'Chưa khôi phục cài đặt mạng hệ thống',

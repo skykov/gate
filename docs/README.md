@@ -45,6 +45,10 @@ Continuous connection behavior and control compatibility: [English technical ref
 | Document | Read it for / 用途 |
 | --- | --- |
 | [Contributing](../CONTRIBUTING.md) | Toolchain setup and change-scoped checks / 工具链准备与检查矩阵 |
+| [Maintainer handover](HANDOVER.md) | Current takeover checkpoint, preserved worktree, test gaps and fork release entry points / 接手基线、遗留改动、验证缺口与本分支发布入口 |
+| [Complete handover 2026-12-23](HANDOVER-2026-12-23.md) | Full current handoff: dirty patch inventory, race fixes, evidence, release discipline and next-agent checklist / 完整交接：脏补丁清单、竞态修复、证据、发布纪律与接手清单 |
+| [Gate functional test matrix](qa/gate-functional-test-matrix.md) | Feature, platform, edge-case and integration coverage with honest NOT RUN/BLOCKED status / 功能、平台与边界覆盖矩阵 |
+| [Gate QA execution results](qa/gate-test-results.md) | Local commands, results, environment limits and remaining acceptance gaps / 本机执行记录、环境限制与待验收缺口 |
 | [Development-machine safety](../CONTRIBUTING.md#development-machines) | Workstation limits, isolation, and evidence requirements / 开发机安全边界与验证要求 |
 | [Implementation progress](IMPLEMENTATION.md) | Source-tree milestones, not proof of a test run / 源码实现进度，不等同于测试通过 |
 | [macOS TUN Agent](MACOS_TUN_AGENT.md) | Integrated root Agent/utun, recovery, service maintenance and release gate / 免订阅 Agent、TUN、恢复与分发验收门槛 |

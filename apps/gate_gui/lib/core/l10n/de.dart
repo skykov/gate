@@ -646,6 +646,7 @@ const Map<String, String> kDeCatalog = <String, String>{
       'Systemproxy-Zustand stimmt nicht überein',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Routenwiederherstellung unvollständig',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'DNS-Wiederherstellung unvollständig',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate konnte den Windows-Systemproxy nicht anwenden',
   'diag_fail_SYSTEM_PROXY_STALE': 'Gate-Systemproxy-Zustand nicht bereinigt',
   'diag_fail_PLATFORM_RECOVERY_PENDING':
       'Netzwerkeinstellungen des Systems noch nicht wiederhergestellt',

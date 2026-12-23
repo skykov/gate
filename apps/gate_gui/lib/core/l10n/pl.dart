@@ -641,6 +641,7 @@ const Map<String, String> kPlCatalog = <String, String>{
       'Stan proxy systemowego jest niezgodny',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Przywracanie tras niekompletne',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'Przywracanie DNS niekompletne',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate nie zdołał zastosować proxy systemowego Windows',
   'diag_fail_SYSTEM_PROXY_STALE':
       'Nie wyczyszczono stanu systemowego proxy Gate',
   'diag_fail_PLATFORM_RECOVERY_PENDING':

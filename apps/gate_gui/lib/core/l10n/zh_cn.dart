@@ -566,6 +566,7 @@ const Map<String, String> kZhCnCatalog = <String, String>{
   'diag_fail_SYSTEM_PROXY_STATE_MISMATCH': '系统代理状态不一致',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': '路由恢复不完整',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'DNS 恢复不完整',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate 未能应用 Windows 系统代理',
   'diag_fail_SYSTEM_PROXY_STALE': 'Gate 的系统代理状态尚未清理',
   'diag_fail_PLATFORM_RECOVERY_PENDING': '系统网络设置尚未还原',
   'diag_fail_PACKET_SEND_FAILED': '数据包发送失败',

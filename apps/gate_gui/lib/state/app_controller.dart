@@ -2367,6 +2367,15 @@ class AppController extends ChangeNotifier {
 
   Future<void> _disconnectForExit() async {
     _connectionIntent++;
+    // Quitting must retire an in-flight update operation before the engine is
+    // stopped: a download is not registered in _pendingOperations, so without
+    // this it would keep writing after the exit cleanup finished.
+    _updateCancellation?.cancel();
+    _updateOperationGeneration++;
+    if (updatePhase == UpdateOperationPhase.downloading ||
+        updatePhase == UpdateOperationPhase.verifying) {
+      updatePhase = UpdateOperationPhase.idle;
+    }
     await _onboardingPreferenceWrites;
     await LinuxPreferencesStore.flushPending();
     // Some accepted account writes (for example identity changes) run outside
@@ -2723,7 +2732,8 @@ class AppController extends ChangeNotifier {
         package == null ||
         version == null ||
         updateOperationActive ||
-        _clearing) {
+        _clearing ||
+        _exitCleanup != null) {
       return;
     }
     final generation = ++_updateOperationGeneration;
@@ -2833,6 +2843,11 @@ class AppController extends ChangeNotifier {
         updatePhase != UpdateOperationPhase.ready) {
       return;
     }
+    // An exit cleanup or a data clear runs outside the write queues. Starting
+    // the installer now would hand the package to the engine and then fail the
+    // run without a message, leaving the card stuck on "installing" or
+    // throwing away a verified package the next attempt could still use.
+    if (_exitCleanup != null || _clearing) return;
     final generation = _updateOperationGeneration;
     updatePhase = UpdateOperationPhase.installing;
     updateError = null;
@@ -2878,7 +2893,7 @@ class AppController extends ChangeNotifier {
       // The install failure belongs to the update card. `_run` already
       // published it as `lastError`, so move the message into the card
       // instead of showing the same banner on Home and in Settings.
-      final failure = lastError;
+      final failure = lastError ?? strings.get('operation_failed');
       lastError = null;
       updateError = failure;
       if (package.platform == 'linux' ||
@@ -3171,7 +3186,11 @@ class AppController extends ChangeNotifier {
   }
 
   Future<bool> clearAllData() async {
-    if (_clearing || _disposed) return false;
+    if (_clearing ||
+        _disposed ||
+        updatePhase == UpdateOperationPhase.installing) {
+      return false;
+    }
     _clearing = true;
     _pendingConnection = null;
     _verifyConnectionErrorsAfterCancel = false;

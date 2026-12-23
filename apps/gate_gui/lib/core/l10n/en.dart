@@ -629,6 +629,7 @@ const Map<String, String> kEnCatalog = <String, String>{
   'diag_fail_SYSTEM_PROXY_STATE_MISMATCH': 'System proxy state mismatch',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Route restore incomplete',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'DNS restore incomplete',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate could not apply the Windows system proxy',
   'diag_fail_SYSTEM_PROXY_STALE': 'Gate system-proxy state was not cleaned up',
   'diag_fail_PLATFORM_RECOVERY_PENDING':
       'System network settings not yet restored',

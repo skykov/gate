@@ -152,7 +152,10 @@ jobs:
           python3 -m unittest tool.tests.test_gate_release_helpers
           python3 -m unittest tool.tests.test_gate_pool_tooling
       - name: Every guard ships with the pipeline
-        run: python3 -m unittest tool.tests.test_gate_ci_covers_every_guard
+        run: |
+          python3 -m unittest tool.tests.test_gate_ci_covers_every_guard
+          python3 -m unittest tool.tests.test_gate_clear_install_feedback
+          python3 -m unittest tool.tests.test_gate_update_exit_race
       - name: Install pinned Flutter
         run: |
           git clone --depth 1 --branch "$FLUTTER_VERSION" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
@@ -175,6 +178,7 @@ jobs:
             test/home_error_diagnostics_test.dart test/mobile_home_test.dart \
             test/profiles_notice_banner_test.dart \
             test/recents_visibility_test.dart test/bypass_settings_test.dart \
+            test/clear_data_panel_test.dart \
             test/diagnostic_conclusion_test.dart test/backup_test.dart \
             test/user_guide_test.dart test/connect_dial_color_test.dart \
             test/home_connect_shortcut_test.dart test/home_latency_test.dart \

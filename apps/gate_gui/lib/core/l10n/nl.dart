@@ -640,6 +640,7 @@ const Map<String, String> kNlCatalog = <String, String>{
       'Systeemproxystatus komt niet overeen',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Routeherstel onvolledig',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'DNS-herstel onvolledig',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate kon de Windows-systeemproxy niet toepassen',
   'diag_fail_SYSTEM_PROXY_STALE':
       'Status van de Gate-systeemproxy niet opgeschoond',
   'diag_fail_PLATFORM_RECOVERY_PENDING':

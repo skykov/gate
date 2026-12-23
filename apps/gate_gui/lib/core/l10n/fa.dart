@@ -630,6 +630,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fail_SYSTEM_PROXY_STATE_MISMATCH': 'وضعیت پروکسی سیستم مطابقت ندارد',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'بازیابی مسیر ناقص است',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'بازیابی DNS ناقص است',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate نتوانست پراکسی سیستم ویندوز را اعمال کند',
   'diag_fail_SYSTEM_PROXY_STALE': 'وضعیت پروکسی سیستم Gate پاک‌سازی نشده است',
   'diag_fail_PLATFORM_RECOVERY_PENDING':
       'تنظیمات شبکهٔ سیستم هنوز بازگردانده نشده است',

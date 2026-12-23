@@ -620,6 +620,7 @@ const Map<String, String> kArCatalog = <String, String>{
   'diag_fail_SYSTEM_PROXY_STATE_MISMATCH': 'حالة وكيل النظام غير متطابقة',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'استعادة المسارات غير مكتملة',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'استعادة DNS غير مكتملة',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'تعذّر على Gate تطبيق وكيل النظام في Windows',
   'diag_fail_SYSTEM_PROXY_STALE': 'لم تُنظَّف حالة وكيل النظام الخاصة بـ Gate',
   'diag_fail_PLATFORM_RECOVERY_PENDING': 'لم تُستعد إعدادات شبكة النظام بعد',
   'diag_fail_PACKET_SEND_FAILED': 'فشل إرسال الرزمة',

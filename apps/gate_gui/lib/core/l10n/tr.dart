@@ -637,6 +637,7 @@ const Map<String, String> kTrCatalog = <String, String>{
       'Sistem proxy’sinin durumu eşleşmiyor',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Rota geri yükleme tamamlanmadı',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'DNS geri yükleme eksik',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate Windows sistem proxy’sini uygulayamadı',
   'diag_fail_SYSTEM_PROXY_STALE': 'Gate sistem proxy durumu temizlenmedi',
   'diag_fail_PLATFORM_RECOVERY_PENDING':
       'Sistem ağ ayarları henüz geri yüklenmedi',

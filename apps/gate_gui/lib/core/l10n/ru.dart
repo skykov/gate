@@ -636,6 +636,7 @@ const Map<String, String> kRuCatalog = <String, String>{
       'Состояние системного прокси не совпадает',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Восстановление маршрутов неполное',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'Восстановление DNS неполное',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate не удалось применить системный прокси Windows',
   'diag_fail_SYSTEM_PROXY_STALE':
       'Состояние системного прокси Gate не было очищено',
   'diag_fail_PLATFORM_RECOVERY_PENDING':

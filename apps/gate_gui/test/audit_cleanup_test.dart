@@ -58,6 +58,7 @@ class HeldPublisher extends UpdateDownloader {
   final release = Completer<void>();
   final actions = <String>[];
   int downloads = 0;
+  UpdateDownloadCancellation? lastCancellation;
   @override
   Future<String> download(
     UpdatePackage package, {
@@ -65,6 +66,7 @@ class HeldPublisher extends UpdateDownloader {
     required UpdateDownloadCancellation cancellation,
   }) async {
     actions.add('download-${++downloads}');
+    lastCancellation = cancellation;
     return 'test-update.msi.part';
   }
 
@@ -145,6 +147,33 @@ class RejectingEngine extends CacheDirectoryEngine {
   }
 }
 
+class HeldInstallerEngine extends FakeEngineClient {
+  final installEntered = Completer<void>();
+  final installRelease = Completer<void>();
+  int clearCalls = 0;
+
+  @override
+  Future<void> installUpdatePackage({
+    required String path,
+    required String version,
+    required UpdatePackage package,
+  }) async {
+    installEntered.complete();
+    await installRelease.future;
+    await super.installUpdatePackage(
+      path: path,
+      version: version,
+      package: package,
+    );
+  }
+
+  @override
+  Future<void> clearAllData({required bool confirmed}) async {
+    clearCalls++;
+    await super.clearAllData(confirmed: confirmed);
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   setUp(
@@ -207,6 +236,21 @@ void main() {
     expect(app.updatePhase, UpdateOperationPhase.idle);
     expect(app.downloadedUpdatePath, isNull);
     expect(downloader.actions.last, 'discard');
+  });
+
+  test('quit cancels an in-flight update download before engine disconnect', () async {
+    final engine = FakeEngineClient();
+    final downloader = HeldPublisher(engine);
+    final app = AppController(engine, updateDownloader: downloader)
+      ..updateResult = available;
+    addTearDown(app.dispose);
+    final downloading = app.downloadUpdate();
+    await downloader.entered.future;
+    await app.disconnectForExit();
+    expect(downloader.lastCancellation?.isCancelled, true);
+    downloader.release.complete();
+    await downloading;
+    expect(app.updatePhase, UpdateOperationPhase.idle);
   });
 
   test(
@@ -527,6 +571,91 @@ void main() {
     );
   });
 
+  test('a ready package is left alone while the exit cleanup runs', () async {
+    final engine = HangingDisconnectEngine();
+    final app = AppController(engine)
+      ..updateResult = available
+      ..downloadedUpdatePath = 'test-update.msi'
+      ..updatePhase = UpdateOperationPhase.ready
+      ..snapshot = const EngineSnapshot(phase: ConnectionPhase.connected);
+    addTearDown(app.dispose);
+
+    final exiting = app.disconnectForExit();
+    await Future<void>.delayed(Duration.zero);
+    await app.installDownloadedUpdate();
+
+    expect(engine.calls, isNot(contains('installUpdatePackage')));
+    expect(app.updatePhase, UpdateOperationPhase.ready);
+    expect(app.downloadedUpdatePath, 'test-update.msi');
+    expect(app.updateError, isNull);
+
+    engine.gate.complete(
+      const EngineSnapshot(phase: ConnectionPhase.disconnected),
+    );
+    await exiting;
+  });
+
+  test(
+    'clearing data is refused while the native installer is pending',
+    () async {
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setString('clear_install_sentinel', 'keep');
+      final engine = HeldInstallerEngine();
+      final app = AppController(engine)
+        ..updateResult = available
+        ..downloadedUpdatePath = 'test-update.msi'
+        ..updatePhase = UpdateOperationPhase.ready
+        ..onboardingComplete = true;
+      addTearDown(app.dispose);
+
+      final installing = app.installDownloadedUpdate();
+      try {
+        await engine.installEntered.future;
+
+        expect(await app.clearAllData(), isFalse);
+        expect(engine.clearCalls, 0);
+        expect(app.busy, isTrue);
+        expect(app.updatePhase, UpdateOperationPhase.installing);
+        expect(app.downloadedUpdatePath, 'test-update.msi');
+        expect(app.onboardingComplete, isTrue);
+        expect(preferences.getString('clear_install_sentinel'), 'keep');
+      } finally {
+        if (!engine.installRelease.isCompleted) {
+          engine.installRelease.complete();
+        }
+        await installing;
+      }
+    },
+  );
+
+  test(
+    'clearing data is allowed again after a retryable install failure',
+    () async {
+      final engine = HeldInstallerEngine()
+        ..installUpdateError = const EngineException(
+          'UPDATE_INSTALL_PERMISSION_DENIED',
+          'permission denied',
+        );
+      engine.installRelease.complete();
+      final app = AppController(engine)
+        ..updateResult = available
+        ..downloadedUpdatePath = 'test-update.msi'
+        ..updatePhase = UpdateOperationPhase.ready
+        ..onboardingComplete = true;
+      addTearDown(app.dispose);
+
+      await app.installDownloadedUpdate();
+
+      expect(app.updatePhase, UpdateOperationPhase.ready);
+      expect(app.downloadedUpdatePath, 'test-update.msi');
+      expect(await app.clearAllData(), isTrue);
+      expect(engine.clearCalls, 1);
+      expect(app.onboardingComplete, isFalse);
+      expect(app.updatePhase, UpdateOperationPhase.idle);
+      expect(app.downloadedUpdatePath, isNull);
+    },
+  );
+
   test('an unnamed system install failure keeps the generic text', () {
     final app = AppController(FakeEngineClient())
       ..updateResult = available
@@ -547,4 +676,11 @@ class StuckConnectionEngine extends FakeEngineClient {
     current = const EngineSnapshot(phase: ConnectionPhase.connected);
     return current;
   }
+}
+
+class HangingDisconnectEngine extends FakeEngineClient {
+  final gate = Completer<EngineSnapshot>();
+
+  @override
+  Future<EngineSnapshot> disconnect() => gate.future;
 }

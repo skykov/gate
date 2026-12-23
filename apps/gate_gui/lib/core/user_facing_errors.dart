@@ -274,6 +274,7 @@ String userFacingFailure(
         'ROUTE_APPLY_FAILED' ||
         'ROUTE_RESTORE_INCOMPLETE' ||
         'SOCKET_PROTECTION_FAILED' ||
+        'SYSTEM_PROXY_APPLY_FAILED' ||
         'SYSTEM_PROXY_STALE' ||
         'SYSTEM_PROXY_STATE_MISMATCH' => 'diag_fix_restore_platform_state',
         'ENDPOINT_PIN_REFRESH_FAILED' ||

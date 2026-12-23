@@ -652,6 +652,7 @@ const Map<String, String> kItCatalog = <String, String>{
       'Stato proxy di sistema non corrispondente',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Ripristino rotte incompleto',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'Ripristino DNS incompleto',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate non è riuscito ad applicare il proxy di sistema di Windows',
   'diag_fail_SYSTEM_PROXY_STALE':
       'Stato del proxy di sistema di Gate non rimosso',
   'diag_fail_PLATFORM_RECOVERY_PENDING':

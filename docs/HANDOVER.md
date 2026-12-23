@@ -14,6 +14,163 @@ project it grew out of. This page is the map for whoever picks it up next.
 | Android application id | `xyz.gate.vpn` |
 | iOS / macOS bundles | `xyz.gate.vpn` |
 
+## Current maintainer takeover baseline — 2026-12-22
+
+This section is the current navigation and checkpoint for the maintainer who
+continues Gate work. Use the repository and exact-candidate CI as authority;
+the archived conversation is background only. The detailed subsystem contracts
+and release procedures remain in the documents linked below.
+
+### First actions
+
+1. Read `CONTRIBUTING.md`, `docs/README.md` and the relevant subsystem guide.
+   The docs index identifies current contracts, historical validation records,
+   and release procedures.
+2. Before editing, run `git status --short --branch` and `git rev-parse HEAD`.
+   At takeover the branch was `gate-release`, HEAD
+   `462c19d4a3d15d9bae025fe27435181bb4bf097b` (version 1.0.90), with 25
+   pre-existing modified files (77 insertions, 1 deletion). Preserve those
+   changes until their owner or intent is established.
+3. Scope each change to the owning module and its direct tests; record exact
+   commands, candidate commit, environment, results and any `not_run` coverage.
+   Static tests and historical reports do not prove current runtime behavior.
+4. For this fork, use `.github/workflows/gate-build.yml` and the Building /
+   Publishing sections below; `docs/RELEASE.md` also contains older upstream
+   release material. Always specify `-R skykov/gate` for its builds and
+   `skykov/gate-dist` for distribution; do not assume the local `origin` is the
+   maintained fork. Select the reviewed ref explicitly rather than copying an
+   old version/ref example. Back up live `latest.json` and `notes/index.html`
+   under `/srv/gate-backups/` before deployment, keep old release assets intact,
+   and verify public bytes afterward. Keep manifest `schema_version: 1` with
+   additive-only compatible fields and non-forced updates for older clients.
+
+### Architecture and feature entry points
+
+| Area | Start here | Contract / evidence |
+| --- | --- | --- |
+| Product, platforms and user features | `README.md:67-79,119-140,184-220` | Product overview and traffic-flow diagram |
+| GUI startup and page shell | `apps/gate_gui/lib/main.dart:13-61`; `apps/gate_gui/lib/screens/` | `apps/gate_gui/README.md` for native UI and navigation conventions |
+| UI-to-native control API | `apps/gate_gui/lib/services/engine_client.dart`; `apps/gate_gui/lib/services/` | `docs/IMPLEMENTATION.md:158-172` and `docs/CONTINUOUS_CONNECTION.md` |
+| Desktop Engine/control plane | `crates/gate-engine/src/lib.rs:1-6` | Versioned requests, serialized mutations and non-secret profile persistence |
+| Shared product domains | `crates/gate-core/src/lib.rs:1-26` | Config, diagnostics, identity, routing, scenarios, storage, updates and VPN Gate |
+| Transport/data plane | `crates/gate-transport/`, `crates/gate-openvpn/` | `docs/README.md` technical-reference index; chain details in `docs/CHAIN_PROXY.md` |
+| Privileged desktop operations | `crates/gate-agent/src/lib.rs:1-21` | `docs/RELIABILITY_TESTING.md`; Agent owns narrow OS-level changes |
+| Android VPN process | `crates/gate-android/src/lib.rs:3-10`; `apps/gate_gui/android/` | Android hosts Rust in isolated `:vpn`; see platform validation in docs index |
+| VPN Gate chain exit | `crates/gate-core/src/vpngate/`, `apps/gate_gui/lib/core/vpn_gate_presentation.dart`, `apps/gate_gui/lib/widgets/vpn_gate_filters.dart` | `docs/VPN_GATE.md`, `docs/VPN_GATE_VALIDATION.md`, and the VPN Gate tests listed by `.github/workflows/gate-build.yml:161-183` |
+| User-visible errors and 21 locales | `apps/gate_gui/lib/core/user_facing_errors.dart`; `apps/gate_gui/lib/core/l10n/` | `apps/gate_gui/README.md:33-76`; keep catalogue coverage tests in scope |
+| CI, packaging and release | `.github/workflows/`, `tool/`, `packaging/` | `CONTRIBUTING.md`, `docs/RELEASE.md`, then matching `docs/HANDOVER.md` release section |
+
+These paths are entry points, not a substitute for following the call chain or
+the specific behavioral contract. `docs/IMPLEMENTATION.md` currently carries
+older v0.4.0 progress framing; use its platform diagram as architecture context,
+not as current version or test evidence. `docs/RELEASE.md` itself identifies
+its candidate metadata as separate from proof of publication.
+
+### Test and review baseline
+
+The pinned Flutter toolchain is 3.44.7, commit
+`84fc5cbb223bc12f83d65b647ff8a56caf779ffd` (`CONTRIBUTING.md:64-76`,
+`.github/workflows/ci.yml:22-23`). Resolve the SDK only from
+`apps/gate_gui/android/local.properties`; do not infer a correct SDK from PATH.
+For a GUI change, run the `CONTRIBUTING.md:208-218` sequence from
+`apps/gate_gui`: `flutter pub get --enforce-lockfile`,
+`dart format --output=none --set-exit-if-changed lib test`,
+`flutter analyze --no-pub`, then `flutter test --no-pub`. Linux CI excludes
+platform-specific goldens from its widget pass and runs Linux goldens separately
+(`.github/workflows/linux.yml:93-94`); use the pinned host appropriate to each
+golden suite. For Rust, follow the exact relevant commands and locked toolchain
+from `CONTRIBUTING.md` and `.github/workflows/ci.yml`.
+
+At takeover, neither `flutter` nor `dart` resolved on PATH and
+`apps/gate_gui/android/local.properties` was absent. No Flutter command ran in
+that environment; the outstanding 25-file patch has not been independently
+validated in this takeover. Resume with the pinned SDK already present or with
+candidate-bound CI output. Record tests as not run until the exact command has
+fresh output. Do not install or mutate a toolchain just to manufacture a local
+green result.
+
+2026-12-23 maintainer follow-up: the 25-file takeover patch was reviewed and kept.
+The full QA matrix and evidence report now live in `docs/qa/` (see
+`docs/README.md`). During review, one additional update/exit race was fixed:
+`downloadUpdate()` refuses to start while `_exitCleanup != null`, and
+`_disconnectForExit()` cancels `_updateCancellation` and increments
+`_updateOperationGeneration` before draining pending work. `audit_cleanup_test.dart`
+gains the Dart regression; `tool/tests/test_gate_update_exit_race.py` guards
+the source contract; CI now runs it. The full Python guard suite is 204 tests
+(`Ran 204 tests in 6.167s OK`). Flutter/Rust remain NOT RUN locally.
+
+Fresh takeover verification (2026-12-22, current dirty worktree): the existing
+bundled Python ran the following source-contract checks without installing
+anything; all 11 tests passed in 0.247 s:
+
+```text
+python -B -m unittest -v tool.tests.test_failure_code_coverage tool.tests.test_gate_l10n_keys tool.tests.test_gate_diagnostic_copy_path
+```
+
+This is static/source-contract evidence only, not Flutter execution or live VPN
+acceptance. `git diff --check` also passed after the documentation edit. The
+fork's `gate-build.yml:161-183` already includes the two affected Dart test files,
+`user_facing_errors_test.dart` and `audit_cleanup_test.dart`; a future CI run must
+contain the dirty patch before its green result can validate that patch.
+
+### Exact pre-existing worktree changes
+
+The checkpoint is the `git diff --stat` recorded immediately before this
+section was added: 77 insertions and 1 deletion in exactly these 25 files.
+
+- Localization/catalogues (21): `apps/gate_gui/lib/core/l10n/{ar,de,en,es,fa,fr,id,it,ja,ko,nl,pl,pt,ru,th,tr,uk,vi,zh_cn,zh_hk,zh_tw}.dart`.
+- `apps/gate_gui/lib/core/user_facing_errors.dart`: maps
+  `SYSTEM_PROXY_APPLY_FAILED` to `diag_fix_restore_platform_state`.
+- `apps/gate_gui/lib/state/app_controller.dart`: defers update installation
+  during exit cleanup/data clearing and uses `operation_failed` when an install
+  failure has no `lastError`.
+- `apps/gate_gui/test/audit_cleanup_test.dart`: regression for a ready package
+  during hanging disconnect cleanup.
+- `apps/gate_gui/test/user_facing_errors_test.dart`: all-locale system-proxy
+  remediation assertion.
+
+Do not stage, revert, fold into another patch, or claim these changes as the
+current takeover's implementation. First establish their owner and run their
+focused tests on the pinned toolchain. The diff summary is a checkpoint, not a
+replacement for later `git diff` review.
+
+### Scope inherited from the previous project conversation
+
+The referenced archived session is
+`session-f70b94be-8224-4eb8-a0c3-273c73a2b601` (title `VPN-Gate项目`). Its
+unfinished direction was broad feature/experience QA, expert review and
+evidence-backed improvements. Carry that forward as a prioritization goal, not
+as proof that every area was tested or a release was authorized. Work in slices:
+
+1. Build a subsystem checklist from the docs index and current code; mark each
+   item with its test(s), real-platform dependency, latest candidate evidence,
+   and known coverage gap.
+2. Rank improvements by reproducible user impact. For each selected change,
+   preserve the existing interface contract, add a targeted regression, run the
+   owning test suite and relevant neighboring tests, then request an independent
+   code review before integration.
+3. For networking, VPN lifecycle, privilege, installation, upgrade or data
+   deletion, use the isolation and evidence contracts in `CONTRIBUTING.md` and
+   `docs/RELIABILITY_TESTING.md`. A deterministic unit test is not real-device
+   acceptance.
+4. Update the appropriate subsystem guide and append exact-candidate results to
+   the existing validation/release record; avoid a duplicate project handbook.
+
+The main project is this standalone Gate application, not the adjacent
+`D:\DSH_Desktop_Work\dsh-plugin-vpngate` collector/import plugin. Last recorded
+release evidence is the 1.0.90 section below (build `50989189938`, distribution
+release `492397888`, backup `/srv/gate-backups/gate-1.0.90-before-50989189938`).
+Those are historical records, not a new public availability check in this
+takeover. Preserve the release evidence under `_release/gate-1.0.90/` when
+available; this takeover has not deployed or republished any package.
+
+The previous chat is not needed to find the project baseline after this section
+is preserved. The user plans to remove the old conversation after handover;
+no session was deleted in this takeover. Any direct deletion of its DSH session
+archive is a separate operation;
+keep the archive until DSH has exited, then handle deletion only with the
+required explicit confirmation and a supported session-storage operation.
+
 The directory and crate names still say `gate`. That is deliberate: renaming a
 Rust crate rewrites every `use` path and every CI cache key for no user-visible
 gain. Everything a user can see —window titles, executable names, data folder,

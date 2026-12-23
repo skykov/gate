@@ -630,6 +630,7 @@ const Map<String, String> kIdCatalog = <String, String>{
   'diag_fail_SYSTEM_PROXY_STATE_MISMATCH': 'Status proksi sistem tidak cocok',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Pemulihan rute tidak lengkap',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'Pemulihan DNS tidak lengkap',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate tidak dapat menerapkan proksi sistem Windows',
   'diag_fail_SYSTEM_PROXY_STALE':
       'Status proksi sistem Gate tidak dibersihkan',
   'diag_fail_PLATFORM_RECOVERY_PENDING':

@@ -640,6 +640,7 @@ const Map<String, String> kPtCatalog = <String, String>{
       'Estado do proxy do sistema não confere',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Restauração de rotas incompleta',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'Restauração de DNS incompleta',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'O Gate não conseguiu aplicar o proxy do sistema do Windows',
   'diag_fail_SYSTEM_PROXY_STALE':
       'O estado do proxy do sistema do Gate não foi limpo',
   'diag_fail_PLATFORM_RECOVERY_PENDING':

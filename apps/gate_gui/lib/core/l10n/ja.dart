@@ -591,6 +591,7 @@ const Map<String, String> kJaCatalog = <String, String>{
   'diag_fail_SYSTEM_PROXY_STATE_MISMATCH': 'システムプロキシの状態が一致しません',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'ルートの復元が不完全です',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'DNS の復元が不完全です',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate が Windows のシステム プロキシを適用できませんでした',
   'diag_fail_SYSTEM_PROXY_STALE': 'Gate のシステムプロキシ状態がクリーンアップされていません',
   'diag_fail_PLATFORM_RECOVERY_PENDING': 'システムのネットワーク設定が未復元',
   'diag_fail_PACKET_SEND_FAILED': 'パケット送信に失敗しました',

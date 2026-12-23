@@ -623,6 +623,7 @@ const Map<String, String> kThCatalog = <String, String>{
   'diag_fail_SYSTEM_PROXY_STATE_MISMATCH': 'สถานะพร็อกซีระบบไม่ตรงกัน',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'การคืนค่าเส้นทางไม่ครบ',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'การคืนค่า DNS ไม่ครบ',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate ใช้พร็อกซีระบบของ Windows ไม่ได้',
   'diag_fail_SYSTEM_PROXY_STALE': 'ยังไม่ได้ล้างสถานะพร็อกซีระบบของ Gate',
   'diag_fail_PLATFORM_RECOVERY_PENDING':
       'ยังไม่ได้คืนค่าการตั้งค่าเครือข่ายของระบบ',

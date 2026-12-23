@@ -648,6 +648,7 @@ const Map<String, String> kEsCatalog = <String, String>{
       'El estado del proxy del sistema no coincide',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Restauración de rutas incompleta',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'Restauración de DNS incompleta',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate no pudo aplicar el proxy del sistema de Windows',
   'diag_fail_SYSTEM_PROXY_STALE':
       'El estado del proxy del sistema de Gate no se limpió',
   'diag_fail_PLATFORM_RECOVERY_PENDING':

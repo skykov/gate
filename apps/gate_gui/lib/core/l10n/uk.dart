@@ -636,6 +636,7 @@ const Map<String, String> kUkCatalog = <String, String>{
       'Стан системного проксі не збігається',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Відновлення маршрутів неповне',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'Відновлення DNS неповне',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate не вдалося застосувати системний проксі Windows',
   'diag_fail_SYSTEM_PROXY_STALE': 'Стан системного проксі Gate не очищено',
   'diag_fail_PLATFORM_RECOVERY_PENDING':
       'Системні налаштування мережі ще не відновлено',

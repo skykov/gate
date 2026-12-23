@@ -590,6 +590,7 @@ const Map<String, String> kKoCatalog = <String, String>{
   'diag_fail_SYSTEM_PROXY_STATE_MISMATCH': '시스템 프록시 상태가 일치하지 않음',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': '경로 복원이 불완전함',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'DNS 복원이 불완전함',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate가 Windows 시스템 프록시를 적용하지 못했습니다',
   'diag_fail_SYSTEM_PROXY_STALE': 'Gate 시스템 프록시 상태가 정리되지 않음',
   'diag_fail_PLATFORM_RECOVERY_PENDING': '시스템 네트워크 설정이 아직 복원되지 않음',
   'diag_fail_PACKET_SEND_FAILED': '패킷 전송 실패',

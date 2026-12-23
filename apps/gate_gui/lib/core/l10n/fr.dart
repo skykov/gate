@@ -653,6 +653,7 @@ const Map<String, String> kFrCatalog = <String, String>{
       'État du proxy système non concordant',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Restauration des routes incomplète',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'Restauration DNS incomplète',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate n’a pas pu appliquer le proxy système de Windows',
   'diag_fail_SYSTEM_PROXY_STALE': 'État du proxy système d’Gate non nettoyé',
   'diag_fail_PLATFORM_RECOVERY_PENDING':
       'Paramètres réseau système pas encore restaurés',
