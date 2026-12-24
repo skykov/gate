@@ -28,7 +28,14 @@ class HomePhoneHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    return Row(
+    // The longer GateRoute wordmark no longer fits beside the account chip
+    // on small phones at large text sizes. Let the chip move to the next run
+    // instead of squeezing either label into an overflow.
+    return Wrap(
+      alignment: WrapAlignment.spaceBetween,
+      crossAxisAlignment: WrapCrossAlignment.center,
+      spacing: GateSpace.m,
+      runSpacing: GateSpace.xs,
       children: [
         Semantics(
           label: 'GateRoute',
@@ -43,21 +50,15 @@ class HomePhoneHeader extends StatelessWidget {
             ],
           ),
         ),
-        const SizedBox(width: GateSpace.m),
-        Expanded(
-          child: Align(
-            alignment: AlignmentDirectional.centerEnd,
-            child: ControllerSelector<(String, String)>(
-              controller: controller,
-              active: (app) => app.section == AppSection.home,
-              selector: (app) => (
-                app.strings.accountName(app.activeProfile),
-                app.strings.catalogId,
-              ),
-              builder: (context, view) =>
-                  _AccountChip(controller: controller, name: view.$1),
-            ),
+        ControllerSelector<(String, String)>(
+          controller: controller,
+          active: (app) => app.section == AppSection.home,
+          selector: (app) => (
+            app.strings.accountName(app.activeProfile),
+            app.strings.catalogId,
           ),
+          builder: (context, view) =>
+              _AccountChip(controller: controller, name: view.$1),
         ),
       ],
     );
