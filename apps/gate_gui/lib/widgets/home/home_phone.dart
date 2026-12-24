@@ -41,13 +41,17 @@ class HomePhoneHeader extends StatelessWidget {
           label: 'GateRoute',
           header: true,
           excludeSemantics: true,
-          child: Row(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              const GateLogo(size: 40),
-              const SizedBox(width: GateSpace.s),
-              Text('GateRoute', style: theme.textTheme.titleLarge),
-            ],
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            alignment: AlignmentDirectional.centerStart,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const GateLogo(size: 40),
+                const SizedBox(width: GateSpace.s),
+                Text('GateRoute', style: theme.textTheme.titleLarge),
+              ],
+            ),
           ),
         ),
         ControllerSelector<(String, String)>(
