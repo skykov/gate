@@ -890,7 +890,7 @@ void main() {
         strings,
         code: 'ENGINE_START_FAILED',
         details:
-            'The local Gate Engine exited during startup with code 1: $stderr',
+            'The local GateRoute engine exited during startup with code 1: $stderr',
       );
       expect(
         text,
@@ -900,14 +900,14 @@ void main() {
       final generic = userFacingFailure(
         strings,
         code: 'ENGINE_START_FAILED',
-        details: 'The local Gate Engine exited during startup with code 1: '
+        details: 'The local GateRoute engine exited during startup with code 1: '
             'Error: Config(SystemProxyRequiresLoopback)',
       );
       expect(generic, strings.get('engine_config_system_proxy_needs_http'));
       final other = userFacingFailure(
         strings,
         code: 'ENGINE_START_FAILED',
-        details: 'The local Gate Engine exited during startup with code 1: '
+        details: 'The local GateRoute engine exited during startup with code 1: '
             'Error: Config(EdgeDnsRequiresL4)',
       );
       expect(other, strings.get('engine_config_rejected'));
@@ -915,7 +915,7 @@ void main() {
       final crash = userFacingFailure(
         strings,
         code: 'ENGINE_START_FAILED',
-        details: 'The local Gate Engine exited during startup with code 1: ',
+        details: 'The local GateRoute engine exited during startup with code 1: ',
       );
       expect(crash, isNot(strings.get('engine_config_rejected')));
     }

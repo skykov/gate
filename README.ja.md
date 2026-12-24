@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/branding/gate-readme-banner-dark.png">
-    <img src="assets/branding/gate-readme-banner.png" alt="Gate — Rust 製 MASQUE エンジンとチェーン出口を備えたネイティブ WARP クライアント" width="100%">
+    <img src="assets/branding/gate-readme-banner.png" alt="GateRoute — Rust 製 MASQUE エンジンとチェーン出口を備えたネイティブ WARP クライアント" width="100%">
   </picture>
 </p>
 
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  Gate は Windows、macOS、Linux、Android / Android TV 向けの独立した Cloudflare® WARP® クライアントです。<br>
+  GateRoute は Windows、macOS、Linux、Android / Android TV 向けの独立した Cloudflare® WARP® クライアントです。<br>
   Rust 製 MASQUE エンジンとネイティブ Flutter インターフェースに、システム VPN、ローカルプロキシ、チェーン出口を備えています。
 </p>
 
@@ -49,14 +49,14 @@
       <p><strong>Windows</strong></p>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-windows-home-dark.png">
-        <img src="assets/screenshots/gate-windows-home.png" alt="Windows 版 Gate のホーム画面" width="720">
+        <img src="assets/screenshots/gate-windows-home.png" alt="Windows 版 GateRoute のホーム画面" width="720">
       </picture>
     </td>
     <td align="center" valign="top">
       <p><strong>Android</strong></p>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-android-connect-dark.gif">
-        <img src="assets/screenshots/gate-android-connect.gif" alt="Android 版 Gate の接続の様子" width="280">
+        <img src="assets/screenshots/gate-android-connect.gif" alt="Android 版 GateRoute の接続の様子" width="280">
       </picture>
     </td>
   </tr>
@@ -118,7 +118,7 @@
 
 ## しくみ
 
-アプリは、オンにした VPN またはプロキシを通じて Gate に接続します。Gate は通信を MASQUE で WARP へ運び、そのままインターネットへ、または任意のチェーン出口を経由して送り出します。明示的な直結規則に一致した通信は、代わりに現在のネットワークを通ります。
+アプリは、オンにした VPN またはプロキシを通じて GateRoute に接続します。GateRoute は通信を MASQUE で WARP へ運び、そのままインターネットへ、または任意のチェーン出口を経由して送り出します。明示的な直結規則に一致した通信は、代わりに現在のネットワークを通ります。
 
 ```mermaid
 flowchart LR
@@ -166,8 +166,8 @@ Windows x64 には **x86-64-v2** 対応 CPU が必要で、ARM64 Windows には�
 
 ## クイックスタート
 
-1. [検証済みの正式パッケージ](docs/INSTALLATION.md#verify-before-installing)をインストールし、Gate を開きます。
-2. 初回起動の権限と利用規約の手順を完了し、個人向け WARP® アカウントを登録します。必要に応じて WARP ライセンスキーを入力するか、gate や他の Gate アプリで作成した `config.json` をインポートします。セットアップが中断された場合は、再登録やインポートの前に保存済みの結果を確認してください。
+1. [検証済みの正式パッケージ](docs/INSTALLATION.md#verify-before-installing)をインストールし、GateRoute を開きます。
+2. 初回起動の権限と利用規約の手順を完了し、個人向け WARP® アカウントを登録します。必要に応じて WARP ライセンスキーを入力するか、gate や他の GateRoute アプリで作成した `config.json` をインポートします。セットアップが中断された場合は、再登録やインポートの前に保存済みの結果を確認してください。
 3. **プロキシ** を開きます。必要に応じて **このデバイスの通信** で **仮想ネットワークアダプター**（Android では **VPN**。macOS では初回設定または **設定** でバックグラウンドサービスを導入）をオンにし、**SOCKS5 プロキシ** / **HTTP プロキシ** は各セクション先頭のスイッチでオンにしてから、**ホーム** で接続します。
 
 Android のセットアップでは任意の通知許可のみを求めます。VPN 出力で接続するときに VPN の許可を求め、別の VPN が切断される場合があります。プロキシのみの接続では求めません。これらのスイッチは即座に反映されます。待ち受けアドレスやポートを編集した場合は、**変更を適用** が必要です。
@@ -177,7 +177,7 @@ Android のセットアップでは任意の通知許可のみを求めます。
 | VPN/TUN | Windows、macOS（バックグラウンドサービス導入時）、Linux、Android でバイパス規則と Android のアプリ別設定に従い、システムの通信をトンネル経由にします。 |
 | SOCKS5 | 対応するアプリにローカル TCP/UDP プロキシを提供します。DNS は既定でリモート解決を使用します。 |
 | HTTP プロキシ | 対応するアプリにローカル HTTP プロキシを提供します。CONNECT による HTTPS 接続も利用できます。 |
-| システムプロキシ（Windows/Linux、macOS はバックグラウンドサービス導入時） | Windows、GNOME/KDE/Cinnamon/DDE、または macOS（バックグラウンドサービス導入時）のプロキシ設定を Gate の HTTP プロキシに向けます。HTTP の接続方式を有効にする必要があります。 |
+| システムプロキシ（Windows/Linux、macOS はバックグラウンドサービス導入時） | Windows、GNOME/KDE/Cinnamon/DDE、または macOS（バックグラウンドサービス導入時）のプロキシ設定を GateRoute の HTTP プロキシに向けます。HTTP の接続方式を有効にする必要があります。 |
 
 VPN/TUN（Windows、Linux、Android、およびバックグラウンドサービス導入後の macOS）、SOCKS5、HTTP は既定で有効、システムプロキシは無効です。有効な接続方式は 1 つの WARP 接続を共有し、同時に使用できます。すべて無効にしても WARP 接続は維持されますが、アプリの通信には使われません。認証情報はアカウントごとに保存し、一度に接続できるアカウントは 1 つです。ネットワーク設定はすべてのアカウントで共有します。
 
@@ -216,7 +216,7 @@ VPN/TUN（Windows、Linux、Android、およびバックグラウンドサービ
 
 - **デスクトップ（Windows、Linux、macOS）：** Windows ではタスクトレイ（状態バッジ、仮想ネットワークアダプターとシステムプロキシのスイッチ）、バックグラウンド時のシステム通知（5 秒以上続く再接続、接続エラー、中断後の復旧）、単一インスタンス、起動時の自動実行、ウィンドウを閉じてトレイへ最小化する機能、ウィンドウ位置の記憶に対応します。**Ctrl+1～4** でページ切替、**Ctrl+S** で変更適用、**F5** で VPN Gate または診断を更新します（[トレイとキーボード操作](docs/INSTALLATION.md#tray-and-keyboard-controls)）。Linux は GNOME/KDE/Cinnamon/DDE 連携と systemd バックグラウンドサービスに対応し、macOS はウィンドウ位置・サイズを保持してネイティブメニューバーと連携します。
 - **Android：** クイック設定タイル、ランチャーのショートカット、再起動後の復帰、TV のリモコン操作。
-- **Android のアプリごとのプロキシ** は、アカウントに関係なくアプリ全体に適用されます。**すべてのアプリが VPN を使用**、**選択したアプリのみプロキシ**（新しくインストールしたアプリは手動で選択が必要）、**選択したアプリを除外**（選択したアプリは Gate の DNS、広告ブロック、ルーティングルールを通らずに直接接続し、新しいアプリを含む他のアプリはすべて VPN を使用）から選べます。各モードは個別のアプリリストを保持します。Android の **VPN 以外の接続のブロック** も有効にしている場合、VPN を使わないアプリはトンネルを迂回するのではなく通信をブロックされます。
+- **Android のアプリごとのプロキシ** は、アカウントに関係なくアプリ全体に適用されます。**すべてのアプリが VPN を使用**、**選択したアプリのみプロキシ**（新しくインストールしたアプリは手動で選択が必要）、**選択したアプリを除外**（選択したアプリは GateRoute の DNS、広告ブロック、ルーティングルールを通らずに直接接続し、新しいアプリを含む他のアプリはすべて VPN を使用）から選べます。各モードは個別のアプリリストを保持します。Android の **VPN 以外の接続のブロック** も有効にしている場合、VPN を使わないアプリはトンネルを迂回するのではなく通信をブロックされます。
 - **全プラットフォーム：** 21 言語とライト・ダークテーマに対応しています。
 
 ## プライバシーとセキュリティ
@@ -228,7 +228,7 @@ VPN/TUN（Windows、Linux、Android、およびバックグラウンドサービ
 
 ### 通信先
 
-Gate は機能に必要な宛先にのみ接続します。これらのリクエストにインストール ID、広告 ID、アカウント名は含まれません。更新確認とユーザーガイドのリクエストは `Gate/<バージョン>` 形式の User-Agent のみを送ります。
+GateRoute は機能に必要な宛先にのみ接続します。これらのリクエストにインストール ID、広告 ID、アカウント名は含まれません。更新確認とユーザーガイドのリクエストは `Gate/<バージョン>` 形式の User-Agent のみを送ります。
 
 | 宛先 | 送信タイミング | 送信内容 |
 | --- | --- | --- |
@@ -249,7 +249,7 @@ Gate は機能に必要な宛先にのみ接続します。これらのリクエ
 
 - **直結規則は既定で現在のネットワークの DNS を使用します。** 国別規則とカスタムドメインによる直結では、既定で **現在のネットワークの DNS** を使用します。規則に一致したドメインの問い合わせは、VPN の外側にある現在のネットワークの DNS サーバーへ送られます。代わりに **DoH** では完全な HTTPS URL、**DoT** ではサーバー名とポートを指定できます。新しい下書きには Cloudflare が入力され、保存済みのカスタム設定は維持されます。そのリゾルバーが問い合わせを受け取り、接続失敗時に平文 DNS へ切り替えることはありません。[設定手順と例](docs/encrypted-direct-dns.md)を参照してください。
 - **その他のリモート VPN 問い合わせ** には WARP トンネルまたは選択した最終チェーン出口を使用します。HTTP/SOCKS5 のチェーン DNS は、既定でそのプロキシ経由の TLS 検証付き Cloudflare® DoH を使用します。カスタム DNS や既定値以外の継承 DNS は TCP DNS を維持します。この 2 種類の出口では、アプリが選んだリゾルバーへの UDP/53 問い合わせを、同じリゾルバーへの TCP 問い合わせに変換します。物理ネットワークの DNS にはフォールバックしません。[チェーン DNS の選択肢](docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口)を参照してください。
-- **アプリが独自の暗号化 DNS を使用すると**、Gate にはドメイン名が見えないため、直結ルーティングには IP 規則を使用します。
+- **アプリが独自の暗号化 DNS を使用すると**、GateRoute にはドメイン名が見えないため、直結ルーティングには IP 規則を使用します。
 - 切断中の規則ダウンロードも、Android の Lockdown と Windows に残る Kill Switch の制約に従います。
 
 ### 実験的な機能と未対応の範囲
@@ -328,4 +328,4 @@ Zero Trust は初期状態で登録時のアドレスを使用します。高度
 
 ---
 
-<sub>Gate は独立したプロジェクトです。Cloudflare, Inc. との提携関係はなく、同社からの支援や推奨も受けていません。個人向け WARP サービスの利用には、引き続き Cloudflare の利用規約とプライバシーポリシーが適用されます。Cloudflare、WARP および Cloudflare One は、米国およびその他の法域における Cloudflare, Inc. の商標または登録商標です。</sub>
+<sub>GateRoute は独立したプロジェクトです。Cloudflare, Inc. との提携関係はなく、同社からの支援や推奨も受けていません。個人向け WARP サービスの利用には、引き続き Cloudflare の利用規約とプライバシーポリシーが適用されます。Cloudflare、WARP および Cloudflare One は、米国およびその他の法域における Cloudflare, Inc. の商標または登録商標です。</sub>

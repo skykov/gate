@@ -248,7 +248,7 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
       gate::ReadWindowPlacement(HKEY_CURRENT_USER, gate::kSettingsKey);
   FlutterWindow window(project, start_hidden,
                        placement.has_value() && placement->maximized);
-  if (!window.Create(L"Gate", placement)) {
+  if (!window.Create(L"GateRoute", placement)) {
     ::CloseHandle(instance_mutex);
     return EXIT_FAILURE;
   }

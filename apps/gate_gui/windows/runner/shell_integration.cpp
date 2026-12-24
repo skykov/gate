@@ -102,7 +102,15 @@ std::wstring DesktopShortcutPath() {
   ::CoTaskMemFree(desktop);
   if (path.empty()) return {};
   if (path.back() != L'\\') path += L'\\';
-  return path + L"Gate.lnk";
+  return path + L"GateRoute.lnk";
+}
+
+std::wstring LegacyDesktopShortcutPath() {
+  const std::wstring current = DesktopShortcutPath();
+  if (current.empty()) return {};
+  const size_t slash = current.find_last_of(L'\\');
+  return slash == std::wstring::npos ? std::wstring{}
+                                     : current.substr(0, slash + 1) + L"Gate.lnk";
 }
 
 bool OriginalUserContext() {
@@ -264,8 +272,17 @@ class WindowsPlatform final : public Platform {
   }
   ItemResult CreateDesktopLink(const std::wstring& executable) override {
     const auto path = DesktopShortcutPath();
-    return path.empty() ? ItemResult{ItemStatus::kError, std::nullopt}
-                        : CreateShortcut(path, executable);
+    if (path.empty()) return ItemResult{ItemStatus::kError, std::nullopt};
+    // 1.0.92 renamed the product. Migrate only a shortcut that this app owns;
+    // a same-name shortcut pointing elsewhere stays untouched.
+    const auto legacy = LegacyDesktopShortcutPath();
+    if (!legacy.empty() && legacy != path) {
+      const EntryState old = InspectShortcut(legacy, executable);
+      if (old == EntryState::kOwned || old == EntryState::kSameTarget) {
+        RemoveShortcut(legacy, executable);
+      }
+    }
+    return CreateShortcut(path, executable);
   }
   ItemResult RemoveDesktopLink(const std::wstring& executable) override {
     const auto path = DesktopShortcutPath();
@@ -568,7 +585,7 @@ ItemResult CreateShortcut(const std::wstring& path,
   ComPtr<IStream> stream;
   if (FAILED(::CoCreateInstance(CLSID_ShellLink, nullptr, CLSCTX_INPROC_SERVER,
       IID_PPV_ARGS(&link))) || FAILED(link->SetPath(executable.c_str())) ||
-      FAILED(link->SetArguments(L"")) || FAILED(link->SetDescription(L"Gate")) ||
+      FAILED(link->SetArguments(L"")) || FAILED(link->SetDescription(L"GateRoute")) ||
       FAILED(link->SetWorkingDirectory(executable.substr(
           0, executable.find_last_of(L"\\/")).c_str())) ||
       FAILED(link->SetIconLocation(executable.c_str(), 0)) ||

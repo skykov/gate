@@ -1,4 +1,4 @@
-# The Setup installer did not register the Gate Agent service
+# The Setup installer did not register the GateRoute Agent service
 
 Written 2026-12-16 while auditing why this machine could not connect. Read this
 before shipping another `Gate-Setup-*-x64.exe`.
@@ -31,7 +31,7 @@ and `Get-Service` lists nothing whose name contains `Gate`.
   `Arguments="--service --signer-sha256 $(SignerSha256)"`, `Start="demand"`,
   plus a `ServiceControl` that stops and removes it on uninstall).
 - `crates/gate-engine/src/windows_agent.rs` reports `Missing` for
-  "the Gate Agent service is not installed", which is what the engine surfaces.
+  "the GateRoute Agent service is not installed", which is what the engine surfaces.
 
 So the two installers disagree: the MSI wires up the service the engine requires,
 the Setup executable does not. Anyone who installs with the Setup executable can
@@ -39,7 +39,7 @@ never connect, and no amount of reinstall fixes it.
 
 ## Remedy for an existing Setup install
 
-Run once in an elevated shell, then restart Gate:
+Run once in an elevated shell, then restart GateRoute:
 
 ```
 sc create GateAgent binPath= "\"C:\Program Files\Gate\gate-agent.exe\" --service" start= demand DisplayName= "Gate Agent"
@@ -47,7 +47,7 @@ sc description GateAgent "Least-privilege service for Gate network state."
 sc start GateAgent
 ```
 
-Uninstalling Gate does not remove that service; drop it with
+Uninstalling GateRoute does not remove that service; drop it with
 `sc delete GateAgent` if the install goes away.
 
 ## Fixed in 1.0.30, SDDL corrected in 1.0.31
@@ -86,7 +86,7 @@ required") and compares the Engine's Authenticode certificate SHA-256 with it.
 Every 1.0.30/1.0.31 Setup install therefore registered a service that exited at
 startup, and the engine kept reporting that the Agent could not be reached.
 
-Gate's own verifier is built for this: `authenticode_status_is_acceptable`
+GateRoute's own verifier is built for this: `authenticode_status_is_acceptable`
 in `crates/gate-platform/src/windows_authenticode.rs` accepts status 0 and
 `CERT_E_UNTRUSTEDROOT` only, and callers pin the extracted certificate digest.
 A self-signed identity needs no public CA.

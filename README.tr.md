@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/branding/gate-readme-banner-dark.png">
-    <img src="assets/branding/gate-readme-banner.png" alt="Gate — Rust MASQUE motoru ve zincir çıkışlarıyla yerel bir WARP istemcisi" width="100%">
+    <img src="assets/branding/gate-readme-banner.png" alt="GateRoute — Rust MASQUE motoru ve zincir çıkışlarıyla yerel bir WARP istemcisi" width="100%">
   </picture>
 </p>
 
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  Gate, Windows, macOS, Linux ve Android / Android TV için bağımsız bir Cloudflare® WARP® istemcisidir;<br>
+  GateRoute, Windows, macOS, Linux ve Android / Android TV için bağımsız bir Cloudflare® WARP® istemcisidir;<br>
   Rust MASQUE motoru ve yerel Flutter arayüzüyle sistem VPN'i, yerel proxy'ler ve zincir çıkışları sunar.
 </p>
 
@@ -49,14 +49,14 @@
       <p><strong>Windows</strong></p>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-windows-home-dark.png">
-        <img src="assets/screenshots/gate-windows-home.png" alt="Windows'ta Gate Ana Sayfası" width="720">
+        <img src="assets/screenshots/gate-windows-home.png" alt="Windows'ta GateRoute Ana Sayfası" width="720">
       </picture>
     </td>
     <td align="center" valign="top">
       <p><strong>Android</strong></p>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-android-connect-dark.gif">
-        <img src="assets/screenshots/gate-android-connect.gif" alt="Android'de Gate bağlanıyor" width="280">
+        <img src="assets/screenshots/gate-android-connect.gif" alt="Android'de GateRoute bağlanıyor" width="280">
       </picture>
     </td>
   </tr>
@@ -118,7 +118,7 @@
 
 ## Nasıl çalışır
 
-Uygulamalar Gate'ye açtığınız VPN veya proxy'ler üzerinden ulaşır. Gate bunların trafiğini MASQUE üzerinden WARP'a taşır; trafik buradan doğrudan veya isteğe bağlı bir zincir çıkışı üzerinden dışarı çıkar. Açık doğrudan kurallar ise eşleşen trafiği bunun yerine mevcut ağınız üzerinden gönderir.
+Uygulamalar GateRoute'ye açtığınız VPN veya proxy'ler üzerinden ulaşır. GateRoute bunların trafiğini MASQUE üzerinden WARP'a taşır; trafik buradan doğrudan veya isteğe bağlı bir zincir çıkışı üzerinden dışarı çıkar. Açık doğrudan kurallar ise eşleşen trafiği bunun yerine mevcut ağınız üzerinden gönderir.
 
 ```mermaid
 flowchart LR
@@ -166,8 +166,8 @@ Windows x64, **x86-64-v2** destekleyen bir CPU gerektirir; ARM64 Windows yerel A
 
 ## Hızlı başlangıç
 
-1. [Doğrulanmış bir resmi paket](docs/INSTALLATION.md#verify-before-installing) kurun ve Gate'yi açın.
-2. İlk çalıştırma izinlerini ve koşullar adımlarını tamamlayın, ardından isteğe bağlı olarak bir WARP Lisans Anahtarı ile bir Consumer WARP® hesabı kaydedin ya da gate veya başka bir Gate uygulamasının oluşturduğu `config.json` dosyasını içe aktarın. Kurulum kesintiye uğradıysa, yeniden kaydetmeden veya içe aktarmadan önce kaydedilen sonucu kontrol edin.
+1. [Doğrulanmış bir resmi paket](docs/INSTALLATION.md#verify-before-installing) kurun ve GateRoute'yi açın.
+2. İlk çalıştırma izinlerini ve koşullar adımlarını tamamlayın, ardından isteğe bağlı olarak bir WARP Lisans Anahtarı ile bir Consumer WARP® hesabı kaydedin ya da gate veya başka bir GateRoute uygulamasının oluşturduğu `config.json` dosyasını içe aktarın. Kurulum kesintiye uğradıysa, yeniden kaydetmeden veya içe aktarmadan önce kaydedilen sonucu kontrol edin.
 3. **Proxy** sayfasını açın. Gerektiğinde **Cihaz trafiği** altında **Sanal ağ bağdaştırıcısı** (Android'de **VPN**; macOS'ta önce kurulumda veya **Ayarlar**'da arka plan servisini kurun) anahtarını ve kendi bölümünün üstündeki **SOCKS5 proxy** ya da **HTTP proxy** anahtarını açın, ardından **Ana sayfa** üzerinden bağlanın.
 
 Android kurulumu yalnızca isteğe bağlı bildirim izni ister. VPN yetkilendirmesi yalnızca VPN çıkışıyla bağlanırken istenir ve başka bir VPN'in bağlantısını kesebilir; yalnızca proxy bağlantıları bunu istemez. Bu anahtarlar hemen etkili olur; dinleyici adresi ve port düzenlemeleri **Değişiklikleri uygula** gerektirir.
@@ -177,7 +177,7 @@ Android kurulumu yalnızca isteğe bağlı bildirim izni ister. VPN yetkilendirm
 | VPN/TUN | Windows, macOS (arka plan servisiyle), Linux ve Android'de atlama kurallarınız ve Android uygulama başına kurallarla sistem trafiğini tünelden yönlendirir. |
 | SOCKS5 | Uyumlu uygulamalara yerel bir TCP/UDP proxy'si sağlar; varsayılan olarak uzak DNS kullanılır. |
 | HTTP proxy | CONNECT üzerinden HTTPS dahil olmak üzere uyumlu uygulamalara yerel bir HTTP proxy'si sağlar. |
-| Sistem proxy'si (Windows/Linux; arka plan servisi kurulu macOS) | Windows, GNOME/KDE/Cinnamon/DDE veya macOS (arka plan servisi kuruluysa) proxy ayarlarını Gate'nin HTTP proxy'sine yönlendirir; HTTP çıkışı etkin olmalıdır. |
+| Sistem proxy'si (Windows/Linux; arka plan servisi kurulu macOS) | Windows, GNOME/KDE/Cinnamon/DDE veya macOS (arka plan servisi kuruluysa) proxy ayarlarını GateRoute'nin HTTP proxy'sine yönlendirir; HTTP çıkışı etkin olmalıdır. |
 
 VPN/TUN (Windows, Linux, Android ve arka plan servisi kurulduktan sonra macOS'ta), SOCKS5 ve HTTP varsayılan olarak etkindir; sistem proxy'si kapalıdır. Etkin çıkışlar tek bir WARP bağlantısını paylaşır ve birlikte çalışabilir. Tüm çıkışları kapatmak WARP bağlantısını açık tutar ancak hiçbir uygulama trafiği bunu kullanmaz. Her hesap kendi kimlik bilgilerini saklar; aynı anda yalnızca bir hesap bağlanır. Ağ ayarları tüm hesaplar tarafından paylaşılır.
 
@@ -205,7 +205,7 @@ VPN/TUN (Windows, Linux, Android ve arka plan servisi kurulduktan sonra macOS'ta
 - Tam tünelli VPN, tünellenmiş DNS, Kill Switch, LAN erişimi ve [Reklam kurallarıyla birlikte DIRECT/REJECT/PROXY yönlendirme kuralları](docs/ROUTING.md). Özel alan adları ve CIDR'ler daha spesifik istisnaları destekler; kaydetmeden önce çakışmalar kontrol edilir.
 - Özel yönlendirme kuralı düzenlemeleri, kararlı bir bağlantı sırasında yeniden bağlanmadan yeni akışlara uygulanır. Mevcut TCP/CONNECT akışları ve etkin UDP hedefleri yollarını korur; bekleyen veya başarısız değişiklikler için uygulama sonucunu kontrol edin.
 - Reklam kuralları etkinleştirilip uygulandığında otomatik olarak hazırlanır, uygulama çalışırken yedi günde bir kontrol edilir ve yeniden bağlanmadan yeni isteklerde etkili olur. **Kural ayrıntıları** durum, kaynak ve manuel güncellemeleri sağlar.
-- İsteğe bağlı ülke tabanlı doğrudan yönlendirme, seçilen ülkelerin GeoIP verilerini ve küresel GeoSite kataloğunu ayrı ayrı indirir. Gate ad görünür olduğunda alan adı kurallarını, aksi halde IP kurallarını kullanır; bilinmeyen hedefler tünelde kalır.
+- İsteğe bağlı ülke tabanlı doğrudan yönlendirme, seçilen ülkelerin GeoIP verilerini ve küresel GeoSite kataloğunu ayrı ayrı indirir. GateRoute ad görünür olduğunda alan adı kurallarını, aksi halde IP kurallarını kullanır; bilinmeyen hedefler tünelde kalır.
 - Özel [WARP çıkış DNS'i](docs/WARP_DNS.md): **Ayarlar → Gelişmiş ağ ayarları → WARP DNS** yolunu açın, Normal DNS, DoH veya DoT seçin ve **Değişiklikleri uygula** düğmesine basın. DNS'i değiştirmek kurulu bir oturumu yeniden bağlar; son zincir çıkışı kendi DNS politikasını korur.
 
 ### Tanılama
@@ -216,19 +216,19 @@ VPN/TUN (Windows, Linux, Android ve arka plan servisi kurulduktan sonra macOS'ta
 
 - **Masaüstü (Windows, Linux, macOS):** Windows; durum rozetli sistem tepsisi ve sanal ağ bağdaştırıcısı/sistem proxy'si anahtarları, arka plan bildirimleri (5 saniyeden uzun yeniden bağlanma, bağlantı hatası ve bildirilen bir kesinti sonrası kurtarma), tek örnek etkinleştirme, başlangıçta çalıştırma, tepsiye kapatma, pencere konumunu hatırlama ve kısayollar (**Ctrl+1–4** sayfalar, **Ctrl+S** değişiklikleri uygula, **F5** VPN Gate veya tanılamayı yenile; bkz. [tepsi ve klavye kontrolleri](docs/INSTALLATION.md#tray-and-keyboard-controls)) sunar. Linux, GNOME/KDE/Cinnamon/DDE entegrasyonunu ve systemd arka plan servisini destekler; macOS pencere boyutunu ve konumunu korur ve yerel menü çubuğuyla çalışır.
 - **Android:** Hızlı Ayarlar kutucuğu, başlatıcı kısayolları, önyükleme kurtarma ve TV gezinmesi.
-- **Android uygulama başına proxy** hesaplar genelinde tüm uygulamaya uygulanır. **Tüm uygulamalar VPN kullanır**, **Yalnızca seçilen uygulamaları proxy'le** (yeni kurulan uygulamalar seçilmelidir) veya **Seçilen uygulamaları hariç tut** (seçilen uygulamalar Gate'nin DNS, reklam (Ads) veya yönlendirme kuralları olmadan doğrudan bağlanır; yeni kurulanlar dahil diğer tüm uygulamalar VPN'i kullanır) seçeneklerinden birini seçin. Her mod kendi uygulama listesini korur. Android **VPN'si olmayan bağlantıları engelle** açıkken VPN dışındaki uygulamalar tüneli atlamak yerine engellenir.
+- **Android uygulama başına proxy** hesaplar genelinde tüm uygulamaya uygulanır. **Tüm uygulamalar VPN kullanır**, **Yalnızca seçilen uygulamaları proxy'le** (yeni kurulan uygulamalar seçilmelidir) veya **Seçilen uygulamaları hariç tut** (seçilen uygulamalar GateRoute'nin DNS, reklam (Ads) veya yönlendirme kuralları olmadan doğrudan bağlanır; yeni kurulanlar dahil diğer tüm uygulamalar VPN'i kullanır) seçeneklerinden birini seçin. Her mod kendi uygulama listesini korur. Android **VPN'si olmayan bağlantıları engelle** açıkken VPN dışındaki uygulamalar tüneli atlamak yerine engellenir.
 - **Her yerde:** açık ve koyu temalarla yirmi bir dil.
 
 ## Gizlilik ve güvenlik
 
-- **Doğrulanmış sunucu.** Gate, WARP sunucusunun açık anahtarının kayıtlı anahtarla eşleşmesini gerektirir. Bu kontrolü atlamanın bir yolu yoktur.
+- **Doğrulanmış sunucu.** GateRoute, WARP sunucusunun açık anahtarının kayıtlı anahtarla eşleşmesini gerektirir. Bu kontrolü atlamanın bir yolu yoktur.
 - **Korunan kimlik bilgileri.** Kimlik bilgileri Windows Kimlik Bilgisi Yöneticisi, macOS Anahtar Zinciri (Keychain), Linux Secret Service anahtarlığı veya Android Keystore içinde saklanır. Windows, Linux ve macOS (isteğe bağlı arka plan Agent kuruluysa) ayrıcalıklı ağ işlemleri için ayrı bir Agent kullanır; Android VPN'i özel bir işlemde çalıştırır.
 - **Yerel proxy'ler.** Proxy'ler varsayılan olarak geri döngü (loopback) adresinde dinler. SOCKS5 ve HTTP isteğe bağlı kullanıcı adı/parola kimlik doğrulamasını destekler; yapılandırılmış kimlik bilgileri olmadan kimlik doğrulaması gerektirmezler. Yalnızca proxy modu sistem genelinde bir VPN Kill Switch sağlamaz.
 - **Analitik yok.** Tanılamalar yerel olarak oluşturulur ve hassas veriler gizlenir. Kullanım analitiği veya otomatik yükleme yoktur ve kalite geçmişi bellekte kalır. Günlükler varsayılan olarak INFO düzeyindedir ve 7 gün veya 20 MiB ile sınırlıdır. Herkese açık Issue'larda kimlik bilgilerini veya ham tanılama paketlerini paylaşmayın; güvenlik açıklarını [SECURITY.md](SECURITY.md) üzerinden bildirin.
 
 ### Ağ hedefleri
 
-Gate yalnızca özelliklerinin ihtiyaç duyduğu hedeflerle iletişim kurar. Bu isteklerin hiçbiri kurulum kimliği, reklam kimliği veya hesap adı taşımaz; güncelleme denetimi ve kullanım kılavuzu istekleri yalnızca `Gate/<sürüm>` biçiminde bir User-Agent gönderir.
+GateRoute yalnızca özelliklerinin ihtiyaç duyduğu hedeflerle iletişim kurar. Bu isteklerin hiçbiri kurulum kimliği, reklam kimliği veya hesap adı taşımaz; güncelleme denetimi ve kullanım kılavuzu istekleri yalnızca `Gate/<sürüm>` biçiminde bir User-Agent gönderir.
 
 | Hedef | Ne zaman | Gönderilen |
 | --- | --- | --- |
@@ -243,13 +243,13 @@ Hesap sırları sistem kasasında (Windows Kimlik Bilgileri Yöneticisi, macOS A
 ### Sınırlar
 
 - Android'in uygulama içi Kill Switch'i, VPN işlemi sonlandıktan sonra trafiği koruyamaz. Kurtarılamayan VPN Gate hataları da bağlantıyı sonlandırır. VPN bittikten sonra da uygulamaları engelli tutmak için hem sistem **Her zaman açık VPN** hem de **VPN'si olmayan bağlantıları engelle** seçeneklerini etkinleştirin. Bkz. [Android kurulumu](docs/INSTALLATION.md#android-and-android-tv).
-- Gate ek bant genişliği için birden fazla yolu birleştirmez. HTTP/2 paket kaybı ve PMTU dahil bazı kalite okumaları kullanılamaz. Yerel tanılamalar trafik sızıntılarını tespit edemez.
+- GateRoute ek bant genişliği için birden fazla yolu birleştirmez. HTTP/2 paket kaybı ve PMTU dahil bazı kalite okumaları kullanılamaz. Yerel tanılamalar trafik sızıntılarını tespit edemez.
 
 ### DNS gizliliği
 
 - **Doğrudan kurallar varsayılan olarak mevcut ağınızın DNS'ini kullanır.** Ülke tabanlı ve özel alan adı doğrudan kuralları **Mevcut ağın DNS'i** seçeneğini kullanır: eşleşen alan adı sorguları VPN dışında mevcut ağınızdaki DNS sunucularına gider. Bunun yerine tam bir HTTPS URL'si ile **DoH** veya sunucu adı ve port ile **DoT** seçebilirsiniz. Yeni taslaklar Cloudflare'i önceden doldurur; kaydedilmiş özel ayarlar korunur. Sorguları bu çözümleyici alır; bağlantı hataları bunları düz metin DNS'e geçirmez. Bkz. [yapılandırma adımları ve örnekler](docs/encrypted-direct-dns.md).
 - **Diğer uzak VPN sorguları** WARP tünelini veya seçilen son zincir çıkışını kullanır. HTTP/SOCKS5 zincir DNS'i varsayılan olarak o proxy üzerinden doğrulanmış Cloudflare® DoH kullanır; özel veya varsayılan olmayan devralınmış DNS, TCP DNS'i korur. Bu çıkışlarda, uygulama tarafından seçilen UDP/53 sorguları fiziksel DNS geri dönüşü olmadan o çözümleyiciye TCP kullanır. Bkz. [zincir DNS seçenekleri](docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口).
-- **Kendi şifreli DNS'ini kullanan uygulamalar** alan adlarını Gate'den gizler, bu nedenle doğrudan yönlendirme IP kurallarını kullanır.
+- **Kendi şifreli DNS'ini kullanan uygulamalar** alan adlarını GateRoute'den gizler, bu nedenle doğrudan yönlendirme IP kurallarını kullanır.
 - Kural indirmeleri bağlantısı kesilmişken bile Android Lockdown'a ve kalan herhangi bir Windows Kill Switch kuralına uyar.
 
 ### Deneysel ve desteklenmeyenler
@@ -327,4 +327,4 @@ Bağımsız Proton SRP uygulaması Proton go-srp'yi (MIT) referans alır; [telif
 
 ---
 
-<sub>Gate bağımsız bir projedir. Cloudflare, Inc. ile bağlantılı değildir, onun tarafından desteklenmez veya onaylanmaz. Consumer WARP hizmetlerinin kullanımı Cloudflare'in koşullarına ve gizlilik politikasına tabidir. Cloudflare, WARP ve Cloudflare One, Amerika Birleşik Devletleri ve diğer yargı bölgelerinde Cloudflare, Inc. şirketinin ticari markaları ve/veya tescilli ticari markalarıdır.</sub>
+<sub>GateRoute bağımsız bir projedir. Cloudflare, Inc. ile bağlantılı değildir, onun tarafından desteklenmez veya onaylanmaz. Consumer WARP hizmetlerinin kullanımı Cloudflare'in koşullarına ve gizlilik politikasına tabidir. Cloudflare, WARP ve Cloudflare One, Amerika Birleşik Devletleri ve diğer yargı bölgelerinde Cloudflare, Inc. şirketinin ticari markaları ve/veya tescilli ticari markalarıdır.</sub>

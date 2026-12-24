@@ -24,13 +24,13 @@ ships Arabic, German, Spanish, Persian, French, Indonesian, Italian, Japanese,
 Korean, Dutch, Polish, Brazilian Portuguese, Russian, Thai, Turkish, Ukrainian,
 Vietnamese, Simplified Chinese, Hong Kong Chinese, and Taiwan Chinese
 transforms, with English as the base and fallback. This choice affects the
-installer interface only; Gate's language remains independently selectable in
+installer interface only; GateRoute's language remains independently selectable in
 the app.
 
 The interactive installer:
 
 - asks for administrator approval to install the Agent service (`gate-agent.exe`,
-  service name `GateAgent`, display name "Gate Agent");
+  service name `GateAgent`, display name "GateRoute Agent");
 - lets you choose the install directory;
 - installs the GUI, unprivileged engine, Agent, official Wintun DLL, and Start Menu shortcut;
 - keeps that directory on a major upgrade;
@@ -89,7 +89,7 @@ two native dependencies.
 ## Agent startup, device reuse and recovery
 
 After installation, an interactive Windows user can start the Agent through
-Gate without another UAC prompt. The service ACL grants that user only start
+GateRoute without another UAC prompt. The service ACL grants that user only start
 and status-query access; stopping, deleting, or reconfiguring the service still
 requires an administrator. The Agent starts when the Engine first needs a
 privileged operation. Without a managed device, it exits after 10 clean idle
@@ -98,13 +98,13 @@ an independent device lease until the application fully exits. Normal
 disconnect/reconnect reuses that device; it does not keep network configuration
 or a packet session active while disconnected.
 
-The service temporarily changes itself to automatic start before Gate records
+The service temporarily changes itself to automatic start before GateRoute records
 or applies privileged network state. This lets the next boot recover an
 interrupted VPN or system-proxy transaction. At startup it verifies the exact
 adapter identity and the network resources needed for reattachment. A surviving
 tunnel, or a lost Engine lease, gets a 30-second reattachment window. Missing
 resources are recovered instead of being treated as a live tunnel. If no Engine
-returns, the Agent restores Gate network state, changes back to demand start,
+returns, the Agent restores GateRoute network state, changes back to demand start,
 and exits.
 
 On confirmed shutdown/restart the Agent stops admitting operations, stops packet
@@ -189,7 +189,7 @@ These ownership and failure paths have deterministic memory and named-pipe
 tests. Those tests do not prove Windows Settings UI synchronization, connection
 flags, WinINet notification across user/service contexts, or actual installed
 Agent crash recovery. Those behaviors require snapshot-VM validation, including
-the case where the Windows proxy was disabled before Gate enabled it.
+the case where the Windows proxy was disabled before GateRoute enabled it.
 
 ### Review validation, 2026-09-30
 
@@ -242,8 +242,8 @@ The newer-Agent-first ordering below was introduced in v0.2.5. It is retained
 in v0.2.7; the original v0.2.4 package does not have these fixes. Compile-only
 and MSI table checks do not prove a successful installed upgrade or recovery.
 
-A running Gate process is asked to disconnect and exit through Windows Restart
-Manager before any installed files are replaced. Gate treats that maintenance
+A running GateRoute process is asked to disconnect and exit through Windows Restart
+Manager before any installed files are replaced. GateRoute treats that maintenance
 request differently from an ordinary window close, so the close-to-tray setting
 does not keep the process alive. If an older or unresponsive build cannot honor
 the request, Windows Installer uses its bounded force-shutdown fallback; it does
@@ -262,7 +262,7 @@ Same-version replacements use an explicit payload overwrite policy
 (`REINSTALLMODE=amus`) before file costing. This replaces equal-version and
 unversioned application files together, instead of leaving an older Agent or
 GUI beside a new Engine. All installed files must remain under the private
-Gate installation directory; user data is not part of that payload. Product
+GateRoute installation directory; user data is not part of that payload. Product
 downgrades are still rejected, and repair/modify/patch operations remain
 unsupported. The setting is not a request to run an MSI repair.
 
@@ -276,11 +276,11 @@ official package.
 Do not work around the failure by deleting the Agent, its recovery journal, or
 Windows network objects manually.
 
-Removing Gate's WFP objects is the only recovery step that can stop an
+Removing GateRoute's WFP objects is the only recovery step that can stop an
 upgrade: a leftover block filter could leave the machine offline. If that
 cleanup fails, the upgrade stops with an error. Every other journaled step is
 still attempted, but its failure never rolls the upgrade back. Routes, DNS and addresses
-on the Gate adapter disappear with it, a requested adapter removal finishes in
+on the GateRoute adapter disappear with it, a requested adapter removal finishes in
 Plug and Play (at the latest after a restart), and any unfinished receipt stays
 in the recovery journal. The newer Agent resumes bounded automatic recovery of
 that journal when it next starts. If the Base Filtering Engine service is
@@ -300,7 +300,7 @@ uninstall transaction; quiet automation retains its silent launcher. It then:
 
 1. asks the GUI and Engine to disconnect and exit, with a bounded force fallback for an unresponsive older build;
 2. stops the Agent;
-3. removes Gate WFP Kill Switch objects;
+3. removes GateRoute WFP Kill Switch objects;
 4. restores journaled routes, DNS, and system-proxy state;
 5. removes the Gate-owned Wintun adapter;
 6. removes the service, program files, shortcut, and machine recovery state.
@@ -333,12 +333,12 @@ never kills the worker or implies that deleted data has been restored.
 Locating the hidden Burn registration never blocks MSI removal. If the
 registration is incomplete, its cached EXE is missing (for example after disk
 cleanup removed `Package Cache`), more than one variant is registered, or the
-cache does not have Gate's signer, the helper does not run it. The product is
+cache does not have GateRoute's signer, the helper does not run it. The product is
 still removed and the result reports success; the saved details include
 `Installer record cleanup: skipped (n)`. Burn treats a related bundle without
 its cache as non-plannable, so this hidden record does not block a later
 installation. In-app updates install the MSI directly, so the registration
-belongs to whichever EXE first installed Gate.
+belongs to whichever EXE first installed GateRoute.
 
 Before running a verified cached bundle, the helper allows the hidden Burn
 process to bring its administrator prompt to the foreground; whether Windows
@@ -382,7 +382,7 @@ Administrators of an MSI-only deployment may instead use
 `msiexec /x {ProductCode} /qn /norestart`; do not use that direct command for
 an EXE-bundle installation because it cannot remove Burn's cached registration.
 Upgrades never show the confirmation dialog and never purge user data.
-Re-running the installer EXE while Gate is installed still offers the same
+Re-running the installer EXE while GateRoute is installed still offers the same
 default-off deletion checkbox on the maintenance remove path.
 
 MSI Repair, Modify, and Patch are not supported, and the Start Menu shortcut is

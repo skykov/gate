@@ -64,7 +64,7 @@ Do not copy Windows credentials or put tokens in repository configuration.
 bash tool/dev.sh preview
 ```
 
-This opens **Gate UI preview**. The toolbar identifies simulated data and lets
+This opens **GateRoute UI preview**. The toolbar identifies simulated data and lets
 you choose **Disconnected**, **Connecting**, **Connected**, **Reconnecting**
 or **Connection error**. Connected mode generates sample traffic for the charts. Use
 **Restart onboarding** to inspect first-launch screens and **Reset preview**

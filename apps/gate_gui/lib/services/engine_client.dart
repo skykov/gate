@@ -1478,7 +1478,7 @@ class MethodChannelEngineClient
     } on MissingPluginException {
       throw const EngineException(
         'ENGINE_UNAVAILABLE',
-        'The native Gate engine is not available in this build yet.',
+        'The native GateRoute engine is not available in this build yet.',
       );
     } on PlatformException catch (error) {
       throw EngineException(

@@ -723,7 +723,7 @@ class AppController extends ChangeNotifier {
         } on Object {
           throw const EngineException(
             'MACOS_SERVICE_RELAUNCH_FAILED',
-            'The service is installed. Reopen Gate.',
+            'The service is installed. Reopen GateRoute.',
           );
         }
       } else {
@@ -2871,7 +2871,7 @@ class AppController extends ChangeNotifier {
           disconnectFailed = true;
           throw const EngineException(
             'UPDATE_DISCONNECT_FAILED',
-            'Gate could not disconnect safely before installing the update.',
+            'GateRoute could not disconnect safely before installing the update.',
           );
         }
         snapshot = disconnected;

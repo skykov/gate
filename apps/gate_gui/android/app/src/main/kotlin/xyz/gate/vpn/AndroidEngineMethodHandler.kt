@@ -1017,7 +1017,7 @@ internal class AndroidEngineMethodHandler(
                         ) {
                             "A newly registered WARP account could not release its license. Its encrypted cleanup record was retained; retry clearing when the network is available."
                         } else {
-                "Android could not clear all local Gate data."
+                "Android could not clear all local GateRoute data."
                         },
                         error.javaClass.simpleName,
                     )
@@ -3660,7 +3660,7 @@ internal class AndroidEngineMethodHandler(
             }
 
             "IMPORT_CONFIG_INVALID" -> {
-                "The file is not a usable Gate config.json."
+                "The file is not a usable GateRoute config.json."
             }
 
             "IMPORT_CONFIG_TOO_LARGE" -> {

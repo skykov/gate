@@ -962,7 +962,7 @@ void FlutterWindow::AddTrayIcon() {
   tray_icon_.uCallbackMessage = kTrayCallback;
   tray_icon_.hIcon =
       tray_badge_icon_ != nullptr ? tray_badge_icon_ : tray_base_icon_;
-  const std::wstring tooltip = L"Gate - " + tray_status_;
+  const std::wstring tooltip = L"GateRoute - " + tray_status_;
   wcsncpy_s(tray_icon_.szTip, tooltip.c_str(), _TRUNCATE);
   tray_icon_added_ = ::Shell_NotifyIconW(NIM_ADD, &tray_icon_) == TRUE;
   if (tray_icon_added_) {
@@ -993,7 +993,7 @@ void FlutterWindow::UpdateTrayState(const std::string& phase,
   tray_status_ = Utf16FromUtf8(phase);
   if (tray_status_.empty()) tray_status_ = L"Disconnected";
   if (!tray_icon_added_) return;
-  const std::wstring tooltip = L"Gate - " + tray_status_;
+  const std::wstring tooltip = L"GateRoute - " + tray_status_;
   wcsncpy_s(tray_icon_.szTip, tooltip.c_str(), _TRUNCATE);
   tray_icon_.uFlags = NIF_TIP | NIF_SHOWTIP;
   ::Shell_NotifyIconW(NIM_MODIFY, &tray_icon_);

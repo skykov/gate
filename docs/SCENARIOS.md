@@ -261,7 +261,7 @@ asks you to refresh Scenes.
 - Editing a template can show **Scene has an update** while the existing
   connection continues using its previous snapshot.
 - **Restore default settings** clears the selection and returns the endpoint,
-  transport, IP preference and exit to Gate defaults for the current account.
+  transport, IP preference and exit to GateRoute defaults for the current account.
   Its preview lists the changes first; other device settings stay as they are.
   The switch is recorded like any other, so **Restore previous settings** can
   return to the scene. Zero Trust accounts keep their account-owned addresses.
@@ -281,7 +281,7 @@ unconfirmed until the native owner confirms it again.
 
 修改当前场景受管设置不会覆盖模板；修改输出、分流或 DNS 不会使场景显示已修改，
 使用或恢复场景也不会覆盖这些全局值。**恢复默认设置** 取消所选场景，并把当前账号的
-端点、传输协议、IP 偏好和出口恢复为 Gate 默认设置；预览先列出变更，其他全局设置
+端点、传输协议、IP 偏好和出口恢复为 GateRoute 默认设置；预览先列出变更，其他全局设置
 保持不变。该操作与其他切换一样会被记录，可通过 **恢复切换前配置** 回到原场景；
 Zero Trust 账号保留其账号地址。手动换账号可以使绑定场景显示 **账号与绑定不同**。
 再次使用会恢复绑定账号。更新模板不会打断当前连接。删除模板保留当前设置并显示

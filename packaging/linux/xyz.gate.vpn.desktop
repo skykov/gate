@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Gate
+Name=GateRoute
 Comment=Desktop client compatible with Cloudflare WARP
 Exec=gate %u
 Icon=io.github.georgexie2333.gate

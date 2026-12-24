@@ -54,7 +54,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_last_updated_ago': 'Updated {time}',
     'sub_removed_upstream': 'Removed upstream',
     'sub_removed_upstream_hint':
-        'This endpoint is no longer in the latest subscription, so Gate kept it active until you switch.',
+        'This endpoint is no longer in the latest subscription, so GateRoute kept it active until you switch.',
     'sub_tier_mismatch':
         'Requires a {tier} account. Switch or choose another subscription.',
     'sub_verify_account':
@@ -80,7 +80,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Unreachable',
     'sub_probe_cancelled': 'Stopped',
     'sub_domain_unsupported':
-        'Update Gate to connect using domain subscription endpoints.',
+        'Update GateRoute to connect using domain subscription endpoints.',
     'sub_err_invalid_name': 'Enter a name of 1–64 characters.',
     'sub_err_invalid_url': 'Enter a valid public https:// URL.',
     'sub_err_empty':
@@ -100,13 +100,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Another subscription change is still being saved. Try again shortly.',
     'sub_err_storage':
-        'Gate could not read or save your endpoint subscriptions on this device.',
+        'GateRoute could not read or save your endpoint subscriptions on this device.',
     'sub_err_invalid_request':
-        'Gate could not complete that subscription change. Try again.',
+        'GateRoute could not complete that subscription change. Try again.',
     'sub_err_probe_unavailable':
         'Endpoint probing is unavailable in this state.',
     'sub_err_result_unknown':
-        'Gate could not confirm whether the subscription change was applied. Refresh before trying again.',
+        'GateRoute could not confirm whether the subscription change was applied. Refresh before trying again.',
     'endpoint_subscription_mode': 'Subscription',
     'endpoint_subscription_field': 'Endpoint subscription',
   },
@@ -177,7 +177,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_pin_mismatch': '公钥不匹配',
     'sub_probe_failed': '无法连接',
     'sub_probe_cancelled': '已停止',
-    'sub_domain_unsupported': '请更新 Gate 后再使用域名端点。',
+    'sub_domain_unsupported': '请更新 GateRoute 后再使用域名端点。',
     'sub_err_invalid_name': '请输入 1–64 个字符的名称。',
     'sub_err_invalid_url': '请输入有效的公网 https:// 链接。',
     'sub_err_empty': '该列表中未找到可用的公网 MASQUE 端点。',
@@ -190,10 +190,10 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_http': '订阅服务器返回错误状态。',
     'sub_err_unavailable': '当前状态下无法操作端点订阅。',
     'sub_err_busy': '另一项订阅更改仍在保存中，请稍后再试。',
-    'sub_err_storage': 'Gate 未能在此设备上读取或保存端点订阅。',
-    'sub_err_invalid_request': 'Gate 未能完成该订阅更改，请重试。',
+    'sub_err_storage': 'GateRoute 未能在此设备上读取或保存端点订阅。',
+    'sub_err_invalid_request': 'GateRoute 未能完成该订阅更改，请重试。',
     'sub_err_probe_unavailable': '当前状态下无法探测端点。',
-    'sub_err_result_unknown': 'Gate 未能确认该订阅更改是否生效，请先刷新再重试。',
+    'sub_err_result_unknown': 'GateRoute 未能确认该订阅更改是否生效，请先刷新再重试。',
     'endpoint_subscription_mode': '端点订阅',
     'endpoint_subscription_field': '端点订阅',
   },
@@ -264,7 +264,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_pin_mismatch': '公鑰不符',
     'sub_probe_failed': '無法連線',
     'sub_probe_cancelled': '已停止',
-    'sub_domain_unsupported': '請更新 Gate 後再使用域名端點。',
+    'sub_domain_unsupported': '請更新 GateRoute 後再使用域名端點。',
     'sub_err_invalid_name': '請輸入 1–64 個字元的名稱。',
     'sub_err_invalid_url': '請輸入有效的公網 https:// 連結。',
     'sub_err_empty': '清單中找不到可用的公網 MASQUE 端點。',
@@ -277,10 +277,10 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_http': '訂閱伺服器傳回錯誤回應。',
     'sub_err_unavailable': '目前狀態下無法使用端點訂閱。',
     'sub_err_busy': '另一項訂閱變更仍在儲存中，請稍後再試。',
-    'sub_err_storage': 'Gate 未能在此裝置上讀取或儲存端點訂閱。',
-    'sub_err_invalid_request': 'Gate 未能完成該訂閱變更，請重試。',
+    'sub_err_storage': 'GateRoute 未能在此裝置上讀取或儲存端點訂閱。',
+    'sub_err_invalid_request': 'GateRoute 未能完成該訂閱變更，請重試。',
     'sub_err_probe_unavailable': '目前狀態下無法探測端點。',
-    'sub_err_result_unknown': 'Gate 未能確認該訂閱變更是否生效，請先重新整理再重試。',
+    'sub_err_result_unknown': 'GateRoute 未能確認該訂閱變更是否生效，請先重新整理再重試。',
     'endpoint_subscription_mode': '端點訂閱',
     'endpoint_subscription_field': '端點訂閱',
   },
@@ -351,7 +351,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_pin_mismatch': '公鑰不符',
     'sub_probe_failed': '無法連線',
     'sub_probe_cancelled': '已停止',
-    'sub_domain_unsupported': '請更新 Gate 後再使用網域端點。',
+    'sub_domain_unsupported': '請更新 GateRoute 後再使用網域端點。',
     'sub_err_invalid_name': '請輸入 1–64 個字元的名稱。',
     'sub_err_invalid_url': '請輸入有效的公網 https:// 網址。',
     'sub_err_empty': '清單中找不到可用的公網 MASQUE 端點。',
@@ -364,10 +364,10 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_http': '訂閱伺服器傳回錯誤回應。',
     'sub_err_unavailable': '目前狀態下無法操作端點訂閱。',
     'sub_err_busy': '另一項訂閱變更仍在儲存中，請稍後再試。',
-    'sub_err_storage': 'Gate 未能在此裝置上讀取或儲存端點訂閱。',
-    'sub_err_invalid_request': 'Gate 未能完成該訂閱變更，請重試。',
+    'sub_err_storage': 'GateRoute 未能在此裝置上讀取或儲存端點訂閱。',
+    'sub_err_invalid_request': 'GateRoute 未能完成該訂閱變更，請重試。',
     'sub_err_probe_unavailable': '目前狀態下無法探測端點。',
-    'sub_err_result_unknown': 'Gate 未能確認該訂閱變更是否生效，請先重新整理再重試。',
+    'sub_err_result_unknown': 'GateRoute 未能確認該訂閱變更是否生效，請先重新整理再重試。',
     'endpoint_subscription_mode': '端點訂閱',
     'endpoint_subscription_field': '端點訂閱',
   },
@@ -439,7 +439,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_pin_mismatch': 'ピン不一致',
     'sub_probe_failed': '接続不可',
     'sub_probe_cancelled': '停止済み',
-    'sub_domain_unsupported': 'ドメインエンドポイントを使うには Gate を更新してください。',
+    'sub_domain_unsupported': 'ドメインエンドポイントを使うには GateRoute を更新してください。',
     'sub_err_invalid_name': '1〜64 文字の名前を入力してください。',
     'sub_err_invalid_url': '有効なパブリック https:// URL を入力してください。',
     'sub_err_empty': '利用可能なパブリック MASQUE エンドポイントが見つかりませんでした。',
@@ -529,7 +529,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_pin_mismatch': '핀 불일치',
     'sub_probe_failed': '연결 불가',
     'sub_probe_cancelled': '중지됨',
-    'sub_domain_unsupported': '도메인 구독 엔드포인트를 사용하려면 Gate를 업데이트하세요.',
+    'sub_domain_unsupported': '도메인 구독 엔드포인트를 사용하려면 GateRoute를 업데이트하세요.',
     'sub_err_invalid_name': '1~64자 이름을 입력하세요.',
     'sub_err_invalid_url': '유효한 공용 https:// URL을 입력하세요.',
     'sub_err_empty': '목록에서 사용 가능한 공용 MASQUE 엔드포인트를 찾지 못했습니다.',
@@ -600,7 +600,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_last_updated_ago': 'Actualizada hace {time}',
     'sub_removed_upstream': 'Eliminado del origen',
     'sub_removed_upstream_hint':
-        'Este endpoint ya no aparece en la última lista; Gate lo mantiene activo hasta que cambies.',
+        'Este endpoint ya no aparece en la última lista; GateRoute lo mantiene activo hasta que cambies.',
     'sub_tier_mismatch':
         'Requiere una cuenta {tier}. Cambia de cuenta o elige otra suscripción.',
     'sub_verify_account':
@@ -626,7 +626,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Inaccesible',
     'sub_probe_cancelled': 'Detenido',
     'sub_domain_unsupported':
-        'Actualiza Gate para conectarte mediante endpoints de dominio.',
+        'Actualiza GateRoute para conectarte mediante endpoints de dominio.',
     'sub_err_invalid_name': 'Introduce un nombre de 1 a 64 caracteres.',
     'sub_err_invalid_url': 'Introduce una URL pública https:// válida.',
     'sub_err_empty':
@@ -645,13 +645,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Otro cambio de suscripción aún se está guardando. Inténtalo de nuevo en breve.',
     'sub_err_storage':
-        'Gate no pudo leer ni guardar tus suscripciones de endpoints en este dispositivo.',
+        'GateRoute no pudo leer ni guardar tus suscripciones de endpoints en este dispositivo.',
     'sub_err_invalid_request':
-        'Gate no pudo completar ese cambio de suscripción. Inténtalo de nuevo.',
+        'GateRoute no pudo completar ese cambio de suscripción. Inténtalo de nuevo.',
     'sub_err_probe_unavailable':
         'El sondeo de endpoints no está disponible en este estado.',
     'sub_err_result_unknown':
-        'Gate no pudo confirmar si el cambio de suscripción se aplicó. Actualiza antes de intentarlo de nuevo.',
+        'GateRoute no pudo confirmar si el cambio de suscripción se aplicó. Actualiza antes de intentarlo de nuevo.',
     'endpoint_subscription_mode': 'Suscripción',
     'endpoint_subscription_field': 'Suscripción de endpoints',
   },
@@ -706,7 +706,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_last_updated_ago': 'Atualizada há {time}',
     'sub_removed_upstream': 'Removido na origem',
     'sub_removed_upstream_hint':
-        'Este endpoint saiu da lista recente; o Gate o manterá ativo até você trocar.',
+        'Este endpoint saiu da lista recente; o GateRoute o manterá ativo até você trocar.',
     'sub_tier_mismatch':
         'Requer conta {tier}. Troque de conta ou escolha outra assinatura.',
     'sub_verify_account':
@@ -732,7 +732,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Inacessível',
     'sub_probe_cancelled': 'Interrompido',
     'sub_domain_unsupported':
-        'Atualize o Gate para usar endpoints de domínio em assinaturas.',
+        'Atualize o GateRoute para usar endpoints de domínio em assinaturas.',
     'sub_err_invalid_name': 'Informe um nome de 1 a 64 caracteres.',
     'sub_err_invalid_url': 'Informe uma URL https:// pública válida.',
     'sub_err_empty':
@@ -750,13 +750,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Outra alteração de assinatura ainda está a ser guardada. Tente novamente dentro de momentos.',
     'sub_err_storage':
-        'O Gate não conseguiu ler ou guardar as suas assinaturas de endpoints neste dispositivo.',
+        'O GateRoute não conseguiu ler ou guardar as suas assinaturas de endpoints neste dispositivo.',
     'sub_err_invalid_request':
-        'O Gate não conseguiu concluir essa alteração de assinatura. Tente novamente.',
+        'O GateRoute não conseguiu concluir essa alteração de assinatura. Tente novamente.',
     'sub_err_probe_unavailable':
         'A sondagem de endpoints não está disponível neste estado.',
     'sub_err_result_unknown':
-        'O Gate não conseguiu confirmar se a alteração de assinatura foi aplicada. Atualize antes de tentar novamente.',
+        'O GateRoute não conseguiu confirmar se a alteração de assinatura foi aplicada. Atualize antes de tentar novamente.',
     'endpoint_subscription_mode': 'Assinatura',
     'endpoint_subscription_field': 'Assinatura de endpoints',
   },
@@ -811,7 +811,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_last_updated_ago': 'Mis à jour il y a {time}',
     'sub_removed_upstream': 'Retiré en amont',
     'sub_removed_upstream_hint':
-        'Ce point ne figure plus dans la liste ; Gate le garde actif jusqu’au prochain changement.',
+        'Ce point ne figure plus dans la liste ; GateRoute le garde actif jusqu’au prochain changement.',
     'sub_tier_mismatch':
         'Requiert un compte {tier}. Changez de compte ou choisissez un autre abonnement.',
     'sub_verify_account':
@@ -837,7 +837,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Injoignable',
     'sub_probe_cancelled': 'Arrêté',
     'sub_domain_unsupported':
-        'Mettez à jour Gate pour utiliser des domaines d’abonnement.',
+        'Mettez à jour GateRoute pour utiliser des domaines d’abonnement.',
     'sub_err_invalid_name': 'Saisissez un nom de 1 à 64 caractères.',
     'sub_err_invalid_url': 'Saisissez une URL https:// publique valide.',
     'sub_err_empty':
@@ -855,13 +855,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Une autre modification d’abonnement est en cours d’enregistrement. Réessayez dans un instant.',
     'sub_err_storage':
-        'Gate n’a pas pu lire ni enregistrer vos abonnements sur cet appareil.',
+        'GateRoute n’a pas pu lire ni enregistrer vos abonnements sur cet appareil.',
     'sub_err_invalid_request':
-        'Gate n’a pas pu terminer cette modification d’abonnement. Réessayez.',
+        'GateRoute n’a pas pu terminer cette modification d’abonnement. Réessayez.',
     'sub_err_probe_unavailable':
         'Le test des points de terminaison est indisponible dans cet état.',
     'sub_err_result_unknown':
-        'Gate n’a pas pu confirmer si la modification d’abonnement a été appliquée. Actualisez avant de réessayer.',
+        'GateRoute n’a pas pu confirmer si la modification d’abonnement a été appliquée. Actualisez avant de réessayer.',
     'endpoint_subscription_mode': 'Abonnement',
     'endpoint_subscription_field': 'Abonnement d’endpoints',
   },
@@ -942,7 +942,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Onbereikbaar',
     'sub_probe_cancelled': 'Gestopt',
     'sub_domain_unsupported':
-        'Werk Gate bij om domein-eindpunten te gebruiken.',
+        'Werk GateRoute bij om domein-eindpunten te gebruiken.',
     'sub_err_invalid_name': 'Voer een naam van 1–64 tekens in.',
     'sub_err_invalid_url': 'Voer een geldige openbare https://-URL in.',
     'sub_err_empty': 'Geen bruikbare openbare MASQUE-eindpunten gevonden.',
@@ -958,13 +958,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Een andere abonnementswijziging wordt nog opgeslagen. Probeer het over een moment opnieuw.',
     'sub_err_storage':
-        'Gate kon je endpointabonnementen op dit apparaat niet lezen of opslaan.',
+        'GateRoute kon je endpointabonnementen op dit apparaat niet lezen of opslaan.',
     'sub_err_invalid_request':
-        'Gate kon die abonnementswijziging niet voltooien. Probeer het opnieuw.',
+        'GateRoute kon die abonnementswijziging niet voltooien. Probeer het opnieuw.',
     'sub_err_probe_unavailable':
         'Endpoints testen is in deze staat niet beschikbaar.',
     'sub_err_result_unknown':
-        'Gate kon niet bevestigen of de abonnementswijziging is toegepast. Vernieuw voordat je het opnieuw probeert.',
+        'GateRoute kon niet bevestigen of de abonnementswijziging is toegepast. Vernieuw voordat je het opnieuw probeert.',
     'endpoint_subscription_mode': 'Abonnement',
     'endpoint_subscription_field': 'Eindpunt-abonnement',
   },
@@ -1045,7 +1045,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Erişilemiyor',
     'sub_probe_cancelled': 'Durduruldu',
     'sub_domain_unsupported':
-        'Alan adı abonelik uç noktaları için Gate’yu güncelleyin.',
+        'Alan adı abonelik uç noktaları için GateRoute’yu güncelleyin.',
     'sub_err_invalid_name': '1–64 karakterlik bir ad girin.',
     'sub_err_invalid_url': 'Geçerli bir genel https:// URL’si girin.',
     'sub_err_empty':
@@ -1062,13 +1062,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Başka bir abonelik değişikliği hâlâ kaydediliyor. Kısa süre sonra tekrar deneyin.',
     'sub_err_storage':
-        'Gate bu cihazda uç nokta aboneliklerinizi okuyamadı veya kaydedemedi.',
+        'GateRoute bu cihazda uç nokta aboneliklerinizi okuyamadı veya kaydedemedi.',
     'sub_err_invalid_request':
-        'Gate bu abonelik değişikliğini tamamlayamadı. Tekrar deneyin.',
+        'GateRoute bu abonelik değişikliğini tamamlayamadı. Tekrar deneyin.',
     'sub_err_probe_unavailable':
         'Bu durumda uç nokta yoklaması kullanılamıyor.',
     'sub_err_result_unknown':
-        'Gate abonelik değişikliğinin uygulanıp uygulanmadığını doğrulayamadı. Tekrar denemeden önce yenileyin.',
+        'GateRoute abonelik değişikliğinin uygulanıp uygulanmadığını doğrulayamadı. Tekrar denemeden önce yenileyin.',
     'endpoint_subscription_mode': 'Abonelik',
     'endpoint_subscription_field': 'Uç nokta aboneliği',
   },
@@ -1149,7 +1149,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Недоступно',
     'sub_probe_cancelled': 'Остановлено',
     'sub_domain_unsupported':
-        'Обновите Gate для использования доменных конечных точек.',
+        'Обновите GateRoute для использования доменных конечных точек.',
     'sub_err_invalid_name': 'Введите название от 1 до 64 символов.',
     'sub_err_invalid_url': 'Введите корректную публичную ссылку https://.',
     'sub_err_empty': 'В списке не найдено доступных публичных точек MASQUE.',
@@ -1164,13 +1164,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Другое изменение подписки ещё сохраняется. Повторите попытку чуть позже.',
     'sub_err_storage':
-        'Gate не удалось прочитать или сохранить подписки на этом устройстве.',
+        'GateRoute не удалось прочитать или сохранить подписки на этом устройстве.',
     'sub_err_invalid_request':
-        'Gate не удалось завершить это изменение подписки. Повторите попытку.',
+        'GateRoute не удалось завершить это изменение подписки. Повторите попытку.',
     'sub_err_probe_unavailable':
         'Проверка точек подключения недоступна в этом состоянии.',
     'sub_err_result_unknown':
-        'Gate не удалось подтвердить, применено ли изменение подписки. Обновите данные перед повтором.',
+        'GateRoute не удалось подтвердить, применено ли изменение подписки. Обновите данные перед повтором.',
     'endpoint_subscription_mode': 'Подписка',
     'endpoint_subscription_field': 'Подписка конечных точек',
   },
@@ -1251,7 +1251,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'در دسترس نیست',
     'sub_probe_cancelled': 'متوقف شد',
     'sub_domain_unsupported':
-        'برای استفاده از نقاط پایانی دامنه، Gate را به‌روزرسانی کنید.',
+        'برای استفاده از نقاط پایانی دامنه، GateRoute را به‌روزرسانی کنید.',
     'sub_err_invalid_name': 'نامی بین ۱ تا ۶۴ نویسه وارد کنید.',
     'sub_err_invalid_url': 'یک نشانی عمومی معتبر https:// وارد کنید.',
     'sub_err_empty': 'هیچ نقطه پایانی عمومی قابل استفاده یافت نشد.',
@@ -1268,13 +1268,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'تغییر اشتراک دیگری هنوز در حال ذخیره است. کمی بعد دوباره امتحان کنید.',
     'sub_err_storage':
-        'Gate نتوانست اشتراک‌های نقطه پایانی شما را روی این دستگاه بخواند یا ذخیره کند.',
+        'GateRoute نتوانست اشتراک‌های نقطه پایانی شما را روی این دستگاه بخواند یا ذخیره کند.',
     'sub_err_invalid_request':
-        'Gate نتوانست آن تغییر اشتراک را کامل کند. دوباره امتحان کنید.',
+        'GateRoute نتوانست آن تغییر اشتراک را کامل کند. دوباره امتحان کنید.',
     'sub_err_probe_unavailable':
         'آزمایش نقطه پایانی در این وضعیت در دسترس نیست.',
     'sub_err_result_unknown':
-        'Gate نتوانست تأیید کند که تغییر اشتراک اعمال شده است. پیش از تلاش دوباره، تازه‌سازی کنید.',
+        'GateRoute نتوانست تأیید کند که تغییر اشتراک اعمال شده است. پیش از تلاش دوباره، تازه‌سازی کنید.',
     'endpoint_subscription_mode': 'اشتراک',
     'endpoint_subscription_field': 'اشتراک نقطه پایانی',
   },
@@ -1329,7 +1329,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_last_updated_ago': 'حُدِّث قبل {time}',
     'sub_removed_upstream': 'مُزال من المصدر',
     'sub_removed_upstream_hint':
-        'لم تعد هذه النقطة في القائمة الأحدث؛ يُبقيها Gate نشطة حتى تغيّرها.',
+        'لم تعد هذه النقطة في القائمة الأحدث؛ يُبقيها GateRoute نشطة حتى تغيّرها.',
     'sub_tier_mismatch': 'يتطلب حساب {tier}. بدّل الحساب أو اختر اشتراكًا آخر.',
     'sub_verify_account':
         'تحقق من هذا الحساب أو حدّثه في الحسابات قبل تفعيل الاشتراك.',
@@ -1354,7 +1354,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'غير متاح',
     'sub_probe_cancelled': 'متوقف',
     'sub_domain_unsupported':
-        'حدّث Gate لاستخدام نقاط النهاية المعتمدة على النطاقات.',
+        'حدّث GateRoute لاستخدام نقاط النهاية المعتمدة على النطاقات.',
     'sub_err_invalid_name': 'أدخل اسمًا من ١ إلى ٦٤ حرفًا.',
     'sub_err_invalid_url': 'أدخل رابط https:// عامًا صالحًا.',
     'sub_err_empty': 'لم يُعثَر على نقاط MASQUE عامة صالحة في القائمة.',
@@ -1369,12 +1369,12 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'لا يزال هناك تغيير آخر في الاشتراك قيد الحفظ. أعد المحاولة بعد قليل.',
     'sub_err_storage':
-        'تعذّر على Gate قراءة اشتراكات نقاط النهاية أو حفظها على هذا الجهاز.',
+        'تعذّر على GateRoute قراءة اشتراكات نقاط النهاية أو حفظها على هذا الجهاز.',
     'sub_err_invalid_request':
-        'تعذّر على Gate إكمال تغيير الاشتراك هذا. أعد المحاولة.',
+        'تعذّر على GateRoute إكمال تغيير الاشتراك هذا. أعد المحاولة.',
     'sub_err_probe_unavailable': 'فحص نقاط النهاية غير متاح في هذه الحالة.',
     'sub_err_result_unknown':
-        'تعذّر على Gate تأكيد ما إذا تم تطبيق تغيير الاشتراك. حدّث البيانات قبل إعادة المحاولة.',
+        'تعذّر على GateRoute تأكيد ما إذا تم تطبيق تغيير الاشتراك. حدّث البيانات قبل إعادة المحاولة.',
     'endpoint_subscription_mode': 'الاشتراك',
     'endpoint_subscription_field': 'اشتراك نقطة النهاية',
   },
@@ -1455,7 +1455,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Nicht erreichbar',
     'sub_probe_cancelled': 'Gestoppt',
     'sub_domain_unsupported':
-        'Aktualisieren Sie Gate, um Domain-Endpunkte zu verwenden.',
+        'Aktualisieren Sie GateRoute, um Domain-Endpunkte zu verwenden.',
     'sub_err_invalid_name': 'Geben Sie 1–64 Zeichen ein.',
     'sub_err_invalid_url':
         'Geben Sie eine gültige öffentliche https://-URL ein.',
@@ -1473,13 +1473,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Eine andere Abonnementänderung wird noch gespeichert. Versuche es gleich noch einmal.',
     'sub_err_storage':
-        'Gate konnte deine Endpunkt-Abonnements auf diesem Gerät weder lesen noch speichern.',
+        'GateRoute konnte deine Endpunkt-Abonnements auf diesem Gerät weder lesen noch speichern.',
     'sub_err_invalid_request':
-        'Gate konnte diese Abonnementänderung nicht abschließen. Versuche es erneut.',
+        'GateRoute konnte diese Abonnementänderung nicht abschließen. Versuche es erneut.',
     'sub_err_probe_unavailable':
         'Endpunkt-Tests sind in diesem Zustand nicht verfügbar.',
     'sub_err_result_unknown':
-        'Gate konnte nicht bestätigen, ob die Abonnementänderung übernommen wurde. Aktualisiere, bevor du es erneut versuchst.',
+        'GateRoute konnte nicht bestätigen, ob die Abonnementänderung übernommen wurde. Aktualisiere, bevor du es erneut versuchst.',
     'endpoint_subscription_mode': 'Abonnement',
     'endpoint_subscription_field': 'Endpunkt-Abonnement',
   },
@@ -1560,7 +1560,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Tidak terjangkau',
     'sub_probe_cancelled': 'Dihentikan',
     'sub_domain_unsupported':
-        'Perbarui Gate untuk memakai endpoint domain dari langganan.',
+        'Perbarui GateRoute untuk memakai endpoint domain dari langganan.',
     'sub_err_invalid_name': 'Masukkan nama 1–64 karakter.',
     'sub_err_invalid_url': 'Masukkan URL publik https:// yang valid.',
     'sub_err_empty':
@@ -1578,13 +1578,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Perubahan langganan lain masih disimpan. Coba lagi sebentar lagi.',
     'sub_err_storage':
-        'Gate tidak dapat membaca atau menyimpan langganan endpoint Anda di perangkat ini.',
+        'GateRoute tidak dapat membaca atau menyimpan langganan endpoint Anda di perangkat ini.',
     'sub_err_invalid_request':
-        'Gate tidak dapat menyelesaikan perubahan langganan tersebut. Coba lagi.',
+        'GateRoute tidak dapat menyelesaikan perubahan langganan tersebut. Coba lagi.',
     'sub_err_probe_unavailable':
         'Pengujian endpoint tidak tersedia dalam kondisi ini.',
     'sub_err_result_unknown':
-        'Gate tidak dapat memastikan apakah perubahan langganan telah diterapkan. Muat ulang sebelum mencoba lagi.',
+        'GateRoute tidak dapat memastikan apakah perubahan langganan telah diterapkan. Muat ulang sebelum mencoba lagi.',
     'endpoint_subscription_mode': 'Langganan',
     'endpoint_subscription_field': 'Langganan endpoint',
   },
@@ -1639,7 +1639,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_last_updated_ago': 'Aggiornato {time} fa',
     'sub_removed_upstream': 'Rimosso alla sorgente',
     'sub_removed_upstream_hint':
-        'Questo endpoint non è più nell’elenco recente; Gate lo mantiene attivo fino al cambio.',
+        'Questo endpoint non è più nell’elenco recente; GateRoute lo mantiene attivo fino al cambio.',
     'sub_tier_mismatch':
         'Richiede un account {tier}. Cambia account o scegli un altro abbonamento.',
     'sub_verify_account':
@@ -1665,7 +1665,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Non raggiungibile',
     'sub_probe_cancelled': 'Fermato',
     'sub_domain_unsupported':
-        'Aggiorna Gate per usare endpoint di dominio negli abbonamenti.',
+        'Aggiorna GateRoute per usare endpoint di dominio negli abbonamenti.',
     'sub_err_invalid_name': 'Inserisci un nome da 1 a 64 caratteri.',
     'sub_err_invalid_url': 'Inserisci un URL https:// pubblico valido.',
     'sub_err_empty': 'Nessun endpoint MASQUE pubblico utilizzabile trovato.',
@@ -1682,13 +1682,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Un’altra modifica all’abbonamento è ancora in fase di salvataggio. Riprova tra poco.',
     'sub_err_storage':
-        'Gate non è riuscito a leggere o salvare gli abbonamenti sul dispositivo.',
+        'GateRoute non è riuscito a leggere o salvare gli abbonamenti sul dispositivo.',
     'sub_err_invalid_request':
-        'Gate non è riuscito a completare la modifica dell’abbonamento. Riprova.',
+        'GateRoute non è riuscito a completare la modifica dell’abbonamento. Riprova.',
     'sub_err_probe_unavailable':
         'Il test degli endpoint non è disponibile in questo stato.',
     'sub_err_result_unknown':
-        'Gate non è riuscito a confermare se la modifica è stata applicata. Aggiorna prima di riprovare.',
+        'GateRoute non è riuscito a confermare se la modifica è stata applicata. Aggiorna prima di riprovare.',
     'endpoint_subscription_mode': 'Abbonamento',
     'endpoint_subscription_field': 'Abbonamento endpoint',
   },
@@ -1743,7 +1743,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_last_updated_ago': 'Odświeżono {time} temu',
     'sub_removed_upstream': 'Usunięto ze źródła',
     'sub_removed_upstream_hint':
-        'Tego punktu nie ma już na liście; Gate zachowa go do czasu przełączenia.',
+        'Tego punktu nie ma już na liście; GateRoute zachowa go do czasu przełączenia.',
     'sub_tier_mismatch':
         'Wymaga konta {tier}. Zmień konto lub wybierz inną subskrypcję.',
     'sub_verify_account':
@@ -1769,7 +1769,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Nieosiągalny',
     'sub_probe_cancelled': 'Zatrzymano',
     'sub_domain_unsupported':
-        'Zaktualizuj Gate, aby korzystać z punktów domenowych.',
+        'Zaktualizuj GateRoute, aby korzystać z punktów domenowych.',
     'sub_err_invalid_name': 'Wpisz nazwę o długości 1–64 znaków.',
     'sub_err_invalid_url': 'Podaj prawidłowy publiczny adres https://.',
     'sub_err_empty': 'Nie znaleziono prawidłowych publicznych punktów MASQUE.',
@@ -1786,13 +1786,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Trwa zapisywanie innej zmiany subskrypcji. Spróbuj ponownie za chwilę.',
     'sub_err_storage':
-        'Gate nie mógł odczytać ani zapisać subskrypcji na tym urządzeniu.',
+        'GateRoute nie mógł odczytać ani zapisać subskrypcji na tym urządzeniu.',
     'sub_err_invalid_request':
-        'Gate nie mógł zakończyć tej zmiany subskrypcji. Spróbuj ponownie.',
+        'GateRoute nie mógł zakończyć tej zmiany subskrypcji. Spróbuj ponownie.',
     'sub_err_probe_unavailable':
         'Testowanie punktów końcowych jest niedostępne w tym stanie.',
     'sub_err_result_unknown':
-        'Gate nie mógł potwierdzić, czy zmiana subskrypcji została zastosowana. Odśwież przed ponowną próbą.',
+        'GateRoute nie mógł potwierdzić, czy zmiana subskrypcji została zastosowana. Odśwież przed ponowną próbą.',
     'endpoint_subscription_mode': 'Subskrypcja',
     'endpoint_subscription_field': 'Subskrypcja punktów',
   },
@@ -1873,7 +1873,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'เข้าถึงไม่ได้',
     'sub_probe_cancelled': 'หยุดแล้ว',
     'sub_domain_unsupported':
-        'อัปเดต Gate เพื่อใช้งานปลายทางโดเมนจากรายการสมัคร',
+        'อัปเดต GateRoute เพื่อใช้งานปลายทางโดเมนจากรายการสมัคร',
     'sub_err_invalid_name': 'กรอกชื่อความยาว 1–64 อักขระ',
     'sub_err_invalid_url': 'กรอกลิงก์ https:// สาธารณะที่ถูกต้อง',
     'sub_err_empty': 'ไม่พบปลายทาง MASQUE สาธารณะที่ใช้งานได้ในรายการนี้',
@@ -1888,12 +1888,12 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'ยังมีการเปลี่ยนแปลงรายการสมัครอื่นที่กำลังบันทึกอยู่ โปรดลองอีกครั้งในภายหลัง',
     'sub_err_storage':
-        'Gate ไม่สามารถอ่านหรือบันทึกรายการสมัครปลายทางบนอุปกรณ์นี้ได้',
+        'GateRoute ไม่สามารถอ่านหรือบันทึกรายการสมัครปลายทางบนอุปกรณ์นี้ได้',
     'sub_err_invalid_request':
-        'Gate ไม่สามารถทำการเปลี่ยนแปลงรายการสมัครนั้นให้เสร็จได้ โปรดลองอีกครั้ง',
+        'GateRoute ไม่สามารถทำการเปลี่ยนแปลงรายการสมัครนั้นให้เสร็จได้ โปรดลองอีกครั้ง',
     'sub_err_probe_unavailable': 'ไม่สามารถทดสอบปลายทางในสถานะนี้ได้',
     'sub_err_result_unknown':
-        'Gate ไม่สามารถยืนยันได้ว่าการเปลี่ยนแปลงรายการสมัครถูกนำไปใช้แล้วหรือไม่ โปรดรีเฟรชก่อนลองอีกครั้ง',
+        'GateRoute ไม่สามารถยืนยันได้ว่าการเปลี่ยนแปลงรายการสมัครถูกนำไปใช้แล้วหรือไม่ โปรดรีเฟรชก่อนลองอีกครั้ง',
     'endpoint_subscription_mode': 'รายการสมัคร',
     'endpoint_subscription_field': 'รายการสมัครปลายทาง',
   },
@@ -1973,7 +1973,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Недоступна',
     'sub_probe_cancelled': 'Зупинено',
     'sub_domain_unsupported':
-        'Оновіть Gate для використання доменних точок підписки.',
+        'Оновіть GateRoute для використання доменних точок підписки.',
     'sub_err_invalid_name': 'Введіть назву від 1 до 64 символів.',
     'sub_err_invalid_url': 'Введіть дійсну публічну адресу https://.',
     'sub_err_empty': 'У списку не знайдено придатних публічних точок MASQUE.',
@@ -1988,13 +1988,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Інша зміна підписки ще зберігається. Спробуйте ще раз трохи згодом.',
     'sub_err_storage':
-        'Gate не вдалося прочитати або зберегти підписки на цьому пристрої.',
+        'GateRoute не вдалося прочитати або зберегти підписки на цьому пристрої.',
     'sub_err_invalid_request':
-        'Gate не вдалося завершити цю зміну підписки. Спробуйте ще раз.',
+        'GateRoute не вдалося завершити цю зміну підписки. Спробуйте ще раз.',
     'sub_err_probe_unavailable':
         'Перевірка точок підключення недоступна в цьому стані.',
     'sub_err_result_unknown':
-        'Gate не вдалося підтвердити, чи зміну підписки застосовано. Оновіть дані перед повторною спробою.',
+        'GateRoute не вдалося підтвердити, чи зміну підписки застосовано. Оновіть дані перед повторною спробою.',
     'endpoint_subscription_mode': 'Підписка',
     'endpoint_subscription_field': 'Підписка кінцевих точок',
   },
@@ -2075,7 +2075,7 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_probe_failed': 'Không thể kết nối',
     'sub_probe_cancelled': 'Đã dừng',
     'sub_domain_unsupported':
-        'Cập nhật Gate để dùng điểm cuối tên miền từ đăng ký.',
+        'Cập nhật GateRoute để dùng điểm cuối tên miền từ đăng ký.',
     'sub_err_invalid_name': 'Nhập tên từ 1–64 ký tự.',
     'sub_err_invalid_url': 'Nhập liên kết https:// công khai hợp lệ.',
     'sub_err_empty': 'Không tìm thấy điểm cuối MASQUE công khai hợp lệ.',
@@ -2093,13 +2093,13 @@ const kEndpointSubscriptionCatalogs = <String, Map<String, String>>{
     'sub_err_busy':
         'Một thay đổi gói đăng ký khác vẫn đang được lưu. Hãy thử lại sau giây lát.',
     'sub_err_storage':
-        'Gate không thể đọc hoặc lưu các gói đăng ký điểm cuối trên thiết bị này.',
+        'GateRoute không thể đọc hoặc lưu các gói đăng ký điểm cuối trên thiết bị này.',
     'sub_err_invalid_request':
-        'Gate không thể hoàn tất thay đổi gói đăng ký đó. Hãy thử lại.',
+        'GateRoute không thể hoàn tất thay đổi gói đăng ký đó. Hãy thử lại.',
     'sub_err_probe_unavailable':
         'Tính năng dò điểm cuối không khả dụng ở trạng thái này.',
     'sub_err_result_unknown':
-        'Gate không thể xác nhận liệu thay đổi gói đăng ký đã được áp dụng hay chưa. Hãy làm mới trước khi thử lại.',
+        'GateRoute không thể xác nhận liệu thay đổi gói đăng ký đã được áp dụng hay chưa. Hãy làm mới trước khi thử lại.',
     'endpoint_subscription_mode': 'Đăng ký',
     'endpoint_subscription_field': 'Đăng ký điểm cuối',
   },

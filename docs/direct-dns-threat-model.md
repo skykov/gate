@@ -27,7 +27,7 @@ physical resolver socket. The WARP pool is distinct from the direct-DNS pool,
 and final chain exits retain their own DNS choices. These source changes do
 not extend the independent review or establish isolated leak observations.
 
-Gate has one MASQUE runtime shared by VPN and proxy frontends. Country- or custom-domain-selected
+GateRoute has one MASQUE runtime shared by VPN and proxy frontends. Country- or custom-domain-selected
 direct traffic consumes `DirectDnsSettings`: System, DoH or DoT.
 `SharedNetworkSettings` is hydrated into an account's runtime Profile;
 managed-account endpoint overlays do not override DNS. Core validation is

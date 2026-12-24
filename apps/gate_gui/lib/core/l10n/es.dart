@@ -14,9 +14,9 @@ const Map<String, String> kEsCatalog = <String, String>{
   'disable_quic': "Desactivar QUIC",
   'disable_quic_managed': 'Esta conexión lo gestiona automáticamente',
   'disable_quic_help':
-      "Bloquea el tráfico UDP del puerto 443 reenviado por Gate, principalmente QUIC, para que las aplicaciones pasen a TCP. El tráfico directo y la conexión propia de Gate no se ven afectados. Se aplica al instante.",
+      "Bloquea el tráfico UDP del puerto 443 reenviado por GateRoute, principalmente QUIC, para que las aplicaciones pasen a TCP. El tráfico directo y la conexión propia de GateRoute no se ven afectados. Se aplica al instante.",
   'disable_quic_unsupported':
-      'El bloqueo de QUIC no está disponible ahora. Reinicia Gate; si sigue sin estar disponible, busca actualizaciones en Ajustes.',
+      'El bloqueo de QUIC no está disponible ahora. Reinicia GateRoute; si sigue sin estar disponible, busca actualizaciones en Ajustes.',
   'technical_details': 'Detalles técnicos',
   'diag_skip_disconnected': 'Conéctate para ejecutar esta comprobación.',
   'diag_skip_disabled': 'Esta función está desactivada.',
@@ -25,8 +25,8 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_skip_traffic': 'Usa la conexión y vuelve a ejecutar esta comprobación.',
   'diag_skip_deep':
       'Selecciona el modo profundo para ejecutar esta comprobación.',
-  'app_loading': "Cargando Gate",
-  'app_name': 'Gate',
+  'app_loading': "Cargando GateRoute",
+  'app_name': 'GateRoute',
   'diag_fail_L4_SESSION_UNAVAILABLE': 'Sesión L4 no disponible',
   'diag_fail_L4_PROTOCOL_ERROR': 'Error de protocolo L4',
   'diag_fail_L4_CONNECT_REJECTED': 'L4 CONNECT rechazado',
@@ -37,14 +37,14 @@ const Map<String, String> kEsCatalog = <String, String>{
   'window_maximize': 'Maximizar',
   'window_restore': 'Restaurar ventana',
   'window_close': 'Cerrar',
-  'tray_open': 'Abrir Gate',
+  'tray_open': 'Abrir GateRoute',
   'tray_connect_profile': 'Conectar la cuenta actual',
   'tray_disconnect_profile': 'Desconectar la cuenta actual',
   'tray_disconnect_exit': 'Desconectar y salir',
   'notice_connection_interrupted':
-      'La conexión se interrumpió. Gate está intentando restablecerla.',
+      'La conexión se interrumpió. GateRoute está intentando restablecerla.',
   'notice_connection_failed':
-      'Gate no pudo mantener la conexión. Abre Gate para ver los detalles.',
+      'GateRoute no pudo mantener la conexión. Abre GateRoute para ver los detalles.',
   'notice_connection_restored': 'La conexión se ha restablecido.',
   'notice_kill_switch_blocking':
       'Kill Switch bloquea el tráfico de red hasta que se restablezca la conexión o te desconectes.',
@@ -90,7 +90,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'not_available': 'No disponible',
   'location_disconnected': 'Esperando para conectar',
   'engine_unavailable':
-      'No se pudo iniciar el servicio de conexión. Cierra Gate por completo y ábrelo de nuevo. Si sigue fallando, abre Diagnóstico.',
+      'No se pudo iniciar el servicio de conexión. Cierra GateRoute por completo y ábrelo de nuevo. Si sigue fallando, abre Diagnóstico.',
   'dismiss': 'Descartar',
   'new_profile': 'Añadir cuenta',
   'profile_name': 'Nombre de la cuenta',
@@ -112,7 +112,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'zero_trust_open_login': 'Abrir inicio de sesión de la organización',
   'zero_trust_browser_failed': 'No se pudo abrir el navegador del sistema.',
   'zero_trust_manual_callback':
-      'Tras iniciar sesión, vuelve a Gate. Si no se recibe el resultado automáticamente, copia el enlace que la página de acceso usa para abrir WARP y pégalo completo abajo.',
+      'Tras iniciar sesión, vuelve a GateRoute. Si no se recibe el resultado automáticamente, copia el enlace que la página de acceso usa para abrir WARP y pégalo completo abajo.',
   'zero_trust_callback_received':
       'Inicio de sesión recibido. Continúa para completar la configuración.',
   'zero_trust_callback': 'Enlace de regreso tras iniciar sesión',
@@ -144,7 +144,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   "zero_trust_endpoint_risk_locked":
       "Confirma los riesgos antes de editar estas direcciones.",
   "zero_trust_endpoint_unsupported":
-      "Actualiza Gate para editar los extremos de Zero Trust.",
+      "Actualiza GateRoute para editar los extremos de Zero Trust.",
   "zero_trust_reauth_endpoints":
       "Al iniciar sesión de nuevo se restauran las direcciones registradas y se eliminan tus direcciones personalizadas.",
   'experimental': 'Experimental',
@@ -162,7 +162,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'delete': 'Eliminar',
   'delete_profile': '¿Eliminar cuenta?',
   'delete_profile_body':
-      "¿Eliminar esta cuenta y sus datos de acceso de WARP de este dispositivo? Si hay una clave de licencia vinculada, Gate también intentará desvincularla.",
+      "¿Eliminar esta cuenta y sus datos de acceso de WARP de este dispositivo? Si hay una clave de licencia vinculada, GateRoute también intentará desvincularla.",
   'delete_zero_trust_profile_body':
       'Se borrarán la cuenta y sus datos de acceso de este dispositivo. Pide al administrador que elimine también el registro del dispositivo en el panel Zero Trust de la organización.',
   'license_not_applicable': 'Cuenta de organización · Experimental',
@@ -219,7 +219,7 @@ const Map<String, String> kEsCatalog = <String, String>{
       'La contraseña está establecida. Introduce una nueva para reemplazarla.',
   'proxy_auth_clear': 'Quitar protección por contraseña',
   'general': 'General',
-  'start_on_boot': 'Iniciar Gate al iniciar sesión',
+  'start_on_boot': 'Iniciar GateRoute al iniciar sesión',
   'close_to_tray': 'Cerrar la ventana a la bandeja del sistema',
   'add_quick_settings_tile': 'Añadir mosaico a Ajustes rápidos',
   'theme': 'Tema',
@@ -255,7 +255,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'update_available': 'Hay una versión más reciente disponible:',
   'already_latest': 'Esta instalación ya está actualizada.',
   'open_release': 'Abrir la página de la versión',
-  'update_startup_description': 'Buscar actualizaciones al iniciar Gate.',
+  'update_startup_description': 'Buscar actualizaciones al iniciar GateRoute.',
   'update_checking': 'Buscando una actualización…',
   'update_downloading': 'Descargando la actualización…',
   'update_verifying': 'Verificando el paquete de actualización…',
@@ -295,7 +295,7 @@ const Map<String, String> kEsCatalog = <String, String>{
       'Elige el extremo disponible más rápido para esta cuenta. Los cambios de dirección solo se guardan en el modo Personalizada.',
   'endpoint_custom_help': 'Usa las direcciones IPv4 e IPv6 indicadas abajo.',
   'endpoint_unsupported':
-      'Actualiza Gate para usar la selección automática de extremos.',
+      'Actualiza GateRoute para usar la selección automática de extremos.',
   'endpoint_ipv4': 'Extremo IPv4',
   'endpoint_ipv6': 'Extremo IPv6',
   'sni': 'SNI',
@@ -323,9 +323,9 @@ const Map<String, String> kEsCatalog = <String, String>{
   'kill_switch_help_android':
       'Bloquea el tráfico al conectar, reconectar o ante fallos. Solo con el servicio VPN activo.',
   'start_on_boot_android':
-      'Inicia Gate cuando el dispositivo se reinicie. Para conectarte automáticamente, activa también “Conectar la cuenta actual automáticamente al iniciar”.',
+      'Inicia GateRoute cuando el dispositivo se reinicie. Para conectarte automáticamente, activa también “Conectar la cuenta actual automáticamente al iniciar”.',
   'add_quick_settings_tile_help':
-      'Añade el mosaico de Gate en Android 13 o posterior. En versiones anteriores, añádelo manualmente desde Ajustes rápidos.',
+      'Añade el mosaico de GateRoute en Android 13 o posterior. En versiones anteriores, añádelo manualmente desde Ajustes rápidos.',
   'always_on_vpn': 'Abrir ajustes de “VPN siempre activada”',
   'always_on_vpn_help':
       'Activa “VPN siempre activada” y “Bloquear conexiones sin VPN” para protegerte de fugas si se fuerza la detención de la aplicación.',
@@ -344,7 +344,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'per_app_bypass_help':
       'Las aplicaciones marcadas se conectan directamente, sin la VPN. Todas las demás, incluidas las recién instaladas, usan la VPN.',
   'per_app_bypass_scope':
-      'Las aplicaciones excluidas no pasan por Gate, así que su DNS, el bloqueo de anuncios y las reglas de enrutamiento no se les aplican.',
+      'Las aplicaciones excluidas no pasan por GateRoute, así que su DNS, el bloqueo de anuncios y las reglas de enrutamiento no se les aplican.',
   'per_app_bypass_lockdown_help':
       'Si “VPN siempre activada” y “Bloquear conexiones sin VPN” están activados, las aplicaciones excluidas se bloquean en lugar de conectarse directamente.',
   'per_app_search': 'Buscar aplicaciones',
@@ -373,7 +373,7 @@ const Map<String, String> kEsCatalog = <String, String>{
       'Revisa problemas de conexión, exporta registros y administra los datos locales.',
   'engine_status': 'Información de conexión',
   'version': 'Versión',
-  'app_version': 'Gate 1.0.91',
+  'app_version': 'GateRoute 1.0.92',
   'logs': 'Registros locales',
   'export_diagnostics': 'Exportar paquete de diagnóstico',
   'diagnostics_saved': 'Paquete de diagnóstico guardado en',
@@ -383,21 +383,21 @@ const Map<String, String> kEsCatalog = <String, String>{
   'clear_all_data_help':
       'Desconecta y elimina permanentemente de este dispositivo todas las cuentas, datos de acceso WARP, ajustes, cachés y registros de diagnóstico.',
   'clear_all_data_confirm':
-      'No se puede deshacer. Gate desconectará, borrará todas las cuentas y sus datos de acceso y volverá a la configuración inicial.',
-  'clear_all_data_complete': 'Se borraron todos los datos locales de Gate.',
+      'No se puede deshacer. GateRoute desconectará, borrará todas las cuentas y sus datos de acceso y volverá a la configuración inicial.',
+  'clear_all_data_complete': 'Se borraron todos los datos locales de GateRoute.',
   'unofficial':
       'Cliente no oficial compatible con los servicios Cloudflare® WARP®. No está afiliado, patrocinado ni respaldado por Cloudflare, Inc.',
   'trademark_attribution':
       'Cloudflare y WARP son marcas comerciales y/o marcas registradas de Cloudflare, Inc. en Estados Unidos y otras jurisdicciones.',
-  'welcome_title': 'Bienvenido a Gate',
+  'welcome_title': 'Bienvenido a GateRoute',
   'setup_progress': 'Paso de configuración {current} de {total}',
   'get_started': 'Empezar',
   'permissions_title': 'Permisos del sistema',
   'permissions_body':
-      'Gate necesita permiso para enviar el tráfico de las aplicaciones por la VPN. Según el modo, también configura DNS, rutas de red, protección del cortafuegos o el proxy del sistema.',
+      'GateRoute necesita permiso para enviar el tráfico de las aplicaciones por la VPN. Según el modo, también configura DNS, rutas de red, protección del cortafuegos o el proxy del sistema.',
   'terms_title': 'Términos de Cloudflare',
   'terms_body':
-      'Gate es un cliente independiente. El uso de WARP personal o del registro experimental de Zero Trust sigue sujeto a los términos y la política de privacidad de Cloudflare.',
+      'GateRoute es un cliente independiente. El uso de WARP personal o del registro experimental de Zero Trust sigue sujeto a los términos y la política de privacidad de Cloudflare.',
   'terms_accept': 'Entiendo y acepto estas condiciones.',
   'identity_title': 'Configurar una cuenta WARP personal',
   'register_new': 'Crear cuenta WARP gratuita',
@@ -421,7 +421,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'bypass_targets_hint':
       'Un CIDR, IP o dominio por línea. Incluye todos los subdominios. Las apps con DNS cifrado propio solo se identifican por IP.',
   'bypass_unsupported':
-      'Esta versión de Gate no admite destinos directos personalizados. Busca actualizaciones en Ajustes.',
+      'Esta versión de GateRoute no admite destinos directos personalizados. Busca actualizaciones en Ajustes.',
   'bypass_limit': 'Máximo 256 reglas de direcciones y 256 dominios.',
   'routing_limit':
       'Máximo 4096 reglas de direcciones y 4096 dominios, con hasta 384 KB de texto de reglas en total.',
@@ -430,7 +430,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'bypass_line_error': 'Línea {line}: {reason}',
   'bypass_summary': '{countries} regiones · {targets} destinos personalizados',
   'geo_direct_help':
-      'El tráfico que coincida con estos países o regiones va directo, sin pasar por la VPN/TUN de Gate ni por los proxies locales HTTP y SOCKS5. El proveedor DNS de tu red puede ver los dominios consultados. Las aplicaciones con DNS cifrado se clasifican solo por IP.',
+      'El tráfico que coincida con estos países o regiones va directo, sin pasar por la VPN/TUN de GateRoute ni por los proxies locales HTTP y SOCKS5. El proveedor DNS de tu red puede ver los dominios consultados. Las aplicaciones con DNS cifrado se clasifican solo por IP.',
   'geo_update_all': 'Actualizar datos geográficos',
   'geo_last_updated': 'Última actualización correcta: {current}',
   'geo_never_updated': 'Aún no actualizado',
@@ -563,52 +563,52 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_check_protection_kill_switch': 'Estado del Kill Switch',
   'diag_check_protection_dns_path': 'Ruta DNS',
   'diag_check_protection_route_ownership':
-      'Rutas de red administradas por Gate',
+      'Rutas de red administradas por GateRoute',
   'diag_check_protection_recovery_journal': 'Diario de recuperación',
   'diag_fail_ENGINE_BINARY_MISSING': 'Falta el servicio de conexión',
   'diag_fail_ENGINE_START_FAILED': 'No se pudo iniciar el servicio de conexión',
   'diag_fail_ENGINE_START_TIMEOUT': 'Se agotó el tiempo de inicio del servicio de conexión',
-  'diag_fail_ENGINE_REQUEST_TIMEOUT': 'El servicio de Gate no respondió a tiempo',
+  'diag_fail_ENGINE_REQUEST_TIMEOUT': 'El servicio de GateRoute no respondió a tiempo',
   'diag_fail_ENGINE_REQUEST_CANCELLED': 'La solicitud se canceló',
-  'diag_fail_ENGINE_CLOSED': 'La conexión con el servicio de Gate se cerró',
-  'diag_fail_ENGINE_IPC_UNAVAILABLE': 'Gate no pudo contactar con su propio servicio',
-  'diag_fix_check_engine_files': 'Comprueba si el antivirus puso en cuarentena los archivos de Gate. Si acabas de extraer un archivo, descarga de nuevo el paquete completo e instálalo sobre la carpeta existente.',
-      'diag_fail_CHAIN_FILE_UNAVAILABLE': 'Gate no puede leer ese archivo de perfil de cadena',
+  'diag_fail_ENGINE_CLOSED': 'La conexión con el servicio de GateRoute se cerró',
+  'diag_fail_ENGINE_IPC_UNAVAILABLE': 'GateRoute no pudo contactar con su propio servicio',
+  'diag_fix_check_engine_files': 'Comprueba si el antivirus puso en cuarentena los archivos de GateRoute. Si acabas de extraer un archivo, descarga de nuevo el paquete completo e instálalo sobre la carpeta existente.',
+      'diag_fail_CHAIN_FILE_UNAVAILABLE': 'GateRoute no puede leer ese archivo de perfil de cadena',
   'diag_fail_CHAIN_FILE_BUSY': 'Otro programa está usando ese archivo de perfil de cadena',
   'diag_fail_CHAIN_FILE_TOO_LARGE': 'Ese archivo de perfil de cadena es demasiado grande',
-  'diag_fail_CHAIN_FILE_COUNT_LIMIT': 'El archivo contiene más perfiles de cadena de los que Gate acepta',
+  'diag_fail_CHAIN_FILE_COUNT_LIMIT': 'El archivo contiene más perfiles de cadena de los que GateRoute acepta',
   'diag_fail_CHAIN_FILE_ENCODING_INVALID': 'Ese archivo no es texto UTF-8 válido',
-  'diag_fail_UPDATE_STORAGE_UNAVAILABLE': 'Gate no puede guardar la actualización aquí',
+  'diag_fail_UPDATE_STORAGE_UNAVAILABLE': 'GateRoute no puede guardar la actualización aquí',
   'diag_fail_UPDATE_PACKAGE_INVALID': 'El archivo de actualización está incompleto o dañado',
-  'diag_fail_UPDATE_HELPER_UNAVAILABLE': 'Falta el asistente de actualización de Gate',
+  'diag_fail_UPDATE_HELPER_UNAVAILABLE': 'Falta el asistente de actualización de GateRoute',
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Esta instalación no puede actualizarse por sí sola',
-  'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate no pudo iniciar el actualizador',
+  'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'GateRoute no pudo iniciar el actualizador',
   'diag_fail_UPDATE_INSTALL_SESSION_FAILED': 'Android no pudo preparar la instalación de la actualización',
   'diag_fail_UPDATE_INSTALL_PERMISSION_UNAVAILABLE': 'Android no pudo comprobar el permiso de instalación',
-  'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate necesita permiso para instalar apps desconocidas',
+  'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'GateRoute necesita permiso para instalar apps desconocidas',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Ya hay una instalación de actualización esperando confirmación',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'Se canceló la instalación de la actualización',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android no pudo abrir la confirmación de instalación',
-  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate no pudo cerrar la conexión antes de instalar',
-  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate no pudo descargar la actualización',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'GateRoute no pudo cerrar la conexión antes de instalar',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'GateRoute no pudo descargar la actualización',
   'diag_fail_DATA_PLANE_FAILED': 'La conexión no pudo transportar tráfico',
-  'diag_fail_PROXY_LISTENER_FAILED': 'Gate no pudo iniciar el proxy local',
+  'diag_fail_PROXY_LISTENER_FAILED': 'GateRoute no pudo iniciar el proxy local',
   'diag_fail_PLATFORM_VPN_FAILED': 'No se pudo configurar la VPN del sistema',
-  'diag_fail_GEO_RULES_FAILED': 'Gate no pudo aplicar las reglas de conexión directa',
-  'diag_fail_PERSISTENCE_FAILED': 'Gate no pudo guardar sus datos',
+  'diag_fail_GEO_RULES_FAILED': 'GateRoute no pudo aplicar las reglas de conexión directa',
+  'diag_fail_PERSISTENCE_FAILED': 'GateRoute no pudo guardar sus datos',
   'diag_fail_VPN_GATE_FAILED': 'No se pudo actualizar la lista de servidores de VPN Gate',
-  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate no pudo guardar el paquete de diagnóstico',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'GateRoute no pudo guardar el paquete de diagnóstico',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': 'No hay ningún diagnóstico en ejecución',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Ese diagnóstico ya no es el actual',
   'diag_fail_SENSITIVE_OUTPUT_FAILED':
-      'Gate no pudo copiar la clave de licencia ni guardar config.json',
+      'GateRoute no pudo copiar la clave de licencia ni guardar config.json',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'La actualización descargada no coincide con el paquete publicado',
-  'diag_fail_ENGINE_UNAVAILABLE': 'Servicio de conexión de Gate no disponible',
+  'diag_fail_ENGINE_UNAVAILABLE': 'Servicio de conexión de GateRoute no disponible',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'No se pudieron actualizar las direcciones guardadas',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Falló el reintento con las direcciones guardadas',
   'diag_fail_LINUX_PLATFORM_FAILED': 'Este sistema Linux no puede aplicar los ajustes de VPN',
   'diag_fail_AGENT_UNREACHABLE':
-      'No se puede contactar con el servicio de red del sistema de Gate',
+      'No se puede contactar con el servicio de red del sistema de GateRoute',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'Servicio VPN no disponible',
   'diag_fail_PROXY_PORT_IN_USE': 'Puerto de proxy en uso',
   'diag_fail_PHYSICAL_IPV4_UNAVAILABLE': 'IPv4 físico no disponible',
@@ -648,9 +648,9 @@ const Map<String, String> kEsCatalog = <String, String>{
       'El estado del proxy del sistema no coincide',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Restauración de rutas incompleta',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'Restauración de DNS incompleta',
-  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate no pudo aplicar el proxy del sistema de Windows',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'GateRoute no pudo aplicar el proxy del sistema de Windows',
   'diag_fail_SYSTEM_PROXY_STALE':
-      'El estado del proxy del sistema de Gate no se limpió',
+      'El estado del proxy del sistema de GateRoute no se limpió',
   'diag_fail_PLATFORM_RECOVERY_PENDING':
       'Ajustes de red del sistema aún sin restaurar',
   'diag_fail_PACKET_SEND_FAILED': 'Falló el envío de paquetes',
@@ -668,7 +668,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fix_try_http2':
       'En Ajustes → Ajustes avanzados de red, elige HTTP/2, aplica los cambios e intenta conectar de nuevo.',
   'diag_fix_check_physical_network':
-      'Comprueba que el Wi-Fi o los datos móviles funcionan sin Gate e intenta conectar de nuevo.',
+      'Comprueba que el Wi-Fi o los datos móviles funcionan sin GateRoute e intenta conectar de nuevo.',
   'diag_fix_refresh_or_replace_identity':
       'En Cuentas, elige Configurar cuenta WARP para esta cuenta. Inicia sesión de nuevo o crea una cuenta WARP y vuelve a conectar.',
   'diag_fix_replace_identity':
@@ -676,7 +676,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fix_review_configuration':
       'En Ajustes → Ajustes avanzados de red, corrige los campos marcados y aplica los cambios.',
   'diag_fix_restore_platform_state':
-      'Cierra Gate por completo, ábrelo de nuevo e inténtalo otra vez. Si sigue fallando, abre Diagnóstico y exporta un paquete de diagnóstico para solicitar ayuda.',
+      'Cierra GateRoute por completo, ábrelo de nuevo e inténtalo otra vez. Si sigue fallando, abre Diagnóstico y exporta un paquete de diagnóstico para solicitar ayuda.',
   'diag_fix_resolve_dependency':
       'Resuelve primero las comprobaciones fallidas de la lista y vuelve a ejecutar el diagnóstico.',
   'diag_fix_run_deep_diagnostics':
@@ -686,26 +686,26 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fix_inspect_platform_state':
       'Abre Diagnóstico y revisa las comprobaciones de Protección del sistema. Si siguen fallando, exporta un paquete de diagnóstico para solicitar ayuda.',
   'diag_fix_generate_tunnel_traffic':
-      'Abre una página web a través de Gate y repite la comprobación.',
+      'Abre una página web a través de GateRoute y repite la comprobación.',
   'diag_fix_export_diagnostics':
       'Exporta un paquete de diagnóstico y envíalo al soporte. La información sensible se elimina.',
   'diag_fix_retry': 'Vuelve a intentarlo en breve.',
   'diag_fix_none': 'No se requiere ninguna acción.',
-  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate no puede abrir su carpeta de datos',
-    'diag_fix_download_update_again': 'Vuelve a descargar la actualización desde la página de versiones y reinténtalo desde Gate.',
+  'diag_fail_APP_DATA_UNAVAILABLE': 'GateRoute no puede abrir su carpeta de datos',
+    'diag_fix_download_update_again': 'Vuelve a descargar la actualización desde la página de versiones y reinténtalo desde GateRoute.',
   'diag_fix_install_manually': 'Descarga la nueva versión desde la página de versiones e instálala sobre la carpeta actual.',
-  'diag_fix_allow_install_permission': 'Permite que Gate instale apps desconocidas en los ajustes de Android y vuelve a intentarlo.',
-  'diag_fix_check_app_data': 'Comprueba si el antivirus o una política de seguridad impide que Gate escriba en tu carpeta de usuario y vuelve a abrir Gate.',
-    'diag_fix_choose_chain_file': 'Elige un archivo de perfil de cadena exportado por Gate. Si viene de otra herramienta, vuelve a exportarlo desde ella.',
-  'diag_fix_export_bundle': 'Elige una carpeta en la que Gate pueda escribir y vuelve a exportar el paquete de diagnóstico.',
+  'diag_fix_allow_install_permission': 'Permite que GateRoute instale apps desconocidas en los ajustes de Android y vuelve a intentarlo.',
+  'diag_fix_check_app_data': 'Comprueba si el antivirus o una política de seguridad impide que GateRoute escriba en tu carpeta de usuario y vuelve a abrir GateRoute.',
+    'diag_fix_choose_chain_file': 'Elige un archivo de perfil de cadena exportado por GateRoute. Si viene de otra herramienta, vuelve a exportarlo desde ella.',
+  'diag_fix_export_bundle': 'Elige una carpeta en la que GateRoute pueda escribir y vuelve a exportar el paquete de diagnóstico.',
   'diag_fix_copy_or_save_secret':
-      'Cierra las aplicaciones que estén usando el portapapeles o elige una carpeta en la que Gate pueda escribir y vuelve a intentarlo.',
-  'diag_fail_CLEAR_ALL_FAILED': 'Gate no pudo borrar todos los datos locales',
-  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate no pudo guardar este ajuste en este dispositivo',
-  'diag_fail_PROFILE_STORE_FAILED': 'Gate no pudo guardar ni cargar la lista de cuentas',
-  'diag_fail_PER_APP_STORE_FAILED': 'Gate no pudo guardar las reglas de proxy por aplicación',
-  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate no pudo listar las aplicaciones instaladas en este dispositivo',
-  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate no pudo leer ese archivo de perfil de cadena',
+      'Cierra las aplicaciones que estén usando el portapapeles o elige una carpeta en la que GateRoute pueda escribir y vuelve a intentarlo.',
+  'diag_fail_CLEAR_ALL_FAILED': 'GateRoute no pudo borrar todos los datos locales',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'GateRoute no pudo guardar este ajuste en este dispositivo',
+  'diag_fail_PROFILE_STORE_FAILED': 'GateRoute no pudo guardar ni cargar la lista de cuentas',
+  'diag_fail_PER_APP_STORE_FAILED': 'GateRoute no pudo guardar las reglas de proxy por aplicación',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'GateRoute no pudo listar las aplicaciones instaladas en este dispositivo',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'GateRoute no pudo leer ese archivo de perfil de cadena',
   'diag_fix_default':
       'Inténtalo de nuevo. Si el problema persiste, abre Diagnóstico y exporta un paquete de diagnóstico para solicitar ayuda.',
   'diag_event_attempt_started': 'Intento de conexión iniciado',
@@ -734,11 +734,11 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_verdict_section': 'Causa más probable',
   'diag_verdict_no_problem': 'No se encontró ningún problema',
   'diag_verdict_inconclusive': 'Esta prueba revisó demasiado poco para decidir',
-  'diag_verdict_secure_storage': 'Gate no puede leer sus datos de acceso guardados',
+  'diag_verdict_secure_storage': 'GateRoute no puede leer sus datos de acceso guardados',
   'diag_verdict_restore_incomplete': 'Una conexión anterior dejó el sistema restaurado solo en parte',
   'diag_verdict_mtu': 'El túnel usa un tamaño de paquete menor',
   'diag_verdict_quality': 'La conexión es lenta o pierde paquetes',
-  'diag_verdict_reconnect_loop': 'Gate no deja de reconectar',
+  'diag_verdict_reconnect_loop': 'GateRoute no deja de reconectar',
   'diag_verdict_migration': 'La conexión no pudo pasar a una ruta mejor',
   'diag_verdict_dns_direct': 'El DNS cifrado no responde',
   'diag_verdict_proton': 'Proton no mantuvo esta conexión',
@@ -774,7 +774,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   "routing_pending": "Las reglas descargadas se aplican al volver a conectar.",
   'routing_current': "Conexión actual",
     'diag_fail_PLATFORM_SETUP_FAILED':
-      'Gate no pudo preparar el adaptador VPN',
+      'GateRoute no pudo preparar el adaptador VPN',
     'diag_fail_PLATFORM_PERMISSION_DENIED':
       'Windows no permitió crear el adaptador VPN',
     'diag_fail_ENDPOINT_UNREACHABLE':
@@ -782,24 +782,24 @@ const Map<String, String> kEsCatalog = <String, String>{
   'engine_config_system_proxy_needs_http':
       'El proxy del sistema necesita el proxy HTTP: vuelve a activar el proxy HTTP o desactiva antes el proxy del sistema.',
   'engine_config_rejected':
-      'Gate no arranca con esta configuracion de red. Vuelve a poner como estaba la opcion que acabas de cambiar.',
+      'GateRoute no arranca con esta configuracion de red. Vuelve a poner como estaba la opcion que acabas de cambiar.',
   'backup_title': 'Copia de seguridad y restauración',
   'backup_help': 'Guarda los perfiles, archivos de reglas e identidades protegidas de este dispositivo en un archivo, o recupéralos desde una copia. La copia contiene las identidades de tus cuentas, así que guárdala en privado.',
   'backup_export': 'Exportar copia',
   'backup_export_help': 'Elige dónde guardar el archivo de copia.',
   'backup_export_done': 'Copia guardada.',
   'backup_restore': 'Restaurar desde copia',
-  'backup_restore_help': 'Elige un archivo de copia de Gate (.json). Nada cambia hasta que confirmes.',
+  'backup_restore_help': 'Elige un archivo de copia de GateRoute (.json). Nada cambia hasta que confirmes.',
   'backup_confirm_title': '¿Reemplazar todos los datos de este dispositivo?',
-  'backup_confirm_body': 'Gate reemplaza todos los perfiles, archivos de reglas e identidades por esta copia y luego se reinicia. No se puede deshacer.',
+  'backup_confirm_body': 'GateRoute reemplaza todos los perfiles, archivos de reglas e identidades por esta copia y luego se reinicia. No se puede deshacer.',
   'backup_confirm_action': 'Restaurar y reiniciar',
-  'backup_restoring': 'Restaurando y reiniciando Gate…',
+  'backup_restoring': 'Restaurando y reiniciando GateRoute…',
   'backup_restored': 'Copia restaurada.',
-  'backup_restore_failed': 'Gate no pudo restaurar la copia.',
+  'backup_restore_failed': 'GateRoute no pudo restaurar la copia.',
   'backup_preview': '{config} archivos de configuración, {policy} archivos de reglas y {identities} identidades protegidas.',
-  'diag_fix_choose_backup_file': 'Elige un archivo de copia de Gate (.json) e inténtalo de nuevo.',
-  'diag_fail_BACKUP_INVALID': 'El archivo elegido no es una copia válida de Gate',
-  'diag_fail_BACKUP_FAILED': 'Gate no pudo completar la copia o la restauración',
+  'diag_fix_choose_backup_file': 'Elige un archivo de copia de GateRoute (.json) e inténtalo de nuevo.',
+  'diag_fail_BACKUP_INVALID': 'El archivo elegido no es una copia válida de GateRoute',
+  'diag_fail_BACKUP_FAILED': 'GateRoute no pudo completar la copia o la restauración',
   'diag_fail_BACKUP_BUSY': 'Otra acción de copia ya está esperando un archivo',
   'diag_fail_BACKUP_UNAVAILABLE': 'No hay selector de archivos disponible en este dispositivo',
   'diag_fail_BACKUP_NOT_STAGED': 'No hay ninguna copia esperando para restaurarse',
@@ -819,7 +819,7 @@ const Map<String, String> kEsCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'La contraseña de la copia debe tener al menos 8 caracteres',
   'diag_fix_enter_backup_password': 'Vuelve a elegir la copia cifrada e introduce la contraseña con la que se exportó.',
   'diag_fix_choose_backup_password': 'Usa una contraseña de al menos 8 caracteres o guarda la copia sin contraseña.',
-  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate no pudo elegir dónde guardar el paquete de diagnóstico',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'GateRoute no pudo elegir dónde guardar el paquete de diagnóstico',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Otra exportación del paquete de diagnóstico ya está esperando un destino',
   'diag_fail_DISCONNECT_IN_PROGRESS': 'Ya se está desconectando',
   'diag_fail_RECONFIGURE_IN_PROGRESS': 'Ya se está aplicando un cambio de configuración',
@@ -831,11 +831,11 @@ const Map<String, String> kEsCatalog = <String, String>{
   'guide_subtitle': 'Cómo funciona cada función y cómo resolver problemas',
   'home_chain_needs_exit': 'Elige primero un servidor de salida y luego activa la cadena.',
   'home_chain_source_unavailable': 'Esta fuente de cadena no está disponible aquí. Elige otra primero.',
-  'diag_fail_CONFIRMATION_REQUIRED': 'Gate necesita tu confirmación para continuar',
-  'diag_fail_INVALID_PROFILE': 'Gate no pudo usar este perfil',
-  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate no pudo confirmar el resultado de Proton VPN',
+  'diag_fail_CONFIRMATION_REQUIRED': 'GateRoute necesita tu confirmación para continuar',
+  'diag_fail_INVALID_PROFILE': 'GateRoute no pudo usar este perfil',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'GateRoute no pudo confirmar el resultado de Proton VPN',
   'diag_fail_TERMS_NOT_ACCEPTED': 'Acepta las condiciones de Cloudflare antes de registrarte',
   'diag_fail_WARP_IDENTITY_REQUIRED': 'Configura primero una identidad WARP en este dispositivo',
-  'diag_fix_confirm_action': 'Confirma la acción en el aviso de Gate y vuelve a intentarlo.',
+  'diag_fix_confirm_action': 'Confirma la acción en el aviso de GateRoute y vuelve a intentarlo.',
   'diag_fix_accept_terms': 'Acepta las condiciones de Cloudflare en el paso de registro de WARP y vuelve a intentarlo.',
 };

@@ -115,7 +115,7 @@ internal object BackupCipher {
         if (password.isEmpty()) throw BackupPasswordRequiredException()
         val root = parse(envelope) ?: throw BackupInvalidException("The backup file is not valid JSON")
         if (root.optString("format", "") != FORMAT) {
-            throw BackupInvalidException("The backup file is not an encrypted Gate backup")
+            throw BackupInvalidException("The backup file is not an encrypted GateRoute backup")
         }
         if (root.optInt("version", 0) != VERSION) {
             throw BackupInvalidException("The encrypted backup has an unsupported version")

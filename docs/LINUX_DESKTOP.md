@@ -1,11 +1,11 @@
 # Linux desktop / Linux 桌面版
 
-The Linux desktop app uses the real Rust Engine; the separate **Gate UI
+The Linux desktop app uses the real Rust Engine; the separate **GateRoute UI
 preview** is a debug-only build with simulated data. Linux packages first
 shipped in v0.3.3-beta.1; v0.3.3 is the first stable release with Linux
 packages. The validation table below describes the available evidence.
 
-Linux 桌面版使用真实的 Rust Engine；单独的 **Gate UI preview** 是仅供调试、使用
+Linux 桌面版使用真实的 Rust Engine；单独的 **GateRoute UI preview** 是仅供调试、使用
 模拟数据的版本。Linux 安装包在 v0.3.3-beta.1 首次提供，v0.3.3 是首个包含 Linux 安装包的正式版。
 验证范围见下方表格。
 
@@ -58,7 +58,7 @@ are rejected. Do not edit the version record to bypass these checks.
 For Debian/Ubuntu, install the verified `.deb` with the system package manager;
 on Fedora, install the verified `.rpm`. The packages install a root-owned
 service and a normal user desktop application. Installing or starting the
-service does not connect a VPN. Launch **Gate**, finish the terms/account
+service does not connect a VPN. Launch **GateRoute**, finish the terms/account
 steps, and connect explicitly from Home.
 
 For AppImage, make the verified file executable and launch it. The application
@@ -66,7 +66,7 @@ can perform account and local-proxy work without copying a service into the
 system. Use **Background service → Install service** in setup or
 Settings to authorize the privileged service installation. Cancelled
 authorization leaves the action available to retry. The installed service runs
-from `/usr/lib/gate`, never the temporary AppImage mount. Restart Gate after
+from `/usr/lib/gate`, never the temporary AppImage mount. Restart GateRoute after
 installing or repairing the service so the desktop selects the matching,
 trusted Engine from that fixed directory.
 
@@ -99,7 +99,7 @@ existing system installation; personal data is kept separately.
 
 Credentials and the encryption key for imported chain profiles use the session
 Secret Service, such as GNOME Keyring or a compatible KWallet service. A
-missing, locked or cancelled keyring stays retryable. Gate does not fall back
+missing, locked or cancelled keyring stays retryable. GateRoute does not fall back
 to plaintext credentials. Unlock the keyring in the desktop session and retry
 the operation; installing the root Agent does not unlock a user's keyring.
 
@@ -124,7 +124,7 @@ Engine communicate in a private `0700` directory below `XDG_RUNTIME_DIR`, with
 control channel. Login autostart is a current-user desktop entry; auto-connect
 occurs only after the application starts and credentials are available.
 
-Start Gate as the desktop user, not as root or with `sudo`. The Agent rejects
+Start GateRoute as the desktop user, not as root or with `sudo`. The Agent rejects
 an Engine running as root, so the window reports this, or a session without an
 absolute `XDG_RUNTIME_DIR`, instead of starting the Engine.
 
@@ -169,7 +169,7 @@ new ones. Release and recovery clear both socket marks and Agent device bindings
 uncertain cleanup retains the descriptor and retires the mark until recovery.
 
 While a Linux TUN session holds its nftables guard, the host's output policy
-allows only loopback, the Gate interface, Agent-authorized Engine sockets,
+allows only loopback, the GateRoute interface, Agent-authorized Engine sockets,
 link-local neighbor discovery, configured direct exclusions and DHCP renewal.
 DHCP renewal (UDP 68 to 67 and 546 to 547) is allowed for root and for the
 `systemd-network`, `dhcpcd` and `_dhcpcd` system users that exist when the
@@ -189,7 +189,7 @@ the kernel mapping and resolving `nft` from `/usr/bin/nft` or `/usr/sbin/nft`
 for merged-`/usr/sbin` hosts. If a system upgrade replaces a library the Engine
 has already loaded, the running session continues, because the Agent verified
 that file before the upgrade. If the Agent restarts after such an upgrade, it
-cannot verify the replaced file any more. Restart Gate before connecting TUN
+cannot verify the replaced file any more. Restart GateRoute before connecting TUN
 mode again.
 
 ## Recovery, updates and removal

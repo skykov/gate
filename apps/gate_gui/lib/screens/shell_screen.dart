@@ -789,7 +789,7 @@ class _RailLeading extends StatelessWidget {
             ),
             Expanded(
               child: Text(
-                'Gate',
+                'GateRoute',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.titleLarge,

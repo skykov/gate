@@ -515,7 +515,7 @@ class _Banner extends StatelessWidget {
                   const GateLogo(size: 76),
                   const SizedBox(width: 24),
                   Text(
-                    'Gate',
+                    'GateRoute',
                     style: TextStyle(
                       fontFamily: GateFonts.display,
                       fontWeight: FontWeight.w700,
@@ -619,7 +619,7 @@ class _SocialPreview extends StatelessWidget {
                       const GateLogo(size: 96),
                       const SizedBox(width: 24),
                       Text(
-                        'Gate',
+                        'GateRoute',
                         style: TextStyle(
                           fontFamily: GateFonts.display,
                           fontWeight: FontWeight.w700,

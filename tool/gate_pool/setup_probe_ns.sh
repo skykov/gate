@@ -32,10 +32,18 @@ else
 fi
 
 ip netns add "$ns" 2>/dev/null || true
-if ! ip link show "$veth_host" >/dev/null 2>&1; then
-  ip link add "$veth_host" type veth peer name "$veth_guest"
+if ! ip netns list | awk '{print $1}' | grep -Fxq "$ns"; then
+  echo "failed to create namespace $ns" >&2
+  exit 1
 fi
-ip link set "$veth_guest" netns "$ns" 2>/dev/null || true
+# A previous run may have been interrupted between creating the namespace and
+# moving the veth peer into it. Rebuild the pair unless both ends are present.
+if ! ip link show "$veth_host" >/dev/null 2>&1 \
+  || ! ip netns exec "$ns" ip link show "$veth_guest" >/dev/null 2>&1; then
+  ip link del "$veth_host" 2>/dev/null || true
+  ip link add "$veth_host" type veth peer name "$veth_guest"
+  ip link set "$veth_guest" netns "$ns"
+fi
 ip addr add "$host_ip/24" dev "$veth_host" 2>/dev/null || true
 ip link set "$veth_host" up
 ip netns exec "$ns" ip addr add "$guest_ip/24" dev "$veth_guest" 2>/dev/null || true

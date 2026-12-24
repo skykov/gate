@@ -650,7 +650,7 @@ void main() {
       expect(engine.actions, contains('preview'));
       expect(
         find.text(
-          'This configuration lists several servers. Update Gate to use it.',
+          'This configuration lists several servers. Update GateRoute to use it.',
         ),
         findsOneWidget,
       );
@@ -672,7 +672,7 @@ void main() {
       expect(engine.saves, 0);
       expect(
         find.text(
-          'This configuration lists several servers. Update Gate to use it.',
+          'This configuration lists several servers. Update GateRoute to use it.',
         ),
         findsOneWidget,
       );

@@ -8,7 +8,7 @@ authenticated device read to obtain the configuration. Address entries with
 placeholder port zero use the returned port list (default 2408); they never
 produce a zero-port WireGuard profile. No obsolete `warp_enabled` PATCH is needed.
 
-The implementation uses Gate's existing Rust transport and
+The implementation uses GateRoute's existing Rust transport and
 platform encryption. No Go executable, runtime, network stack, terminal UI,
 AmneziaWG implementation, registration relay, shared private key, or download
 speed test is included.

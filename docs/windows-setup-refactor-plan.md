@@ -125,7 +125,7 @@ window opens where the setup window was, and the failure page keeps **Back**.
 
 - Setup's working page shows `working_note` ("keep this window open") instead
   of the install scope the user already accepted, and its step line names the
-  MSI phase: preparing, closing Gate, updating program files, setting up the
+  MSI phase: preparing, closing GateRoute, updating program files, setting up the
   background service, removing the previous version, restoring network
   settings or finishing. `SetupStepKey` maps actions per context, so a fresh
   installation never claims to close or remove an older version, and unlisted

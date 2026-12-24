@@ -15,7 +15,7 @@ For setup and practical tutorials, start with the Wiki: [English](https://github
 
 设置步骤与实用教程见上述 Wiki 入口，中英文分别独立成页。
 
-## Use Gate / 使用指南
+## Use GateRoute / 使用指南
 
 Continuous connection behavior and control compatibility: [English technical reference](CONTINUOUS_CONNECTION.md).
 
@@ -45,10 +45,11 @@ Continuous connection behavior and control compatibility: [English technical ref
 | Document | Read it for / 用途 |
 | --- | --- |
 | [Contributing](../CONTRIBUTING.md) | Toolchain setup and change-scoped checks / 工具链准备与检查矩阵 |
-| [Maintainer handover](HANDOVER.md) | Current takeover checkpoint, preserved worktree, test gaps and fork release entry points / 接手基线、遗留改动、验证缺口与本分支发布入口 |
+| [Maintainer handover](HANDOVER.md) | Release history and historical takeover checkpoints / 版本维护记录与历史接手基线 |
+| [GateRoute complete handover](GATE-PROJECT-HANDOVER.md) | Full project handover (2026-12-24): architecture, release state, server operations, QA evidence and checklist / 完整对接文档（2026-12-24）：架构、发布现状、服务端运维、质量证据与交接清单 |
 | [Complete handover 2026-12-23](HANDOVER-2026-12-23.md) | Full current handoff: dirty patch inventory, race fixes, evidence, release discipline and next-agent checklist / 完整交接：脏补丁清单、竞态修复、证据、发布纪律与接手清单 |
-| [Gate functional test matrix](qa/gate-functional-test-matrix.md) | Feature, platform, edge-case and integration coverage with honest NOT RUN/BLOCKED status / 功能、平台与边界覆盖矩阵 |
-| [Gate QA execution results](qa/gate-test-results.md) | Local commands, results, environment limits and remaining acceptance gaps / 本机执行记录、环境限制与待验收缺口 |
+| [GateRoute functional test matrix](qa/gate-functional-test-matrix.md) | Feature, platform, edge-case and integration coverage with honest NOT RUN/BLOCKED status / 功能、平台与边界覆盖矩阵 |
+| [GateRoute QA execution results](qa/gate-test-results.md) | Local commands, results, environment limits and remaining acceptance gaps / 本机执行记录、环境限制与待验收缺口 |
 | [Development-machine safety](../CONTRIBUTING.md#development-machines) | Workstation limits, isolation, and evidence requirements / 开发机安全边界与验证要求 |
 | [Implementation progress](IMPLEMENTATION.md) | Source-tree milestones, not proof of a test run / 源码实现进度，不等同于测试通过 |
 | [macOS TUN Agent](MACOS_TUN_AGENT.md) | Integrated root Agent/utun, recovery, service maintenance and release gate / 免订阅 Agent、TUN、恢复与分发验收门槛 |
@@ -178,7 +179,7 @@ The [sanitized fixtures](../oracle/fixtures/README.md) explain the interoperabil
 inputs. The [Go README](../oracle/go/README.md) and
 [research notes](../oracle/go/RESEARCH.md) belong to the frozen upstream client,
 not this GUI product; their CLI commands and platform claims do not define
-Gate app behavior.
+GateRoute app behavior.
 
 Third-party source and license notices remain with their components. Local
 changes are recorded separately for

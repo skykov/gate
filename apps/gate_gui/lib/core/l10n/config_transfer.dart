@@ -26,7 +26,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
         "The file holds this device's organization-issued credentials in plain text, in the format the official WARP client reads, together with the endpoint addresses. Anyone who has it can use the device. Removing the account here does not revoke it: ask your administrator to remove the device in the Zero Trust dashboard.",
     'cfg_export_action': "Export",
     'cfg_err_invalid':
-        "This is not a usable Gate config.json. It needs the account keys, the endpoint public key, an ID, an access token and both addresses.",
+        "This is not a usable GateRoute config.json. It needs the account keys, the endpoint public key, an ID, an access token and both addresses.",
     'cfg_err_too_large':
         "The file is too large to be a config.json (the limit is 32 KiB).",
     'cfg_err_team_required': "Enter the organization team name for this file.",
@@ -68,7 +68,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_export_body_zero_trust':
         "该文件以明文保存此设备由组织签发的凭据（格式与官方 WARP 客户端一致），并附带端点地址。任何拿到它的人都可以使用此设备。在此删除账号并不会吊销该设备，请联系管理员在 Zero Trust 后台移除设备。",
     'cfg_export_action': "导出",
-    'cfg_err_invalid': "这不是可用的 Gate config.json。文件必须包含账号密钥、端点公钥、ID、访问令牌和两个地址。",
+    'cfg_err_invalid': "这不是可用的 GateRoute config.json。文件必须包含账号密钥、端点公钥、ID、访问令牌和两个地址。",
     'cfg_err_too_large': "文件过大，不是有效的 config.json（上限为 32 KiB）。",
     'cfg_err_team_required': "请输入此文件所属的组织团队名称。",
     'cfg_err_zero_trust_endpoint':
@@ -104,7 +104,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
         "此檔案會以純文字儲存此裝置由組織核發的憑證（格式與官方 WARP 用戶端相同），並附帶端點位址。任何取得它的人都能使用此裝置。在此刪除帳號並不會撤銷該裝置，請聯絡管理員在 Zero Trust 後台移除裝置。",
     'cfg_export_action': "匯出",
     'cfg_err_invalid':
-        "這不是可用的 Gate config.json。檔案必須包含帳號金鑰、端點公開金鑰、ID、存取權杖與兩個位址。",
+        "這不是可用的 GateRoute config.json。檔案必須包含帳號金鑰、端點公開金鑰、ID、存取權杖與兩個位址。",
     'cfg_err_too_large': "檔案過大，不是有效的 config.json（上限為 32 KiB）。",
     'cfg_err_team_required': "請輸入此檔案所屬的組織團隊名稱。",
     'cfg_err_zero_trust_endpoint':
@@ -140,7 +140,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
         "此檔案會以純文字儲存此裝置由組織發出的憑證（格式與官方 WARP 用戶端相同），並附帶端點位址。任何取得它的人都可使用此裝置。在此刪除帳戶並不會撤銷該裝置，請聯絡管理員在 Zero Trust 後台移除裝置。",
     'cfg_export_action': "匯出",
     'cfg_err_invalid':
-        "這不是可用的 Gate config.json。檔案必須包含帳戶金鑰、端點公開金鑰、ID、存取權杖及兩個位址。",
+        "這不是可用的 GateRoute config.json。檔案必須包含帳戶金鑰、端點公開金鑰、ID、存取權杖及兩個位址。",
     'cfg_err_too_large': "檔案過大，不是有效的 config.json（上限為 32 KiB）。",
     'cfg_err_team_required': "請輸入此檔案所屬的組織團隊名稱。",
     'cfg_err_zero_trust_endpoint':
@@ -158,7 +158,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   },
   'ja': {
     'cfg_import_title': "config.json をインポート",
-    'cfg_import_subtitle': "Gate または別の Gate アプリで作成したアカウントファイルを使用します。",
+    'cfg_import_subtitle': "GateRoute または別の GateRoute アプリで作成したアカウントファイルを使用します。",
     'cfg_relogin_title': "もう一度サインイン",
     'cfg_choose_file': "config.json を選択…",
     'cfg_change_file': "別のファイルを選択…",
@@ -166,19 +166,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "ファイルが選択されていません。",
     'cfg_zero_trust_switch': "組織（Zero Trust）アカウントである",
     'cfg_zero_trust_switch_hint':
-        "上流の Gate が作成したファイルには、組織のアカウントかどうかが記録されません。このアプリが書き出したファイルには記録されます。",
+        "上流の GateRoute が作成したファイルには、組織のアカウントかどうかが記録されません。このアプリが書き出したファイルには記録されます。",
     'cfg_note_consumer':
         "ファイル内のカスタムエンドポイントアドレスは、このアカウントに紐付いた新しいシーンとして保存されます。各アカウントのエンドポイント設定は変わりません。信頼できる提供元のファイルだけをインポートしてください。",
     'cfg_note_zero_trust':
         "ファイル内のエンドポイントアドレスは、Cloudflare のものか確認せずに、この組織アカウントにだけ適用されます。信頼できる提供元のファイルだけをインポートしてください。",
     'cfg_export_title': "config.json をエクスポートしますか？",
     'cfg_export_body':
-        "このファイルには、アカウントの秘密鍵とアクセストークンが平文で（上流の Gate が読める形式で）、エンドポイントアドレスとともに保存されます。ファイルを入手した人は誰でもこのアカウントを使えるため、厳重に保管してください。",
+        "このファイルには、アカウントの秘密鍵とアクセストークンが平文で（上流の GateRoute が読める形式で）、エンドポイントアドレスとともに保存されます。ファイルを入手した人は誰でもこのアカウントを使えるため、厳重に保管してください。",
     'cfg_export_body_zero_trust':
-        "このファイルには、組織が発行したこの端末の認証情報が平文で（上流の Gate が読める形式で）、エンドポイントアドレスとともに保存されます。ファイルを入手した人は誰でもこの端末を使えます。ここでアカウントを削除しても端末は無効になりません。管理者に Zero Trust ダッシュボードで端末を削除してもらってください。",
+        "このファイルには、組織が発行したこの端末の認証情報が平文で（上流の GateRoute が読める形式で）、エンドポイントアドレスとともに保存されます。ファイルを入手した人は誰でもこの端末を使えます。ここでアカウントを削除しても端末は無効になりません。管理者に Zero Trust ダッシュボードで端末を削除してもらってください。",
     'cfg_export_action': "エクスポート",
     'cfg_err_invalid':
-        "使用できる Gate の config.json ではありません。アカウントキー、エンドポイントの公開鍵、ID、アクセストークン、2 つのアドレスが必要です。",
+        "使用できる GateRoute の config.json ではありません。アカウントキー、エンドポイントの公開鍵、ID、アクセストークン、2 つのアドレスが必要です。",
     'cfg_err_too_large': "ファイルが大きすぎて config.json として扱えません（上限は 32 KiB）。",
     'cfg_err_team_required': "このファイルの組織のチーム名を入力してください。",
     'cfg_err_zero_trust_endpoint':
@@ -200,7 +200,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   },
   'ko': {
     'cfg_import_title': "config.json 가져오기",
-    'cfg_import_subtitle': "Gate 또는 다른 Gate 앱에서 만든 계정 파일을 사용합니다.",
+    'cfg_import_subtitle': "GateRoute 또는 다른 GateRoute 앱에서 만든 계정 파일을 사용합니다.",
     'cfg_relogin_title': "다시 로그인",
     'cfg_choose_file': "config.json 선택…",
     'cfg_change_file': "다른 파일 선택…",
@@ -208,19 +208,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "선택한 파일이 없습니다.",
     'cfg_zero_trust_switch': "조직(Zero Trust) 계정입니다",
     'cfg_zero_trust_switch_hint':
-        "업스트림 Gate가 만든 파일에는 조직 계정인지 여부가 기록되지 않습니다. 이 앱에서 내보낸 파일에는 기록됩니다.",
+        "업스트림 GateRoute가 만든 파일에는 조직 계정인지 여부가 기록되지 않습니다. 이 앱에서 내보낸 파일에는 기록됩니다.",
     'cfg_note_consumer':
         "파일의 사용자 지정 엔드포인트 주소는 이 계정에 연결된 새 시나리오로 저장됩니다. 계정의 엔드포인트 설정은 바뀌지 않습니다. 신뢰할 수 있는 출처의 파일만 가져오세요.",
     'cfg_note_zero_trust':
         "파일의 엔드포인트 주소는 Cloudflare 소유인지 확인하지 않고 이 조직 계정에만 적용됩니다. 신뢰할 수 있는 출처의 파일만 가져오세요.",
     'cfg_export_title': "config.json을 내보낼까요?",
     'cfg_export_body':
-        "이 파일에는 계정의 개인 키와 액세스 토큰이 일반 텍스트로(업스트림 Gate가 읽는 형식) 엔드포인트 주소와 함께 저장됩니다. 파일을 가진 사람은 누구나 이 계정을 사용할 수 있으므로 안전하게 보관하세요.",
+        "이 파일에는 계정의 개인 키와 액세스 토큰이 일반 텍스트로(업스트림 GateRoute가 읽는 형식) 엔드포인트 주소와 함께 저장됩니다. 파일을 가진 사람은 누구나 이 계정을 사용할 수 있으므로 안전하게 보관하세요.",
     'cfg_export_body_zero_trust':
-        "이 파일에는 조직이 발급한 이 기기의 자격 증명이 일반 텍스트로(업스트림 Gate가 읽는 형식) 엔드포인트 주소와 함께 저장됩니다. 파일을 가진 사람은 누구나 이 기기를 사용할 수 있습니다. 여기서 계정을 삭제해도 기기는 해지되지 않으므로, 관리자에게 Zero Trust 대시보드에서 기기를 제거해 달라고 요청하세요.",
+        "이 파일에는 조직이 발급한 이 기기의 자격 증명이 일반 텍스트로(업스트림 GateRoute가 읽는 형식) 엔드포인트 주소와 함께 저장됩니다. 파일을 가진 사람은 누구나 이 기기를 사용할 수 있습니다. 여기서 계정을 삭제해도 기기는 해지되지 않으므로, 관리자에게 Zero Trust 대시보드에서 기기를 제거해 달라고 요청하세요.",
     'cfg_export_action': "내보내기",
     'cfg_err_invalid':
-        "사용할 수 있는 Gate config.json이 아닙니다. 계정 키, 엔드포인트 공개 키, ID, 액세스 토큰, 두 주소가 필요합니다.",
+        "사용할 수 있는 GateRoute config.json이 아닙니다. 계정 키, 엔드포인트 공개 키, ID, 액세스 토큰, 두 주소가 필요합니다.",
     'cfg_err_too_large': "파일이 너무 커서 config.json으로 쓸 수 없습니다(최대 32 KiB).",
     'cfg_err_team_required': "이 파일의 조직 팀 이름을 입력하세요.",
     'cfg_err_zero_trust_endpoint':
@@ -243,7 +243,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'es': {
     'cfg_import_title': "Importar config.json",
     'cfg_import_subtitle':
-        "Usa un archivo de cuenta creado por Gate u otra app Gate.",
+        "Usa un archivo de cuenta creado por GateRoute u otra app GateRoute.",
     'cfg_relogin_title': "Iniciar sesión de nuevo",
     'cfg_choose_file': "Elegir config.json…",
     'cfg_change_file': "Elegir otro archivo…",
@@ -251,19 +251,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "No se ha elegido ningún archivo.",
     'cfg_zero_trust_switch': "Es una cuenta de organización (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "Los archivos del Gate original no indican si la cuenta pertenece a una organización. Los exportados por esta app sí.",
+        "Los archivos del GateRoute original no indican si la cuenta pertenece a una organización. Los exportados por esta app sí.",
     'cfg_note_consumer':
         "Las direcciones de endpoint personalizadas del archivo se guardan como un escenario nuevo vinculado a esta cuenta. La configuración de endpoint de tus cuentas no cambia. Importa solo archivos de una fuente de confianza.",
     'cfg_note_zero_trust':
         "Las direcciones de endpoint del archivo se aplican solo a esta cuenta de organización, sin comprobar que pertenezcan a Cloudflare. Importa solo archivos de una fuente de confianza.",
     'cfg_export_title': "¿Exportar config.json?",
     'cfg_export_body':
-        "El archivo guarda en texto sin cifrar la clave privada y el token de acceso de esta cuenta, en el formato que lee el Gate original, junto con las direcciones de endpoint. Quien lo tenga puede usar la cuenta, así que mantenlo en privado.",
+        "El archivo guarda en texto sin cifrar la clave privada y el token de acceso de esta cuenta, en el formato que lee el GateRoute original, junto con las direcciones de endpoint. Quien lo tenga puede usar la cuenta, así que mantenlo en privado.",
     'cfg_export_body_zero_trust':
-        "El archivo guarda en texto sin cifrar las credenciales de este dispositivo emitidas por la organización, en el formato que lee el Gate original, junto con las direcciones de endpoint. Quien lo tenga puede usar el dispositivo. Eliminar la cuenta aquí no lo revoca: pide al administrador que quite el dispositivo en el panel Zero Trust.",
+        "El archivo guarda en texto sin cifrar las credenciales de este dispositivo emitidas por la organización, en el formato que lee el GateRoute original, junto con las direcciones de endpoint. Quien lo tenga puede usar el dispositivo. Eliminar la cuenta aquí no lo revoca: pide al administrador que quite el dispositivo en el panel Zero Trust.",
     'cfg_export_action': "Exportar",
     'cfg_err_invalid':
-        "No es un config.json de Gate utilizable. Necesita las claves de la cuenta, la clave pública del endpoint, un ID, un token de acceso y las dos direcciones.",
+        "No es un config.json de GateRoute utilizable. Necesita las claves de la cuenta, la clave pública del endpoint, un ID, un token de acceso y las dos direcciones.",
     'cfg_err_too_large':
         "El archivo es demasiado grande para ser un config.json (el límite es de 32 KiB).",
     'cfg_err_team_required':
@@ -291,7 +291,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'pt': {
     'cfg_import_title': "Importar config.json",
     'cfg_import_subtitle':
-        "Use um arquivo de conta criado pelo Gate ou por outro app Gate.",
+        "Use um arquivo de conta criado pelo GateRoute ou por outro app GateRoute.",
     'cfg_relogin_title': "Entrar novamente",
     'cfg_choose_file': "Escolher config.json…",
     'cfg_change_file': "Escolher outro arquivo…",
@@ -299,19 +299,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "Nenhum arquivo escolhido.",
     'cfg_zero_trust_switch': "É uma conta de organização (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "Os arquivos do Gate original não indicam se a conta pertence a uma organização. Os exportados por este app indicam.",
+        "Os arquivos do GateRoute original não indicam se a conta pertence a uma organização. Os exportados por este app indicam.",
     'cfg_note_consumer':
         "Os endereços de endpoint personalizados do arquivo são salvos como um novo cenário vinculado a esta conta. As configurações de endpoint das suas contas não mudam. Importe apenas arquivos de uma fonte confiável.",
     'cfg_note_zero_trust':
         "Os endereços de endpoint do arquivo são aplicados só a esta conta de organização, sem verificar se pertencem à Cloudflare. Importe apenas arquivos de uma fonte confiável.",
     'cfg_export_title': "Exportar config.json?",
     'cfg_export_body':
-        "O arquivo guarda em texto simples a chave privada e o token de acesso desta conta, no formato lido pelo Gate original, junto com os endereços de endpoint. Quem tiver o arquivo pode usar a conta, então mantenha-o em sigilo.",
+        "O arquivo guarda em texto simples a chave privada e o token de acesso desta conta, no formato lido pelo GateRoute original, junto com os endereços de endpoint. Quem tiver o arquivo pode usar a conta, então mantenha-o em sigilo.",
     'cfg_export_body_zero_trust':
-        "O arquivo guarda em texto simples as credenciais deste dispositivo emitidas pela organização, no formato lido pelo Gate original, junto com os endereços de endpoint. Quem tiver o arquivo pode usar o dispositivo. Remover a conta aqui não o revoga: peça ao administrador que remova o dispositivo no painel Zero Trust.",
+        "O arquivo guarda em texto simples as credenciais deste dispositivo emitidas pela organização, no formato lido pelo GateRoute original, junto com os endereços de endpoint. Quem tiver o arquivo pode usar o dispositivo. Remover a conta aqui não o revoga: peça ao administrador que remova o dispositivo no painel Zero Trust.",
     'cfg_export_action': "Exportar",
     'cfg_err_invalid':
-        "Este não é um config.json do Gate utilizável. Ele precisa das chaves da conta, da chave pública do endpoint, de um ID, de um token de acesso e dos dois endereços.",
+        "Este não é um config.json do GateRoute utilizável. Ele precisa das chaves da conta, da chave pública do endpoint, de um ID, de um token de acesso e dos dois endereços.",
     'cfg_err_too_large':
         "O arquivo é grande demais para ser um config.json (o limite é 32 KiB).",
     'cfg_err_team_required':
@@ -339,7 +339,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'fr': {
     'cfg_import_title': "Importer config.json",
     'cfg_import_subtitle':
-        "Utilisez un fichier de compte créé par Gate ou une autre application Gate.",
+        "Utilisez un fichier de compte créé par GateRoute ou une autre application GateRoute.",
     'cfg_relogin_title': "Se reconnecter",
     'cfg_choose_file': "Choisir config.json…",
     'cfg_change_file': "Choisir un autre fichier…",
@@ -348,19 +348,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_zero_trust_switch':
         "Il s’agit d’un compte d’organisation (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "Les fichiers de l’Gate d’origine n’indiquent pas si le compte appartient à une organisation. Ceux exportés par cette application le font.",
+        "Les fichiers de l’GateRoute d’origine n’indiquent pas si le compte appartient à une organisation. Ceux exportés par cette application le font.",
     'cfg_note_consumer':
         "Les adresses de point de terminaison personnalisées du fichier sont enregistrées comme un nouveau scénario lié à ce compte. Les paramètres de point de terminaison de vos comptes ne changent pas. N’importez que des fichiers provenant d’une source fiable.",
     'cfg_note_zero_trust':
         "Les adresses de point de terminaison du fichier sont appliquées à ce seul compte d’organisation, sans vérifier qu’elles appartiennent à Cloudflare. N’importez que des fichiers provenant d’une source fiable.",
     'cfg_export_title': "Exporter config.json ?",
     'cfg_export_body':
-        "Le fichier contient en clair la clé privée et le jeton d’accès de ce compte, au format lu par l’Gate d’origine, avec les adresses de point de terminaison. Quiconque le possède peut utiliser le compte : gardez-le privé.",
+        "Le fichier contient en clair la clé privée et le jeton d’accès de ce compte, au format lu par l’GateRoute d’origine, avec les adresses de point de terminaison. Quiconque le possède peut utiliser le compte : gardez-le privé.",
     'cfg_export_body_zero_trust':
-        "Le fichier contient en clair les identifiants de cet appareil émis par l’organisation, au format lu par l’Gate d’origine, avec les adresses de point de terminaison. Quiconque le possède peut utiliser l’appareil. Supprimer le compte ici ne le révoque pas : demandez à l’administrateur de retirer l’appareil du tableau de bord Zero Trust.",
+        "Le fichier contient en clair les identifiants de cet appareil émis par l’organisation, au format lu par l’GateRoute d’origine, avec les adresses de point de terminaison. Quiconque le possède peut utiliser l’appareil. Supprimer le compte ici ne le révoque pas : demandez à l’administrateur de retirer l’appareil du tableau de bord Zero Trust.",
     'cfg_export_action': "Exporter",
     'cfg_err_invalid':
-        "Ce n’est pas un config.json Gate utilisable. Il faut les clés du compte, la clé publique du point de terminaison, un ID, un jeton d’accès et les deux adresses.",
+        "Ce n’est pas un config.json GateRoute utilisable. Il faut les clés du compte, la clé publique du point de terminaison, un ID, un jeton d’accès et les deux adresses.",
     'cfg_err_too_large':
         "Le fichier est trop volumineux pour être un config.json (limite : 32 KiB).",
     'cfg_err_team_required':
@@ -388,7 +388,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'nl': {
     'cfg_import_title': "config.json importeren",
     'cfg_import_subtitle':
-        "Gebruik een accountbestand van Gate of een andere Gate-app.",
+        "Gebruik een accountbestand van GateRoute of een andere GateRoute-app.",
     'cfg_relogin_title': "Opnieuw aanmelden",
     'cfg_choose_file': "config.json kiezen…",
     'cfg_change_file': "Ander bestand kiezen…",
@@ -396,19 +396,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "Geen bestand gekozen.",
     'cfg_zero_trust_switch': "Dit is een organisatieaccount (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "Bestanden van de oorspronkelijke Gate geven niet aan of het account bij een organisatie hoort. Bestanden die deze app exporteert wel.",
+        "Bestanden van de oorspronkelijke GateRoute geven niet aan of het account bij een organisatie hoort. Bestanden die deze app exporteert wel.",
     'cfg_note_consumer':
         "Aangepaste eindpuntadressen in het bestand worden opgeslagen als een nieuw scenario dat aan dit account is gekoppeld. De eindpuntinstellingen van je accounts veranderen niet. Importeer alleen bestanden uit een betrouwbare bron.",
     'cfg_note_zero_trust':
         "De eindpuntadressen in het bestand worden alleen op dit organisatieaccount toegepast, zonder te controleren of ze bij Cloudflare horen. Importeer alleen bestanden uit een betrouwbare bron.",
     'cfg_export_title': "config.json exporteren?",
     'cfg_export_body':
-        "Het bestand bevat de privésleutel en het toegangstoken van dit account als platte tekst, in de indeling die de oorspronkelijke Gate leest, samen met de eindpuntadressen. Wie het bestand heeft, kan het account gebruiken; houd het dus privé.",
+        "Het bestand bevat de privésleutel en het toegangstoken van dit account als platte tekst, in de indeling die de oorspronkelijke GateRoute leest, samen met de eindpuntadressen. Wie het bestand heeft, kan het account gebruiken; houd het dus privé.",
     'cfg_export_body_zero_trust':
-        "Het bestand bevat de door de organisatie uitgegeven inloggegevens van dit apparaat als platte tekst, in de indeling die de oorspronkelijke Gate leest, samen met de eindpuntadressen. Wie het bestand heeft, kan het apparaat gebruiken. Het account hier verwijderen trekt het apparaat niet in: vraag de beheerder het apparaat te verwijderen in het Zero Trust-dashboard.",
+        "Het bestand bevat de door de organisatie uitgegeven inloggegevens van dit apparaat als platte tekst, in de indeling die de oorspronkelijke GateRoute leest, samen met de eindpuntadressen. Wie het bestand heeft, kan het apparaat gebruiken. Het account hier verwijderen trekt het apparaat niet in: vraag de beheerder het apparaat te verwijderen in het Zero Trust-dashboard.",
     'cfg_export_action': "Exporteren",
     'cfg_err_invalid':
-        "Dit is geen bruikbare Gate config.json. Het bestand moet de accountsleutels, de openbare eindpuntsleutel, een ID, een toegangstoken en beide adressen bevatten.",
+        "Dit is geen bruikbare GateRoute config.json. Het bestand moet de accountsleutels, de openbare eindpuntsleutel, een ID, een toegangstoken en beide adressen bevatten.",
     'cfg_err_too_large':
         "Het bestand is te groot voor een config.json (maximaal 32 KiB).",
     'cfg_err_team_required':
@@ -435,7 +435,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'tr': {
     'cfg_import_title': "config.json içe aktar",
     'cfg_import_subtitle':
-        "Gate veya başka bir Gate uygulamasının oluşturduğu hesap dosyasını kullanın.",
+        "GateRoute veya başka bir GateRoute uygulamasının oluşturduğu hesap dosyasını kullanın.",
     'cfg_relogin_title': "Yeniden oturum aç",
     'cfg_choose_file': "config.json seç…",
     'cfg_change_file': "Başka bir dosya seç…",
@@ -443,19 +443,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "Dosya seçilmedi.",
     'cfg_zero_trust_switch': "Bu bir kuruluş (Zero Trust) hesabı",
     'cfg_zero_trust_switch_hint':
-        "Orijinal Gate dosyaları hesabın bir kuruluşa ait olup olmadığını belirtmez. Bu uygulamanın dışa aktardığı dosyalar belirtir.",
+        "Orijinal GateRoute dosyaları hesabın bir kuruluşa ait olup olmadığını belirtmez. Bu uygulamanın dışa aktardığı dosyalar belirtir.",
     'cfg_note_consumer':
         "Dosyadaki özel uç nokta adresleri, bu hesaba bağlı yeni bir senaryo olarak kaydedilir. Hesaplarınızın uç nokta ayarları değişmez. Yalnızca güvendiğiniz kaynaklardan gelen dosyaları içe aktarın.",
     'cfg_note_zero_trust':
         "Dosyadaki uç nokta adresleri, Cloudflare’e ait olup olmadıkları denetlenmeden yalnızca bu kuruluş hesabına uygulanır. Yalnızca güvendiğiniz kaynaklardan gelen dosyaları içe aktarın.",
     'cfg_export_title': "config.json dışa aktarılsın mı?",
     'cfg_export_body':
-        "Dosya, bu hesabın özel anahtarını ve erişim belirtecini düz metin olarak (orijinal Gate’nin okuduğu biçimde) uç nokta adresleriyle birlikte saklar. Dosyaya sahip olan herkes hesabı kullanabilir; gizli tutun.",
+        "Dosya, bu hesabın özel anahtarını ve erişim belirtecini düz metin olarak (orijinal GateRoute’nin okuduğu biçimde) uç nokta adresleriyle birlikte saklar. Dosyaya sahip olan herkes hesabı kullanabilir; gizli tutun.",
     'cfg_export_body_zero_trust':
-        "Dosya, kuruluşun bu cihaz için verdiği kimlik bilgilerini düz metin olarak (orijinal Gate’nin okuduğu biçimde) uç nokta adresleriyle birlikte saklar. Dosyaya sahip olan herkes cihazı kullanabilir. Hesabı burada silmek cihazı iptal etmez; yöneticinizden cihazı Zero Trust panosundan kaldırmasını isteyin.",
+        "Dosya, kuruluşun bu cihaz için verdiği kimlik bilgilerini düz metin olarak (orijinal GateRoute’nin okuduğu biçimde) uç nokta adresleriyle birlikte saklar. Dosyaya sahip olan herkes cihazı kullanabilir. Hesabı burada silmek cihazı iptal etmez; yöneticinizden cihazı Zero Trust panosundan kaldırmasını isteyin.",
     'cfg_export_action': "Dışa aktar",
     'cfg_err_invalid':
-        "Bu, kullanılabilir bir Gate config.json dosyası değil. Hesap anahtarları, uç nokta ortak anahtarı, bir kimlik, bir erişim belirteci ve iki adres gerekir.",
+        "Bu, kullanılabilir bir GateRoute config.json dosyası değil. Hesap anahtarları, uç nokta ortak anahtarı, bir kimlik, bir erişim belirteci ve iki adres gerekir.",
     'cfg_err_too_large': "Dosya bir config.json için çok büyük (sınır 32 KiB).",
     'cfg_err_team_required': "Bu dosya için kuruluş ekibinin adını girin.",
     'cfg_err_zero_trust_endpoint':
@@ -480,7 +480,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'ru': {
     'cfg_import_title': "Импорт config.json",
     'cfg_import_subtitle':
-        "Используйте файл аккаунта, созданный Gate или другим приложением Gate.",
+        "Используйте файл аккаунта, созданный GateRoute или другим приложением GateRoute.",
     'cfg_relogin_title': "Войти снова",
     'cfg_choose_file': "Выбрать config.json…",
     'cfg_change_file': "Выбрать другой файл…",
@@ -488,19 +488,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "Файл не выбран.",
     'cfg_zero_trust_switch': "Это аккаунт организации (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "Файлы исходного Gate не указывают, относится ли аккаунт к организации. Файлы, экспортированные этим приложением, указывают.",
+        "Файлы исходного GateRoute не указывают, относится ли аккаунт к организации. Файлы, экспортированные этим приложением, указывают.",
     'cfg_note_consumer':
         "Пользовательские адреса конечных точек из файла сохраняются как новый сценарий, привязанный к этому аккаунту. Настройки конечных точек ваших аккаунтов не меняются. Импортируйте только файлы из надёжного источника.",
     'cfg_note_zero_trust':
         "Адреса конечных точек из файла применяются только к этому аккаунту организации, без проверки их принадлежности Cloudflare. Импортируйте только файлы из надёжного источника.",
     'cfg_export_title': "Экспортировать config.json?",
     'cfg_export_body':
-        "В файле открытым текстом хранятся закрытый ключ и токен доступа этого аккаунта (в формате, который читает исходный Gate) вместе с адресами конечных точек. Любой, у кого есть файл, сможет пользоваться аккаунтом, поэтому храните его в тайне.",
+        "В файле открытым текстом хранятся закрытый ключ и токен доступа этого аккаунта (в формате, который читает исходный GateRoute) вместе с адресами конечных точек. Любой, у кого есть файл, сможет пользоваться аккаунтом, поэтому храните его в тайне.",
     'cfg_export_body_zero_trust':
-        "В файле открытым текстом хранятся выданные организацией учётные данные этого устройства (в формате, который читает исходный Gate) вместе с адресами конечных точек. Любой, у кого есть файл, сможет пользоваться устройством. Удаление аккаунта здесь не отзывает устройство: попросите администратора удалить его в панели Zero Trust.",
+        "В файле открытым текстом хранятся выданные организацией учётные данные этого устройства (в формате, который читает исходный GateRoute) вместе с адресами конечных точек. Любой, у кого есть файл, сможет пользоваться устройством. Удаление аккаунта здесь не отзывает устройство: попросите администратора удалить его в панели Zero Trust.",
     'cfg_export_action': "Экспортировать",
     'cfg_err_invalid':
-        "Это не пригодный config.json от Gate. В нём должны быть ключи аккаунта, открытый ключ конечной точки, ID, токен доступа и оба адреса.",
+        "Это не пригодный config.json от GateRoute. В нём должны быть ключи аккаунта, открытый ключ конечной точки, ID, токен доступа и оба адреса.",
     'cfg_err_too_large':
         "Файл слишком велик для config.json (предел — 32 KiB).",
     'cfg_err_team_required': "Введите имя команды организации для этого файла.",
@@ -526,7 +526,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'fa': {
     'cfg_import_title': "درون‌ریزی config.json",
     'cfg_import_subtitle':
-        "از فایل حسابی که Gate یا برنامهٔ دیگری از Gate ساخته استفاده کنید.",
+        "از فایل حسابی که GateRoute یا برنامهٔ دیگری از GateRoute ساخته استفاده کنید.",
     'cfg_relogin_title': "ورود دوباره",
     'cfg_choose_file': "انتخاب config.json…",
     'cfg_change_file': "انتخاب فایل دیگر…",
@@ -534,19 +534,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "فایلی انتخاب نشده است.",
     'cfg_zero_trust_switch': "این یک حساب سازمانی (Zero Trust) است",
     'cfg_zero_trust_switch_hint':
-        "فایل‌های Gate اصلی مشخص نمی‌کنند که حساب سازمانی است یا نه. فایل‌های صادرشده از این برنامه مشخص می‌کنند.",
+        "فایل‌های GateRoute اصلی مشخص نمی‌کنند که حساب سازمانی است یا نه. فایل‌های صادرشده از این برنامه مشخص می‌کنند.",
     'cfg_note_consumer':
         "نشانی‌های سفارشی نقطهٔ پایانی داخل فایل به‌صورت سناریوی تازه‌ای که به این حساب پیوند خورده ذخیره می‌شوند. تنظیمات نقطهٔ پایانی حساب‌های شما تغییر نمی‌کند. فقط فایل‌های منبع مطمئن را درون‌ریزی کنید.",
     'cfg_note_zero_trust':
         "نشانی‌های نقطهٔ پایانی داخل فایل، بدون بررسی تعلق آن‌ها به Cloudflare، فقط برای این حساب سازمانی اعمال می‌شوند. فقط فایل‌های منبع مطمئن را درون‌ریزی کنید.",
     'cfg_export_title': "config.json صادر شود؟",
     'cfg_export_body':
-        "این فایل کلید خصوصی و توکن دسترسی این حساب را به‌صورت متن ساده (با قالبی که Gate اصلی می‌خواند) همراه نشانی‌های نقطهٔ پایانی نگه می‌دارد. هر کسی که آن را داشته باشد می‌تواند از حساب استفاده کند؛ پس آن را خصوصی نگه دارید.",
+        "این فایل کلید خصوصی و توکن دسترسی این حساب را به‌صورت متن ساده (با قالبی که GateRoute اصلی می‌خواند) همراه نشانی‌های نقطهٔ پایانی نگه می‌دارد. هر کسی که آن را داشته باشد می‌تواند از حساب استفاده کند؛ پس آن را خصوصی نگه دارید.",
     'cfg_export_body_zero_trust':
-        "این فایل اطلاعات اعتباری این دستگاه را که سازمان صادر کرده، به‌صورت متن ساده (با قالبی که Gate اصلی می‌خواند) همراه نشانی‌های نقطهٔ پایانی نگه می‌دارد. هر کسی که آن را داشته باشد می‌تواند از دستگاه استفاده کند. حذف حساب در اینجا دستگاه را لغو نمی‌کند؛ از مدیر بخواهید دستگاه را در داشبورد Zero Trust حذف کند.",
+        "این فایل اطلاعات اعتباری این دستگاه را که سازمان صادر کرده، به‌صورت متن ساده (با قالبی که GateRoute اصلی می‌خواند) همراه نشانی‌های نقطهٔ پایانی نگه می‌دارد. هر کسی که آن را داشته باشد می‌تواند از دستگاه استفاده کند. حذف حساب در اینجا دستگاه را لغو نمی‌کند؛ از مدیر بخواهید دستگاه را در داشبورد Zero Trust حذف کند.",
     'cfg_export_action': "صادر کردن",
     'cfg_err_invalid':
-        "این یک config.json قابل‌استفادهٔ Gate نیست. فایل باید کلیدهای حساب، کلید عمومی نقطهٔ پایانی، شناسه، توکن دسترسی و هر دو نشانی را داشته باشد.",
+        "این یک config.json قابل‌استفادهٔ GateRoute نیست. فایل باید کلیدهای حساب، کلید عمومی نقطهٔ پایانی، شناسه، توکن دسترسی و هر دو نشانی را داشته باشد.",
     'cfg_err_too_large':
         "فایل برای config.json بیش از حد بزرگ است (حداکثر 32 KiB).",
     'cfg_err_team_required': "نام تیم سازمان را برای این فایل وارد کنید.",
@@ -571,7 +571,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   },
   'ar': {
     'cfg_import_title': "استيراد config.json",
-    'cfg_import_subtitle': "استخدم ملف حساب أنشأه Gate أو تطبيق Gate آخر.",
+    'cfg_import_subtitle': "استخدم ملف حساب أنشأه GateRoute أو تطبيق GateRoute آخر.",
     'cfg_relogin_title': "تسجيل الدخول مجددًا",
     'cfg_choose_file': "اختيار config.json…",
     'cfg_change_file': "اختيار ملف آخر…",
@@ -579,19 +579,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "لم يتم اختيار أي ملف.",
     'cfg_zero_trust_switch': "هذا حساب مؤسسي (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "لا تحدد ملفات Gate الأصلية ما إذا كان الحساب تابعًا لمؤسسة، بينما تحدد ذلك الملفات التي يصدّرها هذا التطبيق.",
+        "لا تحدد ملفات GateRoute الأصلية ما إذا كان الحساب تابعًا لمؤسسة، بينما تحدد ذلك الملفات التي يصدّرها هذا التطبيق.",
     'cfg_note_consumer':
         "تُحفَظ عناوين نقطة النهاية المخصصة الموجودة في الملف كمشهد جديد مرتبط بهذا الحساب. لا تتغير إعدادات نقطة النهاية لحساباتك. استورد الملفات من مصدر موثوق فقط.",
     'cfg_note_zero_trust':
         "تُطبَّق عناوين نقطة النهاية الموجودة في الملف على هذا الحساب المؤسسي فقط، دون التحقق من انتمائها إلى Cloudflare. استورد الملفات من مصدر موثوق فقط.",
     'cfg_export_title': "تصدير config.json؟",
     'cfg_export_body':
-        "يحفظ الملف المفتاح الخاص ورمز الوصول لهذا الحساب كنص عادي (بالصيغة التي يقرؤها Gate الأصلي) مع عناوين نقطة النهاية. يمكن لأي شخص يملكه استخدام الحساب، لذا أبقِه سريًا.",
+        "يحفظ الملف المفتاح الخاص ورمز الوصول لهذا الحساب كنص عادي (بالصيغة التي يقرؤها GateRoute الأصلي) مع عناوين نقطة النهاية. يمكن لأي شخص يملكه استخدام الحساب، لذا أبقِه سريًا.",
     'cfg_export_body_zero_trust':
-        "يحفظ الملف بيانات اعتماد هذا الجهاز الصادرة عن المؤسسة كنص عادي (بالصيغة التي يقرؤها Gate الأصلي) مع عناوين نقطة النهاية. يمكن لأي شخص يملكه استخدام الجهاز. حذف الحساب هنا لا يلغي تسجيل الجهاز؛ اطلب من المسؤول إزالته من لوحة Zero Trust.",
+        "يحفظ الملف بيانات اعتماد هذا الجهاز الصادرة عن المؤسسة كنص عادي (بالصيغة التي يقرؤها GateRoute الأصلي) مع عناوين نقطة النهاية. يمكن لأي شخص يملكه استخدام الجهاز. حذف الحساب هنا لا يلغي تسجيل الجهاز؛ اطلب من المسؤول إزالته من لوحة Zero Trust.",
     'cfg_export_action': "تصدير",
     'cfg_err_invalid':
-        "هذا ليس ملف config.json صالحًا لـ Gate. يجب أن يتضمن مفاتيح الحساب والمفتاح العام لنقطة النهاية ومعرّفًا ورمز وصول وعنوانين.",
+        "هذا ليس ملف config.json صالحًا لـ GateRoute. يجب أن يتضمن مفاتيح الحساب والمفتاح العام لنقطة النهاية ومعرّفًا ورمز وصول وعنوانين.",
     'cfg_err_too_large':
         "الملف أكبر من أن يكون config.json (الحد الأقصى 32 KiB).",
     'cfg_err_team_required': "أدخل اسم فريق المؤسسة لهذا الملف.",
@@ -616,7 +616,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'de': {
     'cfg_import_title': "config.json importieren",
     'cfg_import_subtitle':
-        "Eine Kontodatei verwenden, die Gate oder eine andere Gate-App erstellt hat.",
+        "Eine Kontodatei verwenden, die GateRoute oder eine andere GateRoute-App erstellt hat.",
     'cfg_relogin_title': "Erneut anmelden",
     'cfg_choose_file': "config.json auswählen…",
     'cfg_change_file': "Andere Datei auswählen…",
@@ -624,19 +624,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "Keine Datei ausgewählt.",
     'cfg_zero_trust_switch': "Dies ist ein Organisationskonto (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "Dateien des ursprünglichen Gate geben nicht an, ob das Konto zu einer Organisation gehört. Von dieser App exportierte Dateien tun das.",
+        "Dateien des ursprünglichen GateRoute geben nicht an, ob das Konto zu einer Organisation gehört. Von dieser App exportierte Dateien tun das.",
     'cfg_note_consumer':
         "Benutzerdefinierte Endpunktadressen der Datei werden als neues Szenario gespeichert, das an dieses Konto gebunden ist. Die Endpunkteinstellungen deiner Konten ändern sich nicht. Importiere nur Dateien aus einer vertrauenswürdigen Quelle.",
     'cfg_note_zero_trust':
         "Die Endpunktadressen der Datei werden nur für dieses Organisationskonto übernommen, ohne zu prüfen, ob sie zu Cloudflare gehören. Importiere nur Dateien aus einer vertrauenswürdigen Quelle.",
     'cfg_export_title': "config.json exportieren?",
     'cfg_export_body':
-        "Die Datei enthält den privaten Schlüssel und das Zugriffstoken dieses Kontos im Klartext, im Format des ursprünglichen Gate, zusammen mit den Endpunktadressen. Wer sie besitzt, kann das Konto nutzen – bewahre sie daher privat auf.",
+        "Die Datei enthält den privaten Schlüssel und das Zugriffstoken dieses Kontos im Klartext, im Format des ursprünglichen GateRoute, zusammen mit den Endpunktadressen. Wer sie besitzt, kann das Konto nutzen – bewahre sie daher privat auf.",
     'cfg_export_body_zero_trust':
-        "Die Datei enthält die von der Organisation ausgestellten Zugangsdaten dieses Geräts im Klartext, im Format des ursprünglichen Gate, zusammen mit den Endpunktadressen. Wer sie besitzt, kann das Gerät nutzen. Das Konto hier zu entfernen widerruft das Gerät nicht: Bitte die Administration, das Gerät im Zero-Trust-Dashboard zu entfernen.",
+        "Die Datei enthält die von der Organisation ausgestellten Zugangsdaten dieses Geräts im Klartext, im Format des ursprünglichen GateRoute, zusammen mit den Endpunktadressen. Wer sie besitzt, kann das Gerät nutzen. Das Konto hier zu entfernen widerruft das Gerät nicht: Bitte die Administration, das Gerät im Zero-Trust-Dashboard zu entfernen.",
     'cfg_export_action': "Exportieren",
     'cfg_err_invalid':
-        "Das ist keine verwendbare Gate-config.json. Sie braucht die Kontoschlüssel, den öffentlichen Endpunktschlüssel, eine ID, ein Zugriffstoken und beide Adressen.",
+        "Das ist keine verwendbare GateRoute-config.json. Sie braucht die Kontoschlüssel, den öffentlichen Endpunktschlüssel, eine ID, ein Zugriffstoken und beide Adressen.",
     'cfg_err_too_large':
         "Die Datei ist zu groß für eine config.json (Grenze: 32 KiB).",
     'cfg_err_team_required':
@@ -664,7 +664,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'id': {
     'cfg_import_title': "Impor config.json",
     'cfg_import_subtitle':
-        "Gunakan berkas akun yang dibuat oleh Gate atau aplikasi Gate lain.",
+        "Gunakan berkas akun yang dibuat oleh GateRoute atau aplikasi GateRoute lain.",
     'cfg_relogin_title': "Masuk lagi",
     'cfg_choose_file': "Pilih config.json…",
     'cfg_change_file': "Pilih berkas lain…",
@@ -672,19 +672,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "Belum ada berkas yang dipilih.",
     'cfg_zero_trust_switch': "Ini akun organisasi (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "Berkas dari Gate asli tidak menyebutkan apakah akun milik organisasi. Berkas yang diekspor aplikasi ini menyebutkannya.",
+        "Berkas dari GateRoute asli tidak menyebutkan apakah akun milik organisasi. Berkas yang diekspor aplikasi ini menyebutkannya.",
     'cfg_note_consumer':
         "Alamat endpoint kustom di dalam berkas disimpan sebagai skenario baru yang terikat ke akun ini. Pengaturan endpoint akun Anda tidak berubah. Impor hanya berkas dari sumber tepercaya.",
     'cfg_note_zero_trust':
         "Alamat endpoint di dalam berkas hanya diterapkan pada akun organisasi ini, tanpa memeriksa apakah milik Cloudflare. Impor hanya berkas dari sumber tepercaya.",
     'cfg_export_title': "Ekspor config.json?",
     'cfg_export_body':
-        "Berkas ini menyimpan kunci privat dan token akses akun ini dalam teks biasa, dengan format yang dibaca Gate asli, beserta alamat endpoint. Siapa pun yang memilikinya dapat memakai akun ini, jadi jaga kerahasiaannya.",
+        "Berkas ini menyimpan kunci privat dan token akses akun ini dalam teks biasa, dengan format yang dibaca GateRoute asli, beserta alamat endpoint. Siapa pun yang memilikinya dapat memakai akun ini, jadi jaga kerahasiaannya.",
     'cfg_export_body_zero_trust':
-        "Berkas ini menyimpan kredensial perangkat ini yang diterbitkan organisasi dalam teks biasa, dengan format yang dibaca Gate asli, beserta alamat endpoint. Siapa pun yang memilikinya dapat memakai perangkat ini. Menghapus akun di sini tidak mencabut perangkat: minta administrator menghapusnya di dasbor Zero Trust.",
+        "Berkas ini menyimpan kredensial perangkat ini yang diterbitkan organisasi dalam teks biasa, dengan format yang dibaca GateRoute asli, beserta alamat endpoint. Siapa pun yang memilikinya dapat memakai perangkat ini. Menghapus akun di sini tidak mencabut perangkat: minta administrator menghapusnya di dasbor Zero Trust.",
     'cfg_export_action': "Ekspor",
     'cfg_err_invalid':
-        "Ini bukan config.json Gate yang dapat dipakai. Berkas harus berisi kunci akun, kunci publik endpoint, ID, token akses, dan kedua alamat.",
+        "Ini bukan config.json GateRoute yang dapat dipakai. Berkas harus berisi kunci akun, kunci publik endpoint, ID, token akses, dan kedua alamat.",
     'cfg_err_too_large':
         "Berkas terlalu besar untuk config.json (batasnya 32 KiB).",
     'cfg_err_team_required': "Masukkan nama tim organisasi untuk berkas ini.",
@@ -710,7 +710,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'it': {
     'cfg_import_title': "Importa config.json",
     'cfg_import_subtitle':
-        "Usa un file account creato da Gate o da un’altra app Gate.",
+        "Usa un file account creato da GateRoute o da un’altra app GateRoute.",
     'cfg_relogin_title': "Accedi di nuovo",
     'cfg_choose_file': "Scegli config.json…",
     'cfg_change_file': "Scegli un altro file…",
@@ -718,19 +718,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "Nessun file scelto.",
     'cfg_zero_trust_switch': "È un account dell’organizzazione (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "I file dell’Gate originale non indicano se l’account appartiene a un’organizzazione. Quelli esportati da questa app sì.",
+        "I file dell’GateRoute originale non indicano se l’account appartiene a un’organizzazione. Quelli esportati da questa app sì.",
     'cfg_note_consumer':
         "Gli indirizzi endpoint personalizzati del file vengono salvati come nuovo scenario associato a questo account. Le impostazioni endpoint dei tuoi account non cambiano. Importa solo file da una fonte attendibile.",
     'cfg_note_zero_trust':
         "Gli indirizzi endpoint del file vengono applicati solo a questo account dell’organizzazione, senza verificare che appartengano a Cloudflare. Importa solo file da una fonte attendibile.",
     'cfg_export_title': "Esportare config.json?",
     'cfg_export_body':
-        "Il file contiene in chiaro la chiave privata e il token di accesso di questo account, nel formato letto dall’Gate originale, insieme agli indirizzi endpoint. Chiunque lo possieda può usare l’account: tienilo riservato.",
+        "Il file contiene in chiaro la chiave privata e il token di accesso di questo account, nel formato letto dall’GateRoute originale, insieme agli indirizzi endpoint. Chiunque lo possieda può usare l’account: tienilo riservato.",
     'cfg_export_body_zero_trust':
-        "Il file contiene in chiaro le credenziali di questo dispositivo emesse dall’organizzazione, nel formato letto dall’Gate originale, insieme agli indirizzi endpoint. Chiunque lo possieda può usare il dispositivo. Eliminare l’account qui non lo revoca: chiedi all’amministratore di rimuovere il dispositivo dal pannello Zero Trust.",
+        "Il file contiene in chiaro le credenziali di questo dispositivo emesse dall’organizzazione, nel formato letto dall’GateRoute originale, insieme agli indirizzi endpoint. Chiunque lo possieda può usare il dispositivo. Eliminare l’account qui non lo revoca: chiedi all’amministratore di rimuovere il dispositivo dal pannello Zero Trust.",
     'cfg_export_action': "Esporta",
     'cfg_err_invalid':
-        "Non è un config.json di Gate utilizzabile. Servono le chiavi dell’account, la chiave pubblica dell’endpoint, un ID, un token di accesso e i due indirizzi.",
+        "Non è un config.json di GateRoute utilizzabile. Servono le chiavi dell’account, la chiave pubblica dell’endpoint, un ID, un token di accesso e i due indirizzi.",
     'cfg_err_too_large':
         "Il file è troppo grande per essere un config.json (limite: 32 KiB).",
     'cfg_err_team_required':
@@ -757,7 +757,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'pl': {
     'cfg_import_title': "Importuj config.json",
     'cfg_import_subtitle':
-        "Użyj pliku konta utworzonego przez Gate lub inną aplikację Gate.",
+        "Użyj pliku konta utworzonego przez GateRoute lub inną aplikację GateRoute.",
     'cfg_relogin_title': "Zaloguj się ponownie",
     'cfg_choose_file': "Wybierz config.json…",
     'cfg_change_file': "Wybierz inny plik…",
@@ -765,19 +765,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "Nie wybrano pliku.",
     'cfg_zero_trust_switch': "To konto organizacji (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "Pliki z oryginalnego Gate nie wskazują, czy konto należy do organizacji. Pliki wyeksportowane przez tę aplikację to wskazują.",
+        "Pliki z oryginalnego GateRoute nie wskazują, czy konto należy do organizacji. Pliki wyeksportowane przez tę aplikację to wskazują.",
     'cfg_note_consumer':
         "Niestandardowe adresy punktów końcowych z pliku zostaną zapisane jako nowy scenariusz powiązany z tym kontem. Ustawienia punktów końcowych Twoich kont się nie zmienią. Importuj tylko pliki z zaufanego źródła.",
     'cfg_note_zero_trust':
         "Adresy punktów końcowych z pliku zostaną zastosowane tylko do tego konta organizacji, bez sprawdzania, czy należą do Cloudflare. Importuj tylko pliki z zaufanego źródła.",
     'cfg_export_title': "Wyeksportować config.json?",
     'cfg_export_body':
-        "Plik zawiera klucz prywatny i token dostępu tego konta jako zwykły tekst, w formacie czytanym przez oryginalne Gate, razem z adresami punktów końcowych. Każdy, kto go ma, może korzystać z konta, więc zachowaj go w tajemnicy.",
+        "Plik zawiera klucz prywatny i token dostępu tego konta jako zwykły tekst, w formacie czytanym przez oryginalne GateRoute, razem z adresami punktów końcowych. Każdy, kto go ma, może korzystać z konta, więc zachowaj go w tajemnicy.",
     'cfg_export_body_zero_trust':
-        "Plik zawiera dane uwierzytelniające tego urządzenia wydane przez organizację jako zwykły tekst, w formacie czytanym przez oryginalne Gate, razem z adresami punktów końcowych. Każdy, kto go ma, może korzystać z urządzenia. Usunięcie konta tutaj nie unieważnia urządzenia: poproś administratora o usunięcie go w panelu Zero Trust.",
+        "Plik zawiera dane uwierzytelniające tego urządzenia wydane przez organizację jako zwykły tekst, w formacie czytanym przez oryginalne GateRoute, razem z adresami punktów końcowych. Każdy, kto go ma, może korzystać z urządzenia. Usunięcie konta tutaj nie unieważnia urządzenia: poproś administratora o usunięcie go w panelu Zero Trust.",
     'cfg_export_action': "Eksportuj",
     'cfg_err_invalid':
-        "To nie jest użyteczny plik config.json Gate. Musi zawierać klucze konta, klucz publiczny punktu końcowego, identyfikator, token dostępu i oba adresy.",
+        "To nie jest użyteczny plik config.json GateRoute. Musi zawierać klucze konta, klucz publiczny punktu końcowego, identyfikator, token dostępu i oba adresy.",
     'cfg_err_too_large':
         "Plik jest zbyt duży jak na config.json (limit to 32 KiB).",
     'cfg_err_team_required': "Wpisz nazwę zespołu organizacji dla tego pliku.",
@@ -802,7 +802,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   },
   'th': {
     'cfg_import_title': "นำเข้า config.json",
-    'cfg_import_subtitle': "ใช้ไฟล์บัญชีที่สร้างโดย Gate หรือแอป Gate อื่น",
+    'cfg_import_subtitle': "ใช้ไฟล์บัญชีที่สร้างโดย GateRoute หรือแอป GateRoute อื่น",
     'cfg_relogin_title': "ลงชื่อเข้าใช้อีกครั้ง",
     'cfg_choose_file': "เลือก config.json…",
     'cfg_change_file': "เลือกไฟล์อื่น…",
@@ -810,19 +810,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "ยังไม่ได้เลือกไฟล์",
     'cfg_zero_trust_switch': "นี่คือบัญชีองค์กร (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "ไฟล์จาก Gate ต้นฉบับไม่ได้ระบุว่าบัญชีเป็นขององค์กรหรือไม่ แต่ไฟล์ที่ส่งออกจากแอปนี้ระบุไว้",
+        "ไฟล์จาก GateRoute ต้นฉบับไม่ได้ระบุว่าบัญชีเป็นขององค์กรหรือไม่ แต่ไฟล์ที่ส่งออกจากแอปนี้ระบุไว้",
     'cfg_note_consumer':
         "ที่อยู่ปลายทางแบบกำหนดเองในไฟล์จะถูกบันทึกเป็นสถานการณ์ใหม่ที่ผูกกับบัญชีนี้ การตั้งค่าปลายทางของบัญชีต่าง ๆ จะไม่เปลี่ยนแปลง นำเข้าเฉพาะไฟล์จากแหล่งที่เชื่อถือได้",
     'cfg_note_zero_trust':
         "ที่อยู่ปลายทางในไฟล์จะถูกนำไปใช้กับบัญชีองค์กรนี้เท่านั้น โดยไม่ตรวจสอบว่าเป็นของ Cloudflare หรือไม่ นำเข้าเฉพาะไฟล์จากแหล่งที่เชื่อถือได้",
     'cfg_export_title': "ส่งออก config.json หรือไม่",
     'cfg_export_body':
-        "ไฟล์นี้เก็บคีย์ส่วนตัวและโทเค็นการเข้าถึงของบัญชีนี้เป็นข้อความธรรมดา (ในรูปแบบที่ Gate ต้นฉบับอ่านได้) พร้อมที่อยู่ปลายทาง ใครมีไฟล์นี้ก็ใช้บัญชีได้ โปรดเก็บเป็นความลับ",
+        "ไฟล์นี้เก็บคีย์ส่วนตัวและโทเค็นการเข้าถึงของบัญชีนี้เป็นข้อความธรรมดา (ในรูปแบบที่ GateRoute ต้นฉบับอ่านได้) พร้อมที่อยู่ปลายทาง ใครมีไฟล์นี้ก็ใช้บัญชีได้ โปรดเก็บเป็นความลับ",
     'cfg_export_body_zero_trust':
-        "ไฟล์นี้เก็บข้อมูลรับรองของอุปกรณ์นี้ที่องค์กรออกให้เป็นข้อความธรรมดา (ในรูปแบบที่ Gate ต้นฉบับอ่านได้) พร้อมที่อยู่ปลายทาง ใครมีไฟล์นี้ก็ใช้อุปกรณ์ได้ การลบบัญชีที่นี่ไม่ได้เพิกถอนอุปกรณ์ โปรดให้ผู้ดูแลระบบนำอุปกรณ์ออกจากแดชบอร์ด Zero Trust",
+        "ไฟล์นี้เก็บข้อมูลรับรองของอุปกรณ์นี้ที่องค์กรออกให้เป็นข้อความธรรมดา (ในรูปแบบที่ GateRoute ต้นฉบับอ่านได้) พร้อมที่อยู่ปลายทาง ใครมีไฟล์นี้ก็ใช้อุปกรณ์ได้ การลบบัญชีที่นี่ไม่ได้เพิกถอนอุปกรณ์ โปรดให้ผู้ดูแลระบบนำอุปกรณ์ออกจากแดชบอร์ด Zero Trust",
     'cfg_export_action': "ส่งออก",
     'cfg_err_invalid':
-        "นี่ไม่ใช่ config.json ของ Gate ที่ใช้ได้ ต้องมีคีย์ของบัญชี คีย์สาธารณะของปลายทาง ID โทเค็นการเข้าถึง และที่อยู่ทั้งสองรายการ",
+        "นี่ไม่ใช่ config.json ของ GateRoute ที่ใช้ได้ ต้องมีคีย์ของบัญชี คีย์สาธารณะของปลายทาง ID โทเค็นการเข้าถึง และที่อยู่ทั้งสองรายการ",
     'cfg_err_too_large': "ไฟล์ใหญ่เกินกว่าจะเป็น config.json (จำกัด 32 KiB)",
     'cfg_err_team_required': "ป้อนชื่อทีมขององค์กรสำหรับไฟล์นี้",
     'cfg_err_zero_trust_endpoint':
@@ -846,7 +846,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'uk': {
     'cfg_import_title': "Імпорт config.json",
     'cfg_import_subtitle':
-        "Використайте файл облікового запису, створений Gate або іншим застосунком Gate.",
+        "Використайте файл облікового запису, створений GateRoute або іншим застосунком GateRoute.",
     'cfg_relogin_title': "Увійти знову",
     'cfg_choose_file': "Вибрати config.json…",
     'cfg_change_file': "Вибрати інший файл…",
@@ -854,19 +854,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "Файл не вибрано.",
     'cfg_zero_trust_switch': "Це обліковий запис організації (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "Файли вихідного Gate не вказують, чи належить обліковий запис організації. Файли, експортовані цим застосунком, вказують.",
+        "Файли вихідного GateRoute не вказують, чи належить обліковий запис організації. Файли, експортовані цим застосунком, вказують.",
     'cfg_note_consumer':
         "Власні адреси кінцевих точок із файлу зберігаються як новий сценарій, прив’язаний до цього облікового запису. Налаштування кінцевих точок ваших облікових записів не змінюються. Імпортуйте лише файли з надійного джерела.",
     'cfg_note_zero_trust':
         "Адреси кінцевих точок із файлу застосовуються лише до цього облікового запису організації, без перевірки їхньої належності Cloudflare. Імпортуйте лише файли з надійного джерела.",
     'cfg_export_title': "Експортувати config.json?",
     'cfg_export_body':
-        "У файлі відкритим текстом зберігаються закритий ключ і токен доступу цього облікового запису (у форматі, який читає вихідний Gate) разом з адресами кінцевих точок. Будь-хто, хто має файл, може користуватися обліковим записом, тому зберігайте його в таємниці.",
+        "У файлі відкритим текстом зберігаються закритий ключ і токен доступу цього облікового запису (у форматі, який читає вихідний GateRoute) разом з адресами кінцевих точок. Будь-хто, хто має файл, може користуватися обліковим записом, тому зберігайте його в таємниці.",
     'cfg_export_body_zero_trust':
-        "У файлі відкритим текстом зберігаються облікові дані цього пристрою, видані організацією (у форматі, який читає вихідний Gate), разом з адресами кінцевих точок. Будь-хто, хто має файл, може користуватися пристроєм. Видалення облікового запису тут не відкликає пристрій: попросіть адміністратора видалити його в панелі Zero Trust.",
+        "У файлі відкритим текстом зберігаються облікові дані цього пристрою, видані організацією (у форматі, який читає вихідний GateRoute), разом з адресами кінцевих точок. Будь-хто, хто має файл, може користуватися пристроєм. Видалення облікового запису тут не відкликає пристрій: попросіть адміністратора видалити його в панелі Zero Trust.",
     'cfg_export_action': "Експортувати",
     'cfg_err_invalid':
-        "Це непридатний config.json від Gate. У ньому мають бути ключі облікового запису, відкритий ключ кінцевої точки, ID, токен доступу й обидві адреси.",
+        "Це непридатний config.json від GateRoute. У ньому мають бути ключі облікового запису, відкритий ключ кінцевої точки, ID, токен доступу й обидві адреси.",
     'cfg_err_too_large': "Файл завеликий для config.json (ліміт — 32 KiB).",
     'cfg_err_team_required':
         "Введіть назву команди організації для цього файлу.",
@@ -892,7 +892,7 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
   'vi': {
     'cfg_import_title': "Nhập config.json",
     'cfg_import_subtitle':
-        "Dùng tệp tài khoản do Gate hoặc một ứng dụng Gate khác tạo.",
+        "Dùng tệp tài khoản do GateRoute hoặc một ứng dụng GateRoute khác tạo.",
     'cfg_relogin_title': "Đăng nhập lại",
     'cfg_choose_file': "Chọn config.json…",
     'cfg_change_file': "Chọn tệp khác…",
@@ -900,19 +900,19 @@ const kConfigTransferCatalogs = <String, Map<String, String>>{
     'cfg_file_none': "Chưa chọn tệp.",
     'cfg_zero_trust_switch': "Đây là tài khoản tổ chức (Zero Trust)",
     'cfg_zero_trust_switch_hint':
-        "Tệp từ Gate gốc không cho biết tài khoản có thuộc tổ chức hay không. Tệp do ứng dụng này xuất thì có.",
+        "Tệp từ GateRoute gốc không cho biết tài khoản có thuộc tổ chức hay không. Tệp do ứng dụng này xuất thì có.",
     'cfg_note_consumer':
         "Các địa chỉ điểm cuối tùy chỉnh trong tệp được lưu thành một kịch bản mới gắn với tài khoản này. Cài đặt điểm cuối của các tài khoản không thay đổi. Chỉ nhập tệp từ nguồn đáng tin cậy.",
     'cfg_note_zero_trust':
         "Các địa chỉ điểm cuối trong tệp chỉ được áp dụng cho tài khoản tổ chức này, không kiểm tra xem chúng có thuộc Cloudflare hay không. Chỉ nhập tệp từ nguồn đáng tin cậy.",
     'cfg_export_title': "Xuất config.json?",
     'cfg_export_body':
-        "Tệp lưu khóa riêng và mã thông báo truy cập của tài khoản này dưới dạng văn bản thuần (theo định dạng Gate gốc đọc được), kèm các địa chỉ điểm cuối. Ai có tệp đều dùng được tài khoản, vì vậy hãy giữ kín.",
+        "Tệp lưu khóa riêng và mã thông báo truy cập của tài khoản này dưới dạng văn bản thuần (theo định dạng GateRoute gốc đọc được), kèm các địa chỉ điểm cuối. Ai có tệp đều dùng được tài khoản, vì vậy hãy giữ kín.",
     'cfg_export_body_zero_trust':
-        "Tệp lưu thông tin xác thực của thiết bị này do tổ chức cấp dưới dạng văn bản thuần (theo định dạng Gate gốc đọc được), kèm các địa chỉ điểm cuối. Ai có tệp đều dùng được thiết bị. Xóa tài khoản ở đây không thu hồi thiết bị: hãy nhờ quản trị viên gỡ thiết bị khỏi bảng điều khiển Zero Trust.",
+        "Tệp lưu thông tin xác thực của thiết bị này do tổ chức cấp dưới dạng văn bản thuần (theo định dạng GateRoute gốc đọc được), kèm các địa chỉ điểm cuối. Ai có tệp đều dùng được thiết bị. Xóa tài khoản ở đây không thu hồi thiết bị: hãy nhờ quản trị viên gỡ thiết bị khỏi bảng điều khiển Zero Trust.",
     'cfg_export_action': "Xuất",
     'cfg_err_invalid':
-        "Đây không phải config.json của Gate dùng được. Tệp cần có khóa tài khoản, khóa công khai của điểm cuối, ID, mã thông báo truy cập và cả hai địa chỉ.",
+        "Đây không phải config.json của GateRoute dùng được. Tệp cần có khóa tài khoản, khóa công khai của điểm cuối, ID, mã thông báo truy cập và cả hai địa chỉ.",
     'cfg_err_too_large': "Tệp quá lớn để là config.json (giới hạn 32 KiB).",
     'cfg_err_team_required': "Nhập tên nhóm của tổ chức cho tệp này.",
     'cfg_err_zero_trust_endpoint':

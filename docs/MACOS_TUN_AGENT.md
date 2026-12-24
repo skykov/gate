@@ -10,7 +10,7 @@ under a key in the user's login Keychain.
 **Production TUN is enabled starting in `v0.4.0`** (`RELEASE_APPROVED = true` in
 both Engine and Agent) after automated macOS 15 arm64/x86_64 runner acceptance
 and maintainer live testing across macOS hardware. Install the background
-service on the setup wizard's permissions page or later in **Settings**. Gate
+service on the setup wizard's permissions page or later in **Settings**. GateRoute
 reopens automatically after the first installation; reopen it manually after a
 service update. A matching Engine and Agent, network preflight and clean
 recovery state enable the TUN switch in Home and Proxy.
@@ -64,7 +64,7 @@ Resume, and a lost successful Disconnect response. A restarted Engine projects
 pending or unobservable recovery as an error, never a clean disconnected state.
 
 Explicit recovery stops the data plane, revokes egress, restores owned routes
-and DNS, closes utun, then removes Gate's PF anchor/reference last. Kill Switch
+and DNS, closes utun, then removes GateRoute's PF anchor/reference last. Kill Switch
 Active requires authenticated, actual protection readback; failure to verify
 it produces an error. Corrupt evidence, mismatched ownership, unknown PF enable
 references or cleanup failure remain “recovery incomplete.” No automatic timer
@@ -75,7 +75,7 @@ releases protection. No protection is promised before Agent readiness at boot.
 The initial supported PF environment is intentionally strict: the standard
 Apple `com.apple/*` hook (including its standard scrub hook), no competing
 filter/NAT rules or nested foreign anchors, no skipped interfaces and no existing
-PF states. A conflicting configuration is refused with a typed error. Gate
+PF states. A conflicting configuration is refused with a typed error. GateRoute
 never flushes global rules/states or disables PF owned by other software.
 Compatibility with the system firewall still requires external acceptance.
 
@@ -96,7 +96,7 @@ candidates rather than recursively invoking system DNS.
 
 ## System proxy and mihomo comparison
 
-| macOS operation | FlClash / mihomo source | Gate implementation |
+| macOS operation | FlClash / mihomo source | GateRoute implementation |
 | --- | --- | --- |
 | System proxy | FlClash enumerates enabled services and calls Apple's `networksetup` for HTTP, HTTPS, SOCKS and bypass domains. Stop disables proxies and clears the bypass list. [Proxy commands](https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/plugins/proxy/lib/src/macos_proxy.dart) | The Engine sends a loopback IP, port and lease ID to the installed Agent. The Agent changes HTTP/HTTPS on eligible physical services and temporarily disables PAC/WPAD. The SOCKS configuration and bypass list retain their native values. |
 | Authorization | The proxy command runner starts the system executable directly. FlClash's separate TUN setup authorizes a root-owned core executable, restricted to the admin group. [Command runner](https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/plugins/proxy/lib/src/proxy_command.dart) · [Core authorization](https://github.com/chen08209/FlClash/blob/be84736605527034689c95bf27828ff27d912c5e/lib/common/system.dart) | Installation and updates authorize a root LaunchDaemon. Its per-request audit token and code identity checks also cover proxy leases. Normal connections use SystemConfiguration without creating an Authorization Services handle. |
@@ -185,9 +185,9 @@ Build the matching architecture using [packaging instructions](MACOS_DEVELOPMENT
 copy the manually trusted app to Applications and open it. The setup wizard's
 permissions page requests administrator authorization once if installation is needed.
 You can cancel and retry on that page, or continue setup and install later in
-**Settings → macOS background service**. Installing the service reopens Gate
+**Settings → macOS background service**. Installing the service reopens GateRoute
 with the pinned Engine after cleanup. Setup resumes at the saved step.
-After a repair or replacement, reopen Gate to use the updated service.
+After a repair or replacement, reopen GateRoute to use the updated service.
 Daily connections use the installed service without another authorization prompt.
 Service mutations are disabled while the GUI owns an active connection.
 

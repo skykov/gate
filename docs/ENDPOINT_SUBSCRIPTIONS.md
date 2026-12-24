@@ -29,7 +29,7 @@ Teredo `2001::/32`, benchmarking `2001:2::/48`, ORCHIDv2 `2001:20::/28`),
 `localhost`, `.local`/`.internal` hostnames, and non-`https://` URLs. The URL
 bound applies to the normalized, percent-encoded form. On
 refresh, existing pinned stars are preserved by canonical endpoint ID, and if an
-upstream update removes the currently active endpoint, Gate retains that active
+upstream update removes the currently active endpoint, GateRoute retains that active
 snapshot with a **Removed upstream** badge until you switch away.
 
 Subscription URLs, query parameters, notes, and endpoint lists are never written
@@ -41,7 +41,7 @@ to logs, error strings, or exported diagnostics.
 - `IPv4:端口@备注`、`[IPv6]:端口@备注`、`域名:端口@备注`（支持 `#备注`、省略备注及 `#` / `//` 注释行；省略端口时继承当前配置端口，默认为 `443`）；
 - 解析器过滤环回、私网、CGNAT、链路本地、组播、ULA、文档与特殊用途 IPv6 段等非公网地址与内网域名；
 - 未连接且无残留保护状态时直连物理网络下载订阅；已连接时经由当前 WARP 隧道刷新，以保持 Kill Switch 生效；连接中、重连中、错误等过渡状态一律拒绝（`SUBSCRIPTION_PROTECTED_PATH_UNAVAILABLE`），不会绕过 WARP 或 Kill Switch；
-- 刷新时自动保留既有星标收藏；若上游移除了当前正在使用的端点，Gate 会保留该运行快照并标记“已不在最新订阅中”，直到用户手动切换；
+- 刷新时自动保留既有星标收藏；若上游移除了当前正在使用的端点，GateRoute 会保留该运行快照并标记“已不在最新订阅中”，直到用户手动切换；
 - 订阅 URL、备注和端点列表永不写入日志、报错文本或诊断导出。
 
 ## Account isolation, scenes, and Home quick-switch / 账号隔离、场景与首页联动

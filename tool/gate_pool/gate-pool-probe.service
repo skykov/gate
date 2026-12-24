@@ -6,6 +6,10 @@ Wants=network-online.target
 [Service]
 Type=oneshot
 User=root
+ExecStartPre=/opt/gate-pool/setup_probe_ns.sh gateprobe
+ExecStartPre=/opt/gate-pool/setup_probe_ns.sh gateprobe1
+ExecStartPre=/opt/gate-pool/setup_probe_ns.sh gateprobe2
+ExecStartPre=/opt/gate-pool/setup_probe_ns.sh gateprobe3
 ExecStart=/usr/bin/python3 /opt/gate-pool/vpn_probe.py
 Nice=10
 IOSchedulingClass=idle

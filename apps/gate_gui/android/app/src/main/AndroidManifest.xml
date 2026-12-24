@@ -19,7 +19,7 @@
         android:required="false" />
 
     <application
-        android:label="Gate"
+        android:label="GateRoute"
         android:name=".GateApplication"
         android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -87,7 +87,7 @@
             android:enabled="true"
             android:exported="true"
             android:icon="@drawable/ic_stat_gate"
-            android:label="Gate"
+            android:label="GateRoute"
             android:permission="android.permission.BIND_QUICK_SETTINGS_TILE"
             android:process=":vpn">
             <meta-data

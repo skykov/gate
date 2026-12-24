@@ -23,7 +23,7 @@ reconnections caused by other settings. Merely reopening the GUI is not a new
 engine session. An active H2 connection reports that H3 control is not applied.
 
 The selector is disabled while a save is in progress, when the Engine advertises
-no H3 algorithms (hint: "Update Gate in Settings to use this option."), and
+no H3 algorithms (hint: "Update GateRoute in Settings to use this option."), and
 when the draft uses CONNECT-IP with the HTTP/2 transport (hint: "This option
 only affects HTTP/3 connections."). The HTTP/2 hint also appears, with the
 selector still enabled, when the live connection uses HTTP/2. Algorithms that
@@ -71,7 +71,7 @@ Source and license provenance remain with the
 [pinned dependency](../third_party/quiche-0.30.1/GATE-PATCH.md).
 
 The quiche 0.30.1 rebase assigns the local BBRv3 Rust/C enum value 6 because
-upstream reserves 5 for its optional unchecked controller. Gate's saved names
+upstream reserves 5 for its optional unchecked controller. GateRoute's saved names
 and protobuf values are unchanged. The application does not enable that
 unchecked controller; BBRv3 continues to use its adaptive sender and pacer.
 

@@ -163,7 +163,7 @@ evidence is never a pass and is not a publication prerequisite.
 
 This section records the four fixes following `3cd5a4248171b644161861a8da5ccb903c844b3a`:
 pool hostname underscores, deferred WARP frontend activation during Android
-Gate handoff, Gate tunnel-DNS rebuilding on a system VPN toggle, and independent
+GateRoute handoff, GateRoute tunnel-DNS rebuilding on a system VPN toggle, and independent
 references for favorite operations and prepared drafts. It does not extend the
 earlier implementation snapshot's results to other intervening changes.
 

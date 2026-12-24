@@ -63,7 +63,7 @@ Final command results are recorded below. Earlier failures
 included incomplete locale catalogues, an out-of-date failure-code cardinality
 fixture, sandbox/SDK-path tool failures and missing Windows plugin symlinks; these are not counted as passes.
 
-| Gate | Command | Final result |
+| GateRoute | Command | Final result |
 | --- | --- | --- |
 | Rust formatting | `cargo fmt --all --check` | passed |
 | Linux Rust static | `cargo clippy --workspace --all-targets --locked -- -D warnings` | passed |

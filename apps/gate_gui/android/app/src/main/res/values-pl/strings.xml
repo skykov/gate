@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="vpn_channel_name">Usługa sieciowa Gate</string>
+    <string name="vpn_channel_name">Usługa sieciowa GateRoute</string>
     <string name="vpn_channel_description">Trwały stan aktywnej sieci VPN Gate lub lokalnego proxy</string>
     <string name="vpn_notif_disconnect">Rozłącz</string>
     <string name="vpn_notif_preparing">Przygotowywanie bezpiecznego tunelu</string>
@@ -8,11 +8,11 @@
     <string name="vpn_notif_connecting_h2">Łączenie przez HTTP/2</string>
     <string name="vpn_notif_connected">Połączono</string>
     <string name="vpn_notif_connected_via">Połączono przez %1$s</string>
-    <string name="vpn_notif_degraded">Połączono, ale część dostępu do Internetu jest ograniczona. Otwórz Gate, aby zobaczyć szczegóły.</string>
+    <string name="vpn_notif_degraded">Połączono, ale część dostępu do Internetu jest ograniczona. Otwórz GateRoute, aby zobaczyć szczegóły.</string>
     <string name="vpn_notif_reconnecting">Bezpieczne ponowne łączenie</string>
     <string name="vpn_notif_error">Usługa sieciowa zatrzymana po błędzie</string>
     <string name="vpn_notif_disconnecting">Rozłączanie</string>
-    <string name="vpn_notif_idle">Gate VPN</string>
+    <string name="vpn_notif_idle">GateRoute VPN</string>
     <string name="vpn_notif_invalid_profile">Nieprawidłowy profil VPN</string>
     <string name="vpn_notif_invalid_network_profile">Nieprawidłowy profil sieci</string>
     <string name="vpn_notif_recovery_unavailable">Odzyskiwanie VPN niedostępne</string>
@@ -23,13 +23,13 @@
     <string name="tile_disconnecting">Rozłączanie</string>
     <string name="tile_checking">Sprawdzanie</string>
     <string name="tile_working">W toku</string>
-    <string name="tile_open_app">Otwórz Gate</string>
-    <string name="tile_profile_required">Otwórz Gate i połącz się raz przed użyciem skrótu.</string>
-    <string name="tile_identity_required">Otwórz Gate i skonfiguruj bieżące konto WARP.</string>
-    <string name="tile_vpn_permission_required">Otwórz Gate, aby udzielić uprawnienia VPN Androida.</string>
-    <string name="tile_proxy_only">Aktywne jest tylko lokalne proxy. Otwórz Proxy w Gate i włącz VPN.</string>
+    <string name="tile_open_app">Otwórz GateRoute</string>
+    <string name="tile_profile_required">Otwórz GateRoute i połącz się raz przed użyciem skrótu.</string>
+    <string name="tile_identity_required">Otwórz GateRoute i skonfiguruj bieżące konto WARP.</string>
+    <string name="tile_vpn_permission_required">Otwórz GateRoute, aby udzielić uprawnienia VPN Androida.</string>
+    <string name="tile_proxy_only">Aktywne jest tylko lokalne proxy. Otwórz Proxy w GateRoute i włącz VPN.</string>
     <string name="shortcut_connect">Połącz</string>
     <string name="shortcut_disconnect">Rozłącz</string>
     <string name="shortcut_profiles">Zarządzaj kontami</string>
-    <string name="vpn_notif_ip_unavailable">Połączono, ale %1$s jest niedostępny. Otwórz Gate, aby zobaczyć szczegóły.</string>
+    <string name="vpn_notif_ip_unavailable">Połączono, ale %1$s jest niedostępny. Otwórz GateRoute, aby zobaczyć szczegóły.</string>
 </resources>

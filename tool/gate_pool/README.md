@@ -44,6 +44,11 @@ before being published, because a busy node is not a broken node. Results land
 in `/var/lib/gate-pool/vpn-probes.json` and reach the pool on the next
 `pool_sync.py` run.
 
+The probe service creates all four namespaces in `ExecStartPre` before every
+run. `ip netns` and the veth pairs are not persistent across a host reboot, so
+the unit must stay responsible for rebuilding them; running
+`setup_probe_ns.sh` by hand is only a one-off repair.
+
 A pass covers up to `MAX_SWEEP` (200) listed nodes, least recently probed first,
 split round-robin across the namespaces that exist (up to four). The client
 shows a remote check as fresh for fifteen minutes, so the pass is sized to finish

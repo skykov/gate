@@ -186,7 +186,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
         result(nil)
         NSApp.terminate(nil)
       } catch {
-        result(FlutterError(code: "MACOS_SERVICE_RELAUNCH_FAILED", message: text("Could not reopen Gate."), details: nil))
+        result(FlutterError(code: "MACOS_SERVICE_RELAUNCH_FAILED", message: text("Could not reopen GateRoute."), details: nil))
       }
     case "getWindowVisibility": result(visible)
     case "platformPreferences":
@@ -206,7 +206,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
         let bundle = Bundle.main.bundleURL.resolvingSymlinksInPath()
         let volume = try? bundle.resourceValues(forKeys: [.volumeIsReadOnlyKey])
         if bundle.path.hasPrefix("/Volumes/") || volume?.volumeIsReadOnly != false {
-          result(FlutterError(code:"MACOS_INSTALL_REQUIRED",message:text("Drag Gate to Applications and open that copy before enabling login startup."),details:nil))
+          result(FlutterError(code:"MACOS_INSTALL_REQUIRED",message:text("Drag GateRoute to Applications and open that copy before enabling login startup."),details:nil))
           return
         }
       }
@@ -214,7 +214,7 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
         if enabled && SMAppService.mainApp.status != .enabled { try SMAppService.mainApp.register() }
         else if !enabled && SMAppService.mainApp.status != .notRegistered { try SMAppService.mainApp.unregister() }
         if enabled && SMAppService.mainApp.status == .requiresApproval {
-          result(FlutterError(code: "MACOS_LOGIN_APPROVAL_REQUIRED", message: text("Approve Gate in Login Items, then retry."), details: nil))
+          result(FlutterError(code: "MACOS_LOGIN_APPROVAL_REQUIRED", message: text("Approve GateRoute in Login Items, then retry."), details: nil))
         } else { result(nil) }
       } catch {
         result(FlutterError(code: "MACOS_LOGIN_ITEM_FAILED", message: text("macOS could not change the login item. Retry in System Settings."), details: nil))
@@ -332,14 +332,14 @@ final class DesktopIntegration: NSObject, NSWindowDelegate, UNUserNotificationCe
 
   private func installStatusItem() {
     statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
-    statusItem?.button?.setAccessibilityLabel("Gate")
+    statusItem?.button?.setAccessibilityLabel("GateRoute")
     updateStatusItem()
   }
 
   private func updateStatusItem() {
     guard let statusItem else { return }
     statusItem.button?.image = tray.menuBarImage
-    statusItem.button?.toolTip = "Gate — \(tray.status)"
+    statusItem.button?.toolTip = "GateRoute — \(tray.status)"
     statusItem.button?.setAccessibilityValue(tray.status)
     let menu = NSMenu()
     menu.autoenablesItems = false

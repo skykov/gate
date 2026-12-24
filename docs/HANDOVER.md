@@ -1991,6 +1991,49 @@ apk 20,886,456 B; setup 21,319,949 B), and 1.0.58, 1.0.57, 1.0.56, 1.0.55,
 answered HTTP 200, and every backup from 1.0.33 through 1.0.60 (28 in total)
 remains under `/srv/gate-backups/`.
 
+## 1.0.91 - update install and exit cleanup races are closed
+
+- `clearAllData()` now refuses while a native installer is pending and shows
+  the reason in the clear-data panel. `installDownloadedUpdate()` refuses
+  while exit cleanup or data clearing is running. `downloadUpdate()` refuses
+  after exit cleanup starts, and `_disconnectForExit()` cancels an in-flight
+  update download, bumps the operation generation, and resets
+  `downloading`/`verifying` to `idle` while preserving a `ready` package.
+  Regression coverage: `apps/gate_gui/test/audit_cleanup_test.dart`,
+  `apps/gate_gui/test/clear_data_panel_test.dart`,
+  `tool/tests/test_gate_clear_install_feedback.py`, and
+  `tool/tests/test_gate_update_exit_race.py`. Code fixes are in
+  `da678c0`; the verified CI receipt is in `986b865`.
+- All 21 locale catalogues gained the `SYSTEM_PROXY_APPLY_FAILED` copy with a
+  generic fallback. The version commit is `412eb6b`, bumped to 1.0.91.
+- Release: full build run
+  [51368937238](https://github.com/skykov/gate/actions/runs/51368937238) on
+  `main` @ `412eb6b` passed (Regression checks, Windows x64, Android
+  arm64-v8a, Collect artefacts; Render README artwork skipped). Artifacts:
+  zip 30,038,333 B
+  `a55864383f392aef207c749f8e53c772738df336e2943279aa08a17f7d694448`,
+  setup 21,366,211 B
+  `ae17a86963c396a6b10ad68b56e55206be693a5ad0a1c659af2a8f92c9a8f128`,
+  apk 20,984,808 B
+  `2c7cf18d0380fe71e8d14c94880dee81bf290a2f26c25fb54fc86c81b3d86dda`,
+  latest.json 792 B
+  `7237c4f269111f84732f4506dcde127e440240fbf46df76937bc15e503e0c805`,
+  notes 3,386 B
+  `d4817ac52456a449c567cf26a2a5360748c571293324eb002bb731cd3d4d1b35`.
+  GitHub release 494859565 (`v1.0.91`) in `skykov/gate-dist`. Deployed from
+  `/tmp/gate-final-51368937238` with backup
+  `/srv/gate-backups/gate-1.0.91-before-51368937238`. Public read-back
+  (`_release/gate-1.0.91/public-verification.txt`, 144 lines): manifest
+  1.0.91 with 2 artifacts, zip and apk HTTP 200 with server-side sha matched
+  the host, notes `/notes/1.0.91/` 3,386 B, old releases 1.0.46–1.0.90 and
+  anchors 1.0.45/1.0.36/1.0.10 answered, pool/geo/systemd checks passed.
+- Run 51374969805 (branch `build/1.0.91-20261223`, same commit) finished
+  later with Android and Collect artefacts skipped; it produced no release
+  assets and is not a release source. Two partial veth workarounds for the
+  probe namespace issue were replaced on 2026-12-23 by persistent
+  `ExecStartPre` recreation in `tool/gate_pool/gate-pool-probe.service`
+  (deployed; source commit pending at the time of writing).
+
 ## 1.0.90 - the diagnostic bundle path copies in one tap
 
 - The diagnostics export panel showed the bundle path in a read-only

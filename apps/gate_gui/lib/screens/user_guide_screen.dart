@@ -51,7 +51,7 @@ class _UserGuideScreenState extends State<UserGuideScreen> {
       backLabel: widget.controller.strings.get('back'),
       subtitle:
           RemoteContent.instance.string('guide.subtitle') ??
-          'Gate 全部功能的操作说明与排障思路',
+          'GateRoute 全部功能的操作说明与排障思路',
       contentWidth: _guideWidth,
       child: PanelStack(
         spacing: GateSpace.xl,
@@ -351,14 +351,14 @@ class _Section {
 }
 
 const List<_Section> _kUserGuide = <_Section>[
-  _Section('一、Gate 是什么', <_Block>[
+  _Section('一、GateRoute 是什么', <_Block>[
     _Para(
-      'Gate 把几种网络出口统一到同一个界面：Cloudflare WARP（MASQUE 隧道）、WireGuard 直连，'
+      'GateRoute 把几种网络出口统一到同一个界面：Cloudflare WARP（MASQUE 隧道）、WireGuard 直连，'
       '以及套在隧道之外的外部节点（链式出口，例如 VPN Gate 提供的 OpenVPN 节点）。',
     ),
     _Para(
       'VPN Gate 列表里的评分、广告 ping 和 VPN 验证结果来自定时同步的远端镜像，'
-      '它们记录的是镜像探测时的状态，不等于你当前网络的实时结果。Gate 会把来源和具体时间显示出来，'
+      '它们记录的是镜像探测时的状态，不等于你当前网络的实时结果。GateRoute 会把来源和具体时间显示出来，'
       '超过 15 分钟的远端验证会标为待复测；你可以另外发起本设备 TCP 端口检测。',
     ),
     _Steps(<String>[
@@ -367,7 +367,7 @@ const List<_Section> _kUserGuide = <_Section>[
       '想换出口节点：「本机代理 → 链式代理」。想换接入点或参数：「配置 → 场景」。',
       '连上后观察首页的连接时长和流量；觉得慢就去「设置 → 网络质量」，它会指出是哪一段慢。',
     ]),
-    _Note('Gate 不会自动登录任何第三方账号，也不会把你悄悄接进别人的代理。凭据只在本机加密保存。'),
+    _Note('GateRoute 不会自动登录任何第三方账号，也不会把你悄悄接进别人的代理。凭据只在本机加密保存。'),
   ]),
   _Section('二、首页怎么看', <_Block>[
     _Terms(<(String, String)>[
@@ -396,7 +396,7 @@ const List<_Section> _kUserGuide = <_Section>[
   ]),
   _Section('四、WARP 账号', <_Block>[
     _Para(
-      'Gate 支持三种账号：个人版（免费，可用端点有限）、WARP+ 订阅版（更多端点、更高优先级）、'
+      'GateRoute 支持三种账号：个人版（免费，可用端点有限）、WARP+ 订阅版（更多端点、更高优先级）、'
       'Zero Trust 团队版（需要组织名，走团队策略）。账号菜单里有刷新、重新登录和移除。',
     ),
     _Bullets(<String>[
@@ -426,12 +426,12 @@ const List<_Section> _kUserGuide = <_Section>[
   _Section('六、VPN Gate 节点', <_Block>[
     _Para(
       'VPN Gate 是日本筑波大学运营的公共 VPN 中继项目，任何人都能拿到一份公开的节点列表。'
-      'Gate 的列表来自一份定时同步的镜像，字段包括评分、对端 ping、广告带宽、当前会话数、国家。',
+      'GateRoute 的列表来自一份定时同步的镜像，字段包括评分、对端 ping、广告带宽、当前会话数、国家。',
     ),
     _Steps(<String>[
       '在 VPN Gate 页先筛选国家，或直接按评分排序。',
       '先看来源时间：镜像的 VPN 验证超过 15 分钟会标为待复测，不会继续显示为当前成功。',
-      '对支持 TCP 且公布真实端口的节点点「即时检测」，Gate 会从本设备当前网络路径发起 TCP 握手，记录端口可达性和耗时。',
+      '对支持 TCP 且公布真实端口的节点点「即时检测」，GateRoute 会从本设备当前网络路径发起 TCP 握手，记录端口可达性和耗时。',
       '「检测本页 TCP」最多检测 50 个目标，同时进行 4 个连接，每个最多等待 3 秒。结果满 1 分钟提示待重测。',
       'TCP 端口可达只说明当前网络能连到该端口，不等于完整 VPN 隧道已经验证；真正连接仍以实际握手为准。',
       '选中节点，再点底部「应用修改」保存并按需重连。',
@@ -457,7 +457,7 @@ const List<_Section> _kUserGuide = <_Section>[
     _Para('导入的 OpenVPN 配置如果对端没有应答，连接会在握手阶段失败。即时 TCP 检测只帮助判断端口是否可达，完整可用性以 OpenVPN 握手为准。'),
   ]),
   _Section('八、本地代理', <_Block>[
-    _Para('「本机代理」页可以让 Gate 在本地开一个 SOCKS5 / HTTP 代理，把其它程序的流量也导进隧道。'),
+    _Para('「本机代理」页可以让 GateRoute 在本地开一个 SOCKS5 / HTTP 代理，把其它程序的流量也导进隧道。'),
     _Bullets(<String>[
       '只听本机：默认监听回环地址，别的设备连不进来。',
       '局域网访问：打开后同一网络下的设备也能用，建议同时设置用户名和密码。',
@@ -493,7 +493,7 @@ const List<_Section> _kUserGuide = <_Section>[
       ('深度检查', '会真的发测试流量，最长 15 秒，随时可以取消，不会修改你的连接设置。'),
       ('能力缺失', '引擎版本不支持时提示更新，此时仍可正常连接和断开。'),
     ]),
-    _Para('分数低先看是不是链式出口的节点不行：换一个节点重测，如果立刻恢复，问题在节点而不在 Gate。'),
+    _Para('分数低先看是不是链式出口的节点不行：换一个节点重测，如果立刻恢复，问题在节点而不在 GateRoute。'),
   ]),
   _Section('十二、诊断', <_Block>[
     _Para('诊断页把连接链路的每一段拆开检查：系统权限、后台服务、隧道握手、DNS、路由。'),
@@ -505,14 +505,14 @@ const List<_Section> _kUserGuide = <_Section>[
     ]),
   ]),
   _Section('十三、更新', <_Block>[
-    _Para('「设置 → 检查更新」先从 Gate 的更新服务器读取 latest.json，安装包本体存放在 GitHub 的 gate-dist 发布页。latest.json 列出各平台的安装包地址、大小和 SHA-256。'),
+    _Para('「设置 → 检查更新」先从 GateRoute 的更新服务器读取 latest.json，安装包本体存放在 GitHub 的 gate-dist 发布页。latest.json 列出各平台的安装包地址、大小和 SHA-256。'),
     _Steps(<String>[
       '点检查更新，拿到新版本号和发布说明。',
       '下载时校验文件大小与 SHA-256，两者不一致就丢弃。',
       'Windows 版替换安装目录下的文件后自动重启；Android 版会直接拉起系统安装器。',
       '更新失败时先看是不是网络问题，再确认安装器有没有被杀毒软件拦下。',
     ]),
-    _Note('Gate 只信任自己服务器返回的地址和摘要，不会从任意来源拉安装包。'),
+    _Note('GateRoute 只信任自己服务器返回的地址和摘要，不会从任意来源拉安装包。'),
   ]),
   _Section('十四、常见问题', <_Block>[
     _Terms(<(String, String)>[
@@ -522,7 +522,7 @@ const List<_Section> _kUserGuide = <_Section>[
       ('Kill Switch 打不开', '需要系统 TUN 权限。Windows 装后台服务，Android 授予 VPN 权限。'),
       ('错误提示「设置未确认」', '按页面上的「刷新状态」，它只重读不重存。'),
       ('订阅拉取失败', '订阅地址必须是 HTTPS 直链；内容不合规、超时、超过 512 KiB 各有不同提示。'),
-      ('手机后台被清掉', '在系统设置里允许 Gate 常驻，并打开常驻通知，否则系统会回收 VPN 进程。'),
+      ('手机后台被清掉', '在系统设置里允许 GateRoute 常驻，并打开常驻通知，否则系统会回收 VPN 进程。'),
       ('更新装不上', 'Android 需要允许安装未知来源；Windows 确认安装目录可写、没有被安全软件锁住。'),
       ('时间不对连不上', '系统时间偏差过大会让 TLS 证书校验失败，先把时间同步好。'),
     ]),
@@ -532,7 +532,7 @@ const List<_Section> _kUserGuide = <_Section>[
       '凭据保存在本机：Windows 用系统凭据存储，macOS 用钥匙串，Linux 用 Secret Service。',
       '「关于 → 清除全部数据」会断开连接，并永久删除账号、登录信息、设置、缓存和诊断记录，无法撤销。',
       '诊断包导出前会脱敏端点与路径，但发出去之前仍建议自己看一眼。',
-      'Gate 不做遥测，不上传使用统计。',
+      'GateRoute 不做遥测，不上传使用统计。',
     ]),
     _Note('清除全部数据之后，需要重新走一遍首次设置才能连接。', warn: true),
   ]),

@@ -835,7 +835,7 @@ class MainActivity : FlutterFragmentActivity() {
                 request,
                 result,
                 "UPDATE_INSTALL_PERMISSION_DENIED",
-                "Permission to install updates from Gate was not granted.",
+                "Permission to install updates from GateRoute was not granted.",
                 null,
             )
             return
@@ -1238,7 +1238,7 @@ class MainActivity : FlutterFragmentActivity() {
                         runOnUiThread {
                             result.error(
                                 "BACKUP_INVALID",
-                                "The selected file is not a valid Gate backup.",
+                                "The selected file is not a valid GateRoute backup.",
                                 null,
                             )
                         }
@@ -1342,7 +1342,7 @@ class MainActivity : FlutterFragmentActivity() {
                         runOnUiThread {
                             result.error(
                                 "BACKUP_INVALID",
-                                "The selected file is not a valid Gate backup.",
+                                "The selected file is not a valid GateRoute backup.",
                                 null,
                             )
                         }
@@ -1357,7 +1357,7 @@ class MainActivity : FlutterFragmentActivity() {
                     }
                 } catch (_: BackupInvalidException) {
                     runOnUiThread {
-                        result.error("BACKUP_INVALID", "The selected file is not a valid Gate backup.", null)
+                        result.error("BACKUP_INVALID", "The selected file is not a valid GateRoute backup.", null)
                     }
                 } catch (error: Exception) {
                     runOnUiThread {

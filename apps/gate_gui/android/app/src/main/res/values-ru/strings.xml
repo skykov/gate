@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="vpn_channel_name">Сетевая служба Gate</string>
+    <string name="vpn_channel_name">Сетевая служба GateRoute</string>
     <string name="vpn_channel_description">Постоянное состояние активного VPN Gate или локального прокси</string>
     <string name="vpn_notif_disconnect">Отключить</string>
     <string name="vpn_notif_preparing">Подготовка защищённого туннеля</string>
@@ -8,11 +8,11 @@
     <string name="vpn_notif_connecting_h2">Подключение по HTTP/2</string>
     <string name="vpn_notif_connected">Подключено</string>
     <string name="vpn_notif_connected_via">Подключено через %1$s</string>
-    <string name="vpn_notif_degraded">Подключено, но доступ к части Интернета ограничен. Откройте Gate для подробностей.</string>
+    <string name="vpn_notif_degraded">Подключено, но доступ к части Интернета ограничен. Откройте GateRoute для подробностей.</string>
     <string name="vpn_notif_reconnecting">Безопасное повторное подключение</string>
     <string name="vpn_notif_error">Сетевая служба остановлена после ошибки</string>
     <string name="vpn_notif_disconnecting">Отключение</string>
-    <string name="vpn_notif_idle">Gate VPN</string>
+    <string name="vpn_notif_idle">GateRoute VPN</string>
     <string name="vpn_notif_invalid_profile">Недействительный профиль VPN</string>
     <string name="vpn_notif_invalid_network_profile">Недействительный сетевой профиль</string>
     <string name="vpn_notif_recovery_unavailable">Восстановление VPN недоступно</string>
@@ -23,13 +23,13 @@
     <string name="tile_disconnecting">Отключение</string>
     <string name="tile_checking">Проверка</string>
     <string name="tile_working">Выполняется</string>
-    <string name="tile_open_app">Открыть Gate</string>
-    <string name="tile_profile_required">Откройте Gate и подключитесь один раз перед использованием ярлыка.</string>
-    <string name="tile_identity_required">Откройте Gate и настройте текущий аккаунт WARP.</string>
-    <string name="tile_vpn_permission_required">Откройте Gate, чтобы выдать разрешение Android VPN.</string>
-    <string name="tile_proxy_only">Включён только локальный прокси. Откройте Прокси в Gate и включите VPN.</string>
+    <string name="tile_open_app">Открыть GateRoute</string>
+    <string name="tile_profile_required">Откройте GateRoute и подключитесь один раз перед использованием ярлыка.</string>
+    <string name="tile_identity_required">Откройте GateRoute и настройте текущий аккаунт WARP.</string>
+    <string name="tile_vpn_permission_required">Откройте GateRoute, чтобы выдать разрешение Android VPN.</string>
+    <string name="tile_proxy_only">Включён только локальный прокси. Откройте Прокси в GateRoute и включите VPN.</string>
     <string name="shortcut_connect">Подключить</string>
     <string name="shortcut_disconnect">Отключить</string>
     <string name="shortcut_profiles">Управление аккаунтами</string>
-    <string name="vpn_notif_ip_unavailable">Подключено, но %1$s недоступен. Откройте Gate для подробностей.</string>
+    <string name="vpn_notif_ip_unavailable">Подключено, но %1$s недоступен. Откройте GateRoute для подробностей.</string>
 </resources>

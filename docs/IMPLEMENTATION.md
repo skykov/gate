@@ -1,4 +1,4 @@
-# Gate implementation progress
+# GateRoute implementation progress
 
 This checklist covers the source for Windows, macOS, Linux and Android / Android TV.
 The current release target is `v0.4.0` (building on stable `v0.3.5` and
@@ -223,7 +223,7 @@ the official Proton human-verification page. Desktop UI and engine remain unpriv
   local client session, with a 32-connection cap, 90-second expiry, and one safe
   bodyless retry after a stale keep-alive connection.
 - [x] Emit redacted proxy memory-tier and HTTP-pool counters into local diagnostics.
-- [ ] Gate `smoltcp` against the Go oracle performance and compatibility thresholds.
+- [ ] GateRoute `smoltcp` against the Go oracle performance and compatibility thresholds.
 - [x] Add jittered ten-minute H3 recovery probes after an H2 fallback and atomically retain only one active channel.
 
 ## Milestone 3 — platform slices
@@ -245,7 +245,7 @@ the official Proton human-verification page. Desktop UI and engine remain unpriv
   directory, a default-off current-user data purge choice, exact
   Wintun/signature validation, Agent service installation, and fatal
   uninstall/upgrade recovery sequencing.
-- [x] Remove crash-surviving Gate Wintun devices by journaled name/GUID/LUID,
+- [x] Remove crash-surviving GateRoute Wintun devices by journaled name/GUID/LUID,
   distinguish true uninstall from major upgrade, and delete only proven-clean
   machine recovery state before MSI removes the Agent binary.
 - [x] Signed x64-v2 and ARM64 update MSIs plus localized installer bundles,

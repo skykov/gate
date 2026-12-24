@@ -35,23 +35,24 @@
 
 [Setup]
 AppId={{6C1A9D74-2B85-4E31-9F0C-3A5D8E7B41C2}
-AppName=Gate
+AppName=GateRoute
 AppVersion={#AppVersion}
-AppVerName=Gate {#AppVersion}
-AppPublisher=Gate
+AppVerName=GateRoute {#AppVersion}
+AppPublisher=GateRoute
 AppPublisherURL=https://dl.903333.xyz/
 AppSupportURL=https://dl.903333.xyz/notes/{#AppVersion}
 AppUpdatesURL=https://dl.903333.xyz/notes/{#AppVersion}
-DefaultDirName={autopf}\Gate
-DefaultGroupName=Gate
+DefaultDirName={autopf}\GateRoute
+DefaultGroupName=GateRoute
 DisableProgramGroupPage=yes
 UsePreviousAppDir=yes
+UsePreviousTasks=yes
 AllowNoIcons=yes
 OutputDir={#OutputDir}
 OutputBaseFilename=Gate-Setup-{#AppVersion}-x64
 SetupIconFile={#IconFile}
 UninstallDisplayIcon={app}\Gate.exe
-UninstallDisplayName=Gate
+UninstallDisplayName=GateRoute
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -71,9 +72,15 @@ Name: "desktopicon"; Description: "Create a desktop shortcut"; GroupDescription:
 [Files]
 Source: "{#SourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+[InstallDelete]
+; 1.0.92 renames the product. Replace the shortcuts the previous installer
+; created, after UsePreviousTasks has restored the desktop-shortcut choice.
+Type: files; Name: "{autoprograms}\Gate.lnk"
+Type: files; Name: "{autodesktop}\Gate.lnk"
+
 [Icons]
-Name: "{autoprograms}\Gate"; Filename: "{app}\Gate.exe"; WorkingDir: "{app}"
-Name: "{autodesktop}\Gate"; Filename: "{app}\Gate.exe"; WorkingDir: "{app}"; Tasks: desktopicon
+Name: "{autoprograms}\GateRoute"; Filename: "{app}\Gate.exe"; WorkingDir: "{app}"
+Name: "{autodesktop}\GateRoute"; Filename: "{app}\Gate.exe"; WorkingDir: "{app}"; Tasks: desktopicon
 
 [Run]
 ; One elevation at install time, so the in-app updater can replace files in
@@ -84,10 +91,11 @@ Filename: "{sys}\icacls.exe"; Parameters: """{app}"" /grant *S-1-5-32-545:(OI)(C
 ; always registered that service; this Inno path never did, so a Setup install
 ; could never connect. Create it here with the same name, arguments and SDDL the
 ; MSI uses (packaging/windows/Gate.wxs, ServiceInstall GateAgentServiceInstall).
-Filename: "{sys}\sc.exe"; Parameters: "create GateAgent binPath= ""\""{app}\gate-agent.exe\"" {#AgentServiceArguments}"" start= demand DisplayName= ""Gate Agent"""; Flags: runhidden waituntilterminated; StatusMsg: "Registering the Gate Agent service..."
-Filename: "{sys}\sc.exe"; Parameters: "description GateAgent ""Least-privilege service for Gate network state."""; Flags: runhidden waituntilterminated
+Filename: "{sys}\sc.exe"; Parameters: "create GateAgent binPath= ""\""{app}\gate-agent.exe\"" {#AgentServiceArguments}"" start= demand DisplayName= ""GateRoute Agent"""; Flags: runhidden waituntilterminated; StatusMsg: "Registering the GateRoute Agent service..."
+Filename: "{sys}\sc.exe"; Parameters: "config GateAgent DisplayName= ""GateRoute Agent"""; Flags: runhidden waituntilterminated
+Filename: "{sys}\sc.exe"; Parameters: "description GateAgent ""Least-privilege service for GateRoute network state."""; Flags: runhidden waituntilterminated
 Filename: "{sys}\sc.exe"; Parameters: "sdset GateAgent D:P(A;;0xF01FF;;;SY)(A;;0xF01FF;;;BA)(A;;0x14;;;IU)"; Flags: runhidden waituntilterminated
-Filename: "{app}\Gate.exe"; Description: "Launch Gate"; Flags: nowait postinstall skipifsilent
+Filename: "{app}\Gate.exe"; Description: "Launch GateRoute"; Flags: nowait postinstall skipifsilent
 
 [UninstallRun]
 ; The service holds no state, but a leftover registration would point at a
@@ -190,7 +198,7 @@ begin
   // Accounts, settings and logs live outside the install directory. A reinstall
   // would adopt them and skip onboarding, so the uninstaller asks first.
   RemoveData := MsgBox(
-    'Also delete Gate''s saved accounts, settings and logs?' + #13#10#13#10 +
+    'Also delete GateRoute''s saved accounts, settings and logs?' + #13#10#13#10 +
     'Choose No to keep them for a future install.',
     mbConfirmation, MB_YESNO or MB_DEFBUTTON1);
   if RemoveData = IDYES then

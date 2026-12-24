@@ -204,8 +204,8 @@
       <ServiceInstall
         Id="GateAgentServiceInstall"
         Name="GateAgent"
-        DisplayName="Gate Agent"
-        Description="Least-privilege service for Gate network state."
+        DisplayName="GateRoute Agent"
+        Description="Least-privilege service for GateRoute network state."
         Arguments="--service --signer-sha256 $(SignerSha256)"
         Type="ownProcess"
         Start="demand"

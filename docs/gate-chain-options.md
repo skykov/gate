@@ -1,6 +1,6 @@
 # 链式出口可选来源
 
-本文回答一个问题：除了已经内置的几种出口，还有哪些「可以串在 Gate 后面」的代理/隧道能选，各自要什么条件。
+本文回答一个问题：除了已经内置的几种出口，还有哪些「可以串在 GateRoute 后面」的代理/隧道能选，各自要什么条件。
 
 结论先说：**能用的不少，但真正零门槛且值得放进选择列表的只有四个**（VPN Gate、Cloudflare WARP、Tor SOCKS5、VPNBook WireGuard/OpenVPN）。其余要么需要账号，要么稳定性不足以做成产品选项。
 
@@ -37,7 +37,7 @@
 ### 3. Tor SOCKS5（零协议工作量）
 
 - 协议：SOCKS5，本地 `127.0.0.1:9050`。
-- 接法：用户装 Tor Browser 或 `tor` 服务，Gate 的链式出口选 SOCKS5 填 `127.0.0.1:9050`。
+- 接法：用户装 Tor Browser 或 `tor` 服务，GateRoute 的链式出口选 SOCKS5 填 `127.0.0.1:9050`。
 - 优点：不需要任何新代码，纯粹是文档 + 一条预置项。
 - 缺点：Tor 出口普遍被目标站点拦截，速度慢；作为「最后一跳」体验差，作为「审计/研究」用途尚可。
 
@@ -50,9 +50,9 @@
 
 ### 5. Psiphon（本地 HTTP 代理）
 
-- 协议：客户端在本机开 HTTP 代理（常见 8080/8081），Gate 填 HTTP 代理即可。
+- 协议：客户端在本机开 HTTP 代理（常见 8080/8081），GateRoute 填 HTTP 代理即可。
 - 优点：抗封锁能力强，可作为「前置跳板」。
-- 缺点：需要用户先跑 Psiphon 客户端，链路是 应用 → Psiphon → 目标，Gate 只做串联。
+- 缺点：需要用户先跑 Psiphon 客户端，链路是 应用 → Psiphon → 目标，GateRoute 只做串联。
 
 ### 6. Proton VPN 免费档（已内置后端）
 
@@ -76,7 +76,7 @@
 `tool/check_chain_endpoints.py` 读一个候选清单（host/port/协议），做两件事：
 
 1. TCP 握手计时（判断端点是否活着）；
-2. 如果给了 `--proxy`，通过 Gate 本地代理发一次 HTTP `CONNECT`（或 SOCKS5 握手），确认链路真的能出网。
+2. 如果给了 `--proxy`，通过 GateRoute 本地代理发一次 HTTP `CONNECT`（或 SOCKS5 握手），确认链路真的能出网。
 
 用法：
 

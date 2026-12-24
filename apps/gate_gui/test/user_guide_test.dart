@@ -40,7 +40,7 @@ void main() {
     tester,
   ) async {
     await _open(tester, const Size(900, 1600));
-    final heading = tester.widget<Text>(find.text('一、Gate 是什么'));
+    final heading = tester.widget<Text>(find.text('一、GateRoute 是什么'));
     expect(heading.style?.fontSize, 19);
     expect(heading.style?.fontWeight, FontWeight.w600);
     expect(find.text('二、首页怎么看'), findsOneWidget);

@@ -14,9 +14,9 @@ const Map<String, String> kNlCatalog = <String, String>{
   'disable_quic': "QUIC uitschakelen",
   'disable_quic_managed': 'Automatisch beheerd door deze verbinding',
   'disable_quic_help':
-      "Blokkeert door Gate doorgestuurd verkeer op UDP-poort 443, vooral QUIC, zodat apps terugvallen op TCP. Direct verkeer en de eigen verbinding van Gate blijven ongemoeid. Werkt meteen.",
+      "Blokkeert door GateRoute doorgestuurd verkeer op UDP-poort 443, vooral QUIC, zodat apps terugvallen op TCP. Direct verkeer en de eigen verbinding van GateRoute blijven ongemoeid. Werkt meteen.",
   'disable_quic_unsupported':
-      'QUIC blokkeren is nu niet beschikbaar. Start Gate opnieuw; blijft het onbeschikbaar, controleer dan op updates bij Instellingen.',
+      'QUIC blokkeren is nu niet beschikbaar. Start GateRoute opnieuw; blijft het onbeschikbaar, controleer dan op updates bij Instellingen.',
   'technical_details': 'Technische details',
   'diag_skip_disconnected': 'Maak verbinding om deze controle uit te voeren.',
   'diag_skip_disabled': 'Deze functie is uitgeschakeld.',
@@ -24,8 +24,8 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_skip_traffic':
       'Gebruik de verbinding en voer deze controle opnieuw uit.',
   'diag_skip_deep': 'Kies de uitgebreide modus om deze controle uit te voeren.',
-  'app_loading': "Gate laden",
-  'app_name': 'Gate',
+  'app_loading': "GateRoute laden",
+  'app_name': 'GateRoute',
   'diag_fail_L4_SESSION_UNAVAILABLE': 'L4-sessie niet beschikbaar',
   'diag_fail_L4_PROTOCOL_ERROR': 'L4-protocolfout',
   'diag_fail_L4_CONNECT_REJECTED': 'L4 CONNECT geweigerd',
@@ -36,14 +36,14 @@ const Map<String, String> kNlCatalog = <String, String>{
   'window_maximize': 'Maximaliseren',
   'window_restore': 'Venster herstellen',
   'window_close': 'Sluiten',
-  'tray_open': 'Gate openen',
+  'tray_open': 'GateRoute openen',
   'tray_connect_profile': 'Huidig account verbinden',
   'tray_disconnect_profile': 'Huidig account verbreken',
   'tray_disconnect_exit': 'Verbreken en afsluiten',
   'notice_connection_interrupted':
-      'De verbinding is onderbroken. Gate probeert deze te herstellen.',
+      'De verbinding is onderbroken. GateRoute probeert deze te herstellen.',
   'notice_connection_failed':
-      'Gate kon de verbinding niet behouden. Open Gate voor details.',
+      'GateRoute kon de verbinding niet behouden. Open GateRoute voor details.',
   'notice_connection_restored': 'De verbinding is hersteld.',
   'notice_kill_switch_blocking':
       'Kill Switch blokkeert netwerkverkeer totdat de verbinding is hersteld of je de verbinding verbreekt.',
@@ -88,7 +88,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'not_available': 'Niet beschikbaar',
   'location_disconnected': 'Wachten op verbinding',
   'engine_unavailable':
-      'De verbindingsdienst kon niet starten. Sluit Gate volledig en open het opnieuw. Open Diagnostiek als het probleem blijft.',
+      'De verbindingsdienst kon niet starten. Sluit GateRoute volledig en open het opnieuw. Open Diagnostiek als het probleem blijft.',
   'dismiss': 'Sluiten',
   'new_profile': 'Account toevoegen',
   'profile_name': 'Accountnaam',
@@ -110,7 +110,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'zero_trust_open_login': 'Organisatieaanmelding openen',
   'zero_trust_browser_failed': 'De systeembrowser kon niet worden geopend.',
   'zero_trust_manual_callback':
-      'Ga na het aanmelden terug naar Gate. Wordt het resultaat niet automatisch ontvangen, kopieer dan de link op de aanmeldpagina die WARP opent en plak hem hieronder volledig.',
+      'Ga na het aanmelden terug naar GateRoute. Wordt het resultaat niet automatisch ontvangen, kopieer dan de link op de aanmeldpagina die WARP opent en plak hem hieronder volledig.',
   'zero_trust_callback_received':
       'Aanmelding ontvangen. Ga verder om het account in te stellen.',
   'zero_trust_callback': 'Terugkeerlink na aanmelden',
@@ -142,7 +142,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   "zero_trust_endpoint_risk_locked":
       "Bevestig de risico's voordat je deze adressen bewerkt.",
   "zero_trust_endpoint_unsupported":
-      "Werk Gate bij om Zero Trust-eindpunten te bewerken.",
+      "Werk GateRoute bij om Zero Trust-eindpunten te bewerken.",
   "zero_trust_reauth_endpoints":
       "Opnieuw aanmelden herstelt de geregistreerde eindpuntadressen en verwijdert je aangepaste adressen.",
   'experimental': 'Experimenteel',
@@ -160,7 +160,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'delete': 'Verwijderen',
   'delete_profile': 'Account verwijderen?',
   'delete_profile_body':
-      "Dit account en de WARP-aanmeldgegevens van dit apparaat verwijderen? Als er een licentiesleutel is gekoppeld, probeert Gate die ook te ontkoppelen.",
+      "Dit account en de WARP-aanmeldgegevens van dit apparaat verwijderen? Als er een licentiesleutel is gekoppeld, probeert GateRoute die ook te ontkoppelen.",
   'delete_zero_trust_profile_body':
       'Verwijdert het account en de aanmeldgegevens van dit apparaat. Vraag de beheerder ook het apparaat uit het Zero Trust-dashboard van de organisatie te verwijderen.',
   'license_not_applicable': 'Organisatieaccount · Experimenteel',
@@ -216,7 +216,7 @@ const Map<String, String> kNlCatalog = <String, String>{
       'Wachtwoord is ingesteld. Voer een nieuw wachtwoord in om het te vervangen.',
   'proxy_auth_clear': 'Wachtwoordbeveiliging verwijderen',
   'general': 'Algemeen',
-  'start_on_boot': 'Gate starten wanneer je je aanmeldt',
+  'start_on_boot': 'GateRoute starten wanneer je je aanmeldt',
   'close_to_tray': 'Het venster naar het systeemvak sluiten',
   'add_quick_settings_tile': 'Tegel Snelle instellingen toevoegen',
   'theme': 'Thema',
@@ -252,7 +252,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'update_available': 'Er is een nieuwere versie beschikbaar:',
   'already_latest': 'Deze installatie is al up-to-date.',
   'open_release': 'Releasepagina openen',
-  'update_startup_description': 'Controleer op updates wanneer Gate start.',
+  'update_startup_description': 'Controleer op updates wanneer GateRoute start.',
   'update_checking': 'Controleren op een update…',
   'update_downloading': 'Update downloaden…',
   'update_verifying': 'Updatepakket verifiëren…',
@@ -291,7 +291,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'endpoint_automatic_help':
       'Kies het snelste beschikbare eindpunt voor dit account. Adreswijzigingen worden alleen in de modus Aangepast opgeslagen.',
   'endpoint_custom_help': 'Gebruik de onderstaande IPv4- en IPv6-adressen.',
-  'endpoint_unsupported': 'Werk Gate bij voor automatische eindpuntselectie.',
+  'endpoint_unsupported': 'Werk GateRoute bij voor automatische eindpuntselectie.',
   'endpoint_ipv4': 'Eindpunt IPv4',
   'endpoint_ipv6': 'Eindpunt IPv6',
   'sni': 'SNI',
@@ -319,9 +319,9 @@ const Map<String, String> kNlCatalog = <String, String>{
   'kill_switch_help_android':
       'Blokkeert verkeer bij verbinden, opnieuw verbinden of storingen. Alleen zolang de VPN-dienst draait.',
   'start_on_boot_android':
-      'Start Gate nadat het apparaat opnieuw is opgestart. Zet ook “Het huidige account bij het starten automatisch verbinden” aan om automatisch te verbinden.',
+      'Start GateRoute nadat het apparaat opnieuw is opgestart. Zet ook “Het huidige account bij het starten automatisch verbinden” aan om automatisch te verbinden.',
   'add_quick_settings_tile_help':
-      'Voeg de Gate-tegel toe op Android 13 of later. Op oudere versies voeg je deze handmatig toe via Snelle instellingen.',
+      'Voeg de GateRoute-tegel toe op Android 13 of later. Op oudere versies voeg je deze handmatig toe via Snelle instellingen.',
   'always_on_vpn': 'Instellingen voor “Always-on VPN” openen',
   'always_on_vpn_help':
       'Schakel “Always-on VPN” en “Verbindingen zonder VPN blokkeren” in voor lekbescherming nadat de app is beëindigd.',
@@ -340,7 +340,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'per_app_bypass_help':
       'Aangevinkte apps maken rechtstreeks verbinding, zonder VPN. Alle andere apps, ook nieuw geïnstalleerde, gebruiken de VPN.',
   'per_app_bypass_scope':
-      'Uitgesloten apps gaan niet via Gate, dus de DNS, advertentieblokkering en routeringsregels van Gate gelden niet voor ze.',
+      'Uitgesloten apps gaan niet via GateRoute, dus de DNS, advertentieblokkering en routeringsregels van GateRoute gelden niet voor ze.',
   'per_app_bypass_lockdown_help':
       'Als “Always-on VPN” en “Verbindingen zonder VPN blokkeren” zijn ingeschakeld, worden uitgesloten apps geblokkeerd in plaats van rechtstreeks verbonden.',
   'per_app_search': 'Apps zoeken',
@@ -369,7 +369,7 @@ const Map<String, String> kNlCatalog = <String, String>{
       'Controleer verbindingsproblemen, exporteer logboeken en beheer lokale gegevens.',
   'engine_status': 'Verbindingsinformatie',
   'version': 'Versie',
-  'app_version': 'Gate 1.0.91',
+  'app_version': 'GateRoute 1.0.92',
   'logs': 'Lokale logboeken',
   'export_diagnostics': 'Diagnostisch pakket exporteren',
   'diagnostics_saved': 'Diagnostisch pakket opgeslagen in',
@@ -379,21 +379,21 @@ const Map<String, String> kNlCatalog = <String, String>{
   'clear_all_data_help':
       'Verbreekt de verbinding en verwijdert alle accounts, WARP-aanmeldgegevens, instellingen, caches en diagnostische gegevens definitief van dit apparaat.',
   'clear_all_data_confirm':
-      'Dit kan niet ongedaan worden gemaakt. Gate verbreekt de verbinding, verwijdert alle accounts en aanmeldgegevens en keert terug naar de eerste installatie.',
-  'clear_all_data_complete': 'Alle lokale Gate-gegevens zijn gewist.',
+      'Dit kan niet ongedaan worden gemaakt. GateRoute verbreekt de verbinding, verwijdert alle accounts en aanmeldgegevens en keert terug naar de eerste installatie.',
+  'clear_all_data_complete': 'Alle lokale GateRoute-gegevens zijn gewist.',
   'unofficial':
       'Onofficiële client die compatibel is met de diensten van Cloudflare® WARP®. Niet gelieerd aan, gesponsord door of goedgekeurd door Cloudflare, Inc.',
   'trademark_attribution':
       'Cloudflare en WARP zijn handelsmerken en/of geregistreerde handelsmerken van Cloudflare, Inc. in de Verenigde Staten en andere rechtsgebieden.',
-  'welcome_title': 'Welkom bij Gate',
+  'welcome_title': 'Welkom bij GateRoute',
   'setup_progress': 'Instelstap {current} van {total}',
   'get_started': 'Aan de slag',
   'permissions_title': 'Systeemmachtigingen',
   'permissions_body':
-      'Gate heeft toestemming nodig om appverkeer door de VPN te sturen. Afhankelijk van de modus stelt het ook DNS, netwerkroutes, firewallbeveiliging of de systeemproxy in.',
+      'GateRoute heeft toestemming nodig om appverkeer door de VPN te sturen. Afhankelijk van de modus stelt het ook DNS, netwerkroutes, firewallbeveiliging of de systeemproxy in.',
   'terms_title': 'Cloudflare-voorwaarden',
   'terms_body':
-      'Gate is een onafhankelijke client. Voor het gebruik van persoonlijke WARP of de experimentele Zero Trust-registratie gelden nog steeds de voorwaarden en het privacybeleid van Cloudflare.',
+      'GateRoute is een onafhankelijke client. Voor het gebruik van persoonlijke WARP of de experimentele Zero Trust-registratie gelden nog steeds de voorwaarden en het privacybeleid van Cloudflare.',
   'terms_accept': 'Ik begrijp deze voorwaarden en ga ermee akkoord.',
   'identity_title': 'Persoonlijk WARP-account instellen',
   'register_new': 'Gratis WARP-account maken',
@@ -417,7 +417,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'bypass_targets_hint':
       'Eén CIDR, IP of domein per regel. Inclusief alle subdomeinen. Apps met eigen versleutelde DNS worden alleen op IP herkend.',
   'bypass_unsupported':
-      'Deze versie van Gate ondersteunt geen eigen omzeilingsdoelen. Controleer op updates bij Instellingen.',
+      'Deze versie van GateRoute ondersteunt geen eigen omzeilingsdoelen. Controleer op updates bij Instellingen.',
   'bypass_limit': 'Maximaal 256 adresregels en 256 domeinen.',
   'routing_limit':
       'Maximaal 4096 adresregels en 4096 domeinen, met in totaal maximaal 384 KB regeltekst.',
@@ -426,7 +426,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'bypass_line_error': 'Regel {line}: {reason}',
   'bypass_summary': '{countries} regio’s · {targets} eigen doelen',
   'geo_direct_help':
-      'Verkeer voor deze landen of regio’s omzeilt Gate VPN/TUN en de lokale HTTP- en SOCKS5-proxy’s. De DNS-aanbieder van je huidige netwerk kan de opgevraagde domeinen zien. Apps met versleutelde DNS worden alleen op IP-adres ingedeeld.',
+      'Verkeer voor deze landen of regio’s omzeilt GateRoute VPN/TUN en de lokale HTTP- en SOCKS5-proxy’s. De DNS-aanbieder van je huidige netwerk kan de opgevraagde domeinen zien. Apps met versleutelde DNS worden alleen op IP-adres ingedeeld.',
   'geo_update_all': 'Geografische gegevens bijwerken',
   'geo_last_updated': 'Laatste geslaagde update: {current}',
   'geo_never_updated': 'Nog niet bijgewerkt',
@@ -556,53 +556,53 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_check_tunnel_ipv6_egress': 'IPv6-uitgang',
   'diag_check_protection_kill_switch': 'Kill Switch-status',
   'diag_check_protection_dns_path': 'DNS-pad',
-  'diag_check_protection_route_ownership': 'Netwerkroutes beheerd door Gate',
+  'diag_check_protection_route_ownership': 'Netwerkroutes beheerd door GateRoute',
   'diag_check_protection_recovery_journal': 'Hersteljournaal',
   'diag_fail_ENGINE_BINARY_MISSING': 'Het verbindingsprogramma ontbreekt',
   'diag_fail_ENGINE_START_FAILED': 'Het verbindingsprogramma kon niet starten',
   'diag_fail_ENGINE_START_TIMEOUT': 'Het starten van het verbindingsprogramma is verlopen',
-  'diag_fail_ENGINE_REQUEST_TIMEOUT': 'De dienst van Gate antwoordde niet op tijd',
+  'diag_fail_ENGINE_REQUEST_TIMEOUT': 'De dienst van GateRoute antwoordde niet op tijd',
   'diag_fail_ENGINE_REQUEST_CANCELLED': 'Het verzoek is geannuleerd',
-  'diag_fail_ENGINE_CLOSED': 'De verbinding met de dienst van Gate is gesloten',
-  'diag_fail_ENGINE_IPC_UNAVAILABLE': 'Gate kon zijn eigen dienst niet bereiken',
-  'diag_fix_check_engine_files': 'Controleer of antivirus de programma\'s van Gate in quarantaine heeft gezet. Heb je net een archief uitgepakt, download dan het volledige pakket opnieuw en installeer het over de bestaande map.',
-      'diag_fail_CHAIN_FILE_UNAVAILABLE': 'Gate kan dat chainprofielbestand niet lezen',
+  'diag_fail_ENGINE_CLOSED': 'De verbinding met de dienst van GateRoute is gesloten',
+  'diag_fail_ENGINE_IPC_UNAVAILABLE': 'GateRoute kon zijn eigen dienst niet bereiken',
+  'diag_fix_check_engine_files': 'Controleer of antivirus de programma\'s van GateRoute in quarantaine heeft gezet. Heb je net een archief uitgepakt, download dan het volledige pakket opnieuw en installeer het over de bestaande map.',
+      'diag_fail_CHAIN_FILE_UNAVAILABLE': 'GateRoute kan dat chainprofielbestand niet lezen',
   'diag_fail_CHAIN_FILE_BUSY': 'Dat chainprofielbestand is in gebruik door een ander programma',
   'diag_fail_CHAIN_FILE_TOO_LARGE': 'Dat chainprofielbestand is te groot',
-  'diag_fail_CHAIN_FILE_COUNT_LIMIT': 'Het bestand bevat meer chainprofielen dan Gate accepteert',
+  'diag_fail_CHAIN_FILE_COUNT_LIMIT': 'Het bestand bevat meer chainprofielen dan GateRoute accepteert',
   'diag_fail_CHAIN_FILE_ENCODING_INVALID': 'Dat bestand is geen geldige UTF-8-tekst',
-  'diag_fail_UPDATE_STORAGE_UNAVAILABLE': 'Gate kan de update hier niet opslaan',
+  'diag_fail_UPDATE_STORAGE_UNAVAILABLE': 'GateRoute kan de update hier niet opslaan',
   'diag_fail_UPDATE_PACKAGE_INVALID': 'Het updatebestand is onvolledig of beschadigd',
-  'diag_fail_UPDATE_HELPER_UNAVAILABLE': 'De updatehelper van Gate ontbreekt',
+  'diag_fail_UPDATE_HELPER_UNAVAILABLE': 'De updatehelper van GateRoute ontbreekt',
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'Deze installatie kan zichzelf niet bijwerken',
-  'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate kon het updateprogramma niet starten',
+  'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'GateRoute kon het updateprogramma niet starten',
   'diag_fail_UPDATE_INSTALL_SESSION_FAILED': 'Android kon de update-installatie niet voorbereiden',
   'diag_fail_UPDATE_INSTALL_PERMISSION_UNAVAILABLE': 'Android kon de installatiemachtiging niet controleren',
-  'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate heeft toestemming nodig om onbekende apps te installeren',
+  'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'GateRoute heeft toestemming nodig om onbekende apps te installeren',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'Er wacht al een update-installatie op bevestiging',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'De update-installatie is geannuleerd',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android kon de installatiebevestiging niet openen',
-  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate kon de verbinding voor de installatie niet sluiten',
-  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate kon de update niet downloaden',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'GateRoute kon de verbinding voor de installatie niet sluiten',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'GateRoute kon de update niet downloaden',
   'diag_fail_DATA_PLANE_FAILED': 'De verbinding kon geen verkeer doorgeven',
-  'diag_fail_PROXY_LISTENER_FAILED': 'Gate kon de lokale proxy niet starten',
+  'diag_fail_PROXY_LISTENER_FAILED': 'GateRoute kon de lokale proxy niet starten',
   'diag_fail_PLATFORM_VPN_FAILED': 'De systeem-VPN kon niet worden ingesteld',
-  'diag_fail_GEO_RULES_FAILED': 'Gate kon de omzeilingsregels niet toepassen',
-  'diag_fail_PERSISTENCE_FAILED': 'Gate kon de gegevens niet opslaan',
+  'diag_fail_GEO_RULES_FAILED': 'GateRoute kon de omzeilingsregels niet toepassen',
+  'diag_fail_PERSISTENCE_FAILED': 'GateRoute kon de gegevens niet opslaan',
   'diag_fail_VPN_GATE_FAILED': 'De VPN Gate-serverlijst kon niet worden vernieuwd',
-  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate kon de diagnostische bundel niet opslaan',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'GateRoute kon de diagnostische bundel niet opslaan',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': 'Er loopt geen diagnostiek',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'Die diagnostiek is niet meer actueel',
   'diag_fail_SENSITIVE_OUTPUT_FAILED':
-      'Gate kon de licentiesleutel niet kopiëren of config.json niet opslaan',
+      'GateRoute kon de licentiesleutel niet kopiëren of config.json niet opslaan',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'De gedownloade update komt niet overeen met het gepubliceerde pakket',
   'diag_fail_ENGINE_UNAVAILABLE':
-      'Verbindingsdienst van Gate niet beschikbaar',
+      'Verbindingsdienst van GateRoute niet beschikbaar',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'De opgeslagen adressen konden niet worden vernieuwd',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'Opnieuw proberen met de opgeslagen adressen is mislukt',
   'diag_fail_LINUX_PLATFORM_FAILED': 'Dit Linux-systeem kan de VPN-instellingen niet toepassen',
   'diag_fail_AGENT_UNREACHABLE':
-      'De systeemnetwerkdienst van Gate is niet bereikbaar',
+      'De systeemnetwerkdienst van GateRoute is niet bereikbaar',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'VPN-dienst niet beschikbaar',
   'diag_fail_PROXY_PORT_IN_USE': 'Proxypoort in gebruik',
   'diag_fail_PHYSICAL_IPV4_UNAVAILABLE': 'Fysiek IPv4 niet beschikbaar',
@@ -640,9 +640,9 @@ const Map<String, String> kNlCatalog = <String, String>{
       'Systeemproxystatus komt niet overeen',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'Routeherstel onvolledig',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'DNS-herstel onvolledig',
-  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate kon de Windows-systeemproxy niet toepassen',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'GateRoute kon de Windows-systeemproxy niet toepassen',
   'diag_fail_SYSTEM_PROXY_STALE':
-      'Status van de Gate-systeemproxy niet opgeschoond',
+      'Status van de GateRoute-systeemproxy niet opgeschoond',
   'diag_fail_PLATFORM_RECOVERY_PENDING':
       'Netwerkinstellingen van het systeem nog niet hersteld',
   'diag_fail_PACKET_SEND_FAILED': 'Pakketverzending mislukt',
@@ -659,7 +659,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fix_try_http2':
       'Kies HTTP/2 bij Instellingen → Geavanceerde netwerkinstellingen, pas de wijziging toe en verbind opnieuw.',
   'diag_fix_check_physical_network':
-      'Controleer of wifi of mobiele data zonder Gate werkt en probeer opnieuw te verbinden.',
+      'Controleer of wifi of mobiele data zonder GateRoute werkt en probeer opnieuw te verbinden.',
   'diag_fix_refresh_or_replace_identity':
       'Kies bij Accounts voor dit account WARP-account instellen. Meld je opnieuw aan of maak een WARP-account en verbind daarna opnieuw.',
   'diag_fix_replace_identity':
@@ -667,7 +667,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fix_review_configuration':
       'Corrigeer bij Instellingen → Geavanceerde netwerkinstellingen de gemarkeerde velden en pas de wijzigingen toe.',
   'diag_fix_restore_platform_state':
-      'Sluit Gate volledig, open het opnieuw en probeer het nog eens. Open bij aanhoudende problemen Diagnostiek en exporteer een diagnostisch pakket voor ondersteuning.',
+      'Sluit GateRoute volledig, open het opnieuw en probeer het nog eens. Open bij aanhoudende problemen Diagnostiek en exporteer een diagnostisch pakket voor ondersteuning.',
   'diag_fix_resolve_dependency':
       'Los eerst de mislukte controles in de lijst op en voer de diagnose opnieuw uit.',
   'diag_fix_run_deep_diagnostics':
@@ -677,26 +677,26 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fix_inspect_platform_state':
       'Bekijk bij Diagnostiek de controles van Systeembescherming. Exporteer een diagnostisch pakket voor ondersteuning als ze blijven mislukken.',
   'diag_fix_generate_tunnel_traffic':
-      'Open via Gate een webpagina en voer deze controle opnieuw uit.',
+      'Open via GateRoute een webpagina en voer deze controle opnieuw uit.',
   'diag_fix_export_diagnostics':
       'Exporteer een diagnostisch pakket en stuur het naar ondersteuning. Gevoelige gegevens worden verwijderd.',
   'diag_fix_retry': 'Probeer het binnenkort opnieuw.',
   'diag_fix_none': 'Geen actie vereist.',
-  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate kan de gegevensmap niet openen',
-    'diag_fix_download_update_again': 'Download de update opnieuw via de releasepagina en probeer het daarna vanuit Gate.',
+  'diag_fail_APP_DATA_UNAVAILABLE': 'GateRoute kan de gegevensmap niet openen',
+    'diag_fix_download_update_again': 'Download de update opnieuw via de releasepagina en probeer het daarna vanuit GateRoute.',
   'diag_fix_install_manually': 'Download de nieuwe versie via de releasepagina en installeer deze over de huidige map.',
-  'diag_fix_allow_install_permission': 'Sta Gate in de Android-instellingen toe onbekende apps te installeren en probeer het opnieuw.',
-  'diag_fix_check_app_data': 'Controleer of antivirus of een beveiligingsbeleid verhindert dat Gate in je gebruikersmap schrijft en open Gate opnieuw.',
-    'diag_fix_choose_chain_file': 'Kies een chainprofielbestand dat Gate heeft geëxporteerd. Komt het uit een ander programma, exporteer het daar opnieuw.',
-  'diag_fix_export_bundle': 'Kies een map waarin Gate mag schrijven en exporteer de diagnostische bundel opnieuw.',
+  'diag_fix_allow_install_permission': 'Sta GateRoute in de Android-instellingen toe onbekende apps te installeren en probeer het opnieuw.',
+  'diag_fix_check_app_data': 'Controleer of antivirus of een beveiligingsbeleid verhindert dat GateRoute in je gebruikersmap schrijft en open GateRoute opnieuw.',
+    'diag_fix_choose_chain_file': 'Kies een chainprofielbestand dat GateRoute heeft geëxporteerd. Komt het uit een ander programma, exporteer het daar opnieuw.',
+  'diag_fix_export_bundle': 'Kies een map waarin GateRoute mag schrijven en exporteer de diagnostische bundel opnieuw.',
   'diag_fix_copy_or_save_secret':
-      'Sluit apps die het klembord gebruiken of kies een map waarin Gate mag schrijven en probeer het opnieuw.',
-  'diag_fail_CLEAR_ALL_FAILED': 'Gate kon niet alle lokale gegevens wissen',
-  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate kon deze instelling niet opslaan op dit apparaat',
-  'diag_fail_PROFILE_STORE_FAILED': 'Gate kon de accountlijst niet opslaan of laden',
-  'diag_fail_PER_APP_STORE_FAILED': 'Gate kon de proxyregels per app niet opslaan',
-  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate kon de apps op dit apparaat niet weergeven',
-  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate kon dat ketenprofielbestand niet lezen',
+      'Sluit apps die het klembord gebruiken of kies een map waarin GateRoute mag schrijven en probeer het opnieuw.',
+  'diag_fail_CLEAR_ALL_FAILED': 'GateRoute kon niet alle lokale gegevens wissen',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'GateRoute kon deze instelling niet opslaan op dit apparaat',
+  'diag_fail_PROFILE_STORE_FAILED': 'GateRoute kon de accountlijst niet opslaan of laden',
+  'diag_fail_PER_APP_STORE_FAILED': 'GateRoute kon de proxyregels per app niet opslaan',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'GateRoute kon de apps op dit apparaat niet weergeven',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'GateRoute kon dat ketenprofielbestand niet lezen',
   'diag_fix_default':
       'Probeer het opnieuw. Open bij aanhoudende problemen Diagnostiek en exporteer een diagnostisch pakket voor ondersteuning.',
   'diag_event_attempt_started': 'Verbindingspoging gestart',
@@ -725,11 +725,11 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_verdict_section': 'Meest waarschijnlijke oorzaak',
   'diag_verdict_no_problem': 'Er is geen probleem gevonden',
   'diag_verdict_inconclusive': 'Deze controle testte te weinig om te beslissen',
-  'diag_verdict_secure_storage': 'Gate kan je opgeslagen inloggegevens niet lezen',
+  'diag_verdict_secure_storage': 'GateRoute kan je opgeslagen inloggegevens niet lezen',
   'diag_verdict_restore_incomplete': 'Een eerdere verbinding heeft het systeem maar deels hersteld',
   'diag_verdict_mtu': 'De tunnel gebruikt een kleinere pakketgrootte',
   'diag_verdict_quality': 'De verbinding is traag of verliest pakketten',
-  'diag_verdict_reconnect_loop': 'Gate maakt steeds opnieuw verbinding',
+  'diag_verdict_reconnect_loop': 'GateRoute maakt steeds opnieuw verbinding',
   'diag_verdict_migration': 'De verbinding kon niet naar een betere route overstappen',
   'diag_verdict_dns_direct': 'Versleutelde DNS antwoordt niet',
   'diag_verdict_proton': 'Proton hield deze verbinding niet in stand',
@@ -765,7 +765,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   "routing_pending": "Gedownloade regels gelden na opnieuw verbinden.",
   'routing_current': "Huidige verbinding",
     'diag_fail_PLATFORM_SETUP_FAILED':
-      'Gate kon de VPN-adapter niet voorbereiden',
+      'GateRoute kon de VPN-adapter niet voorbereiden',
     'diag_fail_PLATFORM_PERMISSION_DENIED':
       'Windows stond niet toe dat de VPN-adapter werd aangemaakt',
     'diag_fail_ENDPOINT_UNREACHABLE':
@@ -773,24 +773,24 @@ const Map<String, String> kNlCatalog = <String, String>{
   'engine_config_system_proxy_needs_http':
       'De systeemproxy heeft de HTTP-proxy nodig: zet de HTTP-proxy weer aan of schakel eerst de systeemproxy uit.',
   'engine_config_rejected':
-      'Gate start niet met deze netwerkinstellingen. Zet de zojuist gewijzigde optie terug.',
+      'GateRoute start niet met deze netwerkinstellingen. Zet de zojuist gewijzigde optie terug.',
   'backup_title': 'Back-up en herstel',
   'backup_help': 'Sla de profielen, regelbestanden en beveiligde identiteiten van dit apparaat op in een bestand, of haal ze terug uit een back-up. De back-up bevat je accountidentiteiten, dus bewaar hem privé.',
   'backup_export': 'Back-up exporteren',
   'backup_export_help': 'Kies waar het back-upbestand wordt opgeslagen.',
   'backup_export_done': 'Back-up opgeslagen.',
   'backup_restore': 'Herstellen uit back-up',
-  'backup_restore_help': 'Kies een Gate-back-upbestand (.json). Er verandert niets tot je bevestigt.',
+  'backup_restore_help': 'Kies een GateRoute-back-upbestand (.json). Er verandert niets tot je bevestigt.',
   'backup_confirm_title': 'Alle gegevens op dit apparaat vervangen?',
-  'backup_confirm_body': 'Gate vervangt alle profielen, regelbestanden en identiteiten door deze back-up en start daarna opnieuw op. Dit kan niet ongedaan worden gemaakt.',
+  'backup_confirm_body': 'GateRoute vervangt alle profielen, regelbestanden en identiteiten door deze back-up en start daarna opnieuw op. Dit kan niet ongedaan worden gemaakt.',
   'backup_confirm_action': 'Herstellen en opnieuw starten',
-  'backup_restoring': 'Gate wordt hersteld en opnieuw gestart…',
+  'backup_restoring': 'GateRoute wordt hersteld en opnieuw gestart…',
   'backup_restored': 'Back-up hersteld.',
-  'backup_restore_failed': 'Gate kon de back-up niet herstellen.',
+  'backup_restore_failed': 'GateRoute kon de back-up niet herstellen.',
   'backup_preview': '{config} configuratiebestanden, {policy} regelbestanden en {identities} beveiligde identiteiten.',
-  'diag_fix_choose_backup_file': 'Kies een Gate-back-upbestand (.json) en probeer het opnieuw.',
-  'diag_fail_BACKUP_INVALID': 'Het gekozen bestand is geen geldige Gate-back-up',
-  'diag_fail_BACKUP_FAILED': 'Gate kon de back-up of het herstel niet voltooien',
+  'diag_fix_choose_backup_file': 'Kies een GateRoute-back-upbestand (.json) en probeer het opnieuw.',
+  'diag_fail_BACKUP_INVALID': 'Het gekozen bestand is geen geldige GateRoute-back-up',
+  'diag_fail_BACKUP_FAILED': 'GateRoute kon de back-up of het herstel niet voltooien',
   'diag_fail_BACKUP_BUSY': 'Een andere back-upactie wacht al op een bestand',
   'diag_fail_BACKUP_UNAVAILABLE': 'Op dit apparaat is geen bestandskiezer beschikbaar',
   'diag_fail_BACKUP_NOT_STAGED': 'Er wacht geen back-up om te worden hersteld',
@@ -810,7 +810,7 @@ const Map<String, String> kNlCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'Het wachtwoord van de back-up moet minstens 8 tekens hebben',
   'diag_fix_enter_backup_password': 'Kies de versleutelde back-up opnieuw en voer het wachtwoord in waarmee hij is geëxporteerd.',
   'diag_fix_choose_backup_password': 'Gebruik een wachtwoord van minstens 8 tekens, of sla de back-up op zonder wachtwoord.',
-  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate kon niet kiezen waar de diagnostische bundel wordt opgeslagen',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'GateRoute kon niet kiezen waar de diagnostische bundel wordt opgeslagen',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'Een andere diagnostische export wacht al op een bestemming',
   'diag_fail_DISCONNECT_IN_PROGRESS': 'Er wordt al een verbinding verbroken',
   'diag_fail_RECONFIGURE_IN_PROGRESS': 'Er wordt al een instellingswijziging toegepast',
@@ -822,11 +822,11 @@ const Map<String, String> kNlCatalog = <String, String>{
   'guide_subtitle': 'Hoe elke functie werkt en hoe je problemen oplost',
   'home_chain_needs_exit': 'Kies eerst een uitgangsserver en schakel daarna de keten in.',
   'home_chain_source_unavailable': 'Deze ketenbron is hier niet beschikbaar. Kies eerst een andere.',
-  'diag_fail_CONFIRMATION_REQUIRED': 'Gate heeft uw bevestiging nodig om door te gaan',
-  'diag_fail_INVALID_PROFILE': 'Gate kon dit profiel niet gebruiken',
-  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate kon het Proton VPN-resultaat niet bevestigen',
+  'diag_fail_CONFIRMATION_REQUIRED': 'GateRoute heeft uw bevestiging nodig om door te gaan',
+  'diag_fail_INVALID_PROFILE': 'GateRoute kon dit profiel niet gebruiken',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'GateRoute kon het Proton VPN-resultaat niet bevestigen',
   'diag_fail_TERMS_NOT_ACCEPTED': 'Accepteer de voorwaarden van Cloudflare voordat u zich registreert',
   'diag_fail_WARP_IDENTITY_REQUIRED': 'Stel eerst een WARP-identiteit op dit apparaat in',
-  'diag_fix_confirm_action': 'Bevestig de actie in de melding van Gate en probeer het opnieuw.',
+  'diag_fix_confirm_action': 'Bevestig de actie in de melding van GateRoute en probeer het opnieuw.',
   'diag_fix_accept_terms': 'Accepteer de voorwaarden van Cloudflare bij de WARP-registratie en probeer het opnieuw.',
 };

@@ -1,4 +1,4 @@
-# Gate brand migration validation / 品牌迁移验证
+# GateRoute brand migration validation / 品牌迁移验证
 
 Validation date: 2026-10-06. Baseline:
 `808fa67686043fed096bafc89d13ce17e2360556`, plus the uncommitted brand migration

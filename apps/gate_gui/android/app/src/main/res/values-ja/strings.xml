@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="vpn_channel_name">Gate ネットワークサービス</string>
-    <string name="vpn_channel_description">稼働中の Gate VPN またはローカルプロキシの継続的な状態</string>
+    <string name="vpn_channel_name">GateRoute ネットワークサービス</string>
+    <string name="vpn_channel_description">稼働中の GateRoute VPN またはローカルプロキシの継続的な状態</string>
     <string name="vpn_notif_disconnect">切断</string>
     <string name="vpn_notif_preparing">安全なトンネルを準備しています</string>
     <string name="vpn_notif_connecting_h3">HTTP/3 で接続しています</string>
     <string name="vpn_notif_connecting_h2">HTTP/2 で接続しています</string>
     <string name="vpn_notif_connected">接続済み</string>
     <string name="vpn_notif_connected_via">%1$s 経由で接続済み</string>
-    <string name="vpn_notif_degraded">接続済みですが、一部の通信が制限されています。Gate で詳細を確認してください。</string>
+    <string name="vpn_notif_degraded">接続済みですが、一部の通信が制限されています。GateRoute で詳細を確認してください。</string>
     <string name="vpn_notif_reconnecting">安全に再接続しています</string>
     <string name="vpn_notif_error">エラーのためネットワークサービスが停止しました</string>
     <string name="vpn_notif_disconnecting">切断しています</string>
-    <string name="vpn_notif_idle">Gate VPN</string>
+    <string name="vpn_notif_idle">GateRoute VPN</string>
     <string name="vpn_notif_invalid_profile">VPN プロファイルが無効です</string>
     <string name="vpn_notif_invalid_network_profile">ネットワークプロファイルが無効です</string>
     <string name="vpn_notif_recovery_unavailable">VPN を復旧できません</string>
@@ -23,13 +23,13 @@
     <string name="tile_disconnecting">切断中</string>
     <string name="tile_checking">確認中</string>
     <string name="tile_working">処理中</string>
-    <string name="tile_open_app">Gate を開く</string>
-    <string name="tile_profile_required">ショートカットを使う前に Gate を開き、一度接続してください。</string>
-    <string name="tile_identity_required">Gate を開き、現在の WARP アカウントを設定してください。</string>
-    <string name="tile_vpn_permission_required">Gate を開いて Android の VPN 権限を許可してください。</string>
-    <string name="tile_proxy_only">ローカルプロキシのみ有効です。Gate の「プロキシ」で VPN を有効にしてください。</string>
+    <string name="tile_open_app">GateRoute を開く</string>
+    <string name="tile_profile_required">ショートカットを使う前に GateRoute を開き、一度接続してください。</string>
+    <string name="tile_identity_required">GateRoute を開き、現在の WARP アカウントを設定してください。</string>
+    <string name="tile_vpn_permission_required">GateRoute を開いて Android の VPN 権限を許可してください。</string>
+    <string name="tile_proxy_only">ローカルプロキシのみ有効です。GateRoute の「プロキシ」で VPN を有効にしてください。</string>
     <string name="shortcut_connect">接続</string>
     <string name="shortcut_disconnect">切断</string>
     <string name="shortcut_profiles">アカウント管理</string>
-    <string name="vpn_notif_ip_unavailable">接続済みですが、%1$s は利用できません。Gate で詳細を確認してください。</string>
+    <string name="vpn_notif_ip_unavailable">接続済みですが、%1$s は利用できません。GateRoute で詳細を確認してください。</string>
 </resources>

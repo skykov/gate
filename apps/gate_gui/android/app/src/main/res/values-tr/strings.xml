@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="vpn_channel_name">Gate ağ hizmeti</string>
-    <string name="vpn_channel_description">Etkin Gate VPN veya yerel proxy için kalıcı durum</string>
+    <string name="vpn_channel_name">GateRoute ağ hizmeti</string>
+    <string name="vpn_channel_description">Etkin GateRoute VPN veya yerel proxy için kalıcı durum</string>
     <string name="vpn_notif_disconnect">Bağlantıyı kes</string>
     <string name="vpn_notif_preparing">Güvenli tünel hazırlanıyor</string>
     <string name="vpn_notif_connecting_h3">HTTP/3 ile bağlanılıyor</string>
     <string name="vpn_notif_connecting_h2">HTTP/2 ile bağlanılıyor</string>
     <string name="vpn_notif_connected">Bağlandı</string>
     <string name="vpn_notif_connected_via">%1$s üzerinden bağlandı</string>
-    <string name="vpn_notif_degraded">Bağlı, ancak bazı internet erişimleri kısıtlı. Ayrıntılar için Gate’yi açın.</string>
+    <string name="vpn_notif_degraded">Bağlı, ancak bazı internet erişimleri kısıtlı. Ayrıntılar için GateRoute’yi açın.</string>
     <string name="vpn_notif_reconnecting">Güvenli yeniden bağlanma</string>
     <string name="vpn_notif_error">Ağ hizmeti bir hatadan sonra durdu</string>
     <string name="vpn_notif_disconnecting">Bağlantı kesiliyor</string>
-    <string name="vpn_notif_idle">Gate VPN</string>
+    <string name="vpn_notif_idle">GateRoute VPN</string>
     <string name="vpn_notif_invalid_profile">Geçersiz VPN profili</string>
     <string name="vpn_notif_invalid_network_profile">Geçersiz ağ profili</string>
     <string name="vpn_notif_recovery_unavailable">VPN kurtarma kullanılamıyor</string>
@@ -23,13 +23,13 @@
     <string name="tile_disconnecting">Bağlantı kesiliyor</string>
     <string name="tile_checking">Denetleniyor</string>
     <string name="tile_working">İşleniyor</string>
-    <string name="tile_open_app">Gate’yi aç</string>
-    <string name="tile_profile_required">Bu kısayolu kullanmadan önce Gate’yi açıp bir kez bağlanın.</string>
-    <string name="tile_identity_required">Gate’yi açıp geçerli WARP hesabını ayarlayın.</string>
-    <string name="tile_vpn_permission_required">Android VPN iznini vermek için Gate’yi açın.</string>
-    <string name="tile_proxy_only">Yalnızca yerel proxy etkin. Gate’de Proxy sayfasını açıp VPN’i etkinleştirin.</string>
+    <string name="tile_open_app">GateRoute’yi aç</string>
+    <string name="tile_profile_required">Bu kısayolu kullanmadan önce GateRoute’yi açıp bir kez bağlanın.</string>
+    <string name="tile_identity_required">GateRoute’yi açıp geçerli WARP hesabını ayarlayın.</string>
+    <string name="tile_vpn_permission_required">Android VPN iznini vermek için GateRoute’yi açın.</string>
+    <string name="tile_proxy_only">Yalnızca yerel proxy etkin. GateRoute’de Proxy sayfasını açıp VPN’i etkinleştirin.</string>
     <string name="shortcut_connect">Bağlan</string>
     <string name="shortcut_disconnect">Bağlantıyı kes</string>
     <string name="shortcut_profiles">Hesapları yönet</string>
-    <string name="vpn_notif_ip_unavailable">Bağlı, ancak %1$s kullanılamıyor. Ayrıntılar için Gate uygulamasını açın.</string>
+    <string name="vpn_notif_ip_unavailable">Bağlı, ancak %1$s kullanılamıyor. Ayrıntılar için GateRoute uygulamasını açın.</string>
 </resources>

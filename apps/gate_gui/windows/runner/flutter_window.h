@@ -87,7 +87,7 @@ class FlutterWindow : public Win32Window {
   bool tray_connected_ = false;
   bool tray_connection_enabled_ = false;
   std::wstring tray_status_ = L"Disconnected";
-  std::wstring tray_open_ = L"Open Gate";
+  std::wstring tray_open_ = L"Open GateRoute";
   std::wstring tray_connect_ = L"Connect Active Profile";
   std::wstring tray_disconnect_ = L"Disconnect Active Profile";
   std::wstring tray_exit_ = L"Disconnect and Exit";

@@ -79,7 +79,7 @@ Android、Windows 和 Linux。
 7. To connect, select a configured WARP account and a MASQUE mode that supports
    the WireGuard UDP exit; L4 TCP proxy mode cannot provide this exit. Select the
    Proton account, which also turns on chain proxy in the draft, and use **Apply
-   changes** or **Apply and reconnect**. At connection time Gate checks the
+   changes** or **Apply and reconnect**. At connection time GateRoute checks the
    session, retrieves a fresh directory and resolves the selected logical
    server's current entrance, peer key and agent hostname. It obtains a session
    certificate only when missing or due, reusing a valid certificate bound to the
@@ -101,7 +101,7 @@ required. It sends an Android 15 / Pixel 8 profile with English, US region and
 UTC, without reading the host's hardware identifiers. Ordinary account sign-in
 keeps its independent client identity; Android uses its actual platform facts.
 The guest's API identity remains with its encrypted session for later requests,
-including after restarting Gate. Existing accounts retain their saved identity.
+including after restarting GateRoute. Existing accounts retain their saved identity.
 Proton can still reject a session or require manual verification; API 8004 alone
 does not identify which field or eligibility condition caused the rejection.
 
@@ -190,7 +190,7 @@ WebStorage on normal open/close; this is not an isolated ephemeral profile or a
 guarantee of cleanup after process death. The success bridge checks origin,
 top frame, the current challenge digest, expiry and one-use state.
 Downloads, new windows, permissions and TLS bypasses are denied. Windows needs
-an already installed compatible WebView2 runtime; Gate does not install one.
+an already installed compatible WebView2 runtime; GateRoute does not install one.
 Linux loads a compatible system WebKitGTK 4.1 or 4.0 library when available;
 otherwise verification is unavailable. Android uses the platform WebView.
 Android ignores taps outside the dialog so a puzzle drag cannot cancel setup.
@@ -221,7 +221,7 @@ is chosen. Reconnection can interrupt existing traffic. Selecting a server
 alone does not reconnect. The account row shows the running session's state,
 and a failed connection is never shown as connected.
 
-If the reply starting guest setup or sign-in is lost, Gate checks the current
+If the reply starting guest setup or sign-in is lost, GateRoute checks the current
 task once without repeating the login request. Until its status is confirmed,
 new setup and account changes are disabled. If the status check also fails,
 select **Refresh status** to find the existing task, then continue its verification
@@ -262,7 +262,7 @@ actions do not sign out other devices' Proton sessions.
 
 账号菜单中的“刷新列表”用于断开连接后更新节点目录。在支持的新引擎上，连接中也可以选择其他节点，当前连接会保持有效，直到点击“应用并重新连接”才切换（切换可能中断现有流量，仅选择节点不会触发重连）。账号行显示运行中会话的状态，连接失败不会显示为已连接。
 
-游客设置或登录的启动回复丢失时，Gate 会查询一次当前任务，不重复提交登录请求。
+游客设置或登录的启动回复丢失时，GateRoute 会查询一次当前任务，不重复提交登录请求。
 状态确认前暂停新的设置和账号变更；补查也失败时，点击“刷新状态”找回任务，
 再继续验证或取消。确认没有正在运行的任务后，才允许重新开始。
 

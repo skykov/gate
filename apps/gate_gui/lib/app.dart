@@ -151,7 +151,7 @@ class _GateBootstrapState extends State<GateBootstrap>
               ? null
               : AppStrings(view.locale).locale;
           return MaterialApp(
-            title: 'Gate',
+            title: 'GateRoute',
             debugShowCheckedModeBanner: false,
             theme: GateTheme.light(),
             darkTheme: GateTheme.dark(),

@@ -199,7 +199,7 @@ void main() {
     await screen(tester, supported: false);
     expect(tester.widget<TextFormField>(field()).enabled, isFalse);
     expect(
-      find.text('Update Gate to configure multiple MASQUE connections.'),
+      find.text('Update GateRoute to configure multiple MASQUE connections.'),
       findsOneWidget,
     );
   });

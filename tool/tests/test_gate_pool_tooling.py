@@ -54,6 +54,8 @@ class PoolToolingTest(unittest.TestCase):
         self.assertIn('subnet="10.${octet}.0.0/24"', setup)
         self.assertIn('octet=$((200 + index))', setup)
         self.assertIn("veth_host=\"vp$index\"", setup)
+        self.assertIn('ip link del "$veth_host"', setup)
+        self.assertIn('grep -Fxq "$ns"', setup)
 
     def test_the_tooling_does_not_point_at_another_account(self):
         retired = "George" + "Xie2333"
@@ -83,6 +85,11 @@ class ProbeBatchTest(unittest.TestCase):
         self.assertNotIn('--limit 4', (POOL / 'README.md').read_text(encoding='utf-8'))
         service = (POOL / 'gate-pool-probe.service').read_text(encoding='utf-8')
         self.assertIn('TimeoutStartSec=1800', service)
+        for namespace in ('gateprobe', 'gateprobe1', 'gateprobe2', 'gateprobe3'):
+            self.assertIn(
+                f'ExecStartPre=/opt/gate-pool/setup_probe_ns.sh {namespace}',
+                service,
+            )
 
 class RetentionTest(unittest.TestCase):
     def test_unproven_nodes_are_dropped_long_before_proven_ones(self):
@@ -123,4 +130,3 @@ class MirrorDispatchTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
-

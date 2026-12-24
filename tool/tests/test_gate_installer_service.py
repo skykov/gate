@@ -19,7 +19,7 @@ INNO = ROOT / "packaging/windows/gate.iss"
 WIX = ROOT / "packaging/windows/Gate.wxs"
 
 SERVICE_NAME = "GateAgent"
-DISPLAY_NAME = "Gate Agent"
+DISPLAY_NAME = "GateRoute Agent"
 
 
 class SetupRegistersTheAgentService(unittest.TestCase):
@@ -44,7 +44,7 @@ class SetupRegistersTheAgentService(unittest.TestCase):
 
     def test_the_setup_passes_the_same_display_name_description_and_sddl(self) -> None:
         self.assertIn(f"description {SERVICE_NAME}", self.iss)
-        self.assertIn("Least-privilege service for Gate network state.", self.iss)
+        self.assertIn("Least-privilege service for GateRoute network state.", self.iss)
         sdset = [line for line in self.iss.splitlines() if "sdset" in line]
         self.assertTrue(sdset, "the Setup install must mirror the MSI's service SDDL")
         self.assertIn(SERVICE_NAME, sdset[0])

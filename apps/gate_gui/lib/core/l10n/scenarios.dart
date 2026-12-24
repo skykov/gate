@@ -45,9 +45,9 @@ const kScenarioEn = <String, String>{
   'scenario_marks_modified':
       'Applying will mark the scene “{name}” as modified.',
   'scenario_custom_hint':
-      'Clears the selected scene. Endpoint, transport, IP preference and exit return to Gate defaults; other settings stay as they are.',
+      'Clears the selected scene. Endpoint, transport, IP preference and exit return to GateRoute defaults; other settings stay as they are.',
   'scenario_unsupported':
-      'This version of Gate does not support scenes. Account management is still available.',
+      'This version of GateRoute does not support scenes. Account management is still available.',
   'scenario_save_failed':
       'The operation could not be completed. Refresh the state before retrying.',
   'scenario_reference_missing':
@@ -62,7 +62,7 @@ const kScenarioEn = <String, String>{
   'scenario_running_account': 'Connected account',
   'scenario_no_changes': 'The selected settings already match.',
   'scenario_will_reconnect':
-      'Gate will apply these changes automatically. It may need to reconnect.',
+      'GateRoute will apply these changes automatically. It may need to reconnect.',
   'scenario_disconnected_hint': 'The connection will remain disconnected.',
   'scenario_delete_title': 'Delete scene?',
   'scenario_delete_body':
@@ -108,10 +108,10 @@ const kScenarioEn = <String, String>{
   'scenario_stale_revision': "This scene changed before your edit was saved. Refresh Scenes and try again.",
   'scenario_preview_stale': "The scene changed after this preview was opened. Review it again before applying.",
   'scenario_not_found': "This scene no longer exists. Refresh the list.",
-  'scenario_storage_failed': "Gate could not save your scenes on this device.",
+  'scenario_storage_failed': "GateRoute could not save your scenes on this device.",
   'scenario_operation_reused': "That scene change was already submitted. Refresh Scenes before trying again.",
   'scenario_restore_unavailable': "The previous settings could not be restored. Review the scene and apply it again.",
-  'scenario_query_failed': "Gate could not load your scenes. Try again shortly.",
+  'scenario_query_failed': "GateRoute could not load your scenes. Try again shortly.",
 };
 
 const kScenarioZhCn = <String, String>{
@@ -153,8 +153,8 @@ const kScenarioZhCn = <String, String>{
   'scenario_switched': '已切换到 {name}',
   'undo': '撤销',
   'scenario_marks_modified': '应用后，场景“{name}”将显示为已修改。',
-  'scenario_custom_hint': '取消所选场景，端点、传输协议、IP 偏好和出口恢复为 Gate 默认设置，其他设置保持不变。',
-  'scenario_unsupported': '此版本的 Gate 不支持场景，仍可管理账号。',
+  'scenario_custom_hint': '取消所选场景，端点、传输协议、IP 偏好和出口恢复为 GateRoute 默认设置，其他设置保持不变。',
+  'scenario_unsupported': '此版本的 GateRoute 不支持场景，仍可管理账号。',
   'scenario_save_failed': '操作未能完成，请先刷新状态再重试。',
   'scenario_reference_missing': '此场景需要的账号或出口不可用。',
   'scenario_global_hint': "{tunnel}与代理开关、局域网访问、广告拦截、分流与 DNS 沿用全局设置。",
@@ -165,7 +165,7 @@ const kScenarioZhCn = <String, String>{
   'scenario_current_account': '已选账号',
   'scenario_running_account': '连接使用的账号',
   'scenario_no_changes': '所选设置已一致。',
-  'scenario_will_reconnect': 'Gate 会自动应用这些更改，可能需要重新连接。',
+  'scenario_will_reconnect': 'GateRoute 会自动应用这些更改，可能需要重新连接。',
   'scenario_disconnected_hint': '连接将保持断开。',
   'scenario_delete_title': '删除场景？',
   'scenario_delete_body': '删除此场景，保留当前网络设置。',
@@ -201,10 +201,10 @@ const kScenarioZhCn = <String, String>{
   'scenario_stale_revision': "保存前该场景已被修改，请刷新场景后重试。",
   'scenario_preview_stale': "打开此预览后场景已发生变化，请重新查看后再应用。",
   'scenario_not_found': "该场景已不存在，请刷新列表。",
-  'scenario_storage_failed': "Gate 未能在此设备上保存场景。",
+  'scenario_storage_failed': "GateRoute 未能在此设备上保存场景。",
   'scenario_operation_reused': "该场景更改已提交，请先刷新场景再重试。",
   'scenario_restore_unavailable': "未能恢复之前的设置，请重新查看并应用该场景。",
-  'scenario_query_failed': "Gate 未能加载场景，请稍后再试。",
+  'scenario_query_failed': "GateRoute 未能加载场景，请稍后再试。",
 };
 
 const kScenarioCatalogs = <String, Map<String, String>>{

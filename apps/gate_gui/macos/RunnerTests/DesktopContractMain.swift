@@ -80,7 +80,7 @@ enum DesktopContractMain {
     }
     let source = "About APP_NAME"
     try require(traditional.menuTitle(source) == "關於 Gate", "native About menu did not translate")
-    try require(english.menuTitle(source) == "About Gate", "native menu cannot restore English from original title")
+    try require(english.menuTitle(source) == "About GateRoute", "native menu cannot restore English from original title")
     try require(traditional.text("Unknown external menu item") == "Unknown external menu item", "external menu items must remain intact")
     let record = NativeMenuTitleRecord("Enter Full Screen")
     let translated = record.title(current: "Enter Full Screen", localization: traditional)

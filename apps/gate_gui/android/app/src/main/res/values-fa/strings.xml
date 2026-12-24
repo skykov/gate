@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="vpn_channel_name">سرویس شبکهٔ Gate</string>
-    <string name="vpn_channel_description">وضعیت پایدار VPN فعال Gate یا پروکسی محلی</string>
+    <string name="vpn_channel_name">سرویس شبکهٔ GateRoute</string>
+    <string name="vpn_channel_description">وضعیت پایدار VPN فعال GateRoute یا پروکسی محلی</string>
     <string name="vpn_notif_disconnect">قطع اتصال</string>
     <string name="vpn_notif_preparing">آماده‌سازی تونل امن</string>
     <string name="vpn_notif_connecting_h3">اتصال با HTTP/3</string>
     <string name="vpn_notif_connecting_h2">اتصال با HTTP/2</string>
     <string name="vpn_notif_connected">متصل</string>
     <string name="vpn_notif_connected_via">متصل از طریق %1$s</string>
-    <string name="vpn_notif_degraded">متصل است، اما بخشی از دسترسی به اینترنت محدود است. برای جزئیات Gate را باز کنید.</string>
+    <string name="vpn_notif_degraded">متصل است، اما بخشی از دسترسی به اینترنت محدود است. برای جزئیات GateRoute را باز کنید.</string>
     <string name="vpn_notif_reconnecting">اتصال دوبارهٔ امن</string>
     <string name="vpn_notif_error">سرویس شبکه پس از خطا متوقف شد</string>
     <string name="vpn_notif_disconnecting">در حال قطع اتصال</string>
-    <string name="vpn_notif_idle">Gate VPN</string>
+    <string name="vpn_notif_idle">GateRoute VPN</string>
     <string name="vpn_notif_invalid_profile">نمایهٔ VPN نامعتبر</string>
     <string name="vpn_notif_invalid_network_profile">نمایهٔ شبکه نامعتبر</string>
     <string name="vpn_notif_recovery_unavailable">بازیابی VPN در دسترس نیست</string>
@@ -23,13 +23,13 @@
     <string name="tile_disconnecting">در حال قطع اتصال</string>
     <string name="tile_checking">در حال بررسی</string>
     <string name="tile_working">در حال انجام</string>
-    <string name="tile_open_app">باز کردن Gate</string>
-    <string name="tile_profile_required">پیش از استفاده از این میانبر، Gate را باز کنید و یک بار متصل شوید.</string>
-    <string name="tile_identity_required">Gate را باز کنید و حساب WARP فعلی را راه‌اندازی کنید.</string>
-    <string name="tile_vpn_permission_required">برای دادن مجوز VPN اندروید Gate را باز کنید.</string>
-    <string name="tile_proxy_only">فقط پروکسی محلی فعال است. در Gate بخش پروکسی را باز کنید و VPN را فعال کنید.</string>
+    <string name="tile_open_app">باز کردن GateRoute</string>
+    <string name="tile_profile_required">پیش از استفاده از این میانبر، GateRoute را باز کنید و یک بار متصل شوید.</string>
+    <string name="tile_identity_required">GateRoute را باز کنید و حساب WARP فعلی را راه‌اندازی کنید.</string>
+    <string name="tile_vpn_permission_required">برای دادن مجوز VPN اندروید GateRoute را باز کنید.</string>
+    <string name="tile_proxy_only">فقط پروکسی محلی فعال است. در GateRoute بخش پروکسی را باز کنید و VPN را فعال کنید.</string>
     <string name="shortcut_connect">اتصال</string>
     <string name="shortcut_disconnect">قطع اتصال</string>
     <string name="shortcut_profiles">مدیریت حساب‌ها</string>
-    <string name="vpn_notif_ip_unavailable">متصل است، اما %1$s در دسترس نیست. برای جزئیات Gate را باز کنید.</string>
+    <string name="vpn_notif_ip_unavailable">متصل است، اما %1$s در دسترس نیست. برای جزئیات GateRoute را باز کنید.</string>
 </resources>

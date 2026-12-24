@@ -1,6 +1,6 @@
 # Reliability test environments
 
-Gate separates deterministic pull-request evidence from destructive or
+GateRoute separates deterministic pull-request evidence from destructive or
 network-observer release evidence. Missing infrastructure is never converted
 to a pass, and protected-runner availability does not gate publication.
 
@@ -118,7 +118,7 @@ an explicit user disconnect follows the authenticated abort path. The guard
 preserves only validated direct exceptions and never authorizes a WARP-only
 fallback. Deterministic replacement and abort fixtures do not prove native WFP
 restoration or absence of traffic leaks; those require the isolated environments.
-Hot Gate transitions retain their existing guard and refresh final configuration.
+Hot GateRoute transitions retain their existing guard and refresh final configuration.
 
 Schema v3 separates the managed device (creating, idle, in use, retiring or
 recovery required; an absent record means absent) from each connection
@@ -244,7 +244,7 @@ deletes user diagnostic archives or the live recovery journal.
 
 Deterministic tests exercise at least 100 disconnect/reconnect cycles with one
 device creation, one session end per cycle, and one final close. Additional
-fixtures cover idle reuse, profile and Gate changes, independent proxy cleanup,
+fixtures cover idle reuse, profile and GateRoute changes, independent proxy cleanup,
 bounded recovery, actual packet-thread joins, stale/parallel ownership,
 cancelled and late requests, v2/v3 persistence, failed writes, unknown identity,
 device-only deferred exit, and diagnostic compatibility/privacy. The two tests

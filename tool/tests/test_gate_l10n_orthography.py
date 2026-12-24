@@ -76,8 +76,8 @@ class L10nOrthographyTest(unittest.TestCase):
                 re.search(rf"\b{word}\b", joined),
                 f"tr.dart still writes {word}",
             )
-        self.assertIn("Devam etmek için Gate onayınıza ihtiyaç duyuyor", joined)
-        self.assertIn("İşlemi Gate isteminde onaylayın, sonra yeniden deneyin.", joined)
+        self.assertIn("Devam etmek için GateRoute onayınıza ihtiyaç duyuyor", joined)
+        self.assertIn("İşlemi GateRoute isteminde onaylayın, sonra yeniden deneyin.", joined)
         self.assertIn("yeniden açın veya önce sistem vekil sunucusunu kapatın.", joined)
 
     def test_ci_runs_the_guard(self) -> None:

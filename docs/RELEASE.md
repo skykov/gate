@@ -667,7 +667,7 @@ data.
 ### Data retention and MSI-only deployments
 
 An administrator may request deletion explicitly; deletion covers
-only that user's Gate directories and credential namespace. A direct
+only that user's GateRoute directories and credential namespace. A direct
 `msiexec /x` command is reserved for MSI-only deployments because it cannot
 clean an EXE bundle registration. The shared Wintun driver package is not
 removed.
@@ -693,14 +693,14 @@ remove partial downloads; abandoned update packages expire after seven days.
 
 On Windows, **Restart and update** flushes local settings, disconnects the Engine normally, and starts the signed `gate-update.exe` helper. The helper checks the MSI digest, Authenticode signer, UpgradeCode, ProductVersion, architecture, and installed variant before waiting for the GUI to exit and running Windows Installer in passive, no-restart mode. It deletes the MSI at a terminal result and starts the installed application again unless Windows requires a reboot. Validate the real upgrade and failure-recovery paths only in a snapshot-enabled VM.
 
-On Android, **Install update** verifies that the APK stays in Gate's private cache and has the same package name and signing identity, a higher version code, the advertised version, and native code for the running ABI. Android may first open the permission page for installing unknown apps; Gate then submits the APK with `PackageInstaller` and Android shows its normal confirmation UI. Success, failure, cancellation, package replacement, and the next startup all clean the cached APK. Validate this path only on a dedicated phone or TV.
+On Android, **Install update** verifies that the APK stays in GateRoute's private cache and has the same package name and signing identity, a higher version code, the advertised version, and native code for the running ABI. Android may first open the permission page for installing unknown apps; GateRoute then submits the APK with `PackageInstaller` and Android shows its normal confirmation UI. Success, failure, cancellation, package replacement, and the next startup all clean the cached APK. Validate this path only on a dedicated phone or TV.
 
 These checks complement the user-facing [update steps](INSTALLATION.md#updates).
 They do not authorize a development workstation to install or exercise a package.
 
 ## Publishing a build
 
-The Gate pipeline is four commands once a run is green. Each step reads the
+The GateRoute pipeline is four commands once a run is green. Each step reads the
 artefacts rather than a hand-copied number, so a release cannot drift from what
 was actually built.
 

@@ -85,7 +85,7 @@ acceptance environment. Commands below run from the repository root unless the
 GUI or Android directory is stated. Flutter commands use the SDK resolved from
 ignored `android/local.properties`; both hosts completed locked pub resolution.
 
-| Gate | Exact command | Result |
+| GateRoute | Exact command | Result |
 | --- | --- | --- |
 | Rust format | `cargo fmt --all --check` | passed |
 | Linux Rust static | `cargo clippy --workspace --all-targets --locked -- -D warnings` | passed |

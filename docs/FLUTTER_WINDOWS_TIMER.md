@@ -69,7 +69,7 @@ Engine, Agent, VPN, or service and makes no network or system-policy changes.
 
 ## Investigation evidence
 
-The application investigation used Gate commit
+The application investigation used GateRoute commit
 `57d7624864d940c322e16c855476fa235d182346`. A dedicated Windows VM had one virtual
 CPU, 6 GiB RAM, VirtualBox 7.2.22, and 3D acceleration disabled. The later controls
 ran on OS build 26300.9711 after Windows updates; earlier stack captures used

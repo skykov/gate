@@ -162,7 +162,7 @@ def main() -> int:
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <title>Gate {html.escape(args.version)} 发布说明</title>
+  <title>GateRoute {html.escape(args.version)} 发布说明</title>
   <style>
     body {{ font-family: -apple-system, "Segoe UI", system-ui, sans-serif; margin: 2rem auto; max-width: 46rem; line-height: 1.65; color: #1b1f23; }}
     h1 {{ font-size: 1.6rem; }}
@@ -174,7 +174,7 @@ def main() -> int:
   </style>
 </head>
 <body>
-  <h1>Gate {html.escape(args.version)}</h1>
+  <h1>GateRoute {html.escape(args.version)}</h1>
   <p>Windows 便携包与 Android APK 都由同一次构建产出，页面上的大小与 SHA-256 取自该构建的实际文件。</p>
 
 {highlights}
@@ -185,7 +185,7 @@ def main() -> int:
     <h2>安装与升级</h2>
     <ul>
       <li>Windows：解压后直接运行 <code>Gate.exe</code>。内置更新会把新版本原地覆盖到当前目录，并清掉上一版留下的文件；装在 Program Files 时更新会要求一次管理员授权，装完以普通权限重新打开。</li>
-      <li>Windows 安装包：默认装到 <code>C:\\Gate</code>，安装时可以选择其它目录。</li>
+      <li>Windows 安装包：默认装到 <code>C:\\Program Files\\GateRoute</code>，安装时可以选择其它目录。</li>
       <li>Android：如果这一版的签名与已安装版本不同，系统会要求先卸载再安装（卸载会清掉本地配置）。</li>
     </ul>
 

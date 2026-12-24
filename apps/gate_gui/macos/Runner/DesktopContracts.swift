@@ -7,7 +7,7 @@ struct DesktopTrayState {
   var connected = false
   var connectionEnabled = false
   var badge = "idle"
-  var open = "Open Gate"
+  var open = "Open GateRoute"
   var connect = "Connect"
   var disconnect = "Disconnect"
   var disconnectExit = "Disconnect and Quit"

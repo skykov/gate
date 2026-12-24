@@ -5,7 +5,7 @@
 Open **Settings → Bypass settings**. **Custom routing rules** supports individual
 entries and **Paste rules**, with one domain, IP address or CIDR per line. Select
 the action for the entry or pasted batch — **Direct** (DIRECT), **Block**
-(REJECT) or **Through Gate** (PROXY) — then **Apply changes**. The list shows
+(REJECT) or **Through GateRoute** (PROXY) — then **Apply changes**. The list shows
 each target with its action and no numbering, because order does not affect
 matching.
 Settings are shared across accounts. During a stable connection, custom-rule
@@ -189,11 +189,11 @@ Explicit IP rejection applies first, followed by live explicit domain decisions
 Conflicting learned observations otherwise conservatively use PROXY; they do not
 override an explicit DIRECT domain decision or a custom address rule. Rejecting
 a name does not blacklist a shared CDN IP.
-Applications using their own encrypted DNS can hide names from Gate; address
+Applications using their own encrypted DNS can hide names from GateRoute; address
 rules still apply to traffic entering its engine. LAN/system exclusions,
 Android apps outside the VPN (apps left unselected by **Proxy only selected
 apps** or selected by **Bypass selected apps**) and tunnel control traffic
-never enter the engine, so these rules, Ads and Gate DNS do not apply to them.
+never enter the engine, so these rules, Ads and GateRoute DNS do not apply to them.
 This is not a system-wide firewall or TLS inspection feature.
 
 Configuration schema 24 migrates legacy domain/CIDR bypass targets to DIRECT
@@ -292,4 +292,4 @@ Ads 误拦截可通过自定义域名 DIRECT／PROXY 放行。Ads 默认关闭�
 旧 CIDR 和域名会迁移为 DIRECT；CIDR 不再通过系统路由提前绕过引擎。
 直连支持 TCP/UDP，其他协议沿用隧道能力。应用自行使用加密 DNS、系统局域网绕过仍有上述可见性边界；
 Android 不经过 VPN 的应用（“仅代理选中的应用”中未勾选的应用，或“绕过选中的应用”中勾选的应用）
-不进入引擎，分流规则、Ads 和 Gate DNS 对其不生效。不能将此功能视为全系统防火墙。
+不进入引擎，分流规则、Ads 和 GateRoute DNS 对其不生效。不能将此功能视为全系统防火墙。

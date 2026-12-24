@@ -3148,7 +3148,7 @@ void main() {
     await tester.pumpWidget(GateBootstrap(engine: engine));
     await tester.pumpAndSettle();
 
-    expect(find.text('Welcome to Gate'), findsOneWidget);
+    expect(find.text('Welcome to GateRoute'), findsOneWidget);
 
     await tester.tap(find.text('Continue'));
     await tester.pumpAndSettle();
@@ -3642,7 +3642,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(SafeArea), findsAtLeastNWidgets(2));
-    expect(find.text('Gate'), findsOneWidget);
+    expect(find.text('GateRoute'), findsOneWidget);
     expect(
       find.byWidgetPredicate(
         (widget) =>
@@ -3902,7 +3902,7 @@ void main() {
     expect(railWidget.extended, isTrue);
     final Finder brand = find.descendant(
       of: rail,
-      matching: find.text('Gate'),
+      matching: find.text('GateRoute'),
     );
     final Finder brandIcon = find.byWidgetPredicate(
       (widget) =>
@@ -3960,7 +3960,7 @@ void main() {
           widget.width == 30,
     );
     expect(
-      find.descendant(of: rail, matching: find.text('Gate')),
+      find.descendant(of: rail, matching: find.text('GateRoute')),
       findsNothing,
     );
     expect(brandIcon, findsNothing);
@@ -4016,7 +4016,7 @@ void main() {
       // Application rows sit directly under the group label.
       expect(find.text('System integration'), findsNothing);
       expect(find.text('Updates'), findsNothing);
-      expect(find.text('Start Gate when you sign in'), findsOneWidget);
+      expect(find.text('Start GateRoute when you sign in'), findsOneWidget);
       expect(find.text('Check for updates'), findsOneWidget);
       for (final row in [
         'Add Quick Settings Tile',

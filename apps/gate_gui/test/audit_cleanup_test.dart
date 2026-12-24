@@ -435,7 +435,7 @@ void main() {
       final engine = FakeEngineClient()
         ..installUpdateError = const EngineException(
           'UPDATE_INSTALL_PERMISSION_DENIED',
-          'Permission to install updates from Gate was not granted.',
+          'Permission to install updates from GateRoute was not granted.',
         );
       final app = AppController(engine)
         ..updateResult = androidAvailable

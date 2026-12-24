@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="vpn_channel_name">Layanan jaringan Gate</string>
+    <string name="vpn_channel_name">Layanan jaringan GateRoute</string>
     <string name="vpn_channel_description">Status berkelanjutan VPN Gate aktif atau proksi lokal</string>
     <string name="vpn_notif_disconnect">Putuskan</string>
     <string name="vpn_notif_preparing">Menyiapkan terowongan aman</string>
@@ -8,11 +8,11 @@
     <string name="vpn_notif_connecting_h2">Menyambungkan dengan HTTP/2</string>
     <string name="vpn_notif_connected">Tersambung</string>
     <string name="vpn_notif_connected_via">Tersambung melalui %1$s</string>
-    <string name="vpn_notif_degraded">Tersambung, tetapi sebagian akses Internet terbatas. Buka Gate untuk detail.</string>
+    <string name="vpn_notif_degraded">Tersambung, tetapi sebagian akses Internet terbatas. Buka GateRoute untuk detail.</string>
     <string name="vpn_notif_reconnecting">Menyambungkan ulang dengan aman</string>
     <string name="vpn_notif_error">Layanan jaringan berhenti setelah kesalahan</string>
     <string name="vpn_notif_disconnecting">Memutuskan</string>
-    <string name="vpn_notif_idle">Gate VPN</string>
+    <string name="vpn_notif_idle">GateRoute VPN</string>
     <string name="vpn_notif_invalid_profile">Profil VPN tidak valid</string>
     <string name="vpn_notif_invalid_network_profile">Profil jaringan tidak valid</string>
     <string name="vpn_notif_recovery_unavailable">Pemulihan VPN tidak tersedia</string>
@@ -23,13 +23,13 @@
     <string name="tile_disconnecting">Memutuskan</string>
     <string name="tile_checking">Memeriksa</string>
     <string name="tile_working">Sedang diproses</string>
-    <string name="tile_open_app">Buka Gate</string>
-    <string name="tile_profile_required">Buka Gate dan sambungkan sekali sebelum memakai pintasan.</string>
-    <string name="tile_identity_required">Buka Gate dan siapkan akun WARP saat ini.</string>
-    <string name="tile_vpn_permission_required">Buka Gate untuk memberikan izin VPN Android.</string>
-    <string name="tile_proxy_only">Hanya proksi lokal yang aktif. Buka Proksi di Gate dan aktifkan VPN.</string>
+    <string name="tile_open_app">Buka GateRoute</string>
+    <string name="tile_profile_required">Buka GateRoute dan sambungkan sekali sebelum memakai pintasan.</string>
+    <string name="tile_identity_required">Buka GateRoute dan siapkan akun WARP saat ini.</string>
+    <string name="tile_vpn_permission_required">Buka GateRoute untuk memberikan izin VPN Android.</string>
+    <string name="tile_proxy_only">Hanya proksi lokal yang aktif. Buka Proksi di GateRoute dan aktifkan VPN.</string>
     <string name="shortcut_connect">Sambungkan</string>
     <string name="shortcut_disconnect">Putuskan</string>
     <string name="shortcut_profiles">Kelola akun</string>
-    <string name="vpn_notif_ip_unavailable">Tersambung, tetapi %1$s tidak tersedia. Buka Gate untuk detail.</string>
+    <string name="vpn_notif_ip_unavailable">Tersambung, tetapi %1$s tidak tersedia. Buka GateRoute untuk detail.</string>
 </resources>

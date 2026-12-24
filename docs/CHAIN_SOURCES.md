@@ -1,6 +1,6 @@
 # Where chain exits come from / 链式代理的出口来源
 
-Gate 的链式代理有七种来源，但「来源」只是协议，不是供应商：真正决定能不能用的
+GateRoute 的链式代理有七种来源，但「来源」只是协议，不是供应商：真正决定能不能用的
 是可获得的出口。本文记录 2026-12-12 实测过的一批出口供给，包含取样方式、可用
 率和已知限制。所有数字都可以用 `tool/chain_source_survey.py`、`tool/gate_probe.py`
 与 `tool/openvpn_source_check.py` 重跑，脚本只做握手与一次极小请求，不写任何远端。
@@ -88,7 +88,7 @@ outside the proxy.
 ssh -N -D 127.0.0.1:11080 user@host
 ```
 
-然后在 Gate 里选 **SOCKS5**，主机 `127.0.0.1`、端口 `11080`。2026-12-12 用这种方式
+然后在 GateRoute 里选 **SOCKS5**，主机 `127.0.0.1`、端口 `11080`。2026-12-12 用这种方式
 两次核对出口地址，结果都是被连主机自己的公网地址，说明流量确实从那里出去。它
 比公共代理可靠得多，也不引人注意：隧道是 SSH，出口是你认识的机器。
 
@@ -100,13 +100,13 @@ draws no attention: the tunnel is SSH and the exit is a machine you know.
 
 ## WARP and Proton / WARP 与 Proton
 
-**WARP via WireGuard** 不需要供应商：Gate 自己用一份免费 WARP 密钥注册，出口是
+**WARP via WireGuard** 不需要供应商：GateRoute 自己用一份免费 WARP 密钥注册，出口是
 Cloudflare 的边缘。**Proton VPN** 的免费层可用，但注册要过网页验证码，只能在
-浏览器里完成一次，之后的凭据由 Gate 保存。两者都在应用内完成，不需要外部列表。
+浏览器里完成一次，之后的凭据由 GateRoute 保存。两者都在应用内完成，不需要外部列表。
 
-**WARP via WireGuard** needs no supplier: Gate registers a free WARP key itself and
+**WARP via WireGuard** needs no supplier: GateRoute registers a free WARP key itself and
 exits at Cloudflare's edge. Proton VPN's free tier works, but sign-up passes a web
-captcha once in a browser; Gate stores the credentials afterwards. Both are
+captcha once in a browser; GateRoute stores the credentials afterwards. Both are
 configured inside the app and need no external list.
 
 ## VPNBook / VPNBook

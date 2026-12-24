@@ -209,14 +209,14 @@ internal object BackupArchiveCodec {
         } catch (_: JSONException) {
             throw BackupInvalidException("The backup file is not valid JSON")
         }
-        if (root.optString("format") != FORMAT) throw BackupInvalidException("The file is not a Gate backup")
+        if (root.optString("format") != FORMAT) throw BackupInvalidException("The file is not a GateRoute backup")
         if (root.optInt("version", -1) != VERSION) {
             throw BackupInvalidException("This backup version is not supported")
         }
         val config = decodeFiles(root.optJSONObject("config") ?: JSONObject(), "config", allowNested = true)
         val profileBytes = config[CONFIG_FILE]
         if (profileBytes == null || profileBytes.isEmpty()) {
-            throw BackupInvalidException("The backup does not contain Gate's profiles")
+            throw BackupInvalidException("The backup does not contain GateRoute's profiles")
         }
         val policy = decodeFiles(root.optJSONObject("policy") ?: JSONObject(), "policy", allowNested = false)
         val identities = decodeIdentities(root.optJSONObject("identities") ?: JSONObject())
@@ -384,7 +384,7 @@ internal object AndroidBackup {
         val policyFiles = BackupFiles.readDirectory(policyDirectory(app), allowNested = false)
         try {
             if (!configFiles.containsKey("profiles-v2.json")) {
-                throw IOException("Gate has no profile data to back up")
+                throw IOException("GateRoute has no profile data to back up")
             }
             val identities = linkedMapOf<String, Map<SecureIdentityStore.Record, ByteArray>>()
             for (profileId in BackupArchiveCodec.profileIds(configFiles)) {

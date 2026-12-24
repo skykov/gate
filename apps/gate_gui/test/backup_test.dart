@@ -292,7 +292,7 @@ void main() {
     final engine = _BackupEngine()
       ..importError = const EngineException(
         'BACKUP_INVALID',
-        'The selected file is not a valid Gate backup.',
+        'The selected file is not a valid GateRoute backup.',
       );
     final app = await _open(tester, engine);
     final s = app.strings;

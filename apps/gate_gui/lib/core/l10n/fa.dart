@@ -14,9 +14,9 @@ const Map<String, String> kFaCatalog = <String, String>{
   'disable_quic': "غیرفعال کردن QUIC",
   'disable_quic_managed': 'به‌طور خودکار توسط اتصال فعلی مدیریت می‌شود',
   'disable_quic_help':
-      "ترافیک UDP 443 عبوری از Gate (بیشتر QUIC) را مسدود می‌کند تا برنامه‌ها به TCP برگردند. ترافیک مستقیم و اتصال خود Gate تغییری نمی‌کند. بلافاصله اعمال می‌شود.",
+      "ترافیک UDP 443 عبوری از GateRoute (بیشتر QUIC) را مسدود می‌کند تا برنامه‌ها به TCP برگردند. ترافیک مستقیم و اتصال خود GateRoute تغییری نمی‌کند. بلافاصله اعمال می‌شود.",
   'disable_quic_unsupported':
-      'مسدودسازی QUIC در حال حاضر در دسترس نیست. Gate را دوباره راه‌اندازی کنید؛ اگر همچنان در دسترس نبود، در تنظیمات به‌روزرسانی‌ها را بررسی کنید.',
+      'مسدودسازی QUIC در حال حاضر در دسترس نیست. GateRoute را دوباره راه‌اندازی کنید؛ اگر همچنان در دسترس نبود، در تنظیمات به‌روزرسانی‌ها را بررسی کنید.',
   'technical_details': 'جزئیات فنی',
   'diag_skip_disconnected': 'برای اجرای این بررسی متصل شوید.',
   'diag_skip_disabled': 'این قابلیت خاموش است.',
@@ -24,8 +24,8 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_skip_traffic':
       'از اتصال استفاده کنید، سپس این بررسی را دوباره اجرا کنید.',
   'diag_skip_deep': 'برای اجرای این بررسی، حالت عمیق را انتخاب کنید.',
-  'app_loading': "در حال بارگذاری Gate",
-  'app_name': 'Gate',
+  'app_loading': "در حال بارگذاری GateRoute",
+  'app_name': 'GateRoute',
   'diag_fail_L4_SESSION_UNAVAILABLE': 'نشست L4 در دسترس نیست',
   'diag_fail_L4_PROTOCOL_ERROR': 'خطای پروتکل L4',
   'diag_fail_L4_CONNECT_REJECTED': 'درخواست L4 CONNECT رد شد',
@@ -36,14 +36,14 @@ const Map<String, String> kFaCatalog = <String, String>{
   'window_maximize': 'بزرگ‌کردن',
   'window_restore': 'بازگرداندن پنجره',
   'window_close': 'بستن',
-  'tray_open': 'باز کردن Gate',
+  'tray_open': 'باز کردن GateRoute',
   'tray_connect_profile': 'اتصال حساب فعلی',
   'tray_disconnect_profile': 'قطع اتصال حساب فعلی',
   'tray_disconnect_exit': 'قطع اتصال و خروج',
   'notice_connection_interrupted':
-      'اتصال قطع شد. Gate در حال تلاش برای بازیابی آن است.',
+      'اتصال قطع شد. GateRoute در حال تلاش برای بازیابی آن است.',
   'notice_connection_failed':
-      'Gate نتوانست اتصال را حفظ کند. برای جزئیات، Gate را باز کنید.',
+      'GateRoute نتوانست اتصال را حفظ کند. برای جزئیات، GateRoute را باز کنید.',
   'notice_connection_restored': 'اتصال بازیابی شد.',
   'notice_kill_switch_blocking':
       'Kill Switch تا زمان بازیابی اتصال یا قطع اتصال توسط شما، ترافیک شبکه را مسدود می‌کند.',
@@ -88,7 +88,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'not_available': 'در دسترس نیست',
   'location_disconnected': 'در انتظار اتصال',
   'engine_unavailable':
-      'سرویس اتصال راه‌اندازی نشد. Gate را کاملاً ببندید و دوباره باز کنید. اگر مشکل ادامه داشت، عیب‌یابی را باز کنید.',
+      'سرویس اتصال راه‌اندازی نشد. GateRoute را کاملاً ببندید و دوباره باز کنید. اگر مشکل ادامه داشت، عیب‌یابی را باز کنید.',
   'dismiss': 'رد کردن',
   'new_profile': 'افزودن حساب',
   'profile_name': 'نام حساب',
@@ -109,7 +109,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'zero_trust_open_login': 'باز کردن ورود سازمان',
   'zero_trust_browser_failed': 'مرورگر سیستم باز نشد.',
   'zero_trust_manual_callback':
-      'پس از ورود به Gate برگردید. اگر ورود خودکار تکمیل نشد، پیوندی را که در صفحهٔ ورود WARP را باز می‌کند به‌طور کامل کپی کنید و در کادر زیر بچسبانید.',
+      'پس از ورود به GateRoute برگردید. اگر ورود خودکار تکمیل نشد، پیوندی را که در صفحهٔ ورود WARP را باز می‌کند به‌طور کامل کپی کنید و در کادر زیر بچسبانید.',
   'zero_trust_callback_received':
       'اطلاعات ورود دریافت شد. راه‌اندازی حساب را ادامه دهید.',
   'zero_trust_callback': 'پیوند بازگشت پس از ورود',
@@ -138,7 +138,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   "zero_trust_endpoint_risk_locked":
       "پیش از ویرایش نشانی‌ها، خطرها را تأیید کنید.",
   "zero_trust_endpoint_unsupported":
-      "برای ویرایش نقاط پایانی Zero Trust، Gate را به‌روز کنید.",
+      "برای ویرایش نقاط پایانی Zero Trust، GateRoute را به‌روز کنید.",
   "zero_trust_reauth_endpoints":
       "ورود دوباره نشانی‌های ثبت‌شدهٔ نقاط پایانی را بازیابی و نشانی‌های سفارشی را حذف می‌کند.",
   'experimental': 'آزمایشی',
@@ -156,7 +156,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'delete': 'حذف',
   'delete_profile': 'حساب حذف شود؟',
   'delete_profile_body':
-      "این حساب و اطلاعات ورود WARP آن از این دستگاه حذف شود؟ اگر کلید مجوز پیوند داده شده باشد، Gate تلاش می‌کند پیوند آن را نیز لغو کند.",
+      "این حساب و اطلاعات ورود WARP آن از این دستگاه حذف شود؟ اگر کلید مجوز پیوند داده شده باشد، GateRoute تلاش می‌کند پیوند آن را نیز لغو کند.",
   'delete_zero_trust_profile_body':
       'این حساب و اطلاعات ورود آن از این دستگاه حذف می‌شود. برای لغو ثبت دستگاه در Zero Trust سازمان، با مدیر سازمان تماس بگیرید.',
   'license_not_applicable': 'حساب سازمانی · آزمایشی',
@@ -212,7 +212,7 @@ const Map<String, String> kFaCatalog = <String, String>{
       'گذرواژه تنظیم شده است. برای جایگزینی، گذرواژهٔ جدیدی وارد کنید.',
   'proxy_auth_clear': 'برداشتن محافظت با گذرواژه',
   'general': 'عمومی',
-  'start_on_boot': 'اجرای Gate هنگام ورود شما',
+  'start_on_boot': 'اجرای GateRoute هنگام ورود شما',
   'close_to_tray': 'بستن پنجره به سینی سیستم',
   'add_quick_settings_tile': 'افزودن کاشی تنظیمات سریع',
   'theme': 'پوسته',
@@ -248,7 +248,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'update_available': 'نسخهٔ جدیدتری در دسترس است:',
   'already_latest': 'این نصب هم‌اکنون به‌روز است.',
   'open_release': 'باز کردن صفحهٔ انتشار',
-  'update_startup_description': 'هنگام شروع Gate، به‌روزرسانی‌ها بررسی شوند.',
+  'update_startup_description': 'هنگام شروع GateRoute، به‌روزرسانی‌ها بررسی شوند.',
   'update_checking': 'در حال بررسی به‌روزرسانی…',
   'update_downloading': 'در حال دریافت به‌روزرسانی…',
   'update_verifying': 'در حال تأیید بستهٔ به‌روزرسانی…',
@@ -287,7 +287,7 @@ const Map<String, String> kFaCatalog = <String, String>{
       'سریع‌ترین نقطهٔ پایانی در دسترس این حساب را انتخاب می‌کند. تغییرات نشانی فقط در حالت سفارشی ذخیره می‌شوند.',
   'endpoint_custom_help': 'از نشانی‌های IPv4 و IPv6 زیر استفاده می‌کند.',
   'endpoint_unsupported':
-      'برای انتخاب خودکار نقطهٔ پایانی، Gate را به‌روزرسانی کنید.',
+      'برای انتخاب خودکار نقطهٔ پایانی، GateRoute را به‌روزرسانی کنید.',
   'endpoint_ipv4': 'نقطهٔ پایانی IPv4',
   'endpoint_ipv6': 'نقطهٔ پایانی IPv6',
   'sni': 'SNI',
@@ -314,9 +314,9 @@ const Map<String, String> kFaCatalog = <String, String>{
   'kill_switch_help_android':
       'مسدودسازی ترافیک هنگام اتصال، اتصال مجدد یا خطا. فقط هنگام اجرای سرویس VPN.',
   'start_on_boot_android':
-      'Gate را پس از راه‌اندازی مجدد دستگاه اجرا می‌کند. برای اتصال خودکار، «اتصال خودکار حساب جاری هنگام شروع» را نیز روشن کنید.',
+      'GateRoute را پس از راه‌اندازی مجدد دستگاه اجرا می‌کند. برای اتصال خودکار، «اتصال خودکار حساب جاری هنگام شروع» را نیز روشن کنید.',
   'add_quick_settings_tile_help':
-      'کاشی Gate را در Android 13 یا جدیدتر اضافه کنید. در نسخه‌های قدیمی‌تر آن را دستی از تنظیمات سریع اضافه کنید.',
+      'کاشی GateRoute را در Android 13 یا جدیدتر اضافه کنید. در نسخه‌های قدیمی‌تر آن را دستی از تنظیمات سریع اضافه کنید.',
   'always_on_vpn': 'باز کردن تنظیمات «VPN همیشه روشن»',
   'always_on_vpn_help':
       'برای جلوگیری از نشت پس از بسته شدن برنامه، «VPN همیشه روشن» و «اتصالات مسدود‌شده بدون VPN» را فعال کنید.',
@@ -335,7 +335,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'per_app_bypass_help':
       'برنامه‌های علامت‌خورده بدون VPN مستقیماً وصل می‌شوند. همهٔ برنامه‌های دیگر، از جمله برنامه‌های تازه نصب‌شده، از VPN استفاده می‌کنند.',
   'per_app_bypass_scope':
-      'برنامه‌های مستثنا از Gate عبور نمی‌کنند، بنابراین DNS، مسدودسازی تبلیغات و قواعد مسیریابی Gate روی آن‌ها اعمال نمی‌شود.',
+      'برنامه‌های مستثنا از GateRoute عبور نمی‌کنند، بنابراین DNS، مسدودسازی تبلیغات و قواعد مسیریابی GateRoute روی آن‌ها اعمال نمی‌شود.',
   'per_app_bypass_lockdown_help':
       'اگر «VPN همیشه روشن» و «اتصالات مسدود‌شده بدون VPN» فعال باشند، برنامه‌های مستثنا به‌جای اتصال مستقیم مسدود می‌شوند.',
   'per_app_search': 'جستجوی برنامه‌ها',
@@ -364,7 +364,7 @@ const Map<String, String> kFaCatalog = <String, String>{
       'مشکلات اتصال را بررسی کنید، گزارش‌ها را خروجی بگیرید و داده‌های محلی را مدیریت کنید.',
   'engine_status': 'اطلاعات اتصال',
   'version': 'نسخه',
-  'app_version': 'Gate 1.0.91',
+  'app_version': 'GateRoute 1.0.92',
   'logs': 'گزارش‌های محلی',
   'export_diagnostics': 'صادر کردن بستهٔ عیب‌یابی',
   'diagnostics_saved': 'بستهٔ عیب‌یابی در این مسیر ذخیره شد:',
@@ -375,12 +375,12 @@ const Map<String, String> kFaCatalog = <String, String>{
       'اتصال را قطع می‌کند و همهٔ حساب‌ها، اطلاعات ورود WARP، تنظیمات، حافظهٔ نهان و داده‌های عیب‌یابی را برای همیشه از این دستگاه حذف می‌کند.',
   'clear_all_data_confirm':
       'این کار برگشت‌پذیر نیست. اتصال قطع می‌شود، همهٔ حساب‌ها و اطلاعات ورود حذف می‌شوند و برنامه به صفحهٔ راه‌اندازی اولیه برمی‌گردد.',
-  'clear_all_data_complete': 'همهٔ داده‌های محلی Gate پاک شد.',
+  'clear_all_data_complete': 'همهٔ داده‌های محلی GateRoute پاک شد.',
   'unofficial':
       'کلاینت غیررسمی سازگار با خدمات Cloudflare® WARP®. به Cloudflare, Inc. وابسته نیست و از سوی این شرکت حمایت مالی یا تأیید نمی‌شود.',
   'trademark_attribution':
       'Cloudflare و WARP علائم تجاری و/یا علائم تجاری ثبت‌شدهٔ Cloudflare, Inc. در ایالات متحده و سایر حوزه‌های قضایی هستند.',
-  'welcome_title': 'به Gate خوش آمدید',
+  'welcome_title': 'به GateRoute خوش آمدید',
   'setup_progress': 'گام راه‌اندازی {current} از {total}',
   'get_started': 'شروع کنید',
   'permissions_title': 'مجوزهای سیستم',
@@ -388,7 +388,7 @@ const Map<String, String> kFaCatalog = <String, String>{
       'برای عبور ترافیک برنامه‌ها از VPN به اجازهٔ سیستم نیاز است. بسته به حالت انتخاب‌شده، ممکن است DNS، مسیرهای شبکه، دیوارهٔ آتش یا پروکسی سیستم نیز تغییر کند.',
   'terms_title': 'شرایط Cloudflare',
   'terms_body':
-      'Gate یک کلاینت مستقل است. استفاده از WARP شخصی یا ثبت‌نام آزمایشی Zero Trust همچنان تابع شرایط و سیاست حریم خصوصی Cloudflare است.',
+      'GateRoute یک کلاینت مستقل است. استفاده از WARP شخصی یا ثبت‌نام آزمایشی Zero Trust همچنان تابع شرایط و سیاست حریم خصوصی Cloudflare است.',
   'terms_accept': 'این شرایط را می‌فهمم و می‌پذیرم.',
   'identity_title': 'راه‌اندازی حساب شخصی WARP',
   'register_new': 'ایجاد حساب رایگان WARP',
@@ -412,7 +412,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'bypass_targets_hint':
       'در هر خط یک CIDR، IP یا دامنه. همه زیردامنه‌ها را شامل می‌شود. برنامه‌های دارای DNS رمزگذاری‌شده مستقل فقط با IP تطبیق می‌یابند.',
   'bypass_unsupported':
-      'این نسخه از Gate از مقصدهای مستقیم سفارشی پشتیبانی نمی‌کند. در تنظیمات به‌روزرسانی‌ها را بررسی کنید.',
+      'این نسخه از GateRoute از مقصدهای مستقیم سفارشی پشتیبانی نمی‌کند. در تنظیمات به‌روزرسانی‌ها را بررسی کنید.',
   'bypass_limit': 'حداکثر ۲۵۶ قاعدهٔ نشانی و ۲۵۶ دامنه.',
   'routing_limit':
       'حداکثر ۴۰۹۶ قاعدهٔ نشانی و ۴۰۹۶ دامنه، با مجموع متن قواعد تا ۳۸۴ کیلوبایت.',
@@ -421,7 +421,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'bypass_line_error': 'خط {line}: {reason}',
   'bypass_summary': '{countries} منطقه · {targets} مقصد سفارشی',
   'geo_direct_help':
-      'ترافیک مطابق این کشورها یا مناطق از VPN/TUN در Gate و پروکسی‌های محلی HTTP و SOCKS5 عبور نمی‌کند. ارائه‌دهندهٔ DNS شبکهٔ فعلی ممکن است نام دامنه‌های درخواستی را ببیند. برنامه‌هایی که از DNS رمزگذاری‌شده استفاده می‌کنند فقط بر اساس نشانی IP مسیریابی می‌شوند.',
+      'ترافیک مطابق این کشورها یا مناطق از VPN/TUN در GateRoute و پروکسی‌های محلی HTTP و SOCKS5 عبور نمی‌کند. ارائه‌دهندهٔ DNS شبکهٔ فعلی ممکن است نام دامنه‌های درخواستی را ببیند. برنامه‌هایی که از DNS رمزگذاری‌شده استفاده می‌کنند فقط بر اساس نشانی IP مسیریابی می‌شوند.',
   'geo_update_all': 'به‌روزرسانی داده‌های جغرافیایی',
   'geo_last_updated': 'آخرین به‌روزرسانی موفق: {current}',
   'geo_never_updated': 'هنوز به‌روزرسانی نشده',
@@ -549,52 +549,52 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_check_tunnel_ipv6_egress': 'خروج IPv6',
   'diag_check_protection_kill_switch': 'وضعیت Kill Switch',
   'diag_check_protection_dns_path': 'مسیر DNS',
-  'diag_check_protection_route_ownership': 'مسیرهای شبکه تحت مدیریت Gate',
+  'diag_check_protection_route_ownership': 'مسیرهای شبکه تحت مدیریت GateRoute',
   'diag_check_protection_recovery_journal': 'دفتر بازیابی',
   'diag_fail_ENGINE_BINARY_MISSING': 'برنامه سرویس اتصال موجود نیست',
   'diag_fail_ENGINE_START_FAILED': 'سرویس اتصال آغاز نشد',
   'diag_fail_ENGINE_START_TIMEOUT': 'زمان آغاز سرویس اتصال به پایان رسید',
-  'diag_fail_ENGINE_REQUEST_TIMEOUT': 'سرویس Gate به‌موقع پاسخ نداد',
+  'diag_fail_ENGINE_REQUEST_TIMEOUT': 'سرویس GateRoute به‌موقع پاسخ نداد',
   'diag_fail_ENGINE_REQUEST_CANCELLED': 'درخواست لغو شد',
-  'diag_fail_ENGINE_CLOSED': 'ارتباط با سرویس Gate قطع شد',
-  'diag_fail_ENGINE_IPC_UNAVAILABLE': 'Gate نتوانست به سرویس خودش متصل شود',
-  'diag_fix_check_engine_files': 'بررسی کنید آنتی‌ویروس فایل‌های Gate را قرنطینه نکرده باشد. اگر همین حالا بسته را از حالت فشرده خارج کرده‌اید، بسته کامل را دوباره دانلود و روی پوشه موجود نصب کنید.',
-      'diag_fail_CHAIN_FILE_UNAVAILABLE': 'Gate نمی‌تواند این پرونده پروفایل زنجیره را بخواند',
+  'diag_fail_ENGINE_CLOSED': 'ارتباط با سرویس GateRoute قطع شد',
+  'diag_fail_ENGINE_IPC_UNAVAILABLE': 'GateRoute نتوانست به سرویس خودش متصل شود',
+  'diag_fix_check_engine_files': 'بررسی کنید آنتی‌ویروس فایل‌های GateRoute را قرنطینه نکرده باشد. اگر همین حالا بسته را از حالت فشرده خارج کرده‌اید، بسته کامل را دوباره دانلود و روی پوشه موجود نصب کنید.',
+      'diag_fail_CHAIN_FILE_UNAVAILABLE': 'GateRoute نمی‌تواند این پرونده پروفایل زنجیره را بخواند',
   'diag_fail_CHAIN_FILE_BUSY': 'این پرونده پروفایل زنجیره در برنامه دیگری باز است',
   'diag_fail_CHAIN_FILE_TOO_LARGE': 'این پرونده پروفایل زنجیره بسیار بزرگ است',
-  'diag_fail_CHAIN_FILE_COUNT_LIMIT': 'تعداد پروفایل‌های زنجیره در پرونده بیش از حد مجاز Gate است',
+  'diag_fail_CHAIN_FILE_COUNT_LIMIT': 'تعداد پروفایل‌های زنجیره در پرونده بیش از حد مجاز GateRoute است',
   'diag_fail_CHAIN_FILE_ENCODING_INVALID': 'این پرونده متن معتبر UTF-8 نیست',
-  'diag_fail_UPDATE_STORAGE_UNAVAILABLE': 'Gate نمی‌تواند به‌روزرسانی را اینجا ذخیره کند',
+  'diag_fail_UPDATE_STORAGE_UNAVAILABLE': 'GateRoute نمی‌تواند به‌روزرسانی را اینجا ذخیره کند',
   'diag_fail_UPDATE_PACKAGE_INVALID': 'پرونده به‌روزرسانی ناقص یا آسیب‌دیده است',
-  'diag_fail_UPDATE_HELPER_UNAVAILABLE': 'برنامه کمکی به‌روزرسانی Gate موجود نیست',
+  'diag_fail_UPDATE_HELPER_UNAVAILABLE': 'برنامه کمکی به‌روزرسانی GateRoute موجود نیست',
   'diag_fail_UPDATE_PLATFORM_UNSUPPORTED': 'این نصب نمی‌تواند خودش را به‌روزرسانی کند',
-  'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'Gate نتوانست برنامه به‌روزرسانی را اجرا کند',
+  'diag_fail_UPDATE_INSTALL_LAUNCH_FAILED': 'GateRoute نتوانست برنامه به‌روزرسانی را اجرا کند',
   'diag_fail_UPDATE_INSTALL_SESSION_FAILED': 'Android نتوانست نصب به‌روزرسانی را آماده کند',
   'diag_fail_UPDATE_INSTALL_PERMISSION_UNAVAILABLE': 'Android نتوانست مجوز نصب را بررسی کند',
-  'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'Gate برای نصب برنامه‌های ناشناس به مجوز نیاز دارد',
+  'diag_fail_UPDATE_INSTALL_PERMISSION_DENIED': 'GateRoute برای نصب برنامه‌های ناشناس به مجوز نیاز دارد',
   'diag_fail_UPDATE_INSTALL_IN_PROGRESS': 'یک نصب به‌روزرسانی دیگر هم‌اکنون در انتظار تأیید است',
   'diag_fail_UPDATE_INSTALL_CANCELLED': 'نصب به‌روزرسانی لغو شد',
   'diag_fail_UPDATE_INSTALL_CONFIRM_UNAVAILABLE': 'Android نتوانست تأیید نصب را باز کند',
-  'diag_fail_UPDATE_DISCONNECT_FAILED': 'Gate نتوانست پیش از نصب، اتصال را قطع کند',
-  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'Gate نتوانست به‌روزرسانی را دانلود کند',
+  'diag_fail_UPDATE_DISCONNECT_FAILED': 'GateRoute نتوانست پیش از نصب، اتصال را قطع کند',
+  'diag_fail_UPDATE_DOWNLOAD_FAILED': 'GateRoute نتوانست به‌روزرسانی را دانلود کند',
   'diag_fail_DATA_PLANE_FAILED': 'اتصال نتوانست ترافیک را منتقل کند',
-  'diag_fail_PROXY_LISTENER_FAILED': 'Gate نتوانست پروکسی محلی را راه‌اندازی کند',
+  'diag_fail_PROXY_LISTENER_FAILED': 'GateRoute نتوانست پروکسی محلی را راه‌اندازی کند',
   'diag_fail_PLATFORM_VPN_FAILED': 'VPN سیستمی پیکربندی نشد',
-  'diag_fail_GEO_RULES_FAILED': 'Gate نتوانست قواعد عبور مستقیم را اعمال کند',
-  'diag_fail_PERSISTENCE_FAILED': 'Gate نتوانست داده‌های خود را ذخیره کند',
+  'diag_fail_GEO_RULES_FAILED': 'GateRoute نتوانست قواعد عبور مستقیم را اعمال کند',
+  'diag_fail_PERSISTENCE_FAILED': 'GateRoute نتوانست داده‌های خود را ذخیره کند',
   'diag_fail_VPN_GATE_FAILED': 'فهرست سرورهای VPN Gate به‌روزرسانی نشد',
-  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'Gate نتوانست بستهٔ تشخیص را ذخیره کند',
+  'diag_fail_DIAGNOSTICS_EXPORT_FAILED': 'GateRoute نتوانست بستهٔ تشخیص را ذخیره کند',
   'diag_fail_DIAGNOSTICS_NOT_STARTED': 'هیچ تشخیصی در حال اجرا نیست',
   'diag_fail_DIAGNOSTIC_SESSION_MISMATCH': 'آن اجرای تشخیص دیگر اجرای فعلی نیست',
   'diag_fail_SENSITIVE_OUTPUT_FAILED':
-      'Gate نتوانست کلید مجوز را کپی کند یا config.json را ذخیره کند',
+      'GateRoute نتوانست کلید مجوز را کپی کند یا config.json را ذخیره کند',
   'diag_fail_UPDATE_DOWNLOAD_SIZE_MISMATCH': 'به‌روزرسانی دانلودشده با بستهٔ منتشرشده مطابقت ندارد',
   'diag_fail_ENGINE_UNAVAILABLE': 'سرویس اتصال در دسترس نیست',
   'diag_fail_ENDPOINT_PIN_REFRESH_FAILED': 'نشانیهای ذخیرهشده بهروزرسانی نشد',
   'diag_fail_ENDPOINT_PIN_RETRY_FAILED': 'تلاش دوباره با نشانیهای ذخیرهشده ناموفق بود',
   'diag_fail_LINUX_PLATFORM_FAILED': 'این سیستم لینوکس نمیتواند تنظیمات VPN را اعمال کند',
   'diag_fail_AGENT_UNREACHABLE':
-      'ارتباط با سرویس شبکهٔ سیستمی Gate برقرار نشد',
+      'ارتباط با سرویس شبکهٔ سیستمی GateRoute برقرار نشد',
   'diag_fail_VPN_SERVICE_UNAVAILABLE': 'سرویس VPN در دسترس نیست',
   'diag_fail_PROXY_PORT_IN_USE': 'پورت پروکسی در حال استفاده است',
   'diag_fail_PHYSICAL_IPV4_UNAVAILABLE': 'IPv4 فیزیکی در دسترس نیست',
@@ -630,8 +630,8 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fail_SYSTEM_PROXY_STATE_MISMATCH': 'وضعیت پروکسی سیستم مطابقت ندارد',
   'diag_fail_ROUTE_RESTORE_INCOMPLETE': 'بازیابی مسیر ناقص است',
   'diag_fail_DNS_RESTORE_INCOMPLETE': 'بازیابی DNS ناقص است',
-  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'Gate نتوانست پراکسی سیستم ویندوز را اعمال کند',
-  'diag_fail_SYSTEM_PROXY_STALE': 'وضعیت پروکسی سیستم Gate پاک‌سازی نشده است',
+  'diag_fail_SYSTEM_PROXY_APPLY_FAILED': 'GateRoute نتوانست پراکسی سیستم ویندوز را اعمال کند',
+  'diag_fail_SYSTEM_PROXY_STALE': 'وضعیت پروکسی سیستم GateRoute پاک‌سازی نشده است',
   'diag_fail_PLATFORM_RECOVERY_PENDING':
       'تنظیمات شبکهٔ سیستم هنوز بازگردانده نشده است',
   'diag_fail_PACKET_SEND_FAILED': 'ارسال بسته ناموفق بود',
@@ -647,7 +647,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fix_try_http2':
       'در تنظیمات، بخش تنظیمات پیشرفتهٔ شبکه را باز کنید، HTTP/2 را انتخاب و تغییرات را اعمال کنید، سپس دوباره متصل شوید.',
   'diag_fix_check_physical_network':
-      'مطمئن شوید Wi-Fi یا اینترنت همراه بدون Gate کار می‌کند، سپس دوباره متصل شوید.',
+      'مطمئن شوید Wi-Fi یا اینترنت همراه بدون GateRoute کار می‌کند، سپس دوباره متصل شوید.',
   'diag_fix_refresh_or_replace_identity':
       'در حساب‌ها، «راه‌اندازی حساب WARP» را باز کنید. دوباره وارد شوید یا حساب جدیدی بسازید، سپس متصل شوید.',
   'diag_fix_replace_identity':
@@ -655,7 +655,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fix_review_configuration':
       'در تنظیمات، بخش تنظیمات پیشرفتهٔ شبکه را باز کنید، کادرهای مشخص‌شده را اصلاح و تغییرات را اعمال کنید.',
   'diag_fix_restore_platform_state':
-      'Gate را کاملاً ببندید، دوباره باز کنید و تلاش کنید. اگر مشکل ادامه داشت، عیب‌یابی را باز کنید و بستهٔ عیب‌یابی را برای پشتیبانی صادر کنید.',
+      'GateRoute را کاملاً ببندید، دوباره باز کنید و تلاش کنید. اگر مشکل ادامه داشت، عیب‌یابی را باز کنید و بستهٔ عیب‌یابی را برای پشتیبانی صادر کنید.',
   'diag_fix_resolve_dependency':
       'ابتدا مشکلات بررسی‌های ناموفق را برطرف کنید، سپس عیب‌یابی را دوباره اجرا کنید.',
   'diag_fix_run_deep_diagnostics':
@@ -665,26 +665,26 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fix_inspect_platform_state':
       'عیب‌یابی را باز کنید و بررسی‌های بخش حفاظت سامانه را ببینید. اگر همچنان ناموفق بودند، بستهٔ عیب‌یابی را برای پشتیبانی صادر کنید.',
   'diag_fix_generate_tunnel_traffic':
-      'یک صفحهٔ وب را از طریق اتصال Gate باز کنید، سپس بررسی را دوباره اجرا کنید.',
+      'یک صفحهٔ وب را از طریق اتصال GateRoute باز کنید، سپس بررسی را دوباره اجرا کنید.',
   'diag_fix_export_diagnostics':
       'بستهٔ عیب‌یابی را صادر کنید و برای پشتیبانی بفرستید. اطلاعات حساس حذف می‌شود.',
   'diag_fix_retry': 'کمی بعد دوباره تلاش کنید.',
   'diag_fix_none': 'اقدامی لازم نیست.',
-  'diag_fail_APP_DATA_UNAVAILABLE': 'Gate نمی‌تواند پوشه داده خود را باز کند',
-    'diag_fix_download_update_again': 'به‌روزرسانی را دوباره از صفحه انتشار دانلود کنید و سپس از Gate دوباره تلاش کنید.',
+  'diag_fail_APP_DATA_UNAVAILABLE': 'GateRoute نمی‌تواند پوشه داده خود را باز کند',
+    'diag_fix_download_update_again': 'به‌روزرسانی را دوباره از صفحه انتشار دانلود کنید و سپس از GateRoute دوباره تلاش کنید.',
   'diag_fix_install_manually': 'نسخه جدید را از صفحه انتشار دانلود کنید و روی پوشه فعلی نصب کنید.',
-  'diag_fix_allow_install_permission': 'در تنظیمات Android به Gate اجازه دهید برنامه‌های ناشناس را نصب کند، سپس دوباره تلاش کنید.',
-  'diag_fix_check_app_data': 'بررسی کنید آنتی‌ویروس یا خط‌مشی امنیتی مانع نوشتن Gate در پوشه کاربری شما می‌شود، سپس Gate را دوباره باز کنید.',
-    'diag_fix_choose_chain_file': 'پرونده پروفایل زنجیره‌ای را انتخاب کنید که Gate صادر کرده است. اگر از ابزار دیگری آمده، دوباره از همان ابزار صادر کنید.',
-  'diag_fix_export_bundle': 'پوشه‌ای را انتخاب کنید که Gate بتواند در آن بنویسد، سپس بستهٔ تشخیص را دوباره صادر کنید.',
+  'diag_fix_allow_install_permission': 'در تنظیمات Android به GateRoute اجازه دهید برنامه‌های ناشناس را نصب کند، سپس دوباره تلاش کنید.',
+  'diag_fix_check_app_data': 'بررسی کنید آنتی‌ویروس یا خط‌مشی امنیتی مانع نوشتن GateRoute در پوشه کاربری شما می‌شود، سپس GateRoute را دوباره باز کنید.',
+    'diag_fix_choose_chain_file': 'پرونده پروفایل زنجیره‌ای را انتخاب کنید که GateRoute صادر کرده است. اگر از ابزار دیگری آمده، دوباره از همان ابزار صادر کنید.',
+  'diag_fix_export_bundle': 'پوشه‌ای را انتخاب کنید که GateRoute بتواند در آن بنویسد، سپس بستهٔ تشخیص را دوباره صادر کنید.',
   'diag_fix_copy_or_save_secret':
-      'برنامه‌هایی را که از کلیپ‌بورد استفاده می‌کنند ببندید، یا پوشه‌ای را انتخاب کنید که Gate بتواند در آن بنویسد، سپس دوباره امتحان کنید.',
-  'diag_fail_CLEAR_ALL_FAILED': 'Gate نتوانست همه داده‌های محلی را پاک کند',
-  'diag_fail_LOCAL_PREFERENCES_FAILED': 'Gate نتوانست این تنظیم را روی این دستگاه ذخیره کند',
-  'diag_fail_PROFILE_STORE_FAILED': 'Gate نتوانست فهرست حساب‌ها را ذخیره یا بارگذاری کند',
-  'diag_fail_PER_APP_STORE_FAILED': 'Gate نتوانست قواعد پراکسی هر برنامه را ذخیره کند',
-  'diag_fail_PER_APP_CATALOG_FAILED': 'Gate نتوانست برنامه‌های نصب‌شده روی این دستگاه را فهرست کند',
-  'diag_fail_CHAIN_FILE_READ_FAILED': 'Gate نتوانست آن پرونده نمایه زنجیره را بخواند',
+      'برنامه‌هایی را که از کلیپ‌بورد استفاده می‌کنند ببندید، یا پوشه‌ای را انتخاب کنید که GateRoute بتواند در آن بنویسد، سپس دوباره امتحان کنید.',
+  'diag_fail_CLEAR_ALL_FAILED': 'GateRoute نتوانست همه داده‌های محلی را پاک کند',
+  'diag_fail_LOCAL_PREFERENCES_FAILED': 'GateRoute نتوانست این تنظیم را روی این دستگاه ذخیره کند',
+  'diag_fail_PROFILE_STORE_FAILED': 'GateRoute نتوانست فهرست حساب‌ها را ذخیره یا بارگذاری کند',
+  'diag_fail_PER_APP_STORE_FAILED': 'GateRoute نتوانست قواعد پراکسی هر برنامه را ذخیره کند',
+  'diag_fail_PER_APP_CATALOG_FAILED': 'GateRoute نتوانست برنامه‌های نصب‌شده روی این دستگاه را فهرست کند',
+  'diag_fail_CHAIN_FILE_READ_FAILED': 'GateRoute نتوانست آن پرونده نمایه زنجیره را بخواند',
   'diag_fix_default':
       'دوباره تلاش کنید. اگر مشکل ادامه داشت، عیب‌یابی را باز کنید و بستهٔ عیب‌یابی را برای پشتیبانی صادر کنید.',
   'diag_event_attempt_started': 'تلاش اتصال آغاز شد',
@@ -712,11 +712,11 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_verdict_section': 'محتمل‌ترین علت',
   'diag_verdict_no_problem': 'مشکلی پیدا نشد',
   'diag_verdict_inconclusive': 'این بررسی برای تصمیم‌گیری بسیار کم آزمود',
-  'diag_verdict_secure_storage': 'Gate نمی‌تواند اطلاعات ورود ذخیره‌شده را بخواند',
+  'diag_verdict_secure_storage': 'GateRoute نمی‌تواند اطلاعات ورود ذخیره‌شده را بخواند',
   'diag_verdict_restore_incomplete': 'اتصال قبلی سیستم را فقط تا حدی بازگرداند',
   'diag_verdict_mtu': 'تونل از اندازه بستهٔ کوچک‌تری استفاده می‌کند',
   'diag_verdict_quality': 'اتصال کند است یا بسته گم می‌شود',
-  'diag_verdict_reconnect_loop': 'Gate مدام دوباره وصل می‌شود',
+  'diag_verdict_reconnect_loop': 'GateRoute مدام دوباره وصل می‌شود',
   'diag_verdict_migration': 'اتصال نتوانست به مسیر بهتری برود',
   'diag_verdict_dns_direct': 'DNS رمزنگاری‌شده پاسخ نمی‌دهد',
   'diag_verdict_proton': 'Proton این اتصال را نگه نداشت',
@@ -752,7 +752,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   "routing_pending": "قواعد دانلودشده پس از اتصال مجدد اعمال می‌شوند.",
   'routing_current': "اتصال فعلی",
     'diag_fail_PLATFORM_SETUP_FAILED':
-      'Gate نتوانست آداپتور VPN را آماده کند',
+      'GateRoute نتوانست آداپتور VPN را آماده کند',
     'diag_fail_PLATFORM_PERMISSION_DENIED':
       'ویندوز اجازه ساخت آداپتور VPN را نداد',
     'diag_fail_ENDPOINT_UNREACHABLE':
@@ -760,24 +760,24 @@ const Map<String, String> kFaCatalog = <String, String>{
   'engine_config_system_proxy_needs_http':
       'پراکسی سیستم به پراکسی HTTP نیاز دارد: پراکسی HTTP را دوباره روشن کنید یا نخست پراکسی سیستم را خاموش کنید.',
   'engine_config_rejected':
-      'Gate با این تنظیمات شبکه شروع نمی‌شود. گزینه‌ای را که تغییر دادید برگردانید و دوباره تلاش کنید.',
+      'GateRoute با این تنظیمات شبکه شروع نمی‌شود. گزینه‌ای را که تغییر دادید برگردانید و دوباره تلاش کنید.',
   'backup_title': 'پشتیبان‌گیری و بازیابی',
   'backup_help': 'پروفایل‌ها، فایل‌های قواعد و هویت‌های محافظت‌شده این دستگاه را در یک فایل ذخیره کنید یا آن‌ها را از پشتیبان برگردانید. پشتیبان شامل هویت حساب‌ها است، پس آن را محفوظ نگه دارید.',
   'backup_export': 'خروجی‌گرفتن از پشتیبان',
   'backup_export_help': 'جایی را که فایل پشتیبان در آن ذخیره شود انتخاب کنید.',
   'backup_export_done': 'پشتیبان ذخیره شد.',
   'backup_restore': 'بازیابی از پشتیبان',
-  'backup_restore_help': 'یک فایل پشتیبان Gate (.json) انتخاب کنید. تا تأیید نکنید چیزی تغییر نمی‌کند.',
+  'backup_restore_help': 'یک فایل پشتیبان GateRoute (.json) انتخاب کنید. تا تأیید نکنید چیزی تغییر نمی‌کند.',
   'backup_confirm_title': 'همه داده‌های این دستگاه جایگزین شود؟',
-  'backup_confirm_body': 'Gate همه پروفایل‌ها، فایل‌های قواعد و هویت‌ها را با این پشتیبان جایگزین می‌کند و سپس دوباره راه‌اندازی می‌شود. این کار بازگشت‌پذیر نیست.',
+  'backup_confirm_body': 'GateRoute همه پروفایل‌ها، فایل‌های قواعد و هویت‌ها را با این پشتیبان جایگزین می‌کند و سپس دوباره راه‌اندازی می‌شود. این کار بازگشت‌پذیر نیست.',
   'backup_confirm_action': 'بازیابی و راه‌اندازی دوباره',
-  'backup_restoring': 'در حال بازیابی و راه‌اندازی دوباره Gate…',
+  'backup_restoring': 'در حال بازیابی و راه‌اندازی دوباره GateRoute…',
   'backup_restored': 'پشتیبان بازیابی شد.',
-  'backup_restore_failed': 'Gate نتوانست پشتیبان را بازیابی کند.',
+  'backup_restore_failed': 'GateRoute نتوانست پشتیبان را بازیابی کند.',
   'backup_preview': '{config} فایل پیکربندی، {policy} فایل قواعد و {identities} هویت محافظت‌شده.',
-  'diag_fix_choose_backup_file': 'یک فایل پشتیبان Gate (.json) انتخاب کنید و دوباره تلاش کنید.',
-  'diag_fail_BACKUP_INVALID': 'فایل انتخاب‌شده پشتیبان معتبر Gate نیست',
-  'diag_fail_BACKUP_FAILED': 'Gate نتوانست پشتیبان‌گیری یا بازیابی را کامل کند',
+  'diag_fix_choose_backup_file': 'یک فایل پشتیبان GateRoute (.json) انتخاب کنید و دوباره تلاش کنید.',
+  'diag_fail_BACKUP_INVALID': 'فایل انتخاب‌شده پشتیبان معتبر GateRoute نیست',
+  'diag_fail_BACKUP_FAILED': 'GateRoute نتوانست پشتیبان‌گیری یا بازیابی را کامل کند',
   'diag_fail_BACKUP_BUSY': 'یک عملیات پشتیبان دیگر در انتظار انتخاب فایل است',
   'diag_fail_BACKUP_UNAVAILABLE': 'هیچ انتخابگر فایلی روی این دستگاه موجود نیست',
   'diag_fail_BACKUP_NOT_STAGED': 'هیچ پشتیبانی در انتظار بازیابی نیست',
@@ -797,7 +797,7 @@ const Map<String, String> kFaCatalog = <String, String>{
   'diag_fail_BACKUP_PASSWORD_WEAK': 'گذرواژهٔ پشتیبان باید حداقل 8 نویسه باشد',
   'diag_fix_enter_backup_password': 'پشتیبان رمزگذاری‌شده را دوباره انتخاب کنید و گذرواژهٔ زمان برون‌بری را وارد کنید.',
   'diag_fix_choose_backup_password': 'از گذرواژه‌ای با حداقل 8 نویسه استفاده کنید یا پشتیبان را بدون گذرواژه ذخیره کنید.',
-  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'Gate نتوانست مکانی برای ذخیرهٔ بستهٔ تشخیص انتخاب کند',
+  'diag_fail_DIAGNOSTICS_DESTINATION_FAILED': 'GateRoute نتوانست مکانی برای ذخیرهٔ بستهٔ تشخیص انتخاب کند',
   'diag_fail_DIAGNOSTICS_IN_PROGRESS': 'یک خروجی تشخیصی دیگر از پیش در انتظار مقصد است',
   'diag_fail_DISCONNECT_IN_PROGRESS': 'قطع اتصال از پیش در حال انجام است',
   'diag_fail_RECONFIGURE_IN_PROGRESS': 'تغییر تنظیمات از پیش در حال اعمال است',
@@ -809,11 +809,11 @@ const Map<String, String> kFaCatalog = <String, String>{
   'guide_subtitle': 'نحوه کار هر قابلیت و رفع اشکال',
   'home_chain_needs_exit': 'ابتدا یک سرور خروجی انتخاب کنید، سپس زنجیره را روشن کنید.',
   'home_chain_source_unavailable': 'این منبع زنجیره در اینجا در دسترس نیست. ابتدا منبع دیگری انتخاب کنید.',
-  'diag_fail_CONFIRMATION_REQUIRED': 'Gate برای ادامه به تأیید شما نیاز دارد',
-  'diag_fail_INVALID_PROFILE': 'Gate نتوانست از این پروفایل استفاده کند',
-  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'Gate نتوانست نتیجه Proton VPN را تأیید کند',
+  'diag_fail_CONFIRMATION_REQUIRED': 'GateRoute برای ادامه به تأیید شما نیاز دارد',
+  'diag_fail_INVALID_PROFILE': 'GateRoute نتوانست از این پروفایل استفاده کند',
+  'diag_fail_PROTON_RESULT_UNCONFIRMED': 'GateRoute نتوانست نتیجه Proton VPN را تأیید کند',
   'diag_fail_TERMS_NOT_ACCEPTED': 'پیش از ثبت‌نام، شرایط Cloudflare را بپذیرید',
   'diag_fail_WARP_IDENTITY_REQUIRED': 'ابتدا یک هویت WARP روی این دستگاه تنظیم کنید',
-  'diag_fix_confirm_action': 'اقدام را در پیام Gate تأیید کنید، سپس دوباره تلاش کنید.',
+  'diag_fix_confirm_action': 'اقدام را در پیام GateRoute تأیید کنید، سپس دوباره تلاش کنید.',
   'diag_fix_accept_terms': 'در مرحله ثبت‌نام WARP شرایط Cloudflare را بپذیرید، سپس دوباره تلاش کنید.',
 };

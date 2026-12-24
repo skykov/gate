@@ -50,7 +50,7 @@ class ProxyNames(unittest.TestCase):
 
     def test_chinese_route_actions_through_gate_no_longer_say_proxy(self) -> None:
         source = REFINEMENTS.read_text(encoding="utf-8")
-        self.assertEqual(source.count("'routing_action_proxy': '经 Gate',"), 3)
+        self.assertEqual(source.count("'routing_action_proxy': '经 GateRoute',"), 3)
         self.assertNotIn("'routing_action_proxy': '代理',", source)
 
     def test_widget_tests_follow_the_new_names(self) -> None:

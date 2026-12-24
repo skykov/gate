@@ -40,8 +40,8 @@ const kScenarioZhTw = <String, String>{
   'scenario_switched': '已切換至 {name}',
   'undo': '復原',
   'scenario_marks_modified': '套用後，情境「{name}」將顯示為已修改。',
-  'scenario_custom_hint': '取消所選情境，端點、傳輸、IP 偏好與出口還原為 Gate 預設值，其他設定保持不變。',
-  'scenario_unsupported': '此版本的 Gate 不支援情境，仍可管理帳號。',
+  'scenario_custom_hint': '取消所選情境，端點、傳輸、IP 偏好與出口還原為 GateRoute 預設值，其他設定保持不變。',
+  'scenario_unsupported': '此版本的 GateRoute 不支援情境，仍可管理帳號。',
   'scenario_save_failed': '操作未能完成，請先重新整理狀態再重試。',
   'scenario_reference_missing': '此情境需要的帳號或出口無法使用。',
   'scenario_global_hint': "{tunnel} 與代理開關、區域網路存取、廣告阻擋、分流與 DNS 沿用全域設定。",
@@ -52,7 +52,7 @@ const kScenarioZhTw = <String, String>{
   'scenario_current_account': '已選帳號',
   'scenario_running_account': '連線使用的帳號',
   'scenario_no_changes': '所選設定已一致。',
-  'scenario_will_reconnect': 'Gate 會自動套用這些變更，可能需要重新連線。',
+  'scenario_will_reconnect': 'GateRoute 會自動套用這些變更，可能需要重新連線。',
   'scenario_disconnected_hint': '連線將保持中斷。',
   'scenario_delete_title': '刪除情境？',
   'scenario_delete_body': '刪除此已儲存的情境，保留目前網路設定。',
@@ -86,10 +86,10 @@ const kScenarioZhTw = <String, String>{
   'scenario_stale_revision': "儲存前此情境已被修改，請重新整理情境後再試。",
   'scenario_preview_stale': "開啟此預覽後情境已變更，請重新檢視後再套用。",
   'scenario_not_found': "此情境已不存在，請重新整理清單。",
-  'scenario_storage_failed': "Gate 未能在此裝置上儲存情境。",
+  'scenario_storage_failed': "GateRoute 未能在此裝置上儲存情境。",
   'scenario_operation_reused': "此情境變更已送出，請先重新整理情境再試。",
   'scenario_restore_unavailable': "未能還原先前的設定，請重新檢視並套用此情境。",
-  'scenario_query_failed': "Gate 未能載入情境，請稍後再試。",
+  'scenario_query_failed': "GateRoute 未能載入情境，請稍後再試。",
 };
 
 const kScenarioAr = <String, String>{
@@ -139,9 +139,9 @@ const kScenarioAr = <String, String>{
   'undo': 'تراجع',
   'scenario_marks_modified': 'بعد التطبيق سيظهر المشهد «{name}» على أنه معدّل.',
   'scenario_custom_hint':
-      'يلغي تحديد المشهد. تعود نقطة النهاية والنقل وتفضيل IP والمخرج إلى إعدادات Gate الافتراضية، وتبقى الإعدادات الأخرى كما هي.',
+      'يلغي تحديد المشهد. تعود نقطة النهاية والنقل وتفضيل IP والمخرج إلى إعدادات GateRoute الافتراضية، وتبقى الإعدادات الأخرى كما هي.',
   'scenario_unsupported':
-      'لا يدعم هذا الإصدار من Gate المشاهد. تظل إدارة الحسابات متاحة.',
+      'لا يدعم هذا الإصدار من GateRoute المشاهد. تظل إدارة الحسابات متاحة.',
   'scenario_save_failed': 'تعذر إكمال العملية. حدّث الحالة قبل إعادة المحاولة.',
   'scenario_reference_missing':
       'أحد الحسابات أو المخارج المطلوبة لهذا المشهد غير متاح.',
@@ -155,7 +155,7 @@ const kScenarioAr = <String, String>{
   'scenario_running_account': 'حساب الاتصال',
   'scenario_no_changes': 'الإعدادات المحددة متطابقة بالفعل.',
   'scenario_will_reconnect':
-      'سيطبّق Gate هذه التغييرات تلقائيًا. قد يحتاج إلى إعادة الاتصال.',
+      'سيطبّق GateRoute هذه التغييرات تلقائيًا. قد يحتاج إلى إعادة الاتصال.',
   'scenario_disconnected_hint': 'سيظل الاتصال مقطوعًا.',
   'scenario_delete_title': 'حذف المشهد؟',
   'scenario_delete_body':
@@ -195,10 +195,10 @@ const kScenarioAr = <String, String>{
   'scenario_stale_revision': "تغيّر هذا المشهد قبل حفظ تعديلك. حدّث المشاهد وأعد المحاولة.",
   'scenario_preview_stale': "تغيّر المشهد بعد فتح هذه المعاينة. راجعه مرة أخرى قبل التطبيق.",
   'scenario_not_found': "لم يعد هذا المشهد موجودًا. حدّث القائمة.",
-  'scenario_storage_failed': "تعذّر على Gate حفظ مشاهدك على هذا الجهاز.",
+  'scenario_storage_failed': "تعذّر على GateRoute حفظ مشاهدك على هذا الجهاز.",
   'scenario_operation_reused': "سبق إرسال هذا التغيير في المشهد. حدّث المشاهد قبل المحاولة مجددًا.",
   'scenario_restore_unavailable': "تعذّر استعادة الإعدادات السابقة. راجع المشهد وطبّقه مرة أخرى.",
-  'scenario_query_failed': "تعذّر على Gate تحميل مشاهدك. أعد المحاولة بعد قليل.",
+  'scenario_query_failed': "تعذّر على GateRoute تحميل مشاهدك. أعد المحاولة بعد قليل.",
 };
 
 const kScenarioFa = <String, String>{
@@ -249,9 +249,9 @@ const kScenarioFa = <String, String>{
   'scenario_marks_modified':
       'پس از اعمال، سناریوی «{name}» به‌صورت تغییریافته نشان داده می‌شود.',
   'scenario_custom_hint':
-      'انتخاب سناریو لغو می‌شود. نقطهٔ پایانی، انتقال، ترجیح IP و خروجی به پیش‌فرض‌های Gate برمی‌گردند و سایر تنظیمات تغییری نمی‌کنند.',
+      'انتخاب سناریو لغو می‌شود. نقطهٔ پایانی، انتقال، ترجیح IP و خروجی به پیش‌فرض‌های GateRoute برمی‌گردند و سایر تنظیمات تغییری نمی‌کنند.',
   'scenario_unsupported':
-      'این نسخه از Gate از سناریوها پشتیبانی نمی‌کند. مدیریت حساب‌ها همچنان در دسترس است.',
+      'این نسخه از GateRoute از سناریوها پشتیبانی نمی‌کند. مدیریت حساب‌ها همچنان در دسترس است.',
   'scenario_save_failed':
       'عملیات تکمیل نشد. پیش از تلاش مجدد، وضعیت را تازه‌سازی کنید.',
   'scenario_reference_missing':
@@ -266,7 +266,7 @@ const kScenarioFa = <String, String>{
   'scenario_running_account': 'حساب اتصال',
   'scenario_no_changes': 'تنظیمات انتخاب‌شده از قبل یکسان هستند.',
   'scenario_will_reconnect':
-      'Gate این تغییرات را به‌طور خودکار اعمال می‌کند. ممکن است لازم باشد دوباره متصل شود.',
+      'GateRoute این تغییرات را به‌طور خودکار اعمال می‌کند. ممکن است لازم باشد دوباره متصل شود.',
   'scenario_disconnected_hint': 'اتصال قطع می‌ماند.',
   'scenario_delete_title': 'سناریو حذف شود؟',
   'scenario_delete_body':
@@ -309,10 +309,10 @@ const kScenarioFa = <String, String>{
   'scenario_stale_revision': "این سناریو پیش از ذخیره‌ی ویرایش شما تغییر کرده است. سناریوها را تازه‌سازی و دوباره تلاش کنید.",
   'scenario_preview_stale': "پس از باز شدن این پیش‌نمایش، سناریو تغییر کرده است. پیش از اعمال، دوباره آن را بررسی کنید.",
   'scenario_not_found': "این سناریو دیگر وجود ندارد. فهرست را تازه‌سازی کنید.",
-  'scenario_storage_failed': "Gate نتوانست سناریوهای شما را روی این دستگاه ذخیره کند.",
+  'scenario_storage_failed': "GateRoute نتوانست سناریوهای شما را روی این دستگاه ذخیره کند.",
   'scenario_operation_reused': "آن تغییر سناریو قبلاً ارسال شده است. پیش از تلاش دوباره سناریوها را تازه‌سازی کنید.",
   'scenario_restore_unavailable': "تنظیمات قبلی بازیابی نشد. سناریو را بررسی و دوباره اعمال کنید.",
-  'scenario_query_failed': "Gate نتوانست سناریوهای شما را بارگذاری کند. کمی بعد دوباره امتحان کنید.",
+  'scenario_query_failed': "GateRoute نتوانست سناریوهای شما را بارگذاری کند. کمی بعد دوباره امتحان کنید.",
 };
 
 const kScenarioId = <String, String>{
@@ -363,9 +363,9 @@ const kScenarioId = <String, String>{
   'scenario_marks_modified':
       'Setelah diterapkan, skenario “{name}” akan ditampilkan sebagai diubah.',
   'scenario_custom_hint':
-      'Menghapus pilihan skenario. Endpoint, transport, preferensi IP, dan pintu keluar kembali ke default Gate; pengaturan lain tetap sama.',
+      'Menghapus pilihan skenario. Endpoint, transport, preferensi IP, dan pintu keluar kembali ke default GateRoute; pengaturan lain tetap sama.',
   'scenario_unsupported':
-      'Versi Gate ini tidak mendukung skenario. Pengelolaan akun tetap tersedia.',
+      'Versi GateRoute ini tidak mendukung skenario. Pengelolaan akun tetap tersedia.',
   'scenario_save_failed':
       'Operasi tidak dapat diselesaikan. Muat ulang status sebelum mencoba lagi.',
   'scenario_reference_missing':
@@ -380,7 +380,7 @@ const kScenarioId = <String, String>{
   'scenario_running_account': 'Akun tersambung',
   'scenario_no_changes': 'Pengaturan yang dipilih sudah sesuai.',
   'scenario_will_reconnect':
-      'Gate akan menerapkan perubahan ini secara otomatis. Koneksi mungkin perlu disambungkan ulang.',
+      'GateRoute akan menerapkan perubahan ini secara otomatis. Koneksi mungkin perlu disambungkan ulang.',
   'scenario_disconnected_hint': 'Koneksi akan tetap terputus.',
   'scenario_delete_title': 'Hapus skenario?',
   'scenario_delete_body':
@@ -425,10 +425,10 @@ const kScenarioId = <String, String>{
   'scenario_stale_revision': "Skenario ini berubah sebelum suntingan Anda tersimpan. Muat ulang Skenario lalu coba lagi.",
   'scenario_preview_stale': "Skenario berubah setelah pratinjau ini dibuka. Tinjau lagi sebelum menerapkan.",
   'scenario_not_found': "Skenario ini sudah tidak ada. Muat ulang daftarnya.",
-  'scenario_storage_failed': "Gate tidak dapat menyimpan skenario Anda di perangkat ini.",
+  'scenario_storage_failed': "GateRoute tidak dapat menyimpan skenario Anda di perangkat ini.",
   'scenario_operation_reused': "Perubahan skenario itu sudah dikirim. Muat ulang Skenario sebelum mencoba lagi.",
   'scenario_restore_unavailable': "Pengaturan sebelumnya tidak dapat dipulihkan. Tinjau skenario dan terapkan lagi.",
-  'scenario_query_failed': "Gate tidak dapat memuat skenario Anda. Coba lagi sebentar lagi.",
+  'scenario_query_failed': "GateRoute tidak dapat memuat skenario Anda. Coba lagi sebentar lagi.",
 };
 
 const kScenarioTh = <String, String>{
@@ -478,9 +478,9 @@ const kScenarioTh = <String, String>{
   'scenario_marks_modified':
       'เมื่อใช้แล้ว สถานการณ์ “{name}” จะแสดงเป็นแก้ไขแล้ว',
   'scenario_custom_hint':
-      'ยกเลิกการเลือกสถานการณ์ ปลายทาง ทรานสปอร์ต ค่ากำหนด IP และทางออกจะกลับเป็นค่าเริ่มต้นของ Gate ส่วนการตั้งค่าอื่นยังคงเดิม',
+      'ยกเลิกการเลือกสถานการณ์ ปลายทาง ทรานสปอร์ต ค่ากำหนด IP และทางออกจะกลับเป็นค่าเริ่มต้นของ GateRoute ส่วนการตั้งค่าอื่นยังคงเดิม',
   'scenario_unsupported':
-      'Gate เวอร์ชันนี้ไม่รองรับสถานการณ์ แต่ยังจัดการบัญชีได้',
+      'GateRoute เวอร์ชันนี้ไม่รองรับสถานการณ์ แต่ยังจัดการบัญชีได้',
   'scenario_save_failed': 'ดำเนินการไม่สำเร็จ โปรดรีเฟรชสถานะก่อนลองอีกครั้ง',
   'scenario_reference_missing':
       'บัญชีหรือทางออกที่สถานการณ์นี้ต้องใช้ไม่พร้อมใช้งาน',
@@ -494,7 +494,7 @@ const kScenarioTh = <String, String>{
   'scenario_running_account': 'บัญชีที่ใช้เชื่อมต่อ',
   'scenario_no_changes': 'การตั้งค่าที่เลือกตรงกันอยู่แล้ว',
   'scenario_will_reconnect':
-      'Gate จะใช้การเปลี่ยนแปลงเหล่านี้โดยอัตโนมัติ และอาจต้องเชื่อมต่อใหม่',
+      'GateRoute จะใช้การเปลี่ยนแปลงเหล่านี้โดยอัตโนมัติ และอาจต้องเชื่อมต่อใหม่',
   'scenario_disconnected_hint': 'จะยังคงตัดการเชื่อมต่ออยู่',
   'scenario_delete_title': 'ลบสถานการณ์หรือไม่?',
   'scenario_delete_body':
@@ -538,10 +538,10 @@ const kScenarioTh = <String, String>{
   'scenario_stale_revision': "สถานการณ์นี้เปลี่ยนไปก่อนการแก้ไขของคุณจะถูกบันทึก รีเฟรชหน้าสถานการณ์แล้วลองอีกครั้ง",
   'scenario_preview_stale': "สถานการณ์เปลี่ยนไปหลังจากเปิดตัวอย่างนี้ ตรวจสอบอีกครั้งก่อนนำไปใช้",
   'scenario_not_found': "ไม่มีสถานการณ์นี้แล้ว รีเฟรชรายการ",
-  'scenario_storage_failed': "Gate บันทึกสถานการณ์ของคุณบนอุปกรณ์นี้ไม่ได้",
+  'scenario_storage_failed': "GateRoute บันทึกสถานการณ์ของคุณบนอุปกรณ์นี้ไม่ได้",
   'scenario_operation_reused': "มีการส่งการเปลี่ยนแปลงสถานการณ์นั้นไปแล้ว รีเฟรชหน้าสถานการณ์ก่อนลองอีกครั้ง",
   'scenario_restore_unavailable': "คืนค่าการตั้งค่าก่อนหน้าไม่ได้ ตรวจสอบสถานการณ์แล้วนำไปใช้อีกครั้ง",
-  'scenario_query_failed': "Gate โหลดสถานการณ์ของคุณไม่ได้ ลองอีกครั้งในอีกสักครู่",
+  'scenario_query_failed': "GateRoute โหลดสถานการณ์ของคุณไม่ได้ ลองอีกครั้งในอีกสักครู่",
 };
 
 const kScenarioUk = <String, String>{
@@ -592,9 +592,9 @@ const kScenarioUk = <String, String>{
   'scenario_marks_modified':
       'Після застосування сценарій «{name}» буде позначено як змінений.',
   'scenario_custom_hint':
-      'Скасовує вибір сценарію. Кінцева точка, транспорт, перевага IP і вихід повертаються до типових значень Gate; інші налаштування не змінюються.',
+      'Скасовує вибір сценарію. Кінцева точка, транспорт, перевага IP і вихід повертаються до типових значень GateRoute; інші налаштування не змінюються.',
   'scenario_unsupported':
-      'Ця версія Gate не підтримує сценарії. Керування обліковими записами й далі доступне.',
+      'Ця версія GateRoute не підтримує сценарії. Керування обліковими записами й далі доступне.',
   'scenario_save_failed':
       'Не вдалося завершити операцію. Оновіть стан перед повторною спробою.',
   'scenario_reference_missing':
@@ -609,7 +609,7 @@ const kScenarioUk = <String, String>{
   'scenario_running_account': 'Обліковий запис з’єднання',
   'scenario_no_changes': 'Вибрані налаштування вже збігаються.',
   'scenario_will_reconnect':
-      'Gate застосує зміни автоматично. Може знадобитися повторне підключення.',
+      'GateRoute застосує зміни автоматично. Може знадобитися повторне підключення.',
   'scenario_disconnected_hint': 'З’єднання залишиться розірваним.',
   'scenario_delete_title': 'Видалити сценарій?',
   'scenario_delete_body':
@@ -654,10 +654,10 @@ const kScenarioUk = <String, String>{
   'scenario_stale_revision': "Цей сценарій змінився до збереження вашого редагування. Оновіть сценарії й спробуйте ще раз.",
   'scenario_preview_stale': "Сценарій змінився після відкриття цього попереднього перегляду. Перегляньте його знову перед застосуванням.",
   'scenario_not_found': "Цього сценарію більше немає. Оновіть список.",
-  'scenario_storage_failed': "Gate не вдалося зберегти ваші сценарії на цьому пристрої.",
+  'scenario_storage_failed': "GateRoute не вдалося зберегти ваші сценарії на цьому пристрої.",
   'scenario_operation_reused': "Цю зміну сценарію вже надіслано. Оновіть сценарії, перш ніж повторити спробу.",
   'scenario_restore_unavailable': "Не вдалося відновити попередні налаштування. Перегляньте сценарій і застосуйте його знову.",
-  'scenario_query_failed': "Gate не вдалося завантажити ваші сценарії. Спробуйте ще раз трохи пізніше.",
+  'scenario_query_failed': "GateRoute не вдалося завантажити ваші сценарії. Спробуйте ще раз трохи пізніше.",
 };
 
 const kScenarioVi = <String, String>{
@@ -708,9 +708,9 @@ const kScenarioVi = <String, String>{
   'scenario_marks_modified':
       'Sau khi áp dụng, kịch bản “{name}” sẽ hiển thị là đã sửa đổi.',
   'scenario_custom_hint':
-      'Bỏ chọn kịch bản. Điểm cuối, truyền tải, ưu tiên IP và lối ra trở về mặc định của Gate; các thiết lập khác giữ nguyên.',
+      'Bỏ chọn kịch bản. Điểm cuối, truyền tải, ưu tiên IP và lối ra trở về mặc định của GateRoute; các thiết lập khác giữ nguyên.',
   'scenario_unsupported':
-      'Phiên bản Gate này không hỗ trợ kịch bản. Bạn vẫn có thể quản lý tài khoản.',
+      'Phiên bản GateRoute này không hỗ trợ kịch bản. Bạn vẫn có thể quản lý tài khoản.',
   'scenario_save_failed':
       'Không thể hoàn tất thao tác. Hãy làm mới trạng thái trước khi thử lại.',
   'scenario_reference_missing':
@@ -725,7 +725,7 @@ const kScenarioVi = <String, String>{
   'scenario_running_account': 'Tài khoản đang kết nối',
   'scenario_no_changes': 'Các thiết lập đã chọn đã khớp.',
   'scenario_will_reconnect':
-      'Gate sẽ tự động áp dụng các thay đổi này. Có thể cần kết nối lại.',
+      'GateRoute sẽ tự động áp dụng các thay đổi này. Có thể cần kết nối lại.',
   'scenario_disconnected_hint': 'Kết nối sẽ tiếp tục ngắt.',
   'scenario_delete_title': 'Xóa kịch bản?',
   'scenario_delete_body':
@@ -767,10 +767,10 @@ const kScenarioVi = <String, String>{
   'scenario_stale_revision': "Kịch bản này đã thay đổi trước khi chỉnh sửa của bạn được lưu. Làm mới mục Kịch bản rồi thử lại.",
   'scenario_preview_stale': "Kịch bản đã thay đổi sau khi mở bản xem trước này. Hãy xem lại trước khi áp dụng.",
   'scenario_not_found': "Kịch bản này không còn tồn tại. Hãy làm mới danh sách.",
-  'scenario_storage_failed': "Gate không thể lưu kịch bản của bạn trên thiết bị này.",
+  'scenario_storage_failed': "GateRoute không thể lưu kịch bản của bạn trên thiết bị này.",
   'scenario_operation_reused': "Thay đổi kịch bản đó đã được gửi trước đó. Hãy làm mới mục Kịch bản trước khi thử lại.",
   'scenario_restore_unavailable': "Không thể khôi phục cài đặt trước đó. Hãy xem lại kịch bản và áp dụng lại.",
-  'scenario_query_failed': "Gate không thể tải kịch bản của bạn. Hãy thử lại sau ít phút.",
+  'scenario_query_failed': "GateRoute không thể tải kịch bản của bạn. Hãy thử lại sau ít phút.",
 };
 
 const kScenarioZhHk = <String, String>{
@@ -814,8 +814,8 @@ const kScenarioZhHk = <String, String>{
   'scenario_switched': '已切換至 {name}',
   'undo': '復原',
   'scenario_marks_modified': '套用後，情境「{name}」將顯示為已修改。',
-  'scenario_custom_hint': '取消所選情境，端點、傳輸、IP 偏好及出口還原為 Gate 預設值，其他設定保持不變。',
-  'scenario_unsupported': '此版本的 Gate 不支援情境，仍可管理帳戶。',
+  'scenario_custom_hint': '取消所選情境，端點、傳輸、IP 偏好及出口還原為 GateRoute 預設值，其他設定保持不變。',
+  'scenario_unsupported': '此版本的 GateRoute 不支援情境，仍可管理帳戶。',
   'scenario_save_failed': '操作未能完成，請先重新整理狀態再重試。',
   'scenario_reference_missing': '此情境需要的帳戶或出口無法使用。',
   'scenario_global_hint': "{tunnel} 及代理開關、區域網絡存取、廣告封鎖、分流與 DNS 沿用全域設定。",
@@ -826,7 +826,7 @@ const kScenarioZhHk = <String, String>{
   'scenario_current_account': '已選帳戶',
   'scenario_running_account': '連線使用的帳戶',
   'scenario_no_changes': '所選設定已一致。',
-  'scenario_will_reconnect': 'Gate 會自動套用這些變更，可能需要重新連線。',
+  'scenario_will_reconnect': 'GateRoute 會自動套用這些變更，可能需要重新連線。',
   'scenario_disconnected_hint': '連線將保持中斷。',
   'scenario_delete_title': '刪除情境？',
   'scenario_delete_body': '刪除此已儲存的情境，保留目前網絡設定。',
@@ -860,8 +860,8 @@ const kScenarioZhHk = <String, String>{
   'scenario_stale_revision': "儲存前該情境已被修改，請重新載入情境後再試。",
   'scenario_preview_stale': "開啟此預覽後情境已變更，請重新檢視後再套用。",
   'scenario_not_found': "該情境已不存在，請重新載入清單。",
-  'scenario_storage_failed': "Gate 未能在此裝置上儲存情境。",
+  'scenario_storage_failed': "GateRoute 未能在此裝置上儲存情境。",
   'scenario_operation_reused': "該情境變更已提交，請先重新載入情境再試。",
   'scenario_restore_unavailable': "未能還原先前的設定，請重新檢視並套用該情境。",
-  'scenario_query_failed': "Gate 未能載入情境，請稍後再試。",
+  'scenario_query_failed': "GateRoute 未能載入情境，請稍後再試。",
 };

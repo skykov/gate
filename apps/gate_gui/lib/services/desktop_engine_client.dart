@@ -597,7 +597,7 @@ class DesktopEngineClient
             _observeSnapshot(event.snapshot);
             sink.add(event);
           } on Object catch (error) {
-            debugPrint('Gate: ignored invalid engine event frame ($error).');
+            debugPrint('GateRoute: ignored invalid engine event frame ($error).');
           }
         },
       ),
@@ -1364,7 +1364,7 @@ class DesktopEngineClient
     if (_transport.isDisposed) {
       throw const EngineException(
         'ENGINE_CLOSED',
-        'The Gate Engine client has already closed.',
+        'The GateRoute engine client has already closed.',
       );
     }
     await _transport.ensureStarted();
@@ -1372,7 +1372,7 @@ class DesktopEngineClient
     if (_transport.isDisposed) {
       throw const EngineException(
         'ENGINE_CLOSED',
-        'The Gate Engine client has already closed.',
+        'The GateRoute engine client has already closed.',
       );
     }
     final requestId = _transport.allocateRequestId();
@@ -1397,7 +1397,7 @@ class DesktopEngineClient
         // connection, so timeouts are never replayed.
         throw const EngineException(
           'ENGINE_REQUEST_TIMEOUT',
-          'The Gate Engine did not finish the operation before its safety deadline.',
+          'The GateRoute engine did not finish the operation before its safety deadline.',
         );
       } on Object catch (error) {
         if (error is EngineException &&
@@ -1436,7 +1436,7 @@ class DesktopEngineClient
     }
     throw EngineException(
       'ENGINE_IPC_UNAVAILABLE',
-      'Could not connect to the local Gate Engine: $lastError',
+      'Could not connect to the local GateRoute engine: $lastError',
     );
   }
 

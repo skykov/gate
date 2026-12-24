@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[2]
 ANDROID = ROOT / "apps/gate_gui/android/app/src/main"
 KOTLIN = ANDROID / "kotlin/xyz/gate/vpn"
 
-APP_NAME = "Gate"
+APP_NAME = "GateRoute"
 # Assembled from halves so this guard never becomes an offender of the very scan
 # the rest of the suite runs.
 LEGACY = "us" + "que"

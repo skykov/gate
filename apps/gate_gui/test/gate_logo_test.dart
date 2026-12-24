@@ -48,11 +48,11 @@ void main() {
       await tester.pumpWidget(
         MaterialApp(
           theme: GateTheme.light(),
-          home: const GateLogo(size: 40, semanticLabel: 'Gate'),
+          home: const GateLogo(size: 40, semanticLabel: 'GateRoute'),
         ),
       );
       await tester.pumpAndSettle();
-      expect(find.bySemanticsLabel('Gate'), findsOneWidget);
+      expect(find.bySemanticsLabel('GateRoute'), findsOneWidget);
     } finally {
       semantics.dispose();
     }

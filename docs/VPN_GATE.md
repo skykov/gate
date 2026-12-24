@@ -7,11 +7,11 @@ is no separate VPN Gate settings page. Refresh, filters and favorites remain
 available in that editor.
 
 VPN Gate lets you choose a volunteer server as the final Internet exit on
-Windows, Linux, macOS, Android and Android TV. Gate reaches that server through the WARP tunnel.
+Windows, Linux, macOS, Android and Android TV. GateRoute reaches that server through the WARP tunnel.
 
 On macOS, release DMGs support VPN Gate in both local proxy mode and (starting
 in v0.4.0, after installing the bundled background service) system-wide TUN
-mode. Use **Refresh list** directly: Gate reuses connected WARP or opens a
+mode. Use **Refresh list** directly: GateRoute reuses connected WARP or opens a
 temporary WARP connection with the active account. The temporary connection has
 no proxy listeners and keeps your saved chain settings. List and profile
 requests, including their DNS, stay inside WARP; failure never falls back to the
@@ -108,7 +108,7 @@ route. This keeps a VPN-pushed private resolver inside the final channel even
 when LAN bypass is enabled; Geo direct DNS exceptions still follow their rules.
 With VPN Gate and tunnel DNS enabled, toggling the system VPN frontend rebuilds
 the runtime so the internal DNS service matches the new platform configuration.
-It reconnects the same saved Gate node; ordinary WARP and explicit local DNS
+It reconnects the same saved GateRoute node; ordinary WARP and explicit local DNS
 keep their existing frontend-switch behavior.
 
 Traffic samples count packets entering and leaving the final VPN Gate channel.
@@ -133,7 +133,7 @@ the probe cancels pending requests and retries for the old session.
 ## Directory and saved configuration
 
 The pool's cumulative contract
-is validated in `gate-core::vpngate`. Gate serves its own copy: discovery
+is validated in `gate-core::vpngate`. GateRoute serves its own copy: discovery
 requests `https://dl.903333.xyz/vpngate/pool/latest.json`, then races the five
 complete, validated CDN responses for our mirror at `cdn`, `fastly`, `gcore`,
 `testingcf` and `quantil.jsdelivr.net`, using `@latest/pool/latest.json`. A fast
@@ -301,10 +301,10 @@ through Android's replacement TUN handoff. Reconfiguration updates that pending
 profile without admitting traffic; final activation starts its listeners only
 after platform attachment. Cancellation discards the pending profile.
 Android exit IP and Location probes always use the current final internal
-network, including after disabling VPN Gate: Gate while enabled, WARP otherwise.
+network, including after disabling VPN Gate: GateRoute while enabled, WARP otherwise.
 They do not rely on system TUN routing or local proxy listeners. Failed lookups
 retain the existing single retry and never retry over the physical network;
-session cancellation and Gate generation checks still reject obsolete results.
+session cancellation and GateRoute generation checks still reject obsolete results.
 Switching closes old final flows, retains a usable WARP session, builds a new
 OpenVPN session and applies its final assignment. No failure path intentionally
 selects WARP or physical egress as the final fallback. A terminal VPN Gate
@@ -401,7 +401,7 @@ tested only in the isolated environments defined by
 [the development safety rules](../CONTRIBUTING.md#development-machines). The
 controlled exit matrix compares TUN/SOCKS5/HTTP traffic against the same
 selected VPN Gate session, then separately exercises direct exceptions,
-unsupported IPv6, changed assignments, WARP loss, Gate loss, node switching and
+unsupported IPv6, changed assignments, WARP loss, GateRoute loss, node switching and
 explicit disconnect.
 
 ---

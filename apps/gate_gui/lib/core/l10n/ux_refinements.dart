@@ -8,10 +8,10 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'A VPN permission request is already open. Finish it before trying again.',
     'retry_disconnect': 'Retry disconnecting',
     'disconnect_cleanup_failed':
-        'Gate could not confirm that network settings were restored. Retry disconnecting.',
+        'GateRoute could not confirm that network settings were restored. Retry disconnecting.',
     'hide_from_recents': "Hide from recent tasks",
     'hide_from_recents_help':
-        "Hide Gate from the recent tasks list. Open it again using the app icon.",
+        "Hide GateRoute from the recent tasks list. Open it again using the app icon.",
     'hide_recents_failed':
         "Could not confirm the recent tasks setting. Retry before relying on it.",
     'hide_recents_loading': "Checking recent tasks setting…",
@@ -22,7 +22,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'Local proxies',
     'routing_action_direct': 'Direct',
     'routing_action_reject': 'Block',
-    'routing_action_proxy': 'Through Gate',
+    'routing_action_proxy': 'Through GateRoute',
     'nq_advanced_metrics': 'Advanced metrics',
     'nq_attention_count': '{count} need attention',
     'welcome_body':
@@ -40,7 +40,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'retry_disconnect': '重试断开连接',
     'disconnect_cleanup_failed': '无法确认网络设置是否已恢复。请重试断开连接。',
     'hide_from_recents': "从最近任务中隐藏",
-    'hide_from_recents_help': "在最近任务列表中隐藏 Gate，可通过应用图标重新打开。",
+    'hide_from_recents_help': "在最近任务列表中隐藏 GateRoute，可通过应用图标重新打开。",
     'hide_recents_failed': "无法确认最近任务设置，请重试后再使用此功能。",
     'hide_recents_loading': "正在确认最近任务设置…",
     'ks_standby': '连接后生效',
@@ -50,7 +50,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': '本地代理',
     'routing_action_direct': '直连',
     'routing_action_reject': '拦截',
-    'routing_action_proxy': '经 Gate',
+    'routing_action_proxy': '经 GateRoute',
     'nq_advanced_metrics': '高级指标',
     'nq_attention_count': '{count} 项需要注意',
     'welcome_body': '接下来确认系统权限和 Cloudflare 条款，然后设置 WARP 账号。',
@@ -67,7 +67,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'retry_disconnect': '重試中斷連線',
     'disconnect_cleanup_failed': '無法確認網路設定是否已還原。請重試中斷連線。',
     'hide_from_recents': "從最近使用的應用程式中隱藏",
-    'hide_from_recents_help': "在最近使用的應用程式清單中隱藏 Gate，可透過應用程式圖示重新開啟。",
+    'hide_from_recents_help': "在最近使用的應用程式清單中隱藏 GateRoute，可透過應用程式圖示重新開啟。",
     'hide_recents_failed': "無法確認最近使用的應用程式設定，請重試後再使用此功能。",
     'hide_recents_loading': "正在確認最近使用的應用程式設定…",
     'ks_standby': '連線後生效',
@@ -77,7 +77,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': '本機代理',
     'routing_action_direct': '直連',
     'routing_action_reject': '封鎖',
-    'routing_action_proxy': '经 Gate',
+    'routing_action_proxy': '经 GateRoute',
     'nq_advanced_metrics': '進階指標',
     'nq_attention_count': '{count} 項需要注意',
     'welcome_body': '接下來確認系統權限和 Cloudflare 條款，然後設定 WARP 帳號。',
@@ -94,7 +94,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'retry_disconnect': '重試中斷連線',
     'disconnect_cleanup_failed': '未能確認網絡設定是否已還原。請重試中斷連線。',
     'hide_from_recents': "從最近使用的應用程式中隱藏",
-    'hide_from_recents_help': "在最近使用的應用程式清單中隱藏 Gate，可透過應用程式圖示重新開啟。",
+    'hide_from_recents_help': "在最近使用的應用程式清單中隱藏 GateRoute，可透過應用程式圖示重新開啟。",
     'hide_recents_failed': "無法確認最近使用的應用程式設定，請重試後再使用此功能。",
     'hide_recents_loading': "正在確認最近使用的應用程式設定…",
     'ks_standby': '連線後生效',
@@ -104,7 +104,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': '本機代理',
     'routing_action_direct': '直連',
     'routing_action_reject': '封鎖',
-    'routing_action_proxy': '经 Gate',
+    'routing_action_proxy': '经 GateRoute',
     'nq_advanced_metrics': '進階指標',
     'nq_attention_count': '{count} 項需要注意',
     'welcome_body': '接下來確認系統權限和 Cloudflare 條款，然後設定 WARP 帳戶。',
@@ -122,7 +122,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'retry_disconnect': '切断を再試行',
     'disconnect_cleanup_failed': 'ネットワーク設定の復元を確認できませんでした。切断を再試行してください。',
     'hide_from_recents': "最近使ったアプリから非表示",
-    'hide_from_recents_help': "最近使ったアプリの一覧から Gate を非表示にします。アプリアイコンから再び開けます。",
+    'hide_from_recents_help': "最近使ったアプリの一覧から GateRoute を非表示にします。アプリアイコンから再び開けます。",
     'hide_recents_failed': "最近使ったアプリの設定を確認できません。この機能を使う前に再試行してください。",
     'hide_recents_loading': "最近使ったアプリの設定を確認中…",
     'ks_standby': '接続時に有効',
@@ -132,7 +132,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'ローカルプロキシ',
     'routing_action_direct': '直接接続',
     'routing_action_reject': 'ブロック',
-    'routing_action_proxy': 'Gate 経由',
+    'routing_action_proxy': 'GateRoute 経由',
     'nq_advanced_metrics': '詳細な指標',
     'nq_attention_count': '{count} 件の注意事項',
     'welcome_body': '次にシステム権限と Cloudflare の規約を確認し、WARP アカウントを設定します。',
@@ -150,7 +150,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'retry_disconnect': '연결 해제 다시 시도',
     'disconnect_cleanup_failed': '네트워크 설정이 복원되었는지 확인할 수 없습니다. 연결 해제를 다시 시도하세요.',
     'hide_from_recents': "최근 앱에서 숨기기",
-    'hide_from_recents_help': "최근 앱 목록에서 Gate를 숨깁니다. 앱 아이콘으로 다시 열 수 있습니다.",
+    'hide_from_recents_help': "최근 앱 목록에서 GateRoute를 숨깁니다. 앱 아이콘으로 다시 열 수 있습니다.",
     'hide_recents_failed': "최근 앱 설정을 확인할 수 없습니다. 이 기능을 사용하기 전에 다시 시도하세요.",
     'hide_recents_loading': "최근 앱 설정 확인 중…",
     'ks_standby': '연결 시 활성화',
@@ -160,7 +160,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': '로컬 프록시',
     'routing_action_direct': '직접 연결',
     'routing_action_reject': '차단',
-    'routing_action_proxy': 'Gate 경유',
+    'routing_action_proxy': 'GateRoute 경유',
     'nq_advanced_metrics': '고급 지표',
     'nq_attention_count': '주의 필요 {count}개',
     'welcome_body': '다음으로 시스템 권한과 Cloudflare 약관을 확인한 뒤 WARP 계정을 설정합니다.',
@@ -181,7 +181,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'No se pudo confirmar que se hayan restaurado los ajustes de red. Vuelve a intentar la desconexión.',
     'hide_from_recents': "Ocultar de las aplicaciones recientes",
     'hide_from_recents_help':
-        "Oculta Gate de la lista de aplicaciones recientes. Puedes volver a abrirlo con el icono de la aplicación.",
+        "Oculta GateRoute de la lista de aplicaciones recientes. Puedes volver a abrirlo con el icono de la aplicación.",
     'hide_recents_failed':
         "No se pudo confirmar el ajuste de aplicaciones recientes. Reinténtalo antes de confiar en esta función.",
     'hide_recents_loading': "Comprobando el ajuste de aplicaciones recientes…",
@@ -192,7 +192,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'Proxies locales',
     'routing_action_direct': 'Directo',
     'routing_action_reject': 'Bloquear',
-    'routing_action_proxy': 'A través de Gate',
+    'routing_action_proxy': 'A través de GateRoute',
     'nq_advanced_metrics': 'Métricas avanzadas',
     'nq_attention_count': '{count} requieren atención',
     'welcome_body':
@@ -214,7 +214,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Não foi possível confirmar a restauração das configurações de rede. Tente desconectar novamente.',
     'hide_from_recents': "Ocultar dos apps recentes",
     'hide_from_recents_help':
-        "Oculta o Gate da lista de apps recentes. Abra-o novamente pelo ícone do app.",
+        "Oculta o GateRoute da lista de apps recentes. Abra-o novamente pelo ícone do app.",
     'hide_recents_failed':
         "Não foi possível confirmar a configuração de apps recentes. Tente novamente antes de confiar neste recurso.",
     'hide_recents_loading': "Verificando a configuração de apps recentes…",
@@ -225,7 +225,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'Proxies locais',
     'routing_action_direct': 'Direto',
     'routing_action_reject': 'Bloquear',
-    'routing_action_proxy': 'Via Gate',
+    'routing_action_proxy': 'Via GateRoute',
     'nq_advanced_metrics': 'Métricas avançadas',
     'nq_attention_count': '{count} precisam de atenção',
     'welcome_body':
@@ -247,7 +247,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'La restauration des paramètres réseau n’a pas pu être confirmée. Réessayez de vous déconnecter.',
     'hide_from_recents': "Masquer des applications récentes",
     'hide_from_recents_help':
-        "Masque Gate dans la liste des applications récentes. Rouvrez-le avec son icône.",
+        "Masque GateRoute dans la liste des applications récentes. Rouvrez-le avec son icône.",
     'hide_recents_failed':
         "Impossible de confirmer ce réglage. Réessayez avant de vous fier à cette fonction.",
     'hide_recents_loading':
@@ -259,7 +259,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'Proxys locaux',
     'routing_action_direct': 'Connexion directe',
     'routing_action_reject': 'Bloquer',
-    'routing_action_proxy': 'Via Gate',
+    'routing_action_proxy': 'Via GateRoute',
     'nq_advanced_metrics': 'Métriques avancées',
     'nq_attention_count': '{count} à surveiller',
     'welcome_body':
@@ -281,7 +281,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Die Wiederherstellung der Netzwerkeinstellungen konnte nicht bestätigt werden. Versuche erneut, die Verbindung zu trennen.',
     'hide_from_recents': "Aus zuletzt verwendeten Apps ausblenden",
     'hide_from_recents_help':
-        "Blendet Gate aus der Liste zuletzt verwendeter Apps aus. Über das App-Symbol kannst du es wieder öffnen.",
+        "Blendet GateRoute aus der Liste zuletzt verwendeter Apps aus. Über das App-Symbol kannst du es wieder öffnen.",
     'hide_recents_failed':
         "Die Einstellung konnte nicht bestätigt werden. Versuche es erneut, bevor du dich darauf verlässt.",
     'hide_recents_loading':
@@ -293,7 +293,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'Lokale Proxys',
     'routing_action_direct': 'Direkt',
     'routing_action_reject': 'Blockieren',
-    'routing_action_proxy': 'Über Gate',
+    'routing_action_proxy': 'Über GateRoute',
     'nq_advanced_metrics': 'Erweiterte Messwerte',
     'nq_attention_count': '{count} mit Auffälligkeiten',
     'welcome_body':
@@ -315,7 +315,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Het herstel van de netwerkinstellingen kon niet worden bevestigd. Probeer de verbinding opnieuw te verbreken.',
     'hide_from_recents': "Verbergen in recente apps",
     'hide_from_recents_help':
-        "Verberg Gate in de lijst met recente apps. Open de app opnieuw via het app-pictogram.",
+        "Verberg GateRoute in de lijst met recente apps. Open de app opnieuw via het app-pictogram.",
     'hide_recents_failed':
         "De instelling voor recente apps kon niet worden bevestigd. Probeer het opnieuw voordat je erop vertrouwt.",
     'hide_recents_loading': "Instelling voor recente apps controleren…",
@@ -326,7 +326,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': "Lokale proxy’s",
     'routing_action_direct': 'Rechtstreeks',
     'routing_action_reject': 'Blokkeren',
-    'routing_action_proxy': 'Via Gate',
+    'routing_action_proxy': 'Via GateRoute',
     'nq_advanced_metrics': 'Geavanceerde meetwaarden',
     'nq_attention_count': '{count} vragen aandacht',
     'welcome_body':
@@ -348,7 +348,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Impossibile confermare il ripristino delle impostazioni di rete. Riprova a disconnetterti.',
     'hide_from_recents': "Nascondi dalle app recenti",
     'hide_from_recents_help':
-        "Nasconde Gate dall’elenco delle app recenti. Puoi riaprirlo tramite l’icona dell’app.",
+        "Nasconde GateRoute dall’elenco delle app recenti. Puoi riaprirlo tramite l’icona dell’app.",
     'hide_recents_failed':
         "Impossibile confermare l’impostazione delle app recenti. Riprova prima di affidarti a questa funzione.",
     'hide_recents_loading': "Verifica dell’impostazione delle app recenti…",
@@ -359,7 +359,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'Proxy locali',
     'routing_action_direct': 'Diretto',
     'routing_action_reject': 'Blocca',
-    'routing_action_proxy': 'Tramite Gate',
+    'routing_action_proxy': 'Tramite GateRoute',
     'nq_advanced_metrics': 'Metriche avanzate',
     'nq_attention_count': '{count} da controllare',
     'welcome_body':
@@ -381,7 +381,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Не удалось подтвердить восстановление настроек сети. Повторите отключение.',
     'hide_from_recents': "Скрывать из недавних приложений",
     'hide_from_recents_help':
-        "Скрывает Gate из списка недавних приложений. Открыть его снова можно через значок приложения.",
+        "Скрывает GateRoute из списка недавних приложений. Открыть его снова можно через значок приложения.",
     'hide_recents_failed':
         "Не удалось подтвердить настройку недавних приложений. Повторите попытку, прежде чем полагаться на эту функцию.",
     'hide_recents_loading': "Проверка настройки недавних приложений…",
@@ -392,7 +392,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'Локальные прокси',
     'routing_action_direct': 'Напрямую',
     'routing_action_reject': 'Блокировать',
-    'routing_action_proxy': 'Через Gate',
+    'routing_action_proxy': 'Через GateRoute',
     'nq_advanced_metrics': 'Расширенные показатели',
     'nq_attention_count': 'Требуют внимания: {count}',
     'welcome_body':
@@ -414,7 +414,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Не вдалося підтвердити відновлення мережевих налаштувань. Повторіть відключення.',
     'hide_from_recents': "Приховувати з нещодавніх програм",
     'hide_from_recents_help':
-        "Приховує Gate зі списку нещодавніх програм. Відкрити його знову можна через значок програми.",
+        "Приховує GateRoute зі списку нещодавніх програм. Відкрити його знову можна через значок програми.",
     'hide_recents_failed':
         "Не вдалося підтвердити налаштування нещодавніх програм. Спробуйте ще раз, перш ніж покладатися на цю функцію.",
     'hide_recents_loading': "Перевірка налаштування нещодавніх програм…",
@@ -425,7 +425,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'Локальні проксі',
     'routing_action_direct': 'Напряму',
     'routing_action_reject': 'Блокувати',
-    'routing_action_proxy': 'Через Gate',
+    'routing_action_proxy': 'Через GateRoute',
     'nq_advanced_metrics': 'Розширені показники',
     'nq_attention_count': 'Потребують уваги: {count}',
     'welcome_body':
@@ -447,7 +447,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Nie udało się potwierdzić przywrócenia ustawień sieciowych. Spróbuj ponownie się rozłączyć.',
     'hide_from_recents': "Ukryj w ostatnich aplikacjach",
     'hide_from_recents_help':
-        "Ukrywa Gate na liście ostatnich aplikacji. Otwórz ponownie za pomocą ikony aplikacji.",
+        "Ukrywa GateRoute na liście ostatnich aplikacji. Otwórz ponownie za pomocą ikony aplikacji.",
     'hide_recents_failed':
         "Nie udało się potwierdzić ustawienia ostatnich aplikacji. Spróbuj ponownie, zanim polegasz na tej funkcji.",
     'hide_recents_loading': "Sprawdzanie ustawienia ostatnich aplikacji…",
@@ -458,7 +458,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'Lokalne proxy',
     'routing_action_direct': 'Bezpośrednio',
     'routing_action_reject': 'Blokuj',
-    'routing_action_proxy': 'Przez Gate',
+    'routing_action_proxy': 'Przez GateRoute',
     'nq_advanced_metrics': 'Zaawansowane wskaźniki',
     'nq_attention_count': 'Wymaga uwagi: {count}',
     'welcome_body':
@@ -480,7 +480,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'بازیابی تنظیمات شبکه تأیید نشد. دوباره برای قطع اتصال تلاش کنید.',
     'hide_from_recents': "پنهان کردن از برنامه‌های اخیر",
     'hide_from_recents_help':
-        "Gate را از فهرست برنامه‌های اخیر پنهان می‌کند. با نماد برنامه دوباره آن را باز کنید.",
+        "GateRoute را از فهرست برنامه‌های اخیر پنهان می‌کند. با نماد برنامه دوباره آن را باز کنید.",
     'hide_recents_failed':
         "تنظیم برنامه‌های اخیر تأیید نشد. پیش از اتکا به این قابلیت دوباره تلاش کنید.",
     'hide_recents_loading': "در حال بررسی تنظیم برنامه‌های اخیر…",
@@ -491,7 +491,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'پروکسی‌های محلی',
     'routing_action_direct': 'مستقیم',
     'routing_action_reject': 'مسدود کردن',
-    'routing_action_proxy': 'از طریق Gate',
+    'routing_action_proxy': 'از طریق GateRoute',
     'nq_advanced_metrics': 'شاخص‌های پیشرفته',
     'nq_attention_count': '{count} مورد نیاز به توجه دارد',
     'welcome_body':
@@ -513,7 +513,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'تعذّر تأكيد استعادة إعدادات الشبكة. حاول قطع الاتصال مرة أخرى.',
     'hide_from_recents': "الإخفاء من التطبيقات الأخيرة",
     'hide_from_recents_help':
-        "يخفي Gate من قائمة التطبيقات الأخيرة. يمكنك فتحه مجددًا باستخدام أيقونة التطبيق.",
+        "يخفي GateRoute من قائمة التطبيقات الأخيرة. يمكنك فتحه مجددًا باستخدام أيقونة التطبيق.",
     'hide_recents_failed':
         "تعذّر تأكيد إعداد التطبيقات الأخيرة. أعد المحاولة قبل الاعتماد على هذه الميزة.",
     'hide_recents_loading': "جارٍ التحقق من إعداد التطبيقات الأخيرة…",
@@ -524,7 +524,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'الوكلاء المحليون',
     'routing_action_direct': 'مباشر',
     'routing_action_reject': 'حظر',
-    'routing_action_proxy': 'عبر Gate',
+    'routing_action_proxy': 'عبر GateRoute',
     'nq_advanced_metrics': 'مقاييس متقدمة',
     'nq_attention_count': '{count} تحتاج إلى انتباه',
     'welcome_body':
@@ -546,7 +546,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Pemulihan pengaturan jaringan belum dapat dikonfirmasi. Coba putuskan koneksi lagi.',
     'hide_from_recents': "Sembunyikan dari aplikasi terbaru",
     'hide_from_recents_help':
-        "Sembunyikan Gate dari daftar aplikasi terbaru. Buka kembali melalui ikon aplikasi.",
+        "Sembunyikan GateRoute dari daftar aplikasi terbaru. Buka kembali melalui ikon aplikasi.",
     'hide_recents_failed':
         "Pengaturan aplikasi terbaru tidak dapat dikonfirmasi. Coba lagi sebelum mengandalkan fitur ini.",
     'hide_recents_loading': "Memeriksa pengaturan aplikasi terbaru…",
@@ -557,7 +557,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'Proksi lokal',
     'routing_action_direct': 'Langsung',
     'routing_action_reject': 'Blokir',
-    'routing_action_proxy': 'Melalui Gate',
+    'routing_action_proxy': 'Melalui GateRoute',
     'nq_advanced_metrics': 'Metrik lanjutan',
     'nq_attention_count': '{count} perlu perhatian',
     'welcome_body':
@@ -579,7 +579,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Không thể xác nhận cài đặt mạng đã được khôi phục. Hãy thử ngắt kết nối lại.',
     'hide_from_recents': "Ẩn khỏi ứng dụng gần đây",
     'hide_from_recents_help':
-        "Ẩn Gate khỏi danh sách ứng dụng gần đây. Mở lại bằng biểu tượng ứng dụng.",
+        "Ẩn GateRoute khỏi danh sách ứng dụng gần đây. Mở lại bằng biểu tượng ứng dụng.",
     'hide_recents_failed':
         "Không thể xác nhận cài đặt ứng dụng gần đây. Hãy thử lại trước khi dựa vào tính năng này.",
     'hide_recents_loading': "Đang kiểm tra cài đặt ứng dụng gần đây…",
@@ -590,7 +590,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'Proxy cục bộ',
     'routing_action_direct': 'Trực tiếp',
     'routing_action_reject': 'Chặn',
-    'routing_action_proxy': 'Qua Gate',
+    'routing_action_proxy': 'Qua GateRoute',
     'nq_advanced_metrics': 'Chỉ số nâng cao',
     'nq_attention_count': '{count} mục cần chú ý',
     'welcome_body':
@@ -612,7 +612,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'Ağ ayarlarının geri yüklendiği doğrulanamadı. Bağlantıyı kesmeyi yeniden deneyin.',
     'hide_from_recents': "Son uygulamalardan gizle",
     'hide_from_recents_help':
-        "Gate uygulamasını son uygulamalar listesinden gizler. Uygulama simgesinden yeniden açabilirsiniz.",
+        "GateRoute uygulamasını son uygulamalar listesinden gizler. Uygulama simgesinden yeniden açabilirsiniz.",
     'hide_recents_failed':
         "Son uygulamalar ayarı doğrulanamadı. Bu özelliğe güvenmeden önce yeniden deneyin.",
     'hide_recents_loading': "Son uygulamalar ayarı denetleniyor…",
@@ -623,7 +623,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': "Yerel proxy'ler",
     'routing_action_direct': 'Doğrudan',
     'routing_action_reject': 'Engelle',
-    'routing_action_proxy': 'Gate üzerinden',
+    'routing_action_proxy': 'GateRoute üzerinden',
     'nq_advanced_metrics': 'Gelişmiş ölçümler',
     'nq_attention_count': '{count} öğe dikkat gerektiriyor',
     'welcome_body':
@@ -645,7 +645,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
         'ยืนยันไม่ได้ว่าคืนค่าการตั้งค่าเครือข่ายแล้ว โปรดลองตัดการเชื่อมต่ออีกครั้ง',
     'hide_from_recents': "ซ่อนจากแอปล่าสุด",
     'hide_from_recents_help':
-        "ซ่อน Gate จากรายการแอปล่าสุด เปิดอีกครั้งได้จากไอคอนแอป",
+        "ซ่อน GateRoute จากรายการแอปล่าสุด เปิดอีกครั้งได้จากไอคอนแอป",
     'hide_recents_failed':
         "ยืนยันการตั้งค่าแอปล่าสุดไม่ได้ โปรดลองอีกครั้งก่อนใช้คุณสมบัตินี้",
     'hide_recents_loading': "กำลังตรวจสอบการตั้งค่าแอปล่าสุด…",
@@ -656,7 +656,7 @@ const kUxRefinementCatalogs = <String, Map<String, String>>{
     'proxy_listeners_group': 'พร็อกซีในเครื่อง',
     'routing_action_direct': 'เชื่อมต่อตรง',
     'routing_action_reject': 'บล็อก',
-    'routing_action_proxy': 'ผ่าน Gate',
+    'routing_action_proxy': 'ผ่าน GateRoute',
     'nq_advanced_metrics': 'ตัวชี้วัดขั้นสูง',
     'nq_attention_count': 'ต้องตรวจสอบ {count} รายการ',
     'welcome_body':

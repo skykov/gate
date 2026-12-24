@@ -340,7 +340,7 @@ comparison concerns sending only; no receive implementation is adopted.
   identical inner TCP stack comparison.
 - The locked [DATAGRAM send queue](https://github.com/MetaCubeX/quic-go/blob/2548683b76f4/datagram_queue.go)
   holds at most 32 frames. A full queue blocks admission until capacity or close;
-  enqueue wakes the QUIC sender. The reference offers no evidence that Gate
+  enqueue wakes the QUIC sender. The reference offers no evidence that GateRoute
   needs a larger application queue or encoding pool. Its
   [CONNECT-IP encoder](https://github.com/MetaCubeX/connect-ip-go/blob/67ccdb0cf771/conn.go)
   and [QUIC admission](https://github.com/MetaCubeX/quic-go/blob/2548683b76f4/connection.go)
@@ -351,10 +351,10 @@ comparison concerns sending only; no receive implementation is adopted.
   leaves the QUIC default in place. The locked
   [packet handler](https://github.com/MetaCubeX/quic-go/blob/2548683b76f4/internal/ackhandler/sent_packet_handler.go)
   constructs its CubicSender with `use Reno = true`. Default therefore does not
-  imply the same outer Cubic algorithm used in this Gate test.
+  imply the same outer Cubic algorithm used in this GateRoute test.
 - quic-go separates packet construction from socket writes with a bounded
   [send worker](https://github.com/MetaCubeX/quic-go/blob/2548683b76f4/send_queue.go)
-  and supports GSO where the socket/kernel/path allows it. Gate already has
+  and supports GSO where the socket/kernel/path allows it. GateRoute already has
   Linux/Android sendmmsg batching; GSO is a different optimization, not proof
   that the user's mihomo run used it. Keep it as a separately measured follow-up
   if syscall/batch evidence points there, outside the initial no-GSO plan.
@@ -671,7 +671,7 @@ cohort reported MSS 4024 and minimum RTT as low as 19 microseconds. Application
 `chain=false` therefore did not establish an unmediated outer connection.
 Historical runs were not individually route-audited: do not assign that route
 to every old H3 session, or use their ratios as pure-MASQUE acceptance. Earlier
-“direct” browser results mean no temporary Gate SOCKS, not verified physical
+“direct” browser results mean no temporary GateRoute SOCKS, not verified physical
 egress. The old numeric observations and failed runs remain preserved.
 
 A separate temporary probe binds only its own MASQUE socket and source to the
@@ -1467,7 +1467,7 @@ pump recorded at most three.
 ### macOS utun
 
 The macOS system TUN runs the same pump with Darwin framing, so the staged
-reads apply there too. The following is from Gate's Agent code and the XNU
+reads apply there too. The following is from GateRoute's Agent code and the XNU
 source on the apple-oss-distributions `main` branch: `bsd/net/if_utun.c`,
 `bsd/kern/kern_control.c`, `bsd/net/classq/classq_fq_codel.c`,
 `bsd/net/kpi_interface.c`, `bsd/net/dlil.c` and

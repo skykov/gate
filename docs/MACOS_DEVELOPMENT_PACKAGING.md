@@ -56,8 +56,8 @@ python3 tool/macos_package.py build --arch x86_64
 For a local TUN test package, add `--test-tun` to each build command. This
 compiles matching Engine and Agent binaries and writes a `*-tun-test.dmg` to
 `build/macos-tun-test/<architecture>/`. After copying the app to Applications,
-install the background service on the setup permissions page or later in Settings. Gate reopens automatically after
-the first installation. After updating an existing service, reopen Gate manually. TUN
+install the background service on the setup permissions page or later in Settings. GateRoute reopens automatically after
+the first installation. After updating an existing service, reopen GateRoute manually. TUN
 becomes available when the Agent passes preflight and has no pending recovery.
 
 Each invocation explicitly selects Flutter/Xcode and Rust architectures, sets

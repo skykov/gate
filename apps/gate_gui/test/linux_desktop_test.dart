@@ -264,7 +264,7 @@ void main() {
         strings,
         const EngineException(
           'LINUX_USER_SESSION_REQUIRED',
-          'Gate cannot run as root.',
+          'GateRoute cannot run as root.',
         ),
       );
       expect(message, strings.get('linux_user_session_required'));

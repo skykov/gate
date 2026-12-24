@@ -127,7 +127,7 @@ class RemoteContent {
           .timeout(_timeout);
       request.headers.set(
         HttpHeaders.userAgentHeader,
-        'Gate/${Platform.operatingSystem}',
+        'GateRoute/${Platform.operatingSystem}',
       );
       final response = await request.close().timeout(_timeout);
       if (response.statusCode != HttpStatus.ok) {

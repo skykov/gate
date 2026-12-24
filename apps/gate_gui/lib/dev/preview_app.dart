@@ -79,7 +79,7 @@ class _PreviewAppState extends State<PreviewApp> {
   @override
   Widget build(BuildContext context) => !_ready
       ? MaterialApp(
-          title: 'Gate',
+          title: 'GateRoute',
           debugShowCheckedModeBanner: false,
           theme: GateTheme.light(),
           home: const Scaffold(

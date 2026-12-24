@@ -31,7 +31,7 @@ class HomePhoneHeader extends StatelessWidget {
     return Row(
       children: [
         Semantics(
-          label: 'Gate',
+          label: 'GateRoute',
           header: true,
           excludeSemantics: true,
           child: Row(
@@ -39,7 +39,7 @@ class HomePhoneHeader extends StatelessWidget {
             children: [
               const GateLogo(size: 40),
               const SizedBox(width: GateSpace.s),
-              Text('Gate', style: theme.textTheme.titleLarge),
+              Text('GateRoute', style: theme.textTheme.titleLarge),
             ],
           ),
         ),

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="vpn_channel_name">บริการเครือข่าย Gate</string>
+    <string name="vpn_channel_name">บริการเครือข่าย GateRoute</string>
     <string name="vpn_channel_description">สถานะต่อเนื่องของ VPN Gate ที่ใช้งานอยู่หรือพร็อกซีในเครื่อง</string>
     <string name="vpn_notif_disconnect">ตัดการเชื่อมต่อ</string>
     <string name="vpn_notif_preparing">กำลังเตรียมอุโมงค์ที่ปลอดภัย</string>
@@ -8,11 +8,11 @@
     <string name="vpn_notif_connecting_h2">กำลังเชื่อมต่อด้วย HTTP/2</string>
     <string name="vpn_notif_connected">เชื่อมต่อแล้ว</string>
     <string name="vpn_notif_connected_via">เชื่อมต่อผ่าน %1$s</string>
-    <string name="vpn_notif_degraded">เชื่อมต่อแล้ว แต่การเข้าถึงอินเทอร์เน็ตบางส่วนมีข้อจำกัด เปิด Gate เพื่อดูรายละเอียด</string>
+    <string name="vpn_notif_degraded">เชื่อมต่อแล้ว แต่การเข้าถึงอินเทอร์เน็ตบางส่วนมีข้อจำกัด เปิด GateRoute เพื่อดูรายละเอียด</string>
     <string name="vpn_notif_reconnecting">กำลังเชื่อมต่อใหม่อย่างปลอดภัย</string>
     <string name="vpn_notif_error">บริการเครือข่ายหยุดหลังเกิดข้อผิดพลาด</string>
     <string name="vpn_notif_disconnecting">กำลังตัดการเชื่อมต่อ</string>
-    <string name="vpn_notif_idle">Gate VPN</string>
+    <string name="vpn_notif_idle">GateRoute VPN</string>
     <string name="vpn_notif_invalid_profile">โปรไฟล์ VPN ไม่ถูกต้อง</string>
     <string name="vpn_notif_invalid_network_profile">โปรไฟล์เครือข่ายไม่ถูกต้อง</string>
     <string name="vpn_notif_recovery_unavailable">กู้คืน VPN ไม่ได้</string>
@@ -23,13 +23,13 @@
     <string name="tile_disconnecting">กำลังตัดการเชื่อมต่อ</string>
     <string name="tile_checking">กำลังตรวจสอบ</string>
     <string name="tile_working">กำลังดำเนินการ</string>
-    <string name="tile_open_app">เปิด Gate</string>
-    <string name="tile_profile_required">ก่อนใช้ทางลัดนี้ ให้เปิด Gate แล้วเชื่อมต่อหนึ่งครั้ง</string>
-    <string name="tile_identity_required">เปิด Gate แล้วตั้งค่าบัญชี WARP ปัจจุบัน</string>
-    <string name="tile_vpn_permission_required">เปิด Gate เพื่อให้สิทธิ์ VPN ของ Android</string>
-    <string name="tile_proxy_only">เปิดใช้เฉพาะพร็อกซีภายในเครื่องอยู่ เปิดหน้าพร็อกซีใน Gate แล้วเปิดใช้ VPN</string>
+    <string name="tile_open_app">เปิด GateRoute</string>
+    <string name="tile_profile_required">ก่อนใช้ทางลัดนี้ ให้เปิด GateRoute แล้วเชื่อมต่อหนึ่งครั้ง</string>
+    <string name="tile_identity_required">เปิด GateRoute แล้วตั้งค่าบัญชี WARP ปัจจุบัน</string>
+    <string name="tile_vpn_permission_required">เปิด GateRoute เพื่อให้สิทธิ์ VPN ของ Android</string>
+    <string name="tile_proxy_only">เปิดใช้เฉพาะพร็อกซีภายในเครื่องอยู่ เปิดหน้าพร็อกซีใน GateRoute แล้วเปิดใช้ VPN</string>
     <string name="shortcut_connect">เชื่อมต่อ</string>
     <string name="shortcut_disconnect">ตัดการเชื่อมต่อ</string>
     <string name="shortcut_profiles">จัดการบัญชี</string>
-    <string name="vpn_notif_ip_unavailable">เชื่อมต่อแล้ว แต่ %1$s ใช้งานไม่ได้ เปิด Gate เพื่อดูรายละเอียด</string>
+    <string name="vpn_notif_ip_unavailable">เชื่อมต่อแล้ว แต่ %1$s ใช้งานไม่ได้ เปิด GateRoute เพื่อดูรายละเอียด</string>
 </resources>

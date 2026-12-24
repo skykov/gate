@@ -55,7 +55,7 @@ Core 的请求头合同如下：
 | --- | --- |
 | `Accept` | `application/vnd.protonmail.v1+json` |
 | `Content-Type` | 有 JSON 正文时 `application/json` |
-| `x-pm-appversion` | 客户端 ID 与自身版本；PoC 使用独立的 Gate ID，不复制官方 App ID/版本 |
+| `x-pm-appversion` | 客户端 ID 与自身版本；PoC 使用独立的 GateRoute ID，不复制官方 App ID/版本 |
 | `User-Agent` | 真实第三方客户端名称及版本，不声称运行 Android 官方 App |
 | `x-pm-locale` | 本地应用语言 |
 | `x-pm-uid` | 当前本次实验创建的会话 UID，仅保留内存 |

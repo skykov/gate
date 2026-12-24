@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/branding/gate-readme-banner-dark.png">
-    <img src="assets/branding/gate-readme-banner.png" alt="Gate — 基于 Rust MASQUE 引擎、带链式出口的原生 WARP 客户端" width="100%">
+    <img src="assets/branding/gate-readme-banner.png" alt="GateRoute — 基于 Rust MASQUE 引擎、带链式出口的原生 WARP 客户端" width="100%">
   </picture>
 </p>
 
@@ -24,7 +24,7 @@
 </p>
 
 <p align="center">
-  Gate 是一款独立的 Cloudflare® WARP® 客户端，支持 Windows、macOS、Linux 与 Android / Android TV，<br>
+  GateRoute 是一款独立的 Cloudflare® WARP® 客户端，支持 Windows、macOS、Linux 与 Android / Android TV，<br>
   采用 Rust MASQUE 引擎与原生 Flutter 界面，内置系统 VPN、本机代理与链式出口。
 </p>
 
@@ -49,14 +49,14 @@
       <p><strong>Windows</strong></p>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-windows-home-dark.png">
-        <img src="assets/screenshots/gate-windows-home.png" alt="Gate Windows 首页" width="720">
+        <img src="assets/screenshots/gate-windows-home.png" alt="GateRoute Windows 首页" width="720">
       </picture>
     </td>
     <td align="center" valign="top">
       <p><strong>Android</strong></p>
       <picture>
         <source media="(prefers-color-scheme: dark)" srcset="assets/screenshots/gate-android-connect-dark.gif">
-        <img src="assets/screenshots/gate-android-connect.gif" alt="Gate Android 连接过程" width="280">
+        <img src="assets/screenshots/gate-android-connect.gif" alt="GateRoute Android 连接过程" width="280">
       </picture>
     </td>
   </tr>
@@ -118,7 +118,7 @@
 
 ## 工作原理
 
-应用通过你开启的 VPN 或代理接入 Gate。Gate 经 MASQUE 将流量送到 WARP，再直接访问网络，或经可选的链式出口离开。显式直连规则会让匹配的流量改走当前网络。
+应用通过你开启的 VPN 或代理接入 GateRoute。GateRoute 经 MASQUE 将流量送到 WARP，再直接访问网络，或经可选的链式出口离开。显式直连规则会让匹配的流量改走当前网络。
 
 ```mermaid
 flowchart LR
@@ -166,8 +166,8 @@ Windows x64 需要支持 **x86-64-v2** 的 CPU；ARM64 Windows 使用原生 ARM6
 
 ## 快速上手
 
-1. 按[安装指南](docs/INSTALLATION.md#verify-before-installing)核验正式安装包，安装后打开 Gate。
-2. 完成首次启动的权限与条款步骤，然后注册个人版 WARP® 账号（也可以填写 WARP 许可证密钥），或导入 gate 及其他 Gate 应用生成的 `config.json`。若设置中断，先检查已保存结果再重新注册或导入。
+1. 按[安装指南](docs/INSTALLATION.md#verify-before-installing)核验正式安装包，安装后打开 GateRoute。
+2. 完成首次启动的权限与条款步骤，然后注册个人版 WARP® 账号（也可以填写 WARP 许可证密钥），或导入 gate 及其他 GateRoute 应用生成的 `config.json`。若设置中断，先检查已保存结果再重新注册或导入。
 3. 打开 **代理**。按需在 **本机流量** 中开启 **虚拟网卡**（Android 为 **VPN**；macOS 需先在引导页或设置中安装后台服务），并在各自分组顶部开启 **SOCKS5 代理** 或 **HTTP 代理**，然后在 **首页** 连接。
 
 Android 引导只申请可选通知权限，连接需要 VPN 输出时才申请系统授权，授权可能断开其他 VPN；仅本地代理连接不申请。这些开关立即生效，监听地址和端口的修改需要点击 **应用修改**。
@@ -177,7 +177,7 @@ Android 引导只申请可选通知权限，连接需要 VPN 输出时才申请�
 | VPN/TUN | 在 Windows、macOS（安装后台服务后）、Linux 和 Android 上让系统流量经过隧道，并遵循直连规则和 Android 分应用设置。 |
 | SOCKS5 | 为支持它的应用提供本地 TCP/UDP 代理，默认通过远程 DNS 查询域名。 |
 | HTTP 代理 | 为支持它的应用提供本地 HTTP 代理，也支持通过 CONNECT 访问 HTTPS。 |
-| 系统代理（Windows/Linux；macOS 需安装后台服务） | 将 Windows、GNOME/KDE/Cinnamon/DDE 或 macOS（已安装后台服务时）的代理设置指向 Gate；需同时启用 HTTP 代理。 |
+| 系统代理（Windows/Linux；macOS 需安装后台服务） | 将 Windows、GNOME/KDE/Cinnamon/DDE 或 macOS（已安装后台服务时）的代理设置指向 GateRoute；需同时启用 HTTP 代理。 |
 
 Windows、Linux、Android（以及安装后台服务后的 macOS）默认开启 VPN/TUN、SOCKS5 和 HTTP，系统代理默认关闭。开启的出口共用一条 WARP 连接，可以同时使用。全部关闭后，WARP 连接仍会保持，但不再承载任何应用流量。每个账号单独保存凭据，一次只能使用一个账号连接；网络设置由所有账号共享。
 
@@ -216,7 +216,7 @@ Windows、Linux、Android（以及安装后台服务后的 macOS）默认开启 
 
 - **桌面端（Windows、Linux、macOS）：** Windows 托盘提供状态角标以及虚拟网卡与系统代理开关；窗口在后台时，如果重连超过 5 秒、连接出错或中断后恢复，都会弹出系统通知；同时支持单实例、开机启动、关闭窗口最小化到托盘、记住窗口位置及快捷键（**Ctrl+1～4** 切换页面，**Ctrl+S** 应用修改，**F5** 刷新 VPN Gate 或诊断，详见[托盘与快捷键操作](docs/INSTALLATION.md#tray-and-keyboard-controls)）。Linux 支持 GNOME/KDE/Cinnamon/DDE 桌面集成与 systemd 后台服务；macOS 会保留窗口位置与尺寸并集成系统菜单栏。
 - **Android：** 快捷设置磁贴、启动器快捷方式、开机恢复和电视遥控器导航。
-- **Android 分应用代理** 对所有账号生效。可选择 **所有应用都使用 VPN**、**仅代理选中的应用**（新安装的应用需要手动勾选）或 **绕过选中的应用**（选中的应用直接联网，不经过 Gate 的 DNS、广告拦截和分流规则；其他应用包括新安装的应用都使用 VPN）。两种模式各自保存应用列表。如果同时启用了系统的“屏蔽未使用 VPN 的所有连接”，不使用 VPN 的应用将无法联网。
+- **Android 分应用代理** 对所有账号生效。可选择 **所有应用都使用 VPN**、**仅代理选中的应用**（新安装的应用需要手动勾选）或 **绕过选中的应用**（选中的应用直接联网，不经过 GateRoute 的 DNS、广告拦截和分流规则；其他应用包括新安装的应用都使用 VPN）。两种模式各自保存应用列表。如果同时启用了系统的“屏蔽未使用 VPN 的所有连接”，不使用 VPN 的应用将无法联网。
 - **全平台：** 提供 21 种语言，以及浅色、深色主题。
 
 ## 隐私与安全
@@ -228,7 +228,7 @@ Windows、Linux、Android（以及安装后台服务后的 macOS）默认开启 
 
 ### 联网去向
 
-Gate 只访问功能所需的目标。这些请求都不携带安装 ID、广告 ID 或账号名；更新检查和用户手册请求只发送 `Gate/<版本>` 形式的 User-Agent。
+GateRoute 只访问功能所需的目标。这些请求都不携带安装 ID、广告 ID 或账号名；更新检查和用户手册请求只发送 `Gate/<版本>` 形式的 User-Agent。
 
 | 目标 | 触发时机 | 发送内容 |
 | --- | --- | --- |
@@ -243,13 +243,13 @@ Gate 只访问功能所需的目标。这些请求都不携带安装 ID、广告
 ### 限制
 
 - Android 应用内的断网保护无法在 VPN 进程结束后继续工作。VPN Gate 无法继续连接时，也会断开 VPN。如果需要在 VPN 结束后继续阻止应用联网，请同时开启系统的“始终开启的 VPN”和“屏蔽未使用 VPN 的所有连接”。操作方法见 [Android 安装说明](docs/INSTALLATION.md#android-and-android-tv)。
-- Gate 不会通过多条路径叠加带宽。部分指标无法测量，例如 HTTP/2 的丢包率和 PMTU。本地诊断无法检测流量泄漏。
+- GateRoute 不会通过多条路径叠加带宽。部分指标无法测量，例如 HTTP/2 的丢包率和 PMTU。本地诊断无法检测流量泄漏。
 
 ### DNS 隐私
 
 - **直连规则默认使用当前网络的 DNS。** 按国家及自定义域名直连默认使用 **当前网络的 DNS**：匹配规则的域名查询会发送给当前网络使用的 DNS 服务器，位于 VPN 隧道之外。也可以选择 **DoH** 并填写完整 HTTPS 地址，或选择 **DoT** 并填写服务器域名和端口。新草稿预填 Cloudflare，已保存的自定义配置保持不变。查询会发送给该服务器；连接失败时不会改用明文 DNS。详见[配置步骤与示例](docs/encrypted-direct-dns.md)。
 - **其他远程 VPN 查询**经由 WARP 隧道或所选的最终链式出口解析。使用 HTTP/SOCKS5 链式出口时，DNS 默认通过该代理访问经过 TLS 校验的 Cloudflare® DoH；自定义或继承的非默认 DNS 则改走 TCP，应用发起的 UDP/53 查询也会转为发往该解析器的 TCP 请求，不会回退到物理网络 DNS。详见[链式出口 DNS 说明](docs/CHAIN_PROXY.md#http-and-socks5-exits--http-与-socks5-出口)。
-- **应用自行使用加密 DNS 时**，Gate 看不到域名，此时按 IP 判断是否直连。
+- **应用自行使用加密 DNS 时**，GateRoute 看不到域名，此时按 IP 判断是否直连。
 - 断开连接后下载规则，也仍受 Android 系统阻断设置和尚未解除的 Windows 断网保护约束。
 
 ### 实验性功能与支持范围
@@ -329,4 +329,4 @@ Zero Trust 端点初始使用注册地址。在高级网络设置中选择 **编
 
 ---
 
-<sub>Gate 为独立项目，与 Cloudflare, Inc. 无隶属、赞助或背书关系。使用个人版 WARP 服务仍须遵守 Cloudflare 的适用条款与隐私政策。Cloudflare、WARP 和 Cloudflare One 是 Cloudflare, Inc. 在美国及其他司法管辖区的商标和/或注册商标。</sub>
+<sub>GateRoute 为独立项目，与 Cloudflare, Inc. 无隶属、赞助或背书关系。使用个人版 WARP 服务仍须遵守 Cloudflare 的适用条款与隐私政策。Cloudflare、WARP 和 Cloudflare One 是 Cloudflare, Inc. 在美国及其他司法管辖区的商标和/或注册商标。</sub>
